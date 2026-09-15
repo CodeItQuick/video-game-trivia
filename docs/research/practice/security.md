@@ -3,7 +3,7 @@
 - **Area:** `security`
 - **Banks:** `domain/src/security_questions/{security_analyst,security_engineer,penetration_tester,ciso}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-15
 
 Opened by QUIZ-092. All four tiers are in scope rather than the usual
@@ -129,6 +129,36 @@ never be keyed.
 | security-106 | The near-perfect results reported for machine-learned filters of false static analysis alarms came from data leakage and duplicated warnings, and their heuristic labels disagree with human judgment | moderate | A re-analysis of the Golden Features studies on Java projects | [98] | — |
 | security-107 | Machine learning can filter the false alarms out of static analysis output almost perfectly | folklore | — |  | — |
 | security-108 | More than half of 46 static analysis tools give poor warning messages and about three quarters offer hardly any fix support | moderate | Mainly non-proprietary tools scored on 36 usability criteria | [93] | — |
+| security-109 | Accounts with multi-factor authentication enabled were compromised in well under one in ten thousand cases, MFA cut the risk of compromise by about 99 percent even where credentials had leaked, and an authenticator app outperformed SMS codes while both far outperformed no second factor | moderate | A commercial identity provider's own population of accounts showing suspicious activity, reported by its staff in a preprint | [99] | — |
+| security-110 | SMS one-time codes protect an account about as well as an authenticator app does | folklore | — |  | — |
+| security-111 | Of 623 papers on multi-factor authentication only about 9 percent evaluated users, and the user studies found low adoption unavoidable and avoidance pervasive where use was mandatory | moderate | A systematic review to 2019 with 57 user-focused studies | [100] | — |
+| security-112 | Messaging that addresses users' motivations and mental models, and design patterns proven in other fields, raised two-factor adoption in controlled experiments averaging over 600,000 participants each | moderate | One social network's own users; effect sizes are per experiment | [101] | — |
+| security-113 | Users rated five common two-factor methods highly usable over two weeks of daily logins and found setup mostly easy, with a hardware token and a one-time-password app the exceptions | moderate | 72 participants on a simulated banking site plus a 30-participant setup study | [102] | — |
+| security-114 | People who try two-factor authentication find it too cumbersome for daily use | folklore | — |  | — |
+| security-115 | Only 42 percent of 208 popular account-creating sites offered any multi-factor authentication and 22 percent blocked an obvious hijacking attempt, while signing in through a single-sign-on provider that offers them would raise those to 80 and 73 percent | moderate | Tranco top-5,000 sites in 2023; the SSO gain comes with a tracking trade-off | [103] | — |
+| security-116 | Many users of two major consumer account providers would lose access to their account on losing a single authentication device, and account security differs significantly between the two providers | moderate | A study of real users' MFA and recovery settings on Google and Apple accounts | [104] | — |
+| security-117 | Once multi-factor authentication is switched on, account recovery needs no further care | folklore | — |  | — |
+| security-118 | Under a threat model with phishing, malware and human omission, hardware-bound second factors resist attack scenarios that code-based two-step variants do not | moderate | A formal, automated protocol analysis, not field measurement | [105] | — |
+| security-119 | The large majority of applications that use a cryptographic API misuse it at least once: 88 percent of 11,748 Android apps in 2013, 95 percent of 10,000 apps and 63 percent of 204,788 Maven artefacts in 2018, and 88 percent of 936 Java applications in 2022 | strong | Java and Android; about one misuse in four of the most-flagged hashing class is a non-security context, and about half of misuses are high severity | [106][107][108] | — |
+| security-120 | Cryptographic API misuse marks a developer who lacks the competence to use the library | folklore | — |  | — |
+| security-121 | Cryptographic APIs designed for simplicity prevent insecure parameter choices, but poor documentation and missing examples made even users of simplified libraries fail, good documentation compensated for functional correctness and not for security, and about 20 percent of functionally correct solutions were believed secure when they were not | moderate | 256 Python developers across five libraries in a controlled experiment | [109] | — |
+| security-122 | Code that encrypts and decrypts correctly is secure | folklore | — |  | — |
+| security-123 | Java developers struggle to use cryptographic algorithms correctly while feeling confident about choosing the right concepts, find the APIs too low-level, and prefer task-based interfaces | moderate | 100 forum posts, 100 repositories and 48 surveyed developers | [110] | — |
+| security-124 | Security advice integrated into the API or the IDE, with fix suggestions, significantly improved code security: 73 percent of participants who saw it fixed their insecure code, and an IDE plugin both raised security and sped up cryptographic tasks | moderate | Controlled experiments with 53 and 24 developers | [111][112] | — |
+| security-125 | About 52 percent of 895 popular Python projects misuse a cryptographic API, well below the rates measured in Java and C, and the design of the Python libraries is credited for the difference | moderate | Static analysis of GitHub projects in 2021 | [113] | — |
+| security-126 | About 85 percent of cryptographic API uses in open-source Java projects were misuses, not every misuse is severe, documentation rarely carries security caveats, and misuses often originate in third-party code | moderate | Hundreds of Java projects with maintainer feedback | [114] | — |
+| security-127 | Almost all open-source developers model threats ad hoc, and structured threat modelling methods are seen as costly with limited benefit for volunteer, decentralised projects | moderate | 25 interviews with open-source developers | [115] | — |
+| security-128 | Designers of cryptographic libraries choose abstraction levels from standards, other libraries, legacy code and intuition, lack systematic knowledge of usability, and rely on self-tests and opinion | moderate | 21 interviews with experienced library developers | [116] | — |
+| security-129 | Average developers do not correctly identify a static analysis security warning, only developers with specific experience beat chance, and tool experience doubled correct answers while security plus tool experience nearly tripled them | moderate | One industry experiment in 2009 with real vulnerabilities | [117] | — |
+| security-130 | An experienced developer can tell a real security warning from a false one | folklore | — |  | — |
+| security-131 | Reviewers reject wrong candidate security patches more easily than they recognise correct ones, and adopt a patch more often when told it came from a security-specialised tool, whether or not it is correct | moderate | 72 master's students and a limited set of repair tools | [118] | — |
+| security-132 | A security patch proposed by a security-specialised tool deserves more trust than one from a generic tool | folklore | — |  | — |
+| security-133 | Directing inspection with an incremental learner found 95 percent of a browser's vulnerabilities after inspecting 20 percent of its files, and that effort still ran to thousands of files | moderate | Firefox vulnerability data only | [119] | — |
+| security-134 | No cryptographic-misuse detector was universally better than the others on three benchmarks, and developers rejected 30 of the 39 vulnerability reports they answered over doubts about tool capability, fix correctness and exploitability | moderate | Six tools, three benchmarks and 200 Apache projects | [120] | — |
+| security-135 | On 1,080 AI-generated code samples with a human ground truth, two widely used static security tools matched the truth on only 61 and 65 percent of samples despite near-identical aggregate secure rates | moderate | A 2026 companion-track paper on generated code | [121] | — |
+| security-136 | Mass attackers exploit about one vulnerability per software version, prefer vulnerabilities of low attack complexity and are slow to weaponise new ones, because exploit development has large fixed costs | moderate | Two million attack signatures; mass attacks, not targeted ones | [122] | — |
+| security-137 | An attacker will eventually exploit every vulnerability present in a system | folklore | — |  | — |
+| security-138 | Fixing a vulnerability after release costs a fixed large multiple, such as a hundred times, of fixing it at design time | folklore | — |  | — |
 
 ## Research log
 
@@ -139,6 +169,7 @@ never be keyed.
 | 3 | 2026-09-15 | L3 | 2 | 47 boundaries; 8 claims added, 7 findings and 1 folklore; 8 sources |
 | 4 | 2026-09-15 | L3 | 2 | folklore harvest; 20 claims added, 14 findings and 6 folklore; 15 sources |
 | 5 | 2026-09-15 | L3 | 2 | aimed at Awareness Training & Behaviour and Automated Vulnerability Detection; 25 claims added, 20 findings and 5 folklore; 21 sources |
+| 6 | 2026-09-15 | L3 | 4 | to the gate: Passwords, Design, Review and Automated; 30 claims added, 21 findings and 9 folklore; 24 sources |
 
 ### Queries already run
 
@@ -158,6 +189,10 @@ Verbatim, so a later pass can target what these did not reach.
 - `bug bounty program effectiveness vulnerability discovery empirical versus penetration testing`
 - `embedded phishing simulation training effectiveness click rate reporting rate field experiment employees`
 - `why developers do not use static analysis tools warnings ignored actionable alerts empirical study`
+- `multi-factor authentication effectiveness account compromise empirical adoption usability phishing-resistant`
+- `cost of fixing security vulnerabilities early versus late lifecycle empirical evidence shift left threat modeling practice`
+- `cryptographic API misuse developers empirical study usability of crypto libraries`
+- `security code review reviewer expertise checklist tool support experiment vulnerability identification rate`
 
 ## Open gaps
 
@@ -220,6 +255,18 @@ Automated Vulnerability Detection gained `-99` to `-108`, eight findings and two
 folklore rows on how developers actually handle warnings. Static analysis
 warning handling is this ledger's ground: the code quality ledger grades what
 the analysers measure about code, not what developers do with the output.
+
+**Pass 6 ran on 2026-09-15 as QUIZ-288 and took every line to the gate.**
+Passwords & Authentication gained `-109` to `-118` on multi-factor
+authentication, its adoption and account recovery. Secure Design & Lifecycle
+gained `-119` to `-128` on cryptographic API misuse and ad hoc threat
+modelling. Secure Code Review gained `-129` to `-133`, Automated Vulnerability
+Detection `-134` and `-135`, and Practice Adoption & Governance `-136` on the
+work-averse attacker. **The shift-left cost multiplier is folklore, `-138`.** A
+query aimed at the cost of fixing early against late returned simulations,
+formulas and position papers and not one measurement, which is the shape
+`folklore` names. The displaced CSP question below still has no claim: no pass
+has graded a browser-enforced mitigation, so it stays here.
 
 **Only seven claims are graded `folklore`, and that is the binding shortage.**
 The rubric prefers at least one folklore-graded distractor per authored question,
@@ -367,3 +414,27 @@ will keep naming the definitional remainder rather than absorbing it.
 96. [An Empirical Study of Suppressed Static Analysis Warnings](https://consensus.app/papers/details/1a279072835c5ce585e9e54e0e266d2f/?utm_source=claude_desktop) (Huimin Hu et al., 2025, Proc. ACM Softw. Eng., DOI: 10.1145/3715729)
 97. [Quieting the Static: A Study of Static Analysis Alert Suppressions](https://consensus.app/papers/details/6053aff131b25ba0aaac9e5bbe46fb75/?utm_source=claude_desktop) (Georgios Liargkovas et al., 2023, ArXiv, DOI: 10.48550/arxiv.2311.07482)
 98. [Detecting False Alarms from Automatic Static Analysis Tools: How Far are We?](https://consensus.app/papers/details/09e9c8a6396450eba73a666d37633dbc/?utm_source=claude_desktop) (H. Kang et al., 2022, ICSE, DOI: 10.1145/3510003.3510214)
+99. [How effective is multifactor authentication at deterring cyberattacks?](https://consensus.app/papers/details/e3ba97203a0c5807bb9a8c860429edf0/?utm_source=claude_desktop) (Lucas Augusto Meyer et al., 2023, ArXiv, DOI: 10.48550/arxiv.2305.00945)
+100. [Evaluating User Perception of Multi-Factor Authentication: A Systematic Review](https://consensus.app/papers/details/f96bf83165e7575daacdcad0008183f1/?utm_source=claude_desktop) (Sanchari Das et al., 2019, ArXiv, DOI: 10.48550/arxiv.1908.05901)
+101. [Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns](https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop) (Maximilian Golla et al., 2021)
+102. [A Usability Study of Five Two-Factor Authentication Methods](https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop) (Ken Reese et al., 2019)
+103. [A Study of Multi-Factor and Risk-Based Authentication Availability](https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop) (Anthony Gavazzi et al., 2023)
+104. [Evaluating the Influence of Multi-Factor Authentication and Recovery Settings on the Security and Accessibility of User Accounts](https://consensus.app/papers/details/f7320263cac45761ad718dff8d2d5d81/?utm_source=claude_desktop) (Andre Büttner et al., 2024, DOI: 10.5220/0012319000003648)
+105. [An Extensive Formal Analysis of Multi-factor Authentication Protocols](https://consensus.app/papers/details/1bb07ecb21ae5bfb9b2a69c7ed2859e6/?utm_source=claude_desktop) (Charlie Jacomme et al., 2018, IEEE CSF, DOI: 10.1145/3440712)
+106. [An empirical study of cryptographic misuse in android applications](https://consensus.app/papers/details/99c3caf389c459e7aa2aceabccbfa042/?utm_source=claude_desktop) (Manuel Egele et al., 2013, ACM CCS, DOI: 10.1145/2508859.2516693)
+107. [CrySL: An Extensible Approach to Validating the Correct Usage of Cryptographic APIs](https://consensus.app/papers/details/cfcd7eaa730456c48c883e5e86ce7539/?utm_source=claude_desktop) (Stefan Krüger et al., 2018, IEEE TSE, DOI: 10.4230/lipics.ecoop.2018.10)
+108. [To Fix or Not to Fix: A Critical Study of Crypto-misuses in the Wild](https://consensus.app/papers/details/bf796243c02655a6acde6232b2d020e8/?utm_source=claude_desktop) (A. Wickert et al., 2022, IEEE TrustCom, DOI: 10.1109/trustcom56396.2022.00051)
+109. [Comparing the Usability of Cryptographic APIs](https://consensus.app/papers/details/81ed7f917c595e42bd000246b6d05177/?utm_source=claude_desktop) (Y. Acar et al., 2017, IEEE S&P, DOI: 10.1109/sp.2017.52)
+110. ["Jumping Through Hoops": Why do Java Developers Struggle with Cryptography APIs?](https://consensus.app/papers/details/49686d301dc354088bebfaebb98b571f/?utm_source=claude_desktop) (Sarah Nadi et al., 2016, ICSE, DOI: 10.1145/2884781.2884790)
+111. [Developers Deserve Security Warnings, Too: On the Effect of Integrated Security Advice on Cryptographic API Misuse](https://consensus.app/papers/details/e2cd777307d35f39bbe95ebd3e8cf902/?utm_source=claude_desktop) (P. Gorski et al., 2018)
+112. [Securing Your Crypto-API Usage Through Tool Support - A Usability Study](https://consensus.app/papers/details/d435fb4cfba3505fa858567e60e835b7/?utm_source=claude_desktop) (Stefan Krüger et al., 2023, IEEE SecDev, DOI: 10.1109/secdev56634.2023.00015)
+113. [Python Crypto Misuses in the Wild](https://consensus.app/papers/details/99e244615b8b5125bd81f786a615eb73/?utm_source=claude_desktop) (A. Wickert et al., 2021, ESEM, DOI: 10.1145/3475716.3484195)
+114. [Java Cryptography Uses in the Wild](https://consensus.app/papers/details/3b638727c4ad5034a967b2aeb845f032/?utm_source=claude_desktop) (Mohammadreza Hazhirpasand et al., 2020, ESEM, DOI: 10.1145/3382494.3422166)
+115. ["Threat modeling is very formal, it's very technical, and also very hard to do correctly": Investigating Threat Modeling Practices in Open-Source Software Projects](https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop) (Harjot Kaur et al., 2025)
+116. [“I’m Pretty Expert and I Still Screw It Up”: Qualitative Insights into Experiences and Challenges of Designing and Implementing Cryptographic Library APIs](https://consensus.app/papers/details/0596a2be87cf5353a37b18e7433d5327/?utm_source=claude_desktop) (Philip Klostermeyer et al., 2025, IEEE S&P, DOI: 10.1109/sp61157.2025.00026)
+117. [Static Code Analysis to Detect Software Security Vulnerabilities - Does Experience Matter?](https://consensus.app/papers/details/d2016f9cefe2558193de3688f240f9bf/?utm_source=claude_desktop) (D. Baca et al., 2009, ARES, DOI: 10.1109/ares.2009.163)
+118. [On the acceptance by code reviewers of candidate security patches suggested by Automated Program Repair tools](https://consensus.app/papers/details/dcb7d628a4fb5b84899de318de4fecf4/?utm_source=claude_desktop) (Aurora Papotti et al., 2022, Empirical Software Engineering, DOI: 10.1007/s10664-024-10506-z)
+119. [Improving Vulnerability Inspection Efficiency Using Active Learning](https://consensus.app/papers/details/05cc47e72fe257a3a6669c25e03ff95a/?utm_source=claude_desktop) (Zhe Yu et al., 2018, IEEE TSE, DOI: 10.1109/tse.2019.2949275)
+120. [Automatic Detection of Java Cryptographic API Misuses: Are We There Yet?](https://consensus.app/papers/details/9ac5eaa0e66158488f83e5978502121e/?utm_source=claude_desktop) (Y. Zhang et al., 2023, IEEE TSE, DOI: 10.1109/tse.2022.3150302)
+121. [Persistent Human Feedback, LLMs, and Static Analyzers for Secure Code Generation and Vulnerability Detection](https://consensus.app/papers/details/367701fbd3d4518c8b2151612d437d77/?utm_source=claude_desktop) (Ehsan Firouzi et al., 2026, SANER-C, DOI: 10.1109/saner-c67878.2026.00042)
+122. [The Work‐Averse Cyberattacker Model: Theory and Evidence from Two Million Attack Signatures](https://consensus.app/papers/details/27f012c01a5b554ab5f478639367c232/?utm_source=claude_desktop) (Luca Allodi et al., 2017, Risk Analysis, DOI: 10.1111/risa.13732)

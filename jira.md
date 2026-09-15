@@ -14514,8 +14514,22 @@ hold seven each. Cryptographic API misuse lands under Secure Design if graded.
 ---
 
 ### QUIZ-288 · Take the remaining security categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-287
+
+**Shipped:** 2026-09-15 as pass 6. Four queries, 24 sources, **21 findings and
+nine folklore rows**. Passwords & Authentication went from 9 to 16 on MFA, its
+adoption and account recovery (`-109` to `-118`). Secure Design & Lifecycle went
+from 12 to 20 on cryptographic API misuse, graded `strong` on three converging
+studies, and ad hoc threat modelling (`-119` to `-128`). Secure Code Review went
+from 13 to 16 (`-129` to `-133`), Automated Vulnerability Detection to 17 and
+Practice Adoption & Governance to 21. The shift-left cost multiplier is graded
+folklore at `-138`: the aimed query returned simulations and position papers and
+no measurement. **Keyable claims 109, every line at 16 or more by hand count**,
+so the gate holds. `claim-budget.mjs` still reports 6 or 7 a line because it
+counts referenced claims only, and QUIZ-289 is what makes it report the ledger.
+Rate 5.25 keyable a query. Folklore 28. Lines: Passwords 16, Awareness 19,
+Review 16, Automated 17, Design 20, Governance 21.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14920,7 +14934,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | No        |
+| QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | No        |
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | No        |
