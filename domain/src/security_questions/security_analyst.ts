@@ -337,6 +337,204 @@ const securityAnalystQuestions = [
         tags: ['Practice Adoption & Governance', 'Disclosure'],
         explanation: 'Across 3,493 security issue reports in 182 GitHub projects, resolution time was significantly shorter when the first reaction to the report was fast and when the report referenced a known vulnerability. Most reports carried no reproduction data and rarely a suggested fix, and a great many stayed pending for a long time. The project\'s first response, not the reporter\'s manners, is the lever.'
     },
+    {
+        setup: 'An attacker has an employee\'s old password. The company expires passwords every 90 days.',
+        question: 'What can the attacker do with it?',
+        a: 'Nothing further',
+        b: 'Guess randomly',
+        c: 'Derive the replacement',
+        e: 'Wait it out',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Measured on real expired-password histories, an attacker holding an old password can efficiently derive its replacement, because people transform the old one in predictable ways. Expiry therefore fails its own stated goal of locking out whoever stole the previous password. The finding assumes the attacker already has the old one, which is exactly the case the policy claims to handle.'
+    },
+    {
+        setup: 'Earlier surveys asked people whether they reuse passwords. A new study watched real logins instead.',
+        question: 'How did observed reuse compare?',
+        a: 'Much lower',
+        b: 'Slightly lower',
+        c: 'Higher than reported',
+        e: 'About the same',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'In a 154-participant study that observed passwords in their natural habitat, reuse, and especially partial reuse with small modifications, was more prevalent than earlier self-report studies had suggested. Password manager use showed no measured effect on reuse or strength, though manager users were few, so that null is weak. People under-report a habit they know they should not have.'
+    },
+    {
+        setup: 'Staff must satisfy a password policy they call impossible. You look for where the cost shows up.',
+        question: 'Where did the cost appear?',
+        a: 'Helpdesk tickets only',
+        b: 'Nowhere measurable',
+        c: 'Time and workarounds',
+        e: 'Higher breach rates',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Diary and interview studies in two organisations found unusable password policies imposing measurable productivity costs and driving users into insecure workarounds such as writing passwords down. The cost was measured in time and behaviour, not in breaches, so the finding is about what the policy does to the people, not directly about what it does to the attacker.'
+    },
+    {
+        setup: 'A vendor reports that its awareness course raised test scores by forty percent.',
+        question: 'What does that predict about behaviour?',
+        a: 'A similar rise',
+        b: 'A smaller rise',
+        c: 'Little or nothing',
+        e: 'A delayed rise',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A meta-analysis of end-user training found a large effect on knowledge and attitudes and a much weaker effect on actual behaviour, one not statistically distinguishable from zero. Behaviour was mostly measured by phishing-click proxies, so the null is about that measure. A test score is a knowledge measure, and knowledge is the thing training reliably moves.'
+    },
+    {
+        setup: 'Your company finished a full awareness programme. Leadership expects phishing susceptibility near zero.',
+        question: 'What residual susceptibility is common?',
+        a: 'Under one percent',
+        b: 'About two percent',
+        c: 'Above ten percent',
+        e: 'Above fifty percent',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A systematic review of residual risk after cybersecurity awareness training found post-training phishing susceptibility commonly above 10 percent and knowledge gaps above 30 percent. Thresholds vary by study and by what counts as susceptibility, but the shape holds: training reduces the number and leaves a residue large enough that the programme cannot be the only control.'
+    },
+    {
+        setup: 'A phishing simulation compares employees who received embedded training with those who did not.',
+        question: 'How large was the failure-rate gap?',
+        a: 'Roughly halved',
+        b: 'A third lower',
+        c: 'Extremely small',
+        e: 'Slightly higher',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In an eight-month randomised experiment over 19,500 employees, the absolute difference in failure rates between trained and untrained recipients of embedded phishing training was extremely low across a variety of training content. Most users spent minimal time with the material, and for some content types, completing more training instances went with a higher chance of failing later. The gap is not the one the programme is bought for.'
+    },
+    {
+        setup: 'A reviewer flags a security concern on a pull request and the author replies with a thumbs up.',
+        question: 'How often does that end unfixed?',
+        a: 'Hardly ever at all',
+        b: 'About one in twenty',
+        c: 'About one in three',
+        e: 'Nearly every time',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In OpenSSL and PHP, developers attempted to address raised security concerns in 39 to 41 percent of cases. A substantial share, 30 to 36 percent, was merely acknowledged, and 18 to 20 percent went unfixed after disagreement about the solution. Identification in review does not imply remediation, and an acknowledgement is the most common way a real concern ends up shipping.'
+    },
+    {
+        setup: 'You sample twenty thousand review comments from two large open-source communities for security content.',
+        question: 'How many were security-related?',
+        a: 'About half',
+        b: 'About a quarter',
+        c: 'About three percent',
+        e: 'Under one percent',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'Of 20,995 review comments from OpenStack and Qt selected by keyword search, 614 were security-related, about 3 percent even after the keyword filter. Security defects are not prevalently discussed in code review. Where they were raised, more than half the reviewers offered an explicit fix and developers tended to follow it, so the coverage is thin rather than the reviewing poor.'
+    },
+    {
+        setup: 'Two pull requests wait for review: a small change from a veteran and a large one from a newcomer.',
+        question: 'Which is likelier to be vulnerable?',
+        a: 'The veteran\'s',
+        b: 'Both equally',
+        c: 'The newcomer\'s',
+        e: 'Neither measurably',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'Across 267,046 review requests in ten open-source projects, changes by less experienced contributors were 1.8 to 24 times more likely to be vulnerable, and vulnerability likelihood rose with the number of lines changed. Experienced contributors still authored the majority of vulnerable changes in absolute terms because they authored most changes. The risk per change, not the count, is what points at the newcomer\'s large diff.'
+    },
+    {
+        setup: 'Three analysers are benchmarked on the same code and a vendor claims its tool is clearly best.',
+        question: 'How did per-category recall look?',
+        a: 'Consistently high',
+        b: 'Vendor tool leads',
+        c: 'Often below half',
+        e: 'Near perfect',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'When commercial and open static analysers were compared on the same benchmark, they did not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall was often at or below 50 percent. The tools miss different things in similar amounts. A claim of clear superiority is a claim the head-to-head evidence does not make.'
+    },
+    {
+        setup: 'One analyser passed the C codebase clean. You consider adding a second and a third.',
+        question: 'What does each extra analyser buy?',
+        a: 'Nothing further found',
+        b: 'Fewer total warnings',
+        c: 'Fewer missed flaws',
+        e: 'Faster scan times',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'On C code, combining multiple static analysers reduced the false negative rate, so fewer real flaws were missed, at the cost of flagging substantially more code for review, since each tool brings its own warnings. A clean run from one tool is a statement about that tool\'s rules, and the second tool reveals how much the first left behind.'
+    },
+    {
+        setup: 'A scanner flags a function. Later, a real vulnerability is confirmed in that same function.',
+        question: 'Did the warning describe that vulnerability?',
+        a: 'Almost always',
+        b: 'Usually yes',
+        c: 'Usually not',
+        e: 'Never once',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Vulnerability Management'],
+        explanation: 'Across 815 vulnerability-contributing commits in 92 C and C++ projects, a single analyser produced warnings in vulnerable functions for 52 percent of commits, but at least 76 percent of the warnings in those functions were irrelevant to the actual vulnerability. A warning on the right function is mostly a coincidence of location. Twenty-two percent of the commits drew no warning at all.'
+    },
+    {
+        setup: 'Developers are surveyed on which security practices they use and how much each helps.',
+        question: 'How did perceived impact compare with use?',
+        a: 'Matched use closely',
+        b: 'Exceeded use',
+        c: 'Lagged behind use',
+        e: 'Was not measured',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'In a practitioner survey of security in agile development, the perceived security impact of practices was lower than their rate of use would imply. Developers use the practices they know about, and the ones they know about are not the ones they rate most impactful, which points to a selection bias in which practices reach a team. Usage frequency measures familiarity, not value.'
+    },
+    {
+        setup: 'Your secure development model spreads vulnerability detection across requirements, design, coding, testing and release.',
+        question: 'Where does detection effort actually concentrate?',
+        a: 'Requirements',
+        b: 'Design',
+        c: 'Testing',
+        e: 'Release',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Vulnerability Management'],
+        explanation: 'A study of security smells in Python applications found vulnerability detection effort concentrating in the testing phase rather than distributed across the lifecycle, despite the lifecycle-wide guidance of secure development models. It is one language community, so the concentration is observed there and not proven everywhere. The diagram and the practice are different documents.'
+    },
+    {
+        setup: 'Two architects argue for hours over which STRIDE variant will surface more threats.',
+        question: 'What did the variant comparison find?',
+        a: 'One clearly better',
+        b: 'Newer variant wins',
+        c: 'No practical difference',
+        e: 'Neither works',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'Human-subject experiments comparing STRIDE variants found that the choice between them had no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority. The variants were compared on threats elicited and not on vulnerabilities shipped, which is a boundary the argument about them rarely respects.'
+    },
+    {
+        setup: 'You can afford to automate two repository checks across hundreds of packages.',
+        question: 'Which tracked vulnerability count most?',
+        a: 'Fuzzing and CI',
+        b: 'Signing and SBOM',
+        c: 'Maintenance and review',
+        e: 'Licence and tokens',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'Of the automatically measurable repository practices in npm and PyPI Scorecard data, Maintained, Code Review, Branch Protection and Security Policy had the largest association with vulnerability count. The models explained only 9 to 12 percent of the variance, so the ranking holds and the effect is small. Being maintained and reviewed beat every cryptographic or supply-chain artefact check.'
+    },
+    {
+        setup: 'A supplier answers your security questionnaire with a fresh compliance certificate.',
+        question: 'What does the certificate establish?',
+        a: 'The system is secure',
+        b: 'Flaws are absent',
+        c: 'A standard was met',
+        e: 'Breaches are unlikely',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Compliance'],
+        explanation: 'Across payment-card, health and ISO-style standards, compliance is not equivalent to being secure, and adherence alone does not prevent exploitable flaws. Certified organisations have been breached through exactly the systems that passed. A passed audit reflects a point in time and the standard\'s scope, so it tells you what was checked, not what an attacker will find.'
+    },
+    {
+        setup: 'Developers rate how often they see each vulnerability class and how much damage each does.',
+        question: 'How did the two ratings relate?',
+        a: 'Strongly correlated',
+        b: 'Weakly correlated',
+        c: 'Not associated',
+        e: 'Inversely correlated',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Risk Management'],
+        explanation: 'In a study of Python security smells, developers\' perceived frequency of a vulnerability class was not associated with its perceived impact. Both are developer ratings rather than measured outcomes. The consequence for prioritisation is direct: a queue ordered by how often something is seen can push the rare, high-impact classes to the bottom.'
+    },
 ];
 
 export default securityAnalystQuestions;

@@ -337,6 +337,204 @@ const cisoQuestions = [
         tags: ['Practice Adoption & Governance', 'Security Culture'],
         explanation: 'A survey of 123 employed North American developers found them self-motivated toward software security, with the majority not dismissing it. The real issues frequently stemmed from a lack of organisational or process support for handling security throughout development tasks. Holding individuals accountable for a gap the organisation created is the intervention this evidence argues against.'
     },
+    {
+        setup: 'Your board hears that any stricter password policy must burden staff more, so the current one stays.',
+        question: 'What did the policy studies show about that trade-off?',
+        a: 'Always holds',
+        b: 'Holds for length',
+        c: 'Not necessarily inverse',
+        e: 'Reversed everywhere',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Lab and online studies of policy variants found password strength and usability are not necessarily inversely correlated, with usability measured by creation time, recall and dropout. Some stricter policies were both stronger and easier to live with, and length-based policies were the clearest case. The board\'s premise is a rule of thumb the measurements did not support.'
+    },
+    {
+        setup: 'After a university imposed restrictive composition rules, you check what changed in how people chose passwords.',
+        question: 'What did the rules change?',
+        a: 'Personal information use',
+        b: 'Password recycling',
+        c: 'Dictionary-word similarity',
+        e: 'Both habits above',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'The restrictive composition policy reduced how closely passwords resembled dictionary words, which is what such rules target. It did not reduce the use of personally meaningful information or password recycling across systems, both measured by self-report. The rules changed the characters and left the habits that make a password predictable to someone who knows the user.'
+    },
+    {
+        setup: 'You consider requiring staff to create accounts on outside sites only through your single-sign-on provider.',
+        question: 'How would that change MFA coverage on those sites?',
+        a: 'Little change',
+        b: 'About a third',
+        c: 'Roughly doubled',
+        e: 'Universal coverage',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Only 42 percent of 208 popular sites supporting account creation offered any multi-factor authentication. If every account were created through a single-sign-on provider offering MFA and risk-based checks, 80 percent of those sites would gain MFA and 73 percent would block an obvious hijack attempt. The gain is real and it comes with a privacy cost, since nearly every such provider is a major third-party tracker.'
+    },
+    {
+        setup: 'You want to detect new phishing campaigns quickly and consider your fourteen thousand employees as a sensor.',
+        question: 'What did a 15-month deployment show?',
+        a: 'Too noisy to use',
+        b: 'Employees stopped reporting',
+        c: 'Fast, practical detection',
+        e: 'Unaffordable load',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Over 15 months with a reporting button in 14,000 employees\' mail clients, using employees as a collective phishing detection mechanism proved practical in a large organisation: new campaigns were detected fast, the operational load was acceptable, and employees kept reporting over long periods. The same study found embedded training did not make those employees more resilient. The crowd is the control that worked.'
+    },
+    {
+        setup: 'To ease time pressure you delay embedded phishing training until later in the day instead of on the click.',
+        question: 'How did delayed training compare?',
+        a: 'Much less effective',
+        b: 'Slightly less effective',
+        c: 'About as effective',
+        e: 'Much more effective',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A large mixed-methods study at one company found that delaying embedded training to ease time pressure was as effective as the established practice of delivering it on the click. The effectiveness comes from the reminder of the threat rather than from the content, which is rarely consumed, so when the content arrives matters little. Rewards for secure behaviour did not improve it either.'
+    },
+    {
+        setup: 'A ministry of ten thousand staff tested an information campaign and a simulation programme against giving away passwords.',
+        question: 'How did the two interventions compare?',
+        a: 'Information far better',
+        b: 'Simulation far better',
+        c: 'Both substantially effective',
+        e: 'Neither effective',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'In the field experiment with over 10,000 Dutch ministry employees, information provision and simulated experience each substantially reduced the proportion who gave away their password, and combining them did not have a larger impact. Either intervention alone is the finding, which is a rare positive result in this literature, bounded to the password-giveaway measure it used.'
+    },
+    {
+        setup: 'A Chromium reviewer with a heavy review load handles a change touching many directories.',
+        question: 'What happened to detection odds?',
+        a: 'They rose',
+        b: 'They held',
+        c: 'They fell',
+        e: 'They vanished',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In the case-control study of 890 Chromium OS reviews, the number of directories under review, the reviewer\'s total number of reviews, and the file\'s number of prior commits each lowered the odds that a security defect was identified. Time spent, prior mutual reviews between the pair, and reviewing a bug fix raised them. Load and sprawl are the conditions under which review misses.'
+    },
+    {
+        setup: 'Maintainers of popular npm packages are shown the security issues their reviewers raised.',
+        question: 'How many raised issues were fixed?',
+        a: 'Nearly all',
+        b: 'About four fifths',
+        c: 'About half',
+        e: 'About a tenth',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'In 171 npm pull requests with a raised security issue, maintainers discussed the issues at length and about 55 percent were addressed and mitigated. The rest ended unfixed or ignored. Review catches the project-specific classes, race conditions, access control and regular-expression denial of service, and then hands them to a remediation process that closes roughly half.'
+    },
+    {
+        setup: 'You consider a culture programme that gives developers a security identity, expecting their reviews to sharpen.',
+        question: 'What did the preregistered experiment find?',
+        a: 'Reviews sharpened markedly',
+        b: 'Reviews sharpened slightly',
+        c: 'No significant change',
+        e: 'Reviews got worse',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'Priming 124 freelance developers toward one of three social identities did not significantly change their code reviews. Attention to security was intermittent and heterogeneous, and developers varied in how they noticed, addressed and justified issues. The lesson the authors draw is that interventions must fit the individual development context, because a group identity did not move the group.'
+    },
+    {
+        setup: 'Two thirds of the open-source projects you depend on document a static analyser in their contribution guide.',
+        question: 'What does the documentation imply about enforcement?',
+        a: 'Enforced in all',
+        b: 'Enforced in most',
+        c: 'Enforced in a third',
+        e: 'Enforced in none',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Of 176 open-source projects inspected, 66 percent defined how to use specific static analysers and only 37 percent enforced their usage for new contributions. A documented tool is a recommendation. Developers, for their part, prioritise warnings by team policy and composition, and 71 percent attend to different categories depending on context, so even enforced tools are read selectively.'
+    },
+    {
+        setup: 'A team reports its analyser is quiet because it suppressed the noise years ago.',
+        question: 'What do suppressions do over time?',
+        a: 'Shrink as code improves',
+        b: 'Stay roughly constant',
+        c: 'Grow continuously',
+        e: 'Expire automatically',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Across projects in three languages and four analysers, the number of suppressions in a project tended to increase continuously over time. About half affected no warning at all, and some, including useless ones, could hide future warnings unintentionally. A quiet analyser in an old codebase may be quiet because it was told to be, and the telling has accumulated.'
+    },
+    {
+        setup: 'A published model classifies analyser alarms as actionable or not with near-perfect accuracy on eight projects.',
+        question: 'What should you expect in practice?',
+        a: 'The same accuracy',
+        b: 'Slightly lower accuracy',
+        c: 'Far lower accuracy',
+        e: 'Higher accuracy',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'A detailed re-analysis of the Golden Features results found data leakage, with ground-truth labels leaking into features, and duplication, with test warnings present in training. The heuristic that labels a warning actionable also disagrees with human oracles and depends on which future revision is chosen as reference. The published performance is overoptimistic of what adoption would deliver.'
+    },
+    {
+        setup: 'Your developers use an AI assistant. You add security prompts, insecure-suggestion warnings and a password-storage guideline.',
+        question: 'What did those interventions achieve?',
+        a: 'Eliminated weak choices',
+        b: 'Halved weak choices',
+        c: 'Raised awareness only',
+        e: 'Made no difference',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'In an online lab study with 76 freelance developers and a manipulated assistant suggesting MD5, security prompts, warnings and guidelines improved security awareness, and 32 percent of those notified about the insecure recommendation still accepted the weak implementation, often mistakenly considering it secure and expressing confidence. Awareness moved. The acceptance rate moved much less.'
+    },
+    {
+        setup: 'You survey 274 app developers on which of their activities affect their app\'s security.',
+        question: 'Which activities did they count as security-relevant?',
+        a: 'All development activities',
+        b: 'Testing and licensing',
+        c: 'Coding and SDK choice',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'The survey confirmed the task-based study: developers perceived actively writing code and actively using external SDKs as the only security-relevant activities, and disregarded setting up environments, reviewing code, seeking help, seeking testers and licensing as having any security impact. The authors\' conclusion is that developers may write secure code and still not produce secure apps.'
+    },
+    {
+        setup: 'You pick a cryptographic library for its excellent documentation and worked examples.',
+        question: 'What did documentation improve in the experiment?',
+        a: 'Security only',
+        b: 'Both equally',
+        c: 'Correctness, not security',
+        e: 'Neither at all',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'With 256 Python developers across five libraries, comprehensive documentation and easy code examples compensated for a more complicated API in functional correctness and participant satisfaction, and that compensation did not extend to security results. About a fifth of functionally correct solutions were believed secure when they were not. Good documentation gets the code working, and working is not the property that matters here.'
+    },
+    {
+        setup: 'Only a fifth of open-source practitioners say a vulnerability should be discussed before disclosure.',
+        question: 'How many were discussed publicly first anyway?',
+        a: 'About a twentieth',
+        b: 'About a fifth',
+        c: 'Over two fifths',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Disclosure'],
+        explanation: 'Across 8,073 open-source projects from 2017 to 2023, 42 percent of vulnerabilities were discussed in issue reports before their disclosure, while only 20 percent of surveyed practitioners advocated such discussion. Prior work had already found over a fifth of CVEs discussed publicly before a patch shipped. Stated preference and observed practice diverged in the same community, in the direction that exposes users.'
+    },
+    {
+        setup: 'Your bounty hunters mostly report one family of vulnerabilities. Attackers exploit a different family.',
+        question: 'What does the browser data recommend?',
+        a: 'Close the programme',
+        b: 'Raise all bounties',
+        c: 'Redirect hunter incentives',
+        e: 'Trust the hunters',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'In Chromium and Firefox reward programmes, vulnerabilities exploited by threat actors differed significantly from those reported either internally or externally, and external reports differed from internal ones. The authors\' recommendation is to incentivise hunters toward the types attackers actually exploit and toward development releases. The programme complements the internal team, and its aim can be steered.'
+    },
+    {
+        setup: 'A well-known brand launches a bounty programme and expects its reputation to draw many valid reports.',
+        question: 'What did brand and revenue predict?',
+        a: 'Many more reports',
+        b: 'Somewhat more',
+        c: 'No significant effect',
+        e: 'Fewer reports',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Analysis of a large proprietary platform dataset with instrumental variables found a company\'s revenue and brand profile had no economically significant impact on the number of valid vulnerability reports its programme received. Researchers were largely motivated by non-monetary factors, with supply elasticity near 0.1 to 0.2. Programmes did receive fewer valid reports as they aged, which brand cannot offset.'
+    },
 ];
 
 export default cisoQuestions;

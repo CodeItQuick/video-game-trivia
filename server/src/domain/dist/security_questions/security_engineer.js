@@ -339,5 +339,203 @@ const securityEngineerQuestions = [
         tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'A dynamic optimisation model of attackers facing large fixed costs of exploit development predicts that mass attackers exploit only one vulnerability per software version, prefer low-complexity vulnerabilities and are slow to weaponise new ones. The predictions were validated on two million observed mass-attack signatures. The finding is about mass attackers, so a targeted adversary is outside it.'
     },
+    {
+        setup: 'A colleague warns that forcing password changes will push staff into writing passwords on notes.',
+        question: 'What did users under expiry actually do?',
+        a: 'Adopted risky habits',
+        b: 'Stopped using systems',
+        c: 'Coped about as before',
+        e: 'Reused one everywhere',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Interview and survey work on users under password expiry policies found they did not adopt markedly less secure coping behaviours, and that the replacement passwords were no stronger than the ones they replaced. The policy\'s harm is not a wave of new bad habits. Its harm is that it costs effort and buys nothing measurable, which is a quieter argument against it.'
+    },
+    {
+        setup: 'Your MFA rollout is mandatory. A colleague expects near-total use once it is required.',
+        question: 'What did user studies find under mandates?',
+        a: 'Full compliance',
+        b: 'Grudging compliance',
+        c: 'Pervasive avoidance',
+        e: 'Enthusiastic uptake',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'A systematic review of multi-factor authentication research found that the few user-focused studies, 57 of 623 papers, reported lower adoption as inevitable and avoidance as pervasive among mandatory use. Making the factor compulsory changes what users must do, not what they find ways around. Adoption design, as the messaging experiments show, is a separate problem from mandate.'
+    },
+    {
+        setup: 'You compare account security across two major consumer platforms with similar MFA options.',
+        question: 'How did their users\' security compare?',
+        a: 'Practically identical',
+        b: 'Slightly different',
+        c: 'Significantly different',
+        e: 'Not measurable',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Account Recovery'],
+        explanation: 'A study of the real account settings of Google and Apple users found significant security differences between the two, driven by defaults and by how recovery options were configured. Many users on both would lose access on losing one device. The mechanism on offer was similar. What each platform nudged its users to actually set up was not.'
+    },
+    {
+        setup: 'Your awareness programme already uses video, a game and text. A trainer proposes adding instructor-led classroom sessions.',
+        question: 'What did adding the classroom do to susceptibility?',
+        a: 'Cut it substantially',
+        b: 'Cut it slightly',
+        c: 'No significant change',
+        e: 'Raised it',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A trial in one organisation added instructor-led classroom training to an existing multi-method package and found no significant further reduction in phishing susceptibility. Participants preferred the classroom when asked to choose a format. The null is about adding classroom to a package that already has three methods, not about classroom training on its own.'
+    },
+    {
+        setup: 'You must choose one delivery format for a company-wide security module and want to know where format matters.',
+        question: 'Where were formats nearly equivalent?',
+        a: 'Changing behaviour',
+        b: 'Shifting attitudes',
+        c: 'Raising knowledge',
+        e: 'Reducing incidents',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A study comparing three delivery methods measured at knowledge, attitude and behaviour found the methods close to equivalent for raising knowledge, but differing for changing behaviour and for shifting attitudes. If the goal is a test score, the format hardly matters. If the goal is what people do, the format is one of the few levers that showed any difference.'
+    },
+    {
+        setup: 'Your first phishing campaign drew a high click rate. You plan to run many more.',
+        question: 'What did repeated campaigns associate with?',
+        a: 'Higher click odds',
+        b: 'Unchanged odds',
+        c: 'Lower click odds',
+        e: 'More reporting only',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Across 95 campaigns at six US healthcare institutions, repeated phishing campaigns were associated with decreased odds of clicking on a later email, with the odds roughly halved after six to ten campaigns and lower still beyond ten. Campaigns and other awareness efforts ran together, so this is an association in which the two are confounded, not a measured effect of the campaigns alone.'
+    },
+    {
+        setup: 'Reviewers in two large projects discussed weaknesses tied to past vulnerabilities, such as memory errors, less than expected.',
+        question: 'What does that say about review\'s reach?',
+        a: 'Review misses most kinds',
+        b: 'Review reaches few kinds',
+        c: 'Reach is broad, uneven',
+        e: 'Reach is complete',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'Across 135,560 review comments in OpenSSL and PHP, reviewers raised concerns in 35 of 40 weakness categories, so reach is broad. Yet some weaknesses connected to those projects\' own past vulnerabilities, memory errors and resource management among them, were discussed less often than the vulnerabilities themselves. Review is a viable security control whose attention is not distributed by risk.'
+    },
+    {
+        setup: 'Two reviewers audit the same web application. One reports many issues, the other few.',
+        question: 'What did the prolific reviewer\'s reports correlate with?',
+        a: 'Fewer real findings',
+        b: 'Nothing measurable',
+        c: 'More false findings',
+        e: 'Faster reviews',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'When thirty hired developers reviewed a small web application with seven seeded vulnerabilities, reports of false vulnerabilities were significantly correlated with reports of valid ones. The reviewer who finds more also raises more that is not there. None found all seven, and experience did not predict accuracy, so volume is not a proxy for skill and neither is seniority.'
+    },
+    {
+        setup: 'Your company expects reviewers to catch security issues. You ask what support it gives them.',
+        question: 'What did most companies provide?',
+        a: 'Regular security training',
+        b: 'Named security champions',
+        c: 'No security training',
+        e: 'Dedicated security reviewers',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'Across ten interviews and a survey of 182 practitioners, most companies did not provide security training and still expected developers to ensure security during code review. Developers named the lack of training and security knowledge as their main challenge, alongside third-party libraries and interactions between parts of the code. The expectation exists. The investment behind it mostly does not.'
+    },
+    {
+        setup: 'A scanner is evaluated on Java code carrying known CVEs rather than on a synthetic suite.',
+        question: 'What did the tools mostly do?',
+        a: 'Found most flaws',
+        b: 'Found about half',
+        c: 'Missed most flaws',
+        e: 'Found them all',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Static application security testing tools that perform well on synthetic benchmarks miss the large majority of vulnerabilities in real-world code, measured against C and Java projects carrying known CVEs. The miss rate depends on the vulnerability class. The synthetic suite is written by people who know what the tool checks for, and real code was written by people who did not.'
+    },
+    {
+        setup: 'You plan a scanner rollout across an industrial codebase and are asked what each alarm costs.',
+        question: 'What did industrial studies measure per alarm?',
+        a: 'Negligible cost',
+        b: 'A few seconds',
+        c: 'Measurable inspection time',
+        e: 'A day each',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'In industrial settings, mostly C and Java, false positives dominate static analysis output and every alarm imposes a measurable manual inspection cost. The cost was measured as inspection time per alarm. A rollout budget therefore scales with the tool\'s output, and a tool that finds the same flaws with fewer alarms is cheaper in the only currency triage has.'
+    },
+    {
+        setup: 'Prior work said most analyser alerts are noise. You check five projects with years of commercial analyser history.',
+        question: 'What share of alerts was actionable?',
+        a: 'Under five percent',
+        b: 'About a tenth',
+        c: 'Roughly a third',
+        e: 'Nearly all',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Across Linux, Firefox, Samba, Kodi and Ovirt-engine, each with five or more years of Coverity use, 27.4 to 49.5 percent of alerts, a median of 36.7, were actionable, a rate higher than earlier work had reported. The fixes were small, two to seven lines. The alerts were real more often than folklore says, and were still left for a median of 96 days.'
+    },
+    {
+        setup: 'Your team debates whether to spend scarce security effort on design reviews or on release testing.',
+        question: 'Which phase did practitioners rate most impactful?',
+        a: 'Testing before release',
+        b: 'Hardening at deployment',
+        c: 'Requirements and design',
+        e: 'Responding to incidents',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'In a practitioner survey on security in agile development, activities performed early in the lifecycle, in requirements and design, were the ones rated as most impactful. The rating is perceived impact, not measured defect outcomes, and comes from one survey. It is the practitioners\' judgement, which is worth having and is not the hundredfold cost figure that usually accompanies it.'
+    },
+    {
+        setup: 'A review of 109 sources on threat modelling found no controlled experiment showing it makes shipped software safer.',
+        question: 'What does that missing evidence mean?',
+        a: 'Threat modelling fails',
+        b: 'Threat modelling works',
+        c: 'The evidence is missing',
+        e: 'Studies were suppressed',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'The multivocal review encountered no direct causal evidence for threat modelling\'s effect on application security across 109 white and grey sources, and its authors say the absence should not be read as evidence of ineffectiveness. The literature describes benefits, challenges and tool usability instead. The honest claim is about what the evidence base contains, never about whether threat modelling works.'
+    },
+    {
+        setup: 'Your secure coding training drills syntax-level slips: off-by-one errors, unchecked returns, missing escapes.',
+        question: 'What class of flaw did contest data show dominates?',
+        a: 'Syntax slips',
+        b: 'Missing tests',
+        c: 'Misunderstood concepts',
+        e: 'Build misconfiguration',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'Analysis of 94 projects and 866 exploits in a secure-programming contest found simple mistakes in 21 percent of projects and vulnerabilities from misunderstanding a security concept in 78 percent. The teams had baseline security experience. Training that drills slips is aimed at the smaller class, and the larger one is about what a security mechanism is for, not how to type it.'
+    },
+    {
+        setup: 'Your packages adopt measurable repository security practices. Leadership asks what to expect first.',
+        question: 'What moved most clearly?',
+        a: 'Zero-day exposure',
+        b: 'Download counts',
+        c: 'Remediation speed',
+        e: 'Licence compliance',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, adoption of a bundle of measurable repository practices was associated with fewer open vulnerabilities and with substantially faster remediation and dependency-update times. The remediation and update effects are the clearest part of the result. The data is observational and the outcomes are remediation times, not exploits prevented.'
+    },
+    {
+        setup: 'A colleague claims the industry has been steadily adopting software security activities since the early 2000s.',
+        question: 'What did the largest study show?',
+        a: 'Steady growth throughout',
+        b: 'Decline since 2010',
+        c: 'Little growth until 2015',
+        e: 'No change at all',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'The world\'s largest software security study, built on firms assessed against a maturity model, found little consistent growth in the adoption of software security activities until around 2015 and strong growth since. The population is firms that chose to be assessed and the measure is self-reported activity, so it describes the adoption curve among the willing, not its effectiveness.'
+    },
+    {
+        setup: 'A scanner reports a known vulnerability in a dependency. Your team assumes such things resolve within weeks.',
+        question: 'How long did resolved cases take?',
+        a: 'About a week',
+        b: 'About a month',
+        c: 'Three to five months',
+        e: 'Over a year',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'Across 450 Java, Python and Ruby projects scanned after every commit for a year, most publicly known dependency vulnerabilities persisted through the whole observation period, and the ones that were resolved took three to five months. Activity, popularity and developer experience did not predict better handling. The scanner reports the exposure. Nothing in the data says the report is what closes it.'
+    },
 ];
 exports.default = securityEngineerQuestions;

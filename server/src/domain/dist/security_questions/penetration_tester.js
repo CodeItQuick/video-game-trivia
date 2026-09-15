@@ -339,5 +339,203 @@ const penetrationTesterQuestions = [
         tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
         explanation: 'Fifty-three interviews with practitioners in technical and managerial roles found that organisations often struggle with vulnerability remediation rather than discovery, and that discovery itself is hindered by trust, communication, funding and staffing problems rather than by a shortage of findings. Bug bounties were widely perceived as cost-effective replacements for internal teams, a perception the same practitioners\' experience did not bear out.'
     },
+    {
+        setup: 'Users insist that a security rule matters. None can explain why, and the evidence for it is scant.',
+        question: 'What produced the conviction?',
+        a: 'Personal experience',
+        b: 'Formal training',
+        c: 'Repeated advice',
+        e: 'Peer pressure',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Users studied under password expiry policies had internalised the advice as important even though the evidence supporting it was scant, because it had been repeated to them for years. Repetition, not evidence, produced the confidence. The population and the advice were both about password expiry, so the finding is anchored there even if the mechanism looks general.'
+    },
+    {
+        setup: 'Your new standard drops character-class rules and relies on length. You must set the minimum.',
+        question: 'What minimums did the studies use?',
+        a: 'Six to eight',
+        b: 'Eight to ten',
+        c: 'Twelve to sixteen',
+        e: 'Twenty or more',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'The lab and online studies that found length policies producing stronger and more usable passwords than character-class complexity used minimums of 12 to 16 characters. The finding is about that range. A length policy set at eight characters is not the policy the evidence tested, and the complexity rules it replaces are the folklore the studies contradict.'
+    },
+    {
+        setup: 'A password database leaks. Half your accounts had a second factor and half did not.',
+        question: 'How did MFA change compromise among leaked accounts?',
+        a: 'Made no difference',
+        b: 'Roughly halved it',
+        c: 'Cut it ninety-eight percent',
+        e: 'Roughly doubled it',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'In a large identity provider\'s data, multi-factor authentication reduced the risk of compromise by 99.22 percent across the whole population and by 98.56 percent in the specific case of leaked credentials. The leak is the scenario a second factor exists for, and the reduction there is nearly as large as overall. The data is the vendor\'s own, so hold the magnitude and not the decimals.'
+    },
+    {
+        setup: 'You read the primary studies behind a training vendor\'s claims. Nearly every one reports success.',
+        question: 'What dominates their study designs?',
+        a: 'Randomised trials',
+        b: 'Long field experiments',
+        c: 'Small pretest-posttest',
+        e: 'Independent replications',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A systematic review of cybersecurity training methods found most primary studies reporting training as effective regardless of topic or delivery method, with the literature dominated by small samples and non-experimental pretest-posttest designs. The weakness is in the literature\'s design, not in any one programme. A body of studies that agree because none could have found a null is weaker than it looks.'
+    },
+    {
+        setup: 'You are choosing between one annual phishing simulation and a programme that adapts to each employee over time.',
+        question: 'Which design reduced susceptibility most?',
+        a: 'Annual simulation',
+        b: 'Quarterly simulation',
+        c: 'Adaptive reinforced',
+        e: 'Single detailed module',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A review of simulation-based phishing training found it reduces susceptibility most when it is adaptive to prior behaviour, behaviour-aware, and reinforced over time rather than delivered once. The studies are mostly organisational. Adaptive means the next simulation is shaped by the last click, which is a different programme from a fixed calendar of identical tests.'
+    },
+    {
+        setup: 'After a simulated phishing campaign you survey employees who clicked and employees who reported.',
+        question: 'How did the clickers differ?',
+        a: 'Lower stress',
+        b: 'Higher self-efficacy',
+        c: 'Higher stress',
+        e: 'No difference',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Among 408 employees surveyed immediately after a simulated campaign, those who clicked reported significantly higher stress and significantly lower phishing self-efficacy than those who reported the email. Both groups nonetheless rated the campaign positive and effective. Stress and self-efficacy shape learning, so a campaign that raises one and lowers the other in the people who most need to learn is working against itself.'
+    },
+    {
+        setup: 'Reviewers already know to look for security. You tailor a checklist to the exact change under review.',
+        question: 'What did the tailored checklist add?',
+        a: 'A large gain',
+        b: 'A modest gain',
+        c: 'No significant gain',
+        e: 'A measurable loss',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In the 150-developer experiment, asking reviewers to focus on security raised detection roughly eightfold, and a checklist on top of that prompt produced no further significant improvement, even when tailored to the change and the vulnerabilities it contained. The experiment used one vulnerability type, so the null is about adding a checklist to attention, not about checklists in general.'
+    },
+    {
+        setup: 'Your lead cites Linus\'s Law: given enough eyeballs, all bugs are shallow. You check it against vulnerabilities.',
+        question: 'What did files with more reviewers show?',
+        a: 'Fewer vulnerabilities',
+        b: 'No relationship',
+        c: 'More vulnerabilities',
+        e: 'Faster fixes',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'Across 159,254 Chromium code reviews and 667 post-release vulnerabilities, files reviewed by more developers were counter-intuitively more likely to be vulnerable, even after accounting for file size. Files reviewed by developers with prior vulnerability-fixing experience were less so. Lack of security experience and lack of collaborator familiarity were the risk factors, not a shortage of eyes.'
+    },
+    {
+        setup: 'You propose requiring review on every pull request and are asked what the security evidence is.',
+        question: 'What kind of evidence supports it?',
+        a: 'Randomised trials',
+        b: 'Vendor case studies',
+        c: 'Large observational data',
+        e: 'None at all',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'The evidence that review coverage travels with fewer security bugs comes from 3,126 GitHub projects with 382,771 pull requests, analysed with regression models. It is large and observational, and the outcome is reported security bugs rather than confirmed vulnerabilities. That is a real basis for a policy and an honest description of it: association at scale, not a trial.'
+    },
+    {
+        setup: 'Your web application is scanned by a static tool only. A colleague proposes adding dynamic and interactive testing.',
+        question: 'What did combining them change?',
+        a: 'Nothing detectable changed',
+        b: 'Fewer false positives',
+        c: 'More flaw classes found',
+        e: 'Faster scanning only',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'A study of web applications against the OWASP Top Ten found that combining static, dynamic and interactive analysis detected more vulnerability classes than any one technique alone. More classes is the measured gain, not necessarily more true findings, and the study is one set of applications. The techniques see different things because they look at the program in different states.'
+    },
+    {
+        setup: 'A language model reviews your repository for vulnerabilities and reports far more findings than the scanner did.',
+        question: 'What else does it bring?',
+        a: 'Precise locations',
+        b: 'Fewer false positives',
+        c: 'More false positives',
+        e: 'Slower runs only',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'Against static analysers on repo-level benchmarks, 2024 and 2025 language models achieved markedly higher recall, finding more real vulnerabilities, while producing markedly more false positives and mislocating findings at line granularity. The recall is real and so is the noise. A later model generation can move both numbers, so the balance is dated to the models measured.'
+    },
+    {
+        setup: 'You audit 46 static analysis tools and count how many explain a warning well.',
+        question: 'How many gave poor warning messages?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'More than half',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'A systematic usability evaluation of 46 mainly non-proprietary static analysis tools found more than half offering poor warning messages. Developers name warning presentation as one of their two main barriers to using the tools at all, alongside false positives, so the audit and the interviews describe the same gap from two sides.'
+    },
+    {
+        setup: 'You plan a security programme and schedule prevention activities first, detection later.',
+        question: 'What order do organisations actually adopt?',
+        a: 'Prevention first',
+        b: 'Both together',
+        c: 'Detection first',
+        e: 'Neither reliably',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Security Culture'],
+        explanation: 'In the world\'s largest software security study, activities for detecting and responding to vulnerabilities were adopted earlier than activities for preventing them. The population is firms that chose to be assessed, and the order is one of adoption, not of value. Organisations reach for the practices that show them a problem before the ones that stop it arising.'
+    },
+    {
+        setup: 'You budget for threat modelling on the assumption most teams already do penetration testing and code review too.',
+        question: 'How does threat modelling adoption compare?',
+        a: 'Ahead of both',
+        b: 'Level with both',
+        c: 'Far behind both',
+        e: 'Unmeasured',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'In reported industry surveys, threat modelling is among the least adopted security practices, far behind penetration testing and code review. Adoption is self-reported, and a team that models threats informally would not count, which open-source interviews suggest is most of them. The formal practice is rare even where the informal habit is common.'
+    },
+    {
+        setup: 'Your scanner reports a cryptographic API misuse. A developer says these are almost always harmless.',
+        question: 'How many misuses were high severity?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'A critical study of 936 Java applications built a vulnerability model for cryptographic misuses and found nearly half of them high severity, including hard-coded credentials and potential man-in-the-middle exposure. It also found that about every fourth misuse of the most-flagged hashing class was an effective false positive in a non-security context. Half harmless and half severe is not almost always harmless.'
+    },
+    {
+        setup: 'The same repository security practices are rolled out to a large busy project and a tiny dormant one.',
+        question: 'Which gains more from them?',
+        a: 'The tiny one',
+        b: 'Both equally',
+        c: 'The large one',
+        e: 'Neither gains',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones. Maturity was measured by age, activity and downloads. The uncomfortable corollary is that the projects least able to absorb the overhead also see the least return on it.'
+    },
+    {
+        setup: 'An organisation scores highly on every secure coding practice you can measure.',
+        question: 'What does that say about its culture?',
+        a: 'Strong as well',
+        b: 'Probably strong',
+        c: 'Not reliably anything',
+        e: 'Certainly weak',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Measuring secure coding practice and secure coding culture in two organisations found the two do not reliably correlate: an organisation with strong practice can still have weak culture. The instruments differ, so the finding is about the gap and not its size. The practice score is a finger pointing at the moon, and the culture is the moon.'
+    },
+    {
+        setup: 'You can mandate secure coding through policy or invest in developers who care about security.',
+        question: 'Which produced better outcomes?',
+        a: 'External mandates',
+        b: 'Both equally',
+        c: 'Internal motivation',
+        e: 'Neither measurably',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Interview and survey work on software security in practice found that developers who are internally motivated toward security produce better security outcomes than those responding to external mandates. Outcomes are self-reported quality of practice, so the finding is about the developers\' own account. The mandate buys compliance with the mandate. Motivation buys the behaviour the mandate was written to produce.'
+    },
 ];
 exports.default = penetrationTesterQuestions;

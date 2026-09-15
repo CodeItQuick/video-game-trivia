@@ -63,8 +63,8 @@ describe('the floor under each security category', () => {
     // Ratcheted by each step of E23 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-283 filed it at 6, which was
     // the whole of Passwords & Authentication after the retag, and QUIZ-290
-    // raised it to 18 with round 1.
-    const QUESTIONS_PER_CATEGORY = 18;
+    // raised it to 18 with round 1, and QUIZ-292 to 30 with round 2.
+    const QUESTIONS_PER_CATEGORY = 30;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -14665,8 +14665,16 @@ QUIZ-162.
 ---
 
 ### QUIZ-292 · Grow the security bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-290
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 30, zero empty cells, tier spread 1.00x. Every line holds 30 or 31. The
+append refused two stems already in system design and agile, reworded before
+the apply. Ten answers flagged for length on the first draft, levelled from
+index 29 up without touching a key. Friction 0 of 46 per file. Entry diff
+**72 added, 0 changed, 0 removed**. 184 questions over 106 claims, none at the
+ceiling. Domain 413 and server 319 passing.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -15003,7 +15011,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | No        |
+| QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | No        |
