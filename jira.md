@@ -14644,8 +14644,14 @@ QUIZ-291 can run. QUIZ-276 is the template.
 ---
 
 ### QUIZ-291 · Offer the six security topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-290
+
+**Shipped:** 2026-09-15. `security-quiz.definition.ts` gains `topicsPickable:
+true` and `UNDER_CONVERSION` is empty again, its resting state. `bank-grid.mjs`
+shows every category at 18 or more and no empty cell. Server 319 and frontend
+795 passing. No component work: the picker has been one component since
+QUIZ-162.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14996,7 +15002,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | No        |
+| QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | No        |

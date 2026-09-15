@@ -217,10 +217,9 @@ describe('the banks that offer a topic picker', () => {
      * `system-design` was listed between QUIZ-178 and QUIZ-187, and
      * `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
      * their epic made the picker honest, and `agile` between QUIZ-249 and
-     * QUIZ-260 for the same reason. `security` is listed from QUIZ-282 until
-     * round 1 of E23.
+     * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291.
      */
-    const UNDER_CONVERSION = ['security'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

@@ -16,4 +16,5 @@ export const securityQuizDefinition: QuizDefinition = {
   answerCount: 4,
   gameOverComponent: SecurityGameOver,
   statisticsComponent: SecurityStatistics,
+  topicsPickable: true,
 };
