@@ -9,6 +9,8 @@ const require = createRequire(import.meta.url);
 /**
  * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
  * player with no memory meets the same questions on their second visit.
+ * The bank is `frontend`, which still holds 40. It was `security` until
+ * QUIZ-290 took that bank to 112 on 2026-09-15.
  *
  * The player is a GUID and nothing else. These tests use a fresh one per case,
  * because the in-memory store lives for the whole process.
@@ -50,8 +52,8 @@ async function sit(playerId, questionerType, count) {
 
 describe('a player who comes back', () => {
     it('is not asked a question they have already answered', async () => {
-        const first = await sit(player, 'security', 10);
-        const second = await sit(player, 'security', 10);
+        const first = await sit(player, 'frontend', 10);
+        const second = await sit(player, 'frontend', 10);
 
         const repeated = second.asked.filter(stem => first.asked.includes(stem));
         expect(repeated).toEqual([]);
@@ -62,7 +64,7 @@ describe('a player who comes back', () => {
     // every question, stall below the threshold, and be left with a button that
     // will not start.
     it('is given the bank again once it runs out, and told so', async () => {
-        const recycled = await sitUntilRecycled(player, 'security');
+        const recycled = await sitUntilRecycled(player, 'frontend');
 
         expect(recycled.gameInstanceMade).toBe(true);
         expect(recycled.recycled).toBe(true);
@@ -70,27 +72,27 @@ describe('a player who comes back', () => {
     });
 
     it('gets more than the two sittings the ticket set out to fix', async () => {
-        const { sittings } = await sitUntilRecycledCounting(player, 'security');
+        const { sittings } = await sitUntilRecycledCounting(player, 'frontend');
 
         expect(sittings).toBeGreaterThan(2);
     });
 
     it('meets the whole bank again after a recycle, not a remnant of it', async () => {
-        const recycled = await sitUntilRecycled(player, 'security');
+        const recycled = await sitUntilRecycled(player, 'frontend');
 
         expect(recycled.questionsRemaining).toBe(40);
     });
 
     it('reports how much of the bank is left', async () => {
-        const first = await sit(player, 'security', 10);
+        const first = await sit(player, 'frontend', 10);
         expect(first.questionsRemaining).toBe(40);
 
-        const second = await sit(player, 'security', 0);
+        const second = await sit(player, 'frontend', 0);
         expect(second.questionsRemaining).toBe(30);
     });
 
     it("keeps one quiz's history out of another's", async () => {
-        await sit(player, 'security', 10);
+        await sit(player, 'frontend', 10);
 
         const other = await sit(player, 'dsa', 0);
 
@@ -98,9 +100,9 @@ describe('a player who comes back', () => {
     });
 
     it("keeps one player's history out of another's", async () => {
-        await sit(player, 'security', 10);
+        await sit(player, 'frontend', 10);
 
-        const stranger = await sit(`${player}-stranger`, 'security', 0);
+        const stranger = await sit(`${player}-stranger`, 'frontend', 0);
 
         expect(stranger.questionsRemaining).toBe(40);
     });
@@ -132,7 +134,7 @@ describe('a player without a GUID', () => {
     it('starts a quiz with the whole bank, and is remembered by nobody', async () => {
         const app = handler.fastify;
 
-        const start = await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
+        const start = await app.inject({ method: 'GET', url: '/api/?questioner_type=frontend' });
 
         const body = JSON.parse(start.body);
         expect(body.gameInstanceMade).toBe(true);
@@ -140,8 +142,8 @@ describe('a player without a GUID', () => {
     });
 
     it('starts fresh again on the next visit', async () => {
-        const first = await sit(null, 'security', 10);
-        const second = await sit(null, 'security', 0);
+        const first = await sit(null, 'frontend', 10);
+        const second = await sit(null, 'frontend', 0);
 
         expect(first.questionsRemaining).toBe(40);
         expect(second.questionsRemaining).toBe(40);
@@ -173,7 +175,7 @@ async function masteryMap(sessionId) {
 
 describe('the per-tag mastery map', () => {
     it('names every tag of the bank, not only the tags of this sitting', async () => {
-        const sitting = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'frontend', 1);
 
         const map = await masteryMap(sitting.sessionId);
 
@@ -182,7 +184,7 @@ describe('the per-tag mastery map', () => {
     });
 
     it('reads a tag the player has never met as a gap rather than a zero score', async () => {
-        const sitting = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'frontend', 1);
 
         const gap = (await masteryMap(sitting.sessionId)).find(tag => tag.untouched);
 
@@ -191,8 +193,8 @@ describe('the per-tag mastery map', () => {
     });
 
     it('counts a tag as covered once the player has been asked one of its questions', async () => {
-        await sit(player, 'security', 10);
-        const second = await sit(player, 'security', 1);
+        await sit(player, 'frontend', 10);
+        const second = await sit(player, 'frontend', 1);
 
         const covered = (await masteryMap(second.sessionId)).filter(tag => !tag.untouched);
 
@@ -200,8 +202,8 @@ describe('the per-tag mastery map', () => {
     });
 
     it('sorts the gaps first, so the least covered tag is the one a player reads', async () => {
-        await sit(player, 'security', 10);
-        const second = await sit(player, 'security', 1);
+        await sit(player, 'frontend', 10);
+        const second = await sit(player, 'frontend', 1);
 
         const map = await masteryMap(second.sessionId);
         const covered = map.map(tag => tag.covered / tag.questions);
@@ -234,25 +236,25 @@ describe('a player who reached a tier', () => {
     // QUIZ-153. A branch sitting samples the whole bank, so the first question
     // comes from whichever tier the draw picked rather than always from easy.
     const EVERY_LABEL = ['easy', 'medium', 'hard', 'extreme']
-        .map(tier => labelFor('security', tier));
+        .map(tier => labelFor('frontend', tier));
 
     it('starts a branch sitting at whichever tier the draw picked', async () => {
-        const first = await sit(player, 'security', 1);
+        const first = await sit(player, 'frontend', 1);
 
         expect(EVERY_LABEL).toContain(first.categories[0]);
     });
 
     it('meets more than one tier inside a single branch sitting', async () => {
-        const sitting = await sit(player, 'security', 10);
+        const sitting = await sit(player, 'frontend', 10);
 
         expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it('has the tier they reached remembered', async () => {
-        await sit(player, 'security', 10);
+        await sit(player, 'frontend', 10);
 
         expect(['easy', 'medium', 'hard', 'extreme'])
-            .toContain(await tierStore.tierFor(player, 'security'));
+            .toContain(await tierStore.tierFor(player, 'frontend'));
     });
 
     // QUIZ-153. Resuming belongs to the role test, which still climbs. A branch
@@ -261,23 +263,23 @@ describe('a player who reached a tier', () => {
     // recorded, which the case above covers, and QUIZ-154 tracks the role test
     // being unable to read its own back.
     it('does not resume a branch sitting at the stored tier', async () => {
-        await tierStore.record(player, 'security', 'hard');
+        await tierStore.record(player, 'frontend', 'hard');
 
-        const sitting = await sit(player, 'security', 10);
+        const sitting = await sit(player, 'frontend', 10);
 
         expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it("keeps one quiz's tier out of another's", async () => {
-        await sit(player, 'security', 10);
+        await sit(player, 'frontend', 10);
 
         expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
     });
 
     it('is a stranger again without a GUID, with the whole bank to draw from', async () => {
-        await sit(player, 'security', 10);
+        await sit(player, 'frontend', 10);
 
-        const stranger = await sit(null, 'security', 1);
+        const stranger = await sit(null, 'frontend', 1);
 
         expect(EVERY_LABEL).toContain(stranger.categories[0]);
         expect(stranger.questionsRemaining).toBe(40);

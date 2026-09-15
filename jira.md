@@ -2971,6 +2971,23 @@ count.
 
 ---
 
+---
+
+### QUIZ-296 · `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma
+**Type:** Tech Debt | **Priority:** P2
+
+**Discovered by:** QUIZ-290 on 2026-09-15. All four security tier files ended
+their tenth question with `}` and no comma, the append wrote `{` straight
+after it, and `vitest` failed to transform the file. The fix was one comma a
+file by hand. The script should add the comma when the closing `};` is
+preceded by a bare `}`, or refuse the batch and say so.
+
+**Acceptance Criteria:**
+- Appending to a file whose last question has no trailing comma produces a
+  file that parses
+- `round-scripts.test.mjs` covers both endings
+
+
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
@@ -14571,8 +14588,42 @@ uncovered list and the displaced CSP question in `## Open gaps`.
 ---
 
 ### QUIZ-290 · Grow the security bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-283, QUIZ-289
+
+**Shipped:** 2026-09-15. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 18. Domain 413 and server 319 passing. `returning-player.test.js`
+now uses `frontend` as its 40-question bank, since it hard-coded `security` at
+40.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | security_analyst | penetration_tester | security_engineer | ciso | total |
+|---|---|---|---|---|---|
+| Passwords & Authentication | 8 | 3 | 3 | 4 | 18 |
+| Awareness Training & Behaviour | 5 | 3 | 3 | 7 | 18 |
+| Secure Code Review | 3 | 6 | 6 | 4 | 19 |
+| Automated Vulnerability Detection | 4 | 8 | 4 | 3 | 19 |
+| Secure Design & Lifecycle | 3 | 5 | 7 | 4 | 19 |
+| Practice Adoption & Governance | 5 | 3 | 5 | 6 | 19 |
+
+**Zero empty cells of 24, floor 18, tier spread 1.00x.** Every line is past ten,
+so QUIZ-291 can run. 112 questions key 101 distinct claims and `claim-usage.mjs`
+reports zero at the ceiling in every line. Twenty-six questions carry a folklore
+distractor.
+
+**The scripts ran the round.** The append refused nothing. Twelve answers were
+flagged for length on the first draft, all keys of three words against two-word
+distractors, and the levelling script rewrote 36 wrong answers from index 11 up
+without touching a key. Friction 0 of 112 per tier file. The entry-level
+comparison against `HEAD` reads **72 added, 40 changed, 0 removed**, and every
+one of the 40 is a `boundary` field going from empty to the L3 text, because the
+generated file had not been regenerated since QUIZ-285. No stem moved.
+
+**Found and filed, not fixed:** `append-questions.mjs` writes no comma after the
+last existing question, so a tier file whose tenth question ends without one
+fails to parse after the append. All four security files did. QUIZ-296.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14944,9 +14995,10 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | Yes       |
-| QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | No        |
+| QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | No        |
 | QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | No        |
+| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma | E2 Tech Debt | P2 | No        |

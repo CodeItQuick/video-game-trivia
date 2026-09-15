@@ -62,8 +62,9 @@ describe('the security bank', () => {
 describe('the floor under each security category', () => {
     // Ratcheted by each step of E23 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-283 filed it at 6, which was
-    // the whole of Passwords & Authentication after the retag.
-    const QUESTIONS_PER_CATEGORY = 6;
+    // the whole of Passwords & Authentication after the retag, and QUIZ-290
+    // raised it to 18 with round 1.
+    const QUESTIONS_PER_CATEGORY = 18;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -76,9 +77,24 @@ describe('the floor under each security category', () => {
         expect(short).toEqual([]);
     });
 
-    // The no-empty-cell guard is deliberately absent: eight of 24 cells are
-    // empty after the retag, and QUIZ-290 adds it in the same diff as the
-    // questions that make it pass.
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-283 deliberately left this out and QUIZ-290 adds it here, in the
+        // same diff as the questions that make it pass. Eight of 24 cells were
+        // empty after the retag.
+        const missing = SECURITY_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
+    });
 });
 
 describe('the balance between the four security tiers', () => {

@@ -140,6 +140,204 @@ const cisoQuestions = [
             'were mature, actively maintained, larger, widely used and carrying many contributors than in small or dormant ' +
             'ones. Practice effectiveness is moderated by the context it lands in, so a uniform mandate buys unequal value. ' +
             'The corollary is uncomfortable: the projects least able to absorb the overhead also gain least from it.'
-    }
+    },
+    {
+        setup: 'You review 623 papers on multi-factor authentication before choosing a rollout strategy.',
+        question: 'How many evaluated real users?',
+        a: 'Nearly all papers',
+        b: 'Half the papers',
+        c: 'Under a tenth',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'A systematic review of 623 recent papers found the majority proposing new multi-factor tools and only 9.1 percent performing any user evaluation. Across the 57 user-focused studies, researchers found lower adoption inevitable and avoidance pervasive where use was mandatory, with recruitment skewed toward particular demographics. The field builds mechanisms far faster than it measures whether people will use them.'
+    },
+    {
+        setup: 'Your prompts urging staff to enable a second factor are ignored. You test new messaging at scale.',
+        question: 'What raised adoption most?',
+        a: 'Longer explanations',
+        b: 'Stronger warnings',
+        c: 'Motivation-aware messaging',
+        e: 'Cash incentives',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'A series of controlled in-the-wild experiments on one social network, averaging over 600,000 participants each, tested messaging that addressed users\' motivations, mental models and concerns about two-factor authentication alongside design patterns effective in other fields. Both improved adoption, and the study distilled them into best-practice patterns for encouraging protective behaviour. The effect sizes are per experiment and per platform.'
+    },
+    {
+        setup: 'You are writing a company password standard and must choose between length and character-class rules.',
+        question: 'Which policy produced stronger passwords?',
+        a: 'Complexity rules',
+        b: 'Both equally',
+        c: 'Length requirements',
+        e: 'Neither measurably',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Lab and online studies of policy variants, with length minimums of 12 to 16 characters, found that policies emphasising length produced passwords that were both stronger and more usable than policies demanding character-class complexity. Complexity rules push users toward predictable substitutions and patterns. The belief that symbols and digits make the stronger password is the folklore the standard has to write against.'
+    },
+    {
+        setup: 'Your training vendor offers four message framings for post-click training pages.',
+        question: 'What effect did framing have?',
+        a: 'A large effect',
+        b: 'A moderate effect',
+        c: 'No significant effect',
+        e: 'A negative effect',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A large-scale experiment tracked workers through a series of spear-phishing emails under four training conditions, each framing its message differently. Framing had no significant effect on the likelihood of clicking a later email, and many participants clicked every link or none regardless of training. The study could not evaluate the framing at all in the end, because employees did not read the training material.'
+    },
+    {
+        setup: 'You schedule awareness training right before each simulation, expecting timing to matter.',
+        question: 'What changed click rates most?',
+        a: 'Training timing',
+        b: 'Time of day',
+        c: 'Personalised phrasing',
+        e: 'Email length',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a controlled experiment across about 5,000 employees of a financial institution, employees were more likely to engage with simulation emails that used personalised phrasing, and click-through rates varied between business units. The timing of training before the simulated email did not significantly affect the rate. The lure moved the number and the schedule did not.'
+    },
+    {
+        setup: 'The board asks what awareness training reliably changes, given the weak effect on behaviour.',
+        question: 'What does it reliably improve?',
+        a: 'Behaviour and habits',
+        b: 'Nothing at all',
+        c: 'Knowledge and attitudes',
+        e: 'Reported incident counts',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A meta-analysis of end-user cybersecurity training found a large positive effect on knowledge and attitudes, measured shortly after training. The effect on actual behaviour was much weaker and not statistically distinguishable from zero. Training does something real and measurable. It is the thing the board usually wants, a change in what people do, that the evidence does not deliver.'
+    },
+    {
+        setup: 'Your board doubts that ordinary code review can raise security concerns beyond a few flaw types.',
+        question: 'How many weakness categories did reviewers raise?',
+        a: 'Ten',
+        b: 'Twenty',
+        c: 'Thirty-five',
+        e: 'Forty',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'Across 135,560 review comments in OpenSSL and PHP, reviewers raised security concerns in 35 of 40 coding weakness categories, so review reaches most kinds of weakness and is a viable security control. Some weaknesses tied to past vulnerabilities, such as memory and resource errors, were discussed less often than expected. Breadth of reach is this finding; how often security comes up at all is a separate and lower number.'
+    },
+    {
+        setup: 'You must find 95 percent of a browser\'s vulnerabilities and have a learning tool to direct inspection.',
+        question: 'How much code needs inspecting?',
+        a: 'About two percent',
+        b: 'About five percent',
+        c: 'About twenty percent',
+        e: 'About sixty percent',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'On Mozilla Firefox vulnerability data, an incremental learner that suggests which file to inspect next found 80, 90, 95 and 99 percent of vulnerabilities after inspecting 10, 16, 20 and 34 percent of files. Twenty percent of 28,750 files is still 5,750 files of human inspection. The tool makes the cost of protection visible rather than small.'
+    },
+    {
+        setup: 'You staff reviews with developers who have fixed vulnerabilities before, at a cost.',
+        question: 'What did such reviewers predict?',
+        a: 'Slower reviews only',
+        b: 'No difference',
+        c: 'Fewer vulnerable files',
+        e: 'More disputes',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In Chromium, files reviewed by more developers were counter-intuitively more likely to be vulnerable even after accounting for size, so adding eyes did not make vulnerabilities shallow. Files reviewed by developers with experience on prior vulnerability-fixing reviews were less likely to be vulnerable. Security experience in the reviewer, not the number of reviewers, is what the data rewards.'
+    },
+    {
+        setup: 'You judge AI-generated code secure whenever two standard scanners report no findings.',
+        question: 'How often did scanner verdicts match experts?',
+        a: 'Nearly always',
+        b: 'About nine in ten',
+        c: 'About two in three',
+        e: 'About one in three',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'Against a human-validated ground truth over 1,080 LLM-generated samples, 61 percent were genuinely secure, and the two scanners classified 60 and 80 percent as secure, which looks like agreement. Per sample, only 65 percent of one tool\'s and 61 percent of the other\'s verdicts matched the truth. Aggregate rates hid the disagreement, and a clean scan is not a security verdict.'
+    },
+    {
+        setup: 'A vendor\'s scanner scores near-perfect on a synthetic benchmark. You ask about real code.',
+        question: 'How did real-code detection compare?',
+        a: 'Matched the benchmark',
+        b: 'Slightly lower',
+        c: 'Missed most flaws',
+        e: 'Exceeded it',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Static application security testing tools perform well on synthetic benchmarks and miss the large majority of vulnerabilities in real-world C and Java code carrying known CVEs. The miss rate depends on the vulnerability class. A benchmark score measures the tool against the benchmark\'s authors, and real codebases were not written to be found.'
+    },
+    {
+        setup: 'You budget triage time for a scanner rollout at one minute per alarm.',
+        question: 'What dominates industrial scanner output?',
+        a: 'True positives',
+        b: 'Duplicate alarms',
+        c: 'False positives',
+        e: 'Style warnings',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'In industrial settings, mostly C and Java, false positives dominate static analysis output and each alarm carries a measurable manual inspection cost. Triage effort therefore scales with the alarms the tool raises, not with the flaws the code holds, and a rollout budgeted on the assumption that most alarms are real will run out of analyst time long before it runs out of alarms.'
+    },
+    {
+        setup: 'App developers appear to prioritise security. You ask about the reasoning behind each activity.',
+        question: 'Which activity had a security rationale?',
+        a: 'Recruiting testers',
+        b: 'Environment setup',
+        c: 'Coding only',
+        e: 'Choosing licences',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'In a task-based study with 44 app developers and a survey of 274, participants seemed to prioritise security across several activities, but only in the coding task was that behaviour underpinned by a security rationale. Developers treated writing code and choosing an SDK as the only security-relevant activities and disregarded the rest. Behaviour that looks secure can be an illusion until the reasoning behind it is opened.'
+    },
+    {
+        setup: 'Engineers using AI assistants were observed on security-relevant coding tasks.',
+        question: 'Where did their security thinking move?',
+        a: 'Into the prompt',
+        b: 'Into the design',
+        c: 'Into reviewing output',
+        e: 'Nowhere new',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'Interviews and observation of fifteen professional engineers found that AI assistants reorganise rather than remove security thinking, shifting it from writing code to reviewing generated code. No observed participant specified a security requirement in an initial prompt, even when they held the relevant knowledge. This is a small 2026 study with few citations, so key the direction and not the count.'
+    },
+    {
+        setup: 'A slide claims a flaw fixed after release costs a hundred times a design-time fix.',
+        question: 'What does the evidence base actually hold?',
+        a: 'A measured hundredfold',
+        b: 'A measured tenfold',
+        c: 'Practitioner ratings only',
+        e: 'No early advantage',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'A practitioner survey found security activities performed early, in requirements and design, rated as the most impactful, which is a perception rather than a measured cost. A search aimed directly at the cost of fixing early against late returned simulations, formulas and position papers and no measurement, so the fixed multiplier is folklore. Early is favoured by practitioners. The hundredfold figure is not a finding.'
+    },
+    {
+        setup: 'Your organisation adopts a bundle of measurable repository security practices across its npm packages.',
+        question: 'What changed most measurably?',
+        a: 'Vulnerability count only',
+        b: 'Nothing measurable',
+        c: 'Faster remediation',
+        e: 'Download growth',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, adopting a bundle of automatically measurable repository security practices was associated with fewer open vulnerabilities and substantially faster remediation and dependency-update times. The remediation and update effects are the strong part of the result. Vulnerability count alone is a weak and confounded measure, as the same research group\'s earlier low-fit models showed.'
+    },
+    {
+        setup: 'After a public breach the board expects code security to improve for good.',
+        question: 'What happened in almost half of cases?',
+        a: 'A lasting improvement',
+        b: 'A gradual improvement',
+        c: 'No lasting change',
+        e: 'An immediate regression',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'A survey of 863 developers investigating the effects of code breaches found that in almost half of cases code security did not increase afterwards, or increased only for a short time. Developer secure-coding sentiment and practice correlated weakly with measures of security culture and not at all with organisational size. A breach is an event, and culture is what decides whether it changes anything.'
+    },
+    {
+        setup: 'Leadership blames individual developers for insecure code and plans stricter individual accountability.',
+        question: 'What obstacles do developers name?',
+        a: 'Their own apathy',
+        b: 'Lack of skill',
+        c: 'Organisational support',
+        e: 'Tool cost',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'A survey of 123 employed North American developers found them self-motivated toward software security, with the majority not dismissing it. The real issues frequently stemmed from a lack of organisational or process support for handling security throughout development tasks. Holding individuals accountable for a gap the organisation created is the intervention this evidence argues against.'
+    },
 ];
 exports.default = cisoQuestions;

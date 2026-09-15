@@ -816,7 +816,7 @@ exports.citationsByStem = {
             "claimId": "security-19",
             "claim": "Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Same meta-analysis; behaviour measured mostly by phishing-click proxies, so the null is about that measure",
             "role": "key",
             "sources": [
                 {
@@ -860,6 +860,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
                     "authors": "M. Beller et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How did clicks move with lure difficulty?": [
+        {
+            "area": "security",
+            "claimId": "security-95",
+            "claim": "Lure difficulty on the NIST Phish Scale predicts click rates, from about 7 percent for easy lures to 15 percent for hard ones",
+            "grade": "moderate",
+            "boundary": "12,511 employees at one firm",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale",
+                    "url": "https://consensus.app/papers/details/0fd92eb8e6bb57ec92abf710ea55a7d1/?utm_source=claude_desktop",
+                    "authors": "Andrew T. Rozema et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did compromise risk change with MFA?": [
+        {
+            "area": "security",
+            "claimId": "security-109",
+            "claim": "Accounts with multi-factor authentication enabled were compromised in well under one in ten thousand cases, MFA cut the risk of compromise by about 99 percent even where credentials had leaked, and an authenticator app outperformed SMS codes while both far outperformed no second factor",
+            "grade": "moderate",
+            "boundary": "A commercial identity provider's own population of accounts showing suspicious activity, reported by its staff in a preprint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "How effective is multifactor authentication at deterring cyberattacks?",
+                    "url": "https://consensus.app/papers/details/e3ba97203a0c5807bb9a8c860429edf0/?utm_source=claude_desktop",
+                    "authors": "Lucas Augusto Meyer et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -985,13 +1023,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did maintainers mostly respond?": [
+        {
+            "area": "security",
+            "claimId": "security-134",
+            "claim": "No cryptographic-misuse detector was universally better than the others on three benchmarks, and developers rejected 30 of the 39 vulnerability reports they answered over doubts about tool capability, fix correctness and exploitability",
+            "grade": "moderate",
+            "boundary": "Six tools, three benchmarks and 200 Apache projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Automatic Detection of Java Cryptographic API Misuses: Are We There Yet?",
+                    "url": "https://consensus.app/papers/details/9ac5eaa0e66158488f83e5978502121e/?utm_source=claude_desktop",
+                    "authors": "Y. Zhang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How did measured reuse respond?": [
         {
             "area": "security",
             "claimId": "security-31",
             "claim": "Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "A 154-participant in-situ study; password manager users were few, so the null on manager use is weak",
             "role": "key",
             "sources": [
                 {
@@ -1002,6 +1059,34 @@ exports.citationsByStem = {
                     "year": 2017
                 }
             ]
+        }
+    ],
+    "How did payouts relate to valid reports?": [
+        {
+            "area": "security",
+            "claimId": "security-79",
+            "claim": "Researchers' supply of bounty reports is nearly inelastic to reward size, a company's revenue and brand do not significantly change its count of valid reports, and programmes receive fewer valid reports as they age",
+            "grade": "moderate",
+            "boundary": "Proprietary HackerOne data with instrumental variables",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Hacking for good: Leveraging HackerOne data to develop an economic model of Bug Bounties",
+                    "url": "https://consensus.app/papers/details/6d7282bb1d3b5c5b86d7004a7451a73e/?utm_source=claude_desktop",
+                    "authors": "K. Sridhar et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-80",
+            "claim": "Raising the bounty is what brings in more valid vulnerability reports",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How did performance differ?": [
@@ -1026,6 +1111,67 @@ exports.citationsByStem = {
             "area": "system_design",
             "claimId": "system_design-73",
             "claim": "The style of a scaling policy, centralised against decentralised, is what decides the performance it delivers",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How did Python projects compare?": [
+        {
+            "area": "security",
+            "claimId": "security-125",
+            "claim": "About 52 percent of 895 popular Python projects misuse a cryptographic API, well below the rates measured in Java and C, and the design of the Python libraries is credited for the difference",
+            "grade": "moderate",
+            "boundary": "Static analysis of GitHub projects in 2021",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Python Crypto Misuses in the Wild",
+                    "url": "https://consensus.app/papers/details/99e244615b8b5125bd81f786a615eb73/?utm_source=claude_desktop",
+                    "authors": "A. Wickert et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did real-code detection compare?": [
+        {
+            "area": "security",
+            "claimId": "security-34",
+            "claim": "Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code",
+            "grade": "strong",
+            "boundary": "C and Java benchmarks against real CVE-bearing code; the miss rate depends on the vulnerability class",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "An empirical study on the effectiveness of static C code analyzers for vulnerability detection",
+                    "url": "https://consensus.app/papers/details/d949a357f8f35adfb99fdd50dcdf98b0/?utm_source=claude_desktop",
+                    "authors": "Stephan Lipp et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java",
+                    "url": "https://consensus.app/papers/details/ee7e48980c0853f4beaf9666d93b4fef/?utm_source=claude_desktop",
+                    "authors": "Kaixuan Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "On the capability of static code analysis to detect security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
+                    "authors": "K. Goseva-Popstojanova et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
             "grade": "folklore",
             "boundary": "",
             "role": "distractor",
@@ -1075,6 +1221,34 @@ exports.citationsByStem = {
                     "year": 2020
                 }
             ]
+        }
+    ],
+    "How did that label change acceptance?": [
+        {
+            "area": "security",
+            "claimId": "security-131",
+            "claim": "Reviewers reject wrong candidate security patches more easily than they recognise correct ones, and adopt a patch more often when told it came from a security-specialised tool, whether or not it is correct",
+            "grade": "moderate",
+            "boundary": "72 master's students and a limited set of repair tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "On the acceptance by code reviewers of candidate security patches suggested by Automated Program Repair tools",
+                    "url": "https://consensus.app/papers/details/dcb7d628a4fb5b84899de318de4fecf4/?utm_source=claude_desktop",
+                    "authors": "Aurora Papotti et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-132",
+            "claim": "A security patch proposed by a security-specialised tool deserves more trust than one from a generic tool",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How did the measured gain change with database size?": [
@@ -1147,7 +1321,7 @@ exports.citationsByStem = {
             "claimId": "security-02",
             "claim": "The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same survey; a gap between use and perceived impact, not a measured effect",
             "role": "key",
             "sources": [
                 {
@@ -1201,6 +1375,53 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f9313458860354a2b0d367465e23fc81/?utm_source=claude_desktop",
                     "authors": "Shengfeng Wu et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "How did users rate the methods?": [
+        {
+            "area": "security",
+            "claimId": "security-113",
+            "claim": "Users rated five common two-factor methods highly usable over two weeks of daily logins and found setup mostly easy, with a hardware token and a one-time-password app the exceptions",
+            "grade": "moderate",
+            "boundary": "72 participants on a simulated banking site plus a 30-participant setup study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "A Usability Study of Five Two-Factor Authentication Methods",
+                    "url": "https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop",
+                    "authors": "Ken Reese et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-114",
+            "claim": "People who try two-factor authentication find it too cumbersome for daily use",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How do almost all of them do it?": [
+        {
+            "area": "security",
+            "claimId": "security-127",
+            "claim": "Almost all open-source developers model threats ad hoc, and structured threat modelling methods are seen as costly with limited benefit for volunteer, decentralised projects",
+            "grade": "moderate",
+            "boundary": "25 interviews with open-source developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "\"Threat modeling is very formal, it's very technical, and also very hard to do correctly\": Investigating Threat Modeling Practices in Open-Source Software Projects",
+                    "url": "https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop",
+                    "authors": "Harjot Kaur et al.",
+                    "year": null
                 }
             ]
         }
@@ -1279,6 +1500,41 @@ exports.citationsByStem = {
                     "year": 2024
                 }
             ]
+        }
+    ],
+    "How do external and internal findings compare?": [
+        {
+            "area": "security",
+            "claimId": "security-77",
+            "claim": "Vulnerabilities found by external bug hunters differ significantly from those found by internal teams and from those exploited by attackers, so a bounty complements internal effort rather than replacing it",
+            "grade": "moderate",
+            "boundary": "Chromium and Firefox reward programmes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "The Benefits of Vulnerability Discovery and Bug Bounty Programs: Case Studies of Chromium and Firefox",
+                    "url": "https://consensus.app/papers/details/8d385b0776e95f51bbe93b52b93561f0/?utm_source=claude_desktop",
+                    "authors": "Soodeh Atefi et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 73,
+                    "title": "On the Benefits of Bug Bounty Programs: A Study of Chromium Vulnerabilities",
+                    "url": "https://consensus.app/papers/details/33ef3868136a5e5090e4ceb610cd2045/?utm_source=claude_desktop",
+                    "authors": "Amutheezan Sivagnanam et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-81",
+            "claim": "A bug bounty programme can replace an internal security team",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How do gates and sprints interact?": [
@@ -1428,6 +1684,34 @@ exports.citationsByStem = {
             "claim": "An application-level uniqueness or presence check is as safe as a database constraint",
             "grade": "folklore",
             "boundary": "The practice [20] measures as 37 times more common than transactions; a measured share of those checks corrupts data under concurrent writes",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How do SMS codes compare with an app?": [
+        {
+            "area": "security",
+            "claimId": "security-109",
+            "claim": "Accounts with multi-factor authentication enabled were compromised in well under one in ten thousand cases, MFA cut the risk of compromise by about 99 percent even where credentials had leaked, and an authenticator app outperformed SMS codes while both far outperformed no second factor",
+            "grade": "moderate",
+            "boundary": "A commercial identity provider's own population of accounts showing suspicious activity, reported by its staff in a preprint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "How effective is multifactor authentication at deterring cyberattacks?",
+                    "url": "https://consensus.app/papers/details/e3ba97203a0c5807bb9a8c860429edf0/?utm_source=claude_desktop",
+                    "authors": "Lucas Augusto Meyer et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-110",
+            "claim": "SMS one-time codes protect an account about as well as an authenticator app does",
+            "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -2309,6 +2593,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How large was that core?": [
+        {
+            "area": "security",
+            "claimId": "security-97",
+            "claim": "About two thirds of users never fall for a credential phish across twelve weeks of simulations, so training aimed at individuals outperforms training aimed at groups",
+            "grade": "moderate",
+            "boundary": "31,000 participants and 144 simulated attacks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Avoiding the Hook: Influential Factors of Phishing Awareness Training on Click-Rates and a Data-Driven Approach to Predict Email Difficulty Perception",
+                    "url": "https://consensus.app/papers/details/56c2992696f4503c9b8b3385e8ca3726/?utm_source=claude_desktop",
+                    "authors": "Thomas Sutter et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How large was the gap?": [
         {
             "area": "system_design",
@@ -2449,6 +2752,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How long do such fixes typically take?": [
+        {
+            "area": "security",
+            "claimId": "security-102",
+            "claim": "Between 27 and 50 percent of alerts from a commercial analyser were actionable across five long-running projects, the fixes were two to seven lines, and developers still took a median of 96 days to fix them",
+            "grade": "moderate",
+            "boundary": "Linux, Firefox, Samba, Kodi and Ovirt-engine after five or more years of Coverity use",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "How Do Developers Act on Static Analysis Alerts? An Empirical Study of Coverity Usage",
+                    "url": "https://consensus.app/papers/details/618f61c98d3756238f33bcee5c19a486/?utm_source=claude_desktop",
+                    "authors": "Nasif Imtiaz et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-103",
+            "claim": "An actionable static analysis alert gets fixed promptly once it is raised",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How long do those typically survive?": [
         {
             "area": "devops",
@@ -2493,7 +2824,7 @@ exports.citationsByStem = {
             "claimId": "security-37",
             "claim": "False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Industrial settings, mostly C and Java; per-alarm cost measured as inspection time",
             "role": "key",
             "sources": [
                 {
@@ -2530,6 +2861,34 @@ exports.citationsByStem = {
                     "year": 2026
                 }
             ]
+        }
+    ],
+    "How many accepted it anyway?": [
+        {
+            "area": "security",
+            "claimId": "security-68",
+            "claim": "Developers show high trust in AI-generated code, and 32 percent of those warned that an AI suggestion was insecure still accepted a weak password-hashing implementation and called it secure",
+            "grade": "moderate",
+            "boundary": "76 freelance developers, one password-storage task, a 2025 assistant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Exploring the Impact of Intervention Methods on Developers’ Security Behavior in a Manipulated ChatGPT Study",
+                    "url": "https://consensus.app/papers/details/01bc7fafc52453bf8192683e9b777021/?utm_source=claude_desktop",
+                    "authors": "Raphael Serafini et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-69",
+            "claim": "A developer who is told that an AI suggestion is insecure rejects it",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How many actually do?": [
@@ -2585,6 +2944,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/35a1f414d53459388907e6b2be0376a4/?utm_source=claude_desktop",
                     "authors": "D. Taibi et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How many apps misuse cryptographic APIs?": [
+        {
+            "area": "security",
+            "claimId": "security-119",
+            "claim": "The large majority of applications that use a cryptographic API misuse it at least once: 88 percent of 11,748 Android apps in 2013, 95 percent of 10,000 apps and 63 percent of 204,788 Maven artefacts in 2018, and 88 percent of 936 Java applications in 2022",
+            "grade": "strong",
+            "boundary": "Java and Android; about one misuse in four of the most-flagged hashing class is a non-security context, and about half of misuses are high severity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "An empirical study of cryptographic misuse in android applications",
+                    "url": "https://consensus.app/papers/details/99c3caf389c459e7aa2aceabccbfa042/?utm_source=claude_desktop",
+                    "authors": "Manuel Egele et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 107,
+                    "title": "CrySL: An Extensible Approach to Validating the Correct Usage of Cryptographic APIs",
+                    "url": "https://consensus.app/papers/details/cfcd7eaa730456c48c883e5e86ce7539/?utm_source=claude_desktop",
+                    "authors": "Stefan Krüger et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 108,
+                    "title": "To Fix or Not to Fix: A Critical Study of Crypto-misuses in the Wild",
+                    "url": "https://consensus.app/papers/details/bf796243c02655a6acde6232b2d020e8/?utm_source=claude_desktop",
+                    "authors": "A. Wickert et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -2713,7 +3105,7 @@ exports.citationsByStem = {
             "claimId": "security-33",
             "claim": "Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "German companies surveyed in 2023 against national guidance withdrawn in 2020; other countries unmeasured",
             "role": "key",
             "sources": [
                 {
@@ -2776,6 +3168,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
                     "authors": "Ailidani Ailijiang et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How many developers then fixed insecure code?": [
+        {
+            "area": "security",
+            "claimId": "security-124",
+            "claim": "Security advice integrated into the API or the IDE, with fix suggestions, significantly improved code security: 73 percent of participants who saw it fixed their insecure code, and an IDE plugin both raised security and sped up cryptographic tasks",
+            "grade": "moderate",
+            "boundary": "Controlled experiments with 53 and 24 developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Developers Deserve Security Warnings, Too: On the Effect of Integrated Security Advice on Cryptographic API Misuse",
+                    "url": "https://consensus.app/papers/details/e2cd777307d35f39bbe95ebd3e8cf902/?utm_source=claude_desktop",
+                    "authors": "P. Gorski et al.",
+                    "year": null
+                },
+                {
+                    "n": 112,
+                    "title": "Securing Your Crypto-API Usage Through Tool Support - A Usability Study",
+                    "url": "https://consensus.app/papers/details/d435fb4cfba3505fa858567e60e835b7/?utm_source=claude_desktop",
+                    "authors": "Stefan Krüger et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -2852,6 +3270,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/31181a3b5d7054e78f7ce5e6c5f112a0/?utm_source=claude_desktop",
                     "authors": "Delano Oliveira et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many enforce the analyser on contributions?": [
+        {
+            "area": "security",
+            "claimId": "security-100",
+            "claim": "Most developers attend to different warning categories depending on the development context, and while two thirds of open-source projects document how to use a static analyser only about a third enforce it for new contributions",
+            "grade": "moderate",
+            "boundary": "176 projects and 56 developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "How developers engage with static analysis tools in different contexts",
+                    "url": "https://consensus.app/papers/details/10077e6bd30f5aeb8d10a638611f3201/?utm_source=claude_desktop",
+                    "authors": "Carmine Vassallo et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How many evaluated real users?": [
+        {
+            "area": "security",
+            "claimId": "security-111",
+            "claim": "Of 623 papers on multi-factor authentication only about 9 percent evaluated users, and the user studies found low adoption unavoidable and avoidance pervasive where use was mandatory",
+            "grade": "moderate",
+            "boundary": "A systematic review to 2019 with 57 user-focused studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Evaluating User Perception of Multi-Factor Authentication: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/f96bf83165e7575daacdcad0008183f1/?utm_source=claude_desktop",
+                    "authors": "Sanchari Das et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -3360,6 +3816,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many offer real fix support?": [
+        {
+            "area": "security",
+            "claimId": "security-108",
+            "claim": "More than half of 46 static analysis tools give poor warning messages and about three quarters offer hardly any fix support",
+            "grade": "moderate",
+            "boundary": "Mainly non-proprietary tools scored on 36 usability criteria",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "A large-scale study of usability criteria addressed by static analysis tools",
+                    "url": "https://consensus.app/papers/details/e977da6f0a265367bfd1117f316d6572/?utm_source=claude_desktop",
+                    "authors": "Marcus Nachtigall et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many offered any second factor?": [
+        {
+            "area": "security",
+            "claimId": "security-115",
+            "claim": "Only 42 percent of 208 popular account-creating sites offered any multi-factor authentication and 22 percent blocked an obvious hijacking attempt, while signing in through a single-sign-on provider that offers them would raise those to 80 and 73 percent",
+            "grade": "moderate",
+            "boundary": "Tranco top-5,000 sites in 2023; the SSO gain comes with a tracking trade-off",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
+                    "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
+                    "authors": "Anthony Gavazzi et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
     "How many operations did most reported bugs need?": [
         {
             "area": "databases",
@@ -3513,7 +4007,7 @@ exports.citationsByStem = {
             "claimId": "security-34",
             "claim": "Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "C and Java benchmarks against real CVE-bearing code; the miss rate depends on the vulnerability class",
             "role": "key",
             "sources": [
                 {
@@ -3701,6 +4195,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many suppress nothing at all?": [
+        {
+            "area": "security",
+            "claimId": "security-104",
+            "claim": "Suppressions of static analysis warnings grow continuously over a project's life, about half of them affect no warning at all, and some unintentionally hide future warnings",
+            "grade": "moderate",
+            "boundary": "46 Python projects plus projects in two other languages, four analysers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "An Empirical Study of Suppressed Static Analysis Warnings",
+                    "url": "https://consensus.app/papers/details/1a279072835c5ce585e9e54e0e266d2f/?utm_source=claude_desktop",
+                    "authors": "Huimin Hu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How many tables declare one?": [
         {
             "area": "databases",
@@ -3716,6 +4229,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ca686c77641f55629fee63d7eeb8f7bf/?utm_source=claude_desktop",
                     "authors": "Till Döhmen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many test emails were clicked?": [
+        {
+            "area": "security",
+            "claimId": "security-90",
+            "claim": "Across six US healthcare institutions about one in seven simulated phishing emails was clicked, and repeated campaigns were associated with lower odds of a later click",
+            "grade": "moderate",
+            "boundary": "2.97 million emails from 2011 to 2018; an association in which campaigns and awareness efforts are confounded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "Assessment of Employee Susceptibility to Phishing Attacks at US Health Care Institutions",
+                    "url": "https://consensus.app/papers/details/28279c39a2965a8aad6ce1ec84f2446a/?utm_source=claude_desktop",
+                    "authors": "W. Gordon et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -3754,6 +4286,51 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/622e0fd85f2d59038ef372b6d97a5499/?utm_source=claude_desktop",
                     "authors": "Diego Cedrim et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How many vulnerabilities actually follow it?": [
+        {
+            "area": "security",
+            "claimId": "security-61",
+            "claim": "Over 80 percent of open-source practitioners support coordinated vulnerability disclosure, about 55 percent of vulnerabilities follow it, and 42 percent are discussed in public issues before disclosure",
+            "grade": "moderate",
+            "boundary": "8,073 open-source projects from 2017 to 2023 and a practitioner survey",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "An Empirical Study on Vulnerability Disclosure Management of Open Source Software Systems",
+                    "url": "https://consensus.app/papers/details/936dee71543a5ced8e0138b6f86ead1e/?utm_source=claude_desktop",
+                    "authors": "Shuhan Liu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many weakness categories did reviewers raise?": [
+        {
+            "area": "security",
+            "claimId": "security-11",
+            "claim": "Code reviewers do raise security concerns across the great majority of coding weakness categories, so review is a viable security control and not only a quality one",
+            "grade": "moderate",
+            "boundary": "Breadth over 40 weakness categories in OpenSSL and PHP; says which kinds reviewers can raise, not how often they do. Frequency is -45",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Toward effective secure code reviews: an empirical study of security-related coding weaknesses",
+                    "url": "https://consensus.app/papers/details/e87b4a26705f576bba777e403bdb4ffa/?utm_source=claude_desktop",
+                    "authors": "Wachiraphan Charoenwet et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Security Defect Detection via Code Review: A Study of the OpenStack and Qt Communities",
+                    "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Yu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -3887,6 +4464,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/62062a1a9ee555c99bdffb4a3ec83691/?utm_source=claude_desktop",
                     "authors": "Yasutaka Kamei et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How much code needs inspecting?": [
+        {
+            "area": "security",
+            "claimId": "security-133",
+            "claim": "Directing inspection with an incremental learner found 95 percent of a browser's vulnerabilities after inspecting 20 percent of its files, and that effort still ran to thousands of files",
+            "grade": "moderate",
+            "boundary": "Firefox vulnerability data only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Improving Vulnerability Inspection Efficiency Using Active Learning",
+                    "url": "https://consensus.app/papers/details/05cc47e72fe257a3a6669c25e03ff95a/?utm_source=claude_desktop",
+                    "authors": "Zhe Yu et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -4523,6 +5119,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did scanner verdicts match experts?": [
+        {
+            "area": "security",
+            "claimId": "security-135",
+            "claim": "On 1,080 AI-generated code samples with a human ground truth, two widely used static security tools matched the truth on only 61 and 65 percent of samples despite near-identical aggregate secure rates",
+            "grade": "moderate",
+            "boundary": "A 2026 companion-track paper on generated code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "Persistent Human Feedback, LLMs, and Static Analyzers for Secure Code Generation and Vulnerability Detection",
+                    "url": "https://consensus.app/papers/details/367701fbd3d4518c8b2151612d437d77/?utm_source=claude_desktop",
+                    "authors": "Ehsan Firouzi et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How often did ten open-source applications use them?": [
         {
             "area": "databases",
@@ -4643,7 +5267,7 @@ exports.citationsByStem = {
             "claimId": "security-38",
             "claim": "Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "76 percent irrelevance measured in C and C++ vulnerability-contributing commits, and 22 percent of those commits carry no warning at all",
             "role": "key",
             "sources": [
                 {
@@ -4692,6 +5316,34 @@ exports.citationsByStem = {
                     "year": 2021
                 }
             ]
+        }
+    ],
+    "How often was that belief wrong?": [
+        {
+            "area": "security",
+            "claimId": "security-121",
+            "claim": "Cryptographic APIs designed for simplicity prevent insecure parameter choices, but poor documentation and missing examples made even users of simplified libraries fail, good documentation compensated for functional correctness and not for security, and about 20 percent of functionally correct solutions were believed secure when they were not",
+            "grade": "moderate",
+            "boundary": "256 Python developers across five libraries in a controlled experiment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Comparing the Usability of Cryptographic APIs",
+                    "url": "https://consensus.app/papers/details/81ed7f917c595e42bd000246b6d05177/?utm_source=claude_desktop",
+                    "authors": "Y. Acar et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-122",
+            "claim": "Code that encrypts and decrypts correctly is secure",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How often were they used?": [
@@ -5910,6 +6562,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well do they judge them?": [
+        {
+            "area": "security",
+            "claimId": "security-129",
+            "claim": "Average developers do not correctly identify a static analysis security warning, only developers with specific experience beat chance, and tool experience doubled correct answers while security plus tool experience nearly tripled them",
+            "grade": "moderate",
+            "boundary": "One industry experiment in 2009 with real vulnerabilities",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Static Code Analysis to Detect Software Security Vulnerabilities - Does Experience Matter?",
+                    "url": "https://consensus.app/papers/details/d2016f9cefe2558193de3688f240f9bf/?utm_source=claude_desktop",
+                    "authors": "D. Baca et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-130",
+            "claim": "An experienced developer can tell a real security warning from a false one",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How well documented is that problem?": [
         {
             "area": "observability",
@@ -6967,7 +7647,7 @@ exports.citationsByStem = {
             "claimId": "security-42",
             "claim": "Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One controlled experiment with 150 developers on one vulnerability type; the checklist null is about adding it to a security prompt",
             "role": "key",
             "sources": [
                 {
@@ -7628,6 +8308,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/43c86744ae1651fdb7aea02d081c14e4/?utm_source=claude_desktop",
                     "authors": "Mateen Ali Anjum",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What barrier do developers name most?": [
+        {
+            "area": "security",
+            "claimId": "security-99",
+            "claim": "Developers agree that static analysis is beneficial and still underuse it, and the barriers they name are false positives and the way warnings are presented",
+            "grade": "strong",
+            "boundary": "20 interviews, then 56 surveys with 11 expert interviews, and a usability audit of 46 tools converge; mostly quality-oriented analysers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Why don't software developers use static analysis tools to find bugs?",
+                    "url": "https://consensus.app/papers/details/95a4b21acfc9566cb6f78bb24f9c6b62/?utm_source=claude_desktop",
+                    "authors": "Brittany Johnson et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 92,
+                    "title": "How developers engage with static analysis tools in different contexts",
+                    "url": "https://consensus.app/papers/details/10077e6bd30f5aeb8d10a638611f3201/?utm_source=claude_desktop",
+                    "authors": "Carmine Vassallo et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 93,
+                    "title": "A large-scale study of usability criteria addressed by static analysis tools",
+                    "url": "https://consensus.app/papers/details/e977da6f0a265367bfd1117f316d6572/?utm_source=claude_desktop",
+                    "authors": "Marcus Nachtigall et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -9475,7 +10188,7 @@ exports.citationsByStem = {
             "claimId": "security-28",
             "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters",
             "role": "key",
             "sources": [
                 {
@@ -9511,6 +10224,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What changed click rates most?": [
+        {
+            "area": "security",
+            "claimId": "security-94",
+            "claim": "Personalised phrasing raises the click-through rate of a simulated phish, click rates differ between business units, and the timing of training before the simulation did not change the rate",
+            "grade": "moderate",
+            "boundary": "About 5,000 employees at one financial institution, three simulations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Evaluating organizational phishing awareness training on an enterprise scale",
+                    "url": "https://consensus.app/papers/details/b32bdcbc7c32504b8def40a819782921/?utm_source=claude_desktop",
+                    "authors": "D. Hillman et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What changed in developer behaviour?": [
         {
             "area": "software_testing",
@@ -9526,6 +10258,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
                     "authors": "Goran R. Petrović et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What changed in what they found?": [
+        {
+            "area": "security",
+            "claimId": "security-74",
+            "claim": "Priming developers with a social identity did not change what they found in a security code review, and attention to security in review was intermittent and varied in focus",
+            "grade": "moderate",
+            "boundary": "124 freelance developers in a preregistered controlled experiment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Influences of developers' perspectives on their engagement with security in code",
+                    "url": "https://consensus.app/papers/details/d3d7beee90ec5fa3ad803ea98314d7be/?utm_source=claude_desktop",
+                    "authors": "Irum Rauf et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What changed most measurably?": [
+        {
+            "area": "security",
+            "claimId": "security-03",
+            "claim": "Adoption of a bundle of measurable repository security practices is associated with fewer open vulnerabilities and substantially faster remediation and dependency-update times",
+            "grade": "moderate",
+            "boundary": "npm packages, observational; remediation and update times, not exploit outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -10664,6 +11434,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did 3,000 GitHub projects show?": [
+        {
+            "area": "security",
+            "claimId": "security-56",
+            "claim": "Code review coverage of pull requests is associated with fewer reported security bugs across thousands of GitHub projects",
+            "grade": "moderate",
+            "boundary": "3,126 projects, observational; security bugs are reported issues, not confirmed vulnerabilities",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "A Large-Scale Study of Modern Code Review and Security in Open Source Projects",
+                    "url": "https://consensus.app/papers/details/8b170fbd5bc95b578207f609fca163a2/?utm_source=claude_desktop",
+                    "authors": "Christopher Thompson et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did 4,013 teams show?": [
         {
             "area": "agile",
@@ -10700,6 +11489,41 @@ exports.citationsByStem = {
                     "year": 2024
                 }
             ]
+        }
+    ],
+    "What did 450 projects show?": [
+        {
+            "area": "security",
+            "claimId": "security-60",
+            "claim": "Most dependency vulnerabilities persist for a whole year of observation, the resolved ones take three to five months, and project activity, popularity and developer experience do not predict better handling",
+            "grade": "moderate",
+            "boundary": "450 Java, Python and Ruby projects over 2017 to 2018",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "Out of sight, out of mind? How vulnerable dependencies affect open-source projects",
+                    "url": "https://consensus.app/papers/details/3dfda4a83ba65a2b92301127a454f9c0/?utm_source=claude_desktop",
+                    "authors": "Gede Artha Azriadi Prana et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 62,
+                    "title": "Insights into Vulnerability Trends in Maven Artifacts: Recurrence, Popularity, and User Behavior",
+                    "url": "https://consensus.app/papers/details/87409c529c2b540282c32cd870f18c42/?utm_source=claude_desktop",
+                    "authors": "Courtney Bodily et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-63",
+            "claim": "Popular, active open-source projects handle their dependency vulnerabilities better than obscure ones",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did 477 projects show?": [
@@ -10745,6 +11569,34 @@ exports.citationsByStem = {
                     "year": 2015
                 }
             ]
+        }
+    ],
+    "What did a 15-month study find?": [
+        {
+            "area": "security",
+            "claimId": "security-86",
+            "claim": "Embedded training delivered on a failed simulation can make employees more susceptible rather than less, while using employees as a crowd-sourced reporting mechanism detects new campaigns fast at an acceptable operational load",
+            "grade": "moderate",
+            "boundary": "15 months and 14,000 employees at one company",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Phishing in Organizations: Findings from a Large-Scale and Long-Term Study",
+                    "url": "https://consensus.app/papers/details/53a7612c67e555e688cdb99da6e64106/?utm_source=claude_desktop",
+                    "authors": "Daniele Lain et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-88",
+            "claim": "Embedded phishing training works through the material shown on the landing page after a click",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did a benchmarking study find about that?": [
@@ -11638,6 +12490,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did browser programmes show?": [
+        {
+            "area": "security",
+            "claimId": "security-76",
+            "claim": "Vulnerability reward programmes accounted for about a quarter of patched vulnerabilities in Chrome and Firefox security advisories over three years, at a cost below hiring full-time security researchers",
+            "grade": "moderate",
+            "boundary": "Two browser programmes from 2010 to 2013",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "An Empirical Study of Vulnerability Rewards Programs",
+                    "url": "https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop",
+                    "authors": "Matthew Finifter et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
     "What did causal work measure?": [
         {
             "area": "frontend",
@@ -11701,7 +12572,7 @@ exports.citationsByStem = {
             "claimId": "security-43",
             "claim": "Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Chromium only; the association held after controlling for file size, and reviewer security experience reverses it",
             "role": "key",
             "sources": [
                 {
@@ -11780,6 +12651,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did combining the two add?": [
+        {
+            "area": "security",
+            "claimId": "security-93",
+            "claim": "Informing employees and giving them simulated phishing experience each substantially cut the share who gave away a password, and combining the two added nothing",
+            "grade": "moderate",
+            "boundary": "Over 10,000 employees of one Dutch ministry",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Informing, simulating experience, or both: A field experiment on phishing risks",
+                    "url": "https://consensus.app/papers/details/f4f8a1b2e61159f18cdae4b4de1240dc/?utm_source=claude_desktop",
+                    "authors": "A. Baillon et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What did comparing eight advisors show?": [
         {
             "area": "databases",
@@ -11824,7 +12714,7 @@ exports.citationsByStem = {
             "claimId": "security-47",
             "claim": "The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One thesis with human-subject experiments; variants compared on threats elicited, not on vulnerabilities shipped",
             "role": "key",
             "sources": [
                 {
@@ -11947,7 +12837,7 @@ exports.citationsByStem = {
             "claimId": "security-44",
             "claim": "No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Controlled experiment with 30 developers on one web application; accuracy measured against seeded vulnerabilities",
             "role": "key",
             "sources": [
                 {
@@ -12404,6 +13294,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did formal analysis show?": [
+        {
+            "area": "security",
+            "claimId": "security-118",
+            "claim": "Under a threat model with phishing, malware and human omission, hardware-bound second factors resist attack scenarios that code-based two-step variants do not",
+            "grade": "moderate",
+            "boundary": "A formal, automated protocol analysis, not field measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "An Extensive Formal Analysis of Multi-factor Authentication Protocols",
+                    "url": "https://consensus.app/papers/details/1bb07ecb21ae5bfb9b2a69c7ed2859e6/?utm_source=claude_desktop",
+                    "authors": "Charlie Jacomme et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What did fragmentation cost before OPTIMIZE TABLE?": [
         {
             "area": "databases",
@@ -12448,7 +13357,7 @@ exports.citationsByStem = {
             "claimId": "security-35",
             "claim": "Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50%",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Tools compared on one benchmark; commercial and open tools of the mid-2010s and 2020s, not one vendor",
             "role": "key",
             "sources": [
                 {
@@ -12723,7 +13632,7 @@ exports.citationsByStem = {
             "claimId": "security-25",
             "claim": "Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Measured on real expired-password histories at one university and confirmed analytically; assumes the attacker holds the old password",
             "role": "key",
             "sources": [
                 {
@@ -13254,6 +14163,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did most of them admit?": [
+        {
+            "area": "security",
+            "claimId": "security-71",
+            "claim": "Developers who copied insecure forum snippets mostly admit they lack the knowledge to validate them, some trust their own skills to do so, and some hold that security is not their responsibility",
+            "grade": "moderate",
+            "boundary": "133 surveyed and 15 interviewed repository authors of cloned Stack Overflow snippets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "A Qualitative Investigation of Insecure Code Propagation from Online Forums",
+                    "url": "https://consensus.app/papers/details/f04dfad18f0a5a909d9dfab3b989a2aa/?utm_source=claude_desktop",
+                    "authors": "Wei Bai et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-72",
+            "claim": "A developer who pastes code from a forum checks it for security before committing it",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did most of them report?": [
         {
             "area": "databases",
@@ -13493,6 +14430,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did policy studies find?": [
+        {
+            "area": "security",
+            "claimId": "security-29",
+            "claim": "Password strength and usability are not necessarily inversely correlated, so a stricter policy is not automatically a more burdensome one",
+            "grade": "moderate",
+            "boundary": "Same studies; usability measured by creation time, recall and dropout",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Designing Password Policies for Strength and Usability",
+                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
+                    "authors": "Richard Shay et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What did PostgreSQL do with such wide rows under TPC-H?": [
         {
             "area": "databases",
@@ -13711,6 +14667,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did re-analysis of those results find?": [
+        {
+            "area": "security",
+            "claimId": "security-106",
+            "claim": "The near-perfect results reported for machine-learned filters of false static analysis alarms came from data leakage and duplicated warnings, and their heuristic labels disagree with human judgment",
+            "grade": "moderate",
+            "boundary": "A re-analysis of the Golden Features studies on Java projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Detecting False Alarms from Automatic Static Analysis Tools: How Far are We?",
+                    "url": "https://consensus.app/papers/details/09e9c8a6396450eba73a666d37633dbc/?utm_source=claude_desktop",
+                    "authors": "H. Kang et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-107",
+            "claim": "Machine learning can filter the false alarms out of static analysis output almost perfectly",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did redesigned error messages measurably change?": [
         {
             "area": "databases",
@@ -13819,7 +14803,7 @@ exports.citationsByStem = {
             "claimId": "security-20",
             "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
             "role": "key",
             "sources": [
                 {
@@ -14210,6 +15194,34 @@ exports.citationsByStem = {
                     "year": 2021
                 }
             ]
+        }
+    ],
+    "What did such reviewers predict?": [
+        {
+            "area": "security",
+            "claimId": "security-43",
+            "claim": "Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so",
+            "grade": "moderate",
+            "boundary": "Chromium only; the association held after controlling for file size, and reviewer security experience reverses it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "An empirical investigation of socio-technical code review metrics and security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/f6f55eb3001c5e79842a52f22150f282/?utm_source=claude_desktop",
+                    "authors": "Andrew Meneely et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did teams prioritise on?": [
@@ -17334,6 +18346,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the rules fail to reduce?": [
+        {
+            "area": "security",
+            "claimId": "security-30",
+            "claim": "Restrictive composition rules reduce dictionary-word similarity but do not reduce the use of personally meaningful information or password recycling",
+            "grade": "moderate",
+            "boundary": "One university's policy change; personal information measured by self-report",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Impact of restrictive composition policy on user password choices",
+                    "url": "https://consensus.app/papers/details/7153903eceb252e4bc29d7ba599c55a4/?utm_source=claude_desktop",
+                    "authors": "John Campbell et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "What did the second experiment find?": [
         {
             "area": "agile",
@@ -18137,7 +19168,7 @@ exports.citationsByStem = {
             "claimId": "security-22",
             "claim": "Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One trial in one organisation; the null is about adding classroom to an already multi-method package",
             "role": "key",
             "sources": [
                 {
@@ -18720,6 +19751,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did two million attack signatures show?": [
+        {
+            "area": "security",
+            "claimId": "security-136",
+            "claim": "Mass attackers exploit about one vulnerability per software version, prefer vulnerabilities of low attack complexity and are slow to weaponise new ones, because exploit development has large fixed costs",
+            "grade": "moderate",
+            "boundary": "Two million attack signatures; mass attacks, not targeted ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "The Work‐Averse Cyberattacker Model: Theory and Evidence from Two Million Attack Signatures",
+                    "url": "https://consensus.app/papers/details/27f012c01a5b554ab5f478639367c232/?utm_source=claude_desktop",
+                    "authors": "Luca Allodi et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-137",
+            "claim": "An attacker will eventually exploit every vulnerability present in a system",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did two projects find?": [
         {
             "area": "agile",
@@ -18801,6 +19860,34 @@ exports.citationsByStem = {
                     "year": 2016
                 }
             ]
+        }
+    ],
+    "What did users under expiry policies do?": [
+        {
+            "area": "security",
+            "claimId": "security-26",
+            "claim": "Users forced to change passwords do not adopt markedly less secure coping behaviours, but the replacement passwords are no stronger than the ones they replace",
+            "grade": "moderate",
+            "boundary": "Interview and survey of users under expiry policies; strength measured by guessability estimates",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "User Behaviors and Attitudes Under Password Expiration Policies",
+                    "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
+                    "authors": "Hana Habib et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did wider rows do to page density?": [
@@ -19155,6 +20242,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do developers ask about most?": [
+        {
+            "area": "security",
+            "claimId": "security-101",
+            "claim": "The most common question developers ask online about static analysis alerts is how to ignore or filter them, followed by how to confirm a false positive",
+            "grade": "moderate",
+            "boundary": "280 Stack Overflow questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "Challenges with Responding to Static Analysis Tool Alerts",
+                    "url": "https://consensus.app/papers/details/59d26f3358295ee8aba0ddc214a2e57a/?utm_source=claude_desktop",
+                    "authors": "Nasif Imtiaz et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What do developers rely on instead?": [
         {
             "area": "devops",
@@ -19482,6 +20588,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5ed5ba892ecb514da01551958afd984b/?utm_source=claude_desktop",
                     "authors": "Ryohei Yuzuki et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do most say at first?": [
+        {
+            "area": "security",
+            "claimId": "security-58",
+            "claim": "Most developers do not spontaneously focus on security during code review and say they do only when asked, and most companies provide no security training while expecting reviewers to catch security issues",
+            "grade": "moderate",
+            "boundary": "10 interviews and 182 survey responses, self-report",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Software security during modern code review: the developer's perspective",
+                    "url": "https://consensus.app/papers/details/396237a14ea15e9bbf37e376fb590fc4/?utm_source=claude_desktop",
+                    "authors": "Larissa Braz et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -21359,7 +22484,7 @@ exports.citationsByStem = {
             "claimId": "security-36",
             "claim": "Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "C analysers; the false-negative gain comes with a warning volume that roughly multiplies per tool added",
             "role": "key",
             "sources": [
                 {
@@ -21458,7 +22583,7 @@ exports.citationsByStem = {
             "claimId": "security-32",
             "claim": "Unusable password policies impose measurable productivity costs and drive users into insecure workarounds",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Two organisations, diary and interview data; cost measured in time and workarounds, not breaches",
             "role": "key",
             "sources": [
                 {
@@ -21644,6 +22769,48 @@ exports.citationsByStem = {
                     "year": 2017
                 }
             ]
+        }
+    ],
+    "What does completing the module predict?": [
+        {
+            "area": "security",
+            "claimId": "security-84",
+            "claim": "Recently completing annual cybersecurity awareness training has no significant relationship with failing a phishing simulation, and embedded phishing training changes failure rates by a negligible absolute amount",
+            "grade": "strong",
+            "boundary": "An 8-month randomised experiment over 19,500 healthcare employees, reproduced at a 12,511-employee financial firm and consistent with a 15-month study of 14,000; all measure simulated phishing, not breaches",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "Understanding the Efficacy of Phishing Training in Practice",
+                    "url": "https://consensus.app/papers/details/d5c189f5c7c6587292aa5d336e8f5574/?utm_source=claude_desktop",
+                    "authors": "Grant Ho et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 79,
+                    "title": "Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale",
+                    "url": "https://consensus.app/papers/details/0fd92eb8e6bb57ec92abf710ea55a7d1/?utm_source=claude_desktop",
+                    "authors": "Andrew T. Rozema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 80,
+                    "title": "Phishing in Organizations: Findings from a Large-Scale and Long-Term Study",
+                    "url": "https://consensus.app/papers/details/53a7612c67e555e688cdb99da6e64106/?utm_source=claude_desktop",
+                    "authors": "Daniele Lain et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-85",
+            "claim": "Employees who completed this year's awareness training click fewer phishing emails",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What does contention-aware granting change?": [
@@ -21892,6 +23059,32 @@ exports.citationsByStem = {
             "boundary": "The belief behind index abuse, the most frequent schema smell in [57]. [62] and [63] measure the storage and maintenance cost, and [60] found a 60 percent space reclamation potential in unused indexes",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does each year of tenure do?": [
+        {
+            "area": "security",
+            "claimId": "security-96",
+            "claim": "Susceptibility to phishing falls about 7 percent per year of tenure while reporting rises by a similar amount, and new hires in their first 90 days are markedly more susceptible than tenured staff",
+            "grade": "moderate",
+            "boundary": "About 300,000 participants at one multinational; the new-hire figure is observational telemetry from 237 organisations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "Old Hands Won’t Click So Easily - Findings of a Large-Scale Phishing Simulation",
+                    "url": "https://consensus.app/papers/details/b91a7f6635d15044964b957084761bf2/?utm_source=claude_desktop",
+                    "authors": "Cedric Westholt et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 88,
+                    "title": "Human cyber risk in the onboarding process: a quantitative assessment of phishing susceptibility among new hires",
+                    "url": "https://consensus.app/papers/details/0aacaf950a115bc189fdb16e4c067e5c/?utm_source=claude_desktop",
+                    "authors": "Serpil Sevimli Deniz et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What does eight years of data favour?": [
@@ -22350,6 +23543,48 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does it reliably improve?": [
+        {
+            "area": "security",
+            "claimId": "security-18",
+            "claim": "Security awareness training produces a large positive effect on knowledge and attitudes",
+            "grade": "strong",
+            "boundary": "Meta-analysis of end-user training; knowledge and attitudes measured shortly after training",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Assessing the effect of cybersecurity training on End-users: A Meta-analysis",
+                    "url": "https://consensus.app/papers/details/82ab1ab494dc540ab449354762cf60b1/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Security Education, Training, and Awareness Programs: Literature Review",
+                    "url": "https://consensus.app/papers/details/45d215934c785a7c96cadc2ab0c94348/?utm_source=claude_desktop",
+                    "authors": "Siqi Hu et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 15,
+                    "title": "A systematic review of current cybersecurity training methods",
+                    "url": "https://consensus.app/papers/details/6ab7bfea9d445e46a814c51dfd9e70e7/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does it remove?": [
         {
             "area": "devops",
@@ -22439,7 +23674,7 @@ exports.citationsByStem = {
             "claimId": "security-48",
             "claim": "General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One AI review product evaluated on seeded flaws in 2025; the finding is about that product generation",
             "role": "key",
             "sources": [
                 {
@@ -24195,7 +25430,7 @@ exports.citationsByStem = {
             "claimId": "security-12",
             "claim": "A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same two projects; 30 to 36 percent acknowledged, 18 to 20 percent unfixed over disagreement",
             "role": "key",
             "sources": [
                 {
@@ -25501,7 +26736,7 @@ exports.citationsByStem = {
             "claimId": "security-15",
             "claim": "Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same study; perceived frequency and perceived impact are both developer ratings",
             "role": "key",
             "sources": [
                 {
@@ -25828,7 +27063,7 @@ exports.citationsByStem = {
             "claimId": "security-09",
             "claim": "Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Two organisations measured; practice and culture instruments differ, so the finding is about the gap, not its size",
             "role": "key",
             "sources": [
                 {
@@ -26684,7 +27919,7 @@ exports.citationsByStem = {
             "claimId": "security-10",
             "claim": "Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Compliance measured against payment-card, health and ISO-style standards; a passed audit reflects a point in time and the standard's scope",
             "role": "key",
             "sources": [
                 {
@@ -27854,13 +29089,41 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does the evidence base actually hold?": [
+        {
+            "area": "security",
+            "claimId": "security-01",
+            "claim": "Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful",
+            "grade": "moderate",
+            "boundary": "Practitioner ratings from one agile survey; perceived impact, not measured defect outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Security in agile software development: A practitioner survey",
+                    "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
+                    "authors": "Kalle Rindell et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-138",
+            "claim": "Fixing a vulnerability after release costs a fixed large multiple, such as a hundred times, of fixing it at design time",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does the evidence base contain?": [
         {
             "area": "security",
             "claimId": "security-41",
             "claim": "No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Multivocal review of 109 sources; absence of causal evidence, not evidence of no effect. A question asks what the evidence base contains, never whether threat modelling works",
             "role": "key",
             "sources": [
                 {
@@ -31615,6 +32878,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What dominates industrial scanner output?": [
+        {
+            "area": "security",
+            "claimId": "security-37",
+            "claim": "False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost",
+            "grade": "moderate",
+            "boundary": "Industrial settings, mostly C and Java; per-alarm cost measured as inspection time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+                    "url": "https://consensus.app/papers/details/55adca2d59fc54fa81e92099ec30fcea/?utm_source=claude_desktop",
+                    "authors": "Xueying Du et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "Mitigating False Positive Static Analysis Warnings: Progress, Challenges, and Opportunities",
+                    "url": "https://consensus.app/papers/details/1255de1af4575f33a42c1789e476740a/?utm_source=claude_desktop",
+                    "authors": "Zhaoqiang Guo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What dominates the literature instead?": [
         {
             "area": "system_design",
@@ -31770,6 +33059,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
                     "authors": "Adrián Santos et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What effect did framing have?": [
+        {
+            "area": "security",
+            "claimId": "security-89",
+            "claim": "Many employees click every simulated phishing link or none regardless of training, message framing had no effect on later clicks, and the training material went unread",
+            "grade": "moderate",
+            "boundary": "Three trials in one organisation in 2013",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Going Spear Phishing: Exploring Embedded Training and Awareness",
+                    "url": "https://consensus.app/papers/details/489899bdb2e659f28a0af02f97f0690f/?utm_source=claude_desktop",
+                    "authors": "Deanna D. Caputo et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -32672,6 +33980,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What explains the decline?": [
+        {
+            "area": "security",
+            "claimId": "security-78",
+            "claim": "The probability of finding another bug in a bounty programme decays fast, so researchers switch to newly launched programmes where easy vulnerabilities remain",
+            "grade": "moderate",
+            "boundary": "35 HackerOne programmes in 2014 and 2015",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Given enough eyeballs, all bugs are shallow? Revisiting Eric Raymond with bug bounty programs",
+                    "url": "https://consensus.app/papers/details/d031d84729ec5249808f593642f057d2/?utm_source=claude_desktop",
+                    "authors": "T. Maillart et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-80",
+            "claim": "Raising the bounty is what brings in more valid vulnerability reports",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What explains the difference?": [
         {
             "area": "code_quality",
@@ -33372,6 +34708,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happened in almost half of cases?": [
+        {
+            "area": "security",
+            "claimId": "security-66",
+            "claim": "Developer secure-coding sentiment and practice correlate weakly with security culture and not with organisation size, and after a breach code security does not rise, or rises only briefly, in almost half of cases",
+            "grade": "moderate",
+            "boundary": "863 developers surveyed, self-report",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "“Immediateshortterm3mthsafterthatlol”: Developer Secure-Coding Sentiment, Practice and Culture in Organisations",
+                    "url": "https://consensus.app/papers/details/05a915c928b153f686c19375609d7ae2/?utm_source=claude_desktop",
+                    "authors": "Ita Ryan et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-67",
+            "claim": "A breach makes an organisation durably more careful about code security",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What happened in practice?": [
         {
             "area": "code_quality",
@@ -33537,6 +34901,34 @@ exports.citationsByStem = {
                     "year": 2018
                 }
             ]
+        }
+    ],
+    "What happened to their click rate?": [
+        {
+            "area": "security",
+            "claimId": "security-91",
+            "claim": "A mandatory training programme for employees who had clicked at least five simulations did not meaningfully reduce their click rates, which stayed above the rest of the workforce",
+            "grade": "moderate",
+            "boundary": "One US healthcare system over 20 campaigns",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Evaluation of a mandatory phishing training program for high-risk employees at a US healthcare system",
+                    "url": "https://consensus.app/papers/details/9265d7f410215e739ced71eef5140f32/?utm_source=claude_desktop",
+                    "authors": "W. Gordon et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-92",
+            "claim": "Mandatory retraining brings repeat clickers down to the rest of the workforce",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What happened to transactional throughput in measurement?": [
@@ -33779,7 +35171,7 @@ exports.citationsByStem = {
             "claimId": "security-40",
             "claim": "Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Model generations of 2024 and 2025 against SAST on repo-level benchmarks; a later model can move both numbers",
             "role": "key",
             "sources": [
                 {
@@ -34299,6 +35691,34 @@ exports.citationsByStem = {
                     "year": 2020
                 }
             ]
+        }
+    ],
+    "What happens when that phone is lost?": [
+        {
+            "area": "security",
+            "claimId": "security-116",
+            "claim": "Many users of two major consumer account providers would lose access to their account on losing a single authentication device, and account security differs significantly between the two providers",
+            "grade": "moderate",
+            "boundary": "A study of real users' MFA and recovery settings on Google and Apple accounts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Evaluating the Influence of Multi-Factor Authentication and Recovery Settings on the Security and Accessibility of User Accounts",
+                    "url": "https://consensus.app/papers/details/f7320263cac45761ad718dff8d2d5d81/?utm_source=claude_desktop",
+                    "authors": "Andre Büttner et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-117",
+            "claim": "Once multi-factor authentication is switched on, account recovery needs no further care",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What has at least one industrial study found?": [
@@ -42398,7 +43818,7 @@ exports.citationsByStem = {
             "claimId": "security-45",
             "claim": "Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "OpenStack and Qt; 614 of 20,995 keyword-matched comments were security-related, so prevalence is a share of comments while -11 counts categories. Both hold",
             "role": "key",
             "sources": [
                 {
@@ -42680,7 +44100,7 @@ exports.citationsByStem = {
             "claimId": "security-23",
             "claim": "Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Review of phishing simulation studies, mostly organisational; adaptive means tailored to prior click behaviour",
             "role": "key",
             "sources": [
                 {
@@ -44418,6 +45838,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What obstacles do developers name?": [
+        {
+            "area": "security",
+            "claimId": "security-73",
+            "claim": "Developers are self-motivated toward security, and the obstacles they name are organisational and process support rather than individual disregard",
+            "grade": "moderate",
+            "boundary": "123 North American developers, self-report",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "'Think secure from the beginning': A Survey with Software Developers",
+                    "url": "https://consensus.app/papers/details/19b050ca24fd589cb4a2cdff4fc7bede/?utm_source=claude_desktop",
+                    "authors": "Hala Assal et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What often became the performance bottleneck?": [
         {
             "area": "databases",
@@ -44462,7 +45901,7 @@ exports.citationsByStem = {
             "claimId": "security-08",
             "claim": "Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same BSIMM population; the order is of adoption, not of value",
             "role": "key",
             "sources": [
                 {
@@ -44706,6 +46145,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4dd1e9ed80cd537fb354eeff2440a2e4/?utm_source=claude_desktop",
                     "authors": "Sunil Chakkappen et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What predicted review accuracy?": [
+        {
+            "area": "security",
+            "claimId": "security-44",
+            "claim": "No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review",
+            "grade": "moderate",
+            "boundary": "Controlled experiment with 30 developers on one web application; accuracy measured against seeded vulnerabilities",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "An Empirical Study on the Effectiveness of Security Code Review",
+                    "url": "https://consensus.app/papers/details/402474bfff965e1c8e1af2eebaf31c39/?utm_source=claude_desktop",
+                    "authors": "A. Edmundson et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -44986,7 +46444,7 @@ exports.citationsByStem = {
             "claimId": "security-27",
             "claim": "Repeated security advice is internalised by users as important even when the evidence supporting it is scant",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same population; the advice studied was password expiry",
             "role": "key",
             "sources": [
                 {
@@ -45139,6 +46597,72 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What raised adoption most?": [
+        {
+            "area": "security",
+            "claimId": "security-112",
+            "claim": "Messaging that addresses users' motivations and mental models, and design patterns proven in other fields, raised two-factor adoption in controlled experiments averaging over 600,000 participants each",
+            "grade": "moderate",
+            "boundary": "One social network's own users; effect sizes are per experiment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns",
+                    "url": "https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop",
+                    "authors": "Maximilian Golla et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
+    "What raised detection most in experiments?": [
+        {
+            "area": "security",
+            "claimId": "security-42",
+            "claim": "Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement",
+            "grade": "moderate",
+            "boundary": "One controlled experiment with 150 developers on one vulnerability type; the checklist null is about adding it to a security prompt",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Less is More: Supporting Developers in Vulnerability Detection during Code Review",
+                    "url": "https://consensus.app/papers/details/2cc85dc537625b55892839147a065072/?utm_source=claude_desktop",
+                    "authors": "Larissa Braz et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What raised the odds of catching one?": [
+        {
+            "area": "security",
+            "claimId": "security-57",
+            "claim": "Time spent on a review, prior mutual reviews between the pair, and reviewing a bug fix raise the odds that a security defect is caught, while more directories under review, a reviewer's total review load and a file's prior commit count lower them",
+            "grade": "moderate",
+            "boundary": "Chromium OS only, a case-control study of 890 reviews",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Why Security Defects Go Unnoticed During Code Reviews? A Case-Control Study of the Chromium OS Project",
+                    "url": "https://consensus.app/papers/details/b5819a6ec7f5542bb247bdaa9142afee/?utm_source=claude_desktop",
+                    "authors": "Rajshakhar Paul et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What raised throughput several times in benchmarks?": [
         {
             "area": "databases",
@@ -45183,7 +46707,7 @@ exports.citationsByStem = {
             "claimId": "security-39",
             "claim": "Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One study of web applications against the OWASP Top Ten; more classes, not necessarily more true findings",
             "role": "key",
             "sources": [
                 {
@@ -45987,6 +47511,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share are false positives?": [
+        {
+            "area": "security",
+            "claimId": "security-105",
+            "claim": "False positives account for a minor share of warning suppressions in Java projects, and many suppressions introduce technical debt instead",
+            "grade": "moderate",
+            "boundary": "1,425 open-source projects using FindBugs or SpotBugs; a preprint with few citations, so key the direction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "Quieting the Static: A Study of Static Analysis Alert Suppressions",
+                    "url": "https://consensus.app/papers/details/6053aff131b25ba0aaac9e5bbe46fb75/?utm_source=claude_desktop",
+                    "authors": "Georgios Liargkovas et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What share can automation actually check?": [
         {
             "area": "frontend",
@@ -46523,6 +48066,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f77f0f84dfe15608aad8413e6d2d03fb/?utm_source=claude_desktop",
                     "authors": "Dag I.K. Sjøberg",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What shortens resolution time most?": [
+        {
+            "area": "security",
+            "claimId": "security-62",
+            "claim": "A security issue report is resolved sooner when the first reaction is fast and when it references a known vulnerability, and most reports carry no reproduction data",
+            "grade": "moderate",
+            "boundary": "3,493 reports in 182 GitHub projects; association, not a trial",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "How do developers deal with security issue reports on GitHub?",
+                    "url": "https://consensus.app/papers/details/9b77bd7dc1f2510e982eefa8195b5ab9/?utm_source=claude_desktop",
+                    "authors": "Noah Bühlmann et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -50609,7 +52171,7 @@ exports.citationsByStem = {
             "claimId": "security-21",
             "claim": "Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Review of training methods to 2023; the design weakness is of the literature, not of any one programme",
             "role": "key",
             "sources": [
                 {
@@ -52158,6 +53720,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where did their security thinking move?": [
+        {
+            "area": "security",
+            "claimId": "security-75",
+            "claim": "AI coding assistants shift developers' security thinking from writing code to reviewing it, and no observed participant stated a security requirement in an initial prompt even when they knew it",
+            "grade": "moderate",
+            "boundary": "15 professional engineers interviewed and observed; a 2026 preprint with few citations, so key the direction and not the number",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "From Preventive to Reactive: How AI Coding Assistants Transform Developers' Security Awareness",
+                    "url": "https://consensus.app/papers/details/7afa859117815779b0db608df9082877/?utm_source=claude_desktop",
+                    "authors": "Faisal Haque Bappy et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where do escaped defects sit?": [
         {
             "area": "devops",
@@ -52363,6 +53944,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where do they actually struggle?": [
+        {
+            "area": "security",
+            "claimId": "security-123",
+            "claim": "Java developers struggle to use cryptographic algorithms correctly while feeling confident about choosing the right concepts, find the APIs too low-level, and prefer task-based interfaces",
+            "grade": "moderate",
+            "boundary": "100 forum posts, 100 repositories and 48 surveyed developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "\"Jumping Through Hoops\": Why do Java Developers Struggle with Cryptography APIs?",
+                    "url": "https://consensus.app/papers/details/49686d301dc354088bebfaebb98b571f/?utm_source=claude_desktop",
+                    "authors": "Sarah Nadi et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-120",
+            "claim": "Cryptographic API misuse marks a developer who lacks the competence to use the library",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Where do those traces stop?": [
         {
             "area": "software_testing",
@@ -52490,7 +54099,7 @@ exports.citationsByStem = {
             "claimId": "security-14",
             "claim": "Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One Python security-smells study, so the testing-phase concentration is observed in one language community",
             "role": "key",
             "sources": [
                 {
@@ -52554,7 +54163,7 @@ exports.citationsByStem = {
             "claimId": "security-24",
             "claim": "Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One study with three delivery methods, measured at knowledge, attitude and behaviour",
             "role": "key",
             "sources": [
                 {
@@ -52573,7 +54182,7 @@ exports.citationsByStem = {
             "claimId": "security-13",
             "claim": "Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Survey and multivocal review; adoption is self-reported and informal threat modelling would not count",
             "role": "key",
             "sources": [
                 {
@@ -52702,6 +54311,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where does that effect come from?": [
+        {
+            "area": "security",
+            "claimId": "security-87",
+            "claim": "What effect embedded phishing training has comes from the periodic reminder of the threat and not from its content, which employees rarely consume, and rewards do not improve secure behaviour",
+            "grade": "moderate",
+            "boundary": "One partner company, mixed methods; delaying the training was as effective as immediate delivery",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Content, Nudges and Incentives: A Study on the Effectiveness and Perception of Embedded Phishing Training",
+                    "url": "https://consensus.app/papers/details/602a82ebb81e5d7294a5020cbd10d8ad/?utm_source=claude_desktop",
+                    "authors": "Daniele Lain et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-88",
+            "claim": "Embedded phishing training works through the material shown on the landing page after a click",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Where does that extra time actually go?": [
         {
             "area": "observability",
@@ -52727,7 +54364,7 @@ exports.citationsByStem = {
             "claimId": "security-06",
             "claim": "Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "npm ecosystem; maturity measured by age, activity and downloads",
             "role": "key",
             "sources": [
                 {
@@ -53739,6 +55376,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which activity had a security rationale?": [
+        {
+            "area": "security",
+            "claimId": "security-70",
+            "claim": "App developers treat only writing code and choosing an SDK as security-relevant and disregard the surrounding activities, so behaviour that looks secure often has no security rationale behind it",
+            "grade": "moderate",
+            "boundary": "44 task participants and 274 surveyed app developers, mostly solo or small teams",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Schrödinger's Security: Opening the Box on App Developers' Security Rationale",
+                    "url": "https://consensus.app/papers/details/a860545d778951d1913212d3f85ba822/?utm_source=claude_desktop",
+                    "authors": "D. Linden et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which agrees more closely?": [
         {
             "area": "devops",
@@ -54340,7 +55996,7 @@ exports.citationsByStem = {
             "claimId": "security-46",
             "claim": "Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Ten open-source projects; 1.8 to 24 times more likely, a range that depends on the project",
             "role": "key",
             "sources": [
                 {
@@ -54378,7 +56034,7 @@ exports.citationsByStem = {
             "claimId": "security-04",
             "claim": "Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "npm and PyPI Scorecard data; R² of 9 to 12 percent, so the ranking holds and the effect is small",
             "role": "key",
             "sources": [
                 {
@@ -55326,7 +56982,7 @@ exports.citationsByStem = {
             "claimId": "security-16",
             "claim": "Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One IBM case study and a practitioner survey; correlation, not a trial",
             "role": "key",
             "sources": [
                 {
@@ -55555,6 +57211,34 @@ exports.citationsByStem = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "Which flaws appeared in most projects?": [
+        {
+            "area": "security",
+            "claimId": "security-64",
+            "claim": "In a secure-programming contest, vulnerabilities from misunderstanding a security concept appeared in 78 percent of projects while simple mistakes appeared in 21 percent",
+            "grade": "moderate",
+            "boundary": "94 contest submissions by teams with baseline security experience; not production code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It",
+                    "url": "https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop",
+                    "authors": "Daniel Votipka et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-65",
+            "claim": "Most vulnerabilities come from careless slips that a more attentive developer would avoid",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Which four have confidence?": [
@@ -56317,6 +58001,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aefa98066d475eacaec73d5524ec042f/?utm_source=claude_desktop",
                     "authors": "G. Bavota et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which kinds did review catch?": [
+        {
+            "area": "security",
+            "claimId": "security-59",
+            "claim": "Code review catches security issues that need project knowledge, such as race conditions, access control and regular-expression denial of service, and about 55 percent of raised issues are fixed",
+            "grade": "moderate",
+            "boundary": "171 npm pull requests with a raised security issue",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "Empirical analysis of security-related code reviews in npm packages",
+                    "url": "https://consensus.app/papers/details/b954b98491a85a1bbc7fca05fb7f427a/?utm_source=claude_desktop",
+                    "authors": "Mahmoud Alfadel et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -57769,7 +59472,7 @@ exports.citationsByStem = {
             "claimId": "security-01",
             "claim": "Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Practitioner ratings from one agile survey; perceived impact, not measured defect outcomes",
             "role": "key",
             "sources": [
                 {
@@ -57818,6 +59521,48 @@ exports.citationsByStem = {
                     "year": 2025
                 }
             ]
+        }
+    ],
+    "Which policy produced stronger passwords?": [
+        {
+            "area": "security",
+            "claimId": "security-28",
+            "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
+            "grade": "strong",
+            "boundary": "Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Designing Password Policies for Strength and Usability",
+                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
+                    "authors": "Richard Shay et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 29,
+                    "title": "Of passwords and people: measuring the effect of password-composition policies",
+                    "url": "https://consensus.app/papers/details/1d2a5ef5118255ba8a45a84333f3f756/?utm_source=claude_desktop",
+                    "authors": "Saranga Komanduri et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-55",
+            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Which practice comes first?": [
@@ -57985,7 +59730,7 @@ exports.citationsByStem = {
             "claimId": "security-17",
             "claim": "Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Interview and survey work; outcomes are self-reported quality of security practice",
             "role": "key",
             "sources": [
                 {
@@ -58783,6 +60528,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
                     "authors": "Ifeanyi G. Ndukwe et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which stage did they name?": [
+        {
+            "area": "security",
+            "claimId": "security-82",
+            "claim": "Security practitioners report that remediation, not discovery, is where organisations struggle, and that discovery is hindered by trust, communication, funding and staffing",
+            "grade": "moderate",
+            "boundary": "53 interviews with practitioners in discovery or management roles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "\"You've Got Your Nice List of Bugs, Now What?\" Vulnerability Discovery and Management Processes in the Wild",
+                    "url": "https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop",
+                    "authors": "Noura Alomar et al.",
+                    "year": null
                 }
             ]
         }
