@@ -114,10 +114,10 @@ const penetrationTesterQuestions = [
     {
         setup: 'A vendor says threat modelling is proven to cut vulnerabilities, so every team should adopt it.',
         question: 'What does the evidence base contain?',
-        a: 'Controlled trials',
-        b: 'Longitudinal studies',
+        a: 'Randomised controlled trials',
+        b: 'Multi-year longitudinal studies',
         c: 'Practitioner perceptions only',
-        e: 'Vendor benchmarks',
+        e: 'Vendor supplied benchmarks',
         mmr: 300,
         tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
         explanation: 'A review of 109 academic and industry sources found no direct causal evidence, such as a controlled ' +
@@ -128,10 +128,10 @@ const penetrationTesterQuestions = [
     {
         setup: 'You are deciding which pull requests deserve a careful security read this sprint.',
         question: 'Which changes carry most risk?',
-        a: 'Smallest diffs',
-        b: 'Refactoring only',
+        a: 'Smallest possible diffs',
+        b: 'Pure refactoring changes',
         c: 'Large newcomer diffs',
-        e: 'Test-only changes',
+        e: 'Test-only code changes',
         mmr: 300,
         tags: ['Secure Code Review', 'Risk Management'],
         explanation: 'Across 267,046 review requests in ten open-source projects, changes from less experienced contributors ' +

@@ -88,10 +88,10 @@ const securityEngineerQuestions = [
     {
         setup: 'You add mandatory review to catch security defects, and your reviewers are capable of finding them.',
         question: 'What limits the security benefit?',
-        a: 'Reviewer capability',
-        b: 'Tool integration',
+        a: 'Reviewer skill level',
+        b: 'Tool chain integration',
         c: 'Attention to security',
-        e: 'Team size',
+        e: 'Overall team size',
         mmr: 350,
         tags: ['Secure Code Review', 'Secure Coding'],
         explanation: 'Manual analysis of nearly 21,000 review comments across OpenStack and Qt found security defects are ' +
@@ -116,10 +116,10 @@ const securityEngineerQuestions = [
     {
         setup: 'You enable an AI reviewer on every pull request and expect it to catch injection flaws.',
         question: 'What does its feedback mostly address?',
-        a: 'Injection flaws',
-        b: 'Access control',
+        a: 'Injection flaw classes',
+        b: 'Access control gaps',
         c: 'Style and typos',
-        e: 'Dependency risk',
+        e: 'Dependency version risk',
         mmr: 350,
         tags: ['Secure Code Review', 'Tooling'],
         explanation: 'Evaluated against labelled vulnerable samples across several languages, a shipped AI code review feature ' +

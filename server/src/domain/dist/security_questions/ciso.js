@@ -4,10 +4,10 @@ const cisoQuestions = [
     {
         setup: 'A vendor cites forty studies showing their awareness training works and asks for renewal.',
         question: 'What weakens that evidence base?',
-        a: 'Conflicting results',
-        b: 'Outdated findings',
+        a: 'Conflicting trial results',
+        b: 'Outdated survey findings',
         c: 'Uncontrolled study designs',
-        e: 'Vendor authorship',
+        e: 'Vendor authored papers',
         mmr: 400,
         tags: ['Awareness Training & Behaviour', 'Training'],
         explanation: 'A systematic review of 142 studies found the great majority reporting training as effective, and the ' +
@@ -32,10 +32,10 @@ const cisoQuestions = [
     {
         setup: 'Your annual phishing session is done, and the team believes behaviour will now change.',
         question: 'What makes simulation training work?',
-        a: 'Annual delivery',
-        b: 'Longer sessions',
+        a: 'One annual delivery',
+        b: 'Longer training sessions',
         c: 'Repeated adaptive practice',
-        e: 'Certification tests',
+        e: 'Mandatory certification tests',
         mmr: 400,
         tags: ['Awareness Training & Behaviour', 'Phishing'],
         explanation: 'Simulation-based training reduced susceptibility most where it was adaptive, aware of the individual\'s ' +
@@ -130,10 +130,10 @@ const cisoQuestions = [
     {
         setup: 'You roll one security practice bundle across teams of very different size and maturity.',
         question: 'Where does the bundle pay off most?',
-        a: 'Newest teams',
-        b: 'Smallest teams',
+        a: 'Brand new teams',
+        b: 'Smallest inactive teams',
         c: 'Established busy teams',
-        e: 'Equally everywhere',
+        e: 'Equally across everything',
         mmr: 400,
         tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'Across 145,000 packages, the same measurable practices produced better outcomes in repositories that ' +

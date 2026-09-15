@@ -14402,7 +14402,12 @@ passing.
 ---
 
 ### QUIZ-284 · Nine security answers are guessable from their length
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15. Twenty-seven wrong answers levelled to three words, no
+key touched, no question moved. `answer-length-stats.mjs` reports 0 of 10 for
+each tier file. The citation entry diff reads 0 changed, 0 removed. Domain 412
+passing.
 
 **Discovered by:** running `answer-length-stats.mjs` while planning E23 on
 2026-09-15. Every flag is a three-word `c` against two-word distractors: ciso 1,
@@ -14878,7 +14883,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | No        |
+| QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | No        |
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | No        |
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | No        |

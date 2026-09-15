@@ -74,10 +74,10 @@ const securityAnalystQuestions = [
     {
         setup: 'A teammate says installing a password manager will stop the team reusing passwords across sites.',
         question: 'How did measured reuse respond?',
-        a: 'Fell sharply',
-        b: 'Fell slightly',
+        a: 'Fell very sharply',
+        b: 'Fell only slightly',
         c: 'Did not change',
-        e: 'Rose slightly',
+        e: 'Rose only slightly',
         mmr: 250,
         tags: ['Passwords & Authentication', 'Passwords'],
         explanation: 'Instrumenting the machines of 154 people for roughly five months each showed password managers with no ' +
@@ -130,10 +130,10 @@ const securityAnalystQuestions = [
     {
         setup: 'Your team ranks vulnerability classes to fix by how often the scanner reports each one.',
         question: 'What does that ordering miss?',
-        a: 'Cheapest fixes',
-        b: 'Newest classes',
+        a: 'Cheapest possible fixes',
+        b: 'Newest flaw classes',
         c: 'Rare severe flaws',
-        e: 'Duplicate reports',
+        e: 'Duplicate scanner reports',
         mmr: 250,
         tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
         explanation: 'A survey of practitioners found no association between how often a vulnerability class is seen and how ' +
