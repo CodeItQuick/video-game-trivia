@@ -14545,8 +14545,16 @@ via supply chain, disclosure, time to patch and bug bounties.
 ---
 
 ### QUIZ-289 · Map the security ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-284, QUIZ-286, QUIZ-288
+
+**Shipped:** 2026-09-15 as pass 7. Maturity reads L4. All forty questions
+already keyed a claim and none rested on folklore, so nothing was rewritten and
+no index moved. **69 keyable claims are uncovered** and listed by line in
+`## Open gaps`, which is what the rounds draw from. The validator names each as
+a warning and passes. `validate-citation-wiring.mjs` passes and the dry run
+cites 40 of 40. The displaced CSP question stays displaced: no pass graded a
+browser-enforced mitigation.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14935,7 +14943,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | No        |
+| QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | No        |
 | QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | No        |

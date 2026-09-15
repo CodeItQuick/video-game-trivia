@@ -2,8 +2,8 @@
 
 - **Area:** `security`
 - **Banks:** `domain/src/security_questions/{security_analyst,security_engineer,penetration_tester,ciso}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-09-15
 
 Opened by QUIZ-092. All four tiers are in scope rather than the usual
@@ -170,6 +170,7 @@ never be keyed.
 | 4 | 2026-09-15 | L3 | 2 | folklore harvest; 20 claims added, 14 findings and 6 folklore; 15 sources |
 | 5 | 2026-09-15 | L3 | 2 | aimed at Awareness Training & Behaviour and Automated Vulnerability Detection; 25 claims added, 20 findings and 5 folklore; 21 sources |
 | 6 | 2026-09-15 | L3 | 4 | to the gate: Passwords, Design, Review and Automated; 30 claims added, 21 findings and 9 folklore; 24 sources |
+| 7 | 2026-09-15 | L4 | 0 | mapping pass: all forty questions already key one claim each; 69 keyable claims uncovered and listed for the rounds |
 
 ### Queries already run
 
@@ -267,6 +268,19 @@ query aimed at the cost of fixing early against late returned simulations,
 formulas and position papers and not one measurement, which is the shape
 `folklore` names. The displaced CSP question below still has no claim: no pass
 has graded a browser-enforced mitigation, so it stays here.
+
+**The L4 mapping pass ran on 2026-09-15 as QUIZ-289.** Every one of the forty
+questions already keyed a `strong` or `moderate` claim and no question rests on
+folklore, so nothing was rewritten and no index moved. Of 109 keyable claims,
+40 carry a question and **69 are uncovered**, by line: Passwords &
+Authentication `-26`, `-29`, `-30` and `-109` to `-118`; Awareness Training &
+Behaviour `-18` and `-84` to `-98`; Secure Code Review `-11`, `-56` to `-59`,
+`-74`, `-129`, `-131`, `-133`; Automated Vulnerability Detection `-99` to `-108`
+less the folklore rows, `-134`, `-135`; Secure Design & Lifecycle `-64`, `-68`,
+`-70`, `-71`, `-75`, `-119`, `-121`, `-123` to `-128`; Practice Adoption &
+Governance `-03`, `-07`, `-60` to `-62`, `-66`, `-73`, `-76` to `-79`, `-82`,
+`-83`, `-136`. The rounds draw from this list, appending only. The displaced CSP
+question below stays displaced: no pass graded a browser-enforced mitigation.
 
 **Only seven claims are graded `folklore`, and that is the binding shortage.**
 The rubric prefers at least one folklore-graded distractor per authored question,
