@@ -14378,8 +14378,13 @@ QUIZ-267 is the template.
 ---
 
 ### QUIZ-283 · Hold the security tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-282
+
+**Shipped:** 2026-09-15. `domain/tests/security-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+6 and the tiers within a tenth. No-empty-cell is left for QUIZ-290. Domain 412
+passing.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14872,7 +14877,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | No        |
+| QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | No        |
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | No        |
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | No        |
