@@ -14424,7 +14424,19 @@ security_engineer 7 and 9.
 ---
 
 ### QUIZ-285 · Take the security ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15 as pass 3. Two queries, eight sources, **47 boundaries**
+and **eight new rows**: seven `moderate` and one `folklore`. Maturity reads L3 and
+`validate-ledger.mjs` passes. Keyable claims go from 47 to 54, so the gate is 42
+away. Secure Code Review gained `-56` to `-59` (review coverage against security
+bugs, the Chromium case-control attributes, developers not spontaneously
+reviewing for security, and which issue kinds review catches). Practice Adoption
+& Governance gained `-60` to `-62` on dependency persistence, coordinated
+disclosure and issue resolution, plus folklore `-63`. security-05 stays
+`contested` with its confounders named; -11 and -45 both hold as breadth against
+frequency; -41 keys a claim about the literature. Measured rate: 3.5 keyable
+claims a query.
 
 **Discovered by:** planning E23 on 2026-09-15. Every keyable row has `—` in its
 Boundary column, and the validator requires boundaries at L3.
@@ -14884,7 +14896,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | No        |
+| QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | No        |
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | No        |
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | No        |

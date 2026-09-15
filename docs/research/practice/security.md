@@ -2,9 +2,9 @@
 
 - **Area:** `security`
 - **Banks:** `domain/src/security_questions/{security_analyst,security_engineer,penetration_tester,ciso}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-08-30
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-09-15
 
 Opened by QUIZ-092. All four tiers are in scope rather than the usual
 rookie-excluded three, for the same reason `software_testing` lists
@@ -21,54 +21,54 @@ never be keyed.
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| security-01 | Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful | moderate | — | [1] | `security_engineer.ts#1:key` |
-| security-02 | The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about | moderate | — | [1] | `security_engineer.ts#2:key` |
-| security-03 | Adoption of a bundle of measurable repository security practices is associated with fewer open vulnerabilities and substantially faster remediation and dependency-update times | moderate | — | [4] | — |
-| security-04 | Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count | moderate | — | [3][4] | `security_engineer.ts#3:key` |
-| security-05 | Aggregate security-practice scores predict vulnerability counts very weakly, and higher aggregate scores are associated with *more* reported vulnerabilities rather than fewer | contested | — | [3][4] | — |
-| security-06 | Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones | moderate | — | [4] | `ciso.ts#10:key` |
-| security-07 | Industry-wide adoption of software security activities showed little consistent growth until around 2015 and has increased strongly since | moderate | — | [6] | — |
-| security-08 | Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them | moderate | — | [6] | `security_engineer.ts#4:key` |
-| security-09 | Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture | moderate | — | [7] | `security_engineer.ts#5:key` |
-| security-10 | Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws | strong | — | [8][38][39][40][41] | `security_analyst.ts#4:key` |
-| security-11 | Code reviewers do raise security concerns across the great majority of coding weakness categories, so review is a viable security control and not only a quality one | moderate | — | [9][47] | — |
-| security-12 | A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation | moderate | — | [9][47] | `ciso.ts#8:key` |
-| security-13 | Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review | moderate | — | [10][48] | `ciso.ts#9:key` |
-| security-14 | Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models | moderate | — | [10] | `penetration_tester.ts#8:key` |
-| security-15 | Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes | moderate | — | [10] | `security_analyst.ts#10:key` |
-| security-16 | Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it | moderate | — | [5] | `ciso.ts#6:key` |
-| security-17 | Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates | moderate | — | [13] | `ciso.ts#5:key` |
-| security-18 | Security awareness training produces a large positive effect on knowledge and attitudes | strong | — | [14][20][15] | — |
-| security-19 | Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis | strong | — | [14] | `security_analyst.ts#3:key` |
-| security-20 | Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30% | moderate | — | [16] | `security_analyst.ts#7:key` |
-| security-21 | Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs | strong | — | [15] | `ciso.ts#1:key` |
-| security-22 | Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility | moderate | — | [17] | `ciso.ts#2:key` |
-| security-23 | Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once | moderate | — | [18] | `ciso.ts#3:key` |
-| security-24 | Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes | moderate | — | [19] | `ciso.ts#4:key` |
-| security-25 | Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement | strong | — | [22][42][43] | `security_analyst.ts#1:key` |
-| security-26 | Users forced to change passwords do not adopt markedly less secure coping behaviours, but the replacement passwords are no stronger than the ones they replace | moderate | — | [23] | — |
-| security-27 | Repeated security advice is internalised by users as important even when the evidence supporting it is scant | moderate | — | [23] | `security_analyst.ts#9:key` |
-| security-28 | Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity | strong | — | [24][29][43] | `security_analyst.ts#2:key` |
-| security-29 | Password strength and usability are not necessarily inversely correlated, so a stricter policy is not automatically a more burdensome one | moderate | — | [24] | — |
-| security-30 | Restrictive composition rules reduce dictionary-word similarity but do not reduce the use of personally meaningful information or password recycling | moderate | — | [25] | — |
-| security-31 | Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength | moderate | — | [26] | `security_analyst.ts#6:key` |
-| security-32 | Unusable password policies impose measurable productivity costs and drive users into insecure workarounds | strong | — | [27][44][45] | `security_analyst.ts#8:key` |
-| security-33 | Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn | moderate | — | [28] | `ciso.ts#7:key` |
-| security-34 | Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code | strong | — | [30][31][32] | `security_analyst.ts#5:key` |
-| security-35 | Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50% | moderate | — | [32] | `penetration_tester.ts#1:key` |
-| security-36 | Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review | moderate | — | [30][31] | `security_engineer.ts#10:key` |
-| security-37 | False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost | moderate | — | [33][37] | `penetration_tester.ts#2:key` |
-| security-38 | Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains | moderate | — | [36] | `penetration_tester.ts#3:key` |
-| security-39 | Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone | moderate | — | [34] | `penetration_tester.ts#4:key` |
-| security-40 | Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings | moderate | — | [35][46] | `penetration_tester.ts#5:key` |
-| security-41 | No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness | strong | — | [48] | `penetration_tester.ts#9:key` |
-| security-42 | Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement | moderate | — | [49] | `penetration_tester.ts#6:key` |
-| security-43 | Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so | moderate | — | [50] | `security_engineer.ts#6:key` |
-| security-44 | No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review | moderate | — | [51] | `penetration_tester.ts#7:key` |
-| security-45 | Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it | moderate | — | [47] | `security_engineer.ts#7:key` |
-| security-46 | Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed | moderate | — | [52] | `penetration_tester.ts#10:key` |
-| security-47 | The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority | moderate | — | [53] | `security_engineer.ts#8:key` |
-| security-48 | General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead | moderate | — | [54] | `security_engineer.ts#9:key` |
+| security-01 | Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful | moderate | Practitioner ratings from one agile survey; perceived impact, not measured defect outcomes | [1] | `security_engineer.ts#1:key` |
+| security-02 | The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about | moderate | Same survey; a gap between use and perceived impact, not a measured effect | [1] | `security_engineer.ts#2:key` |
+| security-03 | Adoption of a bundle of measurable repository security practices is associated with fewer open vulnerabilities and substantially faster remediation and dependency-update times | moderate | npm packages, observational; remediation and update times, not exploit outcomes | [4] | — |
+| security-04 | Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count | moderate | npm and PyPI Scorecard data; R² of 9 to 12 percent, so the ranking holds and the effect is small | [3][4] | `security_engineer.ts#3:key` |
+| security-05 | Aggregate security-practice scores predict vulnerability counts very weakly, and higher aggregate scores are associated with *more* reported vulnerabilities rather than fewer | contested | The reversal comes from a low-R² model whose authors name scarce vulnerability data, the lag between adopting a practice and detecting a vulnerability, and imperfect detection scripts as confounders. A count measures attention as well as exposure. A question may ask what a vulnerability count measures, never whether practices cause vulnerabilities | [3][4] | — |
+| security-06 | Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones | moderate | npm ecosystem; maturity measured by age, activity and downloads | [4] | `ciso.ts#10:key` |
+| security-07 | Industry-wide adoption of software security activities showed little consistent growth until around 2015 and has increased strongly since | moderate | BSIMM participants, firms that chose to be assessed; adoption is self-reported activity, not effectiveness | [6] | — |
+| security-08 | Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them | moderate | Same BSIMM population; the order is of adoption, not of value | [6] | `security_engineer.ts#4:key` |
+| security-09 | Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture | moderate | Two organisations measured; practice and culture instruments differ, so the finding is about the gap, not its size | [7] | `security_engineer.ts#5:key` |
+| security-10 | Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws | strong | Compliance measured against payment-card, health and ISO-style standards; a passed audit reflects a point in time and the standard's scope | [8][38][39][40][41] | `security_analyst.ts#4:key` |
+| security-11 | Code reviewers do raise security concerns across the great majority of coding weakness categories, so review is a viable security control and not only a quality one | moderate | Breadth over 40 weakness categories in OpenSSL and PHP; says which kinds reviewers can raise, not how often they do. Frequency is -45 | [9][47] | — |
+| security-12 | A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation | moderate | Same two projects; 30 to 36 percent acknowledged, 18 to 20 percent unfixed over disagreement | [9][47] | `ciso.ts#8:key` |
+| security-13 | Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review | moderate | Survey and multivocal review; adoption is self-reported and informal threat modelling would not count | [10][48] | `ciso.ts#9:key` |
+| security-14 | Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models | moderate | One Python security-smells study, so the testing-phase concentration is observed in one language community | [10] | `penetration_tester.ts#8:key` |
+| security-15 | Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes | moderate | Same study; perceived frequency and perceived impact are both developer ratings | [10] | `security_analyst.ts#10:key` |
+| security-16 | Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it | moderate | One IBM case study and a practitioner survey; correlation, not a trial | [5] | `ciso.ts#6:key` |
+| security-17 | Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates | moderate | Interview and survey work; outcomes are self-reported quality of security practice | [13] | `ciso.ts#5:key` |
+| security-18 | Security awareness training produces a large positive effect on knowledge and attitudes | strong | Meta-analysis of end-user training; knowledge and attitudes measured shortly after training | [14][20][15] | — |
+| security-19 | Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis | strong | Same meta-analysis; behaviour measured mostly by phishing-click proxies, so the null is about that measure | [14] | `security_analyst.ts#3:key` |
+| security-20 | Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30% | moderate | Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility | [16] | `security_analyst.ts#7:key` |
+| security-21 | Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs | strong | Review of training methods to 2023; the design weakness is of the literature, not of any one programme | [15] | `ciso.ts#1:key` |
+| security-22 | Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility | moderate | One trial in one organisation; the null is about adding classroom to an already multi-method package | [17] | `ciso.ts#2:key` |
+| security-23 | Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once | moderate | Review of phishing simulation studies, mostly organisational; adaptive means tailored to prior click behaviour | [18] | `ciso.ts#3:key` |
+| security-24 | Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes | moderate | One study with three delivery methods, measured at knowledge, attitude and behaviour | [19] | `ciso.ts#4:key` |
+| security-25 | Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement | strong | Measured on real expired-password histories at one university and confirmed analytically; assumes the attacker holds the old password | [22][42][43] | `security_analyst.ts#1:key` |
+| security-26 | Users forced to change passwords do not adopt markedly less secure coping behaviours, but the replacement passwords are no stronger than the ones they replace | moderate | Interview and survey of users under expiry policies; strength measured by guessability estimates | [23] | — |
+| security-27 | Repeated security advice is internalised by users as important even when the evidence supporting it is scant | moderate | Same population; the advice studied was password expiry | [23] | `security_analyst.ts#9:key` |
+| security-28 | Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity | strong | Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters | [24][29][43] | `security_analyst.ts#2:key` |
+| security-29 | Password strength and usability are not necessarily inversely correlated, so a stricter policy is not automatically a more burdensome one | moderate | Same studies; usability measured by creation time, recall and dropout | [24] | — |
+| security-30 | Restrictive composition rules reduce dictionary-word similarity but do not reduce the use of personally meaningful information or password recycling | moderate | One university's policy change; personal information measured by self-report | [25] | — |
+| security-31 | Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength | moderate | A 154-participant in-situ study; password manager users were few, so the null on manager use is weak | [26] | `security_analyst.ts#6:key` |
+| security-32 | Unusable password policies impose measurable productivity costs and drive users into insecure workarounds | strong | Two organisations, diary and interview data; cost measured in time and workarounds, not breaches | [27][44][45] | `security_analyst.ts#8:key` |
+| security-33 | Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn | moderate | German companies surveyed in 2023 against national guidance withdrawn in 2020; other countries unmeasured | [28] | `ciso.ts#7:key` |
+| security-34 | Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code | strong | C and Java benchmarks against real CVE-bearing code; the miss rate depends on the vulnerability class | [30][31][32] | `security_analyst.ts#5:key` |
+| security-35 | Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50% | moderate | Tools compared on one benchmark; commercial and open tools of the mid-2010s and 2020s, not one vendor | [32] | `penetration_tester.ts#1:key` |
+| security-36 | Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review | moderate | C analysers; the false-negative gain comes with a warning volume that roughly multiplies per tool added | [30][31] | `security_engineer.ts#10:key` |
+| security-37 | False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost | moderate | Industrial settings, mostly C and Java; per-alarm cost measured as inspection time | [33][37] | `penetration_tester.ts#2:key` |
+| security-38 | Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains | moderate | 76 percent irrelevance measured in C and C++ vulnerability-contributing commits, and 22 percent of those commits carry no warning at all | [36] | `penetration_tester.ts#3:key` |
+| security-39 | Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone | moderate | One study of web applications against the OWASP Top Ten; more classes, not necessarily more true findings | [34] | `penetration_tester.ts#4:key` |
+| security-40 | Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings | moderate | Model generations of 2024 and 2025 against SAST on repo-level benchmarks; a later model can move both numbers | [35][46] | `penetration_tester.ts#5:key` |
+| security-41 | No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness | strong | Multivocal review of 109 sources; absence of causal evidence, not evidence of no effect. A question asks what the evidence base contains, never whether threat modelling works | [48] | `penetration_tester.ts#9:key` |
+| security-42 | Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement | moderate | One controlled experiment with 150 developers on one vulnerability type; the checklist null is about adding it to a security prompt | [49] | `penetration_tester.ts#6:key` |
+| security-43 | Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so | moderate | Chromium only; the association held after controlling for file size, and reviewer security experience reverses it | [50] | `security_engineer.ts#6:key` |
+| security-44 | No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review | moderate | Controlled experiment with 30 developers on one web application; accuracy measured against seeded vulnerabilities | [51] | `penetration_tester.ts#7:key` |
+| security-45 | Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it | moderate | OpenStack and Qt; 614 of 20,995 keyword-matched comments were security-related, so prevalence is a share of comments while -11 counts categories. Both hold | [47] | `security_engineer.ts#7:key` |
+| security-46 | Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed | moderate | Ten open-source projects; 1.8 to 24 times more likely, a range that depends on the project | [52] | `penetration_tester.ts#10:key` |
+| security-47 | The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority | moderate | One thesis with human-subject experiments; variants compared on threats elicited, not on vulnerabilities shipped | [53] | `security_engineer.ts#8:key` |
+| security-48 | General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead | moderate | One AI review product evaluated on seeded flaws in 2025; the finding is about that product generation | [54] | `security_engineer.ts#9:key` |
 | security-49 | Requiring users to change their passwords periodically improves account security | folklore | — |  | `security_analyst.ts#1:distractor`, `ciso.ts#7:distractor` |
 | security-50 | Passing a security compliance audit means the system is secure | folklore | — |  | `security_analyst.ts#4:distractor` |
 | security-51 | Security awareness training changes what employees actually do, not only what they know | folklore | — |  | `security_analyst.ts#3:distractor`, `ciso.ts#3:distractor` |
@@ -76,6 +76,14 @@ never be keyed.
 | security-53 | Putting more reviewers on a change catches more security defects | folklore | — |  | `penetration_tester.ts#6:distractor`, `security_engineer.ts#6:distractor` |
 | security-54 | Threat modelling has been shown to reduce vulnerabilities in shipped software | folklore | — |  | `penetration_tester.ts#9:distractor` |
 | security-55 | Character-class complexity rules produce stronger passwords than length requirements do | folklore | — |  | `security_analyst.ts#2:distractor` |
+| security-56 | Code review coverage of pull requests is associated with fewer reported security bugs across thousands of GitHub projects | moderate | 3,126 projects, observational; security bugs are reported issues, not confirmed vulnerabilities | [55] | — |
+| security-57 | Time spent on a review, prior mutual reviews between the pair, and reviewing a bug fix raise the odds that a security defect is caught, while more directories under review, a reviewer's total review load and a file's prior commit count lower them | moderate | Chromium OS only, a case-control study of 890 reviews | [56] | — |
+| security-58 | Most developers do not spontaneously focus on security during code review and say they do only when asked, and most companies provide no security training while expecting reviewers to catch security issues | moderate | 10 interviews and 182 survey responses, self-report | [57] | — |
+| security-59 | Code review catches security issues that need project knowledge, such as race conditions, access control and regular-expression denial of service, and about 55 percent of raised issues are fixed | moderate | 171 npm pull requests with a raised security issue | [58] | — |
+| security-60 | Most dependency vulnerabilities persist for a whole year of observation, the resolved ones take three to five months, and project activity, popularity and developer experience do not predict better handling | moderate | 450 Java, Python and Ruby projects over 2017 to 2018 | [59][62] | — |
+| security-61 | Over 80 percent of open-source practitioners support coordinated vulnerability disclosure, about 55 percent of vulnerabilities follow it, and 42 percent are discussed in public issues before disclosure | moderate | 8,073 open-source projects from 2017 to 2023 and a practitioner survey | [60] | — |
+| security-62 | A security issue report is resolved sooner when the first reaction is fast and when it references a known vulnerability, and most reports carry no reproduction data | moderate | 3,493 reports in 182 GitHub projects; association, not a trial | [61] | — |
+| security-63 | Popular, active open-source projects handle their dependency vulnerabilities better than obscure ones | folklore | — |  | — |
 
 ## Research log
 
@@ -83,6 +91,7 @@ never be keyed.
 |---|---|---|---|---|
 | 1 | 2026-08-30 | L1 | 4 | 40 claims, ungraded |
 | 2 | 2026-08-30 | L2 | 4 | all 40 graded; 15 claims added, 8 findings and 7 folklore |
+| 3 | 2026-09-15 | L3 | 2 | 47 boundaries; 8 claims added, 7 findings and 1 folklore; 8 sources |
 
 ### Queries already run
 
@@ -96,6 +105,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `compliance with security standards does not reduce breaches organizations`
 - `code review effectiveness detecting security vulnerabilities empirical`
 - `threat modeling effectiveness empirical evaluation secure design`
+- `open source security practices Scorecard vulnerability count reporting bias project popularity attention`
+- `proportion of code review comments that raise security concerns open source projects empirical`
 
 ## Open gaps
 
@@ -124,26 +135,24 @@ specific mitigations.
 mitigation would let the question key a claim, and an L3 pass that retires one
 would free an index. QUIZ-104 was skipped on this reasoning.
 
-**The L3 pass finds boundaries**, querying each keyable claim for moderating
-factors. Every `strong` and `moderate` claim above still has `—` in its Boundary
-column, and the validator starts requiring those at L3.
+**The L3 pass ran on 2026-09-15 as QUIZ-285**, and every keyable row now carries
+a boundary. The three it was aimed at settled this way:
 
-**Three claims want the L3 pass most**, because their boundary is where the
-question lives:
+- **security-05 stays `contested`.** Its authors name three confounders, and a
+  reported vulnerability count measures attention as well as exposure. A question
+  may ask what the count measures. `security-06` is the top rung of Practice
+  Adoption & Governance instead.
+- **security-11 and security-45 both hold.** One counts weakness categories in
+  two projects and the other counts security comments as a share of all
+  comments in two others. Breadth and frequency are different measures.
+- **security-41 keys a claim about the literature.** The honest stem asks what
+  the evidence base contains.
 
-- **security-05** is the only `contested` claim and it is contested against its
-  own authors: one study finds higher aggregate practice scores accompany *more*
-  reported vulnerabilities, a later one from the same group finds aggregate
-  adoption accompanies fewer. The likely reconciler is that vulnerability *count*
-  measures attention as much as exposure, so a well-maintained project reports
-  more because someone is looking. It may not be keyed until that is settled.
-- **security-11 against security-45.** Reviewers raise security concerns across
-  35 of 40 weakness categories, yet security is not prevalently discussed in
-  review. Breadth and frequency are different measures and both can hold, but the
-  boundary needs stating before either keys a question.
-- **security-41.** "No causal evidence exists" is a claim about the literature,
-  not about threat modelling. Keying it demands care: the honest question asks
-  what the evidence base contains, never whether threat modelling works.
+The pass banked what its two queries returned: seven findings and one folklore
+row. Secure Code Review gained `-56` to `-59`, and Practice Adoption &
+Governance gained `-60` to `-62` on disclosure, patch time and dependency
+handling, which were open gaps below. `-63` is the first folklore row for that
+line.
 
 **Only seven claims are graded `folklore`, and that is the binding shortage.**
 The rubric prefers at least one folklore-graded distractor per authored question,
@@ -247,3 +256,11 @@ will keep naming the definitional remainder rather than absorbing it.
 52. [Identifying the characteristics of vulnerable code changes: an empirical study](https://consensus.app/papers/details/024a7f2592fd58ff9afd1b41aba2260d/?utm_source=claude_desktop) (A. Bosu et al., 2014, FSE, DOI: 10.1145/2635868.2635880)
 53. [An empirical investigation into human judgments of security threats](https://consensus.app/papers/details/9bdab9d4f9775172a0f0817896d4171b/?utm_source=claude_desktop) (W. Mbaka, 2026, DOI: 10.5463/thesis.1757)
 54. [GitHub's Copilot Code Review: Can AI Spot Security Flaws Before You Commit?](https://consensus.app/papers/details/0c81e1e0c31f5ba79316347ea8087252/?utm_source=claude_desktop) (A. Amro et al., 2025, ArXiv, DOI: 10.48550/arxiv.2509.13650)
+55. [A Large-Scale Study of Modern Code Review and Security in Open Source Projects](https://consensus.app/papers/details/8b170fbd5bc95b578207f609fca163a2/?utm_source=claude_desktop) (Christopher Thompson et al., 2017, PROMISE, DOI: 10.1145/3127005.3127014)
+56. [Why Security Defects Go Unnoticed During Code Reviews? A Case-Control Study of the Chromium OS Project](https://consensus.app/papers/details/b5819a6ec7f5542bb247bdaa9142afee/?utm_source=claude_desktop) (Rajshakhar Paul et al., 2021, ICSE, DOI: 10.1109/icse43902.2021.00124)
+57. [Software security during modern code review: the developer's perspective](https://consensus.app/papers/details/396237a14ea15e9bbf37e376fb590fc4/?utm_source=claude_desktop) (Larissa Braz et al., 2022, ESEC/FSE, DOI: 10.1145/3540250.3549135)
+58. [Empirical analysis of security-related code reviews in npm packages](https://consensus.app/papers/details/b954b98491a85a1bbc7fca05fb7f427a/?utm_source=claude_desktop) (Mahmoud Alfadel et al., 2023, J. Syst. Softw., DOI: 10.1016/j.jss.2023.111752)
+59. [Out of sight, out of mind? How vulnerable dependencies affect open-source projects](https://consensus.app/papers/details/3dfda4a83ba65a2b92301127a454f9c0/?utm_source=claude_desktop) (Gede Artha Azriadi Prana et al., 2021, Empirical Software Engineering, DOI: 10.1007/s10664-021-09959-3)
+60. [An Empirical Study on Vulnerability Disclosure Management of Open Source Software Systems](https://consensus.app/papers/details/936dee71543a5ced8e0138b6f86ead1e/?utm_source=claude_desktop) (Shuhan Liu et al., 2025, ACM TOSEM, DOI: 10.1145/3716822)
+61. [How do developers deal with security issue reports on GitHub?](https://consensus.app/papers/details/9b77bd7dc1f2510e982eefa8195b5ab9/?utm_source=claude_desktop) (Noah Bühlmann et al., 2021, ACM SAC, DOI: 10.1145/3477314.3507123)
+62. [Insights into Vulnerability Trends in Maven Artifacts: Recurrence, Popularity, and User Behavior](https://consensus.app/papers/details/87409c529c2b540282c32cd870f18c42/?utm_source=claude_desktop) (Courtney Bodily et al., 2025, MSR, DOI: 10.1109/msr66628.2025.00051)
