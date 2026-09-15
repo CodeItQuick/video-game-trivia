@@ -9,7 +9,7 @@ const cisoQuestions = [
         c: 'Uncontrolled study designs',
         e: 'Vendor authorship',
         mmr: 400,
-        tags: ['Security Awareness', 'Training'],
+        tags: ['Awareness Training & Behaviour', 'Training'],
         explanation: 'A systematic review of 142 studies found the great majority reporting training as effective, and the ' +
             'literature dominated by non-experimental pretest-posttest designs with small samples, often run on populations ' +
             'that were not employees. The results do not conflict, which is part of the problem: a body of uncontrolled ' +
@@ -23,7 +23,7 @@ const cisoQuestions = [
         c: 'No further drop',
         e: 'Drop among seniors',
         mmr: 400,
-        tags: ['Security Awareness', 'Training'],
+        tags: ['Awareness Training & Behaviour', 'Training'],
         explanation: 'A mixed factorial trial added instructor-led classroom training on top of an existing video, game and ' +
             'text package and found no significant further reduction in phishing susceptibility. Participants nonetheless ' +
             'preferred the classroom format when forced to choose one. Preference and effect are different measurements, and ' +
@@ -37,7 +37,7 @@ const cisoQuestions = [
         c: 'Repeated adaptive practice',
         e: 'Certification tests',
         mmr: 400,
-        tags: ['Security Awareness', 'Phishing'],
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
         explanation: 'Simulation-based training reduced susceptibility most where it was adaptive, aware of the individual\'s ' +
             'behaviour, and reinforced over time rather than delivered as a single event. A once-a-year session is the format ' +
             'the evidence supports least, and it is also the format most organisations buy, because it is the one that fits ' +
@@ -51,7 +51,7 @@ const cisoQuestions = [
         c: 'Changing behaviour',
         e: 'Meeting audit',
         mmr: 400,
-        tags: ['Security Awareness', 'Training'],
+        tags: ['Awareness Training & Behaviour', 'Training'],
         explanation: 'Testing several intervention strategies against knowledge, attitude and behaviour, all formats raised ' +
             'knowledge about equally. Where they separated was behaviour, with text-based and game-based formats ahead of the ' +
             'others, and attitudes, which shifted more when the same message arrived through more than one channel. Choosing ' +
@@ -65,7 +65,7 @@ const cisoQuestions = [
         c: 'The motivation',
         e: 'Mandate then motivation',
         mmr: 400,
-        tags: ['Security Culture', 'Secure Coding'],
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
         explanation: 'Interviews with developers, read through self-determination theory, associated better security outcomes ' +
             'with teams driven internally toward security rather than responding to an external requirement. Knowledge and ' +
             'motivation turned out to be entangled: developers who wanted to get it right also sought out the learning. A ' +
@@ -79,7 +79,7 @@ const cisoQuestions = [
         c: 'Prior training',
         e: 'Tool availability',
         mmr: 400,
-        tags: ['Security Awareness', 'Secure Coding'],
+        tags: ['Practice Adoption & Governance', 'Training'],
         explanation: 'Surveying security-focused projects against thirteen common practices, training correlated positively ' +
             'with practice use, while perceived ease of use and perceived effectiveness did not show the expected ' +
             'relationship and varied practice by practice. That inverts the usual assumption, which is that people adopt what ' +
@@ -93,7 +93,7 @@ const cisoQuestions = [
         c: 'About a half',
         e: 'Nearly all',
         mmr: 400,
-        tags: ['Authentication', 'Compliance'],
+        tags: ['Passwords & Authentication', 'Compliance'],
         explanation: 'Surveyed three years after the German federal guidance removed password expiry, 45% of companies still ' +
             'used it. The two reasons given were that it increases security, which the research does not support, and that ' +
             'some stakeholder still demands it, which is the more honest answer. Withdrawing a recommendation does not ' +
@@ -107,7 +107,7 @@ const cisoQuestions = [
         c: 'Actual remediation',
         e: 'Tool accuracy',
         mmr: 400,
-        tags: ['Code Review', 'Risk Management'],
+        tags: ['Secure Code Review', 'Risk Management'],
         explanation: 'Across 135,560 review comments in OpenSSL and PHP, developers acted on roughly four in ten security ' +
             'concerns raised. About a third were merely acknowledged, and around a fifth went unfixed because the developer ' +
             'and reviewer disagreed on the solution. Raising a concern and resolving one are separate events, so a metric ' +
@@ -121,7 +121,7 @@ const cisoQuestions = [
         c: 'Among least adopted',
         e: 'Rising fastest',
         mmr: 400,
-        tags: ['Threat Modelling', 'Secure Design'],
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
         explanation: 'Practitioner surveys put threat modelling near the bottom of adoption, far behind penetration testing ' +
             'and code review, despite its prominence in every secure development lifecycle model. Cost, expertise and the ' +
             'difficulty of fitting it into an iterative workflow are the reasons practitioners give. The gap between how ' +
@@ -135,7 +135,7 @@ const cisoQuestions = [
         c: 'Established busy teams',
         e: 'Equally everywhere',
         mmr: 400,
-        tags: ['Vulnerability Management', 'Risk Management'],
+        tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'Across 145,000 packages, the same measurable practices produced better outcomes in repositories that ' +
             'were mature, actively maintained, larger, widely used and carrying many contributors than in small or dormant ' +
             'ones. Practice effectiveness is moderated by the context it lands in, so a uniform mandate buys unequal value. ' +

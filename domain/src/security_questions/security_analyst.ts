@@ -7,7 +7,7 @@ const securityAnalystQuestions = [
         c: 'New password derivable',
         e: 'Reuse eliminated',
         mmr: 250,
-        tags: ['Authentication', 'Passwords'],
+        tags: ['Passwords & Authentication', 'Passwords'],
         explanation: 'A study of more than 7700 accounts built a search that starts from a user\'s old password and finds the ' +
             'replacement, because people transform the password they had rather than choosing a new one. Expiration therefore ' +
             'fails at the job it is defended on, which is revoking an attacker who already holds the password. The forced ' +
@@ -21,7 +21,7 @@ const securityAnalystQuestions = [
         c: 'Require more length',
         e: 'Add a captcha',
         mmr: 250,
-        tags: ['Authentication', 'Passwords'],
+        tags: ['Passwords & Authentication', 'Passwords'],
         explanation: 'Studies across more than 20,000 participants compared 15 policies and found that requirements built on ' +
             'length produce passwords that are both harder to guess and easier to live with than requirements built on ' +
             'character classes. Strength and usability turned out not to trade off the way the complexity rules assumed. ' +
@@ -35,7 +35,7 @@ const securityAnalystQuestions = [
         c: 'Far below knowledge',
         e: 'Identical across methods',
         mmr: 250,
-        tags: ['Security Awareness', 'Training'],
+        tags: ['Awareness Training & Behaviour', 'Training'],
         explanation: 'A meta-analysis of 69 studies found a large effect on what people know and believe, and a much smaller ' +
             'effect on what they actually do, small enough that it could not be separated from no effect at all. A rise in ' +
             'test scores is therefore evidence that the training taught something, and not evidence that anyone will behave ' +
@@ -49,7 +49,7 @@ const securityAnalystQuestions = [
         c: 'Little about security',
         e: 'Standard was outdated',
         mmr: 250,
-        tags: ['Compliance', 'Risk Management'],
+        tags: ['Practice Adoption & Governance', 'Compliance'],
         explanation: 'Work across regulated industries keeps finding the same gap: passing an audit certifies that documented ' +
             'controls were present on the day, not that the system resists attack. Modelling shows a higher standard can even ' +
             'lower real security where compliance reduces liability, and case analysis of breached organisations finds many ' +
@@ -63,7 +63,7 @@ const securityAnalystQuestions = [
         c: 'Most of them',
         e: 'Every single one',
         mmr: 250,
-        tags: ['Static Analysis', 'Tooling'],
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
         explanation: 'Evaluated against real reported vulnerabilities rather than synthetic test suites, static analysers missed ' +
             'roughly half to four fifths of them, and the same tools score well on the synthetic benchmarks they are usually ' +
             'advertised against. A clean run is evidence about the tool\'s rules, not about the code. Running several tools ' +
@@ -77,7 +77,7 @@ const securityAnalystQuestions = [
         c: 'Did not change',
         e: 'Rose slightly',
         mmr: 250,
-        tags: ['Authentication', 'Passwords'],
+        tags: ['Passwords & Authentication', 'Passwords'],
         explanation: 'Instrumenting the machines of 154 people for roughly five months each showed password managers with no ' +
             'measurable effect on either reuse or strength, and showed reuse to be far more common than surveys had suggested ' +
             'once partial reuse was counted. Once someone has too many passwords to hold, they cope by reusing pieces of ones ' +
@@ -91,7 +91,7 @@ const securityAnalystQuestions = [
         c: 'About one eighth',
         e: 'About four fifths',
         mmr: 250,
-        tags: ['Security Awareness', 'Phishing'],
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
         explanation: 'Reviewing 26 studies of what remains after training, post-training phishing susceptibility commonly sat ' +
             'above one in ten, with knowledge gaps above three in ten. Training moves the number; it does not take it to zero, ' +
             'and planning as though it does leaves the residual exposure unmanaged. The useful question after a programme is ' +
@@ -105,7 +105,7 @@ const securityAnalystQuestions = [
         c: 'Productivity and security',
         e: 'Slower logins only',
         mmr: 250,
-        tags: ['Authentication', 'Security Culture'],
+        tags: ['Passwords & Authentication', 'Security Culture'],
         explanation: 'Diary studies of real workplace password use found staff who wanted to be secure but could not meet ' +
             'policies written without regard to their actual tasks, so they built workarounds. The cost lands twice: on the ' +
             'organisation\'s output, because the work slows, and on its security, because the workaround is what the policy ' +
@@ -119,7 +119,7 @@ const securityAnalystQuestions = [
         c: 'Repeated advice',
         e: 'Breach coverage',
         mmr: 250,
-        tags: ['Security Awareness', 'Security Culture'],
+        tags: ['Passwords & Authentication', 'Security Culture'],
         explanation: 'Surveys of people under expiration policies found they overwhelmingly rated periodic changes as important ' +
             'to account security, while the researchers noted the supporting evidence is scant. Repetition is what did the ' +
             'work: advice heard often enough gets internalised as true regardless of what backs it. This is worth knowing ' +
@@ -133,7 +133,7 @@ const securityAnalystQuestions = [
         c: 'Rare severe flaws',
         e: 'Duplicate reports',
         mmr: 250,
-        tags: ['Risk Management', 'Vulnerability Management'],
+        tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
         explanation: 'A survey of practitioners found no association between how often a vulnerability class is seen and how ' +
             'damaging it is judged to be. Remote code execution was reported less often than injection flaws and rated far ' +
             'higher in impact. Ordering the queue by frequency therefore sorts by the wrong variable, and the classes it ' +

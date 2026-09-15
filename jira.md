@@ -14330,7 +14330,29 @@ check in `append-questions.mjs` runs before the append.
 ---
 
 ### QUIZ-282 · Group the security bank into six categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15. `security-categories.ts` declares the six lines, the
+questioner exposes them, and all forty questions carry the category first and a
+free tag second. `'security'` is in `UNDER_CONVERSION`, and
+`drafted-topics.test.js` now uses `frontend` as its unconverted proof bank,
+since `security` was that proof. Domain 406 and server 319 passing. The
+citation dry run reports 40 questions cited, unchanged.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | security_analyst | penetration_tester | security_engineer | ciso | total |
+|---|---|---|---|---|---|
+| Passwords & Authentication | 5 | **0** | **0** | 1 | 6 |
+| Awareness Training & Behaviour | 2 | **0** | **0** | 4 | 6 |
+| Secure Code Review | **0** | 3 | 3 | 1 | 7 |
+| Automated Vulnerability Detection | 1 | 5 | 1 | **0** | 7 |
+| Secure Design & Lifecycle | **0** | 2 | 4 | 1 | 7 |
+| Practice Adoption & Governance | 2 | **0** | 2 | 3 | 7 |
+
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** No
+question is provisional: every one keys a security claim, so none sits on
+another bank's ground.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14849,7 +14871,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | No        |
+| QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | No        |
 | QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | No        |
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | No        |

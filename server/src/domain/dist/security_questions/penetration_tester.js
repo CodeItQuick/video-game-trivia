@@ -9,7 +9,7 @@ const penetrationTesterQuestions = [
         c: 'No significant difference',
         e: 'Newest performed best',
         mmr: 300,
-        tags: ['Static Analysis', 'Tooling'],
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
         explanation: 'Tested against the same benchmark suites, commercial and open-source static analysers showed no ' +
             'statistically significant difference in their ability to detect security vulnerabilities, and per-category ' +
             'recall sat at or below half. One study noted that is comparable to or worse than guessing. Which tool you buy ' +
@@ -23,7 +23,7 @@ const penetrationTesterQuestions = [
         c: 'About fifteen minutes',
         e: 'A few seconds',
         mmr: 300,
-        tags: ['Static Analysis', 'Vulnerability Management'],
+        tags: ['Automated Vulnerability Detection', 'Vulnerability Management'],
         explanation: 'Measured inside a large enterprise, manual inspection of a single static analysis alarm ran to roughly ' +
             'ten to twenty minutes, against a dataset where three quarters of the alarms were false. Multiply that by the ' +
             'alert count before promising a timeline. The cost of a scanner is not the licence, it is the human hours its ' +
@@ -37,7 +37,7 @@ const penetrationTesterQuestions = [
         c: 'About one quarter',
         e: 'About two thirds',
         mmr: 300,
-        tags: ['Static Analysis', 'Vulnerability Management'],
+        tags: ['Automated Vulnerability Detection', 'Vulnerability Management'],
         explanation: 'Studied against real vulnerability-contributing commits, at least three quarters of the warnings landing ' +
             'inside a genuinely vulnerable function had nothing to do with the vulnerability that function contained. The ' +
             'tool was right about the location and wrong about the reason. Treating a warning as a pointer to the real defect ' +
@@ -51,7 +51,7 @@ const penetrationTesterQuestions = [
         c: 'Add dynamic testing',
         e: 'Run scans nightly',
         mmr: 300,
-        tags: ['Static Analysis', 'Tooling'],
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
         explanation: 'Static, dynamic and interactive testing are built on different techniques, so they fail on different ' +
             'things, and combining across those types detects more classes than stacking more tools of the same type. Adding ' +
             'a second static analyser does help, but it mostly duplicates the first tool\'s blind spots while adding to the ' +
@@ -65,7 +65,7 @@ const penetrationTesterQuestions = [
         c: 'They rise sharply',
         e: 'They stay level',
         mmr: 300,
-        tags: ['Static Analysis', 'Tooling'],
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
         explanation: 'Benchmarked side by side, language models found far more of the real vulnerabilities than the rule-based ' +
             'scanners did, and produced substantially more false alarms while doing it, along with imprecise line-level ' +
             'locations. The recall is genuinely better; the noise is genuinely worse. That combination suits early broad ' +
@@ -79,7 +79,7 @@ const penetrationTesterQuestions = [
         c: 'Asking for security',
         e: 'Senior reviewers only',
         mmr: 300,
-        tags: ['Code Review', 'Secure Coding'],
+        tags: ['Secure Code Review', 'Secure Coding'],
         explanation: 'In an experiment with 150 developers, simply telling reviewers to look for security raised the ' +
             'probability of finding a vulnerability roughly eightfold, and adding a security checklist on top of that added ' +
             'nothing measurable, even when the checklist was tailored to the change. Reviewers were already capable; they ' +
@@ -93,7 +93,7 @@ const penetrationTesterQuestions = [
         c: 'Experience predicted nothing',
         e: 'Experience doubled findings',
         mmr: 300,
-        tags: ['Code Review', 'Secure Coding'],
+        tags: ['Secure Code Review', 'Secure Coding'],
         explanation: 'Thirty hired developers reviewed a small application seeded with seven known vulnerabilities. None found ' +
             'all of them, and more years of experience did not make a reviewer more accurate or more effective. Reports of ' +
             'false vulnerabilities correlated with reports of real ones, so the reviewers who found more also cried wolf ' +
@@ -107,7 +107,7 @@ const penetrationTesterQuestions = [
         c: 'Testing phase',
         e: 'Maintenance phase',
         mmr: 300,
-        tags: ['Secure Coding', 'Vulnerability Management'],
+        tags: ['Secure Design & Lifecycle', 'Vulnerability Management'],
         explanation: 'Surveyed practitioners reported that vulnerability detection happens overwhelmingly during testing, ' +
             'while only a minority described security as systematically integrated across every phase. The lifecycle diagram ' +
             'and the lived process are different documents. This matters because the activities practitioners themselves ' +
@@ -121,7 +121,7 @@ const penetrationTesterQuestions = [
         c: 'Practitioner perceptions only',
         e: 'Vendor benchmarks',
         mmr: 300,
-        tags: ['Threat Modelling', 'Secure Design'],
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
         explanation: 'A review of 109 academic and industry sources found no direct causal evidence, such as a controlled ' +
             'experiment, that threat modelling improves the security of a shipped application. The reviewers are careful ' +
             'about what that means: it is an absence of evidence, not evidence that the practice is useless, and the ' +
@@ -135,7 +135,7 @@ const penetrationTesterQuestions = [
         c: 'Large newcomer diffs',
         e: 'Test-only changes',
         mmr: 300,
-        tags: ['Code Review', 'Risk Management'],
+        tags: ['Secure Code Review', 'Risk Management'],
         explanation: 'Across 267,046 review requests in ten open-source projects, changes from less experienced contributors ' +
             'were between roughly two and twenty-four times more likely to be vulnerable, and the chance of a vulnerability ' +
             'rose with the number of lines changed. Modified files were riskier than new ones. Size and author familiarity ' +
