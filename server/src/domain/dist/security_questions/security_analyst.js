@@ -537,5 +537,203 @@ const securityAnalystQuestions = [
         tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'In a study of Python security smells, developers\' perceived frequency of a vulnerability class was not associated with its perceived impact. Both are developer ratings rather than measured outcomes. The consequence for prioritisation is direct: a queue ordered by how often something is seen can push the rare, high-impact classes to the bottom.'
     },
+    {
+        setup: 'National guidance dropped mandatory password expiry in 2020. You survey companies three years later.',
+        question: 'How many still required it?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Compliance'],
+        explanation: 'German companies surveyed in 2023, three years after the federal office withdrew its recommendation for periodic expiry, still required it in roughly half of cases. Other national contexts were not measured. A withdrawn recommendation does not withdraw the policy it created, and the belief that expiry improves security survives the guidance that once carried it.'
+    },
+    {
+        setup: 'Your pilot asks thirty people to set up five different second-factor methods for the first time.',
+        question: 'Which methods caused setup trouble?',
+        a: 'All of them',
+        b: 'None of them',
+        c: 'Token and OTP',
+        e: 'SMS only',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'In the laboratory half of the study, 30 participants set up five common two-factor methods and in general found them easy to set up. A few experienced difficulty with a hardware token and with a one-time-password app. The two-week daily-use half found all five methods rated highly usable, so the friction concentrates at setup for two methods rather than in daily use.'
+    },
+    {
+        setup: 'You review how staff configured their consumer accounts: second factor on the phone, recovery code nowhere.',
+        question: 'What is the main risk in that setup?',
+        a: 'Weaker passwords',
+        b: 'Phishing exposure',
+        c: 'Permanent lockout',
+        e: 'Slower logins',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Account Recovery'],
+        explanation: 'A study of real account settings found many users would miss access to their accounts on losing a single authentication device, because every factor and recovery route ran through it. Security and accessibility are configured together: a setup that keeps an adversary out while keeping the owner in needs a recovery option the owner has not lost along with the phone.'
+    },
+    {
+        setup: 'A meta-analysis pools end-user cybersecurity training studies and reports effect sizes.',
+        question: 'Where was the effect large?',
+        a: 'On behaviour',
+        b: 'On incidents',
+        c: 'On knowledge',
+        e: 'Nowhere',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'The meta-analysis found a large positive effect of training on knowledge and attitudes, measured shortly after training. The same analysis found the effect on behaviour much weaker and not distinguishable from zero. Training reliably teaches. Whether the teaching changes what people do is the question the strong effect does not answer.'
+    },
+    {
+        setup: 'Researchers sent staff a series of spear-phishing emails and served training to whoever clicked.',
+        question: 'How did most participants behave across emails?',
+        a: 'Improved steadily',
+        b: 'Clicked at random',
+        c: 'All or none',
+        e: 'Improved after training',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Across three trials, many participants either clicked every link or none, regardless of whether they had received training, and message framing had no significant effect. The behaviour was consistent within a person rather than shaped by the intervention. The study could not even test its framing hypothesis properly, because employees failed to read the training materials.'
+    },
+    {
+        setup: 'Your simulation results differ sharply between departments even though everyone had the same training.',
+        question: 'What did the enterprise study find?',
+        a: 'Departments were identical',
+        b: 'Purely random variation',
+        c: 'Real unit differences',
+        e: 'Uneven training gaps',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a controlled experiment across about 5,000 employees of one financial institution, phishing click-through rates varied between business units, and personalised phrasing raised engagement with the simulation. The timing of training before the email did not significantly change the rate. Where someone works predicted their clicking better than when they were trained.'
+    },
+    {
+        setup: 'You enable a general-purpose AI code reviewer and seed a pull request with an injection flaw.',
+        question: 'What did such assistants usually do?',
+        a: 'Flagged the injection',
+        b: 'Blocked the merge',
+        c: 'Commented on style',
+        e: 'Requested tests',
+        mmr: 250,
+        tags: ['Secure Code Review', 'AI Assistants'],
+        explanation: 'An evaluation of a general-purpose AI code review assistant on seeded flaws found it frequently missing critical vulnerability classes such as injection and cross-site scripting, and directing its feedback at style and typographical issues instead. The finding is about one product generation in 2025. A reviewer that talks about formatting is not a control against injection.'
+    },
+    {
+        setup: 'Two developers triage scanner warnings. One has used the scanner before and one has security experience too.',
+        question: 'How did their accuracy compare with novices?',
+        a: 'About the same',
+        b: 'Only slightly better',
+        c: 'Two to three times',
+        e: 'Ten times better',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Static Analysis'],
+        explanation: 'In an industry experiment with real vulnerabilities, specific experience with the analyser more than doubled the number of correctly identified security warnings, and security experience combined with tool experience almost tripled it. Average developers without either did no better than chance. The skill that reads a warning correctly is specific, and it is not the same thing as seniority.'
+    },
+    {
+        setup: 'Reviewers raise a security concern and the author disagrees about how to fix it.',
+        question: 'How often does the concern then ship unfixed?',
+        a: 'Hardly ever at all',
+        b: 'About one in twenty',
+        c: 'About one in five',
+        e: 'Nearly every time',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In OpenSSL and PHP, 18 to 20 percent of raised security concerns went unfixed because the developer and reviewer disagreed about the solution, and another 30 to 36 percent were merely acknowledged. Only 39 to 41 percent drew an attempt to address them. A disagreement about the fix is one of the two main routes by which an identified weakness reaches release.'
+    },
+    {
+        setup: 'A junior developer hits a wall of analyser alerts and goes online for help.',
+        question: 'What kind of problem do most such questions show?',
+        a: 'Missing features',
+        b: 'Licensing confusion',
+        c: 'Communication failure',
+        e: 'Slow performance',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Of 280 Stack Overflow questions about static analysis alerts, 44.6 percent indicated a communication challenge between the tool and the developer, consistent with notification communication theory. The most common question was how to ignore or filter alerts, followed by how to validate a false positive. The tool said something, and the developer could not tell what it wanted.'
+    },
+    {
+        setup: 'You shortlist analysers and ask each vendor how the tool uses what a developer already knows about the code.',
+        question: 'How commonly is that supported?',
+        a: 'Most',
+        b: 'Half',
+        c: 'Rarely',
+        e: 'All',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'The usability audit of 46 static analysis tools found the integration of user knowledge strongly neglected, even though it could improve the handling of false positives and tune results to the developer. More than half gave poor warning messages and about three quarters offered hardly any fix support. The developer knows things about the code that the tool has no way to be told.'
+    },
+    {
+        setup: 'You must choose one static analyser and the vendors each claim superior detection.',
+        question: 'What does the head-to-head evidence support?',
+        a: 'One clear leader',
+        b: 'Commercial tools lead',
+        c: 'No significant difference',
+        e: 'Open tools lead',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Compared on the same benchmark, static analysis tools did not differ significantly from one another in detecting security vulnerabilities, and per-category recall was often at or below 50 percent. The tools were commercial and open offerings from the mid-2010s and 2020s, not a single vendor. The choice is legitimately about cost, integration and noise, because detection does not separate them.'
+    },
+    {
+        setup: 'A scan of open-source Java projects flags most cryptographic API uses as misuses. You brace for many critical bugs.',
+        question: 'What did maintainer feedback reveal?',
+        a: 'Every misuse severe',
+        b: 'Misuses were false',
+        c: 'Severity varies widely',
+        e: 'Maintainers disagreed',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'About 85 percent of cryptographic API uses in hundreds of open-source Java projects were misuses, and discussing them with maintainers showed not every misuse has severe consequences. Developers pointed out that security caveats in API documentation are rare, that misuses often originate in third-party code, and that context matters. Blindly blaming developers for the misuse rate leads to the wrong conclusion.'
+    },
+    {
+        setup: 'A developer pastes a forum answer into production and says checking it for security is someone else\'s job.',
+        question: 'How common was that stance?',
+        a: 'Unheard of',
+        b: 'Universal',
+        c: 'Held by some',
+        e: 'Held by all seniors',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'Among authors of repositories that had cloned insecure Stack Overflow snippets, some believed ensuring security was not, or should not be, their responsibility, while the majority admitted they lacked the knowledge to validate what they imported and some trusted their own skills, perhaps mistakenly. The stance exists and is a minority. The knowledge gap is the majority.'
+    },
+    {
+        setup: 'Java developers are asked what kind of cryptography support they want from their tools.',
+        question: 'What did they ask for?',
+        a: 'Lower-level control',
+        b: 'More algorithms',
+        c: 'Task-based solutions',
+        e: 'Faster primitives',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Across forum posts, repositories and a survey of 48 developers, the Java cryptography APIs were perceived as too low-level and developers preferred task-based solutions: encrypt this file, store this password, rather than assemble a cipher from primitives and modes. They felt confident choosing between concepts and struggled with the assembly. The request is for the API to know the task.'
+    },
+    {
+        setup: 'Your testers find few vulnerabilities before release while external hackers find many after it.',
+        question: 'What mainly separates the two groups?',
+        a: 'Their discovery process',
+        b: 'Their tool budgets',
+        c: 'Their security knowledge',
+        e: 'Their system access',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
+        explanation: 'Interviews with 25 testers and hackers found the two groups follow similar vulnerability-discovery processes and get different results largely because of differing experience and therefore differing knowledge of security concepts. The recommendation was better security training for testers and better communication between hackers and developers. The gap is what each group knows to look for, not how they look.'
+    },
+    {
+        setup: 'You want more teams to use secure development practices and can invest in training, ease of use or evidence of effectiveness.',
+        question: 'Which factor correlated with practice use?',
+        a: 'Perceived ease',
+        b: 'Perceived effectiveness',
+        c: 'Training received',
+        e: 'Management pressure',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Training'],
+        explanation: 'In an IBM case study and a practitioner survey, training was positively correlated with the use of security practices, while perceived ease of use and perceived effectiveness were not consistently correlated with it. This is correlation, not a trial. Teams use the practices they were taught, not the ones they believe are easy or effective, which is a different lever from persuasion.'
+    },
+    {
+        setup: 'You read thousands of security issue reports on GitHub to see what reporters include.',
+        question: 'What did most reports lack?',
+        a: 'A severity rating',
+        b: 'A polite tone',
+        c: 'Reproduction data',
+        e: 'A CVE identifier',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Disclosure'],
+        explanation: 'Across 3,493 security issue reports in 182 projects, only a small subset included reproducibility data, a potential fix was rarely suggested, and there was no hint of how the reporter had spotted the issue. Reports were resolved faster over the years and filed earlier in development, and a fast first reaction shortened resolution most. The reporter\'s omission and the maintainer\'s delay compound.'
+    },
 ];
 exports.default = securityAnalystQuestions;

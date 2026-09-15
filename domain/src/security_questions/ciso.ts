@@ -535,6 +535,204 @@ const cisoQuestions = [
         tags: ['Practice Adoption & Governance', 'Bug Bounty'],
         explanation: 'Analysis of a large proprietary platform dataset with instrumental variables found a company\'s revenue and brand profile had no economically significant impact on the number of valid vulnerability reports its programme received. Researchers were largely motivated by non-monetary factors, with supply elasticity near 0.1 to 0.2. Programmes did receive fewer valid reports as they aged, which brand cannot offset.'
     },
+    {
+        setup: 'You defend a plan to drop password expiry and are asked what users lose without it.',
+        question: 'What did expiry buy in password strength?',
+        a: 'A large gain',
+        b: 'A modest gain',
+        c: 'No measurable gain',
+        e: 'A measurable loss',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Users forced to change passwords produced replacements no stronger than the ones they replaced, by guessability estimates, and did not adopt markedly less secure coping behaviours either. The policy neither helps nor visibly hurts the password. Dropping it removes a cost with no measured benefit, and the argument for keeping it is the folklore that expiry alone improves security.'
+    },
+    {
+        setup: 'Vendors offer you dozens of novel multi-factor mechanisms, each backed by a paper.',
+        question: 'What did most such papers omit?',
+        a: 'A threat model',
+        b: 'A prototype',
+        c: 'Any user evaluation',
+        e: 'A cost estimate',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Of 623 papers on multi-factor authentication, 300 proposed new tools and only 9.1 percent performed any user evaluation. The user-focused studies that existed reported low adoption as inevitable and avoidance as pervasive under mandates, with reporting and methodological discrepancies and demographic biases in recruitment. A mechanism with a paper behind it usually has no users behind the paper.'
+    },
+    {
+        setup: 'You must present the usability cost of a proposed password policy and want the measures the studies used.',
+        question: 'How was usability measured?',
+        a: 'User satisfaction surveys',
+        b: 'Helpdesk call volume',
+        c: 'Creation, recall, dropout',
+        e: 'Login speed',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'The lab and online policy studies measured usability by password creation time, recall success and participant dropout, and found strength and usability not necessarily inversely correlated across policy variants. Those are the measures behind the claim that a stricter policy is not automatically more burdensome. A presentation that uses them can compare the proposal with the studies directly.'
+    },
+    {
+        setup: 'You must report the behavioural return on the awareness budget to the board.',
+        question: 'What did the meta-analysis find for behaviour?',
+        a: 'A large effect',
+        b: 'A moderate effect',
+        c: 'Indistinguishable from zero',
+        e: 'A negative effect',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'The meta-analysis of end-user cybersecurity training found the behavioural effect much weaker than the effect on knowledge, and not statistically distinguishable from zero. Behaviour was mostly measured by phishing-click proxies, so the null is about that measure. The honest report is that the budget buys knowledge and attitudes, and that the behavioural return has not been shown.'
+    },
+    {
+        setup: 'After training, you measure knowledge gaps as well as phishing susceptibility.',
+        question: 'What knowledge gap commonly remained?',
+        a: 'Under five percent',
+        b: 'About ten percent',
+        c: 'Above thirty percent',
+        e: 'Above eighty percent',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A systematic review of residual risk after awareness training found post-training phishing susceptibility commonly above 10 percent and knowledge gaps above 30 percent. Thresholds vary by study and by definition, but the residue is consistently large. A programme that reports completion rates is reporting attendance, and these are the numbers left after attendance.'
+    },
+    {
+        setup: 'When asked to pick one training format, your staff choose the classroom. The trial measured its added effect.',
+        question: 'What did the trial conclude?',
+        a: 'Preference tracked effect',
+        b: 'Classroom cut susceptibility',
+        c: 'Preference, not effect',
+        e: 'Classroom raised susceptibility',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A mixed factorial trial added instructor-led classroom sessions to an existing video, game and text package and found no significant further reduction in phishing susceptibility, while participants preferred the classroom when forced to choose. Preference and effect are different measurements. The classroom buys satisfaction, which is worth something, and it was not protection.'
+    },
+    {
+        setup: 'Developers name their main challenge when asked to check security in review.',
+        question: 'What challenge did they name?',
+        a: 'Tight time pressure',
+        b: 'Poor tool quality',
+        c: 'Lack of training',
+        e: 'Constant management interference',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'In ten interviews and a survey of 182 practitioners, developers reported the lack of training and security knowledge as their main challenge when checking for security in code review, followed by third-party libraries and interactions between parts of the code. Most companies provided no security training while expecting reviewers to catch security issues, and some developers disregarded security on assumptions about the application\'s dynamics.'
+    },
+    {
+        setup: 'Your review process already catches pattern-shaped flaws with automated tools. You ask what human review adds.',
+        question: 'Which issues need the human?',
+        a: 'Hard-coded secrets',
+        b: 'Outdated dependencies',
+        c: 'Domain-dependent flaws',
+        e: 'Formatting problems',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In 171 npm pull requests with raised security issues, review was effective at identifying concerns that require in-depth knowledge of the project domain and implementation, such as race conditions, access control and regular-expression denial of service, while automated tools integrated in the development cycle handled frequent pattern-shaped cases. About 55 percent of raised issues were mitigated.'
+    },
+    {
+        setup: 'Your security programme has a budget line for reviewer checklists and none for reviewer attention.',
+        question: 'Which lever did the experiment support?',
+        a: 'Tailored checklists alone',
+        b: 'Both levers equally',
+        c: 'Attention, not checklists',
+        e: 'Neither lever measurably',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In a controlled experiment with 150 developers, asking reviewers to focus on security raised the probability of detecting the vulnerability about eightfold, and a checklist added no further significant improvement even when tailored to the change. The result supports the mental-attitude hypothesis. The budget is on the lever the evidence did not move and off the one it did.'
+    },
+    {
+        setup: 'You consider replacing your static analysers with a language model because its recall is higher.',
+        question: 'What did the benchmark authors recommend?',
+        a: 'Replace the scanners',
+        b: 'Keep scanners only',
+        c: 'A hybrid pipeline',
+        e: 'Abandon both',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'On real C# projects with 63 embedded vulnerabilities, three language models scored far higher F1 than three rule-based scanners, driven by recall, while producing more false positives and mislocating issues at line granularity. The authors recommend a hybrid: models early for broad, context-aware triage and deterministic scanners for high-assurance verification. Model generations move both numbers, so the balance is dated.'
+    },
+    {
+        setup: 'You want a static analyser adopted and plan to argue the benefits to developers.',
+        question: 'What do developers already believe?',
+        a: 'Tools are useless',
+        b: 'Tools are harmful',
+        c: 'Tools are beneficial',
+        e: 'Tools are optional',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Across interviews with 20 developers and surveys of 56 more, every participant felt static analysis use was beneficial, and the tools were still underused. The barriers were false positives and how warnings are presented, alongside reluctance to configure the tools. The argument for benefit is already won. The rollout stands or falls on what the tool does to the developer\'s day.'
+    },
+    {
+        setup: 'You set a company-wide rule for which analyser warnings must be fixed before merge.',
+        question: 'How do developers actually prioritise warnings?',
+        a: 'By the tool\'s severity rank',
+        b: 'By the warning\'s age',
+        c: 'By team policy and context',
+        e: 'By alphabetical order',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Surveys of 56 developers and interviews with 11 industrial experts found 71 percent paying attention to different warning categories depending on the development context, such as code review against regular development, and 63 percent relying on factors like team policies and composition when prioritising warnings to fix. A single company-wide severity rule is not how the warnings are read.'
+    },
+    {
+        setup: 'Your maturity assessment shows strong detection and response activities and weak prevention.',
+        question: 'How typical is that profile?',
+        a: 'Rare and worrying',
+        b: 'Unique to you',
+        c: 'The common order',
+        e: 'Backwards from norm',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Security Culture'],
+        explanation: 'Across the firms assessed in the world\'s largest software security study, activities for detecting and responding to vulnerabilities were adopted earlier than activities for preventing them. The population chose to be assessed and the measure is self-reported activity. The profile is the common adoption order, not a sign of unusual neglect, and moving prevention up is the deliberate step most firms have not yet taken.'
+    },
+    {
+        setup: 'A vendor claims that threat modelling is now standard practice across the industry.',
+        question: 'What do the surveys show?',
+        a: 'Widely adopted already',
+        b: 'Adopted by most',
+        c: 'Among the least adopted',
+        e: 'Adopted almost universally',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'In reported industry surveys and a multivocal review, threat modelling is among the least adopted security practices, far behind penetration testing and code review. Adoption is self-reported, and teams that model threats informally would not count. Open-source interviews suggest the informal habit is common and the formal practice rare, so the vendor is describing the habit and selling the practice.'
+    },
+    {
+        setup: 'Your secure lifecycle guidance distributes detection across every phase. You audit where teams actually detect.',
+        question: 'What is the likely audit result?',
+        a: 'Evenly spread',
+        b: 'Weighted to design',
+        c: 'Concentrated in testing',
+        e: 'Mostly post-release',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Vulnerability Management'],
+        explanation: 'A study of security smells in Python applications found vulnerability detection effort concentrating in the testing phase rather than distributed across the lifecycle, despite the lifecycle-wide guidance in secure development models. It is one language community, so the concentration is observed there and not proven everywhere. Guidance describes the intended distribution and the audit describes the real one.'
+    },
+    {
+        setup: 'You benchmark your programme against the industry adoption curve for software security activities.',
+        question: 'When did adoption start growing strongly?',
+        a: 'Around 2005',
+        b: 'Around 2010',
+        c: 'Around 2015',
+        e: 'It never did',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'The world\'s largest software security study found little consistent growth in the adoption of software security activities until around 2015 and strong growth since. The population is firms that chose to be assessed, and the measure is self-reported activity, not effectiveness. A programme benchmarked against that curve is being compared with the willing, which flatters neither side.'
+    },
+    {
+        setup: 'A vendor sells a supply-chain scorecard and promises its aggregate score predicts vulnerability counts.',
+        question: 'How much variance did such models explain?',
+        a: 'Over half',
+        b: 'About a third',
+        c: 'About a tenth',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'Models predicting vulnerability counts from Scorecard practice scores in npm and PyPI had R-squared values of 9 to 12 percent. Maintained, Code Review, Branch Protection and Security Policy were the most important practices, so the ranking holds, and the effect is small. A score that explains a tenth of the variance is a weak predictor sold as a strong one.'
+    },
+    {
+        setup: 'A small inactive project adopts the same security practices as a large maintained one and expects the same return.',
+        question: 'What does the ecosystem data predict?',
+        a: 'An equal return',
+        b: 'A larger return',
+        c: 'A smaller return',
+        e: 'No return either',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, mature, actively maintained, larger and widely used projects gained more from the same security practices than small or inactive ones, with maturity measured by age, activity and downloads. Repository characteristics moderate the effect. The corollary is uncomfortable: the projects least able to absorb the overhead also gain least from it.'
+    },
 ];
 
 export default cisoQuestions;

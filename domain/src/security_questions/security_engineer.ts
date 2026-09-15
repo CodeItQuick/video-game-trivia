@@ -535,6 +535,204 @@ const securityEngineerQuestions = [
         tags: ['Practice Adoption & Governance', 'Supply Chain'],
         explanation: 'Across 450 Java, Python and Ruby projects scanned after every commit for a year, most publicly known dependency vulnerabilities persisted through the whole observation period, and the ones that were resolved took three to five months. Activity, popularity and developer experience did not predict better handling. The scanner reports the exposure. Nothing in the data says the report is what closes it.'
     },
+    {
+        setup: 'You plan to remove a long-standing security rule that users hold dear.',
+        question: 'What does the evidence say about their conviction?',
+        a: 'Grounded in experience',
+        b: 'Grounded in evidence',
+        c: 'Grounded in repetition',
+        e: 'Grounded in training',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Users under password expiry policies had internalised the advice as important even where the supporting evidence was scant, because the advice had been repeated to them. The conviction is a product of repetition. Removing the rule means removing something people were taught to value, and the finding predicts resistance that has nothing to do with whether the rule ever worked.'
+    },
+    {
+        setup: 'You count how many of a user\'s passwords are small modifications of each other.',
+        question: 'What kind of reuse dominated?',
+        a: 'Exact reuse only',
+        b: 'No reuse',
+        c: 'Partial reuse',
+        e: 'Manager-generated',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Observing 154 participants\' passwords in situ found reuse more prevalent than self-report studies suggested, with partial reuse, small modifications of one base password, especially common. Password manager use showed no measured effect on reuse or strength, though manager users were few. A policy that checks for exact duplicates misses the form of reuse people actually practise.'
+    },
+    {
+        setup: 'The helpdesk reports staff writing passwords on monitors after the new policy.',
+        question: 'What does the diary evidence call that?',
+        a: 'Individual negligence',
+        b: 'A training gap',
+        c: 'A policy cost',
+        e: 'An anomaly',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Diary and interview studies in two organisations found unusable password policies imposing measurable productivity costs and driving users into insecure workarounds. The compliance budget is finite: when a policy spends more of it than users have, the workaround is the predictable result rather than a failure of character. The written password is the policy\'s cost made visible.'
+    },
+    {
+        setup: 'A vendor proposes company-wide phishing training with identical content for every employee.',
+        question: 'What did the 31,000-person study recommend?',
+        a: 'Company-wide',
+        b: 'Department-level',
+        c: 'Individual-level',
+        e: 'Executives',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'With 66 percent of users never falling for a credential phish across twelve weeks of 144 simulations, the study concluded that anti-phishing training should focus on individual users rather than large groups, and built a model predicting how convincing an email would be. The risk sits in a third of the population, and identical content for everyone spends two thirds of the budget where there is nothing to fix.'
+    },
+    {
+        setup: 'Employees rate your simulated phishing campaign positive and effective. Recent research doubts that effectiveness.',
+        question: 'What did the same employees also show?',
+        a: 'Lower stress after',
+        b: 'Higher confidence after',
+        c: 'Stress among clickers',
+        e: 'No emotional effect',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Among 408 employees measured immediately after clicking or reporting a simulated phish, both groups perceived the campaign as positive and effective even though recent research casts doubt on that. Those who clicked had significantly higher stress and significantly lower phishing self-efficacy than those who reported. Perception of the programme and its effect on the people in it pointed in different directions.'
+    },
+    {
+        setup: 'Your vendor\'s literature review shows nearly every study finding training effective, whatever the topic or format.',
+        question: 'What does that uniformity suggest?',
+        a: 'Robust, replicated effectiveness',
+        b: 'Careful independent replication',
+        c: 'Designs unable to fail',
+        e: 'A mature science',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A systematic review of training methods found most primary studies reporting effectiveness regardless of topic or delivery method, with the literature dominated by small samples and non-experimental pretest-posttest designs. Studies that all agree because none could have produced a null are weaker evidence than they appear, and the agreement is a property of the designs, not of the training.'
+    },
+    {
+        setup: 'A veteran contributor and a newcomer each submit a change. Your security review budget covers one.',
+        question: 'Which did the data favour reviewing?',
+        a: 'The veteran\'s change',
+        b: 'Neither, at random',
+        c: 'The newcomer\'s change',
+        e: 'The smaller change',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In ten open-source projects, less experienced contributors\' changes were 1.8 to 24 times more likely to be vulnerable, a range that depends on the project, and likelihood rose with lines changed and was higher for modified than new files. The authors recommend a dedicated security review team and small incremental changes. The budget goes to the change with the higher risk per line, which is the newcomer\'s.'
+    },
+    {
+        setup: 'You extend a code-quality argument for review to security and want to know whether it transfers.',
+        question: 'What did the large GitHub study confirm?',
+        a: 'Only quality improved',
+        b: 'Only security improved',
+        c: 'Both defects and security',
+        e: 'Neither one improved',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'Across 3,126 GitHub projects in 143 languages, review coverage had a significant effect on security bugs and the study confirmed the earlier relationship between review coverage and software defects. The security finding is a negative relationship between review of pull requests and reported security bugs. Both are observational associations at scale, and both point the same way.'
+    },
+    {
+        setup: 'Someone claims code review only ever catches a handful of vulnerability types, so tooling should replace it.',
+        question: 'What does the weakness-category count say?',
+        a: 'Review reaches few types',
+        b: 'Review reaches none',
+        c: 'Review reaches most types',
+        e: 'Tools reach more',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'Reviewers in OpenSSL and PHP raised security concerns in 35 of 40 coding weakness categories across 135,560 comments, so review reaches most kinds of weakness and stands as a viable security control rather than only a quality one. The reach is broad and uneven, with some weaknesses tied to past vulnerabilities discussed less than expected. Frequency is a separate, lower measure.'
+    },
+    {
+        setup: 'Two static security tools report almost the same share of generated code as secure. You take that agreement as confirmation.',
+        question: 'What did per-sample comparison show?',
+        a: 'Agreed per sample',
+        b: 'Matched the experts',
+        c: 'Substantial disagreement',
+        e: 'One was perfect',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'On 1,080 LLM-generated code samples with a human ground truth, 61 percent were secure, and the two tools classified 60 and 80 percent as secure, an aggregate that looks like agreement. Per sample, only 65 percent of one tool\'s and 61 percent of the other\'s reports matched the truth. Matching totals concealed disagreement about which samples, so the tools cannot be the sole judge.'
+    },
+    {
+        setup: 'You prioritise changed functions for review by whether the scanner warned on them.',
+        question: 'What did prioritising by warnings gain?',
+        a: 'Nothing at all',
+        b: 'Halved the effort',
+        c: 'A modest gain',
+        e: 'Found every flaw',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Vulnerability Management'],
+        explanation: 'Across 815 vulnerability-contributing commits in C and C++ projects, prioritising changed functions by static analysis warnings improved precision by 12 percent and recall by 5.6 percent and cut the lines read before the first vulnerable function by 13 percent. At least 76 percent of warnings in vulnerable functions were still irrelevant, and 22 percent of commits drew no warning. A modest, real gain with a large residue.'
+    },
+    {
+        setup: 'Your pipeline runs only a static scanner and a colleague says that already covers the OWASP Top Ten.',
+        question: 'What did adding dynamic and interactive tools show?',
+        a: 'Redundant coverage',
+        b: 'Slower with no gain',
+        c: 'Additional classes detected',
+        e: 'Fewer findings overall',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'In one study of web applications against the OWASP Top Ten, combining static, dynamic and interactive analysis detected more vulnerability classes than any one technique alone. The measured gain is coverage of classes, not necessarily more true findings, and it is one set of applications. Each technique observes the program in a state the others do not.'
+    },
+    {
+        setup: 'Engineers with strong security knowledge start using an AI coding assistant on your team.',
+        question: 'What did their initial prompts contain?',
+        a: 'Detailed security requirements',
+        b: 'Threat model references',
+        c: 'No security requirements',
+        e: 'Compliance constraints',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'Observing fifteen professional engineers on security-relevant tasks with AI assistance, none specified security requirements in their initial prompts, even when they possessed the relevant knowledge. Security thinking shifted from writing code to reviewing generated code, and experience cohort did not reliably predict security performance. It is a small 2026 study, so key the direction rather than the count.'
+    },
+    {
+        setup: 'You propose a formal threat modelling method to a volunteer-run open-source project you depend on.',
+        question: 'How did such projects see formal methods?',
+        a: 'Essential and welcome',
+        b: 'Already in use',
+        c: 'Costly, limited benefit',
+        e: 'Legally required',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'Interviews with 25 open-source developers found that because development is often volunteer, decentralised and short of security expertise, more structured threat modelling methods introduce additional cost and are perceived as having limited benefit. Almost all conducted threat modelling ad hoc instead, for its ease, flexibility and low overhead. The proposal lands as overhead, not as help.'
+    },
+    {
+        setup: 'Your most-used security practices are the ones your team learned first. You ask whether that is why they are used.',
+        question: 'What does the survey gap indicate?',
+        a: 'Practices are optimal',
+        b: 'Impact drives use',
+        c: 'A selection bias',
+        e: 'Random adoption',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'In a practitioner survey, the perceived security impact of practices was lower than their rate of use would imply, indicating a selection bias in which practices developers know about. Teams use what reached them, and what reached them is not what they rate most impactful. The survey measures perception, not defect outcomes, so it identifies the bias without pricing it.'
+    },
+    {
+        setup: 'A security researcher moves from your year-old programme to a competitor\'s brand-new one.',
+        question: 'What is the rational reason?',
+        a: 'Higher rewards there',
+        b: 'Better tooling there',
+        c: 'Untouched easy bugs',
+        e: 'Prestige of the brand',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Within a single programme, the probability of finding additional bugs decays fast, faster than rewards can rise to match, a St Petersburg paradox for the researcher. Programme managers gather the largest crowd they can, raising competition. Researchers therefore have high incentives to switch to newly launched programmes where a reserve of low-hanging vulnerabilities remains. The move is the mechanism working.'
+    },
+    {
+        setup: 'Leadership hears that bug bounties are cost-effective replacements for an internal security team.',
+        question: 'What did practitioners report about that?',
+        a: 'It works as described',
+        b: 'Bounties outperform teams',
+        c: 'Remediation still stalls',
+        e: 'Bounties are useless',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
+        explanation: 'Fifty-three interviews with practitioners in discovery and management roles found bounty programmes perceived as cost-effective replacements for internal teams, while organisations struggled with remediation and discovery efforts were hindered by trust, communication, funding and staffing. A programme that finds bugs does not fix them, and the internal function it was meant to replace is the one that does.'
+    },
+    {
+        setup: 'You prioritise patching by assuming attackers weaponise every new vulnerability quickly.',
+        question: 'How did mass attackers actually behave?',
+        a: 'Weaponised fast',
+        b: 'Weaponised all',
+        c: 'Weaponised slowly',
+        e: 'Weaponised none',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Risk Management'],
+        explanation: 'A work-averse attacker model predicts that large fixed costs of exploit development make mass attackers exploit one vulnerability per software version, prefer low attack complexity and be slow to weaponise new ones. Two million observed mass-attack signatures matched the predictions. The finding covers mass attacks, not targeted ones, and it lets a risk manager concentrate on what is exploited rather than everything present.'
+    },
 ];
 
 export default securityEngineerQuestions;

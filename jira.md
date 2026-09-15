@@ -14684,8 +14684,16 @@ the floor ratchets.
 ---
 
 ### QUIZ-293 · Grow the security bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-292
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 42, zero empty cells, tier spread 1.00x. Aimed at claims still carrying one
+question, and every one of the 109 keyable claims now carries at least one. The
+append refused three stems, one already in this bank and two in agile and
+system design, reworded before the apply. Fourteen answers flagged for length,
+levelled from index 47 up. Friction 0 of 64 per file. Entry diff **72 added, 0
+changed, 0 removed**. None at the ceiling. Domain 413 and server 319 passing.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -15012,7 +15020,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | No        |
+| QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | No        |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma | E2 Tech Debt | P2 | No        |

@@ -535,6 +535,204 @@ const penetrationTesterQuestions = [
         tags: ['Practice Adoption & Governance', 'Security Culture'],
         explanation: 'Interview and survey work on software security in practice found that developers who are internally motivated toward security produce better security outcomes than those responding to external mandates. Outcomes are self-reported quality of practice, so the finding is about the developers\' own account. The mandate buys compliance with the mandate. Motivation buys the behaviour the mandate was written to produce.'
     },
+    {
+        setup: 'You have tried plain reminders to enable a second factor. A researcher suggests borrowing design patterns from other fields.',
+        question: 'What did the large-scale experiments find?',
+        a: 'Patterns backfired',
+        b: 'No effect',
+        c: 'Patterns raised adoption',
+        e: 'Only fear worked',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Controlled messaging experiments on one social network, averaging 622,419 participants each, tested both messaging addressing users\' motivations and mental models and UX design patterns found effective in other fields. Both improved two-factor adoption, and the study distilled a set of best-practice patterns for encouraging protective behaviour. Persuasion is a design problem with measurable answers.'
+    },
+    {
+        setup: 'Your threat model includes malware on the user\'s machine and a human who skips a verification step.',
+        question: 'Which second factor held up best?',
+        a: 'SMS codes',
+        b: 'App-generated codes',
+        c: 'Hardware-bound key',
+        e: 'Email links',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'A formal analysis in the applied pi calculus modelled TLS channels, infected computers, phishing and human omission, and compared variants of Google 2-step with FIDO U2F using an automated prover. The hardware-bound factor resisted scenarios that code-based two-step did not, and small modifications improved several protocols. It is a proof over a model, so it states what an attacker can do, not how often one does.'
+    },
+    {
+        setup: 'A colleague argues expiry at least forces attackers to start over every 90 days.',
+        question: 'How efficiently was the next password derived?',
+        a: 'Rarely at all',
+        b: 'With heavy computation',
+        c: 'Efficiently from the old',
+        e: 'Only with hints',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Using real expired-password histories from one university and an algorithmic framework confirmed analytically, researchers showed an attacker who holds an old password can efficiently derive the replacement, because users transform passwords in predictable ways. The attacker does not start over. The policy assumes a fresh guess, and the data shows a short search.'
+    },
+    {
+        setup: 'Over twenty campaigns, fewer than one employee in five never clicked a simulation.',
+        question: 'How many clicked at least twice?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About two thirds',
+        e: 'Nearly everyone',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'At one US healthcare system, 5,416 employees received all twenty campaigns. Only 975, 17.9 percent, clicked none, and 3,565, 65.3 percent, clicked at least two. Click rates fell over the campaigns for everyone, and the mandatory programme for those who clicked five or more did not bring them down to the rest. Repeat clicking was the norm, not the exception.'
+    },
+    {
+        setup: 'Your vendor reports a click rate without saying how hard the lure was.',
+        question: 'What does the difficulty scale predict?',
+        a: 'Nothing reliable',
+        b: 'Reporting only',
+        c: 'Click rates',
+        e: 'Training uptake',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a 12,511-employee study, the NIST Phish Scale predicted user behaviour: click rates roughly doubled from easy lures at 7 percent to hard lures at 15 percent, while training showed no significant main effect on clicks or reports. A click rate without a difficulty rating is a number without a denominator, and a vendor comparing campaigns without it is comparing lures.'
+    },
+    {
+        setup: 'Your onboarding programme treats new hires like everyone else for phishing risk.',
+        question: 'How susceptible were new hires?',
+        a: 'Same as tenured',
+        b: 'Slightly higher',
+        c: 'Markedly higher',
+        e: 'Lower than tenured',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Observational telemetry across 237 organisations found new hires in their first 90 days substantially more susceptible to phishing, 71 percent against 49 percent for tenured staff, about a 45 percent relative increase. A large single-company simulation found susceptibility falling about 7 percent per year of tenure. The first months are a distinct risk cohort, and generic training treats it as average.'
+    },
+    {
+        setup: 'Reviewers judge candidate security patches. Some are correct, some wrong, some partly right.',
+        question: 'What did reviewers find easiest?',
+        a: 'Confirming correct patches',
+        b: 'Spotting partial patches',
+        c: 'Rejecting wrong patches',
+        e: 'Ranking all three',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Tooling'],
+        explanation: 'Among 72 master\'s students judging patches proposed by automated repair tools, it was easier to identify wrong patches than to recognise correct ones, and correct patches were not confused with partially correct ones. Reviewers are skilled at discarding and less confident at accepting. Telling them a patch came from a security tool then raised acceptance regardless of correctness.'
+    },
+    {
+        setup: 'A vulnerability inspection is stopped early. Human reviewers have missed half of what they read.',
+        question: 'What could the learning tool recover?',
+        a: 'Almost nothing',
+        b: 'About a quarter',
+        c: 'Nearly all misses',
+        e: 'Only new files',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'On Firefox data, even when human reviewers failed to identify half of the vulnerabilities in the files they inspected, the incremental learner could detect 96 percent of the missed ones by double-checking half of the inspected files. The tool corrects human error as well as directing effort. The steep cost, thousands of files at 20 percent of the codebase, stays.'
+    },
+    {
+        setup: 'Security is rarely raised in review at your company. You ask what happens when it is.',
+        question: 'What did reviewers usually do?',
+        a: 'Only raised a flag',
+        b: 'Blocked the merge',
+        c: 'Proposed a fix',
+        e: 'Escalated to security',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In OpenStack and Qt, security defects were not prevalently discussed in code review, but where they were, more than half of reviewers provided explicit fixing strategies or solutions and developers tended to follow the suggestions. The two main reasons a raised defect stayed unfixed were a judgement that it was not worth fixing now and disagreement between developer and reviewer.'
+    },
+    {
+        setup: 'You review your Java project\'s warning suppressions to clean up the false positives you assume they mark.',
+        question: 'What did most suppressions turn out to be?',
+        a: 'Genuine false positives',
+        b: 'Expired warnings',
+        c: 'Debt and misreadings',
+        e: 'Vendor defaults',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Across 1,425 open-source Java projects using FindBugs or SpotBugs, false positives accounted for a minor share of suppressions. A significant number introduced technical debt, suggesting disregard for code quality or a lack of guidance from the tool, and others came from misleading suggestions and incorrect assumptions. The study is a preprint with few citations, so hold the direction.'
+    },
+    {
+        setup: 'Six cryptographic-misuse detectors are run on three benchmarks. A vendor claims one dominates.',
+        question: 'What did the six-tool comparison show?',
+        a: 'One tool dominated',
+        b: 'All were equivalent',
+        c: 'No universal winner',
+        e: 'All failed',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Cryptography'],
+        explanation: 'None of the six tools was found universally better than the others across the three benchmarks, though CogniCrypt, CogniGuard and Xanitizer outperformed SonarQube. The tools differ in approach and in which misuses they cover. When the reports went to Apache developers, most were rejected over capability, fix correctness and exploitability, which is a gap between tools and expectations no ranking closes.'
+    },
+    {
+        setup: 'Adding a second C analyser caught flaws the first missed. Your lead asks about the cost.',
+        question: 'What did the second tool cost?',
+        a: 'Nothing extra',
+        b: 'Longer builds only',
+        c: 'Many more warnings',
+        e: 'Licence fees only',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'On C code, combining multiple static analysers reduced the false negative rate at the cost of flagging substantially more code for review, because each tool adds its own warning volume. Fewer misses and more noise arrive together. A clean report from one tool was never a statement about the code, and the second tool shows how much the first left behind while doubling the triage.'
+    },
+    {
+        setup: 'You blame developers for misusing a cryptographic library and ask its authors how they chose its abstractions.',
+        question: 'What did library designers report?',
+        a: 'Formal usability methods',
+        b: 'User testing programmes',
+        c: 'Intuition and legacy',
+        e: 'Standards alone',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Twenty-one experienced developers of cryptographic libraries described design decisions spanning abstraction levels and shaped heavily by cryptographic standards, other libraries, legacy code and their own intuitions. They lacked systematic knowledge for defining usability or balancing it against security and flexibility, and relied on self-tests, personal experience and opinion. The misuse begins upstream of the person who typed it.'
+    },
+    {
+        setup: 'A Java team wants an IDE plugin that generates cryptographic code for a chosen use case and keeps checking it.',
+        question: 'What did the controlled experiment measure?',
+        a: 'Slower, more secure',
+        b: 'Faster, less secure',
+        c: 'Faster and more secure',
+        e: 'No measurable change',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'In a controlled experiment with 24 Java developers, the CogniCrypt plugin, which guides configuration, generates the code for a use case and continuously analyses it for misuse, significantly improved code security and sped up cryptography-related tasks. Developers valued the code generation most. Integrating the generated code into a project remained the hard part.'
+    },
+    {
+        setup: 'You compare crypto misuse studies across languages and notice Python\'s rate is far lower.',
+        question: 'What did the authors credit?',
+        a: 'Fewer Python projects',
+        b: 'Better Python developers',
+        c: 'Library API design',
+        e: 'Weaker detection',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'With 52.26 percent of 895 Python projects showing a misuse against Java rates approaching 99 percent, the authors concluded that some Python crypto libraries\' API design helps developers avoid the misuses that were far more common in Java and C. The comparison is between ecosystems with different libraries, and the library, not the language or the programmer, is what the finding points at.'
+    },
+    {
+        setup: 'You correlate developers\' secure-coding practice with the size of their organisation.',
+        question: 'What did practice correlate with?',
+        a: 'Organisation size',
+        b: 'Team headcount',
+        c: 'Security culture',
+        e: 'Nothing measured',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Among 863 organically sourced developers, secure-coding sentiment and practice did not correlate with organisational statistics such as size, but did correlate weakly with measures of security culture, indicating that organisational support and secure development go together. The same survey found breaches raising code security only briefly or not at all in almost half of cases.'
+    },
+    {
+        setup: 'A manager says developers dismiss security and must be made to care.',
+        question: 'What did surveyed developers report?',
+        a: 'They dismiss it',
+        b: 'They resent it',
+        c: 'They are motivated',
+        e: 'They defer to tools',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'In a survey of 123 employed North American developers, participants were self-motivated toward software security and the majority did not dismiss it. What they identified were obstacles: a lack of organisational or process support for handling security throughout development tasks. The finding points beyond the individual to the organisation, which is where the manager\'s intervention is not aimed.'
+    },
+    {
+        setup: 'You are told bug hunters earn a living from browser reward programmes, so payouts must be enormous.',
+        question: 'What did the payout data show?',
+        a: 'Salary-level earnings',
+        b: 'Steady repeat income',
+        c: 'Mostly single rewards',
+        e: 'No payouts at all',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Over three years the Chrome and Firefox programmes paid about 580,000 and 570,000 dollars in total. Finding vulnerabilities for them typically did not yield a salary comparable to a full-time job, and the common case for a recipient was having received exactly one reward. The programmes were economically efficient for the vendors precisely because the hunters were not employees.'
+    },
 ];
 
 export default penetrationTesterQuestions;
