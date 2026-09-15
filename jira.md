@@ -14486,8 +14486,18 @@ shortage.
 ---
 
 ### QUIZ-287 · Evidence for the three thinnest security categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-282, QUIZ-285
+
+**Shipped:** 2026-09-15 as pass 5. Two queries, 21 sources, **twenty findings
+and five folklore rows**. By the time it ran, QUIZ-286 had lifted Secure Design
+& Lifecycle to 12, so the pass took the two lines still at 7: Awareness
+Training & Behaviour went to 19 (`-84` to `-98`, led by the randomised null on
+annual and embedded training, graded `strong` on three converging studies) and
+Automated Vulnerability Detection went to 15 (`-99` to `-108`, on how developers
+handle warnings, suppressions and false-alarm filters). Keyable claims 88, gate
+8 away. Rate 10 keyable a query, no re-slice. Lines: Passwords 9, Awareness 19,
+Review 13, Automated 15, Design 12, Governance 20.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -14909,7 +14919,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | Yes       |
 | QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | No        |
+| QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | No        |
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | No        |
 | QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | No        |

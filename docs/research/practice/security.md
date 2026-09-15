@@ -3,7 +3,7 @@
 - **Area:** `security`
 - **Banks:** `domain/src/security_questions/{security_analyst,security_engineer,penetration_tester,ciso}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-09-15
 
 Opened by QUIZ-092. All four tiers are in scope rather than the usual
@@ -104,6 +104,31 @@ never be keyed.
 | security-81 | A bug bounty programme can replace an internal security team | folklore | — |  | — |
 | security-82 | Security practitioners report that remediation, not discovery, is where organisations struggle, and that discovery is hindered by trust, communication, funding and staffing | moderate | 53 interviews with practitioners in discovery or management roles | [76] | — |
 | security-83 | Hackers and testers follow similar vulnerability-discovery processes and differ in results mainly through security knowledge and experience | moderate | 25 interviews | [77] | — |
+| security-84 | Recently completing annual cybersecurity awareness training has no significant relationship with failing a phishing simulation, and embedded phishing training changes failure rates by a negligible absolute amount | strong | An 8-month randomised experiment over 19,500 healthcare employees, reproduced at a 12,511-employee financial firm and consistent with a 15-month study of 14,000; all measure simulated phishing, not breaches | [78][79][80] | — |
+| security-85 | Employees who completed this year's awareness training click fewer phishing emails | folklore | — |  | — |
+| security-86 | Embedded training delivered on a failed simulation can make employees more susceptible rather than less, while using employees as a crowd-sourced reporting mechanism detects new campaigns fast at an acceptable operational load | moderate | 15 months and 14,000 employees at one company | [80] | — |
+| security-87 | What effect embedded phishing training has comes from the periodic reminder of the threat and not from its content, which employees rarely consume, and rewards do not improve secure behaviour | moderate | One partner company, mixed methods; delaying the training was as effective as immediate delivery | [81] | — |
+| security-88 | Embedded phishing training works through the material shown on the landing page after a click | folklore | — |  | — |
+| security-89 | Many employees click every simulated phishing link or none regardless of training, message framing had no effect on later clicks, and the training material went unread | moderate | Three trials in one organisation in 2013 | [82] | — |
+| security-90 | Across six US healthcare institutions about one in seven simulated phishing emails was clicked, and repeated campaigns were associated with lower odds of a later click | moderate | 2.97 million emails from 2011 to 2018; an association in which campaigns and awareness efforts are confounded | [83] | — |
+| security-91 | A mandatory training programme for employees who had clicked at least five simulations did not meaningfully reduce their click rates, which stayed above the rest of the workforce | moderate | One US healthcare system over 20 campaigns | [84] | — |
+| security-92 | Mandatory retraining brings repeat clickers down to the rest of the workforce | folklore | — |  | — |
+| security-93 | Informing employees and giving them simulated phishing experience each substantially cut the share who gave away a password, and combining the two added nothing | moderate | Over 10,000 employees of one Dutch ministry | [85] | — |
+| security-94 | Personalised phrasing raises the click-through rate of a simulated phish, click rates differ between business units, and the timing of training before the simulation did not change the rate | moderate | About 5,000 employees at one financial institution, three simulations | [86] | — |
+| security-95 | Lure difficulty on the NIST Phish Scale predicts click rates, from about 7 percent for easy lures to 15 percent for hard ones | moderate | 12,511 employees at one firm | [79] | — |
+| security-96 | Susceptibility to phishing falls about 7 percent per year of tenure while reporting rises by a similar amount, and new hires in their first 90 days are markedly more susceptible than tenured staff | moderate | About 300,000 participants at one multinational; the new-hire figure is observational telemetry from 237 organisations | [87][88] | — |
+| security-97 | About two thirds of users never fall for a credential phish across twelve weeks of simulations, so training aimed at individuals outperforms training aimed at groups | moderate | 31,000 participants and 144 simulated attacks | [89] | — |
+| security-98 | Employees who clicked a simulated phish reported higher stress and lower phishing self-efficacy than those who reported it, while both groups rated the campaign positive and effective | moderate | 408 employees and 21 interviews at one organisation | [90] | — |
+| security-99 | Developers agree that static analysis is beneficial and still underuse it, and the barriers they name are false positives and the way warnings are presented | strong | 20 interviews, then 56 surveys with 11 expert interviews, and a usability audit of 46 tools converge; mostly quality-oriented analysers | [91][92][93] | — |
+| security-100 | Most developers attend to different warning categories depending on the development context, and while two thirds of open-source projects document how to use a static analyser only about a third enforce it for new contributions | moderate | 176 projects and 56 developers | [92] | — |
+| security-101 | The most common question developers ask online about static analysis alerts is how to ignore or filter them, followed by how to confirm a false positive | moderate | 280 Stack Overflow questions | [94] | — |
+| security-102 | Between 27 and 50 percent of alerts from a commercial analyser were actionable across five long-running projects, the fixes were two to seven lines, and developers still took a median of 96 days to fix them | moderate | Linux, Firefox, Samba, Kodi and Ovirt-engine after five or more years of Coverity use | [95] | — |
+| security-103 | An actionable static analysis alert gets fixed promptly once it is raised | folklore | — |  | — |
+| security-104 | Suppressions of static analysis warnings grow continuously over a project's life, about half of them affect no warning at all, and some unintentionally hide future warnings | moderate | 46 Python projects plus projects in two other languages, four analysers | [96] | — |
+| security-105 | False positives account for a minor share of warning suppressions in Java projects, and many suppressions introduce technical debt instead | moderate | 1,425 open-source projects using FindBugs or SpotBugs; a preprint with few citations, so key the direction | [97] | — |
+| security-106 | The near-perfect results reported for machine-learned filters of false static analysis alarms came from data leakage and duplicated warnings, and their heuristic labels disagree with human judgment | moderate | A re-analysis of the Golden Features studies on Java projects | [98] | — |
+| security-107 | Machine learning can filter the false alarms out of static analysis output almost perfectly | folklore | — |  | — |
+| security-108 | More than half of 46 static analysis tools give poor warning messages and about three quarters offer hardly any fix support | moderate | Mainly non-proprietary tools scored on 36 usability criteria | [93] | — |
 
 ## Research log
 
@@ -113,6 +138,7 @@ never be keyed.
 | 2 | 2026-08-30 | L2 | 4 | all 40 graded; 15 claims added, 8 findings and 7 folklore |
 | 3 | 2026-09-15 | L3 | 2 | 47 boundaries; 8 claims added, 7 findings and 1 folklore; 8 sources |
 | 4 | 2026-09-15 | L3 | 2 | folklore harvest; 20 claims added, 14 findings and 6 folklore; 15 sources |
+| 5 | 2026-09-15 | L3 | 2 | aimed at Awareness Training & Behaviour and Automated Vulnerability Detection; 25 claims added, 20 findings and 5 folklore; 21 sources |
 
 ### Queries already run
 
@@ -130,6 +156,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `proportion of code review comments that raise security concerns open source projects empirical`
 - `developer security misconceptions beliefs not supported by empirical evidence secure coding`
 - `bug bounty program effectiveness vulnerability discovery empirical versus penetration testing`
+- `embedded phishing simulation training effectiveness click rate reporting rate field experiment employees`
+- `why developers do not use static analysis tools warnings ignored actionable alerts empirical study`
 
 ## Open gaps
 
@@ -184,6 +212,14 @@ and fourteen findings. Fourteen folklore rows now serve the bank. Secure Design
 & Lifecycle gained `-64`, `-68`, `-70`, `-71` and `-75`, and Practice Adoption
 & Governance gained `-66`, `-73` and the bounty rows `-76` to `-83`. The
 paragraph below records the shortage as it stood before this pass.
+
+**Pass 5 ran on 2026-09-15 as QUIZ-287**, aimed at the two thinnest lines.
+Awareness Training & Behaviour gained `-84` to `-98`, twelve findings and three
+folklore rows, led by the randomised null on annual and embedded training.
+Automated Vulnerability Detection gained `-99` to `-108`, eight findings and two
+folklore rows on how developers actually handle warnings. Static analysis
+warning handling is this ledger's ground: the code quality ledger grades what
+the analysers measure about code, not what developers do with the output.
 
 **Only seven claims are graded `folklore`, and that is the binding shortage.**
 The rubric prefers at least one folklore-graded distractor per authored question,
@@ -310,3 +346,24 @@ will keep naming the definitional remainder rather than absorbing it.
 75. [Hacking for good: Leveraging HackerOne data to develop an economic model of Bug Bounties](https://consensus.app/papers/details/6d7282bb1d3b5c5b86d7004a7451a73e/?utm_source=claude_desktop) (K. Sridhar et al., 2021, J. Cybersecur., DOI: 10.1093/cybsec/tyab007)
 76. ["You've Got Your Nice List of Bugs, Now What?" Vulnerability Discovery and Management Processes in the Wild](https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop) (Noura Alomar et al., 2020)
 77. [Hackers vs. Testers: A Comparison of Software Vulnerability Discovery Processes](https://consensus.app/papers/details/8a44b53442b85a7e92f2356056641e1f/?utm_source=claude_desktop) (Daniel Votipka et al., 2018, IEEE S&P, DOI: 10.1109/sp.2018.00003)
+78. [Understanding the Efficacy of Phishing Training in Practice](https://consensus.app/papers/details/d5c189f5c7c6587292aa5d336e8f5574/?utm_source=claude_desktop) (Grant Ho et al., 2025, IEEE S&P, DOI: 10.1109/sp61157.2025.00076)
+79. [Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale](https://consensus.app/papers/details/0fd92eb8e6bb57ec92abf710ea55a7d1/?utm_source=claude_desktop) (Andrew T. Rozema et al., 2025, WWW 2026, DOI: 10.1145/3774904.3792467)
+80. [Phishing in Organizations: Findings from a Large-Scale and Long-Term Study](https://consensus.app/papers/details/53a7612c67e555e688cdb99da6e64106/?utm_source=claude_desktop) (Daniele Lain et al., 2021, IEEE S&P 2022, DOI: 10.1109/sp46214.2022.9833766)
+81. [Content, Nudges and Incentives: A Study on the Effectiveness and Perception of Embedded Phishing Training](https://consensus.app/papers/details/602a82ebb81e5d7294a5020cbd10d8ad/?utm_source=claude_desktop) (Daniele Lain et al., 2024, ACM CCS, DOI: 10.1145/3658644.3690348)
+82. [Going Spear Phishing: Exploring Embedded Training and Awareness](https://consensus.app/papers/details/489899bdb2e659f28a0af02f97f0690f/?utm_source=claude_desktop) (Deanna D. Caputo et al., 2013, IEEE Security & Privacy, DOI: 10.1109/msp.2013.106)
+83. [Assessment of Employee Susceptibility to Phishing Attacks at US Health Care Institutions](https://consensus.app/papers/details/28279c39a2965a8aad6ce1ec84f2446a/?utm_source=claude_desktop) (W. Gordon et al., 2019, JAMA Network Open, DOI: 10.1001/jamanetworkopen.2019.0393)
+84. [Evaluation of a mandatory phishing training program for high-risk employees at a US healthcare system](https://consensus.app/papers/details/9265d7f410215e739ced71eef5140f32/?utm_source=claude_desktop) (W. Gordon et al., 2019, JAMIA, DOI: 10.1093/jamia/ocz005)
+85. [Informing, simulating experience, or both: A field experiment on phishing risks](https://consensus.app/papers/details/f4f8a1b2e61159f18cdae4b4de1240dc/?utm_source=claude_desktop) (A. Baillon et al., 2019, PLoS ONE, DOI: 10.1371/journal.pone.0224216)
+86. [Evaluating organizational phishing awareness training on an enterprise scale](https://consensus.app/papers/details/b32bdcbc7c32504b8def40a819782921/?utm_source=claude_desktop) (D. Hillman et al., 2023, Comput. Secur., DOI: 10.1016/j.cose.2023.103364)
+87. [Old Hands Won’t Click So Easily - Findings of a Large-Scale Phishing Simulation](https://consensus.app/papers/details/b91a7f6635d15044964b957084761bf2/?utm_source=claude_desktop) (Cedric Westholt et al., 2025, Mensch und Computer, DOI: 10.1145/3743049.3748582)
+88. [Human cyber risk in the onboarding process: a quantitative assessment of phishing susceptibility among new hires](https://consensus.app/papers/details/0aacaf950a115bc189fdb16e4c067e5c/?utm_source=claude_desktop) (Serpil Sevimli Deniz et al., 2026, Information & Computer Security, DOI: 10.1108/ics-09-2025-0342)
+89. [Avoiding the Hook: Influential Factors of Phishing Awareness Training on Click-Rates and a Data-Driven Approach to Predict Email Difficulty Perception](https://consensus.app/papers/details/56c2992696f4503c9b8b3385e8ca3726/?utm_source=claude_desktop) (Thomas Sutter et al., 2022, IEEE Access, DOI: 10.1109/access.2022.3207272)
+90. [Simulated Stress: A Case Study of the Effects of a Simulated Phishing Campaign on Employees' Perception, Stress and Self-Efficacy](https://consensus.app/papers/details/c23aebe266ff53809221cdc25d8274e1/?utm_source=claude_desktop) (Markus Schöps et al., 2024)
+91. [Why don't software developers use static analysis tools to find bugs?](https://consensus.app/papers/details/95a4b21acfc9566cb6f78bb24f9c6b62/?utm_source=claude_desktop) (Brittany Johnson et al., 2013, ICSE, DOI: 10.1109/icse.2013.6606613)
+92. [How developers engage with static analysis tools in different contexts](https://consensus.app/papers/details/10077e6bd30f5aeb8d10a638611f3201/?utm_source=claude_desktop) (Carmine Vassallo et al., 2019, Empirical Software Engineering, DOI: 10.1007/s10664-019-09750-5)
+93. [A large-scale study of usability criteria addressed by static analysis tools](https://consensus.app/papers/details/e977da6f0a265367bfd1117f316d6572/?utm_source=claude_desktop) (Marcus Nachtigall et al., 2022, ISSTA, DOI: 10.1145/3533767.3534374)
+94. [Challenges with Responding to Static Analysis Tool Alerts](https://consensus.app/papers/details/59d26f3358295ee8aba0ddc214a2e57a/?utm_source=claude_desktop) (Nasif Imtiaz et al., 2019, MSR, DOI: 10.1109/msr.2019.00049)
+95. [How Do Developers Act on Static Analysis Alerts? An Empirical Study of Coverity Usage](https://consensus.app/papers/details/618f61c98d3756238f33bcee5c19a486/?utm_source=claude_desktop) (Nasif Imtiaz et al., 2019, ISSRE, DOI: 10.1109/issre.2019.00040)
+96. [An Empirical Study of Suppressed Static Analysis Warnings](https://consensus.app/papers/details/1a279072835c5ce585e9e54e0e266d2f/?utm_source=claude_desktop) (Huimin Hu et al., 2025, Proc. ACM Softw. Eng., DOI: 10.1145/3715729)
+97. [Quieting the Static: A Study of Static Analysis Alert Suppressions](https://consensus.app/papers/details/6053aff131b25ba0aaac9e5bbe46fb75/?utm_source=claude_desktop) (Georgios Liargkovas et al., 2023, ArXiv, DOI: 10.48550/arxiv.2311.07482)
+98. [Detecting False Alarms from Automatic Static Analysis Tools: How Far are We?](https://consensus.app/papers/details/09e9c8a6396450eba73a666d37633dbc/?utm_source=claude_desktop) (H. Kang et al., 2022, ICSE, DOI: 10.1145/3510003.3510214)
