@@ -41,7 +41,7 @@
 | E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
 | E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
 | E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
-| E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400 |
+| E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
 
 ---
 
@@ -14185,6 +14185,17 @@ are candidates, and every one holds seven or more graded claims today, so the
 answered with another research pass, then with declared facets under
 `## Claim ceilings`, then with a merge. Never with a smaller bank.
 
+**E23 is complete, 2026-09-15.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 138 rows at L4 with 109 keyable
+and 28 folklore, from 47 keyable and 7 folklore at the start. Every one of the
+400 questions keys a `strong` or `moderate` claim, at **3.67 questions a claim**,
+and zero are uncited by design. Fourteen tickets shipped in one day and one
+defect was filed on the way, QUIZ-296. Five claims sit at the ceiling of five:
+`-109` and `-111` in Passwords & Authentication, and `-12`, `-44` and `-46` in
+Secure Code Review, so those two lines are where the next pass on this bank
+starts and it needs research first. Eight banks now hold 400 and six hold about
+40.
+
 ---
 
 ### The boundary with the other banks
@@ -14719,8 +14730,19 @@ About 72 appended, to about 328. The floor ratchets.
 ---
 
 ### QUIZ-295 · Grow the security bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-294
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x. The append refused one stem already in observability,
+reworded. Twenty-two answers flagged for length, levelled from index 83 up, and
+two setups and one stem over the friction budget shortened by hand. Friction 0
+of 100 per file, no em or en dash in any file. Entry diff **72 added, 0 changed,
+0 removed**. Five claims reached the ceiling of five: `-109` and `-111` in
+Passwords & Authentication, `-12`, `-44` and `-46` in Secure Code Review, which
+is where the next pass on this bank starts. Domain 413, server 319 and frontend
+795 passing. `NOW.md` and the E23 rows record the completion.
 
 **Discovered by:** planning E23 on 2026-09-15
 
@@ -15029,5 +15051,5 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | No        |
+| QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma | E2 Tech Debt | P2 | No        |

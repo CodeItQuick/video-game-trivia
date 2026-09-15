@@ -931,6 +931,204 @@ const penetrationTesterQuestions = [
         tags: ['Practice Adoption & Governance', 'Supply Chain'],
         explanation: 'Across 450 Java, Python and Ruby projects observed after every commit for a year, most publicly known dependency vulnerabilities persisted through the whole period, 78, 98 and 66 percent respectively, and the resolved ones took three to five months. Activity, popularity and developer experience did not predict better handling. A year later, the likeliest state is unchanged.'
     },
+    {
+        setup: 'Your proposed policy is stricter and, in the study measures, also easier to create and recall passwords under.',
+        question: 'Is that combination consistent with the evidence?',
+        a: 'No, impossible',
+        b: 'Only for short passwords',
+        c: 'Yes, observed',
+        e: 'Only in theory',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Lab and online studies of policy variants found password strength and usability are not necessarily inversely correlated, with usability measured by creation time, recall and dropout. Some stricter policies, length-based ones especially, were both stronger and easier to live with. A policy that is stricter and more usable is not a contradiction. It is one of the observed outcomes.'
+    },
+    {
+        setup: 'After composition rules landed, you check whether staff stopped reusing one password across systems.',
+        question: 'What did the self-reports show?',
+        a: 'Recycling stopped',
+        b: 'Recycling fell sharply',
+        c: 'Recycling continued',
+        e: 'Recycling was banned',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'After a university imposed restrictive composition rules, passwords grew less like dictionary words, but the rules did not reduce the use of personally meaningful information or password recycling across systems, both measured by self-report. Recycling is a habit about how many secrets a person keeps, and a rule about which characters a secret contains does not touch it.'
+    },
+    {
+        setup: 'You run controlled experiments on two-factor prompts with hundreds of thousands of users per arm.',
+        question: 'What did the study distil from them?',
+        a: 'A single best prompt',
+        b: 'A legal template',
+        c: 'Best-practice design patterns',
+        e: 'A pricing model',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Large-scale in-the-wild controlled messaging experiments on one social network, averaging 622,419 participants each, tested messaging aimed at users\' motivations and concerns alongside design patterns effective in other fields, and distilled a set of best-practice design patterns for encouraging protective behaviour. The output is reusable patterns for security prompts rather than one winning sentence.'
+    },
+    {
+        setup: 'Your awareness vendor measures success by test scores and your board wants fewer clicks.',
+        question: 'Where does the evidence say those two part ways?',
+        a: 'They move together',
+        b: 'Scores lag clicks',
+        c: 'Knowledge moves, behaviour barely',
+        e: 'Clicks move, scores do not',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A meta-analysis of end-user cybersecurity training found a large effect on knowledge and attitudes and a much weaker effect on behaviour, not statistically distinguishable from zero, with behaviour measured mostly by phishing-click proxies. The vendor\'s metric and the board\'s goal are measured separately, and the evidence moves the first far more than the second.'
+    },
+    {
+        setup: 'After a full awareness programme, you plan to remove the email filtering because staff are now trained.',
+        question: 'What residual risk does the review predict?',
+        a: 'Effectively none remaining',
+        b: 'Around one percent',
+        c: 'Well over ten percent',
+        e: 'Well over half',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A systematic review of residual risk in cybersecurity awareness training found post-training phishing susceptibility commonly above 10 percent and knowledge gaps above 30 percent, with thresholds varying by study. A residue that large is not one a technical control can be removed against. Training is a layer, and the review measures what remains after it.'
+    },
+    {
+        setup: 'Staff prefer instructor-led sessions to your video and game modules, so you plan to switch to the classroom.',
+        question: 'What did the trial find about that preference?',
+        a: 'It tracked the effect closely',
+        b: 'It predicted fewer clicks',
+        c: 'It did not track effect',
+        e: 'It was not measured',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A trial in one organisation added instructor-led classroom training to an existing video, game and text package and found no significant further reduction in phishing susceptibility, while participants preferred the classroom when forced to choose. Preference and effect were measured separately and did not agree. Switching to the preferred format buys satisfaction, which the trial did not find to be protection.'
+    },
+    {
+        setup: 'You look for review conditions in Chromium that made a security defect more likely to slip through.',
+        question: 'Which condition worked against detection?',
+        a: 'A bug-fix change',
+        b: 'Familiar reviewer pairs',
+        c: 'Many directories touched',
+        e: 'Longer review time',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In the case-control study of 890 Chromium OS reviews, the number of directories under review, the reviewer\'s total review count and the file\'s prior commit count each lowered the odds that a security defect was identified. Time to complete the review, mutual reviews between the pair and reviewing a bug fix raised them. Sprawl and load are the conditions under which review misses.'
+    },
+    {
+        setup: 'Developers say they always consider security in review, but only after you ask them about security.',
+        question: 'What does that answering pattern indicate?',
+        a: 'Consistent unprompted attention',
+        b: 'Deliberate evasion tactics',
+        c: 'Attention is prompted',
+        e: 'Perfect security recall',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'Interviews and a survey of 182 practitioners found most developers do not immediately report focusing on security during code review, and only after being asked about it do they state they always consider it and acknowledge its importance. The attention exists when prompted. Left unprompted, in a company that provides no security training, it is intermittent, which is also what the experiments measure.'
+    },
+    {
+        setup: 'A colleague proposes that all reviewers be primed as security experts before each review.',
+        question: 'What did priming do in the controlled experiment?',
+        a: 'Doubled detection',
+        b: 'Improved detection slightly',
+        c: 'No significant change',
+        e: 'Reduced detection',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'In a preregistered between-group experiment, 124 freelance developers were primed toward one of three social identities before code review tasks. The priming did not significantly change the review. Attention to security was intermittent and heterogeneous, so the effective intervention has to fit the individual context, and a blanket identity prime is not it.'
+    },
+    {
+        setup: 'You defend running three static analysers on the C codebase against a complaint about triage volume.',
+        question: 'What does the combination buy?',
+        a: 'Fewer total warnings',
+        b: 'Faster build times',
+        c: 'Fewer false negatives',
+        e: 'Nothing measurable gained',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'On C code, combining multiple static analysers reduces the false negative rate, so fewer real vulnerabilities are missed, at the cost of flagging substantially more code for review as each tool adds its own warnings. The complaint about volume is accurate and so is the defence. The trade is fewer misses for more triage, and both sides of it are measured.'
+    },
+    {
+        setup: 'You configure a static analyser once for the whole company and expect developers to fix warnings in that order.',
+        question: 'What did most developers actually do?',
+        a: 'Followed the order',
+        b: 'Ignored the tool',
+        c: 'Prioritised by context',
+        e: 'Fixed alphabetically',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Surveys of 56 developers and interviews with 11 experts found 71 percent paying attention to different warning categories depending on the development context and 63 percent prioritising by factors such as team policies and composition. The study also confirmed developers\' reluctance to configure the tools. A single company-wide configuration is read selectively by every team that receives it.'
+    },
+    {
+        setup: 'You set a team target of fixing actionable analyser alerts within a sprint, based on their small size.',
+        question: 'How does that compare with observed practice?',
+        a: 'Matches observed practice',
+        b: 'Only slightly ambitious',
+        c: 'Far faster than observed',
+        e: 'Slower than observed',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'In five projects with five or more years of Coverity use, actionable alerts had fixes of two to seven lines and developers still took 36 to 245 days to make them, a median of 96. A sprint target is far faster than what long-running projects achieved. The small fix and the slow fix coexisted, so size is not the constraint the target assumes.'
+    },
+    {
+        setup: 'You ask open-source maintainers why they do not follow a documented threat modelling method.',
+        question: 'What did they value in their own approach?',
+        a: 'Rigour and repeatability',
+        b: 'Tight tool integration',
+        c: 'Ease and low overhead',
+        e: 'Formal compliance credit',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'Interviews with 25 open-source developers found almost all conducting threat modelling ad hoc, valued for its ease of use, flexibility and low overhead. Structured methods were seen as adding cost with limited benefit to volunteer, decentralised projects short of security expertise. They do think about threats and mitigations. They do it in a way that fits how they work.'
+    },
+    {
+        setup: 'A cryptographic library designer says they are expert and still get their own API wrong.',
+        question: 'What does that admission point to?',
+        a: 'Individual developer carelessness',
+        b: 'Insufficient developer training',
+        c: 'A design knowledge gap',
+        e: 'Weak cryptographic standards',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Twenty-one experienced developers of cryptographic libraries described a spectrum of abstraction decisions shaped by standards, other libraries, legacy code and intuition, and a lack of systematic knowledge for defining usability or balancing it against security and flexibility. They relied on self-tests and opinion. The misuse that shows up in applications begins in how usability was judged upstream.'
+    },
+    {
+        setup: 'Your most-practised security activities are the ones your team has always done.',
+        question: 'What does the practitioner survey suggest about them?',
+        a: 'They are the most impactful',
+        b: 'They were chosen by evidence',
+        c: 'They may be the most familiar',
+        e: 'They are the cheapest',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'A practitioner survey found the perceived security impact of practices lower than their rate of use would imply, which indicates a selection bias in which practices developers know about. The most-used activities are the ones that reached the team, and those are not the ones practitioners rate highest. The survey measures perception, so it names the bias without pricing it.'
+    },
+    {
+        setup: 'You are asked to design incentives so that experienced researchers stay with your maturing bounty programme.',
+        question: 'What did the platform analysis find about that goal?',
+        a: 'Easily achieved',
+        b: 'Achieved by bonuses',
+        c: 'Fighting the decay',
+        e: 'Not worth pursuing',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Across 35 programmes on one platform, the probability of finding additional bugs in a programme decayed fast, faster than monetary rewards could realistically rise to match, and researchers had high incentives to switch to newly launched programmes. Retaining them means working against that decay. The study frames this as a mechanism-design problem, not one a bigger cheque resolves.'
+    },
+    {
+        setup: 'Your bounty programme is five years old and valid reports have fallen. Someone blames the researchers.',
+        question: 'What did the economic model attribute the decline to?',
+        a: 'Lazier researchers',
+        b: 'Competing programmes',
+        c: 'Programme age',
+        e: 'Lower bounties',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'An economic model built on a large platform dataset found programmes receive fewer valid reports as they grow older and bugs become harder to find, an age effect that may be dampened by expanding the code base available for hacking. New programmes joining the platform did not reduce reports to existing ones, and researchers\' supply was nearly inelastic to reward size.'
+    },
+    {
+        setup: 'Your discovery programme finds plenty. The backlog of unfixed vulnerabilities keeps growing.',
+        question: 'How common is that pattern?',
+        a: 'Rare and unusual',
+        b: 'A sign of poor tooling',
+        c: 'What practitioners report',
+        e: 'Unique to small firms',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
+        explanation: 'Fifty-three interviews with security practitioners found organisations often struggling with vulnerability remediation, while discovery efforts were hindered by trust, communication, funding and staffing rather than by a lack of findings. A growing backlog behind a productive discovery programme is the pattern they described. The bottleneck is the fixing, and a bounty does not fix.'
+    },
 ];
 
 export default penetrationTesterQuestions;

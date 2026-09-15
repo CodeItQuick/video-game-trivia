@@ -933,5 +933,203 @@ const securityEngineerQuestions = [
         tags: ['Practice Adoption & Governance', 'Security Culture'],
         explanation: 'A survey of 863 organically sourced developers found they express interest in secure coding, display basic security knowledge, and turn first to their managers and teams for help with security concerns; most would look for help in-house. Their practice correlated weakly with security culture and not with organisation size, and breaches raised code security only briefly or not at all in almost half of cases.'
     },
+    {
+        setup: 'You forecast helpdesk load for a two-factor rollout and assume daily use will generate constant complaints.',
+        question: 'What does the two-week study suggest?',
+        a: 'Constant complaints',
+        b: 'Complaints after setup',
+        c: 'Setup friction, then acceptance',
+        e: 'Abandonment by day three',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'In a two-week study of five common two-factor methods with 72 participants logging in nearly daily, users gave the methods high marks and many wanted them on sensitive accounts. A separate 30-participant study found setup mostly easy, with a hardware token and a one-time-password app the exceptions. The load concentrates at setup for two methods, and daily use was rated well.'
+    },
+    {
+        setup: 'Your staff hold accounts across dozens of external services and you ask how many even offer a second factor.',
+        question: 'What did the top-site study measure?',
+        a: 'Nearly universal',
+        b: 'Around eighty percent',
+        c: 'Around forty percent',
+        e: 'Under ten percent',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Of 208 popular sites supporting account creation, 42.31 percent offered any form of multi-factor authentication and 22.12 percent blocked an obvious hijacking attempt. Creating accounts through a single-sign-on provider offering these would raise coverage to about 80 percent, at the privacy cost that nearly every such provider is a major tracker. Most external accounts have no second factor to enable.'
+    },
+    {
+        setup: 'Your security baseline mandates a second factor and says nothing about recovery settings.',
+        question: 'What did the account-settings study find such users risk?',
+        a: 'Weaker second factors',
+        b: 'Greater phishing exposure',
+        c: 'Losing their own access',
+        e: 'Nothing additional at all',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Account Recovery'],
+        explanation: 'A study of the real multi-factor and recovery settings of Google and Apple users found many would lose access to their accounts on losing a single authentication device, and significant security differences between the two providers driven by configuration. A baseline that mandates the factor and ignores recovery locks the owner out as effectively as the adversary.'
+    },
+    {
+        setup: 'Your awareness programme must change what staff do, not what they know, and you can pick the delivery method.',
+        question: 'Does the method matter for that goal?',
+        a: 'No, all equivalent',
+        b: 'Only for knowledge',
+        c: 'Yes, methods differ',
+        e: 'Unknown',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A study comparing three delivery methods at knowledge, attitude and behaviour found the methods close to equivalent for raising knowledge but differing for changing behaviour and for shifting attitudes. For a programme judged by behaviour, the delivery method is one of the few levers that showed a difference, and a knowledge test would never reveal it.'
+    },
+    {
+        setup: 'Your compliance report shows every employee completed annual awareness training on time.',
+        question: 'What does that report predict about phishing failures?',
+        a: 'Far fewer failures',
+        b: 'Somewhat fewer',
+        c: 'Nothing significant',
+        e: 'More failures',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'In an eight-month randomised experiment over 19,500 employees, there was no significant relationship between whether users had recently completed cybersecurity awareness training and their likelihood of failing a phishing simulation. A reproduction at another firm found the same. The completion report is a compliance artefact, and the experiment found it predicts nothing about the click.'
+    },
+    {
+        setup: 'You must choose between funding embedded post-click training and a reporting button in every mail client.',
+        question: 'Which did the long-term study support?',
+        a: 'The embedded training',
+        b: 'Both of them equally',
+        c: 'The reporting button',
+        e: 'Neither of them',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Over 15 months with 14,000 employees, embedded training during simulated exercises did not make employees more resilient and could increase susceptibility, while a reporting button turned employees into a practical crowd-sourced detection mechanism that caught new campaigns fast at acceptable operational load, with employees remaining active over long periods. The button is the control that worked.'
+    },
+    {
+        setup: 'Your process expects every developer to triage the scanner\'s security warnings for their own code.',
+        question: 'What did the industry experiment say about average developers?',
+        a: 'Reliably accurate judges',
+        b: 'Accurate after briefing',
+        c: 'No better than chance',
+        e: 'Better than experts',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Static Analysis'],
+        explanation: 'In an industry experiment with a state-of-the-art analyser and real vulnerabilities, average developers did not correctly identify the security warnings and only developers with specific experience were better than chance. Tool experience more than doubled correct answers and combined security and tool experience almost tripled them. The process assumes a skill the average developer was measured not to have.'
+    },
+    {
+        setup: 'You introduce an automated tool that proposes security patches and want reviewers to catch its mistakes.',
+        question: 'What did the acceptance experiment find reviewers good at?',
+        a: 'Confirming correct patches',
+        b: 'Spotting partial fixes',
+        c: 'Rejecting wrong patches',
+        e: 'Ranking by severity',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Tooling'],
+        explanation: 'Seventy-two reviewers judging automated repair patches found it easier to identify wrong patches than correct ones, and did not confuse correct with partially correct patches. Rejection was their strength. Their weakness was trust: told a patch came from a security-specialised tool, they adopted it more often regardless of correctness, so the tool\'s label is what the process must guard.'
+    },
+    {
+        setup: 'Leadership asks why finding nearly every vulnerability in a large codebase costs so much even with a learning tool.',
+        question: 'What did the Firefox study make visible?',
+        a: 'Inefficiency in the tool',
+        b: 'Laziness among the reviewers',
+        c: 'The steep cost of coverage',
+        e: 'A lack of training data',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'On Firefox data, the incremental learner reached 95 percent recall after inspecting 20 percent of 28,750 files, which is 5,750 files of human inspection, and 99 percent after 34 percent. The authors highlight the very steep cost of protecting software from vulnerabilities and pose reducing that cost as the open research challenge. The tool did not create the cost; it measured it.'
+    },
+    {
+        setup: 'You evaluate coverage of the OWASP Top Ten with static testing alone and report it as complete.',
+        question: 'What did the combined-technique study imply about that report?',
+        a: 'Complete as stated',
+        b: 'Only slightly overstated',
+        c: 'Classes were missed',
+        e: 'Somewhat understated',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'In one study of web applications against the OWASP Top Ten, combining static, dynamic and interactive analysis detected more vulnerability classes than any single technique. A static-only assessment therefore leaves classes undetected that the other techniques reach. The measured gain is in classes covered, not necessarily in more true findings, and it comes from one set of applications.'
+    },
+    {
+        setup: 'A suppression comment was added for a warning that no longer exists. Nobody removed it.',
+        question: 'What risk does the suppression study attach to it?',
+        a: 'None at all',
+        b: 'Slower builds',
+        c: 'Hiding future warnings',
+        e: 'Licence violation',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Across projects in three languages and four analysers, about half of all suppressions affected no warning, and some suppressions, including useless ones, could unintentionally hide future warnings that later land on the same line or pattern. Suppressions grew continuously over a project\'s life. A stale suppression is a silencer waiting for something to silence.'
+    },
+    {
+        setup: 'You audit why a Java team suppressed a warning and expect the reason to be a tool error.',
+        question: 'What reasons did the Java study find alongside false positives?',
+        a: 'Only tool errors',
+        b: 'Only licensing issues',
+        c: 'Debt and misleading advice',
+        e: 'Purely random noise',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Across 1,425 open-source Java projects using FindBugs or SpotBugs, false positives were a minor share of suppressions. A significant number introduced technical debt, suggesting disregard for code quality or a lack of appropriate guidance from the tool, and misleading suggestions and incorrect assumptions also led to suppressions. The finding is from a preprint with few citations, so hold the direction.'
+    },
+    {
+        setup: 'Your maturity roadmap puts prevention activities before detection because that seems logical.',
+        question: 'What order did assessed firms actually follow?',
+        a: 'Prevention, then detection',
+        b: 'Both at once',
+        c: 'Detection, then prevention',
+        e: 'Neither adopted',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Security Culture'],
+        explanation: 'In the world\'s largest software security study, activities for detecting and responding to vulnerabilities were adopted earlier than activities for preventing them, across firms that chose to be assessed against a maturity model. The order is one of adoption, not of value. Organisations first buy the ability to see a problem, and only later the practices that stop it arising.'
+    },
+    {
+        setup: 'You plan a threat modelling rollout and assume peers already do it because they do penetration testing.',
+        question: 'What do the adoption surveys say about that assumption?',
+        a: 'Both equally common',
+        b: 'Modelling more common',
+        c: 'Modelling far rarer',
+        e: 'Neither is common',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'In reported industry surveys and a multivocal review, threat modelling is among the least adopted security practices, far behind penetration testing and code review. Adoption is self-reported, and teams that model threats informally would not count, which open-source interviews suggest is most of them. Peers who test do not, by that fact, model.'
+    },
+    {
+        setup: 'Your architects propose spending a quarter evaluating STRIDE variants before threat modelling begins.',
+        question: 'What does the variant evidence suggest about that quarter?',
+        a: 'A quarter well spent',
+        b: 'Necessary for rigour',
+        c: 'Buys no practical gain',
+        e: 'Far too short',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'Human-subject experiments comparing STRIDE variants found the choice between them had no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed superiority. The comparison was on threats elicited, not vulnerabilities shipped. A quarter spent choosing between variants is a quarter not spent modelling, and the choice was found not to matter.'
+    },
+    {
+        setup: 'You consider hiring former bounty hunters as testers, expecting a different discovery process.',
+        question: 'What did the interviews find about process?',
+        a: 'Radically different',
+        b: 'Hackers use tools only',
+        c: 'Broadly similar',
+        e: 'Testers are faster',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Vulnerability Management'],
+        explanation: 'Interviews with 25 testers and hackers found the two groups follow similar vulnerability-discovery processes and get different results largely because of differing experiences and therefore knowledge of security concepts. Hiring the hacker imports the knowledge, not a new process, and the same knowledge can be trained into the testers you have.'
+    },
+    {
+        setup: 'A new vulnerability is disclosed in a product you run. You must decide how fast to patch.',
+        question: 'What did mass-attack data show about weaponisation speed?',
+        a: 'Hours',
+        b: 'Days',
+        c: 'Slow',
+        e: 'Instantly',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Risk Management'],
+        explanation: 'A work-averse attacker model, validated on two million mass-attack signatures, predicts that large fixed costs of exploit development make mass attackers slow to weaponise new vulnerabilities, exploit about one per software version, and prefer low attack complexity. The finding is about mass attackers and says nothing about a targeted adversary, which is the boundary a patching decision must hold.'
+    },
+    {
+        setup: 'You have automated a security policy file, signed releases and dependency pinning, and want to know which repository check to add next.',
+        question: 'Which practice ranked highest for vulnerability count?',
+        a: 'Signed releases',
+        b: 'Dependency pinning',
+        c: 'Being maintained',
+        e: 'Fuzzing',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'Of the automatically measurable repository practices in npm and PyPI Scorecard data, Maintained, Code Review, Branch Protection and Security Policy had the largest association with vulnerability count. The models explained 9 to 12 percent of variance, so the ranking holds and the effect is small. Being actively maintained outranked every cryptographic artefact check on the list.'
+    },
 ];
 exports.default = securityEngineerQuestions;

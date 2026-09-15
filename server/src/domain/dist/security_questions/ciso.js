@@ -933,5 +933,203 @@ const cisoQuestions = [
         tags: ['Practice Adoption & Governance', 'Bug Bounty'],
         explanation: 'Using the probability of rediscovery as a measure of how hard a vulnerability is to find, the Chromium and Firefox studies found that internal discovery and patching provide clear benefits by making vulnerabilities harder for threat actors to find, and that external, internal and exploited vulnerabilities differ significantly. The bounty complements the team, and neither covers the other\'s ground.'
     },
+    {
+        setup: 'You decide whether to issue hardware keys company-wide or rely on authenticator codes, and want the strongest evidence for each.',
+        question: 'What kind of evidence favours the key?',
+        a: 'Field breach statistics',
+        b: 'Vendor case studies',
+        c: 'Formal protocol analysis',
+        e: 'User surveys',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'An automated formal analysis of Google 2-step variants and FIDO U2F under a threat model with phishing, malware and human omission found the hardware-bound factor resisting scenarios the code-based variants did not. It is a proof over a model rather than field measurement, so it says what can be attacked and not how often it is. The field data on MFA effectiveness covers apps and SMS, not keys.'
+    },
+    {
+        setup: 'You report to the board on the value of the MFA rollout using the identity provider\'s own study.',
+        question: 'What caveat belongs in the report?',
+        a: 'MFA barely helped',
+        b: 'SMS was useless',
+        c: 'Vendor data, suspicious accounts',
+        e: 'Results are peer-reviewed',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'The finding that over 99.99 percent of MFA-enabled accounts stayed secure and that risk fell by about 99 percent comes from a commercial identity provider\'s own population of accounts showing suspicious activity, reported by its staff in a preprint. The direction and order of magnitude are what the report can carry. The decimals, and the population they describe, are the caveat.'
+    },
+    {
+        setup: 'You must choose between a novel MFA scheme with a security proof and a common one with user studies.',
+        question: 'What adoption evidence does the novel scheme likely have?',
+        a: 'Probably strong',
+        b: 'Equivalent to common',
+        c: 'Probably absent',
+        e: 'Irrelevant',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Of 623 papers on multi-factor authentication, 300 proposed new tools and only 9.1 percent performed any user evaluation. A novel scheme with a security proof is therefore very likely to arrive without any evidence about whether people will use it, and the user studies that exist found low adoption inevitable and avoidance pervasive under mandates. The common scheme has the evidence the novel one lacks.'
+    },
+    {
+        setup: 'You approve embedded phishing training knowing employees rarely read the landing page.',
+        question: 'What effect are you actually buying?',
+        a: 'Knowledge transfer',
+        b: 'Deterrence by sanction',
+        c: 'A periodic reminder',
+        e: 'Nothing at all',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A large mixed-methods study at one company found the effectiveness of embedded training comes from its nudging effect, the periodic reminder that the threat exists, rather than from its content, which employees rarely consume for lack of time and perceived usefulness. Delayed delivery worked as well as immediate. Phishing was found to be an attention problem, and the reminder is what the purchase delivers.'
+    },
+    {
+        setup: 'You are shown a 2013 embedded-training experiment as evidence that training works.',
+        question: 'What did it actually find?',
+        a: 'Training halved clicks',
+        b: 'Framing mattered',
+        c: 'No framing effect',
+        e: 'Everyone improved',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'The experiment tracked workers through spear-phishing emails under four framing conditions and found framing had no significant effect on later clicks, with many participants clicking every link or none regardless of training. It could not evaluate the framing because employees failed to read the training materials. As evidence that training works, it is a study that could not test the training.'
+    },
+    {
+        setup: 'Healthcare peers cite falling click rates over years of campaigns as proof their awareness efforts work.',
+        question: 'What limits that inference?',
+        a: 'Sample too small',
+        b: 'Too few campaigns',
+        c: 'Campaigns and efforts confounded',
+        e: 'Rates actually rose',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Across 95 campaigns and 2.97 million emails at six US healthcare institutions, repeated campaigns were associated with lower odds of a later click. The campaigns ran alongside other awareness efforts, so the association cannot separate the effect of the simulations from everything else the institutions did. The number is real. What caused it is not identified.'
+    },
+    {
+        setup: 'You audit whether raised security concerns in review become fixes.',
+        question: 'What outcome was most common after a raised concern?',
+        a: 'An attempted fix',
+        b: 'An escalation',
+        c: 'A mere acknowledgement',
+        e: 'A revert',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In OpenSSL and PHP, developers attempted to address raised security concerns in 39 to 41 percent of cases, merely acknowledged 30 to 36 percent, and left 18 to 20 percent unfixed after disagreement about the solution. Attempts and acknowledgements are close, and together with disagreements the non-fix outcomes outnumber the fixes. Identification in review does not imply remediation.'
+    },
+    {
+        setup: 'A director wants to certify individual developers as security reviewers based on years of experience.',
+        question: 'What does the controlled review study say about that criterion?',
+        a: 'Strongly predictive',
+        b: 'Moderately predictive',
+        c: 'Not predictive',
+        e: 'Inversely predictive',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'When thirty hired developers reviewed a web application with seven seeded vulnerabilities, none found all of them and more experience did not necessarily mean a more accurate or effective reviewer. Reports of false vulnerabilities correlated with reports of valid ones. Years of experience is the wrong criterion for the certificate; specific security review experience is the one the Chromium data rewards.'
+    },
+    {
+        setup: 'You allocate the security review team\'s time by contributor experience and change size.',
+        question: 'Which combination did the data mark highest risk?',
+        a: 'Veteran, small change',
+        b: 'Veteran, large change',
+        c: 'Newcomer, large change',
+        e: 'Newcomer, small change',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'Across 267,046 review requests in ten projects, less experienced contributors\' changes were 1.8 to 24 times more likely to be vulnerable and likelihood rose with lines changed, with modified files riskier than new ones. Experienced contributors still authored most vulnerable changes in absolute terms because they authored most changes. Per change, the newcomer\'s large diff is where the team\'s time goes.'
+    },
+    {
+        setup: 'A vendor demonstrates a false-alarm filter trained and tested on the same projects, with near-perfect scores.',
+        question: 'What flaw did the re-analysis expose in such setups?',
+        a: 'Too few projects',
+        b: 'Wrong metrics',
+        c: 'Leakage and duplication',
+        e: 'Old tool versions',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'The detailed re-analysis of the Golden Features approach found ground-truth labels leaking into features that measured the proportion of actionable warnings in a context, and many warnings in the test set also present in the training set. The heuristic oracle also disagreed with human labels. The near-perfect results were overoptimistic of true performance, which is the lesson for any vendor demonstration.'
+    },
+    {
+        setup: 'You set procurement criteria for a static analyser and a vendor offers detection benchmarks only.',
+        question: 'What did the usability audit say most tools lack?',
+        a: 'Breadth of detection rules',
+        b: 'Breadth of language support',
+        c: 'Fix support and clear messages',
+        e: 'Speed of analysis runs',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'A systematic evaluation of 46 static analysis tools against 36 usability criteria found more than half offering poor warning messages, about three quarters providing hardly any fix support, and integration of user knowledge strongly neglected. Detection is what vendors benchmark and usability is where the tools fall down, and it is the usability gap that developers name as the reason they stop using them.'
+    },
+    {
+        setup: 'You mandate a specific cryptographic-misuse detector company-wide because it topped one benchmark.',
+        question: 'What did the six-tool study say about a single winner?',
+        a: 'One tool led everywhere',
+        b: 'Benchmarks agreed',
+        c: 'No universal winner',
+        e: 'All tools equal',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Cryptography'],
+        explanation: 'Six tools applied to three benchmarks produced no universal winner, though CogniCrypt, CogniGuard and Xanitizer outperformed SonarQube. When the tools\' reports went to 200 Apache projects, developers rejected 30 of 39 answered reports over capability, fix correctness and exploitability. A mandate built on one benchmark picks a tool the other benchmarks may not favour, for reports developers may not accept.'
+    },
+    {
+        setup: 'Your incident review concludes the vulnerability came from a careless developer and recommends a checklist.',
+        question: 'What does the contest analysis suggest the review missed?',
+        a: 'A tooling failure',
+        b: 'A testing gap',
+        c: 'A conceptual misunderstanding',
+        e: 'A staffing problem',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'Analysis of 94 contest projects and 866 exploits found simple mistakes in 21 percent of projects and vulnerabilities arising from a misunderstanding of security concepts in 78 percent, among teams with baseline security experience. An incident review that stops at carelessness and prescribes a checklist addresses the smaller class. The larger class is conceptual, and a checklist does not teach a concept.'
+    },
+    {
+        setup: 'You set policy for AI-assisted coding and assume a warning banner on insecure suggestions is sufficient.',
+        question: 'What did the manipulated-assistant study find about warnings?',
+        a: 'Fully effective at blocking',
+        b: 'Mostly effective at blocking',
+        c: 'A third still accepted',
+        e: 'Actively counterproductive overall',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'In an online lab study with 76 freelance developers, a manipulated assistant suggested MD5 for password storage. Security prompts, warnings and guidelines improved awareness, and 32 percent of those notified about the insecure recommendation still accepted the weak implementation, often calling it secure with confidence. A banner is one control, and the study measured how much it leaves through.'
+    },
+    {
+        setup: 'Your secure development guidance covers coding and says little about tooling choices, help-seeking and testing arrangements.',
+        question: 'What does the app developer study suggest about that gap?',
+        a: 'Gap is harmless',
+        b: 'Coding is all that matters',
+        c: 'Insecure apps from secure code',
+        e: 'Developers cover it anyway',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'In a task-based study and a survey of app developers, participants treated only writing code and choosing an SDK as security-relevant and disregarded the surrounding activities, even though those have security impact. The authors conclude that without a holistic focus developers may write secure code but not produce secure apps. Guidance that stops at coding reproduces the developers\' own blind spot.'
+    },
+    {
+        setup: 'You fund security practices across a portfolio of internal packages, some heavily used and some dormant.',
+        question: 'Where does the ecosystem data say the return concentrates?',
+        a: 'The dormant packages',
+        b: 'Evenly across all',
+        c: 'Mature, busy packages',
+        e: 'The newest packages',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, mature, actively maintained, larger and widely used projects gained more from the same security practices than small or inactive ones, with maturity measured by age, activity and downloads. The return concentrates where the activity is. The dormant packages are the hardest to justify spending on and the ones the data says gain least.'
+    },
+    {
+        setup: 'Your secure coding metrics are all green, and you consider reporting that the security culture is healthy.',
+        question: 'What does the two-organisation study say about that report?',
+        a: 'Justified',
+        b: 'Probably justified',
+        c: 'Not supported',
+        e: 'Culture is metrics',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Measuring both secure coding practice and secure coding culture in two organisations found they do not reliably correlate: strong practice can coexist with weak culture. The instruments differ, so the finding is about the gap and not its size. Green practice metrics report practice. A statement about culture needs a measurement of culture, and the metrics are a finger pointing at the moon.'
+    },
+    {
+        setup: 'Your board treats the annual compliance certificate as the primary evidence that customer data is safe.',
+        question: 'What does the compliance literature say the certificate proves?',
+        a: 'The customer data is safe today',
+        b: 'A breach is now impossible',
+        c: 'A standard was met on a date',
+        e: 'Attackers are deterred from trying',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Compliance'],
+        explanation: 'Across payment-card, health and ISO-style standards, compliance is not equivalent to being secure, and adherence alone does not prevent exploitable flaws; certified organisations have been breached through the systems that passed. A certificate records that a standard was met at a point in time within the standard\'s scope. It is evidence of an audit, and the board is treating it as evidence of safety.'
+    },
 ];
 exports.default = cisoQuestions;

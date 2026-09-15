@@ -931,6 +931,204 @@ const securityAnalystQuestions = [
         tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'Developers\' perceived frequency of a vulnerability class was not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes. Both ratings are perceptions, not measured outcomes. The classes that hurt most when they land are the ones a frequency-sorted queue never reaches.'
     },
+    {
+        setup: 'A manager says users hate password expiry so much that they sabotage it with trivial passwords.',
+        question: 'What did interviews with such users find?',
+        a: 'Widespread deliberate sabotage',
+        b: 'Trivial throwaway replacements',
+        c: 'Similar coping as before',
+        e: 'Total system abandonment',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Interview and survey work on users under password expiry policies found they did not adopt markedly less secure coping behaviours, while the replacement passwords were no stronger than the ones they replaced, by guessability estimates. The dramatic story of sabotage did not appear. The undramatic finding did: effort spent and nothing bought.'
+    },
+    {
+        setup: 'A colleague argues that requiring a symbol and a digit makes passwords harder to crack than making them longer.',
+        question: 'Which policy did the studies find stronger?',
+        a: 'Symbol and digit',
+        b: 'Both the same',
+        c: 'Longer minimum',
+        e: 'Neither helped',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Lab and online studies of password policy variants found that policies emphasising length, with minimums of 12 to 16 characters, produced passwords both stronger and more usable than policies emphasising character-class complexity. Symbols and digits get appended in predictable places. Length is what raises the guess count, and it does so without the workarounds complexity rules provoke.'
+    },
+    {
+        setup: 'You are asked why so many companies still expire passwords years after official guidance stopped recommending it.',
+        question: 'What does the company survey suggest?',
+        a: 'New evidence for expiry',
+        b: 'Legal requirement',
+        c: 'Policies outlive guidance',
+        e: 'Guidance was reversed',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Compliance'],
+        explanation: 'Three years after German federal guidance withdrew its recommendation for periodic password expiry, roughly half of surveyed companies still required it. No new evidence appeared and the guidance was not reversed. Policies written under old advice outlive the advice, carried by the belief the advice once created, which is the folklore this question\'s wrong answers encode.'
+    },
+    {
+        setup: 'After training, staff say they now take security more seriously. You want to know whether that attitude change is real.',
+        question: 'What did the meta-analysis say about attitudes?',
+        a: 'Largely unchanged',
+        b: 'Slightly improved',
+        c: 'Strongly improved',
+        e: 'Somewhat worsened',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A meta-analysis of end-user cybersecurity training found a large positive effect on knowledge and attitudes, measured shortly after training. The attitude change staff report is real and measurable. The same analysis found the effect on behaviour much weaker and not distinguishable from zero, so the attitude is not itself evidence that anyone will click less.'
+    },
+    {
+        setup: 'Your repeat clickers finish mandatory retraining. The next campaign runs.',
+        question: 'How did they compare with everyone else?',
+        a: 'Now the same',
+        b: 'Now better',
+        c: 'Still worse',
+        e: 'Not measured',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'At one US healthcare system, employees who had clicked at least five of twenty simulations were sent to mandatory training after campaign fifteen. Click rates fell for everyone over the campaigns, but the programme did not have a substantial impact and the offenders remained more likely to click than the rest. The retraining did not close the gap it was bought to close.'
+    },
+    {
+        setup: 'You want to predict how many staff will fall for a particular simulated phishing email before you send it.',
+        question: 'What did the large study build for that?',
+        a: 'A tenure lookup',
+        b: 'A department ranking',
+        c: 'A predictive model',
+        e: 'A vendor benchmark',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'With 31,000 participants and 144 simulated attacks, researchers built a machine learning model that predicts how many people would fall for a simulation from structural and language features of the email, so implementers can estimate a lure\'s convincing power before sending it. The same data showed two thirds of users never fell for a credential phish, pointing training at individuals.'
+    },
+    {
+        setup: 'Your team considers dropping human review for security because scanners cover the common weaknesses.',
+        question: 'What did two large projects show reviewers can do?',
+        a: 'Catch a few types',
+        b: 'Catch nothing new',
+        c: 'Raise most weakness types',
+        e: 'Only catch style',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'Across 135,560 review comments in OpenSSL and PHP, reviewers raised security concerns in 35 of 40 coding weakness categories, so review is a viable security control and not only a quality one. The reach is broad and uneven, with some weaknesses tied to past vulnerabilities discussed less than expected. The scanner\'s rules and the reviewer\'s reach are different coverage.'
+    },
+    {
+        setup: 'You budget for an AI reviewer instead of a security reviewer because it comments on every pull request.',
+        question: 'What did evaluation find about its security coverage?',
+        a: 'Comprehensive',
+        b: 'Strong on injection',
+        c: 'Misses critical classes',
+        e: 'Equal to humans',
+        mmr: 250,
+        tags: ['Secure Code Review', 'AI Assistants'],
+        explanation: 'A 2025 evaluation of a general-purpose AI code review assistant on seeded flaws found it frequently missing critical vulnerability classes such as injection and cross-site scripting, and directing feedback at style and typographical issues instead. The finding is about that product generation. Comment volume on every pull request is not security coverage.'
+    },
+    {
+        setup: 'Only a third of your pull requests get a review. You wonder whether the unreviewed ones carry more security bugs.',
+        question: 'What does the large observational study predict?',
+        a: 'No difference',
+        b: 'Fewer bugs unreviewed',
+        c: 'More bugs unreviewed',
+        e: 'Cannot be estimated',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'Across 3,126 GitHub projects, code review coverage of pull requests had a significant negative relationship with the number of security bugs reported in a project. Lower coverage travels with more reported security bugs. The data is observational and the outcome is reported issues, so it is an association at scale rather than a measured effect of reviewing any one request.'
+    },
+    {
+        setup: 'You pick a static analyser by the vulnerability categories it claims to detect.',
+        question: 'How often did tools reach half recall in a category?',
+        a: 'In every category',
+        b: 'In most categories',
+        c: 'Often not',
+        e: 'Never',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Compared on one benchmark, static analysis tools did not differ significantly from one another in detecting security vulnerabilities, and per-category recall was often at or below 50 percent. A category the tool claims to detect is a category it finds some of the time. The claim lists what the rules aim at, not what fraction of real instances they hit.'
+    },
+    {
+        setup: 'You interview twenty developers about why they do not run the static analyser the company pays for.',
+        question: 'What did they say about its value?',
+        a: 'Not worth using',
+        b: 'Actively harmful',
+        c: 'Beneficial, still unused',
+        e: 'Only for juniors',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'In interviews with 20 developers, all felt static analysis use was beneficial, and the tools were still underused. False positives and the way warnings are presented were the barriers they named, among others. Nobody needed convincing that the tool was worth running. What they needed was for running it to cost less attention than it did.'
+    },
+    {
+        setup: 'You look at what developers ask online after receiving a static analysis alert they doubt.',
+        question: 'What was the second most common question?',
+        a: 'How to escalate the alert',
+        b: 'How to fix the finding',
+        c: 'How to confirm a false positive',
+        e: 'How to disable the tool',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Among 280 Stack Overflow questions about static analysis alerts, the most prevalent asked how to ignore and filter alerts, and the next most common asked how to validate false positives. Nearly half showed a communication challenge between the tool and the developer. The alert arrives and the developer\'s first two questions are how to make it go away and how to prove it was wrong.'
+    },
+    {
+        setup: 'Your Java developers can name the right cryptographic primitive for a task but ship insecure code anyway.',
+        question: 'What did the multi-source study call the gap?',
+        a: 'A concept gap',
+        b: 'A training gap',
+        c: 'An API usability gap',
+        e: 'A motivation gap',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Triangulating forum posts, repositories and a survey of 48 developers, the study found Java developers surprisingly confident in selecting the right cryptography concepts and struggling to use certain algorithms correctly through APIs they perceived as too low-level, preferring task-based solutions. The gap sits between knowing the concept and driving the API, and it is the API the study points at.'
+    },
+    {
+        setup: 'You port a service from Java to Python and a colleague warns the crypto misuse rate will follow you.',
+        question: 'What did the Python measurement suggest?',
+        a: 'Rate follows the developer',
+        b: 'Rate was higher',
+        c: 'Rate was much lower',
+        e: 'Rate unmeasurable',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Static analysis of 895 popular Python projects found 52 percent with at least one cryptographic misuse, well below Java and C rates approaching 99 percent, and the authors credited the design of some Python crypto libraries. The rate tracks the library more than the developer. Whether the port inherits the misuse depends on which library the Python service uses.'
+    },
+    {
+        setup: 'A scan says 85 percent of a project\'s crypto API uses are misuses. You plan to file them all as critical.',
+        question: 'What did maintainer discussion recommend instead?',
+        a: 'File all as critical',
+        b: 'File none',
+        c: 'Weigh severity and context',
+        e: 'Blame the developers',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'When researchers discussed detected cryptographic misuses with the maintainers of hundreds of Java projects, they learned that not every misuse has severe consequences, that misuses often originate in third-party code, and that the context of a call should be taken into account. About 85 percent of uses were misuses. The authors concluded that blindly blaming developers leads to erroneous conclusions.'
+    },
+    {
+        setup: 'A team is convinced a practice is effective and easy, yet nobody uses it.',
+        question: 'What did the case study say drives use?',
+        a: 'Perceived effectiveness',
+        b: 'Perceived ease',
+        c: 'Training received',
+        e: 'Peer adoption',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Training'],
+        explanation: 'In an IBM case study and a practitioner survey, training was positively correlated with the use of security practices, while perceived ease of use and perceived effectiveness were not consistently correlated with it. This is correlation, not a trial. A team that believes in a practice and was never taught it behaves like a team that does not believe in it.'
+    },
+    {
+        setup: 'Developers are blamed for a vulnerability. You ask them what stopped secure practice on that project.',
+        question: 'What did surveyed developers point to?',
+        a: 'Their own indifference',
+        b: 'Missing tools',
+        c: 'Missing process support',
+        e: 'Deadline pressure alone',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'A survey of 123 employed North American developers found them self-motivated toward software security, with the majority not dismissing it, and the real issues frequently stemming from a lack of organisational or process support for handling security throughout development tasks. Holding the individual responsible aims the correction at the part of the system the data says is not the problem.'
+    },
+    {
+        setup: 'You estimate how much of a browser vendor\'s patched vulnerabilities came from outside reward hunters.',
+        question: 'What share did the programmes account for?',
+        a: 'Under five percent',
+        b: 'About a tenth',
+        c: 'About a quarter',
+        e: 'Over half',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Over three years, 28 percent of Chrome\'s and 24 percent of Firefox\'s patched vulnerabilities appearing in security advisories were the result of vulnerability reward programme contributions. The programmes cost roughly 580,000 and 570,000 dollars and compared favourably to hiring full-time security researchers. A quarter of the patched surface, bought for less than two salaries a year.'
+    },
 ];
 
 export default securityAnalystQuestions;
