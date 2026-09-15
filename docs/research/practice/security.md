@@ -3,7 +3,7 @@
 - **Area:** `security`
 - **Banks:** `domain/src/security_questions/{security_analyst,security_engineer,penetration_tester,ciso}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-09-15
 
 Opened by QUIZ-092. All four tiers are in scope rather than the usual
@@ -84,6 +84,26 @@ never be keyed.
 | security-61 | Over 80 percent of open-source practitioners support coordinated vulnerability disclosure, about 55 percent of vulnerabilities follow it, and 42 percent are discussed in public issues before disclosure | moderate | 8,073 open-source projects from 2017 to 2023 and a practitioner survey | [60] | — |
 | security-62 | A security issue report is resolved sooner when the first reaction is fast and when it references a known vulnerability, and most reports carry no reproduction data | moderate | 3,493 reports in 182 GitHub projects; association, not a trial | [61] | — |
 | security-63 | Popular, active open-source projects handle their dependency vulnerabilities better than obscure ones | folklore | — |  | — |
+| security-64 | In a secure-programming contest, vulnerabilities from misunderstanding a security concept appeared in 78 percent of projects while simple mistakes appeared in 21 percent | moderate | 94 contest submissions by teams with baseline security experience; not production code | [63] | — |
+| security-65 | Most vulnerabilities come from careless slips that a more attentive developer would avoid | folklore | — |  | — |
+| security-66 | Developer secure-coding sentiment and practice correlate weakly with security culture and not with organisation size, and after a breach code security does not rise, or rises only briefly, in almost half of cases | moderate | 863 developers surveyed, self-report | [64] | — |
+| security-67 | A breach makes an organisation durably more careful about code security | folklore | — |  | — |
+| security-68 | Developers show high trust in AI-generated code, and 32 percent of those warned that an AI suggestion was insecure still accepted a weak password-hashing implementation and called it secure | moderate | 76 freelance developers, one password-storage task, a 2025 assistant | [65] | — |
+| security-69 | A developer who is told that an AI suggestion is insecure rejects it | folklore | — |  | — |
+| security-70 | App developers treat only writing code and choosing an SDK as security-relevant and disregard the surrounding activities, so behaviour that looks secure often has no security rationale behind it | moderate | 44 task participants and 274 surveyed app developers, mostly solo or small teams | [66] | — |
+| security-71 | Developers who copied insecure forum snippets mostly admit they lack the knowledge to validate them, some trust their own skills to do so, and some hold that security is not their responsibility | moderate | 133 surveyed and 15 interviewed repository authors of cloned Stack Overflow snippets | [67] | — |
+| security-72 | A developer who pastes code from a forum checks it for security before committing it | folklore | — |  | — |
+| security-73 | Developers are self-motivated toward security, and the obstacles they name are organisational and process support rather than individual disregard | moderate | 123 North American developers, self-report | [68] | — |
+| security-74 | Priming developers with a social identity did not change what they found in a security code review, and attention to security in review was intermittent and varied in focus | moderate | 124 freelance developers in a preregistered controlled experiment | [69] | — |
+| security-75 | AI coding assistants shift developers' security thinking from writing code to reviewing it, and no observed participant stated a security requirement in an initial prompt even when they knew it | moderate | 15 professional engineers interviewed and observed; a 2026 preprint with few citations, so key the direction and not the number | [70] | — |
+| security-76 | Vulnerability reward programmes accounted for about a quarter of patched vulnerabilities in Chrome and Firefox security advisories over three years, at a cost below hiring full-time security researchers | moderate | Two browser programmes from 2010 to 2013 | [71] | — |
+| security-77 | Vulnerabilities found by external bug hunters differ significantly from those found by internal teams and from those exploited by attackers, so a bounty complements internal effort rather than replacing it | moderate | Chromium and Firefox reward programmes | [72][73] | — |
+| security-78 | The probability of finding another bug in a bounty programme decays fast, so researchers switch to newly launched programmes where easy vulnerabilities remain | moderate | 35 HackerOne programmes in 2014 and 2015 | [74] | — |
+| security-79 | Researchers' supply of bounty reports is nearly inelastic to reward size, a company's revenue and brand do not significantly change its count of valid reports, and programmes receive fewer valid reports as they age | moderate | Proprietary HackerOne data with instrumental variables | [75] | — |
+| security-80 | Raising the bounty is what brings in more valid vulnerability reports | folklore | — |  | — |
+| security-81 | A bug bounty programme can replace an internal security team | folklore | — |  | — |
+| security-82 | Security practitioners report that remediation, not discovery, is where organisations struggle, and that discovery is hindered by trust, communication, funding and staffing | moderate | 53 interviews with practitioners in discovery or management roles | [76] | — |
+| security-83 | Hackers and testers follow similar vulnerability-discovery processes and differ in results mainly through security knowledge and experience | moderate | 25 interviews | [77] | — |
 
 ## Research log
 
@@ -92,6 +112,7 @@ never be keyed.
 | 1 | 2026-08-30 | L1 | 4 | 40 claims, ungraded |
 | 2 | 2026-08-30 | L2 | 4 | all 40 graded; 15 claims added, 8 findings and 7 folklore |
 | 3 | 2026-09-15 | L3 | 2 | 47 boundaries; 8 claims added, 7 findings and 1 folklore; 8 sources |
+| 4 | 2026-09-15 | L3 | 2 | folklore harvest; 20 claims added, 14 findings and 6 folklore; 15 sources |
 
 ### Queries already run
 
@@ -107,6 +128,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `threat modeling effectiveness empirical evaluation secure design`
 - `open source security practices Scorecard vulnerability count reporting bias project popularity attention`
 - `proportion of code review comments that raise security concerns open source projects empirical`
+- `developer security misconceptions beliefs not supported by empirical evidence secure coding`
+- `bug bounty program effectiveness vulnerability discovery empirical versus penetration testing`
 
 ## Open gaps
 
@@ -153,6 +176,14 @@ row. Secure Code Review gained `-56` to `-59`, and Practice Adoption &
 Governance gained `-60` to `-62` on disclosure, patch time and dependency
 handling, which were open gaps below. `-63` is the first folklore row for that
 line.
+
+**The folklore harvest ran on 2026-09-15 as QUIZ-286**, querying the disconnect
+rather than the subject, and it paid in both grades: six folklore rows, `-65`,
+`-67`, `-69`, `-72`, `-80` and `-81`, each beside the finding that corrects it,
+and fourteen findings. Fourteen folklore rows now serve the bank. Secure Design
+& Lifecycle gained `-64`, `-68`, `-70`, `-71` and `-75`, and Practice Adoption
+& Governance gained `-66`, `-73` and the bounty rows `-76` to `-83`. The
+paragraph below records the shortage as it stood before this pass.
 
 **Only seven claims are graded `folklore`, and that is the binding shortage.**
 The rubric prefers at least one folklore-graded distractor per authored question,
@@ -264,3 +295,18 @@ will keep naming the definitional remainder rather than absorbing it.
 60. [An Empirical Study on Vulnerability Disclosure Management of Open Source Software Systems](https://consensus.app/papers/details/936dee71543a5ced8e0138b6f86ead1e/?utm_source=claude_desktop) (Shuhan Liu et al., 2025, ACM TOSEM, DOI: 10.1145/3716822)
 61. [How do developers deal with security issue reports on GitHub?](https://consensus.app/papers/details/9b77bd7dc1f2510e982eefa8195b5ab9/?utm_source=claude_desktop) (Noah Bühlmann et al., 2021, ACM SAC, DOI: 10.1145/3477314.3507123)
 62. [Insights into Vulnerability Trends in Maven Artifacts: Recurrence, Popularity, and User Behavior](https://consensus.app/papers/details/87409c529c2b540282c32cd870f18c42/?utm_source=claude_desktop) (Courtney Bodily et al., 2025, MSR, DOI: 10.1109/msr66628.2025.00051)
+63. [Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It](https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop) (Daniel Votipka et al., 2020)
+64. [“Immediateshortterm3mthsafterthatlol”: Developer Secure-Coding Sentiment, Practice and Culture in Organisations](https://consensus.app/papers/details/05a915c928b153f686c19375609d7ae2/?utm_source=claude_desktop) (Ita Ryan et al., 2025, ICSE-SEIP, DOI: 10.1109/icse-seip66354.2025.00054)
+65. [Exploring the Impact of Intervention Methods on Developers’ Security Behavior in a Manipulated ChatGPT Study](https://consensus.app/papers/details/01bc7fafc52453bf8192683e9b777021/?utm_source=claude_desktop) (Raphael Serafini et al., 2025, CHI, DOI: 10.1145/3706598.3713989)
+66. [Schrödinger's Security: Opening the Box on App Developers' Security Rationale](https://consensus.app/papers/details/a860545d778951d1913212d3f85ba822/?utm_source=claude_desktop) (D. Linden et al., 2020, ICSE, DOI: 10.1145/3377811.3380394)
+67. [A Qualitative Investigation of Insecure Code Propagation from Online Forums](https://consensus.app/papers/details/f04dfad18f0a5a909d9dfab3b989a2aa/?utm_source=claude_desktop) (Wei Bai et al., 2019, IEEE SecDev, DOI: 10.1109/secdev.2019.00016)
+68. ['Think secure from the beginning': A Survey with Software Developers](https://consensus.app/papers/details/19b050ca24fd589cb4a2cdff4fc7bede/?utm_source=claude_desktop) (Hala Assal et al., 2019, CHI, DOI: 10.1145/3290605.3300519)
+69. [Influences of developers' perspectives on their engagement with security in code](https://consensus.app/papers/details/d3d7beee90ec5fa3ad803ea98314d7be/?utm_source=claude_desktop) (Irum Rauf et al., 2022, CHASE, DOI: 10.1145/3528579.3529180)
+70. [From Preventive to Reactive: How AI Coding Assistants Transform Developers' Security Awareness](https://consensus.app/papers/details/7afa859117815779b0db608df9082877/?utm_source=claude_desktop) (Faisal Haque Bappy et al., 2026, ArXiv, DOI: 10.48550/arxiv.2605.23130)
+71. [An Empirical Study of Vulnerability Rewards Programs](https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop) (Matthew Finifter et al., 2013)
+72. [The Benefits of Vulnerability Discovery and Bug Bounty Programs: Case Studies of Chromium and Firefox](https://consensus.app/papers/details/8d385b0776e95f51bbe93b52b93561f0/?utm_source=claude_desktop) (Soodeh Atefi et al., 2023, WWW, DOI: 10.1145/3543507.3583352)
+73. [On the Benefits of Bug Bounty Programs: A Study of Chromium Vulnerabilities](https://consensus.app/papers/details/33ef3868136a5e5090e4ceb610cd2045/?utm_source=claude_desktop) (Amutheezan Sivagnanam et al., 2021)
+74. [Given enough eyeballs, all bugs are shallow? Revisiting Eric Raymond with bug bounty programs](https://consensus.app/papers/details/d031d84729ec5249808f593642f057d2/?utm_source=claude_desktop) (T. Maillart et al., 2016, J. Cybersecur., DOI: 10.1093/cybsec/tyx008)
+75. [Hacking for good: Leveraging HackerOne data to develop an economic model of Bug Bounties](https://consensus.app/papers/details/6d7282bb1d3b5c5b86d7004a7451a73e/?utm_source=claude_desktop) (K. Sridhar et al., 2021, J. Cybersecur., DOI: 10.1093/cybsec/tyab007)
+76. ["You've Got Your Nice List of Bugs, Now What?" Vulnerability Discovery and Management Processes in the Wild](https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop) (Noura Alomar et al., 2020)
+77. [Hackers vs. Testers: A Comparison of Software Vulnerability Discovery Processes](https://consensus.app/papers/details/8a44b53442b85a7e92f2356056641e1f/?utm_source=claude_desktop) (Daniel Votipka et al., 2018, IEEE S&P, DOI: 10.1109/sp.2018.00003)

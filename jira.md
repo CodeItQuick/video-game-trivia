@@ -14458,7 +14458,18 @@ Boundary column, and the validator requires boundaries at L3.
 ---
 
 ### QUIZ-286 · Harvest the folklore the security distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15 as pass 4. Two queries aimed at the disconnect, fifteen
+sources, **six folklore rows** (`-65`, `-67`, `-69`, `-72`, `-80`, `-81`) each
+beside the finding that corrects it, and **fourteen findings** banked on the way.
+Folklore goes from 8 to 14. Keyable goes from 54 to 68, so the gate is 28 away.
+Secure Design & Lifecycle gained five (conceptual misunderstanding over slips,
+trust in insecure AI suggestions, app developers' security rationale, forum
+snippets, AI shifting security to review) and Practice Adoption & Governance
+gained eight (breach effect, developer motivation, six bounty rows). Measured
+rate: 7 keyable claims a query, so no re-slice. Folklore per line: Passwords 3,
+Awareness 1, Review 1, Automated 1, Design 3, Governance 5.
 
 **Discovered by:** planning E23 on 2026-09-15. Seven folklore rows serve forty
 questions today and the ledger's `## Open gaps` names this as the binding
@@ -14897,7 +14908,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | Yes       |
-| QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | No        |
+| QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | No        |
 | QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | No        |
 | QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | No        |
