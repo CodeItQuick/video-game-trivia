@@ -733,6 +733,204 @@ const securityEngineerQuestions = [
         tags: ['Practice Adoption & Governance', 'Risk Management'],
         explanation: 'A work-averse attacker model predicts that large fixed costs of exploit development make mass attackers exploit one vulnerability per software version, prefer low attack complexity and be slow to weaponise new ones. Two million observed mass-attack signatures matched the predictions. The finding covers mass attacks, not targeted ones, and it lets a risk manager concentrate on what is exploited rather than everything present.'
     },
+    {
+        setup: 'You design prompts to encourage two-factor enrolment and want them to work on the people who currently refuse.',
+        question: 'What did effective messaging address?',
+        a: 'The company policy',
+        b: 'The legal consequences',
+        c: 'Users\' own concerns',
+        e: 'The technical details',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Large-scale controlled experiments on one social network found that messaging addressing users\' motivations, mental models and concerns about two-factor authentication, combined with design patterns proven in other fields, effectively improved adoption. The study distilled best-practice patterns for encouraging protective behaviour. The prompt that works speaks to what the user is worried about, not to what the company wants.'
+    },
+    {
+        setup: 'An auditor asks whether your code-based second step is equivalent to a hardware key against a phishing site.',
+        question: 'What does the formal analysis support?',
+        a: 'Complete equivalence between them',
+        b: 'Codes are stronger',
+        c: 'The key is stronger',
+        e: 'Both of them fail',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'An extensive automated formal analysis compared variants of Google 2-step and FIDO U2F under a threat model including phishing, malware and human omission, and found the hardware-bound factor resisting scenarios the code-based variants did not, while suggesting small protocol changes that improve several. It is a proof over a model, so it states what can be attacked, not how often it is.'
+    },
+    {
+        setup: 'You write the risk statement for keeping password expiry. It must name what expiry protects against.',
+        question: 'What does the evidence say it protects against?',
+        a: 'Stolen old passwords',
+        b: 'Brute force',
+        c: 'Nothing measured',
+        e: 'Insider reuse',
+        mmr: 350,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Expiry\'s stated goal is to lock out whoever stole the previous password. Measured on real expired-password histories and confirmed analytically, an attacker holding an old password can efficiently derive the replacement, so the policy fails that goal. The replacements are no stronger than what they replace. A risk statement that names what expiry protects against has nothing measured to name.'
+    },
+    {
+        setup: 'Budget allows either a phishing information campaign or a simulation programme, not both, for ten thousand staff.',
+        question: 'What does the field experiment suggest?',
+        a: 'Only simulation works',
+        b: 'Only information works',
+        c: 'Either works alone',
+        e: 'Neither works alone',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'In a field experiment with over 10,000 Dutch ministry employees, information provision and simulated experience each substantially reduced the proportion who gave away their password, and combining them added nothing. Choosing one is not a compromise the evidence penalises. The measured outcome was password giveaway, so the result is anchored to that behaviour.'
+    },
+    {
+        setup: 'Your simulation vendor personalises the lures with employee names and recent projects.',
+        question: 'What does personalisation do to click-through?',
+        a: 'Lowers it',
+        b: 'No effect',
+        c: 'Raises it',
+        e: 'Randomises it',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a controlled experiment across about 5,000 employees of a financial institution, employees were more likely to engage with simulation emails that used personalised phrasing. Click rates also varied between business units, and training timing before the email made no significant difference. A personalised lure measures a harder attack, so a rising click rate under personalisation is the lure changing, not the people.'
+    },
+    {
+        setup: 'Two campaigns report click rates of seven and fifteen percent. Leadership blames the second department.',
+        question: 'What else could explain the gap?',
+        a: 'Time of year',
+        b: 'Reporting lag',
+        c: 'Lure difficulty',
+        e: 'Sample size',
+        mmr: 350,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a 12,511-employee study, click rates rose from 7.0 percent on lures rated easy by the NIST Phish Scale to 15.0 percent on hard ones, while training showed no significant effect. Seven against fifteen is exactly the easy-to-hard spread. Before blaming a department, rate the lures, because the difficulty scale predicted behaviour and the training history did not.'
+    },
+    {
+        setup: 'Your secure development process hands scanner output to the developers who wrote the code, expecting them to spot the real threats.',
+        question: 'What does that process assume?',
+        a: 'Tool accuracy',
+        b: 'Fast triage',
+        c: 'Developers judge correctly',
+        e: 'Low alarm volume',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Static Analysis'],
+        explanation: 'Several security development processes recommend that developers use analyser output to detect the threats they introduced. An industry experiment found this assumes all developers can correctly identify a warning as a security threat, and that average developers cannot: only those with specific experience beat chance. Tool experience doubled correct answers and security plus tool experience nearly tripled them.'
+    },
+    {
+        setup: 'You need 99 percent of a browser\'s vulnerabilities found and a learning tool directs inspection.',
+        question: 'How much code needs inspecting for 99 percent?',
+        a: 'About a tenth',
+        b: 'About a fifth',
+        c: 'About a third',
+        e: 'About two thirds',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Vulnerability Management'],
+        explanation: 'On Firefox data the incremental learner found 80, 90, 95 and 99 percent of vulnerabilities after inspecting 10, 16, 20 and 34 percent of source files. The last four percent of recall costs an extra 14 percent of the codebase. The tool tells you when to stop at a chosen recall, and the price of near-completeness is what it makes visible.'
+    },
+    {
+        setup: 'Your metrics count every security concern raised in review as a defect prevented.',
+        question: 'What share was actually addressed?',
+        a: 'Nearly all',
+        b: 'About three quarters',
+        c: 'Around forty percent',
+        e: 'Almost none',
+        mmr: 350,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In OpenSSL and PHP, developers attempted to address raised security concerns in 39 to 41 percent of cases. Another 30 to 36 percent were merely acknowledged, and 18 to 20 percent went unfixed over disagreement about the solution. A raised concern is not a prevented defect, and a metric that counts them as such overstates prevention by more than half.'
+    },
+    {
+        setup: 'You roll out an analyser and expect developers\' first questions to be about fixing what it finds.',
+        question: 'What are their first questions actually about?',
+        a: 'Fix strategies',
+        b: 'Rule tuning',
+        c: 'Silencing alerts',
+        e: 'Report formats',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'A qualitative analysis of 280 Stack Overflow questions about static analysis alerts found the most prevalent question was how to ignore and filter alerts, followed by how to validate false positives, with 44.6 percent showing a communication challenge between tool and developer. The first instinct on meeting the output is to make it stop, and the rollout plan should expect that.'
+    },
+    {
+        setup: 'A colleague adds a suppression comment for a warning and does not check whether it matched anything.',
+        question: 'How common is a suppression that matches nothing?',
+        a: 'Very rare',
+        b: 'About one in ten',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'Across projects in three languages with four analysers, 50.8 percent of all suppressions affected no warning and were practically useless, some could unintentionally hide future warnings, and the count of suppressions in a project grew continuously. Common reasons were false positives, suboptimal configuration and misleading messages. Half the comments meant to quiet the tool were quieting nothing.'
+    },
+    {
+        setup: 'A language model reports a vulnerability and gives a line number. You go to that line.',
+        question: 'How reliable is the location?',
+        a: 'Exact',
+        b: 'Usually exact',
+        c: 'Often off',
+        e: 'Never given',
+        mmr: 350,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'On repo-level benchmarks against static analysers, 2024 and 2025 language models achieved higher recall and produced more false positives, and all of them mislocated issues at line or column granularity because of tokenisation artefacts. The finding is real and the pointer to it is unreliable. A later model generation can move both numbers, so the balance is dated to the models measured.'
+    },
+    {
+        setup: 'You are asked to justify threat modelling with a study showing it reduced vulnerabilities in shipped software.',
+        question: 'What can you cite?',
+        a: 'Several controlled trials',
+        b: 'One large field study',
+        c: 'No causal study',
+        e: 'A meta-analysis',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'A multivocal review of 109 white and grey sources did not encounter any direct causal evidence, such as a controlled experiment, for the effectiveness of threat modelling as a technique to improve the security of a shipped application. The absence is not evidence of ineffectiveness. What can be cited are described benefits, recurring challenges and tool usability studies, and the honest justification says so.'
+    },
+    {
+        setup: 'App developers rated code review, seeking help and choosing an advertising SDK for security relevance.',
+        question: 'Which of those did they treat as security-relevant?',
+        a: 'All three of them',
+        b: 'Code review only',
+        c: 'The SDK choice only',
+        e: 'None of them',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Secure Design'],
+        explanation: 'In a task-based study with 44 app developers and a survey of 274, participants perceived actively writing code and actively using external SDKs as the only security-relevant activities, disregarding code review, seeking help, seeking testers, environment setup and licensing. Only in the code task was apparently secure behaviour backed by a security rationale. The surrounding activities went unconsidered.'
+    },
+    {
+        setup: 'You choose a cryptographic library designed for simplicity and expect its users\' code to be secure.',
+        question: 'What did simplicity alone fail to provide?',
+        a: 'Correct parameter choices',
+        b: 'Fast runtime performance',
+        c: 'Secure results overall',
+        e: 'A reduced decision space',
+        mmr: 350,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'With 256 Python developers across five libraries, APIs designed for simplicity did prevent the choice of insecure parameters by reducing the decision space. Simplicity was not enough: poor documentation, missing examples and absent features such as secure key storage caused even participants using simplified libraries to struggle with both correctness and security. About a fifth believed insecure working code was secure.'
+    },
+    {
+        setup: 'Your open-source project publishes vulnerabilities only after a fix, and you assume the community does the same.',
+        question: 'How many vulnerabilities followed coordinated disclosure?',
+        a: 'Over ninety percent',
+        b: 'About three quarters',
+        c: 'About fifty-five percent',
+        e: 'Under a fifth',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Disclosure'],
+        explanation: 'Across 8,073 open-source projects from 2017 to 2023, about 55 percent of vulnerabilities conformed to coordinated vulnerability disclosure, while over 80 percent of surveyed practitioners supported it. Forty-two percent were discussed in public issues before disclosure, against 20 percent of practitioners who advocate that. The community\'s stated norm and its observed practice diverged by a wide margin.'
+    },
+    {
+        setup: 'You triage a security report and wonder whether responding today or next week matters for the outcome.',
+        question: 'What did GitHub data show about the first reaction?',
+        a: 'Timing is irrelevant',
+        b: 'Slower is safer',
+        c: 'Fast reaction shortens resolution',
+        e: 'Only severity matters',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Disclosure'],
+        explanation: 'Across 3,493 security issue reports in 182 GitHub projects, resolution time was significantly shorter when the first reaction to the report was fast and when a reference to a known vulnerability existed. A tiny group of developers handled most reports, and many stayed pending a long time. The first response is a lever the maintainer controls, and the data says it moves the outcome.'
+    },
+    {
+        setup: 'Developers were asked where they would turn first with a security concern about their code.',
+        question: 'Where did most say they would look?',
+        a: 'Public online forums',
+        b: 'Official vendor documentation',
+        c: 'Managers and teams',
+        e: 'Paid external consultants',
+        mmr: 350,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'A survey of 863 organically sourced developers found they express interest in secure coding, display basic security knowledge, and turn first to their managers and teams for help with security concerns; most would look for help in-house. Their practice correlated weakly with security culture and not with organisation size, and breaches raised code security only briefly or not at all in almost half of cases.'
+    },
 ];
 
 export default securityEngineerQuestions;

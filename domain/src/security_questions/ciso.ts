@@ -733,6 +733,204 @@ const cisoQuestions = [
         tags: ['Practice Adoption & Governance', 'Supply Chain'],
         explanation: 'In the npm ecosystem, mature, actively maintained, larger and widely used projects gained more from the same security practices than small or inactive ones, with maturity measured by age, activity and downloads. Repository characteristics moderate the effect. The corollary is uncomfortable: the projects least able to absorb the overhead also gain least from it.'
     },
+    {
+        setup: 'You model the security budget as something users spend on compliance and can run out of.',
+        question: 'What happens when the compliance budget runs out?',
+        a: 'Users comply anyway',
+        b: 'Users ask for help',
+        c: 'Users work around it',
+        e: 'Users quit',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Diary and interview studies in two organisations found unusable password policies imposing measurable productivity costs and driving users into insecure workarounds. The compliance budget framing holds that users have a finite tolerance for security effort, and a policy that exceeds it is not followed but circumvented. The cost was measured in time and behaviour, not in breaches.'
+    },
+    {
+        setup: 'You must pick a default second factor for the whole workforce and can choose SMS codes or an authenticator app.',
+        question: 'What did the population data support?',
+        a: 'SMS, equally good',
+        b: 'Neither matters',
+        c: 'App, both far better',
+        e: 'App only, SMS useless',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'In a large identity provider\'s data, dedicated authenticator applications outperformed SMS-based authentication, and both provided significantly enhanced security compared with no MFA, with over 99.99 percent of MFA-enabled accounts remaining secure. The data is the vendor\'s own population of suspicious accounts. The default should be the app, and a workforce on SMS is still vastly better protected than one on passwords alone.'
+    },
+    {
+        setup: 'Your MFA research summary notes recruitment patterns in the user studies it draws on.',
+        question: 'What did the systematic review find in recruitment?',
+        a: 'Representative samples',
+        b: 'Random sampling',
+        c: 'Demographic biases',
+        e: 'Industry panels',
+        mmr: 400,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'The systematic review of 623 multi-factor authentication papers found only 9.1 percent evaluating users at all, and among the 57 user-focused studies it noted several reporting and methodological discrepancies and trends in participant recruitment indicative of demographic biases. The evidence on adoption comes from a narrow slice of people, which bounds how far a rollout plan can lean on it.'
+    },
+    {
+        setup: 'Your vendor argues embedded training after a click is the industry standard and therefore effective.',
+        question: 'What did the long-term company study find?',
+        a: 'Standard and effective',
+        b: 'Effective for most',
+        c: 'Not more resilient',
+        e: 'Effective for seniors',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'Over 15 months and 14,000 employees at one company, embedded training during simulated phishing exercises, as commonly deployed in the industry, did not make employees more resilient to phishing and could have unexpected side effects making some more susceptible. The finding contradicted prior literature and common industry practice. Standard is a description of what is bought, not of what works.'
+    },
+    {
+        setup: 'You decide where to concentrate phishing defences and have tenure data for the whole workforce.',
+        question: 'Which cohort did the data single out?',
+        a: 'Long-tenured staff',
+        b: 'Middle managers',
+        c: 'Recent hires',
+        e: 'Technical staff',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A simulation across about 300,000 employees of one multinational found susceptibility falling about 7 percent per year of tenure while reporting rose by a similar amount, and observational telemetry across 237 organisations found new hires in their first 90 days markedly more susceptible than tenured staff. Recent hires are a distinct risk cohort, and the defences that treat everyone alike spend least where risk is highest.'
+    },
+    {
+        setup: 'A board member asks whether simulated phishing has any downside for the people who fail it.',
+        question: 'What did the post-campaign measurement find?',
+        a: 'No downside at all',
+        b: 'Better morale overall',
+        c: 'Stress and lower self-efficacy',
+        e: 'Higher resignation rates',
+        mmr: 400,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Among 408 employees measured immediately after a simulated campaign, those who clicked showed significantly higher stress and significantly lower phishing self-efficacy than those who reported the email, while both groups rated the campaign positive. Stress and self-efficacy play a key role in learning and behaviour change, so the downside falls on the people the programme most needs to reach.'
+    },
+    {
+        setup: 'You are shown a code review dashboard that reports security as a share of all review discussion.',
+        question: 'What share should you expect?',
+        a: 'A majority',
+        b: 'About a quarter',
+        c: 'A few percent',
+        e: 'Exactly zero',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'In OpenStack and Qt, 614 of 20,995 keyword-selected review comments were security-related, and the study concludes security defects are not prevalently discussed in code review. That is a share of comments, while the separate finding that reviewers reach 35 of 40 weakness categories is a count of kinds. Both hold: review can reach most weaknesses and rarely talks about them.'
+    },
+    {
+        setup: 'Your policy requires a dedicated security review only for changes above a size threshold.',
+        question: 'What does the vulnerable-change data support?',
+        a: 'Size is irrelevant',
+        b: 'Small changes riskier',
+        c: 'Risk rises with size',
+        e: 'Only new files matter',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'Across 267,046 review requests in ten projects, the likelihood of a vulnerability increased with the number of lines changed, modified files were more likely to contain vulnerabilities than new files, and less experienced contributors\' changes were 1.8 to 24 times more likely to be vulnerable. The authors recommend small incremental changes and a dedicated security review team. A size threshold points the right way.'
+    },
+    {
+        setup: 'You are deciding whether human security review still earns its cost now that scanners run on every pull request.',
+        question: 'What did the npm review study find humans added?',
+        a: 'Nothing beyond scanners',
+        b: 'Faster triage only',
+        c: 'Project-specific flaw classes',
+        e: 'Style enforcement',
+        mmr: 400,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'In 171 npm pull requests with raised security issues, human review was effective at identifying concerns that need in-depth knowledge of the project domain and implementation, such as race conditions, access control and regular-expression denial of service, while integrated tools handled frequent pattern-shaped cases. About 55 percent of raised issues were mitigated. The human finds what the scanner has no rule for.'
+    },
+    {
+        setup: 'Your team sends detector findings to project owners and most come back rejected.',
+        question: 'What did the rejecting developers doubt?',
+        a: 'The reporter\'s motives',
+        b: 'The licence terms',
+        c: 'Capability and exploitability',
+        e: 'The report format',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Cryptography'],
+        explanation: 'When 57 vulnerability reports from cryptographic-misuse detectors went to Apache project developers, 30 were rejected against 9 accepted, over concerns about the tools\' capabilities, the correctness of suggested fixes and the exploitability of the reported issues. No detector was universally best on the benchmarks either. The gap between state-of-the-art tools and developer expectations is where the reports died.'
+    },
+    {
+        setup: 'Your AI code policy accepts generated code when a static security scanner passes it.',
+        question: 'How often did a scanner\'s per-sample verdict match experts?',
+        a: 'Over ninety-five percent',
+        b: 'About eighty percent',
+        c: 'About sixty percent',
+        e: 'Under twenty percent',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'AI Assistants'],
+        explanation: 'Against a human-validated ground truth on 1,080 LLM-generated samples, only 65 percent of Semgrep\'s and 61 percent of CodeQL\'s reports correctly matched the truth, even though aggregate secure rates looked similar. The study questions the reliability of static tools as sole evaluators of code security and calls for expert feedback. A pass from the scanner is a coin weighted only modestly toward correct.'
+    },
+    {
+        setup: 'You are told the scanner already warned on the function where a vulnerability was later found, so the process worked.',
+        question: 'What did the data say about that warning?',
+        a: 'It described the flaw',
+        b: 'It usually did',
+        c: 'It usually did not',
+        e: 'It never appeared',
+        mmr: 400,
+        tags: ['Automated Vulnerability Detection', 'Vulnerability Management'],
+        explanation: 'Across 815 vulnerability-contributing commits in 92 C and C++ projects, at least 76 percent of warnings in vulnerable functions were irrelevant to the vulnerability those functions contained, and 22 percent of the commits remained undetected because of rule limitations. A warning on the right function is mostly a coincidence of location, and the process did not work in the way the claim implies.'
+    },
+    {
+        setup: 'You consider a policy that lets developers import forum code as long as they review it for security first.',
+        question: 'What did the developers who did import it say?',
+        a: 'They always reviewed it',
+        b: 'They found it clean',
+        c: 'Most lacked the knowledge',
+        e: 'Forums are vetted',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'Surveying 133 and interviewing 15 authors of repositories that cloned insecure Stack Overflow snippets, researchers found some trusted their own skills to validate imported code, but the majority admitted they would need to learn more about security before they could properly do so. Others prioritised functionality or held that security was not their responsibility. A review-first policy asks for a skill most said they lack.'
+    },
+    {
+        setup: 'Your developers have invented their own habits for managing the security risk of AI-generated code.',
+        question: 'What did the interview study find about such habits?',
+        a: 'Standardised by vendors',
+        b: 'Enforced by policy',
+        c: 'Informal and unsupported',
+        e: 'Not needed',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'Interviews and observation of fifteen professional engineers documented informal coping strategies developers had independently invented to manage AI security risk, none of which were supported by current tools or organisations. Security thinking had shifted from writing to reviewing code, and no participant put a security requirement in an initial prompt. It is a small 2026 study, so key the direction.'
+    },
+    {
+        setup: 'You can fund either documentation for a hard cryptographic API or advice built into the API that flags misuse as it happens.',
+        question: 'Which did the experiments support for security?',
+        a: 'Documentation alone',
+        b: 'Both equally',
+        c: 'Integrated advice',
+        e: 'Neither helped',
+        mmr: 400,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'A controlled experiment with 53 participants found API-integrated security advice, which flags a misuse and proposes code changes close to the developer, significantly improved code security, with 73 percent of those who received it fixing insecure code. A separate 24-developer experiment found an IDE plugin raised security and speed. Documentation, in the 256-developer library study, improved correctness and not security.'
+    },
+    {
+        setup: 'You justify a repository security practice programme to the board and are asked for the measured outcome, not the vulnerability count.',
+        question: 'Which outcome carries the result?',
+        a: 'Fewer downloads',
+        b: 'Higher star counts',
+        c: 'Faster remediation',
+        e: 'Slower releases',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'In the npm ecosystem, adopting a bundle of measurable repository security practices was associated with fewer open vulnerabilities and with substantially faster remediation and dependency-update times. The remediation and update effects are the strongest part of the result, while raw vulnerability count is weak and confounded by attention. The board number is how fast the packages fix what is found.'
+    },
+    {
+        setup: 'You present your programme\'s adoption of security activities against the industry curve since 2015.',
+        question: 'What does the industry curve show since then?',
+        a: 'Flat adoption',
+        b: 'Declining adoption',
+        c: 'Strong growth',
+        e: 'Erratic swings',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'The world\'s largest software security study found little consistent growth in adoption of software security activities until around 2015 and strong growth since. The population is firms that chose to be assessed against a maturity model, and the measure is self-reported activity rather than effectiveness. Since 2015, standing still against that curve is falling behind the willing.'
+    },
+    {
+        setup: 'You size the internal security team and a director argues the bounty programme covers the same ground.',
+        question: 'What did rediscovery analysis show about internal patching?',
+        a: 'Wasted effort',
+        b: 'Redundant with hunters',
+        c: 'Clear benefit',
+        e: 'Slower than hunters',
+        mmr: 400,
+        tags: ['Practice Adoption & Governance', 'Bug Bounty'],
+        explanation: 'Using the probability of rediscovery as a measure of how hard a vulnerability is to find, the Chromium and Firefox studies found that internal discovery and patching provide clear benefits by making vulnerabilities harder for threat actors to find, and that external, internal and exploited vulnerabilities differ significantly. The bounty complements the team, and neither covers the other\'s ground.'
+    },
 ];
 
 export default cisoQuestions;

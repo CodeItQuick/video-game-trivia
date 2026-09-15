@@ -735,5 +735,203 @@ const securityAnalystQuestions = [
         tags: ['Practice Adoption & Governance', 'Disclosure'],
         explanation: 'Across 3,493 security issue reports in 182 projects, only a small subset included reproducibility data, a potential fix was rarely suggested, and there was no hint of how the reporter had spotted the issue. Reports were resolved faster over the years and filed earlier in development, and a fast first reaction shortened resolution most. The reporter\'s omission and the maintainer\'s delay compound.'
     },
+    {
+        setup: 'Your new password rules ban dictionary words. A colleague expects users to stop building passwords from birthdays and pet names.',
+        question: 'What happened to personal information use?',
+        a: 'It disappeared',
+        b: 'It fell sharply',
+        c: 'It did not fall',
+        e: 'It was banned too',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'After one university imposed restrictive composition rules, passwords grew less similar to dictionary words, but the use of personally meaningful information did not fall, and neither did recycling passwords across systems. Both were measured by self-report. The rules act on characters, and a birthday with a symbol appended satisfies them while staying guessable to anyone who knows the user.'
+    },
+    {
+        setup: 'You try to hijack your own test account on 208 popular sites with an obviously suspicious login.',
+        question: 'How many sites blocked the attempt?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a fifth',
+        e: 'None of them',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'Of 208 sites in the Tranco top 5,000 that support account creation, only 22.12 percent blocked an obvious account hijacking attempt through risk-based authentication, and 42.31 percent supported any form of multi-factor authentication. Most sites offered neither. Creating accounts through a single-sign-on provider that has both would raise the blocking rate to about 73 percent.'
+    },
+    {
+        setup: 'You ask users why frequent password changes matter. They are certain, and nobody can say why.',
+        question: 'What does the study call that certainty?',
+        a: 'Informed judgement',
+        b: 'Learned from breaches',
+        c: 'Internalised advice',
+        e: 'Peer imitation',
+        mmr: 250,
+        tags: ['Passwords & Authentication', 'Security Culture'],
+        explanation: 'Users studied under password expiry policies had internalised repeated security advice as important even when the evidence supporting it was scant. The certainty was a product of the advice being repeated, not of anything the users had seen happen. The population and the advice were both about expiry, and the mechanism is the reason retired advice outlives its retirement.'
+    },
+    {
+        setup: 'A vendor offers a one-off phishing simulation with a training page for whoever clicks.',
+        question: 'What did the review say a single delivery lacks?',
+        a: 'More realistic lures',
+        b: 'Senior management sponsorship',
+        c: 'Adaptation and reinforcement',
+        e: 'Formal legal sign-off',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'A review of simulation-based phishing training found it reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once. Adaptive means the next simulation is shaped by the last click. A single campaign with a landing page is the design the review found weakest, and the landing page content is not where the effect comes from anyway.'
+    },
+    {
+        setup: 'Your awareness module scores well on a knowledge test in every format you tried.',
+        question: 'What does that predict about formats and behaviour?',
+        a: 'Formats are equivalent',
+        b: 'Behaviour also equal',
+        c: 'Formats may differ',
+        e: 'Behaviour unaffected',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'A study comparing three delivery methods found them close to equivalent for raising knowledge, but differing for changing behaviour and for shifting attitudes. Equal knowledge scores therefore say nothing about equal behaviour. If a programme is judged by what people do, the format is a lever that showed a difference, and the knowledge test cannot see it.'
+    },
+    {
+        setup: 'Six hospitals ran phishing campaigns with office, personal and IT-themed emails for seven years.',
+        question: 'What did the click rate look like?',
+        a: 'Under one percent',
+        b: 'About five percent',
+        c: 'About fourteen percent',
+        e: 'About forty percent',
+        mmr: 250,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'Across 95 campaigns and 2,971,945 simulated emails at six US healthcare institutions, 422,062 were clicked, 14.2 percent. Median institutional rates ranged from 7.4 to 30.7 percent. Repeated campaigns were associated with lower odds of a later click, though campaigns and other awareness efforts ran together, so that association is confounded.'
+    },
+    {
+        setup: 'A Chromium change is a bug fix and the two developers have reviewed each other many times before.',
+        question: 'What did those conditions do?',
+        a: 'Lowered detection odds',
+        b: 'Changed nothing',
+        c: 'Raised detection odds',
+        e: 'Slowed the review',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'In the case-control study of 890 Chromium OS reviews, reviewing a bug fix and a higher number of prior mutual reviews between the two developers both raised the odds that a security defect was identified, as did time spent on the review. Familiarity between the pair helped. The number of directories touched, the reviewer\'s total load and the file\'s prior commits worked against detection.'
+    },
+    {
+        setup: 'A tool proposes a wrong security patch. A reviewer is told it came from a security-specialised tool.',
+        question: 'What happened to the wrong patch\'s acceptance?',
+        a: 'It fell',
+        b: 'It was unchanged',
+        c: 'It rose',
+        e: 'It was rejected outright',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Tooling'],
+        explanation: 'Among 72 reviewers judging automated repair patches, the number who switched to adopting a patch was significantly higher after being told it came from a security tool, irrespective of the patch\'s correctness. None of the patches actually came from such a tool. The label carried trust that the code had not earned, which is the folklore the study measured directly.'
+    },
+    {
+        setup: 'You can assign a file either to five general reviewers or to one who has fixed vulnerabilities before.',
+        question: 'Which choice did the Chromium data favour?',
+        a: 'Five general reviewers',
+        b: 'Either equally',
+        c: 'The experienced one',
+        e: 'Neither helps',
+        mmr: 250,
+        tags: ['Secure Code Review', 'Risk Management'],
+        explanation: 'Across 159,254 Chromium reviews, files reviewed by more developers were more likely to be vulnerable, even after accounting for size, while files reviewed by developers with prior vulnerability-fixing experience were less likely to be. The risk factors were lack of security experience and lack of collaborator familiarity. One reviewer who has fixed a vulnerability beat a crowd who had not.'
+    },
+    {
+        setup: 'A commercial analyser flags an issue with a four-line fix in a project that has used the tool for years.',
+        question: 'How large were such fixes typically?',
+        a: 'Rewrites of whole files',
+        b: 'Dozens of changed lines',
+        c: 'Two to seven lines',
+        e: 'A single character',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'In Linux, Firefox, Samba, Kodi and Ovirt-engine, the fixes for actionable Coverity alerts were generally low in complexity, two to seven lines of change in the affected file with a median of four. Developers still took a median of 96 days to make them. The fix being small tells you nothing about when it happens.'
+    },
+    {
+        setup: 'A colleague plans to delete every warning suppression in a Java project, assuming they hide only false positives.',
+        question: 'What does the suppression study warn?',
+        a: 'They hide nothing',
+        b: 'They are all correct',
+        c: 'Many hide real debt',
+        e: 'They expire anyway',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Across 1,425 Java projects using FindBugs or SpotBugs, false positives were a minor share of suppressions, and a significant number introduced technical debt, suggesting disregard for code quality or a lack of tool guidance. Removing them reveals real problems rather than noise. The finding comes from a preprint with few citations, so hold the direction and expect the number to move.'
+    },
+    {
+        setup: 'Your scanner\'s marketing quotes a detection rate from a well-known synthetic test suite.',
+        question: 'What does that rate tell you about your code?',
+        a: 'Transfers directly over',
+        b: 'Transfers roughly over',
+        c: 'Little about it',
+        e: 'Underestimates your exposure',
+        mmr: 250,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'Static application security testing tools perform well on synthetic benchmarks and miss the large majority of vulnerabilities in real-world code carrying known CVEs, with the miss rate depending on the vulnerability class. The suite was written by people who know what the tool checks. Real code was not, so the quoted rate measures the tool against its own kind of test.'
+    },
+    {
+        setup: 'You raise a crypto misuse issue on a Java project. The maintainer says the flawed call is in a dependency.',
+        question: 'How common was that reply?',
+        a: 'Never once given',
+        b: 'Rare and dismissed',
+        c: 'A recurring theme',
+        e: 'Given every time',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'When researchers opened issues on hundreds of Java projects to discuss detected cryptographic misuses, developer feedback repeatedly noted that misuses can originate in third-party code, that security caveats in API documentation are rare, and that the context of a call matters. About 85 percent of API uses were misuses and not all were severe. The origin in a dependency is a recurring reply, not an excuse.'
+    },
+    {
+        setup: 'You design a secure-coding course and must choose between drilling careful typing and teaching what security mechanisms are for.',
+        question: 'Which addresses the more common flaw class?',
+        a: 'Careful typing',
+        b: 'Both equally',
+        c: 'Mechanism understanding',
+        e: 'Neither matters',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Secure Coding'],
+        explanation: 'Across 94 contest projects analysed over six months, simple mistakes appeared in 21 percent and vulnerabilities from misunderstanding a security concept in 78 percent. The teams had baseline security experience. A course that drills care addresses the smaller class. The larger class is conceptual, and the contest data says that is where experienced people fail.'
+    },
+    {
+        setup: 'Your Android app uses a cryptographic API. A teammate says the 2013 misuse figures no longer apply.',
+        question: 'What did later measurements show?',
+        a: 'Misuse largely eliminated',
+        b: 'Misuse roughly halved',
+        c: 'Misuse still widespread',
+        e: 'Misuse roughly doubled',
+        mmr: 250,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'In 2013, 88 percent of Android apps using cryptographic APIs made at least one mistake. In 2018, 95 percent of 10,000 Android apps and 63 percent of 204,788 Maven artefacts contained at least one misuse, and in 2022, 88 percent of 936 Java applications did. The rate held across a decade of studies. The library being standard and the year being later did not make the use correct.'
+    },
+    {
+        setup: 'You want your testers to find the vulnerabilities that outside hackers currently find after release.',
+        question: 'What did the interview study recommend?',
+        a: 'New test tools',
+        b: 'More test time',
+        c: 'Security training',
+        e: 'Larger test teams',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Training'],
+        explanation: 'Interviews with 25 testers and hackers found the two groups follow similar processes and get different results largely through differing experience and knowledge of security concepts. The recommendations were improved security training for testers, better communication between hackers and developers, and smarter bounty policies. The gap is knowledge, so the remedy is teaching, not tooling.'
+    },
+    {
+        setup: 'Two companies in the same sector are both certified compliant. One is breached.',
+        question: 'What did the comparison studies find?',
+        a: 'Compliance prevents breaches',
+        b: 'Compliance causes breaches',
+        c: 'Compliance does not decide',
+        e: 'Certification was fake',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Compliance'],
+        explanation: 'Studies comparing compliant companies that were breached with compliant ones that were not, across payment-card, health and mandatory-standard settings, found compliance is not equivalent to security and adherence alone does not prevent exploitable flaws. A certificate records that a standard was met at a point in time, within the standard\'s scope. What decides the breach lies outside both.'
+    },
+    {
+        setup: 'You sort the vulnerability backlog by how often each class turns up in scans and fix from the top.',
+        question: 'What class does that ordering push down?',
+        a: 'The most common',
+        b: 'The cheapest to fix',
+        c: 'Rare but severe',
+        e: 'Already fixed',
+        mmr: 250,
+        tags: ['Practice Adoption & Governance', 'Risk Management'],
+        explanation: 'Developers\' perceived frequency of a vulnerability class was not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes. Both ratings are perceptions, not measured outcomes. The classes that hurt most when they land are the ones a frequency-sorted queue never reaches.'
+    },
 ];
 exports.default = securityAnalystQuestions;

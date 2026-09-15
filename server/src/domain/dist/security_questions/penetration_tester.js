@@ -735,5 +735,203 @@ const penetrationTesterQuestions = [
         tags: ['Practice Adoption & Governance', 'Bug Bounty'],
         explanation: 'Over three years the Chrome and Firefox programmes paid about 580,000 and 570,000 dollars in total. Finding vulnerabilities for them typically did not yield a salary comparable to a full-time job, and the common case for a recipient was having received exactly one reward. The programmes were economically efficient for the vendors precisely because the hunters were not employees.'
     },
+    {
+        setup: 'A peer insists password expiry still improves security because their company keeps it.',
+        question: 'What does the company survey show that reflects?',
+        a: 'Evidence for expiry',
+        b: 'Regulatory pressure',
+        c: 'Slow abandonment',
+        e: 'Better outcomes',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Compliance'],
+        explanation: 'Three years after national guidance withdrew its recommendation for periodic password expiry, roughly half of surveyed German companies still required it. Keeping the policy reflects the slow abandonment of a withdrawn recommendation, not evidence in its favour. Other national contexts were not measured, and the belief that expiry helps is the folklore the guidance itself abandoned.'
+    },
+    {
+        setup: 'Participants used two-factor authentication on a simulated bank almost daily for two weeks.',
+        question: 'What did they want afterwards?',
+        a: 'To disable it',
+        b: 'Far fewer prompts',
+        c: 'It on sensitive accounts',
+        e: 'A single method',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Multi-Factor Authentication'],
+        explanation: 'After two weeks of near-daily logins with one of five two-factor methods, participants generally gave the methods high marks and many expressed an interest in using two-factor authentication to add security to their sensitive online accounts. The belief that daily use turns people against it did not hold among people who actually did it.'
+    },
+    {
+        setup: 'Your team plans to solve password reuse by rolling out a password manager to everyone.',
+        question: 'What did the observational study measure for manager users?',
+        a: 'Reuse was eliminated',
+        b: 'Reuse was halved',
+        c: 'No measured effect',
+        e: 'Reuse actually increased',
+        mmr: 300,
+        tags: ['Passwords & Authentication', 'Passwords'],
+        explanation: 'Observing 154 participants\' real passwords found reuse, especially partial reuse, more prevalent than self-report had suggested, and password manager use showed no measured effect on reuse or strength. Manager users were few, so that null is weak rather than decisive. A rollout may still help, and the evidence that it does is not yet there.'
+    },
+    {
+        setup: 'Employees who received more instances of a certain embedded training content are compared with those who received fewer.',
+        question: 'What happened to their later failure rate?',
+        a: 'Fell with each instance',
+        b: 'Fell then plateaued',
+        c: 'Could rise',
+        e: 'Unmeasured',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'In the eight-month randomised experiment over 19,500 employees, for specific types of training content, users who received and completed more instances could have an increased likelihood of failing subsequent simulations. Most users spent minimal time with the material. More of the wrong content was not neutral, and the study concludes current programmes offer limited practical value.'
+    },
+    {
+        setup: 'You add cash rewards for employees who report simulated phishing emails.',
+        question: 'What did rewards do to secure behaviour?',
+        a: 'Improved it markedly',
+        b: 'Improved it slightly',
+        c: 'Did not improve it',
+        e: 'Worsened it noticeably',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Phishing'],
+        explanation: 'In a large mixed-methods study at one company, rewards did not improve secure behaviour, delaying training to ease time pressure was as effective as immediate delivery, and the effect that embedded training does have comes from the periodic reminder rather than from its content. Phishing was found to be an attention problem more than a knowledge one, and a reward does not buy attention.'
+    },
+    {
+        setup: 'A 2013 experiment tried to test whether message framing changes phishing susceptibility.',
+        question: 'Why could it not answer the question?',
+        a: 'Too few participants',
+        b: 'Emails were blocked',
+        c: 'Training went unread',
+        e: 'Framing was identical',
+        mmr: 300,
+        tags: ['Awareness Training & Behaviour', 'Training'],
+        explanation: 'The experiment tracked workers through carefully crafted spear-phishing emails under four framing conditions and found no significant effect, with many participants clicking all links or none. It was unable to determine whether the framing changed susceptibility at all, because employees failed to read the training materials. The intervention never reached the people it was designed to persuade.'
+    },
+    {
+        setup: 'Your pull requests get many AI review comments and you assume injection flaws are covered.',
+        question: 'What did the assistant\'s comments mostly address?',
+        a: 'Injection and scripting',
+        b: 'Authentication gaps',
+        c: 'Style and typos',
+        e: 'Dependency versions',
+        mmr: 300,
+        tags: ['Secure Code Review', 'AI Assistants'],
+        explanation: 'A 2025 evaluation of a general-purpose AI code review assistant on seeded flaws found it frequently missing critical classes such as injection and cross-site scripting, and directing its feedback at style and typographical issues instead. The finding is about that product generation. Comment volume is not coverage, and the flaws that matter most were the ones it talked about least.'
+    },
+    {
+        setup: 'Developers reviewing the same code notice different issues, fix them differently and justify themselves differently.',
+        question: 'What did the experiment conclude?',
+        a: 'Standardise the reviewers',
+        b: 'Prime a shared identity',
+        c: 'Fit the individual context',
+        e: 'Replace with tools',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Security Culture'],
+        explanation: 'In a preregistered experiment with 124 freelance developers, social identity priming did not significantly change code review, and qualitative analysis found attention to security intermittent and heterogeneous. Many developers do think about security, differently from one another. The conclusion is that effective interventions must be appropriate to the individual development context.'
+    },
+    {
+        setup: 'Thirty hired developers reviewed a web application with seven seeded vulnerabilities.',
+        question: 'How many found all seven?',
+        a: 'Most',
+        b: 'Half',
+        c: 'None',
+        e: 'Seniors',
+        mmr: 300,
+        tags: ['Secure Code Review', 'Secure Coding'],
+        explanation: 'None of the thirty subjects found all confirmed vulnerabilities, more experience did not necessarily mean a more accurate or effective reviewer, and reports of false vulnerabilities correlated with reports of valid ones. The application carried cross-site scripting, cross-site request forgery and SQL injection. No individual review is complete, and seniority does not change that.'
+    },
+    {
+        setup: 'You train a model to filter analyser false alarms, labelling a warning actionable if it disappears in a later revision.',
+        question: 'What did the re-analysis find about that label?',
+        a: 'Matches humans well',
+        b: 'Slightly noisy',
+        c: 'Disagrees with humans',
+        e: 'Perfectly reliable',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'The re-analysis of the Golden Features studies found the warning oracle, a heuristic comparing warnings in one revision with a future reference revision, produces labels that do not agree with human oracles, and that the choice of reference revision changes the warning distribution. Together with data leakage and duplication, this made the published near-perfect results overoptimistic.'
+    },
+    {
+        setup: 'A developer sees a warning, understands it, and asks the analyser how to fix it.',
+        question: 'How many of 46 tools could help?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'None at all',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Tooling'],
+        explanation: 'The systematic usability evaluation of 46 mainly non-proprietary static analysis tools against 36 criteria found about three quarters providing hardly any fix support, more than half offering poor warning messages, and integration of user knowledge strongly neglected. About a quarter could help with the fix. The rest hand over a finding and stop.'
+    },
+    {
+        setup: 'You compare two analysers that find the same real flaws in your industrial C codebase. One raises far more alarms.',
+        question: 'Which is cheaper to run in practice?',
+        a: 'The noisier one',
+        b: 'They cost the same',
+        c: 'The quieter one',
+        e: 'Neither has a cost',
+        mmr: 300,
+        tags: ['Automated Vulnerability Detection', 'Static Analysis'],
+        explanation: 'In industrial settings, mostly C and Java, false positives dominate static analysis output and each alarm imposes a measurable manual inspection cost. Two tools that find the same flaws differ in cost by the number of alarms an analyst must read. Triage time scales with output, so the quieter tool is cheaper in the only currency triage spends.'
+    },
+    {
+        setup: 'You ask a cryptographic library\'s designers how they decided the API was usable enough to ship.',
+        question: 'What did they rely on?',
+        a: 'Formal user studies',
+        b: 'Published usability standards',
+        c: 'Self-tests and opinion',
+        e: 'Formal verification proofs',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Cryptography'],
+        explanation: 'Twenty-one experienced developers of cryptographic libraries reported lacking systematic knowledge for defining usability or balancing it against security and flexibility, and consequently relying on usability self-tests, personal experience and opinion. Their design decisions were shaped by standards, other libraries, legacy code and intuition. The misuse rate downstream begins with how usability was judged upstream.'
+    },
+    {
+        setup: 'A consultant sells a proprietary STRIDE variant as the one that elicits the most threats.',
+        question: 'What basis does the evidence give that claim?',
+        a: 'Strong support',
+        b: 'Moderate support',
+        c: 'No practical support',
+        e: 'Support for older variants',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'Threat Modelling'],
+        explanation: 'Human-subject experiments comparing STRIDE variants found the choice between them had no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority. The comparison was on threats elicited, not on vulnerabilities shipped, so even the variant that fits your organisation is not thereby shown to make the software safer.'
+    },
+    {
+        setup: 'Developers in a study accepted an insecure hashing suggestion from an AI assistant after being warned about it.',
+        question: 'How did they describe their choice?',
+        a: 'A known compromise',
+        b: 'A temporary placeholder',
+        c: 'Secure, with confidence',
+        e: 'Forced by deadline',
+        mmr: 300,
+        tags: ['Secure Design & Lifecycle', 'AI Assistants'],
+        explanation: 'Of 76 freelance developers on a password-storage task with a manipulated assistant suggesting MD5, 32 percent of those notified about the insecure recommendation still accepted the weak implementation, mistakenly considering it secure and often expressing confidence in their choice. Trust in AI-generated code was high even when insecure. The warning raised awareness without displacing the confidence.'
+    },
+    {
+        setup: 'Your audit measures secure coding practice. A colleague says that also tells you about the team\'s security culture.',
+        question: 'What did the two-organisation measurement show?',
+        a: 'They track closely',
+        b: 'Culture predicts practice',
+        c: 'They can diverge',
+        e: 'Culture is unmeasurable',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Measuring both secure coding practice and secure coding culture in two organisations found they do not reliably correlate: strong practice can sit beside weak culture. The two instruments differ, so the finding is about the existence of the gap rather than its size. An audit of practice is a finger pointing at the moon, and culture is the thing it points at.'
+    },
+    {
+        setup: 'A compliance drive mandates secure coding standards across every team.',
+        question: 'What did mandated developers produce, compared with motivated ones?',
+        a: 'Better outcomes',
+        b: 'Equal outcomes',
+        c: 'Worse outcomes',
+        e: 'Faster delivery',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Security Culture'],
+        explanation: 'Developers internally motivated toward security produced better security outcomes than those responding to external mandates, in interview and survey work where outcomes are the developers\' own account of practice quality. The mandate buys compliance with the mandate. What it does not buy is the behaviour the mandate was written to produce, which is what the motivated developers had.'
+    },
+    {
+        setup: 'Your dependency scanner found a known vulnerability a year ago. You check whether it was fixed.',
+        question: 'What did most such cases show?',
+        a: 'Fixed within weeks',
+        b: 'Fixed within months',
+        c: 'Still present',
+        e: 'Project abandoned',
+        mmr: 300,
+        tags: ['Practice Adoption & Governance', 'Supply Chain'],
+        explanation: 'Across 450 Java, Python and Ruby projects observed after every commit for a year, most publicly known dependency vulnerabilities persisted through the whole period, 78, 98 and 66 percent respectively, and the resolved ones took three to five months. Activity, popularity and developer experience did not predict better handling. A year later, the likeliest state is unchanged.'
+    },
 ];
 exports.default = penetrationTesterQuestions;
