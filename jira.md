@@ -41,6 +41,7 @@
 | E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
 | E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
 | E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
+| E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
 
 ---
 
@@ -2969,6 +2970,23 @@ each pass rather than batching is what kept it visible. Ended at 54 rewrites of
 count.
 
 ---
+
+---
+
+### QUIZ-296 · `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma
+**Type:** Tech Debt | **Priority:** P2
+
+**Discovered by:** QUIZ-290 on 2026-09-15. All four security tier files ended
+their tenth question with `}` and no comma, the append wrote `{` straight
+after it, and `vitest` failed to transform the file. The fix was one comma a
+file by hand. The script should add the comma when the closing `};` is
+preceded by a bare `}`, or refuse the batch and say so.
+
+**Acceptance Criteria:**
+- Appending to a file whose last question has no trailing comma produces a
+  file that parses
+- `round-scripts.test.mjs` covers both endings
+
 
 ## E4 — New Quizzes
 
@@ -12346,6 +12364,14 @@ under `### Queries already run` with its date and its yield.
 
 **The exit fires on the gate and never on the aim.**
 
+**Zero uncited stays the rule, decided 2026-09-15.** The ledger says the
+definitional part of security may never enter it, and E22 finished at zero
+uncited by design, so every one of the 400 questions keys a claim, the entry
+tier included. At E22's 3.6 questions a claim that is 111 claims, so the aim of
+120 is the working number and the gate of 96 is the floor. A line that cannot
+reach 20 declares facets under `## Claim ceilings`, as E22 did for Indexes &
+Query Plans, and never asks a definitional question.
+
 ### When a guard ships
 
 The tiers are level at 10/10/10/10, so the balance guard is true the day the
@@ -14112,6 +14138,621 @@ gate.
 
 ---
 
+## E23 — Security Bank Depth
+
+E16 took Software Testing from 121 questions to 400. E17 through E22 ran the
+same arc on architecture, observability, code quality, DevOps, agile and
+databases, and E22 finished on 2026-09-13. This epic runs it an eighth time, on
+`domain/src/security_questions/`.
+
+E23 follows `.claude/skills/converting-a-bank-to-categories/` for the order, the
+guard timing and the round size, and
+`.claude/skills/keying-a-bank-to-its-ledger/` for the research and the citation
+wiring. The ledger sits at L2, so the order is E17's and E21's and not E22's:
+**retag first, then research**, because `claim-budget.mjs` reads a ledger and
+the first tags, and the retag is what makes its report aim the passes.
+
+Measured on 2026-09-15, before any change:
+
+| | Databases at E22 | Security today |
+|---|---|---|
+| Questions | 40 | **40** |
+| Tiers | 10/10/10/10 | **10/10/10/10** |
+| Categories | eighteen free first tags, picker off | **ten free first tags, picker off, 19 empty cells of 40, floor 1** |
+| Ledger maturity | none | **L2, two passes, last researched 2026-08-30** |
+| Keyable claims | 0 | **47**, 10 `strong` and 37 `moderate`, plus one `contested` |
+| Claims in the thinnest line | 0 | **7** |
+| Folklore claims | 0 | **7** |
+| Boundary column | — | **empty on every row**, which L3 requires |
+| Questions that key a claim | 0 | **40 of 40** |
+| Questions owned by another bank | 5 | **0**, by hand read |
+| Citations enabled | no | **yes**, `security` is in `ENABLED_AREAS` at `scripts/generate-citations.mjs:36` |
+| Answers flagged for length | 33 of 40 | **9 of 40** |
+
+The tier order is security_analyst, penetration_tester, security_engineer,
+ciso, which is the order `SecurityQuestioner` passes to `TieredQuestioner` as
+easy, medium, hard and extreme. The file names are the rung names, so nothing of
+the kind QUIZ-179 needed applies here.
+
+**This epic owes no tooling.** The eight scripts under `.claude/skills/*/scripts/`
+take a bank directory or a ledger path. `security` is in the research skill's
+Scope and in `ENABLED_AREAS`.
+
+**400 is fixed. The count is not, and the ledger decides it.** `CONTEXT.md`
+says the count is the number of subjects the ledger grades. The six lines below
+are candidates, and every one holds seven or more graded claims today, so the
+"probe first" row of the skill does not fire. A shortfall in one line is
+answered with another research pass, then with declared facets under
+`## Claim ceilings`, then with a merge. Never with a smaller bank.
+
+**E23 is complete, 2026-09-15.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 138 rows at L4 with 109 keyable
+and 28 folklore, from 47 keyable and 7 folklore at the start. Every one of the
+400 questions keys a `strong` or `moderate` claim, at **3.67 questions a claim**,
+and zero are uncited by design. Fourteen tickets shipped in one day and one
+defect was filed on the way, QUIZ-296. Five claims sit at the ceiling of five:
+`-109` and `-111` in Passwords & Authentication, and `-12`, `-44` and `-46` in
+Secure Code Review, so those two lines are where the next pass on this bank
+starts and it needs research first. Eight banks now hold 400 and six hold about
+40.
+
+---
+
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. Every neighbouring `*-categories.ts` was read
+before the lines below were drawn, and every neighbouring ledger was grepped for
+security subjects.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Infrastructure and cloud security smells, Kubernetes misconfiguration, encryption at rest | **devops** | `devops-31`, `-32`, `-36`, `-46` and `-48` at 400-question depth against 0 graded here |
+| Release cadence and the vulnerability rate | **devops** | `devops-54` |
+| SQL injection and prepared statements | **databases** | `databases-91` and `-92` |
+| Alert fatigue in security operations, the on-call incident | **observability** | `observability-41`, and Incident Response & Debugging holds the incident at 400 |
+| Code review's effect on post-release defects and design anti-patterns | **code_quality** | `code_quality-02` to `-05` and `-59` |
+| Whether review finds *vulnerabilities*, and what makes a security review work | **security**, by a hand-drawn seam | `security-11`, `-12`, `-42` to `-46` and `-48` against 0 in the code quality ledger |
+
+**Two seams are drawn by hand and go into the categories file.** The code
+review seam is the outcome variable, decided 2026-09-15: a claim whose measured
+outcome is a vulnerability belongs to security, and a claim whose outcome is a
+defect, an anti-pattern or a review smell belongs to code quality. So
+`security-43` and `-46` stay here although `code_quality-02` and `devops-61`
+grade the same review metrics against defects. Security keeps disclosure, time to patch and bug bounty
+outcomes, and observability keeps the on-call incident. Security never draws an
+infrastructure line.
+
+### The vocabulary
+
+Six lines, cut by where a security outcome is decided: at the login, in the
+person, in the reviewer, in the tool, in the design, and in the organisation.
+Each line passes all three tests in `CONTEXT.md`. The counts are a hand read of
+the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Passwords & Authentication | what makes a password hard to guess? | an attacker holding an old password derives the replacement, so expiry fails its own goal | **9**, security-25 to -33 |
+| Awareness Training & Behaviour | what does awareness training teach? | the behavioural effect is not distinguishable from zero in meta-analysis | **7**, security-18 to -24 |
+| Secure Code Review | what is a reviewer asked to look for? | more reviewers on a file predicts more vulnerabilities, not fewer | **8**, security-11, -12, -42 to -46, -48 |
+| Automated Vulnerability Detection | what does a scanner report? | most warnings in a vulnerable function are unrelated to its vulnerability | **7**, security-34 to -40 |
+| Secure Design & Lifecycle | which phase is cheapest to fix in? | no causal evidence exists that threat modelling makes shipped software safer | **7**, security-01, -02, -08, -13, -14, -41, -47 |
+| Practice Adoption & Governance | what does a security policy file do? | mature, maintained and widely used projects gain more from the same practices than small or inactive ones (security-06, since -05 is `contested` and may not key) | **9**, security-03, -04, -06, -07, -09, -10, -15, -16, -17 |
+
+The ledger's `## Open gaps` route to lines: MFA and account recovery to
+Passwords & Authentication, cryptographic API misuse to Secure Design &
+Lifecycle, supply chain, disclosure and bug bounties to Governance, and the
+practitioner-belief folklore pass to all six.
+
+**Static Analysis was rejected as a name, 2026-09-15.** It names a tool class,
+which is the second `CONTEXT.md` test. The line is kept as Automated
+Vulnerability Detection, which names the problem a machine is asked to solve
+and leaves Secure Code Review as the human half of the same problem.
+
+**Governance, Risk & Vulnerability Management was rejected as a name,
+2026-09-15.** Three nouns listed is a line drawn around the leftovers. The nine
+claims share one subject, how an organisation decides what to do about security
+and whether the decision works, and Practice Adoption & Governance names it.
+
+**Cryptography was rejected.** It is settled mathematics with nothing to grade,
+as the ledger's own `## Open gaps` says. API misuse, if graded, sits under
+Secure Design & Lifecycle.
+
+**Web Application Vulnerabilities and OWASP were rejected.** The subject is
+definitional, and SQL injection is on databases' ground.
+
+**Infrastructure & Cloud Security was rejected.** DevOps owns five graded claims
+on it at 400-question depth.
+
+**Penetration Testing was rejected.** It is a tier name and a tool, and the
+ledger grades nothing on it.
+
+**Incident Response was rejected.** Observability holds the line at 400.
+Security disclosure outcomes live inside Governance instead.
+
+**Security Culture was rejected.** It is a facet of every line, so it is a
+difficulty band and not a subject.
+
+### The grid, before anything changes
+
+`bank-grid.mjs` reads the first tag and reports ten of them, 19 empty cells of
+40 and a floor of 1. That grid measures the tags and not the lines. QUIZ-282
+records the grid measured against the six lines after the retag, and it is that
+grid the guards and the rounds are sized against.
+
+### The claim budget
+
+400 over six categories is 67 each. `claim-budget.mjs` computes
+`ceil(target / 5)`, so `--target 80` gives 16 and `--target 96` gives 20. **The
+gate is 16**, the same as every earlier epic.
+
+| | Flag | Claims a category | Bank total | Job |
+|---|---|---|---|---|
+| The gate | `--target 80` | 16 | 96 | QUIZ-288 cannot pass below it |
+| The aim | `--target 96` | 20 | 120 | what a pass is trying to reach |
+
+The gate is **49 keyable claims away from 47.** E21's aimed passes ran at 4.8
+claims a query, about ten a pass, so the gate is about five aimed passes, which
+is why the research is four tickets and not one.
+
+**Folklore buys no budget.** `folklore`, `contested` and `unsupported` rows may
+never key an answer. QUIZ-286 buys distractors and nothing else.
+
+**Every research ticket reports its measured claims-a-pass rate. Below twelve
+claims a pass, QUIZ-287 and QUIZ-288 are re-sliced into more tickets.** That
+re-slice is authorised here.
+
+**The exit fires on the gate and never on the aim.**
+
+### When a guard ships
+
+The tiers are level at 10/10/10/10, so the balance guard is true the day the
+retag lands. The per-category floor lands at whatever QUIZ-282 measures and is
+ratcheted by QUIZ-290 before any later round runs. No-empty-cell is false and
+ships inside QUIZ-290.
+
+### Append, never insert — and never delete
+
+QUIZ-226 and QUIZ-247 are both still open. A ledger reference is a positional
+index, and moving a question above one slides every later reference in that
+file onto the wrong stem, with no error and no red test. This bank carries
+forty references today.
+
+So every round appends to the end of each tier array, QUIZ-284 rewrites in
+place and deletes nothing, and every ticket after QUIZ-282 re-runs
+`node scripts/generate-citations.mjs --area security --dry-run` and
+`citation-entry-diff.mjs --area security`. Any change to an existing entry is a
+shift, and the ticket stops.
+
+### The form of the bank
+
+Nine of forty keys are longer than their distractors, and every one is a
+three-word `c` against two-word wrong answers. QUIZ-284 rewrites the nine in
+place, and `answer-length-stats.mjs` is the closing check per tier file.
+
+### The rounds
+
+Five rounds of 72, over 24 cells, at three a cell.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3 |
+| Round 2 | ~184 | ~46 | ~3 |
+| Round 3 | ~256 | ~64 | ~3 |
+| Round 4 | ~328 | ~82 | ~3 |
+| Round 5 | 400 | 100 | ~3 |
+
+Authoring is sliced by round, never by tier and never by category, for the
+reasons E20 records.
+
+**Every round hand-reads every option against its stem.** Nothing verifies that
+the key is the true answer, and nothing can.
+
+**Every round keeps every stem unique across all fourteen banks.** The stem
+check in `append-questions.mjs` runs before the append.
+
+**Check answer form with `answer-length-stats.mjs`**, one tier file at a time.
+
+**The tickets below are in dependency order, not id order.**
+
+---
+
+### QUIZ-282 · Group the security bank into six categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15. `security-categories.ts` declares the six lines, the
+questioner exposes them, and all forty questions carry the category first and a
+free tag second. `'security'` is in `UNDER_CONVERSION`, and
+`drafted-topics.test.js` now uses `frontend` as its unconverted proof bank,
+since `security` was that proof. Domain 406 and server 319 passing. The
+citation dry run reports 40 questions cited, unchanged.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | security_analyst | penetration_tester | security_engineer | ciso | total |
+|---|---|---|---|---|---|
+| Passwords & Authentication | 5 | **0** | **0** | 1 | 6 |
+| Awareness Training & Behaviour | 2 | **0** | **0** | 4 | 6 |
+| Secure Code Review | **0** | 3 | 3 | 1 | 7 |
+| Automated Vulnerability Detection | 1 | 5 | 1 | **0** | 7 |
+| Secure Design & Lifecycle | **0** | 2 | 4 | 1 | 7 |
+| Practice Adoption & Governance | 2 | **0** | 2 | 3 | 7 |
+
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** No
+question is provisional: every one keys a security claim, so none sits on
+another bank's ground.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+Declare the six lines above in `security-categories.ts`, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-267 is the template.
+
+**Acceptance Criteria:**
+- `domain/src/security_questions/security-categories.ts` declares the six
+  categories `as const`, a derived type, the six rejected lines with the test
+  each failed, and the two hand-drawn seams
+- `domain/src/questioners/security-questioner.ts` exposes `readonly categories`
+- Every question in the four tier files carries exactly two tags, the category
+  first
+- `'security'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- `server/src/domain/dist/**` is rebuilt by `npm run build` in `domain`
+- The `Shipped:` note carries the grid `bank-grid.mjs` measures, and any
+  provisional question is marked in it
+- `generate-citations.mjs --area security --dry-run` reports 40 references,
+  unchanged from before the retag
+- Domain and server tests pass
+
+---
+
+### QUIZ-283 · Hold the security tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-282
+
+**Shipped:** 2026-09-15. `domain/tests/security-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+6 and the tiers within a tenth. No-empty-cell is left for QUIZ-290. Domain 412
+passing.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+`domain/tests/security-bank.test.ts`, modelled on
+`domain/tests/system-design-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum QUIZ-282 measured
+- The tiers within a tenth, with the tolerance a named constant and the draw as
+  its reason
+- No no-empty-cell guard, which ships in QUIZ-290
+- Domain tests pass
+
+---
+
+### QUIZ-284 · Nine security answers are guessable from their length
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15. Twenty-seven wrong answers levelled to three words, no
+key touched, no question moved. `answer-length-stats.mjs` reports 0 of 10 for
+each tier file. The citation entry diff reads 0 changed, 0 removed. Domain 412
+passing.
+
+**Discovered by:** running `answer-length-stats.mjs` while planning E23 on
+2026-09-15. Every flag is a three-word `c` against two-word distractors: ciso 1,
+3 and 10; penetration_tester 9 and 10; security_analyst 6 and 10;
+security_engineer 7 and 9.
+
+**Acceptance Criteria:**
+- The nine options are rewritten in place, no question moves and none is
+  deleted
+- `answer-length-stats.mjs` reports 0 flagged for each of the four tier files
+- `citation-entry-diff.mjs --area security` reads 0 changed and 0 removed
+- Domain tests pass
+
+---
+
+### QUIZ-285 · Take the security ledger to L3
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15 as pass 3. Two queries, eight sources, **47 boundaries**
+and **eight new rows**: seven `moderate` and one `folklore`. Maturity reads L3 and
+`validate-ledger.mjs` passes. Keyable claims go from 47 to 54, so the gate is 42
+away. Secure Code Review gained `-56` to `-59` (review coverage against security
+bugs, the Chromium case-control attributes, developers not spontaneously
+reviewing for security, and which issue kinds review catches). Practice Adoption
+& Governance gained `-60` to `-62` on dependency persistence, coordinated
+disclosure and issue resolution, plus folklore `-63`. security-05 stays
+`contested` with its confounders named; -11 and -45 both hold as breadth against
+frequency; -41 keys a claim about the literature. Measured rate: 3.5 keyable
+claims a query.
+
+**Discovered by:** planning E23 on 2026-09-15. Every keyable row has `—` in its
+Boundary column, and the validator requires boundaries at L3.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/security.md`
+  carries a Boundary
+- security-05 is settled, either regraded or kept `contested` with the
+  attention-against-exposure reading written down
+- security-11 against security-45 has its breadth-against-frequency boundary
+  stated
+- security-41 records how it may be keyed: as a claim about the literature
+- Every keyable claim the boundary queries return is graded and added, since a
+  moderator is often a new claim, and the ticket reports how many. The exit is
+  the boundaries, never a claim count. Decided 2026-09-15
+- The research log records the pass and its verbatim queries
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-286 · Harvest the folklore the security distractors need
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-15 as pass 4. Two queries aimed at the disconnect, fifteen
+sources, **six folklore rows** (`-65`, `-67`, `-69`, `-72`, `-80`, `-81`) each
+beside the finding that corrects it, and **fourteen findings** banked on the way.
+Folklore goes from 8 to 14. Keyable goes from 54 to 68, so the gate is 28 away.
+Secure Design & Lifecycle gained five (conceptual misunderstanding over slips,
+trust in insecure AI suggestions, app developers' security rationale, forum
+snippets, AI shifting security to review) and Practice Adoption & Governance
+gained eight (breach effect, developer motivation, six bounty rows). Measured
+rate: 7 keyable claims a query, so no re-slice. Folklore per line: Passwords 3,
+Awareness 1, Review 1, Automated 1, Design 3, Governance 5.
+
+**Discovered by:** planning E23 on 2026-09-15. Seven folklore rows serve forty
+questions today and the ledger's `## Open gaps` names this as the binding
+shortage.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass on scanner coverage, penetration-test value,
+  secure-coding training, MFA and supply chain, graded as the literature returns
+  it and never manufactured to fill a quota
+- Each new folklore row names the line it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-287 · Evidence for the three thinnest security categories
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-282, QUIZ-285
+
+**Shipped:** 2026-09-15 as pass 5. Two queries, 21 sources, **twenty findings
+and five folklore rows**. By the time it ran, QUIZ-286 had lifted Secure Design
+& Lifecycle to 12, so the pass took the two lines still at 7: Awareness
+Training & Behaviour went to 19 (`-84` to `-98`, led by the randomised null on
+annual and embedded training, graded `strong` on three converging studies) and
+Automated Vulnerability Detection went to 15 (`-99` to `-108`, on how developers
+handle warnings, suppressions and false-alarm filters). Keyable claims 88, gate
+8 away. Rate 10 keyable a query, no re-slice. Lines: Passwords 9, Awareness 19,
+Review 13, Automated 15, Design 12, Governance 20.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+Aimed by `claim-budget.mjs --target 96` after the retag. Awareness Training &
+Behaviour, Automated Vulnerability Detection and Secure Design & Lifecycle
+hold seven each. Cryptographic API misuse lands under Secure Design if graded.
+
+**Acceptance Criteria:**
+- Each of the three lines gains keyable claims toward 20
+- The ticket reports the measured claims a pass, and re-slices if below twelve
+- Every claim that cites a source in another bank's ledger is sent to that bank
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-288 · Take the remaining security categories to the gate
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-287
+
+**Shipped:** 2026-09-15 as pass 6. Four queries, 24 sources, **21 findings and
+nine folklore rows**. Passwords & Authentication went from 9 to 16 on MFA, its
+adoption and account recovery (`-109` to `-118`). Secure Design & Lifecycle went
+from 12 to 20 on cryptographic API misuse, graded `strong` on three converging
+studies, and ad hoc threat modelling (`-119` to `-128`). Secure Code Review went
+from 13 to 16 (`-129` to `-133`), Automated Vulnerability Detection to 17 and
+Practice Adoption & Governance to 21. The shift-left cost multiplier is graded
+folklore at `-138`: the aimed query returned simulations and position papers and
+no measurement. **Keyable claims 109, every line at 16 or more by hand count**,
+so the gate holds. `claim-budget.mjs` still reports 6 or 7 a line because it
+counts referenced claims only, and QUIZ-289 is what makes it report the ledger.
+Rate 5.25 keyable a query. Folklore 28. Lines: Passwords 16, Awareness 19,
+Review 16, Automated 17, Design 20, Governance 21.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+Passwords & Authentication via MFA, phishing-resistant factors and account
+recovery. Secure Code Review via what makes a security review work. Governance
+via supply chain, disclosure, time to patch and bug bounties.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs --target 80` reports every line at 16 or more
+- The ticket reports the measured claims a pass
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-289 · Map the security ledger to the bank at L4
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-284, QUIZ-286, QUIZ-288
+
+**Shipped:** 2026-09-15 as pass 7. Maturity reads L4. All forty questions
+already keyed a claim and none rested on folklore, so nothing was rewritten and
+no index moved. **69 keyable claims are uncovered** and listed by line in
+`## Open gaps`, which is what the rounds draw from. The validator names each as
+a warning and passes. `validate-citation-wiring.mjs` passes and the dry run
+cites 40 of 40. The displaced CSP question stays displaced: no pass graded a
+browser-enforced mitigation.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+The mapping pass. All forty questions key a claim today, so the job is the
+uncovered list and the displaced CSP question in `## Open gaps`.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered
+- The displaced CSP question is recovered only if a browser-mitigation claim was
+  graded, and by append in QUIZ-290, never by insert
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area security` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-290 · Grow the security bank, round 1 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-283, QUIZ-289
+
+**Shipped:** 2026-09-15. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 18. Domain 413 and server 319 passing. `returning-player.test.js`
+now uses `frontend` as its 40-question bank, since it hard-coded `security` at
+40.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | security_analyst | penetration_tester | security_engineer | ciso | total |
+|---|---|---|---|---|---|
+| Passwords & Authentication | 8 | 3 | 3 | 4 | 18 |
+| Awareness Training & Behaviour | 5 | 3 | 3 | 7 | 18 |
+| Secure Code Review | 3 | 6 | 6 | 4 | 19 |
+| Automated Vulnerability Detection | 4 | 8 | 4 | 3 | 19 |
+| Secure Design & Lifecycle | 3 | 5 | 7 | 4 | 19 |
+| Practice Adoption & Governance | 5 | 3 | 5 | 6 | 19 |
+
+**Zero empty cells of 24, floor 18, tier spread 1.00x.** Every line is past ten,
+so QUIZ-291 can run. 112 questions key 101 distinct claims and `claim-usage.mjs`
+reports zero at the ceiling in every line. Twenty-six questions carry a folklore
+distractor.
+
+**The scripts ran the round.** The append refused nothing. Twelve answers were
+flagged for length on the first draft, all keys of three words against two-word
+distractors, and the levelling script rewrote 36 wrong answers from index 11 up
+without touching a key. Friction 0 of 112 per tier file. The entry-level
+comparison against `HEAD` reads **72 added, 40 changed, 0 removed**, and every
+one of the 40 is a `boundary` field going from empty to the L3 text, because the
+generated file had not been regenerated since QUIZ-285. No stem moved.
+
+**Found and filed, not fixed:** `append-questions.mjs` writes no comma after the
+last existing question, so a tier file whose tenth question ends without one
+fails to parse after the append. All four security files did. QUIZ-296.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it must take every line past ten answerable questions so
+QUIZ-291 can run. QUIZ-276 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this
+  diff
+- The floor is ratcheted to the new minimum
+- Every question is appended, none inserted, and the citation entry diff reads
+  72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-291 · Offer the six security topics in the picker
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-290
+
+**Shipped:** 2026-09-15. `security-quiz.definition.ts` gains `topicsPickable:
+true` and `UNDER_CONVERSION` is empty again, its resting state. `bank-grid.mjs`
+shows every category at 18 or more and no empty cell. Server 319 and frontend
+795 passing. No component work: the picker has been one component since
+QUIZ-162.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/security/security-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'security'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-292 · Grow the security bank, round 2 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-290
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 30, zero empty cells, tier spread 1.00x. Every line holds 30 or 31. The
+append refused two stems already in system design and agile, reworded before
+the apply. Ten answers flagged for length on the first draft, levelled from
+index 29 up without touching a key. Friction 0 of 46 per file. Entry diff
+**72 added, 0 changed, 0 removed**. 184 questions over 106 claims, none at the
+ceiling. Domain 413 and server 319 passing.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+About 72 appended, to about 184. Same criteria as QUIZ-290 less the guard, and
+the floor ratchets.
+
+---
+
+### QUIZ-293 · Grow the security bank, round 3 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-292
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 42, zero empty cells, tier spread 1.00x. Aimed at claims still carrying one
+question, and every one of the 109 keyable claims now carries at least one. The
+append refused three stems, one already in this bank and two in agile and
+system design, reworded before the apply. Fourteen answers flagged for length,
+levelled from index 47 up. Friction 0 of 64 per file. Entry diff **72 added, 0
+changed, 0 removed**. None at the ceiling. Domain 413 and server 319 passing.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+About 72 appended, to about 256. The floor ratchets.
+
+---
+
+### QUIZ-294 · Grow the security bank, round 4 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-293
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. The append refused nothing.
+Seventeen answers flagged for length, levelled from index 65 up, and three
+stems or setups over the friction budget shortened by hand before the
+citations were regenerated. Friction 0 of 82 per file. Entry diff **72 added, 0
+changed, 0 removed**. None at the ceiling. Domain 413 and server 319 passing.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+About 72 appended, to about 328. The floor ratchets.
+
+---
+
+### QUIZ-295 · Grow the security bank, round 5 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-294
+
+**Shipped:** 2026-09-15. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x. The append refused one stem already in observability,
+reworded. Twenty-two answers flagged for length, levelled from index 83 up, and
+two setups and one stem over the friction budget shortened by hand. Friction 0
+of 100 per file, no em or en dash in any file. Entry diff **72 added, 0 changed,
+0 removed**. Five claims reached the ceiling of five: `-109` and `-111` in
+Passwords & Authentication, `-12`, `-44` and `-46` in Secure Code Review, which
+is where the next pass on this bank starts. Domain 413, server 319 and frontend
+795 passing. `NOW.md` and the E23 rows record the completion.
+
+**Discovered by:** planning E23 on 2026-09-15
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E23 row in
+the epics table record the completion date, and the E23 header gains a
+completion paragraph with the final questions-a-claim ratio and the line
+nearest its ceiling, which is where the next pass on this bank starts.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -14397,3 +15038,18 @@ gate.
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-282 | Group the security bank into six categories | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-283 | Hold the security tiers level and ratchet a per-category floor | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-284 | Nine security answers are guessable from their length | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-285 | Take the security ledger to L3 | E23 Security Bank Depth | P1 | Yes       |
+| QUIZ-286 | Harvest the folklore the security distractors need | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-287 | Evidence for the three thinnest security categories | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-288 | Take the remaining security categories to the gate | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-289 | Map the security ledger to the bank at L4 | E23 Security Bank Depth | P1 | Yes       |
+| QUIZ-290 | Grow the security bank, round 1 of five | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-291 | Offer the six security topics in the picker | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-292 | Grow the security bank, round 2 of five | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-293 | Grow the security bank, round 3 of five | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-294 | Grow the security bank, round 4 of five | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-295 | Grow the security bank, round 5 of five | E23 Security Bank Depth | P2 | Yes       |
+| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma | E2 Tech Debt | P2 | No        |

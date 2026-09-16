@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const { MAX_DRAFTED_TAGS } = require('../src/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software_testing_questions/testing-categories');
 
-const QUIZ = 'security';
+const QUIZ = 'frontend';
 let app;
 
 beforeEach(async () => {
@@ -110,7 +110,8 @@ describe('the topics a quiz offers', () => {
      * QUIZ-159. Software Testing is the first bank grouped into subcategories,
      * and the picker offers those rather than the descriptive second tag. The
      * banks are converted one at a time, so an unconverted one still offers its
-     * tags: `security` above is the proof of that half.
+     * tags: `frontend` above is the proof of that half. It was `security` until
+     * QUIZ-282 converted that bank on 2026-09-15.
      */
     it('offers the six categories of a converted bank, and not its tags', async () => {
         const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
@@ -216,7 +217,7 @@ describe('the banks that offer a topic picker', () => {
      * `system-design` was listed between QUIZ-178 and QUIZ-187, and
      * `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
      * their epic made the picker honest, and `agile` between QUIZ-249 and
-     * QUIZ-260 for the same reason.
+     * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291.
      */
     const UNDER_CONVERSION = [];
 
