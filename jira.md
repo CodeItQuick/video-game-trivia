@@ -1175,20 +1175,23 @@ is not stopped by it.
 **Type:** Tech Debt | **Priority:** P4
 **Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
 
-`.branch` and `.quiz-card` both use a 12px radius with 16px of padding. The
-concentric rule puts the child at `max(0, parent − padding)`, which is 0, and the
-chips sit at 6px with the branch CTA at 8px. The curves are not concentric at any
-nesting level, and the same three numbers are repeated in both files.
+`.branch` uses a 12px radius with 16px of padding. The concentric rule puts the
+child at `max(0, parent − padding)`, which is 0, and the chips sit at 6px with
+the branch CTA at 8px. The curves are not concentric at any nesting level.
 
 This is craft, not behaviour, and it is worth one pass rather than an argument
 per component. The decision to make is which value drives: raise the card radius
 to `child + padding`, or square the inner corners.
 
+**Rewritten 2026-10-03.** This ticket also covered `.quiz-card`, which repeated
+the same three numbers. QUIZ-299 deletes the lobby, so the branch card is the
+only card left.
+
 **Value alone:** one radius rule the next card can be built from, instead of
-three numbers copied between two files.
+three numbers written per component.
 
 **Acceptance Criteria:**
-- Every nested pair on the track and the lobby satisfies `child = max(0, parent − padding)`
+- Every nested pair on the track satisfies `child = max(0, parent − padding)`
 - The driving value is a token, not a literal repeated per file
 - Verified on rendered output, not on the stylesheet
 
@@ -1391,6 +1394,52 @@ The rule is a discipline and this ticket is the guard.
 - Moving an existing question within its tier file fails the generator or a test
 - `docs/research/practice/README.md` states the real failure condition
 - The four converted areas are checked once against their current references
+
+---
+
+### QUIZ-299 · Delete the unreachable lobby
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** filing QUIZ-298 on 2026-10-03
+
+QUIZ-298 stops rendering `GameLobby.vue`. The file, its four unit test files and
+its helpers then describe a screen no player can reach, and a reader who trusts
+the suite believes the lobby still ships.
+
+`HIDDEN_QUIZ_IDS` and `playableQuizzes` go with it. They answered one question —
+which cards does the lobby draw — and QUIZ-297 moved that question to the
+tracks, where a quiz is reachable because a branch names it. A flag on the
+registry now describes a screen rather than the domain.
+`e2e/support/quiz-catalog.ts` parses `HIDDEN_QUIZ_IDS` out of the registry
+source and throws when it is absent, so that parser goes in the same diff.
+
+`isNewlyReleased` and `RECENTLY_RELEASED_DAYS` in `quiz-registry.ts`, and
+`lastVisit` and `recordVisit` in `frontend/src/player-identity.ts`, exist for
+the lobby's New badge and for nothing else.
+
+Keep `quizRegistry` whole: `GameOver.vue` and `Statistics.vue` look a definition
+up by `questionerType`, and QUIZ-297's unit test asserts that all 20 resolve.
+Keep `playerId` and `TopicPicker.vue`, which `RoleTrack.vue` uses. Do not touch
+`features/user-profile/`, which QUIZ-041 owns.
+
+Four documents tell a reader that a new quiz appears on the lobby. A new quiz
+now needs a branch on a track, so correct them in the same diff.
+
+**Value alone:** the suite stops asserting a screen that does not ship, and the
+instructions for adding a quiz stop pointing at a page that is gone.
+
+**Acceptance Criteria:**
+- `frontend/src/features/lobby/`, `frontend/test/features/lobby/` and
+  `frontend/test/support/lobby.ts` are deleted
+- `HIDDEN_QUIZ_IDS`, `playableQuizzes`, `isNewlyReleased`,
+  `RECENTLY_RELEASED_DAYS`, `lastVisit` and `recordVisit` are deleted, and
+  nothing imports them
+- `e2e/support/quiz-catalog.ts` no longer parses the registry for hidden ids
+- `quizRegistry`, `playerId`, `TopicPicker.vue` and `features/user-profile/` are
+  untouched
+- `frontend/CLAUDE.md`, `frontend/src/features/CLAUDE.md`,
+  `frontend/src/quizzes/CLAUDE.md` and the `adding-a-quiz` skill describe the
+  track, not the lobby
+- Tests, build and linter pass in `frontend/`, and the Playwright suite passes
 
 ---
 
@@ -3612,14 +3661,15 @@ defaults.
 **Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
 
 `.branch:hover .branch__start` paints the card's own CTA when the pointer rests
-anywhere on the card, and `.quiz-card:hover .quiz-card__cta` does the same on the
-lobby. Neither card shell is clickable, and neither sets `cursor: pointer`. The
-whole surface lights up and only the button responds, so a player who clicks the
-title, the description, or the chip gets nothing.
+anywhere on the card. The card shell is not clickable and does not set
+`cursor: pointer`. The whole surface lights up and only the button responds, so
+a player who clicks the title, the description, or the chip gets nothing.
 
-Both files learned the pattern from each other, so a fix on one page alone leaves
-the two screens behaving differently. Either the shell gains the click, or the
-hover rule stops reaching outside the button.
+Either the shell gains the click, or the hover rule stops reaching outside the
+button.
+
+**Rewritten 2026-10-03.** `.quiz-card` carried the same rule and the two had to
+be fixed together. QUIZ-299 deletes the lobby, so the branch card is alone.
 
 **Value alone:** a player can start a branch by clicking the card, or is no
 longer told they can.
@@ -3627,7 +3677,6 @@ longer told they can.
 **Acceptance Criteria:**
 - A click anywhere on a branch card starts that branch, or the shell no longer
   changes the CTA on hover
-- `GameLobby.vue` and `RoleTrack.vue` resolve it the same way
 - The card keeps one tab stop and one accessible name
 - A pointer resting on the card is still distinguishable from keyboard focus
 
@@ -4761,13 +4810,17 @@ Locations: `features/game-over/QuestionHistory.vue`, `features/game-over/Statist
 
 ---
 
-### QUIZ-116 · Ease the lobby topic picker open
+### QUIZ-116 · Ease the topic picker open
 **Type:** Feature | **Priority:** P4 | **Status:** Open
 **Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
 
-`GameLobby.vue` renders the topic list behind `v-if`, so opening it snaps the
+`TopicPicker.vue` renders the topic list behind `v-if`, so opening it snaps the
 chips in, pushes the CTA down and resizes the card in one frame. The card is a
 click target, so it moves under the pointer that opened it.
+
+**Rewritten 2026-10-03.** The ticket named `GameLobby.vue`, which QUIZ-299
+deletes. The picker is one component shared with `RoleTrack.vue`, so the jump
+survives the lobby and the fix is in the same place.
 
 `grid-template-rows: 0fr -> 1fr` on a wrapper with `overflow: hidden`, over
 `200ms var(--ease-out)`, with opacity on the list inside. That animates height
@@ -5931,6 +5984,169 @@ The rows are anonymous counters, so what is lost is the distribution the removed
 comparison was built on and nothing that identifies anybody.
 
 304 server tests pass.
+
+---
+
+### QUIZ-297 · The tests reach a quiz through the tracks, not through the lobby
+**Type:** Tech Debt | **Priority:** P1
+**Discovered by:** planning the removal of the lobby on 2026-10-03
+
+`startQuiz` in `e2e/support/candidate.ts` opens `/` and clicks the lobby CTA by
+its accessible name. Seven specs reach a sitting through it. The lobby is about
+to stop being the page `/` renders, so each of those specs enters through a
+screen that will not be there.
+
+Move the entry to the track first, and the suite stays green on both sides of
+that change. Reachability is a fact about the tracks and not a flag on the
+registry: a quiz is reachable when a branch names it, or when a role track names
+it as its role test. Derive the list from `roleTracks`, not from one track, and
+join on `questionerType` rather than on the id. The branch `clean-code` starts
+the quiz `clean-code-book`.
+
+Every branch starts from a fresh track. `dependsOn` renders an "After X and Y"
+hint and gates nothing, which `CONTEXT.md` states as an invariant.
+
+`accessibility.spec.ts` reads `.quiz-card`, `.quiz-card__cta` and `#start-<id>`
+for its reduced-motion probe. `contrast.spec.ts` reads `.chip` and
+`.lobby-subtitle`. Both measure chrome and not the lobby, so both move to the
+branch card instead of retiring.
+
+The second half of this ticket pays for the one check that the move costs.
+`lobby-smoke.spec.ts` started all 16 quizzes the lobby listed, because a
+mis-wired quiz falls back to `quizRegistry[0]` and renders the Developer Quiz's
+completion sentence. Only 13 quizzes stay reachable, so that check cannot stay
+in a browser. It does not need one: the fallback is a registry lookup, so a unit
+test over `quizRegistry` asserts that every quiz resolves its own
+`gameOverComponent` and `statisticsComponent`. That covers all 20, including the
+unplaced quizzes and the hidden ones, which the lobby never reached.
+
+`lobby-smoke.spec.ts` and `card-hit-target.spec.ts` are about the lobby itself.
+Leave them alone here. They retire in QUIZ-298.
+
+**Value alone:** the suite stops depending on which screen the app opens on, and
+covers more quizzes against the fallback bug than the lobby ever did.
+
+**Acceptance Criteria:**
+- `e2e/support/candidate.ts` starts a sitting by clicking `#start-branch-<id>`
+  on the track, and no spec calls the old lobby helper
+- `e2e/support/quiz-catalog.ts` derives the reachable quizzes from `roleTracks`
+  in `domain/src/role-track.ts`, by branch and by role test
+- A unit test asserts that every quiz in `quizRegistry` resolves its own
+  `gameOverComponent` and `statisticsComponent`, and fails when one falls back
+  to `quizRegistry[0]`
+- `accessibility.spec.ts` and `contrast.spec.ts` probe the branch card and the
+  track's secondary text
+- The whole Playwright suite passes with the lobby still in place
+
+---
+
+### QUIZ-298 · The app opens on the Backend Developer track
+**Type:** Feature | **Priority:** P1
+**Discovered by:** a product decision on 2026-10-03
+
+The app opens on `GameLobby.vue`, a flat grid of 16 cards headed "Select your
+assessment". The track is a second page behind the `#open-track` link in that
+header.
+
+**The decision this ticket carries.** The product was a catalogue of subjects a
+player browses. It becomes one curated role path that sequences them. A
+catalogue asks a player to know which subject is worth their time. A track
+answers that question, which is the thing the player came for and the thing a
+flat grid of 16 cards cannot do. The cost is that three quizzes belong to no
+track and become unplaced, which QUIZ-300 settles.
+
+There is no router. A screen is a value in `currentPage` and a `v-if` in
+`frontend/src/pages/GamePage.vue`, so this is a change to that state machine.
+The value `'developer-quiz'` names the lobby and the play and results screens
+together. After this ticket it names only the second pair, so rename it.
+
+**What `/` renders.** The only built track, the first entry in `roleTracks`.
+Not a chooser with one card, which is the catalogue again at a smaller size. A
+second role track is the condition that reopens this, and `NOW.md` carries the
+trigger.
+
+**What a new player sees.** The track map, with thirteen branches reading "Not
+started" and the role test as one call to action among them. The role test used
+to be the way into a track, because a player arrived from the catalogue with
+intent. It is now one way in among thirteen, and `CONTEXT.md` was corrected on
+2026-10-03 to say so.
+
+`trackFromLocation` stays, because `?track=` still selects which track. The line
+that reads it to switch pages goes, because the track is the default. An
+unrecognised id falls back to the only track rather than to the lobby.
+`startedFromTrack` also goes: every sitting comes from the track, so the flag
+carries one value.
+
+The navbar keeps one item, and its label comes from the track rather than being
+a literal. The navbar's real job is the account bar — the player's name, Delete
+account, and login and logout — and that is untouched.
+
+`RoleTrack.vue` loses its `← All quizzes` button and its `back` emit. There is
+no page behind it.
+
+`currentPage === 'user-profile'` is unreachable today, because its nav item is
+commented out. That is a deliberate park owned by QUIZ-041, so leave it alone.
+`handleBackToGame` points at the track instead of the lobby.
+
+Two specs lose their subject here and retire in the same diff:
+`lobby-smoke.spec.ts`, whose check QUIZ-297 moved into a unit test, and
+`card-hit-target.spec.ts`, whose branch-card half belongs to QUIZ-145.
+
+`GameLobby.vue` stays on disk, so its four unit test files still pass. QUIZ-299
+deletes it.
+
+**Value alone:** a player lands on the track and plays a whole sitting from it,
+with no catalogue in the way.
+
+**Acceptance Criteria:**
+- `/` renders the only built track. There is no "Select your assessment" grid
+  and no `#open-track` button
+- A player with no history sees thirteen branches and the role test, and can
+  start any of them
+- The navbar shows one item, labelled from the track, and marks it active
+- Finishing a sitting returns to the track, with the branch rated
+- `/?track=backend-developer` and `/?track=astronaut` both render the track
+- `RoleTrack.vue` has no back button and no `back` emit
+- `features/user-profile/` and the `user-profile` page value are untouched
+- `frontend/test/pages/GamePage.test.ts` asserts the new machine and stubs
+  `RoleTrack`
+- `lobby-smoke.spec.ts` and `card-hit-target.spec.ts` are retired
+- Tests, build and linter pass in `frontend/`
+
+---
+
+### QUIZ-300 · Three quizzes are unplaced
+**Type:** Feature | **Priority:** P2
+**Discovered by:** filing QUIZ-298 on 2026-10-03
+
+`folklore`, `frontend-specialisation` and `grade-the-claim` are unplaced: no
+branch names them, and no role track names them as its role test. The lobby was
+their only way in, and QUIZ-298 removes it.
+
+Their banks, their questioners and their registry entries are correct and stay.
+This is a decision about the way in, not a defect.
+
+Three options, none chosen:
+- Add a branch for each to the Backend Developer track. Cheapest, and wrong for
+  `frontend-specialisation`, which is not a backend subject
+- Start a second role track that carries them. `CONTEXT.md` already says that
+  Backend Developer is the first, so this is the shape the model expects
+- Accept that they stay unplaced, and record the condition that would place them
+
+A player cannot start an unplaced quiz, and no browser test can reach one.
+QUIZ-297's registry unit test is the tripwire until this is settled: it asserts
+that every quiz resolves its own result components, whether a door exists or
+not.
+
+**Value alone:** every bank the project maintains is either reachable or
+recorded as deliberately not, so the next reader can tell a park from an
+oversight.
+
+**Acceptance Criteria:**
+- Each of the three quizzes is reachable, or `CONTEXT.md` records it as
+  deliberately unplaced with the condition that would place it
+- `domain/src/role-track.ts` and the reachable list the tests derive from it
+  agree with that decision
 
 ---
 
@@ -14849,7 +15065,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-114 | Close out the frontend interface audit                                                                                        | Frontend | P3 | No        |
 | QUIZ-117 | Chase the intermittent failure in the full e2e run                                                                            | Frontend | P3 | No        |
 | QUIZ-115 | Ease the result modals open                                                                                                   | Frontend | P3 | No        |
-| QUIZ-116 | Ease the lobby topic picker open                                                                                              | Frontend | P4 | No        |
+| QUIZ-116 | Ease the topic picker open                                                                                                    | Frontend | P4 | No        |
 | QUIZ-112 | Give the two result modals one theme                                                                                          | Frontend | P3 | No        |
 | QUIZ-113 | Add a guard against Tailwind utilities that no longer exist                                                                   | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API                                                                            | E12 Bank Licensing | P2 | No        |
@@ -15053,3 +15269,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-294 | Grow the security bank, round 4 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-295 | Grow the security bank, round 5 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt | P2 | No        |
+| QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | No        |
+| QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | No        |
+| QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | No        |
+| QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | No        |
