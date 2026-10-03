@@ -1,7 +1,6 @@
 <template>
   <div class="track-page">
     <header class="track-header">
-      <button type="button" class="track-back" @click="emit('back')">← All quizzes</button>
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true"></div>
       <p class="track-subtitle">
@@ -132,7 +131,6 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  back: [];
   gameCreated: [sessionId: string, questionerType: string, notice?: string];
 }>();
 
@@ -301,25 +299,6 @@ const levels = computed<TrackBranch[][]>(() => {
   padding-bottom: 32px;
   text-align: center;
   position: relative;
-}
-
-.track-back {
-  align-self: flex-start;
-  margin-left: 24px;
-  margin-bottom: 24px;
-  background: none;
-  border: none;
-  padding: 8px;
-  min-height: 44px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.track-back:hover,
-.track-back:focus-visible {
-  color: var(--color-text-primary);
 }
 
 .track-title {

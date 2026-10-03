@@ -315,13 +315,13 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.error-dismiss').exists()).toBe(true);
   });
 
-  it('asks to go back to the quizzes', async () => {
+  // QUIZ-298 removed the "← All quizzes" button. The track is the page the
+  // app opens on, so there is no page behind it to go back to.
+  it('offers no way back, because there is nothing behind the track', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    await wrapper.find('.track-back').trigger('click');
-
-    expect(wrapper.emitted('back')).toHaveLength(1);
+    expect(wrapper.find('.track-back').exists()).toBe(false);
   });
 });
 

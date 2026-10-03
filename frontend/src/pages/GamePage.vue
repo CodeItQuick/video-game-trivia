@@ -2,29 +2,31 @@
 
 import {ref, computed} from "vue";
 import Navbar from '../components/Navbar.vue';
-import GameLobby from '../features/lobby/GameLobby.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
-import { trackFromLocation } from '../track-link';
+import { DEFAULT_TRACK, trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
-// Page navigation state. QUIZ-118 adds the third value: there is no router, so a
-// screen is a value here and a v-if below.
-const currentPage = ref<'developer-quiz' | 'user-profile' | 'role-track'>('developer-quiz');
+// Page navigation state. There is no router, so a screen is a value here and a
+// v-if below. QUIZ-298 made the track the one the app opens on, and left
+// 'quiz' naming the play and results screens it leads to.
+const currentPage = ref<'quiz' | 'user-profile' | 'role-track'>('role-track');
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
  * bookmarked or sent to anyone. A query param read once at boot is the smaller
  * half of the answer than a router, and it is all a share link needs.
  *
- * An id nothing recognises lands on the lobby rather than on an empty track.
+ * It no longer decides which page opens, because the track is the only one.
+ * It still decides which track, and an id nothing recognises falls back to the
+ * default rather than rendering an empty page. The day a second track exists,
+ * that fallback becomes a choice between a 404 and a guess.
  */
-const requestedTrack = trackFromLocation(window.location.search);
-if (requestedTrack) currentPage.value = 'role-track';
+const requestedTrack = trackFromLocation(window.location.search) ?? DEFAULT_TRACK.id;
 
 const gameInstance = ref(false);
 const gameOver = ref(false);
@@ -34,7 +36,7 @@ const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
 // Navigation items for the navbar
 const navItems = [
-  { id: 'developer-quiz', label: 'Developer Quizzes' },
+  { id: 'role-track', label: DEFAULT_TRACK.label },
   // { id: 'user-profile', label: 'User Profile' },
 ];
 
@@ -43,23 +45,17 @@ const activeNavItem = computed(() => {
   return currentPage.value;
 });
 
-// QUIZ-120. Where the sitting was started from, so finishing returns there. A
-// player who came through the track is following it, and dropping them on the
-// lobby loses their place in it.
-const startedFromTrack = ref(false);
 /** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
 const notice = ref<string | null>(null);
 
 const onGameCreated = (
   newSessionId: string,
   newQuestionerType: string,
-  fromTrack = false,
   newNotice?: string,
 ) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
-  startedFromTrack.value = fromTrack;
   // QUIZ-155. Carried onto the sitting rather than shown on the page that
   // starts it: that page is replaced the moment the sitting begins.
   notice.value = newNotice ?? null;
@@ -71,10 +67,10 @@ const onGameOver = (mmr: number) => {
 };
 
 const onRestart = () => {
-  // The track re-fetches on mount, so the branch just climbed shows its new
-  // rung without any state carried across.
-  currentPage.value = startedFromTrack.value ? 'role-track' : 'developer-quiz';
-  startedFromTrack.value = false;
+  // QUIZ-120. Finishing returns to the track, which is where every sitting
+  // now starts. The track re-fetches on mount, so the branch just climbed
+  // shows its new rung without any state carried across.
+  currentPage.value = 'role-track';
   gameInstance.value = false;
   gameOver.value = false;
   finalMMR.value = 0;
@@ -84,14 +80,14 @@ const onRestart = () => {
 
 // Handle navbar item clicks for navigation
 const handleNavClick = (itemId: string) => {
-  if (itemId === 'developer-quiz' || itemId === 'user-profile') {
+  if (itemId === 'role-track' || itemId === 'user-profile') {
     currentPage.value = itemId;
   }
 };
 
 // Handle back button from UserProfile
 const handleBackToGame = () => {
-  currentPage.value = 'developer-quiz';
+  currentPage.value = 'role-track';
 };
 </script>
 
@@ -119,16 +115,7 @@ const handleBackToGame = () => {
     <main id="main-content" class="flex-1">
       <div class="container mx-auto px-4 py-8">
         <!-- Game Section -->
-        <div v-if="currentPage === 'developer-quiz'" class="card">
-          <!-- Game Lobby Screen -->
-          <GameLobby
-            v-if="!gameInstance && !gameOver"
-            :game-instance="gameInstance"
-            :host-address="props.hostAddress"
-            @game-created="(id, type, note) => onGameCreated(id, type, false, note)"
-            @open-track="currentPage = 'role-track'"
-          />
-
+        <div v-if="currentPage === 'quiz'" class="card">
           <!-- QUIZ-155. The bank came round again. A notice, not an error:
                the sitting started, and the player is told why the questions
                look familiar. -->
@@ -161,9 +148,8 @@ const handleBackToGame = () => {
         <div v-else-if="currentPage === 'role-track'">
           <RoleTrack
             :host-address="props.hostAddress"
-            :track-id="requestedTrack ?? undefined"
-            @back="handleBackToGame"
-            @game-created="(id, type, note) => { currentPage = 'developer-quiz'; onGameCreated(id, type, true, note); }"
+            :track-id="requestedTrack"
+            @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
           />
         </div>
 

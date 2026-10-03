@@ -10,34 +10,14 @@ import type { Quiz } from './quiz-catalog';
  * wait rather than a claim about behaviour.
  */
 
-/** Escapes a quiz label so it can sit inside an accessible-name RegExp. */
-export function escapeForRegExp(text: string): string {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/**
- * The lobby to the first question, for the one spec that is still about the
- * lobby. `lobby-smoke.spec.ts` and this retire together in QUIZ-298; every
- * other spec enters through `startBranch`.
- *
- * The lobby CTA reads "Start assessment" with the quiz label in an `sr-only`
- * span, so the accessible name carries both and a label match is enough.
- */
-export async function startQuiz(page: Page, label: string) {
-    await page.goto('/');
-    await page.getByRole('button', { name: new RegExp(escapeForRegExp(label)) }).click();
-}
-
 /**
  * The track, from a cold start. QUIZ-297.
  *
- * The one place that knows how the app is entered. While the lobby is still
- * the landing page this takes a click to get past it; QUIZ-298 makes `/` the
- * track and this becomes the `goto` alone.
+ * The one place that knows how the app is entered. Since QUIZ-298 the track
+ * is the page `/` renders, so entering it is the `goto` and nothing else.
  */
 export async function openTrack(page: Page) {
     await page.goto('/');
-    await page.locator('#open-track').click();
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 }
 

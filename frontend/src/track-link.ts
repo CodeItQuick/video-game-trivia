@@ -7,8 +7,28 @@
  * share link; a router remains the answer the day the back button has to work.
  */
 
-/** Track ids that may be linked to. An unknown id must land on the lobby. */
-export const LINKABLE_TRACK_IDS: readonly string[] = ['backend-developer'];
+export interface LinkableTrack {
+  id: string;
+  /**
+   * For the navbar, which has no track to read. `RoleTrack.vue` renders the
+   * label the API returns, and that one is authoritative on the page itself.
+   */
+  label: string;
+}
+
+/**
+ * The tracks this app serves. An unknown id falls back to the first of them,
+ * because the track is the only page there is. QUIZ-298.
+ */
+export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
+  { id: 'backend-developer', label: 'Backend Developer' },
+];
+
+/** The track the app opens on while there is only one. QUIZ-298. */
+export const DEFAULT_TRACK: LinkableTrack = LINKABLE_TRACKS[0]!;
+
+/** Track ids that may be linked to. An unknown id is not one of them. */
+export const LINKABLE_TRACK_IDS: readonly string[] = LINKABLE_TRACKS.map(track => track.id);
 
 /**
  * The track named by `?track=`, or null when none is named or the name is not

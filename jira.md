@@ -6099,8 +6099,36 @@ covers more quizzes against the fallback bug than the lobby ever did.
 ---
 
 ### QUIZ-298 · The app opens on the Backend Developer track
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** a product decision on 2026-10-03
+
+**Shipped:** 2026-10-03. `GamePage.vue` opens on `role-track`, and the value
+that named the lobby is now `quiz` and names only the play and results
+screens. `startedFromTrack` is gone: every sitting comes from the track, so
+the flag carried one value. `RoleTrack.vue` lost its back button, its `back`
+emit and `.track-back`.
+
+The navbar keeps one item, labelled from `DEFAULT_TRACK` in `track-link.ts`,
+which gained `LINKABLE_TRACKS` so the frontend has one copy of which tracks
+exist. The label on the page itself still comes from the API.
+
+`?track=` no longer decides which page opens, only which track. An id nothing
+recognises falls back to the default rather than to the lobby, and
+`role-track.spec.ts` asserts that instead of the old "Select your assessment"
+heading.
+
+`lobby-smoke.spec.ts` and `card-hit-target.spec.ts` are retired, and
+`escapeForRegExp` and `startQuiz` went with them. The per-quiz results-screen
+check moved into `role-track.spec.ts` over the 13 branches, and QUIZ-297's
+unit test covers the registry half over all 20.
+
+`GamePage.test.ts` was rewritten against the new machine and stubs
+`RoleTrack`, which it never did. `features/user-profile/` is untouched:
+QUIZ-041 owns it.
+
+802 frontend tests pass, the build is clean, 35 e2e tests pass and 1 skips.
+The 4 domain lint errors are unchanged from before this ticket and are in
+files it did not touch.
 
 The app opens on `GameLobby.vue`, a flat grid of 16 cards headed "Select your
 assessment". The track is a second page behind the `#open-track` link in that
@@ -15328,7 +15356,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-295 | Grow the security bank, round 5 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt | P2 | No        |
 | QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | Yes       |
-| QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | No        |
+| QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | Yes       |
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | No        |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | No        |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { branchFor } from './support/quiz-catalog';
-import { openTrack, playToGameOver } from './support/candidate';
+import { branchFor, trackBranches, COMPLETION_SENTENCE } from './support/quiz-catalog';
+import { openTrack, startBranch, playToGameOver } from './support/candidate';
 
 /**
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
@@ -44,8 +44,43 @@ test('a track link opens the track directly', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 });
 
-test('a link naming a track that does not exist lands on the lobby', async ({ page }) => {
+test('a link naming a track that does not exist falls back to the only track', async ({ page }) => {
     await page.goto('/?track=astronaut');
 
-    await expect(page.getByRole('heading', { name: 'Select your assessment' })).toBeVisible();
+    // It used to land on the lobby. There is no lobby, and the track is the
+    // only page, so an unknown id is a fallback rather than a dead end.
+    // QUIZ-298 records that this becomes a real choice once a second track
+    // exists.
+    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
+});
+
+/**
+ * One case per branch: start it, answer every question, and check the results
+ * screen belongs to *that* quiz. QUIZ-298 moved this off `lobby-smoke.spec.ts`
+ * when the lobby went.
+ *
+ * This is the case the browser is still needed for. A branch can name a
+ * questioner with nothing behind it and nothing throws: `QuestionerFactory`
+ * falls through to `new Questioner()` and serves developer questions under
+ * another quiz's name. `resolves-its-own-views.test.ts` covers the registry
+ * half without a browser; only a real sitting covers the server half.
+ */
+test.describe('every branch plays end to end', () => {
+    for (const { branchId, quiz } of trackBranches) {
+        test(`${branchId} reaches its own results screen`, async ({ page }) => {
+            await startBranch(page, branchId);
+            await playToGameOver(page, quiz);
+
+            await expect(page.getByText('Assessment complete')).toBeVisible();
+
+            // Exactly one completion sentence, and it is this quiz's. Asserting
+            // the whole set rather than "mine is present" is what rules out the
+            // developer fallback, and it does so without a per-quiz condition:
+            // for `developer` the expected sentence simply is the fallback one.
+            await expect(
+                page.getByText(COMPLETION_SENTENCE),
+                `${branchId} did not render its own results screen`,
+            ).toHaveText([quiz.gameOverSentence]);
+        });
+    }
 });
