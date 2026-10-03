@@ -1443,6 +1443,43 @@ instructions for adding a quiz stop pointing at a page that is gone.
 
 ---
 
+### QUIZ-301 · Two specs still wait on a question heading that can repeat
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-297 on 2026-10-03, when the shared helper failed this way
+
+`waitForNextQuestion` in `e2e/support/candidate.ts` used to decide that a quiz
+had moved on by comparing the level-3 question heading. Four questions in the
+DSA bank read "Which structure fits?" and two read "Which algorithm fits?", so
+a sitting that drew two of them in a row left the heading unchanged while the
+quiz had in fact advanced. The wait then timed out and reported a working app
+as broken. QUIZ-297 fixed the helper to compare the "Question N of M" counter.
+
+Two specs make the same comparison inline and did not route through the
+helper, so they carry the same flake:
+
+- `e2e/double-click.spec.ts`, in the poll that lets the app settle after the
+  two clicks
+- `e2e/motion.spec.ts`, in the crossfade test that polls for the heading to
+  change
+
+Both pass today, because the draw is random and the collision is uncommon.
+That is what makes it worth a ticket rather than a shrug: the failure arrives
+on an unrelated change and reads as that change breaking the quiz.
+
+The fix is to use the same counter the helper now uses. Exporting
+`positionInSitting` from `candidate.ts` is the smaller half of it, and leaves
+one place that knows how progress is read.
+
+**Value alone:** a red e2e run means the app is broken, rather than meaning
+the bank drew two questions with the same wording.
+
+**Acceptance Criteria:**
+- Neither spec decides that the quiz advanced by comparing question text
+- `candidate.ts` is the only place that knows how the sitting's position is read
+- The e2e suite passes
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -5988,8 +6025,28 @@ comparison was built on and nothing that identifies anybody.
 ---
 
 ### QUIZ-297 · The tests reach a quiz through the tracks, not through the lobby
-**Type:** Tech Debt | **Priority:** P1
+**Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** planning the removal of the lobby on 2026-10-03
+
+**Shipped:** 2026-10-03. `e2e/support/quiz-catalog.ts` parses
+`domain/src/role-track.ts` for 13 branches and exports `trackBranches`,
+`branchFor`, `roleTestQuizzes` and `reachableQuizzes`. Parsed rather than
+imported, because `role-track.ts` imports the questioner factory and would
+pull in every bank to read thirteen strings. `candidate.ts` gained `openTrack`
+and `startBranch`; `accessibility`, `contrast`, `journeys`, `double-click`,
+`motion` and `role-track` all enter through them.
+`frontend/test/quiz-registry/resolves-its-own-views.test.ts` holds the check
+that `lobby-smoke.spec.ts` made, over all 20 quizzes instead of 16.
+
+**A latent flake, fixed in passing.** `waitForNextQuestion` compared the
+level-3 question heading, and four DSA questions read "Which structure fits?",
+so a sitting that drew two of them in a row timed out on a working app. It now
+compares the "Question N of M" counter, which is monotonic. The helper is this
+ticket's own subject, so the fix landed here rather than as its own diff. Two
+specs still compare the heading the same way: QUIZ-301.
+
+45 e2e tests pass and 1 skips, with the lobby still in place. 799 frontend
+tests pass.
 
 `startQuiz` in `e2e/support/candidate.ts` opens `/` and clicks the lobby CTA by
 its accessible name. Seven specs reach a sitting through it. The lobby is about
@@ -6028,7 +6085,8 @@ covers more quizzes against the fallback bug than the lobby ever did.
 
 **Acceptance Criteria:**
 - `e2e/support/candidate.ts` starts a sitting by clicking `#start-branch-<id>`
-  on the track, and no spec calls the old lobby helper
+  on the track. Only `lobby-smoke.spec.ts` still calls the lobby helper, and
+  the two retire together in QUIZ-298
 - `e2e/support/quiz-catalog.ts` derives the reachable quizzes from `roleTracks`
   in `domain/src/role-track.ts`, by branch and by role test
 - A unit test asserts that every quiz in `quizRegistry` resolves its own
@@ -15269,7 +15327,8 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-294 | Grow the security bank, round 4 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-295 | Grow the security bank, round 5 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt | P2 | No        |
-| QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | No        |
+| QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | Yes       |
 | QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | No        |
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | No        |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | No        |
+| QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz, firstOption } from './support/candidate';
+import { trackBranches } from './support/quiz-catalog';
+import { startBranch, firstOption } from './support/candidate';
 
 /**
  * QUIZ-053: a candidate double-clicking an answer must not answer twice.
@@ -21,18 +21,18 @@ import { startQuiz, firstOption } from './support/candidate';
 
 /** One per answer style: the two paths render different option counts. */
 const oneOfEachStyle = ['multiple-choice', 'likert']
-    .map(style => playableQuizzes.find(quiz => quiz.answerStyle === style))
-    .filter((quiz): quiz is NonNullable<typeof quiz> => quiz !== undefined);
+    .map(style => trackBranches.find(branch => branch.quiz.answerStyle === style))
+    .filter((branch): branch is NonNullable<typeof branch> => branch !== undefined);
 
 test.describe('a double-click answers one question', () => {
-    for (const quiz of oneOfEachStyle) {
+    for (const { branchId, quiz } of oneOfEachStyle) {
         test(`${quiz.id} ignores the second click`, async ({ page }) => {
             let answersSubmitted = 0;
             page.on('request', request => {
                 if (request.url().includes('/api/answer-question')) answersSubmitted++;
             });
 
-            await startQuiz(page, quiz.label);
+            await startBranch(page, branchId);
 
             const option = firstOption(page);
             await expect(option).toBeVisible();
@@ -62,8 +62,8 @@ test.describe('a double-click answers one question', () => {
 });
 
 test('the answer buttons are disabled while an answer is in flight', async ({ page }) => {
-    const quiz = oneOfEachStyle[0]!;
-    await startQuiz(page, quiz.label);
+    const { branchId } = oneOfEachStyle[0]!;
+    await startBranch(page, branchId);
 
     // Hold the answer request open so the in-flight window is observable at all.
     await page.route('**/api/answer-question**', async route => {

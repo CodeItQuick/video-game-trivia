@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { playableQuizzes } from './support/quiz-catalog';
-import { playToGameOver } from './support/candidate';
+import { branchFor } from './support/quiz-catalog';
+import { openTrack, playToGameOver } from './support/candidate';
 
 /**
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
@@ -10,13 +10,7 @@ import { playToGameOver } from './support/candidate';
  * Developer track and is not the first row, so reaching it also proves the
  * rows rendered.
  */
-const dsa = playableQuizzes.find(quiz => quiz.id === 'dsa')!;
-
-const openTrack = async (page: import('@playwright/test').Page) => {
-    await page.goto('/');
-    await page.locator('#open-track').click();
-    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
-};
+const dsa = branchFor('dsa').quiz;
 
 test('the track draws every branch of the role, each startable', async ({ page }) => {
     await openTrack(page);
