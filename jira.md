@@ -6010,7 +6010,7 @@ clean.
 ---
 
 ### QUIZ-157 · Drop the unused score_histogram table
-**Type:** Tech Debt | **Priority:** P4
+**Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-156, QUIZ-142
 
@@ -6033,7 +6033,18 @@ applied does to this app.
 written, and `score_histogram` is out of `schema-check.js` because nothing reads
 or writes it since QUIZ-156. The table itself is still there.
 
-**Decision 2026-09-05: not yet.** Asked directly, the owner applied 008 alone
+**Applied 2026-10-03.** Asked directly again while closing E13, the owner said
+to apply it. `npm run migrate -- 009` ran against the real database and
+reported `applied 009_drop_score_histogram.sql`. `information_schema.tables`
+now lists `answered_questions`, `branch_progress`, `player_tier`, `results`
+and `sessions`, and no `score_histogram`. `npm run check:schema` reports the
+schema up to date with the code, and 319 server tests pass.
+
+The three remaining mentions of the table in `server/src/player-tier.js`,
+`server/src/schema-check.js` and `server/tests/schema-check.test.js` are
+comments explaining its absence. No code reads or writes it.
+
+**Superseded. Decision 2026-09-05: not yet.** Asked directly, the owner applied 008 alone
 and left this one. Dropping the table is the only irreversible step in removing
 the comparison, and an unused table costs nothing while it waits. The trigger is
 simply wanting the schema to stop describing a removed feature.
@@ -15253,7 +15264,7 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-154 | The role test writes a tier it can never read back                                                                            | E13 Role Tracks | P3 | Yes       |
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player                                                                   | E13 Role Tracks | P2 | Yes       |
 | QUIZ-156 | Stop comparing players to each other                                                                                          | E13 Role Tracks | P3 | Yes       |
-| QUIZ-157 | Drop the unused score_histogram table                                                                                         | E13 Role Tracks | P4 | No        |
+| QUIZ-157 | Drop the unused score_histogram table                                                                                         | E13 Role Tracks | P4 | Yes       |
 | QUIZ-158 | Offer only the topics that can fill a sitting                                                                                 | E15 Topic Selection | P2 | Yes       |
 | QUIZ-159 | Regroup the Testing tags into six categories                                                                                  | E15 Topic Selection | P2 | Yes       |
 | QUIZ-160 | Grow the Testing bank to twenty questions a category                                                                          | E15 Topic Selection | P2 | Yes       |

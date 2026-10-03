@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110. QUIZ-301 is small and removes a flake that reads as a product bug.
+**Next:** E13 Role Tracks closed on 2026-10-03, QUIZ-157 last. QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110. QUIZ-301 is small and removes a flake that reads as a product bug.
 
 **Then:** the next bank. E23 finished on 2026-09-15: security went from 40 questions to 400 across six categories, its ledger from L2 with 47 keyable claims to L4 with 109 keyable and 28 folklore rows, at 3.67 questions a claim and zero uncited by design. Eight banks now hold 400 and six hold about 40. Passwords & Authentication and Secure Code Review each hold claims at the ceiling, so a further pass there needs research first. QUIZ-247, QUIZ-248 and QUIZ-296 are still open.
 
