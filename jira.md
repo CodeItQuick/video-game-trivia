@@ -6225,37 +6225,52 @@ with no catalogue in the way.
 ---
 
 ### QUIZ-300 · Three quizzes are unplaced
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** filing QUIZ-298 on 2026-10-03
 
 `folklore`, `frontend-specialisation` and `grade-the-claim` are unplaced: no
-branch names them, and no role track names them as its role test. The lobby was
-their only way in, and QUIZ-298 removes it.
+branch names them, and no role track names them as its role test. The lobby
+was their only way in, and QUIZ-298 removed it.
 
 Their banks, their questioners and their registry entries are correct and stay.
 This is a decision about the way in, not a defect.
 
-Three options, none chosen:
-- Add a branch for each to the Backend Developer track. Cheapest, and wrong for
-  `frontend-specialisation`, which is not a backend subject
-- Start a second role track that carries them. `CONTEXT.md` already says that
-  Backend Developer is the first, so this is the shape the model expects
-- Accept that they stay unplaced, and record the condition that would place them
+**It is six, not three.** QUIZ-299 deleted `HIDDEN_QUIZ_IDS`, and with it the
+record that `mbti`, `work-style` and `leadership` are parked on purpose. They
+were never on a branch either, so `validate-quiz.mjs` now reports all six the
+same way. The three Likert surveys are not a new problem; they are an old
+decision that lost its home.
 
-A player cannot start an unplaced quiz, and no browser test can reach one.
-QUIZ-297's registry unit test is the tripwire until this is settled: it asserts
-that every quiz resolves its own result components, whether a door exists or
-not.
+**Decided 2026-10-03: all six stay unplaced, each with the condition that
+places it.** The record lives here rather than in `CONTEXT.md`, which is a
+glossary and holds the term alone.
+
+| Quiz | Why it is unplaced | What would place it |
+|---|---|---|
+| `mbti` | QUIZ-108. Its Likert scoring awards MMR for agreeing with a statement and names a correct answer on a survey that has none | That scoring is fixed |
+| `work-style` | The same scoring, on the 99-item instrument | The same fix |
+| `leadership` | The same scoring | The same fix |
+| `frontend` | A real subject on the wrong track. It is not a backend branch, and forcing it onto one would make the Backend Developer track mean less | A Frontend Developer track |
+| `folklore` | Measures whether a claim has evidence behind it. It grades the reader, not a branch subject, so no rung on a role ladder fits it | A place for the meta quizzes, which is not a role track |
+| `grade-the-claim` | The same: it grades evidence strength rather than a subject | The same |
+
+Placing `frontend` means a second role track, and that forces the decision
+QUIZ-298 deferred: what `/` renders when there is more than one, and whether
+an unrecognised `?track=` id becomes a 404. `NOW.md` carries that trigger.
 
 **Value alone:** every bank the project maintains is either reachable or
 recorded as deliberately not, so the next reader can tell a park from an
 oversight.
 
+**Shipped:** 2026-10-03. The decision above, and `validate-quiz.mjs` warning
+on an unplaced quiz so a seventh cannot appear unnoticed. No code moved: the
+honest outcome of this ticket was a record, not a branch.
+
 **Acceptance Criteria:**
-- Each of the three quizzes is reachable, or `CONTEXT.md` records it as
-  deliberately unplaced with the condition that would place it
-- `domain/src/role-track.ts` and the reachable list the tests derive from it
-  agree with that decision
+- Each unplaced quiz is reachable, or is recorded as deliberately unplaced
+  with the condition that would place it
+- `validate-quiz.mjs` names an unplaced quiz, so the next one is not silent
+- `CONTEXT.md` defines the term and does not list the instances
 
 ---
 
@@ -15381,5 +15396,5 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | Yes       |
 | QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | Yes       |
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
-| QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | No        |
+| QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
