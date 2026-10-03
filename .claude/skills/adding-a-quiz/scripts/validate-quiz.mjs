@@ -22,9 +22,9 @@ if (!root) {
 const REGISTRY = path.join(root, 'frontend/src/quiz-registry/quiz-registry.ts');
 const FACTORY = path.join(root, 'domain/src/questioners/questioner-factory.ts');
 const FRONTEND_TESTS = [
-    path.join(root, 'frontend/test/features/lobby/GameLobby.test.ts'),
     path.join(root, 'frontend/test/features/game-over/Statistics.test.ts'),
 ];
+const ROLE_TRACK = path.join(root, 'domain/src/role-track.ts');
 const FACTORY_TEST = path.join(root, 'domain/tests/questioner-factory.test.ts');
 
 // QUIZ-010's acceptance criteria, inherited by every later bank ticket.
@@ -219,16 +219,29 @@ for (const symbol of targets) {
     if (result.failures.length) failed++;
 }
 
-// Two frontend tests know about the quiz list and neither is in any checklist.
-// GameLobby.test.ts must derive its button count from the list the lobby
-// renders, and Statistics.test.ts carries a questionerType union that new
-// quizzes fall out of. QUIZ-108 made playableQuizzes that list, so either name
-// counts: what matters is that the number is derived rather than written down.
-const lobbyTest = read(FRONTEND_TESTS[0]);
-if (lobbyTest !== null && !/(quizRegistry|playableQuizzes)\.length/.test(lobbyTest)) {
-    console.log('WARN  frontend/test/features/lobby/GameLobby.test.ts does not derive its button count from the rendered quiz list');
+// QUIZ-299. A registered quiz no branch names is *unplaced*: it is correct,
+// it is tested, and no player can reach it, because the role tracks are the
+// only way in. That is a real state and not always a mistake, so this warns
+// rather than fails. The lobby check that used to live here went with the
+// lobby, which rendered straight from the registry and needed no branch.
+const trackSource = read(ROLE_TRACK);
+if (trackSource !== null) {
+    const onATrack = new Set(
+        [...trackSource.matchAll(/branch\(\s*'[^']+',\s*'[^']*',\s*'([^']+)'/g)].map((m) => m[1]),
+    );
+    for (const symbol of targets) {
+        const from = imports.get(symbol) ?? '';
+        const definition = read(path.join(root, 'frontend/src', from.replace(/^\.\.\//, '') + '.ts')) ?? '';
+        const type = field(definition, 'questionerType');
+        const id = field(definition, 'id');
+        // A role test is reachable without a branch: it shares its track's id.
+        if (type && !onATrack.has(type) && !trackSource.includes(`id: '${id}'`)) {
+            console.log(`WARN  ${type} is unplaced: no branch of any role track names it, so no player can start it`);
+        }
+    }
 }
-const statisticsTest = read(FRONTEND_TESTS[1]);
+
+const statisticsTest = read(FRONTEND_TESTS[0]);
 if (statisticsTest !== null) {
     const union = statisticsTest.match(/questionerType\?:\s*([^;\n]+)/)?.[1] ?? '';
     const absent = targets

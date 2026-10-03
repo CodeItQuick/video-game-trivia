@@ -1,6 +1,6 @@
 ---
 name: adding-a-quiz
-description: Use when adding a new quiz to this app end to end, when a quiz appears on the lobby but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioners/questioner-factory.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
+description: Use when adding a new quiz to this app end to end, when a quiz starts from a track branch but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioners/questioner-factory.ts, domain/src/role-track.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
 ---
 
 # Adding a Quiz
@@ -11,7 +11,8 @@ description: Use when adding a new quiz to this app end to end, when a quiz appe
 files. Checked against the diffs, that list is short on every axis. The commit
 that added the work-style quiz (`dfefe54`) touched a fourth source file the doc
 never names (`work-style-factors.ts`), edited
-`frontend/test/features/lobby/GameLobby.test.ts`, and regenerated
+`frontend/test/features/lobby/GameLobby.test.ts` (deleted by QUIZ-299), and
+regenerated
 `server/public/assets/`. The other five quiz commits each edited
 `frontend/test/features/game-over/Statistics.test.ts`, which appears in no
 checklist. And the entire domain half — the bank, the questioner, the factory
@@ -19,8 +20,8 @@ registration, the build into `server/src/domain/dist/` — lands in a *separate*
 commit that the doc reduces to "ensure the matching questioner exists".
 
 That split is the failure this skill closes. A quiz whose frontend half is
-merged without its domain half still appears on the lobby, because
-`GameLobby.vue` renders straight from `quizRegistry`. It then falls through
+merged without its domain half is still startable, as soon as a branch of a
+role track names it. It then falls through
 `QuestionerFactory.create`'s default and serves developer questions, and
 `GameOver.vue` and `Statistics.vue` both resolve their definition with
 `quizRegistry.find(...) ?? quizRegistry[0]!`, so the results screens silently
@@ -47,7 +48,7 @@ directory before believing a ticket.
 
 - "Add the Leadership quiz", "build the Code Quality quiz", "wire up QUIZ-048"
 - A `QUIZ-` ticket whose acceptance criteria say "Same structure as QUIZ-018"
-- A quiz shows on the lobby but plays developer questions, or its Game Over
+- A quiz starts from a branch but plays developer questions, or its Game Over
   screen looks like the developer one
 - A `<topic>_questions/` bank exists in `domain/src/` with no quiz in front of it
 - Adding a Likert survey variant, which is the same process with a different
@@ -79,7 +80,7 @@ pass can still be unreachable because nothing registered it.
 | This skill | `writing-tests` |
 |---|---|
 | Which tests a quiz needs | What shape those tests may be |
-| The factory test, the lobby union, the e2e smoke case | Every `expect` runs on every pass |
+| The factory test, the Statistics union, the e2e branch case | Every `expect` runs on every pass |
 | `scripts/validate-quiz.mjs` | `.claude/skills/writing-tests/scripts/validate-tests.mjs` |
 
 ## The seam with `maintaining-the-backlog`
@@ -140,7 +141,7 @@ every quiz, or `... . <quiz-id>` for the one being built.
 
 Work **one quiz per invocation**, and within it **domain first, frontend
 second**. The two halves have been separate commits in every completed build, and
-that order is the one that cannot leave a lobby button in front of a missing
+that order is the one that cannot leave a branch in front of a missing
 questioner. Reversed, the broken state is live and silent.
 
 ### 1. Read the current state
@@ -185,7 +186,7 @@ npm run e2e                    # from the repo root
 ```
 
 `npm run e2e` is the check that the static validator cannot make: it starts both
-dev servers, plays the new quiz from the lobby to Game Over, and asserts the
+dev servers, plays the new quiz from its branch to Game Over, and asserts the
 results screen is the quiz's own rather than the developer fallback. A new quiz
 is picked up automatically — `e2e/quiz-catalog.ts` reads the definition files off
 disk. Port 3000 must be free; the API server is not reused, because it loads the
@@ -212,7 +213,7 @@ unreviewable one. Say which ones are failing and let that be its own change.
   document this skill exists to correct. It omits the tests, the domain half and
   the shared factors file.
 - **Registering the frontend half first.** It is the only ordering that produces
-  a live, silent failure: a lobby button that serves developer questions and
+  a live, silent failure: a branch that serves developer questions and
   developer results screens with the new quiz's name on them.
 - **Assuming the quiz does not exist because the ticket is open.**
   `code-quality/` and `software-testing/` are both built and registered against

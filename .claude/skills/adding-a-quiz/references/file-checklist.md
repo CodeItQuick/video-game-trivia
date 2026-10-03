@@ -83,7 +83,7 @@ Plus, only where the quiz needs it:
 
 ```
 frontend/src/quizzes/<topic>/<topic>-factors.ts   labels/order shared by both views
-frontend/test/features/lobby/GameLobby.test.ts    only if it still hard-codes a count
+domain/src/role-track.ts                          a branch, or the quiz is unplaced
 server/public/assets/*, server/src/dist/*         rebuilt frontend bundle
 ```
 
@@ -102,17 +102,17 @@ import TopicStatistics from './Statistics.vue';
 
 export const topicQuizDefinition: QuizDefinition = {
   id: 'topic',                 // URL-facing; need not equal the directory name
-  label: 'Topic Quiz',         // shown on the lobby card
+  label: 'Topic Quiz',         // shown on the branch card and the results
   emoji: '🧮',
   buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700',
   totalQuestions: 10,
-  releasedOn: '2026-08-30',    // required; the lobby marks a recent bank as new
+  releasedOn: '2026-08-30',    // required; the day the bank first shipped
   questionerType: 'topic',     // must match the factory branch exactly
   showTags: true,
   answerStyle: 'multiple-choice',
   autoAdvance: false,
   answerCount: 4,
-  estimatedMinutes: 3,         // optional; overrides the derived lobby estimate
+  estimatedMinutes: 3,         // optional; overrides the derived estimate
   gameOverComponent: TopicGameOver,
   statisticsComponent: TopicStatistics,
 };

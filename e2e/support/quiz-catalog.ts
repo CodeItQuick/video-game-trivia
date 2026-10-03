@@ -103,25 +103,6 @@ export function loadQuizzes(): Quiz[] {
 export const allQuizzes: Quiz[] = loadQuizzes();
 
 /**
- * The ids QUIZ-108's flag hides, read out of the registry source for the same
- * reason the definitions are: importing it would pull in `.vue` files.
- */
-function hiddenQuizIds(): string[] {
-    const source = readFileSync(join(QUIZZES_DIR, '..', 'quiz-registry', 'quiz-registry.ts'), 'utf8');
-    const list = /HIDDEN_QUIZ_IDS[^=]*=\s*\[([^\]]*)\]/.exec(source);
-    if (!list) throw new Error('quiz-registry.ts no longer declares HIDDEN_QUIZ_IDS');
-
-    return [...list[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
-}
-
-export const hiddenQuizzes: Quiz[] =
-    allQuizzes.filter(quiz => hiddenQuizIds().includes(quiz.id));
-
-/** The quizzes a player can actually start. */
-export const playableQuizzes: Quiz[] =
-    allQuizzes.filter(quiz => !hiddenQuizIds().includes(quiz.id));
-
-/**
  * One branch of one role track, paired with the quiz it starts. QUIZ-297.
  *
  * Reachability is a fact about the tracks and not a flag on the registry: a

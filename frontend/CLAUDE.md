@@ -21,11 +21,15 @@ src/
   features/       # Full-page feature components — see features/AGENTS.md
   quizzes/        # Per-quiz views and definitions — see quizzes/AGENTS.md
   quiz-registry/  # Dynamic quiz type lookup
-  pages/          # Route-level pages (GamePage.vue wraps features)
+  pages/          # GamePage.vue, which holds the screen state machine
   assets/         # Static SVGs
-  App.vue         # Root component and router
+  App.vue         # Root component. Mounts GamePage and claims GUID history
   main.ts         # Entry point
 ```
+
+There is no router. `GamePage.vue` holds a `currentPage` ref and a `v-if` per
+screen, and the app opens on the Backend Developer track. `?track=` picks
+which track, read once at boot by `track-link.ts`.
 
 ## Component Conventions
 

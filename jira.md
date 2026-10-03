@@ -1398,8 +1398,31 @@ The rule is a discipline and this ticket is the guard.
 ---
 
 ### QUIZ-299 · Delete the unreachable lobby
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** filing QUIZ-298 on 2026-10-03
+
+**Shipped:** 2026-10-03. `frontend/src/features/lobby/`,
+`frontend/test/features/lobby/` and `frontend/test/support/lobby.ts` are
+gone, with `HIDDEN_QUIZ_IDS`, `playableQuizzes`, `isNewlyReleased`,
+`RECENTLY_RELEASED_DAYS`, `lastVisit`, `recordVisit` and `LAST_VISIT_KEY`.
+`e2e/support/quiz-catalog.ts` no longer parses the registry for hidden ids.
+`quizRegistry` keeps all 20 and now says in a comment why.
+
+`frontend/CLAUDE.md`, `frontend/src/features/CLAUDE.md` and the
+`adding-a-quiz` skill describe the track. `validate-quiz.mjs` dropped its
+check on the deleted `GameLobby.test.ts` and gained one that warns when a
+registered quiz is unplaced.
+
+**It found six unplaced quizzes, not three.** QUIZ-300 was filed against
+`folklore`, `frontend-specialisation` and `grade-the-claim`, the three that
+were playable and on no branch. Deleting `HIDDEN_QUIZ_IDS` also deleted the
+record that `mbti`, `work-style` and `leadership` are parked on purpose,
+because their Likert scoring awards MMR for agreeing (QUIZ-108). That reason
+now has nowhere to live in the code, which is the cost the grilling session
+accepted on 2026-10-03. QUIZ-300 carries it.
+
+730 frontend tests pass, down 72 with the lobby's own. Build clean. 35 e2e
+tests pass and 1 skips.
 
 QUIZ-298 stops rendering `GameLobby.vue`. The file, its four unit test files and
 its helpers then describe a screen no player can reach, and a reader who trusts
@@ -15357,6 +15380,6 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt | P2 | No        |
 | QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | Yes       |
 | QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | Yes       |
-| QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | No        |
+| QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | No        |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
