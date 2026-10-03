@@ -134,8 +134,26 @@ startable at any time.
 **Unbuilt branch** — a branch named by a role track that has no bank yet.
 
 **Role test** — one sitting that crosses the whole role, drawing its ten
-questions from different branches. It is the way into a track. Each answer is
-credited to the branch its question came from, not to the role.
+questions from different branches. Each answer is credited to the branch its
+question came from, not to the role.
+
+**Changed 2026-10-03.** The role test used to be "the way into a track". A
+player reached the track from a catalogue, so the test was the first thing they
+could press. The track is now the page the application opens on, and it draws
+every branch, so the test is one way in among thirteen.
+
+**Reachable quiz, added 2026-10-03.** A quiz a player can start. A quiz is
+reachable when a branch names it, or when a role track names it as its role
+test. Nothing else makes a quiz reachable.
+
+Reachability used to be a flag on the catalogue the player chose from. The
+catalogue is gone, and the tracks are the only way in, so the flag described a
+screen rather than the domain.
+
+**Unplaced quiz** — a quiz that no branch names and that no role track names as
+its role test. The mirror of an unbuilt branch: a bank with nobody asking for
+it, rather than a branch with nothing behind it. An unplaced quiz is not
+reachable, so no player can start it and no browser test can reach it.
 
 ## Measuring a branch
 
