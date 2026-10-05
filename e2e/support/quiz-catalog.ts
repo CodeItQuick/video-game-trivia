@@ -103,23 +103,85 @@ export function loadQuizzes(): Quiz[] {
 export const allQuizzes: Quiz[] = loadQuizzes();
 
 /**
- * The ids QUIZ-108's flag hides, read out of the registry source for the same
- * reason the definitions are: importing it would pull in `.vue` files.
+ * One branch of one role track, paired with the quiz it starts. QUIZ-297.
+ *
+ * Reachability is a fact about the tracks and not a flag on the registry: a
+ * quiz is reachable when a branch names it, or when a track names it as its
+ * role test. These are what a spec drives the app through.
  */
-function hiddenQuizIds(): string[] {
-    const source = readFileSync(join(QUIZZES_DIR, '..', 'quiz-registry', 'quiz-registry.ts'), 'utf8');
-    const list = /HIDDEN_QUIZ_IDS[^=]*=\s*\[([^\]]*)\]/.exec(source);
-    if (!list) throw new Error('quiz-registry.ts no longer declares HIDDEN_QUIZ_IDS');
-
-    return [...list[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+export interface TrackBranch {
+    /** The track that carries it, e.g. `backend-developer`. */
+    trackId: string;
+    /** The branch's own id, which is what `#start-branch-<id>` uses. */
+    branchId: string;
+    /** The quiz the branch starts. Joined on questionerType, not on the id. */
+    quiz: Quiz;
 }
 
-export const hiddenQuizzes: Quiz[] =
-    allQuizzes.filter(quiz => hiddenQuizIds().includes(quiz.id));
+const TRACK_SOURCE = join(QUIZZES_DIR, '..', '..', '..', 'domain', 'src', 'role-track.ts');
 
-/** The quizzes a player can actually start. */
-export const playableQuizzes: Quiz[] =
-    allQuizzes.filter(quiz => !hiddenQuizIds().includes(quiz.id));
+/**
+ * The tracks, parsed rather than imported. `role-track.ts` imports the
+ * questioner factory, which pulls in every bank, so importing it here would
+ * load the whole domain to read thirteen strings. Same trade as the quiz
+ * definitions above, and it fails just as loudly when the shape changes.
+ */
+function loadTrackBranches(): TrackBranch[] {
+    const source = readFileSync(TRACK_SOURCE, 'utf8');
+    const byQuestionerType = new Map(allQuizzes.map(quiz => [quiz.questionerType, quiz]));
+    const branches: TrackBranch[] = [];
+
+    // Each `export const <name>: RoleTrack = { id: '<trackId>', ... }` block,
+    // up to the start of the next one.
+    const tracks = [...source.matchAll(/:\s*RoleTrack\s*=\s*\{\s*\r?\n\s*id:\s*'([^']+)'/g)];
+    if (tracks.length === 0) throw new Error('role-track.ts declares no RoleTrack');
+
+    for (const [index, track] of tracks.entries()) {
+        const from = track.index!;
+        const to = index + 1 < tracks.length ? tracks[index + 1]!.index! : source.length;
+
+        for (const call of source.slice(from, to).matchAll(/branch\(\s*'([^']+)',\s*'[^']*',\s*(?:'([^']+)'|null)/g)) {
+            // An unbuilt branch names no questioner type and starts nothing.
+            if (call[2] === undefined) continue;
+
+            const quiz = byQuestionerType.get(call[2]);
+            if (!quiz) {
+                throw new Error(
+                    `${track[1]}/${call[1]} names questioner type ${call[2]}, which no quiz definition declares`,
+                );
+            }
+
+            branches.push({ trackId: track[1]!, branchId: call[1]!, quiz });
+        }
+    }
+
+    if (branches.length === 0) throw new Error('role-track.ts declares no built branch');
+
+    return branches;
+}
+
+export const trackBranches: TrackBranch[] = loadTrackBranches();
+
+/** The branch that starts this quiz, by quiz id. */
+export const branchFor = (quizId: string): TrackBranch => {
+    const found = trackBranches.find(branch => branch.quiz.id === quizId);
+    if (!found) throw new Error(`${quizId} is unplaced: no branch starts it`);
+
+    return found;
+};
+
+/**
+ * A track's role test is the quiz that shares the track's id. One sitting that
+ * crosses the whole role, and the one reachable quiz that is not a branch.
+ */
+export const roleTestQuizzes: Quiz[] = [...new Set(trackBranches.map(branch => branch.trackId))]
+    .map(trackId => allQuizzes.find(quiz => quiz.id === trackId))
+    .filter((quiz): quiz is Quiz => quiz !== undefined);
+
+/** Every quiz a player can start: named by a branch, or used as a role test. */
+export const reachableQuizzes: Quiz[] = [
+    ...new Set([...trackBranches.map(branch => branch.quiz), ...roleTestQuizzes]),
+];
 
 /**
  * Matches any quiz's completion sentence, so a test can assert the whole set on

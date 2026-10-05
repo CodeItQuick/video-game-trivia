@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openTrack } from './support/candidate';
 
 /**
  * Contrast is measured on rendered pixels, not on declared tokens: the cascade
@@ -19,17 +20,17 @@ const ratio = (fg: string, bg: string) => {
 };
 
 test('secondary text clears 4.5:1 on the page background', async ({ page }) => {
-    await page.goto('/');
+    await openTrack(page);
 
     const pairs = await page.evaluate(() => {
         const bg = getComputedStyle(document.body).backgroundColor;
         const pick = (sel: string) => {
-            const el = [...document.querySelectorAll(sel)].find(e => !e.classList.contains('chip--new'));
+            const el = document.querySelector(sel);
             return el ? getComputedStyle(el).color : null;
         };
-        return { bg, chip: pick('.chip'), subtitle: pick('.lobby-subtitle') };
+        return { bg, measures: pick('.branch__measures'), subtitle: pick('.track-subtitle') };
     });
 
-    expect(ratio(pairs.chip!, pairs.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(pairs.measures!, pairs.bg)).toBeGreaterThanOrEqual(4.5);
     expect(ratio(pairs.subtitle!, pairs.bg)).toBeGreaterThanOrEqual(4.5);
 });

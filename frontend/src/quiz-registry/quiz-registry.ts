@@ -54,6 +54,19 @@ export interface QuizDefinition {
   statisticsComponent: Component;
 }
 
+/**
+ * Every quiz, reachable or not.
+ *
+ * It is not a list of what a player can start. Four views look a definition up
+ * here by `questionerType`, and a miss falls through to the developer views
+ * and renders the wrong quiz's results. So a quiz stays registered whether a
+ * branch names it or not, and `resolves-its-own-views.test.ts` holds that.
+ *
+ * What a player can start is a fact about the role tracks: a quiz is reachable
+ * when a branch names it, or when a track names it as its role test. QUIZ-299
+ * deleted the filtered list this file used to export, because it answered a
+ * question only the lobby asked.
+ */
 export const quizRegistry: QuizDefinition[] = [
   developerQuizDefinition,
   mbtiQuizDefinition,
@@ -77,55 +90,3 @@ export const quizRegistry: QuizDefinition[] = [
   backendDeveloperQuizDefinition,
 ];
 
-/**
- * Quizzes a player must not be able to start. QUIZ-108: the MBTI quiz awards
- * MMR for agreeing with its statements and names a correct answer on a survey
- * that has none. The other two Likert surveys score the same way, so every
- * personality assessment is out of reach until that scoring is fixed. Empty
- * this list to put them back.
- *
- * The registry above keeps every quiz, hidden ones included, because four views
- * look a definition up in it by questionerType and a miss falls through to the
- * developer views. Only the lobby reads the filtered list.
- */
-export const HIDDEN_QUIZ_IDS: readonly string[] = [
-  'mbti',
-  'work-style',
-  'leadership',
-  // QUIZ-132. The role test is not a topic. It is reached from the Backend
-  // Developer track, where it says something the lobby cannot: how the thirteen
-  // branches add up.
-  'backend-developer',
-];
-
-/**
- * How long a bank counts as new. QUIZ-085: shipping a bank is the one return
- * mechanic that costs no extra work, and it only works if a returning player
- * can see that something is new.
- */
-export const RECENTLY_RELEASED_DAYS = 30;
-
-/**
- * True when this bank shipped inside the window, and after the player's last
- * visit when there was one.
- *
- * A first visit marks only what is genuinely recent. Marking everything a
- * stranger has never seen would mark the whole lobby, which says nothing.
- */
-export function isNewlyReleased(
-  quiz: QuizDefinition,
-  now: Date = new Date(),
-  lastVisit: Date | null = null,
-): boolean {
-  const released = new Date(`${quiz.releasedOn}T00:00:00Z`);
-  if (Number.isNaN(released.getTime())) return false;
-
-  const days = (now.getTime() - released.getTime()) / 86_400_000;
-  if (days < 0 || days > RECENTLY_RELEASED_DAYS) return false;
-
-  return lastVisit === null || released > lastVisit;
-}
-
-/** The quizzes the lobby offers. */
-export const playableQuizzes: QuizDefinition[] =
-  quizRegistry.filter(quiz => !HIDDEN_QUIZ_IDS.includes(quiz.id));

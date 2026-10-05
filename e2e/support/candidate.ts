@@ -10,21 +10,34 @@ import type { Quiz } from './quiz-catalog';
  * wait rather than a claim about behaviour.
  */
 
-/** Escapes a quiz label so it can sit inside an accessible-name RegExp. */
-export function escapeForRegExp(text: string): string {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/**
+ * The track, from a cold start. QUIZ-297.
+ *
+ * The one place that knows how the app is entered. Since QUIZ-298 the track
+ * is the page `/` renders, so entering it is the `goto` and nothing else.
+ */
+export async function openTrack(page: Page) {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 }
 
 /**
- * Lobby to the first question. QUIZ-144 removed the name screen that used to
- * sit between them, so this is one click.
+ * The track to the first question. QUIZ-144 removed the name screen that used
+ * to sit between them, so this is one click.
  *
- * The lobby CTA reads "Start assessment" with the quiz label in an `sr-only`
- * span, so the accessible name carries both and a label match is enough.
+ * By branch id rather than by quiz id: the branch `clean-code` starts the quiz
+ * `clean-code-book`, and `#start-branch-<id>` names the branch. `branchFor` in
+ * `quiz-catalog.ts` maps one to the other.
+ *
+ * Every branch starts from a cold track. `dependsOn` renders an "After X"
+ * hint and gates nothing, which `CONTEXT.md` holds as an invariant.
  */
-export async function startQuiz(page: Page, label: string) {
-    await page.goto('/');
-    await page.getByRole('button', { name: new RegExp(escapeForRegExp(label)) }).click();
+export async function startBranch(page: Page, branchId: string) {
+    await openTrack(page);
+
+    const start = page.locator(`#start-branch-${branchId}`);
+    await expect(start).toBeVisible();
+    await start.click();
 }
 
 /**
@@ -43,9 +56,20 @@ const gameOverBanner = (page: Page) => page.getByText('Assessment complete');
 /**
  * The question on the table. QUIZ-144 made this the signal that a sitting has
  * started: the name field used to stand in for it, and there is no longer one.
- * The lobby's quiz titles are level 2, so level 3 is the question alone.
+ * The track's branch labels are level 2, so level 3 is the question alone.
  */
 export const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
+
+/**
+ * How far into the sitting the quiz is, as "Question 3 of 10".
+ *
+ * This is what says the quiz moved on, not the question text. Four DSA
+ * questions read "Which structure fits?", so a sitting that drew two of them
+ * in a row left the text unchanged while the quiz had in fact advanced, and
+ * the wait below timed out on a working app. The counter is monotonic, so it
+ * cannot collide. Every quiz renders it.
+ */
+const positionInSitting = (page: Page) => page.getByText(/Question \d+ of \d+/).first();
 
 /**
  * Answers one question and waits for the quiz to move on.
@@ -60,15 +84,17 @@ async function answerOne(page: Page) {
     const option = firstOption(page);
     await expect(option).toBeVisible();
 
-    const previousQuestion = await questionHeading(page).textContent();
+    const previousPosition = await positionInSitting(page).textContent();
     await option.click();
-    await waitForNextQuestion(page, previousQuestion);
+    await waitForNextQuestion(page, previousPosition);
 }
 
-async function waitForNextQuestion(page: Page, previousQuestion: string | null) {
+async function waitForNextQuestion(page: Page, previousPosition: string | null) {
     await expect(async () => {
         const over = await gameOverBanner(page).isVisible();
-        expect(over || (await questionHeading(page).textContent()) !== previousQuestion).toBe(true);
+        if (over) return;
+
+        expect(await positionInSitting(page).textContent()).not.toBe(previousPosition);
     }).toPass({ timeout: 15_000 });
 }
 

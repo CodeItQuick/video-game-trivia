@@ -1,5 +1,4 @@
 const STORAGE_KEY = 'quiz.playerId';
-const LAST_VISIT_KEY = 'quiz.lastVisit';
 
 /**
  * The id this browser is known by. QUIZ-074: it is what lets a second sitting
@@ -22,30 +21,5 @@ export function playerId(): string {
     return created;
   } catch {
     return crypto.randomUUID();
-  }
-}
-
-/**
- * When this browser last opened the lobby, or null on a first visit. QUIZ-085
- * reads it to mark only the banks that shipped since then.
- *
- * Storage that throws answers null, which reads as a first visit: the lobby
- * then marks whatever is recent, and never the whole list.
- */
-export function lastVisit(): Date | null {
-  try {
-    const stored = localStorage.getItem(LAST_VISIT_KEY);
-    return stored ? new Date(stored) : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Records this visit. A browser that refuses to remember stays a first visit. */
-export function recordVisit(when: Date = new Date()): void {
-  try {
-    localStorage.setItem(LAST_VISIT_KEY, when.toISOString());
-  } catch {
-    // Nothing to do: the lobby works without it.
   }
 }

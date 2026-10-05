@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
-import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz, playToGameOver, firstOption } from './support/candidate';
+import { trackBranches } from './support/quiz-catalog';
+import { startBranch, playToGameOver, firstOption } from './support/candidate';
 
 /**
  * The two pieces of motion that carry a job: a crossfade that says the question
  * changed, and a press that says the click landed.
  */
 
-const quiz = playableQuizzes.find(q => q.answerStyle === 'multiple-choice')!;
+const { branchId, quiz } = trackBranches.find(b => b.quiz.answerStyle === 'multiple-choice')!;
 
 test('the question block crossfades on change, and the leaving one is not clickable', async ({ page }) => {
-    await startQuiz(page, quiz.label);
+    await startBranch(page, branchId);
     const first = await page.getByRole('heading', { level: 3 }).textContent();
 
     await firstOption(page).click();
@@ -29,7 +29,7 @@ test('the question block crossfades on change, and the leaving one is not clicka
 });
 
 test('the enter and leave durations stay inside the budget', async ({ page }) => {
-    await startQuiz(page, quiz.label);
+    await startBranch(page, branchId);
 
     // Read the authored rules. The styles are Vue-scoped, so a synthetic
     // element carries no data-v attribute and matches nothing.
@@ -50,7 +50,7 @@ test('the enter and leave durations stay inside the budget', async ({ page }) =>
 });
 
 test('the answer options scale on press, and not under reduced motion', async ({ page }) => {
-    await startQuiz(page, quiz.label);
+    await startBranch(page, branchId);
     const option = firstOption(page);
     const rule = await option.evaluate(el => {
         const props = getComputedStyle(el).transitionProperty;
@@ -67,7 +67,7 @@ test('the answer options scale on press, and not under reduced motion', async ({
 });
 
 test('the results screen enters in three staged chunks', async ({ page }) => {
-    await startQuiz(page, quiz.label);
+    await startBranch(page, branchId);
     await playToGameOver(page, quiz);
 
     const steps = await page.evaluate(() =>
@@ -84,7 +84,7 @@ test('the results screen enters in three staged chunks', async ({ page }) => {
     // Opt-in, so reduced motion gets no animation rather than a delayed snap.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
-    await startQuiz(page, quiz.label);
+    await startBranch(page, branchId);
     await playToGameOver(page, quiz);
     const reduced = await page.evaluate(() =>
         getComputedStyle(document.querySelector('.enter-step')!).animationName);
