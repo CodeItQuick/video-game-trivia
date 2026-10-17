@@ -18,7 +18,7 @@ const track = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test', b
 
 describe('trackProblems', () => {
     it('reports nothing for a track whose branches all name a registered questioner', () => {
-        expect(trackProblems(track([branch('one'), branch('two', 'dsa', ['one'])]))).toEqual([]);
+        expect(trackProblems(track([branch('one'), branch('two', 'concurrency', ['one'])]))).toEqual([]);
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
@@ -42,9 +42,9 @@ describe('trackProblems', () => {
     });
 
     it('reports a branch that depends on itself', () => {
-        const problems = trackProblems(track([branch('dsa', 'dsa', ['dsa'])]));
+        const problems = trackProblems(track([branch('concurrency', 'concurrency', ['concurrency'])]));
 
-        expect(problems).toContain('dsa depends on itself');
+        expect(problems).toContain('concurrency depends on itself');
     });
 });
 
@@ -53,9 +53,9 @@ describe('backendDeveloperTrack', () => {
         expect(trackProblems(backendDeveloperTrack)).toEqual([]);
     });
 
-    it('holds thirteen branches, all of them built as of QUIZ-127', () => {
-        expect(backendDeveloperTrack.branches).toHaveLength(13);
-        expect(backendDeveloperTrack.branches.filter(isBuilt)).toHaveLength(13);
+    it('holds eleven branches, all of them built, since QUIZ-303', () => {
+        expect(backendDeveloperTrack.branches).toHaveLength(11);
+        expect(backendDeveloperTrack.branches.filter(isBuilt)).toHaveLength(11);
     });
 
     it('gives every branch a distinct id', () => {

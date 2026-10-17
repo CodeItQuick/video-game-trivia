@@ -11,7 +11,7 @@ description: Use when adding a new quiz to this app end to end, when a quiz star
 files. Checked against the diffs, that list is short on every axis. The commit
 that added the work-style quiz (`dfefe54`) touched a fourth source file the doc
 never names (`work-style-factors.ts`), edited
-`frontend/test/features/lobby/GameLobby.test.ts` (deleted by QUIZ-299), and
+`frontend/test/features/lobby/GameLobby.test.ts` (deleted by QUIZ-299), and
 regenerated
 `server/public/assets/`. The other five quiz commits each edited
 `frontend/test/features/game-over/Statistics.test.ts`, which appears in no
@@ -160,7 +160,7 @@ tells you which half is missing before you write anything.
 ### 2. Build the domain half
 
 The bank, the questioner, the factory branch, the factory test. Copy
-`domain/src/questioners/dsa-questioner.ts` for a tiered quiz, `domain/src/questioners/work-style-questioner.ts`
+`domain/src/questioners/agile-questioner.ts` for a tiered quiz, `domain/src/questioners/work-style-questioner.ts`
 for a Likert one. Question *content* is not this skill's job — hand the bank to
 `sharpening-quiz-questions` before or after, not during.
 

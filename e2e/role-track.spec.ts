@@ -6,17 +6,17 @@ import { openTrack, startBranch, playToGameOver } from './support/candidate';
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
  * a branch from it and land back on it, with the branch they climbed rated.
  *
- * The branch under test is DSA, which is a built branch of the Backend
+ * The branch under test is Concurrency, which is a built branch of the Backend
  * Developer track and is not the first row, so reaching it also proves the
  * rows rendered.
  */
-const dsa = branchFor('dsa').quiz;
+const concurrency = branchFor('concurrency').quiz;
 
 test('the track draws every branch of the role, each startable', async ({ page }) => {
     await openTrack(page);
 
     // QUIZ-124 to QUIZ-127 filled the last four branches, so none is unbuilt.
-    await expect(page.locator('.branch')).toHaveCount(13);
+    await expect(page.locator('.branch')).toHaveCount(11);
     await expect(page.locator('.branch--unbuilt')).toHaveCount(0);
     await expect(page.locator('#branch-databases')).not.toContainText('No bank yet');
     await expect(page.locator('#start-branch-databases')).toHaveCount(1);
@@ -25,17 +25,17 @@ test('the track draws every branch of the role, each startable', async ({ page }
 test('a branch is startable from the track and returns to it, rated', async ({ page }) => {
     await openTrack(page);
 
-    await expect(page.locator('#branch-dsa')).toContainText('Not started');
-    await page.locator('#start-branch-dsa').click();
+    await expect(page.locator('#branch-concurrency')).toContainText('Not started');
+    await page.locator('#start-branch-concurrency').click();
 
-    await playToGameOver(page, dsa);
+    await playToGameOver(page, concurrency);
 
     await page.getByRole('button', { name: 'Start another assessment' }).click();
 
     // Back on the track rather than on the lobby, and the branch just sat now
     // carries the rung the sitting reached.
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
-    await expect(page.locator('#branch-dsa')).not.toContainText('Not started');
+    await expect(page.locator('#branch-concurrency')).not.toContainText('Not started');
 });
 
 test('a track link opens the track directly', async ({ page }) => {

@@ -1503,6 +1503,43 @@ the bank drew two questions with the same wording.
 
 ---
 
+### QUIZ-304 · The landmark e2e test reads the page before it renders
+**Type:** Bugfix | **Priority:** P3
+**Discovered by:** QUIZ-302 on 2026-10-17. The test failed on the commit before
+that change too.
+
+`e2e/accessibility.spec.ts`, `landmark, skip link and nav semantics`, probes the
+DOM right after `page.goto('/')` and waits for nothing. It finds no `<main>` and
+no nav button:
+
+```
+-   "mains": 1,
+-   "navIsButton": "BUTTON",
++   "mains": 0,
++   "navIsButton": undefined,
+```
+
+Two causes are possible, and the fix differs. If the track has not rendered yet,
+the probe must wait for the `Backend Developer` heading, as `openTrack` does. If
+QUIZ-298 removed the only nav button, the expectation is stale. Find out which
+before changing either side.
+
+**It is intermittent.** It failed twice during QUIZ-302 and passed in the
+full run during QUIZ-303, with no change to the page between. That points at
+the first cause, a probe that does not wait.
+
+**What it costs.** The suite never runs green, so a real accessibility
+regression reads the same as this one.
+
+**Value alone:** the Playwright suite passes with no known failure.
+
+**Acceptance Criteria:**
+- The cause is named in the ticket
+- The test waits for the track, or asserts what the page now renders
+- The Playwright suite passes
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -6282,6 +6319,155 @@ honest outcome of this ticket was a record, not a branch.
   with the condition that would place it
 - `validate-quiz.mjs` names an unplaced quiz, so the next one is not silent
 - `CONTEXT.md` defines the term and does not list the instances
+
+---
+
+### QUIZ-302 · Delete the Clean Code bank
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a product decision on 2026-10-17
+
+The book's content is not wanted in the app. The Code Quality bank already
+covers the subject on the Backend Developer track, with 400 questions keyed to
+the `code_quality.md` ledger, so the track loses no subject.
+
+Delete these, with every import of them:
+
+- `domain/src/clean_code_questions/`, the four tiers of ten
+- `domain/src/questioners/clean-code-book-questioner.ts` and its entry in
+  `questioner-factory.ts`
+- the `clean-code` branch in `domain/src/role-track.ts`
+- `frontend/src/quizzes/clean-code-book/` and its entry in `quiz-registry.ts`
+- the `clean-code-book` cases in `domain/tests/questioner-factory.test.ts`, and
+  the member of the union in `frontend/test/features/game-over/Statistics.test.ts`
+
+`code-quality` depends on `clean-code` today. Point it at `fundamentals`, or
+`trackProblems` reports a branch that does not exist. The comment in
+`e2e/support/candidate.ts` uses `clean-code` as its worked example of a branch
+id that differs from its quiz id. Give it another example or delete the
+sentence.
+
+Keep `domain/src/code_quality_questions/clean_coder.ts`. It is the medium tier
+of Code Quality, not book content, and the ledger cites it 103 times. Keep the
+Clean Code rows in `docs/research/practice/code_quality.md`, which grade the
+book's claims as research.
+
+**Accepted consequences.** Rows keyed `clean-code-book` in Postgres stay and
+nothing reads them. A stored result or a URL that names `clean-code-book` falls
+back to the developer quiz, through `quizRegistry[0]` in the frontend and the
+factory's fallback in the domain. QUIZ-083 and QUIZ-105 keep their history.
+QUIZ-083 chose this book to open a licensing conversation in E12, and that
+argument now has no book bank behind it.
+
+**Value alone:** the app no longer teaches the book, and the track drops a
+branch that duplicated Code Quality.
+
+**Shipped:** 2026-10-17. `domain/src/clean_code_questions/`, the questioner,
+`frontend/src/quizzes/clean-code-book/` and the `clean-code` branch are gone,
+with their stale output in `server/src/domain/dist/`, which the build does not
+delete. `code-quality` depends on `fundamentals`. `clean_coder.ts` is untouched.
+
+The track holds twelve branches, so five count assertions moved from 13 to 12:
+two in `domain/tests/`, three in `server/tests/` and one in
+`e2e/role-track.spec.ts`. The e2e comment in `candidate.ts` now uses
+`fundamentals`, which starts `developer`.
+
+`validate-quiz.mjs` reports 10 of 19 complete, against 11 of 20 before. The
+nine that fail failed before this change too. Domain 411 tests, frontend 730,
+server 319, all pass. The domain linter reports the same 4 errors as before.
+Playwright passes 33 and skips 1. One more test fails before and after this
+change and is filed as QUIZ-304.
+
+**Acceptance Criteria:**
+- The paths above are deleted, and nothing imports them
+- `clean_coder.ts` is untouched
+- `code-quality` depends on `fundamentals`, and `trackProblems` is empty
+- `validate-quiz.mjs` passes with one quiz fewer
+- `server/src/dist` is rebuilt from `domain/`, not edited
+- Tests, build and linter pass in `domain/` and `frontend/`, and the Playwright
+  suite passes
+
+---
+
+### QUIZ-303 · Delete the Data Structures & Algorithms bank
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a product decision on 2026-10-17
+
+The Backend Developer track tests the work of an API developer, and that work
+uses data structures and algorithms too rarely to earn a branch. The bank
+holds 40 questions, ten a tier, and no other branch needs its subject.
+
+Delete these, with every import of them:
+
+- `domain/src/dsa_questions/`, the four tiers of ten
+- `domain/src/questioners/dsa-questioner.ts` and its entry in
+  `questioner-factory.ts`
+- the `dsa` branch in `domain/src/role-track.ts`
+- `frontend/src/quizzes/dsa/` and its entry in `quiz-registry.ts`
+- the `dsa` cases in `domain/tests/questioner-factory.test.ts`, and the member
+  of the union in `frontend/test/features/game-over/Statistics.test.ts`
+
+`concurrency` depends on `dsa` today. Point it at `fundamentals`, or
+`trackProblems` reports a branch that does not exist.
+
+**DSA is the suite's example tiered quiz, which makes this larger than
+QUIZ-302.** `e2e/journeys.spec.ts` and `e2e/role-track.spec.ts` drive the track
+through `branchFor('dsa')`. `frontend/test/support/quiz-game-over.ts`,
+`quiz-statistics.ts`, `ranked-game-over.test.ts`, `tiered-statistics.test.ts`
+and `RoleTrack.test.ts` list it or look it up in the registry. In `server/tests/`,
+`returning-player.test.js` and `track-rating.test.js` sit it through the real
+factory. Move each test that resolves `dsa` through the factory, the registry
+or the track to another tiered quiz. A test that uses `dsa` only as an opaque
+key, as `branch-progress.test.js` does, may keep it.
+
+**The ledger stays as research, and the citations change.**
+`docs/research/practice/dsa.md` keeps its graded claims. `scripts/generate-citations.mjs`
+lists `dsa` in `ENABLED_AREAS`, and its rows name questions in the deleted
+files. Remove the area or clear those references, then regenerate
+`domain/src/generated/practice-citations.ts`. Citations are keyed by stem, so a
+stem that another bank shares with DSA (QUIZ-247) loses its DSA evidence. Say
+in the `Shipped:` note how many did.
+
+**Accepted consequences.** Rows keyed `dsa` in Postgres stay and nothing reads
+them. A stored result or a URL that names `dsa` falls back to the developer
+quiz, through `quizRegistry[0]` in the frontend and the factory's fallback in
+the domain. QUIZ-014, QUIZ-022, QUIZ-066, QUIZ-071 and QUIZ-093 keep their
+history.
+
+**Value alone:** the track tests only subjects an API developer uses.
+
+**Shipped:** 2026-10-17. `domain/src/dsa_questions/`, the questioner,
+`frontend/src/quizzes/dsa/` and the `dsa` branch are gone, with their stale
+output in `server/src/domain/dist/`. `concurrency` depends on `fundamentals`.
+
+`dsa` is out of `ENABLED_AREAS`, and the 18 references in
+`docs/research/practice/dsa.md` are cleared, or `validate-citation-wiring.mjs`
+fails. The ledger keeps every claim and says why its Questions column is
+empty. The regenerated file cites 3137 questions, against 3152 before. Of the 15
+stems that carried a DSA citation, **0** exist in another bank, so no other
+bank lost evidence.
+
+Concurrency replaced DSA as the example tiered quiz. It also tops out at 400
+MMR with 40 questions, so no expected value moved except the branch counts
+(12 to 11) and the catalog sizes in `ranked-game-over.test.ts` (eleven to ten)
+and `tiered-statistics.test.ts` (nine to eight). `journeys.spec.ts` now
+matches Concurrency's rank names. The `adding-a-quiz` skill and
+`frontend/src/quizzes/CLAUDE.md` pointed at DSA as the template and now point
+at Agile. `branch-progress.test.js` keeps `dsa` as an opaque key.
+
+`validate-quiz.mjs` reports 9 of 18 complete, and the same nine fail as before
+QUIZ-302. Domain 409 tests, frontend 694, server 319, all pass. The domain
+linter reports the same 4 errors. Playwright passes 33 and skips 1.
+
+**Acceptance Criteria:**
+- The paths above are deleted, and nothing imports them
+- `concurrency` depends on `fundamentals`, and `trackProblems` is empty
+- No test resolves `dsa` through the factory, the registry or the track
+- `practice-citations.ts` is regenerated, not edited, and
+  `docs/research/practice/dsa.md` keeps its claims
+- `validate-quiz.mjs` passes with one quiz fewer
+- `server/src/dist` is rebuilt from `domain/`, not edited
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`, and the
+  Playwright suite passes
 
 ---
 
@@ -15409,3 +15595,6 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
+| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | Yes       |
+| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | Yes       |
+| QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt | P3 | No        |

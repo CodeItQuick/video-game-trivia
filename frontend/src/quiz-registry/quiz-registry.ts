@@ -5,10 +5,8 @@ import { systemDesignQuizDefinition } from '../quizzes/system-design/system-desi
 import { devopsQuizDefinition } from '../quizzes/devops/devops-quiz.definition';
 import { agileQuizDefinition } from '../quizzes/agile/agile-quiz.definition';
 import { securityQuizDefinition } from '../quizzes/security/security-quiz.definition';
-import { dsaQuizDefinition } from '../quizzes/dsa/dsa-quiz.definition';
 import { frontendQuizDefinition } from '../quizzes/frontend-specialisation/frontend-quiz.definition';
 import { codeQualityQuizDefinition } from '../quizzes/code-quality/code-quality-quiz.definition';
-import { cleanCodeBookQuizDefinition } from '../quizzes/clean-code-book/clean-code-book-quiz.definition';
 import { softwareTestingQuizDefinition } from '../quizzes/software-testing/software-testing-quiz.definition';
 import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
 import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
@@ -74,10 +72,8 @@ export const quizRegistry: QuizDefinition[] = [
   devopsQuizDefinition,
   agileQuizDefinition,
   securityQuizDefinition,
-  dsaQuizDefinition,
   frontendQuizDefinition,
   codeQualityQuizDefinition,
-  cleanCodeBookQuizDefinition,
   softwareTestingQuizDefinition,
   workStyleQuizDefinition,
   leadershipQuizDefinition,

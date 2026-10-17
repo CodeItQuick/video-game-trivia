@@ -25,8 +25,8 @@ export async function openTrack(page: Page) {
  * The track to the first question. QUIZ-144 removed the name screen that used
  * to sit between them, so this is one click.
  *
- * By branch id rather than by quiz id: the branch `clean-code` starts the quiz
- * `clean-code-book`, and `#start-branch-<id>` names the branch. `branchFor` in
+ * By branch id rather than by quiz id: the branch `fundamentals` starts the quiz
+ * `developer`, and `#start-branch-<id>` names the branch. `branchFor` in
  * `quiz-catalog.ts` maps one to the other.
  *
  * Every branch starts from a cold track. `dependsOn` renders an "After X"
@@ -63,8 +63,8 @@ export const questionHeading = (page: Page) => page.getByRole('heading', { level
 /**
  * How far into the sitting the quiz is, as "Question 3 of 10".
  *
- * This is what says the quiz moved on, not the question text. Four DSA
- * questions read "Which structure fits?", so a sitting that drew two of them
+ * This is what says the quiz moved on, not the question text. Four questions
+ * in the deleted DSA bank read "Which structure fits?", so a sitting that drew two of them
  * in a row left the text unchanged while the quiz had in fact advanced, and
  * the wait below timed out on a working app. The counter is monotonic, so it
  * cannot collide. Every quiz renders it.

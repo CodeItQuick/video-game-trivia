@@ -38,9 +38,9 @@ const TRACK = {
   rating: { score: 25, complete: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 1500)),
+    branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals'], rating(3, 'Senior', 1500)),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
-    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED),
+    branch('system-design', 'System Design', 'system-design', ['concurrency', 'databases'], UNPLAYED),
   ],
 };
 
@@ -95,9 +95,9 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('After Fundamentals');
+    expect(wrapper.find('#branch-concurrency').text()).toContain('After Fundamentals');
     expect(wrapper.find('#branch-system-design').text())
-      .toContain('After Data Structures and Databases & SQL');
+      .toContain('After Concurrency and Databases & SQL');
   });
 
   it('says nothing about what a starting branch comes after', async () => {
@@ -121,7 +121,7 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('#branch-system-design').text())
-      .toContain('After Data Structures and Databases & SQL');
+      .toContain('After Concurrency and Databases & SQL');
   });
 
   it('puts a branch one row below the deepest thing it depends on', async () => {
@@ -132,7 +132,7 @@ describe('RoleTrack', () => {
 
     expect(rows).toEqual([
       ['branch-fundamentals'],
-      ['branch-dsa', 'branch-databases'],
+      ['branch-concurrency', 'branch-databases'],
       ['branch-system-design'],
     ]);
   });
@@ -141,8 +141,8 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Senior');
-    expect(wrapper.find('#branch-dsa .chip').classes()).toContain('chip--rated');
+    expect(wrapper.find('#branch-concurrency').text()).toContain('Senior');
+    expect(wrapper.find('#branch-concurrency .chip').classes()).toContain('chip--rated');
   });
 
   it('says a branch is not started rather than scoring it zero', async () => {
@@ -171,10 +171,10 @@ describe('RoleTrack', () => {
       }));
     const wrapper = await mountTrack();
 
-    await wrapper.find('#start-branch-dsa').trigger('click');
+    await wrapper.find('#start-branch-concurrency').trigger('click');
     await flushPromises();
 
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa', undefined]]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'concurrency', undefined]]);
   });
 
   // QUIZ-155. A spent bank comes round again. The sitting starts, and the
@@ -189,7 +189,7 @@ describe('RoleTrack', () => {
       }));
     const wrapper = await mountTrack();
 
-    await wrapper.find('#start-branch-dsa').trigger('click');
+    await wrapper.find('#start-branch-concurrency').trigger('click');
     await flushPromises();
 
     const [, , notice] = wrapper.emitted('gameCreated')![0] as [string, string, string];
@@ -208,7 +208,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#start-branch-dsa').text()).toBe('Climb this branch');
+    expect(wrapper.find('#start-branch-concurrency').text()).toBe('Climb this branch');
     expect(wrapper.find('#start-branch-fundamentals').text()).toBe('Start this branch');
   });
 
@@ -218,7 +218,7 @@ describe('RoleTrack', () => {
       .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ bankExhausted: true }) }));
     const wrapper = await mountTrack();
 
-    await wrapper.find('#start-branch-dsa').trigger('click');
+    await wrapper.find('#start-branch-concurrency').trigger('click');
     await flushPromises();
 
     expect(wrapper.text()).toContain('You have answered every question in this quiz.');
@@ -230,8 +230,8 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    const dsa = quizRegistry.find(quiz => quiz.questionerType === 'dsa')!;
-    expect(wrapper.find('#branch-dsa').text()).toContain(dsa.description);
+    const concurrency = quizRegistry.find(quiz => quiz.questionerType === 'concurrency')!;
+    expect(wrapper.find('#branch-concurrency').text()).toContain(concurrency.description);
   });
 
   it('says nothing about what an unbuilt branch measures', async () => {
@@ -254,30 +254,30 @@ describe('RoleTrack', () => {
   it('says a finished branch is complete, in words', async () => {
     mockFetchJson({
       ...TRACK,
-      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+      branches: [branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2400))],
     });
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Complete');
-    expect(wrapper.find('#branch-dsa').classes()).toContain('branch--complete');
+    expect(wrapper.find('#branch-concurrency').text()).toContain('Complete');
+    expect(wrapper.find('#branch-concurrency').classes()).toContain('branch--complete');
   });
 
   it('leaves an unfinished branch startable and unmarked', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).not.toContain('Complete');
-    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+    expect(wrapper.find('#branch-concurrency').text()).not.toContain('Complete');
+    expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
   });
 
   it('keeps a finished branch startable', async () => {
     mockFetchJson({
       ...TRACK,
-      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+      branches: [branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2400))],
     });
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+    expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
   });
 
   // QUIZ-151. The rung says how far along the branch the player is, against the
@@ -286,7 +286,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 1500 / 2400');
+    expect(wrapper.find('#branch-concurrency').text()).toContain('Senior · 1500 / 2400');
   });
 
   it('shows no progress figure on a branch the player has never started', async () => {
@@ -387,7 +387,7 @@ describe('RoleTrack – the 10-question role test', () => {
       branches: [
         branch('fundamentals', 'Fundamentals', 'developer'),
         branch(CONVERTED, 'Software Testing', CONVERTED, ['fundamentals']),
-        branch('dsa', 'Data Structures', 'dsa', ['fundamentals']),
+        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
         branch('databases', 'Databases & SQL', null, ['fundamentals']),
       ],
     };
@@ -419,8 +419,8 @@ describe('RoleTrack – the 10-question role test', () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find('#topics-toggle-branch-dsa').exists()).toBe(false);
-      expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+      expect(wrapper.find('#topics-toggle-branch-concurrency').exists()).toBe(false);
+      expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
     });
 
     it('narrows the branch sitting to the topics picked', async () => {

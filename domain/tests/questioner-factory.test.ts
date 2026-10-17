@@ -6,11 +6,9 @@ import { SystemDesignQuestioner } from '../src/questioners/system-design-questio
 import { DevOpsQuestioner } from '../src/questioners/devops-questioner.js';
 import { AgileQuestioner } from '../src/questioners/agile-questioner.js';
 import { SecurityQuestioner } from '../src/questioners/security-questioner.js';
-import { DSAQuestioner } from '../src/questioners/dsa-questioner.js';
 
 import { FrontendQuestioner } from '../src/questioners/frontend-questioner.js';
 import { CodeQualityQuestioner } from '../src/questioners/code-quality-questioner.js';
-import { CleanCodeBookQuestioner } from '../src/questioners/clean-code-book-questioner.js';
 import { SoftwareTestingQuestioner } from '../src/questioners/software-testing-questioner.js';
 import { WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
 import { LeadershipQuestioner } from '../src/questioners/leadership-questioner.js';
@@ -50,16 +48,6 @@ describe('QuestionerFactory', () => {
     it('creates a SystemDesignQuestioner for system-design type', () => {
         const q = QuestionerFactory.create('system-design');
         expect(q).toBeInstanceOf(SystemDesignQuestioner);
-    });
-
-    it('creates a DSAQuestioner for dsa type', () => {
-        const q = QuestionerFactory.create('dsa');
-        expect(q).toBeInstanceOf(DSAQuestioner);
-    });
-
-    it('dsa questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('dsa');
-        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('system-design questioner has totalQuestionsNeeded of 10', () => {
@@ -115,16 +103,6 @@ describe('QuestionerFactory', () => {
 
     it('code-quality questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('code-quality');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
-
-    it('creates a CleanCodeBookQuestioner for clean-code-book type', () => {
-        const q = QuestionerFactory.create('clean-code-book');
-        expect(q).toBeInstanceOf(CleanCodeBookQuestioner);
-    });
-
-    it('clean-code-book questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('clean-code-book');
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 

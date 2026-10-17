@@ -229,7 +229,7 @@ describe('the backend-developer sitting the factory builds', () => {
     it('draws from every branch of the track that has a bank', () => {
         const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
 
-        expect(questioner.branches()).toHaveLength(13);
+        expect(questioner.branches()).toHaveLength(11);
     });
 
     it('builds each branch from a real bank', () => {

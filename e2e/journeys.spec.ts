@@ -11,7 +11,7 @@ import { openTrack, startBranch, playToGameOver } from './support/candidate';
  */
 
 
-const tiered = branchFor('dsa');
+const tiered = branchFor('concurrency');
 // Every Likert survey is hidden while its scoring is wrong, and no branch
 // carries one, so this journey has nothing to play. It comes back with the
 // first one a track reaches.
@@ -29,7 +29,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
     // game-over screen is now the only place the candidate sees the number, so
     // it is the only place this can be asserted.
     await expect(page.getByText(/^\d{3,5}$/)).toBeVisible();
-    await expect(page.getByText(/Code Apprentice|Junior Developer|Software Engineer|Senior|Principal/)).toBeVisible();
+    await expect(page.getByText(/Single Threaded|Application Developer|Concurrent Developer|Systems Engineer|Race Condition Seer/)).toBeVisible();
 
     await page.getByRole('button', { name: 'View detailed statistics' }).click();
     await expect(page.getByRole('heading', { name: /Performance Statistics/ })).toBeVisible();
