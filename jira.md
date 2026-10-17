@@ -6285,6 +6285,56 @@ honest outcome of this ticket was a record, not a branch.
 
 ---
 
+### QUIZ-302 · Delete the Clean Code bank
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a product decision on 2026-10-17
+
+The book's content is not wanted in the app. The Code Quality bank already
+covers the subject on the Backend Developer track, with 400 questions keyed to
+the `code_quality.md` ledger, so the track loses no subject.
+
+Delete these, with every import of them:
+
+- `domain/src/clean_code_questions/`, the four tiers of ten
+- `domain/src/questioners/clean-code-book-questioner.ts` and its entry in
+  `questioner-factory.ts`
+- the `clean-code` branch in `domain/src/role-track.ts`
+- `frontend/src/quizzes/clean-code-book/` and its entry in `quiz-registry.ts`
+- the `clean-code-book` cases in `domain/tests/questioner-factory.test.ts`, and
+  the member of the union in `frontend/test/features/game-over/Statistics.test.ts`
+
+`code-quality` depends on `clean-code` today. Point it at `fundamentals`, or
+`trackProblems` reports a branch that does not exist. The comment in
+`e2e/support/candidate.ts` uses `clean-code` as its worked example of a branch
+id that differs from its quiz id. Give it another example or delete the
+sentence.
+
+Keep `domain/src/code_quality_questions/clean_coder.ts`. It is the medium tier
+of Code Quality, not book content, and the ledger cites it 103 times. Keep the
+Clean Code rows in `docs/research/practice/code_quality.md`, which grade the
+book's claims as research.
+
+**Accepted consequences.** Rows keyed `clean-code-book` in Postgres stay and
+nothing reads them. A stored result or a URL that names `clean-code-book` falls
+back to the developer quiz, through `quizRegistry[0]` in the frontend and the
+factory's fallback in the domain. QUIZ-083 and QUIZ-105 keep their history.
+QUIZ-083 chose this book to open a licensing conversation in E12, and that
+argument now has no book bank behind it.
+
+**Value alone:** the app no longer teaches the book, and the track drops a
+branch that duplicated Code Quality.
+
+**Acceptance Criteria:**
+- The paths above are deleted, and nothing imports them
+- `clean_coder.ts` is untouched
+- `code-quality` depends on `fundamentals`, and `trackProblems` is empty
+- `validate-quiz.mjs` passes with one quiz fewer
+- `server/src/dist` is rebuilt from `domain/`, not edited
+- Tests, build and linter pass in `domain/` and `frontend/`, and the Playwright
+  suite passes
+
+---
+
 ## E14 — Accounts
 
 A player is a GUID in `frontend/src/player-identity.ts` and nothing else. It
@@ -15409,3 +15459,4 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
+| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | No        |
