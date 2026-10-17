@@ -6335,6 +6335,66 @@ branch that duplicated Code Quality.
 
 ---
 
+### QUIZ-303 · Delete the Data Structures & Algorithms bank
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a product decision on 2026-10-17
+
+The Backend Developer track tests the work of an API developer, and that work
+uses data structures and algorithms too rarely to earn a branch. The bank
+holds 40 questions, ten a tier, and no other branch needs its subject.
+
+Delete these, with every import of them:
+
+- `domain/src/dsa_questions/`, the four tiers of ten
+- `domain/src/questioners/dsa-questioner.ts` and its entry in
+  `questioner-factory.ts`
+- the `dsa` branch in `domain/src/role-track.ts`
+- `frontend/src/quizzes/dsa/` and its entry in `quiz-registry.ts`
+- the `dsa` cases in `domain/tests/questioner-factory.test.ts`, and the member
+  of the union in `frontend/test/features/game-over/Statistics.test.ts`
+
+`concurrency` depends on `dsa` today. Point it at `fundamentals`, or
+`trackProblems` reports a branch that does not exist.
+
+**DSA is the suite's example tiered quiz, which makes this larger than
+QUIZ-302.** `e2e/journeys.spec.ts` and `e2e/role-track.spec.ts` drive the track
+through `branchFor('dsa')`. `frontend/test/support/quiz-game-over.ts`,
+`quiz-statistics.ts`, `ranked-game-over.test.ts`, `tiered-statistics.test.ts`
+and `RoleTrack.test.ts` list it or look it up in the registry. In `server/tests/`,
+`returning-player.test.js` and `track-rating.test.js` sit it through the real
+factory. Move each test that resolves `dsa` through the factory, the registry
+or the track to another tiered quiz. A test that uses `dsa` only as an opaque
+key, as `branch-progress.test.js` does, may keep it.
+
+**The ledger stays as research, and the citations change.**
+`docs/research/practice/dsa.md` keeps its graded claims. `scripts/generate-citations.mjs`
+lists `dsa` in `ENABLED_AREAS`, and its rows name questions in the deleted
+files. Remove the area or clear those references, then regenerate
+`domain/src/generated/practice-citations.ts`. Citations are keyed by stem, so a
+stem that another bank shares with DSA (QUIZ-247) loses its DSA evidence. Say
+in the `Shipped:` note how many did.
+
+**Accepted consequences.** Rows keyed `dsa` in Postgres stay and nothing reads
+them. A stored result or a URL that names `dsa` falls back to the developer
+quiz, through `quizRegistry[0]` in the frontend and the factory's fallback in
+the domain. QUIZ-014, QUIZ-022, QUIZ-066, QUIZ-071 and QUIZ-093 keep their
+history.
+
+**Value alone:** the track tests only subjects an API developer uses.
+
+**Acceptance Criteria:**
+- The paths above are deleted, and nothing imports them
+- `concurrency` depends on `fundamentals`, and `trackProblems` is empty
+- No test resolves `dsa` through the factory, the registry or the track
+- `practice-citations.ts` is regenerated, not edited, and
+  `docs/research/practice/dsa.md` keeps its claims
+- `validate-quiz.mjs` passes with one quiz fewer
+- `server/src/dist` is rebuilt from `domain/`, not edited
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`, and the
+  Playwright suite passes
+
+---
+
 ## E14 — Accounts
 
 A player is a GUID in `frontend/src/player-identity.ts` and nothing else. It
@@ -15460,3 +15520,4 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
 | QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | No        |
+| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | No        |
