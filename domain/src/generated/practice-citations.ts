@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, dsa, observability, databases
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases
 
 export type EvidenceGrade =
     | 'strong'
@@ -5676,25 +5676,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How much does being watched cost?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-14",
-            "claim": "Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load",
-            "grade": "moderate",
-            "boundary": "Randomised controlled trial, but 48 computer science students rather than practising engineers, on interview-style tasks. The direction is hard to dismiss; the magnitude should not be quoted as though it were measured on professionals",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 17,
-                    "title": "Does stress impact technical interview performance?",
-                    "url": "https://consensus.app/papers/details/e5d99377a82c56179aecb37892c5fb58/?utm_source=claude_desktop",
-                    "authors": "Mahnaz Behroozi et al.",
-                    "year": 2020
-                }
-            ]
-        }
-    ],
     "How much does the quote matter?": [
         {
             "area": "agile",
@@ -8846,25 +8827,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What actually predicted performance?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-16",
-            "claim": "Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse",
-            "grade": "moderate",
-            "boundary": "Exploratory study, 32 students, explicitly offered as a theory for later testing rather than as a result",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 19,
-                    "title": "A theory on individual characteristics of successful coding challenge solvers",
-                    "url": "https://consensus.app/papers/details/85708489ef075c5aa489d16b7637d577/?utm_source=claude_desktop",
-                    "authors": "Marvin Wyrich et al.",
-                    "year": 2019
-                }
-            ]
-        }
-    ],
     "What actually predicted the quality gains?": [
         {
             "area": "software_testing",
@@ -10172,25 +10134,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
                     "authors": "E. Sutoyo et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "What can an alternative library save?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-21",
-            "claim": "Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change",
-            "grade": "moderate",
-            "boundary": "One study mining 10,986 projects and benchmarking six libraries; Java specific and library versions date",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 24,
-                    "title": "Empirical Study of Usage and Performance of Java Collections",
-                    "url": "https://consensus.app/papers/details/9ba440d6d90e57e2945604ed57d59a89/?utm_source=claude_desktop",
-                    "authors": "D. Costa et al.",
-                    "year": 2017
                 }
             ]
         }
@@ -24477,77 +24420,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
-    "What do measurements usually favour?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-27",
-            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
-            "grade": "moderate",
-            "boundary": "Measured on 1998 hardware and again in cache-conscious STL work reporting 5x to 10x faster traversals; the direction is stable across decades, the multiplier is not a constant to quote",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "RIP Linked List",
-                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
-                    "authors": "B. Sonntag et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
-                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
-                    "authors": "John R. Black et al.",
-                    "year": 1998
-                },
-                {
-                    "n": 31,
-                    "title": "Lists revisited: Cache-conscious STL lists",
-                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
-                    "authors": "Leonor Frias et al.",
-                    "year": 2009
-                }
-            ]
-        },
-        {
-            "area": "dsa",
-            "claimId": "dsa-25",
-            "claim": "A linked list is the right structure when insertion and deletion are frequent",
-            "grade": "folklore",
-            "boundary": "The asymptotic advantage is real and the measured outcome usually is not: array-based lists run much faster than linked lists for sequential access, often by a factor of ten, and array-based alternatives generally win on both memory and execution speed. The reason is spatial locality, which the complexity analysis does not model. Cache-conscious list variants recover much of the gap, which shows the loss was layout, not linking",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "RIP Linked List",
-                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
-                    "authors": "B. Sonntag et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
-                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
-                    "authors": "John R. Black et al.",
-                    "year": 1998
-                },
-                {
-                    "n": 31,
-                    "title": "Lists revisited: Cache-conscious STL lists",
-                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
-                    "authors": "Leonor Frias et al.",
-                    "year": 2009
-                },
-                {
-                    "n": 32,
-                    "title": "Making Pointer-Based Data Structures Cache Conscious",
-                    "url": "https://consensus.app/papers/details/d57d3b9f4b12551fbb7bab5f15b07fed/?utm_source=claude_desktop",
-                    "authors": "Trishul M. Chilimbi et al.",
-                    "year": 2000
-                }
-            ]
-        }
-    ],
     "What do most actually do?": [
         {
             "area": "system_design",
@@ -26501,25 +26373,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ab18f249c2975b40a41a0adb0ccb5f38/",
                     "authors": "Sillito et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "What does a realistic sequence change?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-24",
-            "claim": "Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks",
-            "grade": "moderate",
-            "boundary": "One tool, Java collections; directly contradicts single-method benchmarking, which is why it is worth recording rather than folding into `-20`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 27,
-                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
-                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
-                    "authors": "N. Couderc et al.",
-                    "year": 2020
                 }
             ]
         }
@@ -31614,25 +31467,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
-    "What does that rating fail to predict?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-30",
-            "claim": "Self-rated experience does not correlate with actual performance on comprehension tasks, although confidence in a specific answer does track its correctness",
-            "grade": "moderate",
-            "boundary": "Aggregated across several student experiments, on model comprehension rather than algorithm tasks; it matters here because self-rated experience is what most tier placement rests on",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 34,
-                    "title": "Reliability of self-rated experience and confidence as predictors for student performance in software engineering",
-                    "url": "https://consensus.app/papers/details/7ee6fbc57b3f5921916c99a1ee46d96f/?utm_source=claude_desktop",
-                    "authors": "Marian Daun et al.",
-                    "year": 2021
-                }
-            ]
-        }
-    ],
     "What does that reading add?": [
         {
             "area": "system_design",
@@ -32486,84 +32320,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
                     "authors": "T. Gandomani et al.",
                     "year": 2019
-                }
-            ]
-        }
-    ],
-    "What does the B-tree win?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-27",
-            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
-            "grade": "moderate",
-            "boundary": "Measured on 1998 hardware and again in cache-conscious STL work reporting 5x to 10x faster traversals; the direction is stable across decades, the multiplier is not a constant to quote",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "RIP Linked List",
-                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
-                    "authors": "B. Sonntag et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
-                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
-                    "authors": "John R. Black et al.",
-                    "year": 1998
-                },
-                {
-                    "n": 31,
-                    "title": "Lists revisited: Cache-conscious STL lists",
-                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
-                    "authors": "Leonor Frias et al.",
-                    "year": 2009
-                }
-            ]
-        },
-        {
-            "area": "dsa",
-            "claimId": "dsa-28",
-            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
-            "grade": "folklore",
-            "boundary": "This is the practical inference, not the mathematics, and it is the inference the measurements contradict. Structures with the lowest big O are not always the best performing, rankings invert across architectures, and the benchmark harness alone can move reported results by 10x to 100x. **Nothing here disputes the asymptotics.** The claim being graded is that they answer the question a developer is actually asking",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 23,
-                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
-                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
-                    "authors": "J. Fieldsend",
-                    "year": 2020
-                },
-                {
-                    "n": 26,
-                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
-                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
-                    "authors": "Rosina F. Kharal et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 27,
-                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
-                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
-                    "authors": "N. Couderc et al.",
-                    "year": 2020
-                },
-                {
-                    "n": 29,
-                    "title": "RIP Linked List",
-                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
-                    "authors": "B. Sonntag et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
-                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
-                    "authors": "John R. Black et al.",
-                    "year": 1998
                 }
             ]
         }
@@ -36916,25 +36672,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/43c86744ae1651fdb7aea02d081c14e4/?utm_source=claude_desktop",
                     "authors": "Mateen Ali Anjum",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "What does the review report?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-07",
-            "claim": "Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence",
-            "grade": "strong",
-            "boundary": "A review of 224 papers finding absence of efficacy evidence. Read it precisely: it says the methods are untested, not that they fail",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 4,
-                    "title": "What Does Literature Tell Us About Recursion?",
-                    "url": "https://consensus.app/papers/details/f3e2e876b99e56e0853cdc84e6b37fa1/?utm_source=claude_desktop",
-                    "authors": "S. Mackay",
-                    "year": 2022
                 }
             ]
         }
@@ -50637,25 +50374,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What most likely differs?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-23",
-            "claim": "Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better",
-            "grade": "moderate",
-            "boundary": "Single study across three microbenchmarks; the size of the effect is the alarming part and rests on one design",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 26,
-                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
-                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
-                    "authors": "Rosina F. Kharal et al.",
-                    "year": 2022
-                }
-            ]
-        }
-    ],
     "What most likely ended it?": [
         {
             "area": "software_testing",
@@ -50690,25 +50408,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7ee19796f1f450d48f385ed7ccf6c7cd/",
                     "authors": "Yu et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "What most likely explains it?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-17",
-            "claim": "Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies",
-            "grade": "moderate",
-            "boundary": "70 evaluations across 9 companies, mock interviews",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 20,
-                    "title": "The Tech-Talk Balance: What Technical Interviewers Expect from Technical Candidates",
-                    "url": "https://consensus.app/papers/details/7372e4e4dad15d798434e48981393710/?utm_source=claude_desktop",
-                    "authors": "Denae Ford et al.",
-                    "year": 2017
                 }
             ]
         }
@@ -51999,25 +51698,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What predicts job performance best?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-29",
-            "claim": "General mental ability is the strongest single predictor of job performance for entry-level jobs, with mean validity around .53, and work sample tests are slightly higher at .54 for selection on current performance",
-            "grade": "strong",
-            "boundary": "Large meta-analysis, and the most cited work in this ledger by an order of magnitude. It is about jobs generally rather than software specifically, and the authors record adverse impact on minority groups as a finding, not a footnote",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 33,
-                    "title": "Validity and Utility of Alternative Predictors of Job Performance",
-                    "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
-                    "authors": "J. Hunter et al.",
-                    "year": 1984
-                }
-            ]
-        }
-    ],
     "What predicts satisfaction more?": [
         {
             "area": "agile",
@@ -53241,70 +52921,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/21c6286584e555db9230b96dfb981b0d/?utm_source=claude_desktop",
                     "authors": "Martin Kalenda et al.",
                     "year": 2018
-                }
-            ]
-        }
-    ],
-    "What settles it?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-20",
-            "claim": "The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture",
-            "grade": "moderate",
-            "boundary": "One study, and its domain is non-dominated set structures rather than general-purpose collections. The pattern it reports is corroborated by [30] and [26]",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 23,
-                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
-                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
-                    "authors": "J. Fieldsend",
-                    "year": 2020
-                }
-            ]
-        },
-        {
-            "area": "dsa",
-            "claimId": "dsa-28",
-            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
-            "grade": "folklore",
-            "boundary": "This is the practical inference, not the mathematics, and it is the inference the measurements contradict. Structures with the lowest big O are not always the best performing, rankings invert across architectures, and the benchmark harness alone can move reported results by 10x to 100x. **Nothing here disputes the asymptotics.** The claim being graded is that they answer the question a developer is actually asking",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 23,
-                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
-                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
-                    "authors": "J. Fieldsend",
-                    "year": 2020
-                },
-                {
-                    "n": 26,
-                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
-                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
-                    "authors": "Rosina F. Kharal et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 27,
-                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
-                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
-                    "authors": "N. Couderc et al.",
-                    "year": 2020
-                },
-                {
-                    "n": 29,
-                    "title": "RIP Linked List",
-                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
-                    "authors": "B. Sonntag et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
-                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
-                    "authors": "John R. Black et al.",
-                    "year": 1998
                 }
             ]
         }
@@ -60600,25 +60216,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Where does the difficulty concentrate?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-05",
-            "claim": "Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions",
-            "grade": "moderate",
-            "boundary": "A replication at larger scale across institution types, which is why this is not graded lower; still interview-based and qualitative",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Student misconceptions of dynamic programming: a replication study",
-                    "url": "https://consensus.app/papers/details/b180ef67dfc35385bdc8e9fd797176c7/?utm_source=claude_desktop",
-                    "authors": "Michael Shindler et al.",
-                    "year": 2022
-                }
-            ]
-        }
-    ],
     "Where does the difficulty move?": [
         {
             "area": "software_testing",
@@ -66026,25 +65623,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which part is most often wrong?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-04",
-            "claim": "Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all",
-            "grade": "moderate",
-            "boundary": "Single study from 2002; the difficulty is widely reported since, but this is the source that isolates it",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 6,
-                    "title": "The case of base cases: why are they so difficult to recognize? student difficulties with recursion",
-                    "url": "https://consensus.app/papers/details/f3cf958fce4f599496a0fce7c99b2c33/?utm_source=claude_desktop",
-                    "authors": "B. Haberman et al.",
-                    "year": 2002
-                }
-            ]
-        }
-    ],
     "Which part of it helps?": [
         {
             "area": "agile",
@@ -66981,25 +66559,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f0ac613cffa85d17a32838318bee2c85/?utm_source=claude_desktop",
                     "authors": "Judith F. Islam et al.",
                     "year": 2016
-                }
-            ]
-        }
-    ],
-    "Which shape do novices find hardest?": [
-        {
-            "area": "dsa",
-            "claimId": "dsa-09",
-            "claim": "Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them",
-            "grade": "moderate",
-            "boundary": "Eleven first-year students, think-aloud protocol",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 10,
-                    "title": "Mental Models of Recursion: A Secondary Analysis of Novice Learners' Steps and Errors in Java Exercises",
-                    "url": "https://consensus.app/papers/details/f4e880f54d445a179b7d994a8da1f08d/?utm_source=claude_desktop",
-                    "authors": "Natalie Kiesler",
-                    "year": 2022
                 }
             ]
         }

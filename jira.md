@@ -1524,6 +1524,10 @@ the probe must wait for the `Backend Developer` heading, as `openTrack` does. If
 QUIZ-298 removed the only nav button, the expectation is stale. Find out which
 before changing either side.
 
+**It is intermittent.** It failed twice during QUIZ-302 and passed in the
+full run during QUIZ-303, with no change to the page between. That points at
+the first cause, a probe that does not wait.
+
 **What it costs.** The suite never runs green, so a real accessibility
 regression reads the same as this one.
 
@@ -6385,7 +6389,7 @@ change and is filed as QUIZ-304.
 ---
 
 ### QUIZ-303 · Delete the Data Structures & Algorithms bank
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a product decision on 2026-10-17
 
 The Backend Developer track tests the work of an API developer, and that work
@@ -6430,6 +6434,29 @@ the domain. QUIZ-014, QUIZ-022, QUIZ-066, QUIZ-071 and QUIZ-093 keep their
 history.
 
 **Value alone:** the track tests only subjects an API developer uses.
+
+**Shipped:** 2026-10-17. `domain/src/dsa_questions/`, the questioner,
+`frontend/src/quizzes/dsa/` and the `dsa` branch are gone, with their stale
+output in `server/src/domain/dist/`. `concurrency` depends on `fundamentals`.
+
+`dsa` is out of `ENABLED_AREAS`, and the 18 references in
+`docs/research/practice/dsa.md` are cleared, or `validate-citation-wiring.mjs`
+fails. The ledger keeps every claim and says why its Questions column is
+empty. The regenerated file cites 3137 questions, against 3152 before. Of the 15
+stems that carried a DSA citation, **0** exist in another bank, so no other
+bank lost evidence.
+
+Concurrency replaced DSA as the example tiered quiz. It also tops out at 400
+MMR with 40 questions, so no expected value moved except the branch counts
+(12 to 11) and the catalog sizes in `ranked-game-over.test.ts` (eleven to ten)
+and `tiered-statistics.test.ts` (nine to eight). `journeys.spec.ts` now
+matches Concurrency's rank names. The `adding-a-quiz` skill and
+`frontend/src/quizzes/CLAUDE.md` pointed at DSA as the template and now point
+at Agile. `branch-progress.test.js` keeps `dsa` as an opaque key.
+
+`validate-quiz.mjs` reports 9 of 18 complete, and the same nine fail as before
+QUIZ-302. Domain 409 tests, frontend 694, server 319, all pass. The domain
+linter reports the same 4 errors. Playwright passes 33 and skips 1.
 
 **Acceptance Criteria:**
 - The paths above are deleted, and nothing imports them
@@ -15569,5 +15596,5 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
 | QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | Yes       |
-| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | No        |
+| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | Yes       |
 | QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt | P3 | No        |

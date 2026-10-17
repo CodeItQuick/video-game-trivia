@@ -111,13 +111,12 @@ for (const quiz of tieredStatistics) {
 }
 
 describe('the tiered statistics catalog', () => {
-  it('covers the nine quizzes that break a sitting down by difficulty', () => {
+  it('covers the eight quizzes that break a sitting down by difficulty', () => {
     expect(tieredStatistics.map(quiz => quiz.id)).toEqual([
       'agile',
       'code-quality',
       'developer',
       'devops',
-      'dsa',
       'frontend-specialisation',
       'security',
       'software-testing',

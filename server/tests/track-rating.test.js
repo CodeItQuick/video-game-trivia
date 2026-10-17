@@ -17,38 +17,38 @@ const tierWithoutADatabase = () =>
 describe('InMemoryPlayerTier.tiersFor', () => {
     it('reads every quiz the caller asks about in one answer', async () => {
         const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'hard');
+        await tiers.record('player-1', 'concurrency', 'hard');
         await tiers.record('player-1', 'security', 'easy');
 
-        expect(await tiers.tiersFor('player-1', ['dsa', 'security'])).toEqual({
-            dsa: 'hard', security: 'easy'
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'security'])).toEqual({
+            concurrency: 'hard', security: 'easy'
         });
     });
 
     it('answers null for a quiz the player has not sat, rather than leaving it out', async () => {
         const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'hard');
+        await tiers.record('player-1', 'concurrency', 'hard');
 
-        expect(await tiers.tiersFor('player-1', ['dsa', 'devops'])).toEqual({
-            dsa: 'hard', devops: null
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
+            concurrency: 'hard', devops: null
         });
     });
 
     it('keeps one player out of another player\'s ratings', async () => {
         const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'extreme');
+        await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-2', ['dsa'])).toEqual({ dsa: null });
+        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual({ concurrency: null });
     });
 });
 
 describe('PostgresPlayerTier.tiersFor', () => {
     it('answers null for every quiz when it cannot read, rather than a stale tier', async () => {
         const tiers = tierWithoutADatabase();
-        await tiers.record('player-1', 'dsa', 'extreme');
+        await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-1', ['dsa', 'devops'])).toEqual({
-            dsa: null, devops: null
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
+            concurrency: null, devops: null
         });
     });
 
@@ -81,43 +81,43 @@ describe('GET /api/track ratings', () => {
     it('rates a branch the player has never sat as not started', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        expect(find(branches, 'dsa').rating)
+        expect(find(branches, 'concurrency').rating)
             .toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
     // QUIZ-151. Neither an accuracy nor a tier reaches the card any more. The
     // rung is where progress falls between zero and the branch threshold.
     it('puts no correctness rate on a branch', async () => {
-        await sit('accurate-player', 'dsa');
+        await sit('accurate-player', 'concurrency');
 
         const branches = await branchesFor('?player_id=accurate-player');
 
-        expect(find(branches, 'dsa').rating.accuracy).toBeUndefined();
-        expect(find(branches, 'dsa').rating.tier).toBeUndefined();
+        expect(find(branches, 'concurrency').rating.accuracy).toBeUndefined();
+        expect(find(branches, 'concurrency').rating.tier).toBeUndefined();
     });
 
     it('rates a branch the player has opened, however the answer went', async () => {
-        await sit('returning-player', 'dsa');
+        await sit('returning-player', 'concurrency');
 
         const branches = await branchesFor('?player_id=returning-player');
 
         // A wrong first answer floors progress at zero, which is still the
         // bottom rung rather than "Not started": the player did try.
-        expect(find(branches, 'dsa').rating.label).toBe('Junior');
-        expect(find(branches, 'dsa').rating.level).toBe(1);
+        expect(find(branches, 'concurrency').rating.label).toBe('Junior');
+        expect(find(branches, 'concurrency').rating.level).toBe(1);
     });
 
     it('carries the threshold the branch is measured against', async () => {
-        await sit('returning-player', 'dsa');
+        await sit('returning-player', 'concurrency');
 
         const branches = await branchesFor('?player_id=returning-player');
 
         // Six top-tier questions of a 400-top bank.
-        expect(find(branches, 'dsa').rating.threshold).toBe(2400);
+        expect(find(branches, 'concurrency').rating.threshold).toBe(2400);
     });
 
     it('leaves the other branches of the track unrated by that sitting', async () => {
-        await sit('one-branch-only', 'dsa');
+        await sit('one-branch-only', 'concurrency');
 
         const branches = await branchesFor('?player_id=one-branch-only');
 
@@ -141,7 +141,7 @@ describe('GET /api/track ratings', () => {
         })).body);
 
         // All thirteen branches carry a bank as of QUIZ-127.
-        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 12 });
+        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 11 });
     });
 
     // QUIZ-152. The role score is summed progress over summed thresholds. The
@@ -149,7 +149,7 @@ describe('GET /api/track ratings', () => {
     // inputs are chosen rather than guessed; this checks the route hands the
     // roll-up a shape it can use.
     it('scores the role between zero and a hundred after a sitting', async () => {
-        await sit('climber', 'dsa');
+        await sit('climber', 'concurrency');
 
         const body = JSON.parse((await app.inject({
             method: 'GET', url: '/api/track?player_id=climber'
@@ -157,13 +157,13 @@ describe('GET /api/track ratings', () => {
 
         expect(body.rating.score).toBeGreaterThanOrEqual(0);
         expect(body.rating.score).toBeLessThanOrEqual(100);
-        expect(body.rating.rateable).toBe(12);
+        expect(body.rating.rateable).toBe(11);
     });
 
     // One sitting of one question cannot finish a branch: the threshold is six
     // top-tier questions' worth.
     it('finishes no branch on a single answer', async () => {
-        await sit('climber', 'dsa');
+        await sit('climber', 'concurrency');
 
         const body = JSON.parse((await app.inject({
             method: 'GET', url: '/api/track?player_id=climber'
@@ -190,7 +190,7 @@ describe('GET /api/track ratings', () => {
     });
 
     it('reports progress on the branch a sitting actually answered', async () => {
-        await sit('earner', 'dsa');
+        await sit('earner', 'concurrency');
 
         const branches = await branchesFor('?player_id=earner');
 
@@ -198,12 +198,12 @@ describe('GET /api/track ratings', () => {
         // when it was right and zero when it was wrong, floored. Either way it
         // is a number, and the arithmetic behind it is pinned deterministically
         // in branch-progress.test.js rather than guessed at here.
-        expect(find(branches, 'dsa').progress.progress).toBeTypeOf('number');
-        expect(find(branches, 'dsa').progress.progress).toBeGreaterThanOrEqual(0);
+        expect(find(branches, 'concurrency').progress.progress).toBeTypeOf('number');
+        expect(find(branches, 'concurrency').progress.progress).toBeGreaterThanOrEqual(0);
     });
 
     it('leaves every other branch of the track at zero', async () => {
-        await sit('narrow-earner', 'dsa');
+        await sit('narrow-earner', 'concurrency');
 
         const branches = await branchesFor('?player_id=narrow-earner');
 

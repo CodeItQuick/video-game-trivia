@@ -4,7 +4,6 @@ import AgileGameOver from '../../src/quizzes/agile/GameOver.vue';
 import CodeQualityGameOver from '../../src/quizzes/code-quality/GameOver.vue';
 import DeveloperGameOver from '../../src/quizzes/developer/GameOver.vue';
 import DevopsGameOver from '../../src/quizzes/devops/GameOver.vue';
-import DsaGameOver from '../../src/quizzes/dsa/GameOver.vue';
 import FolkloreGameOver from '../../src/quizzes/folklore/GameOver.vue';
 import GradeTheClaimGameOver from '../../src/quizzes/grade-the-claim/GameOver.vue';
 import FrontendGameOver from '../../src/quizzes/frontend-specialisation/GameOver.vue';
@@ -89,19 +88,6 @@ export const rankedGameOvers: RankedGameOver[] = [
       { below: 3500, rank: 'Platform Engineer' },
       { below: 4000, rank: 'Staff Platform Engineer' },
       { below: Infinity, rank: '\u{1F525} Reliability Legend' },
-    ],
-  },
-  {
-    id: 'dsa',
-    component: DsaGameOver,
-    intro: 'You completed the Data Structures & Algorithms Quiz by answering 10 questions!',
-    bands: [
-      { below: 2000, rank: 'Code Apprentice' },
-      { below: 2500, rank: 'Junior Developer' },
-      { below: 3000, rank: 'Software Engineer' },
-      { below: 3500, rank: 'Senior Engineer' },
-      { below: 4000, rank: 'Staff Engineer' },
-      { below: Infinity, rank: '\u{1F3C6} Principal Legend' },
     ],
   },
   {

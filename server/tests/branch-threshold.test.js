@@ -11,7 +11,7 @@ const { thresholdFor } = require('../src/domain/dist/branch-rating');
  */
 describe('topTierMmrFor', () => {
     it('reads the hardest question of a bank', () => {
-        expect(topTierMmrFor('dsa')).toBe(400);
+        expect(topTierMmrFor('concurrency')).toBe(400);
     });
 
     // Code Quality runs 250/500/1000/2000. A flat threshold would finish it on a

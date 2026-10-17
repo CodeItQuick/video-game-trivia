@@ -5,7 +5,6 @@ import AgileStatistics from '../../src/quizzes/agile/Statistics.vue';
 import CodeQualityStatistics from '../../src/quizzes/code-quality/Statistics.vue';
 import DeveloperStatistics from '../../src/quizzes/developer/Statistics.vue';
 import DevopsStatistics from '../../src/quizzes/devops/Statistics.vue';
-import DsaStatistics from '../../src/quizzes/dsa/Statistics.vue';
 import FrontendStatistics from '../../src/quizzes/frontend-specialisation/Statistics.vue';
 import SecurityStatistics from '../../src/quizzes/security/Statistics.vue';
 import SoftwareTestingStatistics from '../../src/quizzes/software-testing/Statistics.vue';
@@ -17,7 +16,7 @@ export const DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
 /**
- * A statistics panel that breaks a sitting down by difficulty. The nine share
+ * A statistics panel that breaks a sitting down by difficulty. The eight share
  * one template and differ only in what they call each tier.
  */
 export interface TieredStatistics {
@@ -65,16 +64,6 @@ export const tieredStatistics: TieredStatistics[] = [
       medium: '\u{1F7E1} SRE',
       hard: '\u{1F7E0} Platform Engineer',
       extreme: '\u{1F534} Staff Platform Engineer',
-    },
-  },
-  {
-    id: 'dsa',
-    component: DsaStatistics,
-    labels: {
-      easy: '\u{1F7E2} Junior Developer',
-      medium: '\u{1F7E1} Software Engineer',
-      hard: '\u{1F7E0} Senior Engineer',
-      extreme: '\u{1F534} Principal Engineer',
     },
   },
   {

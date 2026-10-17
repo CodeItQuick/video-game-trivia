@@ -132,15 +132,15 @@ describe('GamePage - starting a branch goes straight to GamePlay', () => {
 
   it('passes questionerType dsa down to GamePlay', async () => {
     const wrapper = mountMain();
-    await startSitting(wrapper, 'session-99', 'dsa');
+    await startSitting(wrapper, 'session-99', 'concurrency');
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('dsa');
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('concurrency');
   });
 
   it('carries the recycled-bank notice onto the sitting', async () => {
     const wrapper = mountMain();
     await wrapper.findComponent({ name: 'RoleTrack' })
-      .vm.$emit('gameCreated', 'session-42', 'dsa', 'You have seen these before.');
+      .vm.$emit('gameCreated', 'session-42', 'concurrency', 'You have seen these before.');
     await flushPromises();
 
     expect(wrapper.find('#recycled-notice').text()).toContain('You have seen these before.');
@@ -212,10 +212,10 @@ describe('GamePage - restart returns to the track', () => {
     await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('restart');
     await flushPromises();
 
-    await startSitting(wrapper, 'session-2', 'dsa');
+    await startSitting(wrapper, 'session-2', 'concurrency');
 
     expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-2');
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('dsa');
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('concurrency');
   });
 });
 

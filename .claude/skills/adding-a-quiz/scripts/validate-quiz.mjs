@@ -3,7 +3,7 @@
 // completed quiz commits actually touched, on both sides of the build.
 //
 //   node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs .
-//   node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . dsa
+//   node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . agile
 //
 // The second argument narrows to one quiz id, which is how you gate the quiz
 // you are building without being blocked by an unrelated one.

@@ -15,7 +15,7 @@ const { questionKey } = require('../src/question-key.js');
 const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
-const QUIZ = 'dsa';
+const QUIZ = 'concurrency';
 
 /**
  * Questions from the tier a new player starts in. A requeued question stays in

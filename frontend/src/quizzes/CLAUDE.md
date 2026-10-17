@@ -22,7 +22,7 @@ its own commit, and two frontend tests know about the quiz list. The skill was
 extracted from the commits; this file was not.
 
 1. Create `<topic>/` with the three required files above.
-2. Mirror an existing quiz (`dsa/` and `agile/` are the plainest).
+2. Mirror an existing quiz (`agile/` is the plainest).
 3. Register the quiz in `src/quiz-registry/`.
 
 Gate it with

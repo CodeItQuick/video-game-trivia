@@ -94,7 +94,7 @@ describe('a player who comes back', () => {
     it("keeps one quiz's history out of another's", async () => {
         await sit(player, 'frontend', 10);
 
-        const other = await sit(player, 'dsa', 0);
+        const other = await sit(player, 'concurrency', 0);
 
         expect(other.questionsRemaining).toBe(40);
     });
@@ -273,7 +273,7 @@ describe('a player who reached a tier', () => {
     it("keeps one quiz's tier out of another's", async () => {
         await sit(player, 'frontend', 10);
 
-        expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
+        expect(await tierStore.tierFor(player, 'concurrency')).toBeNull();
     });
 
     it('is a stranger again without a GUID, with the whole bank to draw from', async () => {

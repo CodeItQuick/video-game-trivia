@@ -5,7 +5,6 @@ import { SystemDesignQuestioner } from './system-design-questioner.js';
 import { DevOpsQuestioner } from './devops-questioner.js';
 import { AgileQuestioner } from './agile-questioner.js';
 import { SecurityQuestioner } from './security-questioner.js';
-import { DSAQuestioner } from './dsa-questioner.js';
 import { FrontendQuestioner } from './frontend-questioner.js';
 import { CodeQualityQuestioner } from './code-quality-questioner.js';
 import { SoftwareTestingQuestioner } from './software-testing-questioner.js';
@@ -37,7 +36,6 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'devops': () => new DevOpsQuestioner(),
     'agile': () => new AgileQuestioner(),
     'security': () => new SecurityQuestioner(),
-    'dsa': () => new DSAQuestioner(),
     'frontend': () => new FrontendQuestioner(),
     'code-quality': () => new CodeQualityQuestioner(),
     'software-testing': () => new SoftwareTestingQuestioner(),

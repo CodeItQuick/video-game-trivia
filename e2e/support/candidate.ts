@@ -63,8 +63,8 @@ export const questionHeading = (page: Page) => page.getByRole('heading', { level
 /**
  * How far into the sitting the quiz is, as "Question 3 of 10".
  *
- * This is what says the quiz moved on, not the question text. Four DSA
- * questions read "Which structure fits?", so a sitting that drew two of them
+ * This is what says the quiz moved on, not the question text. Four questions
+ * in the deleted DSA bank read "Which structure fits?", so a sitting that drew two of them
  * in a row left the text unchanged while the quiz had in fact advanced, and
  * the wait below timed out on a working app. The counter is monotonic, so it
  * cannot collide. Every quiz renders it.

@@ -16,12 +16,11 @@ exports.backendDeveloperTrack = {
     branches: [
         branch('fundamentals', 'Fundamentals', 'developer'),
         branch('agile', 'Agile & Process', 'agile'),
-        branch('dsa', 'Data Structures & Algorithms', 'dsa', ['fundamentals']),
         branch('software-testing', 'Testing', 'software-testing', ['fundamentals']),
         branch('databases', 'Databases & SQL', 'databases', ['fundamentals']),
         branch('api-design', 'APIs & HTTP', 'api-design', ['fundamentals']),
         branch('code-quality', 'Code Quality', 'code-quality', ['fundamentals']),
-        branch('concurrency', 'Concurrency', 'concurrency', ['dsa']),
+        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
         branch('security', 'Security', 'security', ['api-design']),
         branch('devops', 'DevOps & Deployment', 'devops', ['api-design']),
         branch('system-design', 'System Design', 'system-design', ['databases', 'api-design']),
