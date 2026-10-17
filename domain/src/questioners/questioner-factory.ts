@@ -8,7 +8,6 @@ import { SecurityQuestioner } from './security-questioner.js';
 import { DSAQuestioner } from './dsa-questioner.js';
 import { FrontendQuestioner } from './frontend-questioner.js';
 import { CodeQualityQuestioner } from './code-quality-questioner.js';
-import { CleanCodeBookQuestioner } from './clean-code-book-questioner.js';
 import { SoftwareTestingQuestioner } from './software-testing-questioner.js';
 import { WorkStyleQuestioner } from './work-style-questioner.js';
 import { LeadershipQuestioner } from './leadership-questioner.js';
@@ -41,7 +40,6 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'dsa': () => new DSAQuestioner(),
     'frontend': () => new FrontendQuestioner(),
     'code-quality': () => new CodeQualityQuestioner(),
-    'clean-code-book': () => new CleanCodeBookQuestioner(),
     'software-testing': () => new SoftwareTestingQuestioner(),
     'work-style': () => new WorkStyleQuestioner(),
     'leadership': () => new LeadershipQuestioner(),

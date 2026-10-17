@@ -25,8 +25,8 @@ export async function openTrack(page: Page) {
  * The track to the first question. QUIZ-144 removed the name screen that used
  * to sit between them, so this is one click.
  *
- * By branch id rather than by quiz id: the branch `clean-code` starts the quiz
- * `clean-code-book`, and `#start-branch-<id>` names the branch. `branchFor` in
+ * By branch id rather than by quiz id: the branch `fundamentals` starts the quiz
+ * `developer`, and `#start-branch-<id>` names the branch. `branchFor` in
  * `quiz-catalog.ts` maps one to the other.
  *
  * Every branch starts from a cold track. `dependsOn` renders an "After X"

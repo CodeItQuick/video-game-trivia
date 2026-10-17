@@ -16,7 +16,7 @@ test('the track draws every branch of the role, each startable', async ({ page }
     await openTrack(page);
 
     // QUIZ-124 to QUIZ-127 filled the last four branches, so none is unbuilt.
-    await expect(page.locator('.branch')).toHaveCount(13);
+    await expect(page.locator('.branch')).toHaveCount(12);
     await expect(page.locator('.branch--unbuilt')).toHaveCount(0);
     await expect(page.locator('#branch-databases')).not.toContainText('No bank yet');
     await expect(page.locator('#start-branch-databases')).toHaveCount(1);

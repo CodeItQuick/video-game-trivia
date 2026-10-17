@@ -20,7 +20,7 @@ describe('GET /api/track', () => {
 
         expect(body.id).toBe('backend-developer');
         expect(body.label).toBe('Backend Developer');
-        expect(body.branches).toHaveLength(13);
+        expect(body.branches).toHaveLength(12);
     });
 
     it('defaults to the backend developer track when none is named', async () => {

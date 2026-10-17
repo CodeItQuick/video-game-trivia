@@ -141,7 +141,7 @@ describe('GET /api/track ratings', () => {
         })).body);
 
         // All thirteen branches carry a bank as of QUIZ-127.
-        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 13 });
+        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 12 });
     });
 
     // QUIZ-152. The role score is summed progress over summed thresholds. The
@@ -157,7 +157,7 @@ describe('GET /api/track ratings', () => {
 
         expect(body.rating.score).toBeGreaterThanOrEqual(0);
         expect(body.rating.score).toBeLessThanOrEqual(100);
-        expect(body.rating.rateable).toBe(13);
+        expect(body.rating.rateable).toBe(12);
     });
 
     // One sitting of one question cannot finish a branch: the threshold is six

@@ -1503,6 +1503,39 @@ the bank drew two questions with the same wording.
 
 ---
 
+### QUIZ-304 · The landmark e2e test reads the page before it renders
+**Type:** Bugfix | **Priority:** P3
+**Discovered by:** QUIZ-302 on 2026-10-17. The test failed on the commit before
+that change too.
+
+`e2e/accessibility.spec.ts`, `landmark, skip link and nav semantics`, probes the
+DOM right after `page.goto('/')` and waits for nothing. It finds no `<main>` and
+no nav button:
+
+```
+-   "mains": 1,
+-   "navIsButton": "BUTTON",
++   "mains": 0,
++   "navIsButton": undefined,
+```
+
+Two causes are possible, and the fix differs. If the track has not rendered yet,
+the probe must wait for the `Backend Developer` heading, as `openTrack` does. If
+QUIZ-298 removed the only nav button, the expectation is stale. Find out which
+before changing either side.
+
+**What it costs.** The suite never runs green, so a real accessibility
+regression reads the same as this one.
+
+**Value alone:** the Playwright suite passes with no known failure.
+
+**Acceptance Criteria:**
+- The cause is named in the ticket
+- The test waits for the track, or asserts what the page now renders
+- The Playwright suite passes
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -6286,7 +6319,7 @@ honest outcome of this ticket was a record, not a branch.
 ---
 
 ### QUIZ-302 · Delete the Clean Code bank
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a product decision on 2026-10-17
 
 The book's content is not wanted in the app. The Code Quality bank already
@@ -6323,6 +6356,22 @@ argument now has no book bank behind it.
 
 **Value alone:** the app no longer teaches the book, and the track drops a
 branch that duplicated Code Quality.
+
+**Shipped:** 2026-10-17. `domain/src/clean_code_questions/`, the questioner,
+`frontend/src/quizzes/clean-code-book/` and the `clean-code` branch are gone,
+with their stale output in `server/src/domain/dist/`, which the build does not
+delete. `code-quality` depends on `fundamentals`. `clean_coder.ts` is untouched.
+
+The track holds twelve branches, so five count assertions moved from 13 to 12:
+two in `domain/tests/`, three in `server/tests/` and one in
+`e2e/role-track.spec.ts`. The e2e comment in `candidate.ts` now uses
+`fundamentals`, which starts `developer`.
+
+`validate-quiz.mjs` reports 10 of 19 complete, against 11 of 20 before. The
+nine that fail failed before this change too. Domain 411 tests, frontend 730,
+server 319, all pass. The domain linter reports the same 4 errors as before.
+Playwright passes 33 and skips 1. One more test fails before and after this
+change and is filed as QUIZ-304.
 
 **Acceptance Criteria:**
 - The paths above are deleted, and nothing imports them
@@ -15519,5 +15568,6 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
 | QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
 | QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
-| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | No        |
+| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | Yes       |
 | QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | No        |
+| QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt | P3 | No        |
