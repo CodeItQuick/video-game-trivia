@@ -1,28 +1,57 @@
-﻿TODO:
-* ~~question has 4 multiple choice answers stored~~
-* ~~multiple choice displayed on website~~
-* ~~website automatically loads question when prompted~~
-* ~~The answer is sent through the web UI~~
-* ~~The current player is displayed~~
-* ~~add back penalty box~~
-* ~~use real questions~~
-* ~~Answer isn't always (c)~~
-* ~~fix penalty box - should be an if check not an attempt to get out of the penalty box~~
-* ~~make answers randomized so they aren't always c~~
-* ~~get enough questions in there that it's a real game~~
-* ~~display how many coins the current player has~~
-* ~~Alert the player of the result of their answer (given coins or put in penalty box) before turn changes over~~
-* ~~Game only goes to 3 points~~  
-~~[P0][feature] build simple computer to play against~~  
-~~[P2][tech debt] Improve dev flow~~  
-~~[P1][tech debt] Build out frontend to be multiple components~~  
-~~[P0][bug] Make which question is grabbed random~~  
-~~[P1][feature] Make game have a more fun mechanic than current~~  
-~~[P0][feature] Game Flow: If you are in the penalty box, make it more clear if the escape was successful~~
-~~[P0][bug] Get rid of gameover bug where if player one finished in the penalty box they are in the penalty box in the next game~~  
-[P1][tech debt] Improve the UI/UX experience  
-~~[P0][feature] Add performance statistics and analytics~~  
-~~[P1][feature] Track performance by topic tags~~  
-~~[P1][feature] Show strongest and weakest topics~~  
-~~[P1][feature] Display difficulty breakdown~~  
-[P0][enhancement] Implement more merakui.com components
+﻿# Developer Skills Quiz
+
+A quiz and assessment app for the evaluation of developer skills. The repository name is historical. The app is not a game.
+
+Candidates sign in, pick a quiz or a role track, and answer timed questions. The app records results and shows strengths, weaknesses, and a difficulty breakdown per topic.
+
+## Structure
+
+| Folder | Contents |
+|---|---|
+| `domain/` | TypeScript quiz logic and question banks. The build writes to `server/src/dist/`. |
+| `server/` | Fastify API, Postgres migrations, and Vercel config. |
+| `frontend/` | Vue and Vite client. The build writes to `server/public/`. |
+| `e2e/` | Playwright tests. |
+| `docs/` | Notes and research for the question banks. |
+
+## Requirements
+
+- Node.js 20 or later
+- A Postgres database
+- An Auth0 tenant
+
+## Setup
+
+1. Install the dependencies in the root, `domain/`, `server/`, and `frontend/` folders with `npm install`.
+2. Create `server/.env` with these values:
+   - `DATABASE_URL`
+   - `AUTH0_DOMAIN`
+   - `AUTH0_AUDIENCE`
+   - `RESULTS_API_KEY`
+3. Give the frontend `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, and `VITE_AUTH0_AUDIENCE`.
+4. Apply the migrations with `npm run migrate` in `server/`.
+5. Build the domain with `npm run build` in `domain/`.
+
+## Run
+
+```bash
+npm run start:server     # API on the server
+npm run start:frontend   # Vite dev server
+```
+
+## Test
+
+```bash
+npm test                 # domain, server, frontend, and e2e
+npm run test:domain
+npm run e2e
+npm run lint:domain
+```
+
+## Contribute
+
+Do not edit `server/src/dist/`. Edit `domain/src/` and run the domain build.
+
+Use Arlo's Commit Notation for commit messages. `CLAUDE.md` and `.gitmessage` contain the details.
+
+The backlog is in `jira.md`. The current goal is in `NOW.md`.
