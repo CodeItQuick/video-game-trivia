@@ -17,8 +17,7 @@ export interface LinkableTrack {
 }
 
 /**
- * The tracks this app serves. An unknown id falls back to the first of them,
- * because the track is the only page there is. QUIZ-298.
+ * The tracks this app serves, in the order the chooser lists them. QUIZ-307.
  */
 export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
   { id: 'backend-developer', label: 'Backend Developer' },
@@ -31,17 +30,26 @@ export const DEFAULT_TRACK: LinkableTrack = LINKABLE_TRACKS[0]!;
 export const LINKABLE_TRACK_IDS: readonly string[] = LINKABLE_TRACKS.map(track => track.id);
 
 /**
- * The track named by `?track=`, or null when none is named or the name is not
- * one we serve. Never throws: a malformed query string reads as no track.
+ * What `?track=` asks for. QUIZ-308: an id nothing serves is `unknown`, not
+ * `none`, so a mistyped link says it is broken instead of opening another track.
  */
-export function trackFromLocation(search: string): string | null {
+export type TrackLink =
+  | { kind: 'none' }
+  | { kind: 'unknown' }
+  | { kind: 'track'; id: string };
+
+/**
+ * Read `?track=`. Never throws: a malformed query string, or an empty param,
+ * reads as no track named.
+ */
+export function trackFromLocation(search: string): TrackLink {
   let requested: string | null;
   try {
     requested = new URLSearchParams(search).get('track');
   } catch {
-    return null;
+    return { kind: 'none' };
   }
 
-  if (requested === null) return null;
-  return LINKABLE_TRACK_IDS.includes(requested) ? requested : null;
+  if (!requested) return { kind: 'none' };
+  return LINKABLE_TRACK_IDS.includes(requested) ? { kind: 'track', id: requested } : { kind: 'unknown' };
 }

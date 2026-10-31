@@ -15404,7 +15404,7 @@ find the second track without its link.
 ---
 
 ### QUIZ-308 · An unknown `?track=` id shows not found instead of the default track
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-306
 **Discovered by:** planning E24 on 2026-10-31. NOW.md names a second track as
 the moment that an unknown id must stop falling back.
@@ -15421,6 +15421,12 @@ mistypes the AI-Assisted Developer link sits the wrong track and is not told.
 - No `?track=` at all still opens the app as it does today
 - A test covers the unknown id, and one covers the missing parameter
 - Tests, build and linter pass in `frontend/`
+
+**Shipped:** 2026-10-31. `trackFromLocation` in `frontend/src/track-link.ts` returns
+`none`, `unknown` or a track, and `GamePage.vue` opens `#track-not-found` with a
+link to `/` for `unknown`. The QUIZ-307 chooser shipped in the same change and
+stays dormant until a second track exists. Frontend 697 tests pass, the build
+passes, and `e2e/role-track.spec.ts` passes 15. `frontend/` has no linter.
 
 ---
 
@@ -16129,7 +16135,7 @@ AI Security branch, rated like every other branch.
 | QUIZ-305 | Take the prompting ledger to L2                                                                                               | E24 AI-Assisted Developer Track | P2 | No        |
 | QUIZ-306 | Open an AI-Assisted Developer track with a prompting branch                                                                   | E24 AI-Assisted Developer Track | P2 | No        |
 | QUIZ-307 | Let a player choose a track at `/`                                                                                            | E24 AI-Assisted Developer Track | P2 | No        |
-| QUIZ-308 | An unknown `?track=` id shows not found instead of the default track                                                          | E24 AI-Assisted Developer Track | P3 | No        |
+| QUIZ-308 | An unknown `?track=` id shows not found instead of the default track                                                          | E24 AI-Assisted Developer Track | P3 | Yes       |
 | QUIZ-309 | Open a How LLMs Work evidence ledger at L2                                                                                    | E24 AI-Assisted Developer Track | P2 | No        |
 | QUIZ-310 | Add the How LLMs Work branch to the AI-Assisted Developer track                                                               | E24 AI-Assisted Developer Track | P2 | No        |
 | QUIZ-311 | Open a Context & Retrieval evidence ledger at L2                                                                              | E24 AI-Assisted Developer Track | P2 | No        |

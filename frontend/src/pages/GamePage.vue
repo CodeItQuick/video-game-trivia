@@ -7,26 +7,33 @@ import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
-import { DEFAULT_TRACK, trackFromLocation } from '../track-link';
+import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
-// Page navigation state. There is no router, so a screen is a value here and a
-// v-if below. QUIZ-298 made the track the one the app opens on, and left
-// 'quiz' naming the play and results screens it leads to.
-const currentPage = ref<'quiz' | 'user-profile' | 'role-track'>('role-track');
+type HomePage = 'role-track' | 'choose-track' | 'not-found';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
  * bookmarked or sent to anyone. A query param read once at boot is the smaller
  * half of the answer than a router, and it is all a share link needs.
  *
- * It no longer decides which page opens, because the track is the only one.
- * It still decides which track, and an id nothing recognises falls back to the
- * default rather than rendering an empty page. The day a second track exists,
- * that fallback becomes a choice between a 404 and a guess.
+ * QUIZ-307 and QUIZ-308. With more than one track, no param opens the chooser,
+ * and an id nothing recognises opens a not-found screen rather than a guess.
  */
-const requestedTrack = trackFromLocation(window.location.search) ?? DEFAULT_TRACK.id;
+const trackLink = trackFromLocation(window.location.search);
+const requestedTrack: string | null =
+  trackLink.kind === 'track' ? trackLink.id
+  : trackLink.kind === 'none' && LINKABLE_TRACKS.length === 1 ? DEFAULT_TRACK.id
+  : null;
+const homePage: HomePage =
+  requestedTrack ? 'role-track'
+  : trackLink.kind === 'unknown' ? 'not-found'
+  : 'choose-track';
+
+// Page navigation state. There is no router, so a screen is a value here and a
+// v-if below. 'quiz' names the play and results screens a track leads to.
+const currentPage = ref<'quiz' | 'user-profile' | HomePage>(homePage);
 
 const gameInstance = ref(false);
 const gameOver = ref(false);
@@ -36,7 +43,7 @@ const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
 // Navigation items for the navbar
 const navItems = [
-  { id: 'role-track', label: DEFAULT_TRACK.label },
+  { id: homePage, label: LINKABLE_TRACKS.find(track => track.id === requestedTrack)?.label ?? 'Tracks' },
   // { id: 'user-profile', label: 'User Profile' },
 ];
 
@@ -80,14 +87,14 @@ const onRestart = () => {
 
 // Handle navbar item clicks for navigation
 const handleNavClick = (itemId: string) => {
-  if (itemId === 'role-track' || itemId === 'user-profile') {
+  if (itemId === homePage || itemId === 'user-profile') {
     currentPage.value = itemId;
   }
 };
 
 // Handle back button from UserProfile
 const handleBackToGame = () => {
-  currentPage.value = 'role-track';
+  currentPage.value = homePage;
 };
 </script>
 
@@ -145,13 +152,30 @@ const handleBackToGame = () => {
         </div>
 
         <!-- Role Track Section -->
-        <div v-else-if="currentPage === 'role-track'">
+        <div v-else-if="currentPage === 'role-track' && requestedTrack">
           <RoleTrack
             :host-address="props.hostAddress"
             :track-id="requestedTrack"
             @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
           />
         </div>
+
+        <!-- QUIZ-307. A plain link per track, so the URL carries the choice. -->
+        <section v-else-if="currentPage === 'choose-track'" id="track-chooser" class="card">
+          <h1 class="text-2xl font-semibold mb-4">Choose a track</h1>
+          <ul class="flex flex-col gap-3">
+            <li v-for="track in LINKABLE_TRACKS" :key="track.id">
+              <a :href="`?track=${track.id}`" class="text-sage underline">{{ track.label }}</a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- QUIZ-308. A broken link says it is broken. -->
+        <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
+          <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
+          <p class="mb-4">This link names a track that does not exist.</p>
+          <a href="/" class="text-sage underline">See all tracks</a>
+        </section>
 
         <!-- User Profile Section -->
         <div v-else-if="currentPage === 'user-profile'">

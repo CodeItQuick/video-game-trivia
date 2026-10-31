@@ -44,14 +44,12 @@ test('a track link opens the track directly', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 });
 
-test('a link naming a track that does not exist falls back to the only track', async ({ page }) => {
+test('a link naming a track that does not exist says so', async ({ page }) => {
     await page.goto('/?track=astronaut');
 
-    // It used to land on the lobby. There is no lobby, and the track is the
-    // only page, so an unknown id is a fallback rather than a dead end.
-    // QUIZ-298 records that this becomes a real choice once a second track
-    // exists.
-    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
+    // QUIZ-308. A mistyped link used to open the Backend Developer track, and
+    // with a second track that sat the player on the wrong one unannounced.
+    await expect(page.getByRole('heading', { name: 'Track not found' })).toBeVisible();
 });
 
 /**
