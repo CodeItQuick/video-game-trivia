@@ -103,6 +103,26 @@ The `Banks:` line names `domain/src/prompting_questions/` so a later pass has a
 target. Nothing is there yet, and `validate-ledger.mjs` skips a declared bank
 file that is not on disk for this reason.
 
+**Nine more AI areas were added on 2026-10-31 by E24**, one for each branch of
+the AI-Assisted Developer track: `llm_fundamentals`, `context_retrieval`,
+`llm_evaluation`, `llm_apis`, `ai_code_review`, `ai_workflow`, `ai_governance`,
+`agentic_coding` and `ai_security`. They are admitted on the `prompting`
+reading, and both `prompting` bounds apply to each of them unchanged.
+
+Two further bounds apply:
+
+- **Two banks may not own one subject (ADR 0003).** The `security` ledger
+  already grades claims on AI-generated code, and `code_quality` grades claims
+  on the impact of AI-assisted coding. A ledger for `ai_code_review`,
+  `ai_workflow` or `ai_security` records in its header which claims it leaves
+  to those ledgers, before it grades anything.
+- **Definitional facts stay out, as in `security`.** What a token is, or what
+  retrieval augmentation stands for, is not an empirical claim. The ledger
+  holds what happens when a developer or a team uses the thing.
+
+Each ledger lists all four of its tiers, `junior`, `mid`, `senior` and `staff`,
+as `prompting` does, because a new track starts every player at the entry tier.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical
