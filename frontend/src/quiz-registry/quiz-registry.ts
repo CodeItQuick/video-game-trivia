@@ -17,6 +17,16 @@ import { apiDesignQuizDefinition } from '../quizzes/api-design/api-design-quiz.d
 import { concurrencyQuizDefinition } from '../quizzes/concurrency/concurrency-quiz.definition';
 import { observabilityQuizDefinition } from '../quizzes/observability/observability-quiz.definition';
 import { backendDeveloperQuizDefinition } from '../quizzes/backend-developer/backend-developer-quiz.definition';
+import { lLMFundamentalsQuizDefinition } from '../quizzes/llm-fundamentals/llm-fundamentals-quiz.definition';
+import { aIWorkflowQuizDefinition } from '../quizzes/ai-workflow/ai-workflow-quiz.definition';
+import { promptingQuizDefinition } from '../quizzes/prompting/prompting-quiz.definition';
+import { contextRetrievalQuizDefinition } from '../quizzes/context-retrieval/context-retrieval-quiz.definition';
+import { lLMEvaluationQuizDefinition } from '../quizzes/llm-evaluation/llm-evaluation-quiz.definition';
+import { lLMApisQuizDefinition } from '../quizzes/llm-apis/llm-apis-quiz.definition';
+import { aICodeReviewQuizDefinition } from '../quizzes/ai-code-review/ai-code-review-quiz.definition';
+import { aIGovernanceQuizDefinition } from '../quizzes/ai-governance/ai-governance-quiz.definition';
+import { agenticCodingQuizDefinition } from '../quizzes/agentic-coding/agentic-coding-quiz.definition';
+import { aISecurityQuizDefinition } from '../quizzes/ai-security/ai-security-quiz.definition';
 import { aiAssistedDeveloperQuizDefinition } from '../quizzes/ai-assisted-developer/ai-assisted-developer-quiz.definition';
 
 export interface QuizDefinition {
@@ -85,6 +95,16 @@ export const quizRegistry: QuizDefinition[] = [
   concurrencyQuizDefinition,
   observabilityQuizDefinition,
   backendDeveloperQuizDefinition,
+  lLMFundamentalsQuizDefinition,
+  aIWorkflowQuizDefinition,
+  promptingQuizDefinition,
+  contextRetrievalQuizDefinition,
+  lLMEvaluationQuizDefinition,
+  lLMApisQuizDefinition,
+  aICodeReviewQuizDefinition,
+  aIGovernanceQuizDefinition,
+  agenticCodingQuizDefinition,
+  aISecurityQuizDefinition,
   aiAssistedDeveloperQuizDefinition,
 ];
 

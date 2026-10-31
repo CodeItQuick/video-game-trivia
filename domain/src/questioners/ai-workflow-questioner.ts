@@ -1,0 +1,16 @@
+import { TieredQuestioner } from './tiered-questioner.js';
+import juniorQuestions from '../ai_workflow_questions/junior.js';
+import midQuestions from '../ai_workflow_questions/mid.js';
+import seniorQuestions from '../ai_workflow_questions/senior.js';
+import staffQuestions from '../ai_workflow_questions/staff.js';
+
+export class AIWorkflowQuestioner extends TieredQuestioner {
+    constructor() {
+        super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
+            easy:    'The category is AI-Assisted Workflow (Junior AI Pair Programmer)',
+            medium:  'The category is AI-Assisted Workflow (Mid-level AI Pair Programmer)',
+            hard:    'The category is AI-Assisted Workflow (Senior AI Pair Programmer)',
+            extreme: 'The category is AI-Assisted Workflow (Staff AI Pair Programmer)'
+        });
+    }
+}

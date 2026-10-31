@@ -21,6 +21,7 @@ export interface LinkableTrack {
  */
 export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
   { id: 'backend-developer', label: 'Backend Developer' },
+  { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
 ];
 
 /** The track the app opens on while there is only one. QUIZ-298. */

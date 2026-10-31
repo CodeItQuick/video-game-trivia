@@ -98,7 +98,7 @@ test.describe('the result modals are real dialogs', () => {
 });
 
 test('landmark, skip link and nav semantics', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?track=backend-developer');
     const probe = await page.evaluate(() => ({
         mains: document.querySelectorAll('main').length,
         navIsButton: document.querySelector('nav [aria-current], nav button')?.tagName,

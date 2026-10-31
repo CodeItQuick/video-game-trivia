@@ -51,7 +51,11 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 
 // ---------------------------------------------------------------------------
 
-const mountMain = () => mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+/** GamePage reads `?track=` once, when it mounts. QUIZ-307: no param opens the chooser. */
+const mountMain = (search = '?track=backend-developer') => {
+  window.history.replaceState(null, '', `/${search}`);
+  return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+};
 
 /** The track is the only way into a sitting since QUIZ-298. */
 const startSitting = async (
@@ -89,9 +93,9 @@ describe('GamePage - initial state', () => {
     expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
   });
 
-  it('opens the default track when the URL names none', () => {
-    const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('backend-developer');
+  it('opens the track the URL names', () => {
+    const wrapper = mountMain('?track=ai-assisted-developer');
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('ai-assisted-developer');
   });
 });
 
@@ -226,40 +230,26 @@ describe('GamePage - restart returns to the track', () => {
 describe('GamePage - the track link', () => {
   afterEach(() => {
     window.history.replaceState(null, '', '/');
-    vi.doUnmock('../../src/track-link');
-    vi.resetModules();
   });
 
   it('shows not found for a track id nothing serves, and no track', () => {
-    window.history.replaceState(null, '', '/?track=astronaut');
-    const wrapper = mountMain();
+    const wrapper = mountMain('?track=astronaut');
 
     expect(wrapper.find('#track-not-found').exists()).toBe(true);
     expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
   });
 
   it('links from not found back to the start', () => {
-    window.history.replaceState(null, '', '/?track=astronaut');
-    const wrapper = mountMain();
+    const wrapper = mountMain('?track=astronaut');
 
     expect(wrapper.find('#track-not-found a').attributes('href')).toBe('/');
   });
 
-  it('lists every track as a ?track= link when there are two and the URL names none', async () => {
-    vi.resetModules();
-    vi.doMock('../../src/track-link', async importOriginal => {
-      const original = await importOriginal<typeof import('../../src/track-link')>();
-      const tracks = [
-        { id: 'backend-developer', label: 'Backend Developer' },
-        { id: 'second-track', label: 'Second Track' },
-      ];
-      return { ...original, LINKABLE_TRACKS: tracks, DEFAULT_TRACK: tracks[0] };
-    });
-    const { default: Page } = await import('../../src/pages/GamePage.vue');
-    const wrapper = mount(Page, { props: { hostAddress: 'http://localhost:3000' } });
+  it('lists every track as a ?track= link when the URL names none', () => {
+    const wrapper = mountMain('');
 
     const hrefs = wrapper.findAll('#track-chooser a').map(link => link.attributes('href'));
-    expect(hrefs).toEqual(['?track=backend-developer', '?track=second-track']);
+    expect(hrefs).toEqual(['?track=backend-developer', '?track=ai-assisted-developer']);
     expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
   });
 });

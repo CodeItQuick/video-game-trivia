@@ -1,0 +1,22 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AICodeReviewQuestioner = void 0;
+const tiered_questioner_js_1 = require("./tiered-questioner.js");
+const junior_js_1 = __importDefault(require("../ai_code_review_questions/junior.js"));
+const mid_js_1 = __importDefault(require("../ai_code_review_questions/mid.js"));
+const senior_js_1 = __importDefault(require("../ai_code_review_questions/senior.js"));
+const staff_js_1 = __importDefault(require("../ai_code_review_questions/staff.js"));
+class AICodeReviewQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    constructor() {
+        super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
+            easy: 'The category is Reviewing AI-Generated Code (Junior AI Code Reviewer)',
+            medium: 'The category is Reviewing AI-Generated Code (Mid-level AI Code Reviewer)',
+            hard: 'The category is Reviewing AI-Generated Code (Senior AI Code Reviewer)',
+            extreme: 'The category is Reviewing AI-Generated Code (Staff AI Code Reviewer)'
+        });
+    }
+}
+exports.AICodeReviewQuestioner = AICodeReviewQuestioner;

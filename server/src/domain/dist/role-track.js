@@ -35,19 +35,19 @@ exports.aiAssistedDeveloperTrack = {
     id: 'ai-assisted-developer',
     label: 'AI-Assisted Developer',
     branches: [
-        branch('prompting', 'Prompting', null),
-        branch('llm-fundamentals', 'How LLMs Work', null),
-        branch('context-retrieval', 'Context & Retrieval', null, ['llm-fundamentals']),
-        branch('llm-evaluation', 'Evaluating LLM Output', null, ['llm-fundamentals']),
-        branch('llm-apis', 'Building on LLM APIs', null, ['llm-fundamentals']),
-        branch('ai-code-review', 'Reviewing AI-Generated Code', null, ['prompting']),
-        branch('ai-workflow', 'AI-Assisted Workflow', null, ['prompting']),
-        branch('ai-governance', 'Responsible AI', null, ['prompting']),
-        branch('agentic-coding', 'Agents & Tool Use', null, ['llm-apis', 'context-retrieval']),
-        branch('ai-security', 'AI Security', null, ['agentic-coding']),
+        branch('prompting', 'Prompting', 'prompting'),
+        branch('llm-fundamentals', 'How LLMs Work', 'llm-fundamentals'),
+        branch('context-retrieval', 'Context & Retrieval', 'context-retrieval', ['llm-fundamentals']),
+        branch('llm-evaluation', 'Evaluating LLM Output', 'llm-evaluation', ['llm-fundamentals']),
+        branch('llm-apis', 'Building on LLM APIs', 'llm-apis', ['llm-fundamentals']),
+        branch('ai-code-review', 'Reviewing AI-Generated Code', 'ai-code-review', ['prompting']),
+        branch('ai-workflow', 'AI-Assisted Workflow', 'ai-workflow', ['prompting']),
+        branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
+        branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
+        branch('ai-security', 'AI Security', 'ai-security', ['agentic-coding']),
     ],
 };
-exports.roleTracks = [exports.backendDeveloperTrack];
+exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloperTrack];
 /** The track with this id, or undefined. Callers answer 404 on undefined. */
 function trackById(id) {
     return exports.roleTracks.find(track => track.id === id);
