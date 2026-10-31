@@ -3,6 +3,7 @@ import { RoleTrackQuestioner } from '../src/questioners/role-track-questioner.js
 import type { SampledBranch } from '../src/questioners/role-track-questioner.js';
 import { QuestionerFactory } from '../src/questioners/questioner-factory.js';
 import { TieredQuestioner } from '../src/questioners/tiered-questioner.js';
+import { aiAssistedDeveloperTrack, isBuilt } from '../src/role-track.js';
 import type { Difficulty } from '../src/questioners/tiered-questioner.js';
 import { IQuestioner } from '../src/questioners/questioner-interface.js';
 
@@ -252,5 +253,17 @@ describe('the backend-developer sitting the factory builds', () => {
         const stems = Array.from({ length: 10 }, () => questioner.displayQuestionAndAnswers()[0]);
 
         expect(stems.filter(stem => stem.length > 0)).toHaveLength(10);
+    });
+});
+
+describe('the ai-assisted-developer sitting the factory builds, E24', () => {
+    it('is a role track questioner of its own, not the developer fallback', () => {
+        expect(QuestionerFactory.create('ai-assisted-developer')).toBeInstanceOf(RoleTrackQuestioner);
+    });
+
+    it('draws from every branch of its own track that has a bank', () => {
+        const questioner = QuestionerFactory.create('ai-assisted-developer') as RoleTrackQuestioner;
+
+        expect(questioner.branches()).toHaveLength(aiAssistedDeveloperTrack.branches.filter(isBuilt).length);
     });
 });

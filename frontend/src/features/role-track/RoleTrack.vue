@@ -234,8 +234,8 @@ const start = async (branch: TrackBranch) => {
   await startType(branch.id, branch.questionerType, picked.value[branch.id] ?? []);
 };
 
-/** The questioner behind the whole-role sitting. QUIZ-132. */
-const ROLE_TEST = 'backend-developer';
+/** The questioner behind the whole-role sitting, keyed by track id. QUIZ-132. */
+const ROLE_TEST = props.trackId ?? 'backend-developer';
 
 /**
  * QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws

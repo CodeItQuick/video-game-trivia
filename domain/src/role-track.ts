@@ -56,6 +56,27 @@ export const backendDeveloperTrack: RoleTrack = {
     ],
 };
 
+/**
+ * The second role, E24. Each branch carries a null type until its bank is
+ * wired, so the graph is drawn whole from the start.
+ */
+export const aiAssistedDeveloperTrack: RoleTrack = {
+    id: 'ai-assisted-developer',
+    label: 'AI-Assisted Developer',
+    branches: [
+        branch('prompting', 'Prompting', null),
+        branch('llm-fundamentals', 'How LLMs Work', null),
+        branch('context-retrieval', 'Context & Retrieval', null, ['llm-fundamentals']),
+        branch('llm-evaluation', 'Evaluating LLM Output', null, ['llm-fundamentals']),
+        branch('llm-apis', 'Building on LLM APIs', null, ['llm-fundamentals']),
+        branch('ai-code-review', 'Reviewing AI-Generated Code', null, ['prompting']),
+        branch('ai-workflow', 'AI-Assisted Workflow', null, ['prompting']),
+        branch('ai-governance', 'Responsible AI', null, ['prompting']),
+        branch('agentic-coding', 'Agents & Tool Use', null, ['llm-apis', 'context-retrieval']),
+        branch('ai-security', 'AI Security', null, ['agentic-coding']),
+    ],
+};
+
 export const roleTracks: readonly RoleTrack[] = [backendDeveloperTrack];
 
 /** The track with this id, or undefined. Callers answer 404 on undefined. */

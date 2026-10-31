@@ -17,6 +17,7 @@ import { apiDesignQuizDefinition } from '../quizzes/api-design/api-design-quiz.d
 import { concurrencyQuizDefinition } from '../quizzes/concurrency/concurrency-quiz.definition';
 import { observabilityQuizDefinition } from '../quizzes/observability/observability-quiz.definition';
 import { backendDeveloperQuizDefinition } from '../quizzes/backend-developer/backend-developer-quiz.definition';
+import { aiAssistedDeveloperQuizDefinition } from '../quizzes/ai-assisted-developer/ai-assisted-developer-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -84,5 +85,6 @@ export const quizRegistry: QuizDefinition[] = [
   concurrencyQuizDefinition,
   observabilityQuizDefinition,
   backendDeveloperQuizDefinition,
+  aiAssistedDeveloperQuizDefinition,
 ];
 

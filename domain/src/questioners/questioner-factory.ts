@@ -21,7 +21,7 @@ import { ObservabilityQuestioner } from './observability-questioner.js';
 // track's branches. Both uses sit inside function bodies, so neither runs while
 // the modules are still loading.
 import { RoleTrackQuestioner } from './role-track-questioner.js';
-import { backendDeveloperTrack, isBuilt } from '../role-track.js';
+import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
 export type QuestionerType = string;
 
@@ -47,18 +47,26 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'api-design': () => new ApiDesignQuestioner(),
     'concurrency': () => new ConcurrencyQuestioner(),
     'observability': () => new ObservabilityQuestioner(),
-    // QUIZ-132. Ten questions across the whole role, built from the branches
-    // that have a bank. A branch added without one is skipped rather than
-    // dispatched to the developer fallback.
-    'backend-developer': () => new RoleTrackQuestioner(
-        backendDeveloperTrack.branches
+    // QUIZ-132. A role test is keyed by its track id.
+    'backend-developer': () => roleTest(backendDeveloperTrack),
+    'ai-assisted-developer': () => roleTest(aiAssistedDeveloperTrack),
+};
+
+/**
+ * Ten questions across the whole role, built from the branches that have a
+ * bank. A branch added without one is skipped rather than dispatched to the
+ * developer fallback.
+ */
+function roleTest(track: RoleTrack): IQuestioner {
+    return new RoleTrackQuestioner(
+        track.branches
             .filter(isBuilt)
             .map(branch => ({
                 questionerType: branch.questionerType!,
                 questioner: QuestionerFactory.create(branch.questionerType!),
             })),
-    ),
-};
+    );
+}
 
 /**
  * Every type the factory answers with something other than the fallback.

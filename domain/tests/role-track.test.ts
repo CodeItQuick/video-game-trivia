@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+    aiAssistedDeveloperTrack,
     backendDeveloperTrack,
     isBuilt,
     roleTracks,
@@ -82,6 +83,20 @@ describe('trackById', () => {
 
     it('answers undefined for a track that does not exist', () => {
         expect(trackById('astronaut')).toBeUndefined();
+    });
+});
+
+describe('the AI-Assisted Developer track, E24', () => {
+    it('is sound while its branches are being built', () => {
+        expect(trackProblems(aiAssistedDeveloperTrack)).toEqual([]);
+    });
+
+    it('draws all ten branches', () => {
+        expect(aiAssistedDeveloperTrack.branches).toHaveLength(10);
+    });
+
+    it('starts from a branch that depends on nothing', () => {
+        expect(aiAssistedDeveloperTrack.branches.some(branch => branch.dependsOn.length === 0)).toBe(true);
     });
 });
 

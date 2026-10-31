@@ -46,16 +46,23 @@ const QUESTIONERS = {
     'api-design': () => new api_design_questioner_js_1.ApiDesignQuestioner(),
     'concurrency': () => new concurrency_questioner_js_1.ConcurrencyQuestioner(),
     'observability': () => new observability_questioner_js_1.ObservabilityQuestioner(),
-    // QUIZ-132. Ten questions across the whole role, built from the branches
-    // that have a bank. A branch added without one is skipped rather than
-    // dispatched to the developer fallback.
-    'backend-developer': () => new role_track_questioner_js_1.RoleTrackQuestioner(role_track_js_1.backendDeveloperTrack.branches
+    // QUIZ-132. A role test is keyed by its track id.
+    'backend-developer': () => roleTest(role_track_js_1.backendDeveloperTrack),
+    'ai-assisted-developer': () => roleTest(role_track_js_1.aiAssistedDeveloperTrack),
+};
+/**
+ * Ten questions across the whole role, built from the branches that have a
+ * bank. A branch added without one is skipped rather than dispatched to the
+ * developer fallback.
+ */
+function roleTest(track) {
+    return new role_track_questioner_js_1.RoleTrackQuestioner(track.branches
         .filter(role_track_js_1.isBuilt)
         .map(branch => ({
         questionerType: branch.questionerType,
         questioner: QuestionerFactory.create(branch.questionerType),
-    }))),
-};
+    })));
+}
 /**
  * Every type the factory answers with something other than the fallback.
  *
