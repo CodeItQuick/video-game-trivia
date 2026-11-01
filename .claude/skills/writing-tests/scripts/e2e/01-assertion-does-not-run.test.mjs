@@ -39,6 +39,19 @@ describe('1. An assertion that does not run on every pass', () => {
             });
         `, fails(1, { controlFlow: ['spec.test.ts:2: || fallback inside a test body (test starts line 1)'] }));
 
+        check('fails on a ?? fallback, which hides which side held', spec`
+            it('scores an answer', () => {
+                expect(answer.score ?? 0).toBe(1);
+            });
+        `, fails(1, { controlFlow: ['spec.test.ts:2: ?? fallback inside a test body (test starts line 1)'] }));
+
+        check('passes on ?. and ??=, which do not choose a side of an assertion', spec`
+            it('scores an answer', () => {
+                cache.score ??= 1;
+                expect(answer?.score).toBe(1);
+            });
+        `, passes(1));
+
         check('passes when the test asserts the condition, then the result', spec`
             it('scores a correct answer', () => {
                 expect(answer.correct).toBe(true);
@@ -128,6 +141,14 @@ describe('1. An assertion that does not run on every pass', () => {
                 expect(page.url()).toBe('/done');
             });
         `, passes(1, { helper: ['spec.test.ts:2: for in a test-file helper (helper starts line 1)'] }));
+
+        check('warns on a ?? fallback in a helper', spec`
+            const scoreOf = answer => answer.score ?? 0;
+
+            it('scores an answer', () => {
+                expect(scoreOf(answer)).toBe(1);
+            });
+        `, passes(1, { helper: ['spec.test.ts:1: ?? fallback in a test-file helper (helper starts line 1)'] }));
 
         check('warns on a ternary in an arrow helper', spec`
             const answerFor = question => question.likert ? 3 : 0;

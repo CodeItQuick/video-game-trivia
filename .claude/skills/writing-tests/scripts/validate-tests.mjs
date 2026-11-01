@@ -32,6 +32,7 @@ const BRANCHES = [
     { pattern: /\btry\s*\{/g, name: 'try/catch' },
     { pattern: /\s\?\s[^:]*\s:\s/g, name: 'ternary' },
     { pattern: /\|\|/g, name: '|| fallback' },
+    { pattern: /\?\?(?!=)/g, name: '?? fallback' },
 ];
 
 const LOOPS = [
@@ -251,8 +252,19 @@ function foldedComparisons(source, span) {
     return found;
 }
 
-/** A test body with comments dropped and whitespace collapsed; literals kept. */
-const normalisedBody = (source, span) => blankComments(source.slice(span.start, span.end + 1)).replace(/\s+/g, ' ').trim();
+/**
+ * Whitespace reduced to what changes the meaning: a space between two words
+ * stays one space, and a space next to punctuation goes. A string literal
+ * keeps its punctuation and has its whitespace collapsed. Known ceiling: `a + +b`
+ * and `a++b` compare equal, and no real pair of tests differs by that.
+ */
+const squeezed = text => text
+    .replace(/('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\s*([^\w\s$'"`])\s*|\s+/g,
+        (match, literal, punctuation) => literal?.replace(/\s+/g, ' ') ?? punctuation ?? ' ')
+    .trim();
+
+/** A test body with comments dropped and spacing squeezed; literals kept. */
+const normalisedBody = (source, span) => squeezed(blankComments(source.slice(span.start, span.end + 1)));
 
 export function checkFile(path, source) {
     const clean = blankNoise(source);
@@ -544,11 +556,9 @@ export function definitionsIn(source) {
     const definitions = [];
 
     const add = (name, kind, start, end) => {
-        const body = blankComments(source.slice(start, end))
+        const body = squeezed(blankComments(source.slice(start, end))
             .replace(/^export\s+/, '')
-            .replace(new RegExp(`\\b${name}\\b`), '<name>')
-            .replace(/\s+/g, ' ')
-            .trim();
+            .replace(new RegExp(`\\b${name}\\b`), '<name>'));
         definitions.push({ name, kind, body });
     };
 

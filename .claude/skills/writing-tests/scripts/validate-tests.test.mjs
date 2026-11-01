@@ -15,6 +15,7 @@ const CONTROL_FLOW = {
     'try/catch': 'try { parse(bad); } catch (error) { expect(error).toBe(1); }',
     'ternary': 'expect(score).toBe(reversed ? 2 : 4);',
     '|| fallback': 'expect(a || b).toBe(1);',
+    '?? fallback': 'expect(a ?? b).toBe(1);',
     'for': 'for (const x of xs) expect(x).toBe(1);',
     'while': 'while (more()) next();\nexpect(a).toBe(1);',
     'forEach': 'xs.forEach(x => expect(x).toBe(1));',

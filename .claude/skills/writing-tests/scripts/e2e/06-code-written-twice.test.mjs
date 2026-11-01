@@ -45,6 +45,27 @@ describe('6. Code written twice', () => {
             `,
         }, fails(2, { copied: ['startQuiz / beginQuiz: same body in 2 spec files — a.test.ts, b.test.ts'] }));
 
+        check('fails on a helper copied with different spacing', {
+            'a.test.ts': code`
+                function startQuiz(page) {
+                    return page.click('#start');
+                }
+
+                it('starts the first quiz', () => {
+                    expect(startQuiz(firstPage)).toBe(true);
+                });
+            `,
+            'b.test.ts': code`
+                function startQuiz( page ) {
+                    return page.click( '#start' );
+                }
+
+                it('starts the second quiz', () => {
+                    expect(startQuiz(secondPage)).toBe(true);
+                });
+            `,
+        }, fails(2, { copied: ['startQuiz: same body in 2 spec files — a.test.ts, b.test.ts'] }));
+
         check('fails on a string constant copied into two files', {
             'a.test.ts': code`
                 const HOST = 'http://localhost:3000';
@@ -182,6 +203,36 @@ describe('6. Code written twice', () => {
                 expect(scoreOf(correctAnswer)).toBe(1);
             });
         `, fails(1, { twice: ['same test body at spec.test.ts:1, spec.test.ts:5'] }));
+
+        check('fails when the two bodies differ only in spacing inside parentheses', spec`
+            it('scores a correct answer', () => {
+                expect(scoreOf(correctAnswer)).toBe(1);
+            });
+
+            it('gives a point for a right answer', () => {
+                expect( scoreOf( correctAnswer ) ).toBe( 1 );
+            });
+        `, fails(1, { twice: ['same test body at spec.test.ts:1, spec.test.ts:5'] }));
+
+        check('passes when two bodies differ in a word, though spacing is ignored', spec`
+            it('scores a new date', () => {
+                expect(scoreOf(new Date(0))).toBe(1);
+            });
+
+            it('scores a call to newDate', () => {
+                expect(scoreOf(newDate(0))).toBe(1);
+            });
+        `, passes(1));
+
+        check('passes when two bodies differ only inside a string', spec`
+            it('names the first factor', () => {
+                expect(nameOf(first)).toBe('a, b');
+            });
+
+            it('names the second factor', () => {
+                expect(nameOf(first)).toBe('a,b');
+            });
+        `, passes(1));
 
         check('passes when each test checks a different behavior', spec`
             it('scores a correct answer', () => {
