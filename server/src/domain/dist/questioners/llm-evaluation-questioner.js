@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../llm_evaluation_questions/junior.
 const mid_js_1 = __importDefault(require("../llm_evaluation_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../llm_evaluation_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../llm_evaluation_questions/staff.js"));
+const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-evaluation-categories.js");
 class LLMEvaluationQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = llm_evaluation_categories_js_1.LLM_EVALUATION_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Evaluating LLM Output (Junior Eval Engineer)',

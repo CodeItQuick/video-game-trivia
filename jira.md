@@ -17887,12 +17887,133 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+**E29 is complete, 2026-11-01.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 129 rows at L4 with 108 keyable
+and 17 folklore, from 38 keyable and 7 folklore at the start. Every one of the
+400 questions keys a `strong` or `moderate` claim, at **3.70 questions a
+claim**, and none is uncited. All three sharpening gates read 0 for all four
+tier files, and a hand read of all 400 keys found no miskey. Thirteen tickets
+shipped in one day, and no defect was filed. No claim reached the ceiling of
+five. The line nearest its ceiling is Repeatability, 66 questions over 16
+growable claims with every one at four, so that line is where the next pass on
+this bank starts, and it needs research first: how often teams rerun an eval
+after a model update is still unsearched.
+
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. All `*-categories.ts` files were read, and
+the eleven other AI ledgers were grepped for judge, benchmark, evaluation,
+contamination, temperature and repeated-run subjects, before the lines below
+were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Temperature and sampling as a model property, and why greedy output still varies | **llm_fundamentals** | `llm_fundamentals-08` to `-10`, `-57`, `-61`, `-62`. Here `-20`, `-22` and `-42` duplicate `-08`, `-57` and `-09`, keep their three questions and key no new one |
+| What output variation does to a measurement: a pass rate, a ranking, a judge verdict | **llm_evaluation**, by a hand-drawn seam | `-21`, `-23` to `-25` |
+| A single-prompt benchmark score as a prompting effect | **prompting** | `prompting-71` and `-72`, which the Prompting epic settles. None is duplicated here |
+| Agent benchmark validity, such as SWE-bench | **agentic_coding** | `agentic_coding-01` to `-04` |
+| The adequacy of the tests inside a code benchmark | **ai_code_review** | `ai_code_review-08` and `-39` |
+| Faithfulness metrics for retrieval citations | **context_retrieval** | `context_retrieval-41` and `-69` |
+| Calibration and hallucination | **llm_fundamentals** | `llm_fundamentals-23`, `-51`, `-54`, `-55` |
+| What a benchmark says about an attack or a defense | **ai_security** | `ai_security-34` and `-40` |
+| Eval sets, judges, repeatability, contamination and general benchmark validity | **llm_evaluation** | `-02` to `-41`. `llm_fundamentals` names this ledger as the owner of contamination and benchmark validity |
+
+**One overlap is found and left to the coordinator.** `llm_evaluation-20`,
+`-22` and `-42` grade the same findings as `llm_fundamentals-08`, `-57` and
+`-09`. Neither ledger is edited here. The seam above stops either bank from
+growing on them.
+
+### The vocabulary
+
+Six lines, cut by the question a developer asks before trusting a measurement of
+model output: what skews a model grader and how to correct it, how far a model
+grader agrees with people, whether a result repeats, whether the model saw the
+test, what a benchmark score says about real work, and how to build and read an
+eval set of your own. Each line passes all three tests in `CONTEXT.md`. The
+counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Judge Bias & Mitigation | which of two answers does a judge favor? | a debiased mid-tier judge matches a frontier judge, and an ensemble keeps shared bias | **8**, `-04` to `-08`, `-13`, `-14`, `-19` |
+| Judge Validation | does a judge grade correctly without a reference answer? | raw judge scores inflate false positives, and a small human calibration set corrects them | **9**, `-02`, `-03`, `-09` to `-12`, `-15` to `-17` |
+| Repeatability | does one passing run show that the model handles the task? | accuracy and run-to-run agreement come apart | **4**, `-21`, `-23` to `-25`, plus `-20` and `-22` on the seam |
+| Benchmark Contamination | how common is contamination in popular models? | larger models gain more from contamination | **6**, `-26` to `-31` |
+| Benchmark Validity | does a general benchmark score predict your task? | benchmark items are not a random sample, and item correlations change rankings | **4**, `-34` to `-37` |
+| Building Eval Sets | how do product teams evaluate in practice? | CLT error bars on a small eval are too narrow, and subset prediction fails on a stronger new model | **5**, `-33`, `-38` to `-41` |
+
+No line is at zero, so the "probe first" row of the skill does not fire. The
+order is retag first, then research.
+
+**LLM Judges was rejected as one line.** It held 18 of 40 questions against 4,
+more than three times its thinnest neighbour, and it held two subjects.
+
+**Statistics was rejected as its own line.** Two claims sat under it, and a
+seventh line cannot be filled. It sits inside Building Eval Sets.
+
+**Temperature was rejected.** It names a setting, the second test, and
+`llm_fundamentals` grades it.
+
+**Leaderboards was rejected.** It names a product class, the second test.
+
+**Prompt Sensitivity was rejected.** `prompting` grades it.
+
+**Agent Benchmarks was rejected.** `agentic_coding-01` to `-04` grade it.
+
+**Retrieval Faithfulness Metrics was rejected.** `context_retrieval-41` and
+`-69` grade it.
+
+**Calibration & Hallucination was rejected.** `llm_fundamentals` grades both.
+
+**Safety Evaluation was rejected.** `ai_security-34` and `-40` grade it, and no
+claim here does.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16 keyable claims a line**,
+`claim-budget.mjs --target 80`, and the aim is 20. The ledger holds 36 keyable
+claims inside the lines that may key a new question, so the gate is **60 claims
+away**. Repeatability and Benchmark Validity, at 4, are furthest from it.
+
+### The rounds
+
+Five rounds of 72 over 24 cells, at three a cell. Round 1 fills the two empty
+cells and takes every line past ten.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-371 · Group the Evaluating LLM Output bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `llm-evaluation-categories.ts` declares the six lines,
+the two seams and nine rejected lines, the questioner exposes them, and all
+forty questions carry the category first and a descriptive second tag.
+`'llm-evaluation'` is in `UNDER_CONVERSION`. Domain 452 and server 319 passing.
+The citation dry run reports 40 questions cited before and after the retag, and
+the entry diff reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 3 | 3 | 1 | 2 | 9 |
+| Judge Validation | 2 | 1 | 5 | 1 | 9 |
+| Repeatability | 3 | 2 | 1 | 1 | 7 |
+| Benchmark Contamination | 1 | 2 | 2 | 1 | 6 |
+| Benchmark Validity | 1 | 1 | **0** | 2 | 4 |
+| Building Eval Sets | **0** | 1 | 1 | 3 | 5 |
+
+**Two empty cells of 24, a per-category floor of 4, tier spread 1.00x.**
+
+**Claim budget per line**, keyable by hand count against a gate of 16: Judge
+Bias 8, Judge Validation 9, Repeatability 4, Contamination 6, Benchmark Validity
+4, Eval Sets 5. `answer-length-stats.mjs` flags junior 0, mid 2, senior 2 and
+staff 1 of 10, each a three-word key against two-word distractors.
+`option-parallelism.mjs` flags 2 of 40 and `question-friction.mjs` 0 of 40. The
+epic's quality bar asks for all three gates at 0 on all 400, so round 1 levels
+these five keys and the two shapes in place.
 **Discovered by:** planning E29 on 2026-11-01.
 
 Draw the category lines for `domain/src/llm_evaluation_questions/`, declare them, retag all forty
@@ -17918,8 +18039,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-372 · Hold the Evaluating LLM Output tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-371
+
+**Shipped:** 2026-11-01. `domain/tests/llm-evaluation-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty category,
+a floor of 4 and the tiers within a tenth, with `TOLERANCE` named for the
+draw. No-empty-cell is left for QUIZ-378. Domain 458 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 `domain/tests/llm-evaluation-bank.test.ts`, modelled on
@@ -17935,7 +18061,19 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-373 · Take the Evaluating LLM Output ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, 55 new sources, **29 keyable
+claims** (`-49` to `-70`, `-72` to `-77`: 7 `strong`, 22 `moderate`) and one
+`contested` row, `-71`, on expert rubrics for a judge. Every keyable row carried
+a Boundary already, so the pass aimed at the single-source rows and the thin
+lines. `-10`, `-21`, `-24` and `-41` gained a second source. `-01`, `-18` and
+`-32` stay `contested` with their reasons logged in `## Open gaps`: no pass-3
+source settled the boundary that each row names. Maturity reads L3 and
+`validate-ledger.mjs` passes. **Measured rate: 4.8 keyable claims a query.**
+Keyable goes from 38 to 67. Lines by hand count, less the three seam rows:
+Judge Bias 14, Judge Validation 11, Repeatability 10, Contamination 6,
+Benchmark Validity 11, Eval Sets 12.
 **Discovered by:** planning E29 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -17953,7 +18091,17 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-374 · Harvest the folklore the Evaluating LLM Output distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 27 new
+sources, **seven folklore rows** (`-79`, `-83`, `-88`, `-94` to `-97`), each
+beside the finding that corrects it and each documented as a belief by the
+source that then measures it false, and **13 keyable findings** banked on the
+way (`-78`, `-80` to `-82`, `-84` to `-87`, `-89` to `-93`). `-16` and `-70`
+gained a source. Folklore goes from 7 to 14, keyable from 67 to 80. Folklore per
+line: Judge Bias 2, Judge Validation 3, Repeatability 3 (one on the seam),
+Contamination 2, Benchmark Validity 2, Eval Sets 2. Measured rate: 4.3 keyable
+claims a query, with the folklore as the aim.
 **Discovered by:** planning E29 on 2026-11-01.
 
 7 folklore rows serve forty questions today, and 400 questions need
@@ -17969,7 +18117,23 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-375 · Evidence for the thinnest Evaluating LLM Output categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 28 new sources, **11 keyable
+claims** (`-98`, `-99`, `-101` to `-109`: 5 `strong`, 6 `moderate`) and two
+folklore rows, `-100` and `-110`. After passes 3 and 4 the thinnest lines were
+Benchmark Validity and Repeatability at 11 and Contamination and Eval Sets at
+12. The pass took Benchmark Validity to 15 (label errors and label noise),
+Repeatability to 13 (silent model changes and regression after an upgrade) and
+Judge Validation to 17 (lexical metrics, weak judges). `-09`, `-35` and `-54`
+gained a source. No claim went to another ledger: the tool-calling benchmark
+audit that came back belongs to agent evaluation and was left ungraded. Keyable
+91. **Measured rate: 3.7 keyable claims a query.** Eleven claims short of the
+gate remain (Repeatability 3, Contamination 4, Benchmark Validity 1, Eval Sets
+3), which three queries at this rate would only just reach, so **QUIZ-376 is
+re-sliced to five queries**, as the E26 rules authorise. Lines: Judge Bias 17,
+Judge Validation 17, Repeatability 13, Contamination 12, Benchmark Validity 15,
+Eval Sets 13.
 **Depends on:** QUIZ-371, QUIZ-373
 **Discovered by:** planning E29 on 2026-11-01.
 
@@ -17985,7 +18149,22 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-376 · Take the remaining Evaluating LLM Output categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 6, re-sliced by QUIZ-375 from three queries to
+seven. 34 new sources, **18 keyable claims** (`-111` to `-128`: 2 `strong`, 16
+`moderate`) and one folklore row, `-129`, on LLM annotators as a replacement for
+human labels. Repeatability went from 13 to 16 (pass@k and test aggregation),
+Contamination from 12 to 18 (indirect leakage, detector failure, soft
+contamination), Benchmark Validity to 17 (reporting gaps) and Eval Sets to 19
+(error analysis, locked test sets, annotator disagreement). `-26`, `-27` and
+`-50` gained a source. **Keyable 108, 106 of them inside the lines, and every
+line at 16 or more by hand count**: Judge Bias 17, Judge Validation 19,
+Repeatability 16, Contamination 18, Benchmark Validity 17, Eval Sets 19.
+`claim-budget.mjs` still reports per referenced claim, so QUIZ-377 is what makes
+it read the ledger, as QUIZ-288 recorded for security. Rate 2.6 keyable claims a
+query, because the late queries aimed at the lines with the fewest claims.
+Folklore 17.
 **Depends on:** QUIZ-375
 **Discovered by:** planning E29 on 2026-11-01.
 
@@ -17999,7 +18178,19 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-377 · Map the Evaluating LLM Output ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **70 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+validator names each as a warning and passes. `validate-citation-wiring.mjs`
+passes, the dry run cites 40 of 40, and `citation-entry-diff.mjs --area
+llm_evaluation` reads 0 added, 9 changed, 0 removed against the commit before.
+Every one of the nine is a `boundary` or `sources` field of a claim that passes
+3 to 6 gave a second source (`-09`, `-10`, `-16`, `-21`, `-24`, `-26`, `-27`,
+`-35`, `-41`). No stem moved. The regenerated file ships in this diff, so the
+rounds diff clean against it. Domain 458 passing.
 **Depends on:** QUIZ-374, QUIZ-376
 **Discovered by:** planning E29 on 2026-11-01.
 
@@ -18016,8 +18207,38 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-378 · Grow the Evaluating LLM Output bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-372, QUIZ-377
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** Three a cell. The no-empty-cell guard ships in this diff and
+the floor is ratcheted to 16. Domain 459 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 6 | 6 | 4 | 5 | 21 |
+| Judge Validation | 5 | 4 | 8 | 4 | 21 |
+| Repeatability | 6 | 5 | 4 | 4 | 19 |
+| Benchmark Contamination | 4 | 5 | 5 | 4 | 18 |
+| Benchmark Validity | 4 | 4 | 3 | 5 | 16 |
+| Building Eval Sets | 3 | 4 | 4 | 6 | 17 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-379 can run. 112 questions key 107 distinct claims, the most on any
+one claim is two, and 11 new questions carry a folklore distractor. The five
+answers that QUIZ-371 flagged for length and the two option shapes were levelled
+in place, with no key changed in meaning and no stem touched, so all three
+sharpening gates read 0 for the original forty too.
+
+**The scripts ran the round.** The append refused nothing. A pre-append check
+of the batch caught two keys at plus 50 percent and one at minus 40 percent,
+fixed before the apply, so `answer-length-stats.mjs` reads 0 of 28 per tier
+file, option parallelism 0 of 112 and friction 0 of 112. The citation entry diff
+reads **72 added, 0 changed, 0 removed**. All four tier files again ended
+without a trailing comma, the QUIZ-296 defect, and a one-line script added it
+before the build.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -18039,8 +18260,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-379 · Offer the Evaluating LLM Output topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-378
+
+**Shipped:** 2026-11-01. `llm-evaluation-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting state
+on this branch. `bank-grid.mjs` shows every category at 16 or more and no empty
+cell. Server 319 and frontend 697 passing. No component work: the picker has
+been one component since QUIZ-162.
 **Discovered by:** planning E29 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -18055,8 +18282,18 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-380 · Grow the Evaluating LLM Output bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-378
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines: Judge Bias 33, Judge
+Validation 32, Repeatability 30, Contamination 30, Benchmark Validity 29, Eval
+Sets 30. The cell quotas follow a plan that spreads each cell's remaining need
+over the rounds left, toward a final grid of 66 or 67 a line. The append refused
+nothing. The pre-append check caught six option shapes and two key lengths,
+fixed before the apply, so all three gates read 0 of 184. Entry diff **72 added,
+0 changed, 0 removed**. 184 questions over 106 keyable claims, at most three on
+any one claim. Domain 459 and server 319 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-378 apply, less the
@@ -18065,8 +18302,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-381 · Grow the Evaluating LLM Output bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-380
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines: Judge Bias 45, Judge
+Validation 43, Repeatability 43, Contamination 42, Benchmark Validity 41, Eval
+Sets 42. Aimed at the claims still carrying one question, and every keyable
+claim now carries two or more. The append refused nothing. The pre-append check
+caught four option shapes, three key lengths and one stem at eleven words, fixed
+before the apply, so all three gates read 0 of 256. Entry diff **72 added, 0
+changed, 0 removed**. At most three questions on any one claim. Domain 459 and
+server 319 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-378 apply, less the
@@ -18075,8 +18322,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-382 · Grow the Evaluating LLM Output bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-381
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. Lines: Judge Bias 56, Judge
+Validation 54, Repeatability 55, Contamination 54, Benchmark Validity 55, Eval
+Sets 54. Most keyable claims now carry three questions, and the most on any one
+is four. The append refused the batch once, on one stem already used by the
+System Design bank, and took it after the stem was reworded. The pre-append
+check caught five option shapes and eight key lengths, fixed before the apply,
+so all three gates read 0 of 328. Entry diff **72 added, 0 changed, 0
+removed**. Domain 459 and server 319 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-378 apply, less the
@@ -18085,8 +18342,47 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-383 · Grow the Evaluating LLM Output bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-382
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x.
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 17 | 17 | 16 | 17 | 67 |
+| Judge Validation | 17 | 17 | 17 | 16 | 67 |
+| Repeatability | 16 | 17 | 17 | 16 | 66 |
+| Benchmark Contamination | 17 | 16 | 17 | 17 | 67 |
+| Benchmark Validity | 17 | 16 | 17 | 17 | 67 |
+| Building Eval Sets | 16 | 17 | 16 | 17 | 66 |
+
+The append refused nothing. The pre-append check caught six option shapes,
+three key lengths and six stems at eleven words, fixed before the apply. **All
+three sharpening gates read 0 of 100 for every tier file, the original forty
+included**, and no tier file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 400 questions over 108 claims, at most four on any one
+claim, and 34 distractor references point at folklore rows.
+
+**Every one of the 400 questions was read by hand against its keyed claim**,
+checking that `c` is true per the claim, that no other option is also true, and
+that the explanation agrees. No miskey was found. Two questions were rewritten
+in place, with no stem changed:
+
+- `junior.ts#75` asked about exact ZebraLogic copies, a source detail outside
+  `-119`, which grades semantic duplicates. The setup and the options now ask
+  about CodeForces semantic duplicates, the figure the claim records.
+- `mid.ts#53` left out the condition that `-114` needs, a small answer space,
+  so "It rewards lucky guesses" was not certain. The setup now names
+  numeric-answer math.
+
+About seven keys rest on a detail from the cited source that the claim row does
+not repeat, such as the 92.5 percent single-shot agreement in `junior.ts#54` and
+the per-prompt router in `senior.ts#60`. Each is true per the source and was
+left, because a change to a row's boundary moves its citation entry. Domain 459, server 319 and frontend 697
+passing, and the domain linter reports 0 errors and 4 warnings. The epics table
+and `NOW.md` are left to the coordinator, who merges this branch.
 **Discovered by:** planning E29 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E29 row
