@@ -732,6 +732,204 @@ const aiCodeReviewSeniorQuestions = [
         tags: ['Pull Request Outcomes', 'Vendor Choice'],
         explanation: 'In 2025 data, reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and a second study put Codex below and Devin above the human revert rate. The two counted reverts differently.'
     },
+    {
+        setup: 'A generated sorting routine passes all tests. Production latency matters for this service.',
+        question: 'What should you assume about its efficiency?',
+        a: 'Expert level',
+        b: 'Always optimal',
+        c: 'Possibly poor',
+        e: 'Never slower',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Efficiency Review'],
+        explanation: 'Against expert solutions, GPT-4 code averaged 3.12 times the execution time in 2024, and the best model reached about 62 percent of expert efficiency in 2025. Against average human code the picture is mixed. Measure before shipping.'
+    },
+    {
+        setup: 'An agent\'s pull request claims a 40 percent speed-up. It merged quickly.',
+        question: 'What did a 2026 study find about such merged fixes?',
+        a: 'Always delivered',
+        b: 'Mostly delivered',
+        c: 'Often undelivered',
+        e: 'Never measured',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Optimization Claims'],
+        explanation: 'Re-executed agent performance fixes in 2026 often did not deliver the claimed gains, and on 65 real Java tasks in 2025 LLM optimizations were volatile and lagged humans. Benchmark the claim yourself.'
+    },
+    {
+        setup: 'Your evaluation of a code assistant uses only self-contained benchmark functions.',
+        question: 'What does that miss for your codebase?',
+        a: 'Syntax rules',
+        b: 'File names',
+        c: 'Dependency failures',
+        e: 'Comment style',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Real Projects'],
+        explanation: 'On 100 real Java methods in 2024, assistants failed far more when a method depended on other classes, and a study of nine 2023-24 models found real-project bugs distributed differently from benchmark bugs. Self-contained tests miss the risk.'
+    },
+    {
+        setup: 'Your team must decide how many LLM-generated tests to add to a mature suite.',
+        question: 'How many raised coverage after Meta\'s filters?',
+        a: 'Nearly all',
+        b: 'Most of them',
+        c: 'About a quarter',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Keep Rate'],
+        explanation: 'TestGen-LLM at Meta in 2024 found 75 percent of generated tests built, 57 percent passed reliably and 25 percent raised coverage, and engineers accepted 73 percent of what survived. Most generated tests are filtered out.'
+    },
+    {
+        setup: 'Your agent pipeline has a self-review step and a test step.',
+        question: 'Which step does the self-correction evidence back?',
+        a: 'Self-review step',
+        b: 'Both equally',
+        c: 'Test step',
+        e: 'Neither step',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Outside Feedback'],
+        explanation: 'A 2024 survey found prompted self-correction without external feedback unreliable, while self-repair from reliable feedback such as test results worked; 2025 models gained 4.9 to 30 points from execution errors. Trust the test step.'
+    },
+    {
+        setup: 'A model writes its own tests, then repairs its code until those tests pass.',
+        question: 'What risk did a 2025 study identify?',
+        a: 'Slow repair',
+        b: 'No repair',
+        c: 'Biased repair',
+        e: 'Lost code',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Biased Repair'],
+        explanation: 'In 2025, self-generated tests introduced bias into self-repair on self-contained Python tasks, and 2023 work found the feedback stage was the bottleneck. A model that grades its own homework passes it.'
+    },
+    {
+        setup: 'Human reviewers handle both AI-generated and human-written code in 300 projects.',
+        question: 'How did their review rounds differ for AI code?',
+        a: 'Fewer rounds',
+        b: 'Same rounds',
+        c: 'More rounds',
+        e: 'Zero rounds',
+        mmr: 300,
+        tags: ['Human Review', 'Review Rounds'],
+        explanation: 'Human reviewers exchanged 11.8 percent more rounds when the code was AI-generated in 278,790 conversations from 2025-26, and gave feedback on understanding and testing that agents did not. AI code costs human review time.'
+    },
+    {
+        setup: 'A reviewer\'s approval rate for agent pull requests rose over seven months.',
+        question: 'What did a study say best explained it?',
+        a: 'Better agents',
+        b: 'Smaller changes',
+        c: 'Reviewer habituation',
+        e: 'Stricter tests',
+        mmr: 300,
+        tags: ['Human Review', 'Approval Rates'],
+        explanation: 'Among 400 repeat reviewers, approval rose from 30.1 to 36.8 percent while inline comments fell and pull request size stayed flat, a pattern the 2026 authors found most consistent with habituation under workload.'
+    },
+    {
+        setup: 'Students judged LLM code and often assumed it was correct.',
+        question: 'What barrier did the study name?',
+        a: 'Slow typing',
+        b: 'Bad screens',
+        c: 'Automation bias',
+        e: 'Long lectures',
+        mmr: 300,
+        tags: ['Human Review', 'Automation Bias'],
+        explanation: 'A 2025 study of 32 CS1 students found per-task success of 32.5 percent in understanding generated code, with automation bias among the key barriers. Trusting the machine replaced reading the code.'
+    },
+    {
+        setup: 'A filter predicts which completions a developer will accept without ever reading the code.',
+        question: 'What does its success imply about acceptance?',
+        a: 'Measures correctness',
+        b: 'Measures quality',
+        c: 'Reflects behavior',
+        e: 'Reflects security',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Code-Blind Filters'],
+        explanation: 'Telemetry-only filters in 2025-26 predicted acceptance well and one nearly doubled acceptance from 18.4 to 34.2 percent. If you can predict acceptance without the code, acceptance reflects the developer more than the code.'
+    },
+    {
+        setup: 'Programmers clarified intent with tests before an LLM generated code.',
+        question: 'What happened to how well they evaluated the code?',
+        a: 'Got worse',
+        b: 'Stayed same',
+        c: 'Got better',
+        e: 'Got random',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Intent Tests'],
+        explanation: 'In a 2024 study with 15 programmers, a test-driven workflow made participants significantly more likely to evaluate AI code correctly, with less cognitive load, and live values did the same in 2023. Making checks cheap helps judgment.'
+    },
+    {
+        setup: 'Your tool shades the tokens the model was least confident about.',
+        question: 'What did a 2023 study find this shading does?',
+        a: 'Speeds review',
+        b: 'Finds bugs',
+        c: 'Little help',
+        e: 'Prevents errors',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Model Uncertainty'],
+        explanation: 'Highlighting tokens by generation probability gave no benefit over no highlighting for 30 programmers in 2023, while highlighting likely-edited tokens helped. The model\'s confidence is not a map of its mistakes.'
+    },
+    {
+        setup: 'An adversarial multi-model pipeline vets defects that LLMs propose in libraries.',
+        question: 'What share of proposals did it discard?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 80 percent',
+        e: 'About 99 percent',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Proposed Defects'],
+        explanation: 'Over a 31-day campaign in 2026, the pipeline killed about 79 percent of 171 candidates before disclosure, and ten model reviewers once endorsed a nonexistent bug that a single test disproved. About half of Copilot review bugs were confirmed in another study.'
+    },
+    {
+        setup: 'An LLM drafts review comments on patches at two game and browser companies.',
+        question: 'Which comments were least often accepted?',
+        a: 'Refactor advice',
+        b: 'Name choices',
+        c: 'Functional bugs',
+        e: 'Format fixes',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Functional Comments'],
+        explanation: 'In 2024 at Mozilla and Ubisoft, functional comments were accepted about 5 percent of the time against about 18 percent for refactoring comments, and only 7 to 8 percent of all drafts were accepted. The AI is weakest where it matters most.'
+    },
+    {
+        setup: 'Your pipeline uses GPT-4o\'s correct-or-incorrect verdict as a merge gate for generated code.',
+        question: 'About how often was such a verdict right?',
+        a: 'Nine in ten',
+        b: 'Nearly always',
+        c: 'Two in three',
+        e: 'One in ten',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Verdict Accuracy'],
+        explanation: 'GPT-4o classified correctness right 68.5 percent of the time and Gemini 2.0 Flash 63.9 percent on 492 generated code blocks in 2025, and both did worse without the problem description. A one-in-three error rate is not a gate.'
+    },
+    {
+        setup: 'A project starts merging most agent pull requests without review to save time.',
+        question: 'What did a 2026 study associate with that?',
+        a: 'Less maintenance',
+        b: 'Fewer agents',
+        c: 'More maintenance',
+        e: 'Fewer bugs',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Skipped Review'],
+        explanation: 'Across 182 repositories, each 10-point rise in the no-review rate went with about 6 percent more maintenance burden on agent code. It is an association, but the saved review time comes back as fixes.'
+    },
+    {
+        setup: 'Your org will run many agents in parallel on the same repositories.',
+        question: 'What merge-conflict rate did a large simulation find?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'Over 25 percent',
+        e: 'Over 75 percent',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Conflict Rates'],
+        explanation: 'Deterministic merge simulation of over 107,000 agent pull requests from 2025-26 found 27.67 percent conflicting, with large variation across agents. Parallel agents need integration planning.'
+    },
+    {
+        setup: 'Agent X merges 90 percent of its pull requests, agent Y only 60 percent.',
+        question: 'What should you check before ranking them?',
+        a: 'Logo color',
+        b: 'Release date',
+        c: 'Repository mix',
+        e: 'Token price',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Merge Signals'],
+        explanation: 'Repository popularity moved agent merge rates from 91.58 to 60.05 percent across 2.7 million pull requests in 2026, inside every agent, and only 35.7 percent of rejections were clear agent failures. Compare like with like.'
+    },
 ];
 
 export default aiCodeReviewSeniorQuestions;

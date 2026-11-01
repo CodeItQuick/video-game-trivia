@@ -18472,8 +18472,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-408 · Grow the Reviewing AI-Generated Code bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-407
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 53, zero empty cells, tier spread 1.00x. Lines hold 53 to 56. Round 5 then
+varies the cell counts so that every line ends at 66 or 67. The scratch builder
+caught 12 drafts, all length or opening flags and one stem over ten words, fixed
+in the round file. The append refused nothing. Every key was hand-read against
+its stem and its claim, and all were right. Length, friction and parallelism 0
+on all 328 questions. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. 24 questions record a folklore or contested distractor. Domain 459 and
+server 319 passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-404 apply, less the

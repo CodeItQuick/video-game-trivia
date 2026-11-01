@@ -732,6 +732,204 @@ const aiCodeReviewMidQuestions = [
         tags: ['Pull Request Outcomes', 'Security Labels'],
         explanation: 'Among 33,000 AIDev pull requests from 2025 agents, security-related ones merged less often and waited longer for review, and rejection tracked complexity and verbosity rather than the topic. Heightened scrutiny shows up as latency.'
     },
+    {
+        setup: 'An agent generates a whole class with several cooperating methods. Some methods fail.',
+        question: 'Which failure type dominated such classes?',
+        a: 'Syntax',
+        b: 'Formatting',
+        c: 'Logic',
+        e: 'Licensing',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Class-Level Bugs'],
+        explanation: 'Of 500 annotated class-level failures from frontier models in 2026, 56.2 percent were logic errors and 38.0 percent dependency errors, and repository-level code from 2024 models had undefined variables and missing members. Cross-method coordination is the weak point.'
+    },
+    {
+        setup: 'You raise the sampling temperature and pass rates go up slightly.',
+        question: 'What else rose with temperature in a 2026 study?',
+        a: 'Code comments',
+        b: 'Test speed',
+        c: 'Memory variability',
+        e: 'Type safety',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Temperature Effects'],
+        explanation: 'A 2026 study on BigOBench and CodeContests found runtime memory behavior diverging more across correct solutions at higher temperatures, even as pass@1 improved. A better pass rate can hide less predictable programs.'
+    },
+    {
+        setup: 'Your bug tracker for generated code has one category: logic error.',
+        question: 'Which separate class do studies say it misses?',
+        a: 'Cosmetic issues',
+        b: 'Typing speed',
+        c: 'Hallucinated APIs',
+        e: 'Merge timing',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Error Classes'],
+        explanation: 'Thematic and annotation studies across 2023-25 models find hallucination, inventing objects, APIs or facts that conflict with the project or library, as its own error class beside logic errors. Track it separately so you can check for it.'
+    },
+    {
+        setup: 'A correct formal specification is available for each issue an agent fixes.',
+        question: 'How much did such specifications lift resolution?',
+        a: 'Not at all',
+        b: 'Two points',
+        c: 'Ten points',
+        e: 'Fifty points',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Formal Specs'],
+        explanation: 'With Claude Opus 4.8 on 500 real issues in 2026, a correct formal specification lifted resolution from 85 to 95 percent, while an agent that wrote its own gained nothing. The specification is the hard part.'
+    },
+    {
+        setup: 'One model writes a feature and its unit tests in a single pass. All tests pass.',
+        question: 'Why is the green result weak evidence?',
+        a: 'Slow runner',
+        b: 'Old library',
+        c: 'Shared mistakes',
+        e: 'Short names',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Coupled Generation'],
+        explanation: 'When tests follow faulty code from the same model, faults are copied into the assertions: fault detection fell from 25 to 14 percent in 2026, and bug detection fell 47 percent across 11 models. Green can mean both are wrong the same way.'
+    },
+    {
+        setup: 'Your generated code fails the linter with dozens of findings.',
+        question: 'What is the most effective next step?',
+        a: 'Ignore findings',
+        b: 'Disable linter',
+        c: 'Return findings',
+        e: 'Rewrite manually',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Linter Loop'],
+        explanation: 'Feeding analyzer findings back to GPT-4o in 2025 cut readability violations from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds. Open 2024 models also fixed much from analyzer reports.'
+    },
+    {
+        setup: 'You compare review threads on agent pull requests with those on human ones.',
+        question: 'Which kind draws more bot comments?',
+        a: 'Human ones',
+        b: 'Neither kind',
+        c: 'Agent ones',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Human Review', 'Bot-Heavy Reviews'],
+        explanation: 'Reviews of 33,596 pull requests from five 2025 agents drew proportionally more bot comments and more analytic, less social communication than reviews of 6,618 human ones. Agent pull requests get more machine review and less mentoring.'
+    },
+    {
+        setup: 'A wrong suggestion sits in an intricate concurrency routine. Another sits in a short getter.',
+        question: 'Which is more likely to slip through review?',
+        a: 'The getter one',
+        b: 'Neither one',
+        c: 'The concurrency one',
+        e: 'Both alike',
+        mmr: 200,
+        tags: ['Human Review', 'Verification Load'],
+        explanation: 'Higher code complexity significantly increased acceptance of incorrect revisions in a 2026 experiment with 385 participants, and automation bias rises with verification difficulty outside software too. Spend scrutiny where checking is hardest.'
+    },
+    {
+        setup: 'Programmers judge whether LLM-written assertions are right. Some assertions are wrong.',
+        question: 'How accurate were judgments of the wrong ones?',
+        a: 'About 90 percent',
+        b: 'About 74 percent',
+        c: 'About half',
+        e: 'About zero',
+        mmr: 200,
+        tags: ['Human Review', 'Wrong Assertions'],
+        explanation: 'Programmers judged correct assertions at 74 percent and incorrect ones at 49 percent, with equal confidence, in a 2026 experiment with 86 programmers. Wrong checks look right more often than right ones look wrong.'
+    },
+    {
+        setup: 'Before rollout, users debugged the AI\'s errors to learn when to trust it.',
+        question: 'How did their reliance change?',
+        a: 'Better calibrated',
+        b: 'Sharply higher',
+        c: 'Lower overall',
+        e: 'Fully unchanged',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Debugging Exercise'],
+        explanation: 'A 2024 study with 234 participants on a non-code task found debugging the AI first lowered reliance across the board instead of calibrating it, so good advice was rejected too. Exposure to weaknesses alone does not teach discrimination.'
+    },
+    {
+        setup: 'Reviewers saw AI code reviews with full explanations, short feedback, or nothing.',
+        question: 'Which version earned the most trust?',
+        a: 'No explanations',
+        b: 'Short feedback',
+        c: 'Full explanations',
+        e: 'Random mix',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Trust Versus Agreement'],
+        explanation: 'In a 2026 study with 34 participants, fully explained AI reviews earned the most trust but not the most agreement, which went to short feedback. A 2026 assertion study found poor explanations raised confidence and lowered accuracy.'
+    },
+    {
+        setup: 'Eye tracking followed 33 developers using inline suggestions in real tasks.',
+        question: 'What happened to most suggestions they looked at?',
+        a: 'Accepted',
+        b: 'Edited',
+        c: 'Discarded',
+        e: 'Copied',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Viewed Suggestions'],
+        explanation: 'Over 75 percent of looked-at suggestions went unused in a 2025-26 study, and about half were never looked at at all. A 2023 survey also found initial suggestions rarely accepted. Rejection is the usual answer.'
+    },
+    {
+        setup: 'You switch your team\'s first-pass review from peers to an LLM reviewer.',
+        question: 'What tends to rise for the engineers?',
+        a: 'Emotional cost',
+        b: 'Social tension',
+        c: 'Cognitive load',
+        e: 'Peer conflict',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Cognitive Load'],
+        explanation: 'Interviews with 20 engineers in 2025 found LLM feedback lower in emotional cost than peer feedback but higher in cognitive load from excess detail, with adoption limited by trust and context. Two studies, same authors.'
+    },
+    {
+        setup: 'Each false static-analysis alarm costs your team about 15 minutes to dismiss.',
+        question: 'What can an LLM plus static analysis remove?',
+        a: 'Few alarms',
+        b: 'True bugs',
+        c: 'False alarms',
+        e: 'No alarms',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Analyzer Noise'],
+        explanation: 'At Tencent in 2026, combining LLMs with static analysis removed 94 to 98 percent of false positives with high recall, at seconds and cents per alarm, against 10 to 20 minutes of manual inspection. A 2024 study found 81 percent precision on 9,547 warnings.'
+    },
+    {
+        setup: 'Frontier models reviewed 350 pull requests that humans had already reviewed.',
+        question: 'How did their recall compare with the human reviewers?',
+        a: 'Far higher',
+        b: 'About equal',
+        c: 'Far lower',
+        e: 'Slightly higher',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Human Benchmark'],
+        explanation: 'Eight frontier models found only 15 to 31 percent of human-flagged issues in 2026, and every model got worse with more context. A 2025 benchmark of 1,000 pull requests also found review tools underperforming. AI review is not yet a replacement.'
+    },
+    {
+        setup: 'You compare merged agent and human pull requests in the same projects over months.',
+        question: 'How much likelier did agent merges need a fix?',
+        a: 'Half as likely',
+        b: 'Equally likely',
+        c: 'Moderately likelier',
+        e: 'Ten times likelier',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Fix Odds'],
+        explanation: 'Merged agent pull requests attracted verified follow-up fixes at 1.62 times the odds of human ones in 2026, and 69.6 percent of those fixes came from the same agent. Corrective work ran modestly higher in other studies too.'
+    },
+    {
+        setup: 'A report says agents are closely supervised because their pull requests show many reviews.',
+        question: 'What did a mining study warn about such counts?',
+        a: 'Fully accurate',
+        b: 'Undercounted',
+        c: 'AI-dominated',
+        e: 'Duplicated',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Oversight Claims'],
+        explanation: 'Analyses of AIDev pull requests from 2024-25 agents found reviews of AI pull requests dominated by AI agents, with human involvement often reduced to steering, and 75.8 percent without a recorded human review. Counts overstate oversight.'
+    },
+    {
+        setup: 'Two agent pull requests are the same size. One gets a quick, engaged reviewer.',
+        question: 'Which one is likelier to integrate?',
+        a: 'The slow one',
+        b: 'Neither one',
+        c: 'The quick one',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Reviewer Speed'],
+        explanation: 'Reviewer engagement had the strongest association with integration of 2025 agent pull requests, and small pull requests with quick reviewers merged more. Larger changes and force pushes lowered the odds.'
+    },
 ];
 
 export default aiCodeReviewMidQuestions;

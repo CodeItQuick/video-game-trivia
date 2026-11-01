@@ -735,5 +735,203 @@ const aiCodeReviewJuniorQuestions = [
         tags: ['Pull Request Outcomes', 'Novice Pull Requests'],
         explanation: 'In 22,953 pull requests from 2025, those from less experienced developers drew 4.52 times more review comments, were accepted 31 percent less often and stayed open 5.16 times longer. The agent writes; the reviewer pays.'
     },
+    {
+        setup: 'You have one hour to review ten generated functions. Two solve hard problems, eight solve easy ones.',
+        question: 'Where should most of the hour go?',
+        a: 'Easy functions',
+        b: 'Equal split',
+        c: 'Hard functions',
+        e: 'Longest names',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Effort Allocation'],
+        explanation: 'Copilot\'s suggestions were accepted on 89.3 percent of easy LeetCode problems and 43.4 percent of hard ones in 2024-25, and other tools from 2023 to 2026 showed the same slope. Wrong generated code concentrates where the problem is hard.'
+    },
+    {
+        setup: 'A generated method uses a real library call. You confirmed the method exists.',
+        question: 'What could still be wrong with the call?',
+        a: 'Its spelling',
+        b: 'Its color',
+        c: 'Its usage',
+        e: 'Its age',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Library Calls'],
+        explanation: 'In 2023, 62 percent of GPT-4 answers to Stack Overflow questions on 18 Java APIs misused the API, for example leaking resources, and a 2025 study annotated 6,701 misuses on newer models. A real method can still be called the wrong way.'
+    },
+    {
+        setup: 'A generated module declares variables and imports it never uses.',
+        question: 'How typical is this of LLM-written code?',
+        a: 'Very rare',
+        b: 'Human only',
+        c: 'Fairly typical',
+        e: 'Never seen',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Unused Code'],
+        explanation: 'Comparisons of over 500,000 samples from ChatGPT, DeepSeek-Coder and Qwen-Coder in 2024-26 found LLM code more prone to unused constructs and hardcoded debugging than human code. Clean up the leftovers in review.'
+    },
+    {
+        setup: 'Generated tests looked strong on a famous benchmark. You run the generator on your own new functions.',
+        question: 'What should you expect from the tests?',
+        a: 'Stronger tests',
+        b: 'Same strength',
+        c: 'Weaker tests',
+        e: 'No tests',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Unfamiliar Code'],
+        explanation: 'Tests from 12 models in 2025 were about 41 percent accurate with a 40 percent mutation score on leakage-free real functions, against 91.79 percent accuracy on TestEval. Your code is unfamiliar to the model, and the tests show it.'
+    },
+    {
+        setup: 'An agent fixes errors from running the code in a loop. Some bugs are logic mistakes.',
+        question: 'How well does the loop repair logic mistakes?',
+        a: 'Almost always',
+        b: 'Every time',
+        c: 'Under half',
+        e: 'Never needed',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Logic Bugs'],
+        explanation: 'Across seven 2025 models, iterative self-repair fixed assertion failures, which are logic mistakes, about 45 percent of the time, against much higher rates for syntax and name errors. Logic bugs survive the loop.'
+    },
+    {
+        setup: 'Before running any tests, you ask the model that wrote some C code to list its bugs.',
+        question: 'How useful is that list likely to be?',
+        a: 'Very useful',
+        b: 'Fully complete',
+        c: 'Barely useful',
+        e: 'Perfectly accurate',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Model Self-Check'],
+        explanation: 'General-purpose open models in 2024 performed very poorly at detecting errors in their own C code, yet fixed much of it once given failing tests or analyzer reports. The tests are the useful part.'
+    },
+    {
+        setup: 'A reviewer asks who will maintain an AI-written change after it merges. Nobody answers.',
+        question: 'What did surveyed reviewers say this does?',
+        a: 'Speeds review',
+        b: 'Changes nothing',
+        c: 'Raises cost',
+        e: 'Removes review',
+        mmr: 100,
+        tags: ['Human Review', 'Who Answers'],
+        explanation: 'A 2026 survey of 239 practitioners found review effort conditional on an accountable contribution: bounded scope, rationale, validation beyond CI and an owner after merge. A 2025 study found LLM review weakening peer accountability. Missing ownership is debt the reviewer pays.'
+    },
+    {
+        setup: 'Agent pull requests in a large dataset carried more duplicated code than human ones.',
+        question: 'How did reviewers feel about them?',
+        a: 'More negative',
+        b: 'More cautious',
+        c: 'More positive',
+        e: 'More confused',
+        mmr: 100,
+        tags: ['Human Review', 'Reviewer Mood'],
+        explanation: 'A 2026 study of 2025 agent pull requests found more redundancy and missed reuse, alongside more neutral or positive reviewer sentiment than toward human ones. Plausible-looking code draws a warmer review than it earns.'
+    },
+    {
+        setup: 'Your team adds an AI badge to every generated revision. A colleague expects stricter reviews.',
+        question: 'What did an experiment find for acceptance rates?',
+        a: 'Much stricter',
+        b: 'Much looser',
+        c: 'Unchanged rates',
+        e: 'Random rates',
+        mmr: 100,
+        tags: ['Human Review', 'AI Badges'],
+        explanation: 'With correctness held fixed, the AI provenance label had no supported effect on acceptance in a 2026 experiment with 385 participants. Labels can change where eyes go, but not the decision. Stricter review needs a process, not a badge.'
+    },
+    {
+        setup: 'Your review tool can show the AI\'s verdict at once, or after you record your own.',
+        question: 'Which order reduced overreliance in experiments?',
+        a: 'AI first',
+        b: 'Side by side',
+        c: 'Yours first',
+        e: 'AI only',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Decide First'],
+        explanation: 'Committing to your own judgment before seeing the AI answer reduced overreliance more than explanations in 2021 and 2025 experiments on non-code tasks, though participants liked it least. Form your view, then compare.'
+    },
+    {
+        setup: 'A vendor says developers accept 40 percent of its suggestions, so they must be good.',
+        question: 'What does acceptance rate measure poorly?',
+        a: 'Usage volume',
+        b: 'Click counts',
+        c: 'Suggestion quality',
+        e: 'Session length',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Acceptance Numbers'],
+        explanation: 'Copilot telemetry from 535 programmers in 2023 showed that optimizing for acceptance lowered suggestion quality, and a 2025 critical review warns against equating acceptance with trust. Acceptance measures what was taken, not what was right.'
+    },
+    {
+        setup: 'Your assistant can show a long explanation, or a quick way to run the suggestion.',
+        question: 'Which better prevents accepting wrong answers?',
+        a: 'Long explanation',
+        b: 'Bold formatting',
+        c: 'Quick running',
+        e: 'Longer delay',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Easier Checking'],
+        explanation: 'Five 2022 studies with 731 participants found overreliance fell when checking the AI answer got cheaper, and code studies in 2023 found live runtime values reducing misplaced reliance. Cheap checking beats more words.'
+    },
+    {
+        setup: 'You ask a second, weaker model to review code that a stronger model wrote.',
+        question: 'What might that review do to correctness?',
+        a: 'Always improve',
+        b: 'Never change',
+        c: 'Possibly lower',
+        e: 'Double it',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Second Opinion'],
+        explanation: 'In 2026, Codex reviewing Claude drafts lowered the pass rate from 91.4 to 82.8 percent, while Claude reviewing Codex raised it from 71.6 to 89.7. A weaker reviewer can talk a strong model out of correct code.'
+    },
+    {
+        setup: 'Reviewers at a large company saw AI-suggested fixes beside each comment.',
+        question: 'What happened to review time?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose',
+        e: 'It halved',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Reviewer Screens'],
+        explanation: 'In a 2025 randomized safety trial at Meta, showing AI patch suggestions to reviewers made reviews over 5 percent slower, and showing them only to authors removed the slowdown. Placement decides the cost.'
+    },
+    {
+        setup: 'Engineers mark each review-bot comment fixed or won\'t fix. You use the labels to grade the bot.',
+        question: 'What else do those labels reflect?',
+        a: 'Nothing else',
+        b: 'Model size',
+        c: 'Team workload',
+        e: 'Comment font',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Fixed Labels'],
+        explanation: 'At Beko in 2026, labels on 2,604 bot comments reflected workflow pressure and priorities as much as comment quality, and LLM judges agreed with them only 0.44 to 0.62 of the time. Labels measure the team too.'
+    },
+    {
+        setup: 'Your company wants AI tools to double the pull requests each engineer merges.',
+        question: 'What happened to each reviewer\'s load when that worked?',
+        a: 'Halved',
+        b: 'Unchanged',
+        c: 'Doubled',
+        e: 'Vanished',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Throughput Mandate'],
+        explanation: 'In one company with 802 developers in 2024-26, merged pull requests per engineer doubled, per-reviewer load roughly doubled, and automated review overtook human review, while merge and revert rates held. Review capacity is the bottleneck.'
+    },
+    {
+        setup: 'An agent was asked to fix one bug and also rewrote a module nobody asked about. It got reverted.',
+        question: 'Which revert cause does this match?',
+        a: 'Typo error',
+        b: 'License issue',
+        c: 'Excess scope',
+        e: 'Merge timing',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Scope Creep'],
+        explanation: 'Overengineering (22.1 percent) and unintended side effects (22.3 percent) led the causes in 500 reverting commits from five 2025 agents, ahead of functional incorrectness. Scope control is part of review.'
+    },
+    {
+        setup: 'A maintainer rejects an agent pull request with one short note.',
+        question: 'What reason would that note most likely give?',
+        a: 'Wrong license',
+        b: 'Bad emoji',
+        c: 'Incomplete implementation',
+        e: 'Late hour',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Incomplete Work'],
+        explanation: 'Rejected agent pull requests from 2025 agents failed mostly through incomplete implementation, specification mismatch and inadequate tests, in predictable patterns. Check that the whole request is done before opening one.'
+    },
 ];
 exports.default = aiCodeReviewJuniorQuestions;

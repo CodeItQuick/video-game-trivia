@@ -733,6 +733,204 @@ const aiCodeReviewStaffQuestions = [
         tags: ['Pull Request Outcomes', 'Intake Triage'],
         explanation: 'A 2026 model using patch size and file types caught 69 percent of high-effort agent pull requests within a 20 percent review budget, AUC 0.96, and acceptance was predictable from description and metadata. Agent identity added little.'
     },
+    {
+        setup: 'You write the review policy for generated code in a payments service.',
+        question: 'Which check deserves a mandatory line?',
+        a: 'Variable naming',
+        b: 'Comment length',
+        c: 'Input validation',
+        e: 'File ordering',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Robustness Policy'],
+        explanation: 'Across 2023-26 studies, generated code often omitted input validation and error handling: 35.2 percent of outputs were less robust than human code, over 90 percent from a missing conditional, and exception handling was often a catch-all.'
+    },
+    {
+        setup: 'A colleague argues that code a model has seen many times in training must be right.',
+        question: 'What did a Codex study find against that?',
+        a: 'Rare bugs',
+        b: 'No bugs',
+        c: 'Familiar bugs',
+        e: 'Only typos',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Training Data'],
+        explanation: 'Codex and similar 2022 models reproduced known one-line Java bugs verbatim about twice as often as the known fixes. Frequency in training is not correctness. The study speaks to that generation, and the lesson transfers.'
+    },
+    {
+        setup: 'Your checklist for generated code must name one bug pattern every reviewer checks.',
+        question: 'Which pattern recurs across model generations?',
+        a: 'Unicode errors',
+        b: 'Tab characters',
+        c: 'Corner cases',
+        e: 'Long files',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Missed Edges'],
+        explanation: 'Bug taxonomies of Codex-era 2022 models and of nine 2023-24 models both list missed corner cases among recurring patterns, beside misread prompts and hallucinated objects. Frequencies shift by generation, categories persist.'
+    },
+    {
+        setup: 'You compare test generators for debugging code that may already contain the bug.',
+        question: 'Which metric should you not lean on here?',
+        a: 'Real bug detection',
+        b: 'Manual review',
+        c: 'Mutation score',
+        e: 'Failing tests',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Evaluation Design'],
+        explanation: 'A 2026 replication found coverage and mutation scores of LLM-generated tests stopped predicting real-bug detection when the code under test could be buggy, though they stayed useful for regression settings. Measure real-bug detection instead.'
+    },
+    {
+        setup: 'A vendor quotes a top score on a benchmark with a handful of tests per task.',
+        question: 'What did denser test suites do to such rankings?',
+        a: 'Confirmed them',
+        b: 'Froze them',
+        c: 'Reordered them',
+        e: 'Removed them',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Vendor Benchmarks'],
+        explanation: 'With 80 times more tests, pass rates of 26 models fell by up to 28.9 percent in 2023 and models changed places, and benchmark suites showed low branch coverage and weak mutation scores. Thin benchmarks rank wrong code high.'
+    },
+    {
+        setup: 'Leadership sets an 85 percent coverage target for AI-generated tests.',
+        question: 'Why is that target a weak quality gate?',
+        a: 'Too strict',
+        b: 'Too costly',
+        c: 'Weak detection',
+        e: 'Too slow',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Coverage Targets'],
+        explanation: 'LLM-generated suites in 2024-26 reached about 80 percent coverage with about 35 percent mutation scores, and one suite at full coverage killed 4 percent of mutants. Gate on detection, such as mutation score, not coverage.'
+    },
+    {
+        setup: 'You audit whether developers actually look at AI code before accepting it.',
+        question: 'What did two eye-tracking studies find?',
+        a: 'Close reading',
+        b: 'Equal reading',
+        c: 'Less attention',
+        e: 'Double reading',
+        mmr: 400,
+        tags: ['Human Review', 'Attention Audit'],
+        explanation: 'Copilot users in 2022 gave model-generated code less visual attention than human code, and in 2025 about half of inline suggestions were never looked at. Acceptance without reading is common.'
+    },
+    {
+        setup: 'Contributors without prior ownership open most AI-co-authored pull requests in your org.',
+        question: 'How were most of those merged in a 2026 study?',
+        a: 'After two reviews',
+        b: 'After long debate',
+        c: 'Without explicit review',
+        e: 'After a revert',
+        mmr: 400,
+        tags: ['Human Review', 'Ownership Gaps'],
+        explanation: 'About 80 percent of AI-co-authored pull requests from contributors without prior ownership merged without explicit review in 2026, and most repositories lacked guidelines for AI agents. Write the guideline.'
+    },
+    {
+        setup: 'You decide whether to require marking AI-written code in pull requests.',
+        question: 'What does the evidence say labels change?',
+        a: 'Acceptance rates',
+        b: 'Bug counts',
+        c: 'Reviewer attention',
+        e: 'Merge speed',
+        mmr: 400,
+        tags: ['Human Review', 'Provenance Policy'],
+        explanation: 'A 2024 study found that developers often could not tell LLM code apart, and knowing raised search and workload, while a 2026 study found a label raised fixation time without changing thoroughness, and another found no effect on acceptance.'
+    },
+    {
+        setup: 'Telemetry shows some engineers accept completions within a second of seeing them.',
+        question: 'What did a study link fast accepting to?',
+        a: 'Higher skill',
+        b: 'Better tests',
+        c: 'Weaker engagement',
+        e: 'Faster builds',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Accept Habits'],
+        explanation: 'In a 2026 study, higher tab-accept rates went with worse attention-check performance and longer dwell with better. It is correlational, but a one-second accept is unlikely to be a review.'
+    },
+    {
+        setup: 'Your process requires reviewers to log a correction for every AI error they flag.',
+        question: 'What did that requirement do in a 2025 study?',
+        a: 'Raised engagement',
+        b: 'Cut errors',
+        c: 'Raised acceptance',
+        e: 'Saved time',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Process Design'],
+        explanation: 'In a 2025 study of 2,784 participants, requiring a correction for each flagged error reduced engagement and increased acceptance of incorrect suggestions, and skeptical participants caught errors more reliably. The task was annotation, not code.'
+    },
+    {
+        setup: 'Reviewers in your org read AI summaries instead of diffs for routine changes.',
+        question: 'How far did GPT-5.2 close the summary gap?',
+        a: 'Fully closed',
+        b: 'Not at all',
+        c: 'Mostly closed',
+        e: 'Made it worse',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Summary Reliance'],
+        explanation: 'In 2026, GPT-4 summaries missed injected behavior changes on about half of real programs, and GPT-5.2 reached 85.3 percent, still missing about one in seven. A summary is not a substitute for the diff.'
+    },
+    {
+        setup: 'You can tune your review bot to post many comments or a few targeted ones.',
+        question: 'Which setting fits the evidence?',
+        a: 'Many comments',
+        b: 'Every line',
+        c: 'Targeted few',
+        e: 'No comments',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Bot Tuning'],
+        explanation: 'Across 7,416 bot comments on 4,532 AIDev pull requests in 2026, more comments went with longer resolution and lower average relevance, and comment quality showed no link to outcomes. Fewer, targeted comments fit the data.'
+    },
+    {
+        setup: 'You set a maximum diff size for changes that only an AI reviewer checks.',
+        question: 'What did one study find beyond 150 lines?',
+        a: 'Stable quality',
+        b: 'Better recall',
+        c: 'Near-zero F1',
+        e: 'Higher precision',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Diff Budget'],
+        explanation: 'In 2026, F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150 across five models, and recall on performance bugs was near zero. AI-only review needs a small diff limit.'
+    },
+    {
+        setup: 'Your policy shows reviewers the AI review before they read the code.',
+        question: 'What did a controlled experiment find for high-severity issues?',
+        a: 'Found more',
+        b: 'Found twice',
+        c: 'Found same',
+        e: 'Found all',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Review Ordering'],
+        explanation: 'In a 2024 experiment with 29 professionals, starting from an LLM review found more low-severity issues and no more high-severity ones, saved no time, and focused attention on flagged locations. Order matters.'
+    },
+    {
+        setup: 'Your quarterly report credits every merged agent pull request to the agent.',
+        question: 'What share of merged Claude Code ones needed human changes?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 45 percent',
+        e: 'About 95 percent',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Merge Accounting'],
+        explanation: '45.1 percent of merged Claude Code pull requests needed additional changes in 2025, and 15.4 percent of merged agentic pull requests needed explicit reviewer involvement. Merge credit belongs partly to people.'
+    },
+    {
+        setup: 'You route security-hardening work to agents to save reviewer time.',
+        question: 'What did review latency do for such agent pull requests?',
+        a: 'Shrank',
+        b: 'Held',
+        c: 'Grew',
+        e: 'Vanished',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Hardening Work'],
+        explanation: 'Security-related agent pull requests in 2025 AIDev data merged less often and waited longer for review than other agent pull requests, and rejection followed complexity and verbosity. They save less reviewer time than expected.'
+    },
+    {
+        setup: 'You will track reverts to compare agents across your repositories.',
+        question: 'What caution did the two revert studies raise?',
+        a: 'Same counting',
+        b: 'No variation',
+        c: 'Different counting',
+        e: 'No reverts',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Revert Monitoring'],
+        explanation: 'One 2026 study found reverting commits in 0.7 to 7.6 percent of agent pull requests by agent, and another compared revert rates with humans using a different count. Define the measure before comparing vendors.'
+    },
 ];
 
 export default aiCodeReviewStaffQuestions;
