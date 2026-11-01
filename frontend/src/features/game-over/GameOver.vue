@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue';
 import Statistics from './Statistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
-import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   finalMmr: number;
@@ -18,7 +18,7 @@ const emit = defineEmits<{
 const showStatistics = ref(false);
 const showQuestionHistory = ref(false);
 
-const quizDefinition = computed(() => quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!);
+const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
 
 const requestNewInstance = () => {
   emit('restart');

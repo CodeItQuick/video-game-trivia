@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
-import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 import TagMasteryMap from '../../components/TagMasteryMap.vue';
 import BeliefAudit from '../../components/BeliefAudit.vue';
 
@@ -20,7 +20,7 @@ const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
-const quizDefinition = computed(() => quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!);
+const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
 
 const fetchStatistics = async () => {
   error.value = null;

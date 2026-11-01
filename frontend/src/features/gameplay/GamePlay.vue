@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
-import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   sessionId: string;
@@ -13,7 +13,7 @@ const emit = defineEmits<{
   gameOver: [finalMMR: number];
 }>();
 
-const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
+const quizDefinition = quizDefinitionFor(props.questionerType);
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
 
 const currentCategory = ref('Default Category');
