@@ -3,7 +3,7 @@
 - **Area:** `context_retrieval`
 - **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-311, for the Context & Retrieval
@@ -135,6 +135,27 @@ say exactly that.
 | context_retrieval-90 | Checking generated code against the repository with static analysis or compiler feedback fixes many project-context errors | moderate | A 2023 study where a 1.1B model guided this way beat text-davinci-003 on compilation in Java, and a 2024 study where compiler feedback improved GPT-3.5-Turbo and Code Llama by over 80 percent on context-dependent Python | [102][103] | — |
 | context_retrieval-91 | In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens | moderate | One 2026 industrial report at Ant Group with a one-week A/B test of 80,000 requests | [104] | — |
 | context_retrieval-92 | For code completion, the order of files in the context and the granularity of what is retrieved change quality, not only the amount | moderate | One 2025 study in the ASE Context Collection Challenge on Python: static-analysis chunks beat whole files by 6 percent and no context by 16 percent | [105] | — |
+| context_retrieval-93 | Vector search for retrieval needs a dedicated vector database | folklore | Searched for and contradicted. A 2023 study names the belief as the prevailing narrative and serves OpenAI embeddings from an existing search library. Serves Search & Ranking. See `-94` | [114][115] | — |
+| context_retrieval-94 | An existing search library's HNSW index served OpenAI embeddings adequately, and flat brute-force indexes are a viable option for smaller corpora | moderate | A 2023 end-to-end demonstration on MS MARCO with OpenAI ada-era embeddings in Lucene, and 2024 operational results on BEIR comparing HNSW, flat and quantized indexes | [114][115] | — |
+| context_retrieval-95 | Single-vector embedding failures come only from unrealistic queries, and better training data and larger models remove them | folklore | Searched for and contradicted. A 2025 paper names this as the common assumption and shows state-of-the-art models failing simple realistic queries. Serves Search & Ranking. See `-96` | [52][116] | — |
+| context_retrieval-96 | Multi-vector embeddings outperform single-vector embeddings on retrieval tasks built to need them, and fine-tuning closes little of the gap | strong | Three independent 2025 and 2026 studies on state-of-the-art embedding models with LIMIT- and ANDOR-style datasets. Fine-tuning a single-vector model on such data also cost it over 40 percent on MS MARCO | [52][53][116] | — |
+| context_retrieval-97 | The recall-latency ranking of a vector search benchmark tells you which method will serve your application best | folklore | Searched for and contradicted by a 2025 benchmark that re-ranks 13 methods by application metrics and names the disconnect as misleading practice. Serves Search & Ranking. See `-98` | [117] | — |
+| context_retrieval-98 | Ranking vector search methods by application-level metrics gives a substantially different order than ranking them by recall and latency | moderate | One 2025 benchmark of 13 methods over eight datasets of 1M to 100M vectors, which traces the loss to the embedding, the metric and the data distribution | [117] | — |
+| context_retrieval-99 | HNSW recall against exact search depends on the data's intrinsic dimensionality and on insertion order, shifting by up to 12 points and reordering model rankings by up to three places | moderate | One 2024 study using the default parameters of popular vector databases, with retrieval benchmarks, popular embedding models and CLIP image data | [118] | — |
+| context_retrieval-100 | More repository context, up to the whole repository, makes a code model better at repository tasks | folklore | Searched for and contradicted: longer contexts did not consistently help, and long-context models given the entire repository struggled. Serves Code & Repository Context. See `-101` | [119][120][121] | — |
+| context_retrieval-101 | Even with the whole repository in context, frontier models struggle on repository-level tasks, and longer contexts did not consistently help | strong | Three independent 2025 and 2026 benchmarks. GPT-5 passed 37.57 percent of masked-file reconstructions in the full-context setting, and the best of seven models reached 69.1 percent even with oracle context | [119][120][121] | — |
+| context_retrieval-102 | Coding agents retrieve context favoring recall over precision, use much less of what they explore, and elaborate scaffolding gives only marginal retrieval gains | moderate | One 2026 benchmark of 1,136 issue tasks in eight languages with human-annotated gold context, four frontier LLMs and five coding agents | [122] | — |
+| context_retrieval-103 | A small code model trained to use repository context can outperform a far larger model that lacks it | moderate | A 2023 study where a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion, and a 2023 study where a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation | [123][102] | — |
+| context_retrieval-104 | Repository-level bugs are much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent | moderate | One 2024 study on 124 repository-level bugs. GPT-3.5 repaired 22.58 percent from function context, and three mainstream LLMs gained with precise context extraction | [124] | — |
+| context_retrieval-105 | Industry teams evaluate their retrieval-augmented systems mainly by human review rather than by automated metrics | moderate | Two 2025 interview studies with 13 and 16 practitioners, on systems mostly at the prototype stage | [125][126] | — |
+| context_retrieval-106 | Data quality problems in retrieval-augmented systems concentrate in the early extraction and transformation steps and propagate through the pipeline | moderate | Two 2025 interview studies. Practitioners named data preprocessing as a key challenge | [126][125] | — |
+| context_retrieval-107 | Retrieval augmentation removes the need to prepare or annotate documents | folklore | Searched for and contradicted. A 2024 experience report lists it as an aim of retrieval systems, and two 2025 interview studies find preprocessing and early data quality the main challenge. Serves Chunking & Document Preparation. See `-106` | [72][125][126] | — |
+| context_retrieval-108 | Adding retrieval reliably improves a capable model's answers in a specialist domain | folklore | Searched for and contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents. Serves Grounding in Sources. See `-66` and `-07` | [83][15][16] | — |
+| context_retrieval-109 | A higher retrieval relevance score means a better final answer | folklore | Searched for and contradicted: relevance metrics correlated weakly, and sometimes negatively, with answer quality, and judged retrievability fell to chance. Serves Context Selection. See `-77` | [86][95] | — |
+| context_retrieval-110 | Lost in the middle is the main problem to fix in a production retrieval pipeline | folklore | Searched for and contradicted. A 2025 study names the effect as prominent in controlled settings and finds it marginal in real pipelines. Serves Long Context & Placement. See `-84` | [106][107] | — |
+| context_retrieval-111 | Semantic chunking is always worth its extra computation | folklore | Searched for and contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost. Serves Chunking & Document Preparation. See `-57` | [76][60] | — |
+| context_retrieval-112 | The most similar code in the repository is the best context for generating new code | folklore | Searched for and contradicted: retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval. Serves Code & Repository Context. See `-88` and `-89` | [97][98][99] | — |
+| context_retrieval-113 | Adding a reranker always improves retrieval results | folklore | Searched for and contradicted. A 2026 study names universal reranking as common practice and finds it degrades results when first-stage retrieval is strong. Serves Search & Ranking. See `-75` | [109][87] | — |
 
 ## Research log
 
@@ -143,6 +164,7 @@ say exactly that.
 | 1 | 2026-10-31 | L1 | 4 | 31 claims, ungraded: retrieval effects, noise, long-context degradation, embeddings |
 | 2 | 2026-10-31 | L2 | 6 | 23 claims, and every claim graded: 15 strong, 28 moderate, 9 folklore, 1 contested, 1 unsupported |
 | 3 | 2026-11-01 | L3 | 6 | 38 claims: 37 keyable, 4 `strong` and 33 `moderate`, and 1 `contested`. Every keyable row bounded; `-53` kept `contested` |
+| 4 | 2026-11-01 | L3 | 3 | 21 claims: 11 `folklore`, each beside the finding that corrects it, and 10 keyable, 2 `strong` and 8 `moderate` |
 
 ### Queries already run
 
@@ -164,6 +186,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `static analysis context versus retrieval for repository-level code generation`
 - `reordering retrieved documents to counter position bias in retrieval-augmented generation`
 - `prompt compression long context cost accuracy trade-off evaluation`
+- `practitioners' challenges and beliefs building retrieval-augmented generation systems interview study`
+- `common assumptions about embeddings and vector search contradicted by empirical evaluation`
+- `more context does not help code language models repository context assumption evaluation`
 
 ## Open gaps
 
@@ -173,6 +198,13 @@ source, and graded 37 keyable claims and one `contested` row, `-87`. The rate
 was 6.2 keyable claims a query. Per line after the pass, by hand count: Grounding
 in Sources 16, Search & Ranking 15, Chunking & Document Preparation 13, Context
 Selection 14, Long Context & Placement 11, Code & Repository Context 9.
+
+**Pass 4 harvested folklore for the distractors.** Three queries aimed at the
+disconnect between belief and measurement earned eleven folklore rows, `-93`,
+`-95`, `-97`, `-100` and `-107` to `-113`, and ten keyable findings on the way.
+Folklore per line after the pass: Grounding in Sources 2, Search & Ranking 6,
+Chunking & Document Preparation 2, Context Selection 2, Long Context & Placement
+5, Code & Repository Context 3.
 
 **The pass aimed at belief earned nine folklore rows**, `-44` to `-52`. Each one
 rests on a source that states or implies the belief and then measures against
@@ -321,3 +353,16 @@ any of them carries more than one keyed question.
 111. [Prompt Compression in the Wild: Measuring Latency, Rate Adherence, and Quality for Faster LLM Inference](https://consensus.app/papers/details/3077878c97325c0eab1c7b7c9d9fe1fd/?utm_source=claude_desktop) (Cornelius Kummer et al., 2026, 9 citations, Unknown Journal, DOI: 10.1007/978-3-032-21289-4_17)
 112. [Lost in Compression: A Controlled Cross-Lingual Audit of Extractive Prompt Compressors](https://consensus.app/papers/details/237e9856eb85522dae1214a716d0b8b4/?utm_source=claude_desktop) (Mantas Lukauskas, 2026, 1 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.26175)
 113. [Understanding and Improving Information Preservation in Prompt Compression for LLMs](https://consensus.app/papers/details/7f441b4817605a38b2a11b72c97235e9/?utm_source=claude_desktop) (Weronika Lajewska et al., 2025, 21 citations, Unknown Journal, DOI: 10.48550/arxiv.2503.19114)
+114. [Vector Search with OpenAI Embeddings: Lucene Is All You Need](https://consensus.app/papers/details/2589b6ebec2a5448b8ac8a56aaebddbc/?utm_source=claude_desktop) (Jasper Xian et al., 2023, 49 citations, Proceedings of the 17th ACM International Conference on Web Search and Data Mining, DOI: 10.1145/3616855.3635691)
+115. [Operational Advice for Dense and Sparse Retrievers: HNSW, Flat, or Inverted Indexes?](https://consensus.app/papers/details/d60a0eb943995249a402e60ee7d5986a/?utm_source=claude_desktop) (Jimmy Lin, 2024, 9 citations, Unknown Journal, DOI: 10.48550/arxiv.2409.06464)
+116. [Retrieval Needs Multivectors: An Exponential Separation](https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop) (Mihir Agarwal et al., 2026, 2 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.21494)
+117. [Reveal Hidden Pitfalls and Navigate Next Generation of Vector Similarity Search from Task-Centric Views: [Experiments & Analysis]](https://consensus.app/papers/details/72937ef143e752779a2b5de83f34aa87/?utm_source=claude_desktop) (Ting-Yang Chen et al., 2025, 6 citations, Proceedings of the ACM on Management of Data, DOI: 10.1145/3786690)
+118. [The Impacts of Data, Ordering, and Intrinsic Dimensionality on Recall in Hierarchical Navigable Small Worlds](https://consensus.app/papers/details/144db78cf3b45b0eb68708372b8430cb/?utm_source=claude_desktop) (Owen Pendrigh Elliott et al., 2024, 12 citations, Proceedings of the 2024 ACM SIGIR International Conference on Theory of Information Retrieval, DOI: 10.1145/3664190.3672512)
+119. [RepoReasoner: Evaluating Repository-Level Code Reasoning Ability of Long-Context Language Models](https://consensus.app/papers/details/087da46c93e85bd5975e017bb4a89638/?utm_source=claude_desktop) (Yan-Lin Wang et al., 2026, 7 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3808131)
+120. [ReCUBE: Evaluating Repository-Level Context Utilization in Code Generation](https://consensus.app/papers/details/2b50d7dfeb7d5dd493e51b4f1a5617bc/?utm_source=claude_desktop) (Jiseung Hong et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2603.25770)
+121. [CoReQA: Uncovering Potentials of Language Models in Code Repository Question Answering](https://consensus.app/papers/details/56da47842e8a5a2ba0a5f001a899d418/?utm_source=claude_desktop) (Jialiang Chen et al., 2025, 25 citations, ArXiv, DOI: 10.48550/arxiv.2501.03447)
+122. [ContextBench: A Benchmark for Context Retrieval in Coding Agents](https://consensus.app/papers/details/ab2a1b90c08d54c3915bea42e0a2afcd/?utm_source=claude_desktop) (Han Li et al., 2026, 33 citations, ArXiv, DOI: 10.48550/arxiv.2602.05892)
+123. [RepoFusion: Training Code Models to Understand Your Repository](https://consensus.app/papers/details/5a89ddf1ddaa5b7bb25d3663a9f824d9/?utm_source=claude_desktop) (Disha Shrivastava et al., 2023, 67 citations, ArXiv, DOI: 10.48550/arxiv.2306.10998)
+124. [When Large Language Models Confront Repository-Level Automatic Program Repair: How Well They Done?](https://consensus.app/papers/details/4424e99f5aff57eda138e47408c5c457/?utm_source=claude_desktop) (Yu-Xiao Chen et al., 2024, 40 citations, 2024 IEEE/ACM 46th International Conference on Software Engineering: Companion Proceedings (ICSE-Companion), DOI: 10.1145/3639478.3647633)
+125. [Retrieval-Augmented Generation in Industry: An Interview Study on Use Cases, Requirements, Challenges, and Evaluation](https://consensus.app/papers/details/861246c820105c87801046527d3a2aa6/?utm_source=claude_desktop) (Lorenz Brehme et al., 2025, 16 citations, Unknown Journal, DOI: 10.5220/0013739500004000)
+126. [Data Quality Challenges in Retrieval-Augmented Generation](https://consensus.app/papers/details/9ebaad7d0b1254e09dd60a08c0e5b557/?utm_source=claude_desktop) (Leopold Müller et al., 2025, 3 citations, ArXiv, DOI: 10.48550/arxiv.2510.00552)

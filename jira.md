@@ -16835,7 +16835,15 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-361 · Harvest the folklore the Context & Retrieval distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 13 new
+sources, **eleven folklore rows** (`-93`, `-95`, `-97`, `-100`, `-107` to
+`-113`), each beside the finding that corrects it, and **ten keyable findings**
+banked on the way (`-94`, `-96`, `-98` to `-106`). Folklore goes from 9 to 20.
+Keyable goes from 80 to 90. Folklore per line: Grounding 2, Search & Ranking 6,
+Chunking 2, Selection 2, Long Context 5, Code 3. Measured rate: 3.3 keyable
+claims a query, with the folklore as the aim.
 **Discovered by:** planning E28 on 2026-11-01.
 
 9 folklore rows serve forty questions today, and 400 questions need
