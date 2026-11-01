@@ -16626,8 +16626,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-343 · Grow the Prompting bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-342
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor
+ratcheted to 54, zero empty cells, tier spread 1.00x. Lines hold 54 to 55. The
+cell counts varied from three this round so that every line ends at 66 or 67
+in round 5. The append refused no stem. Every key was hand-read against its
+claim and all were right. Five folklore tags were dropped before the apply
+because their options did not encode the belief, which leaves 18. The
+pre-check caught five stems over ten words, four answers off the length band
+and seven option shapes, all fixed in the round file. Length, friction and
+parallelism 0 on all 328 questions. Entry diff **72 added, 0 changed,
+0 removed**. Domain 459 and server 319 passing, and the domain linter reports
+0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-339 apply, less the

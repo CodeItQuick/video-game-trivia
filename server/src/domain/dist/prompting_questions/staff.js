@@ -724,5 +724,203 @@ const staffPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Prompt Training'],
         explanation: 'In a randomized experiment with 30 novices, requirement-focused training gave 20 percent gains against 1 percent for conventional training built around tricks such as role-play and "think step by step". Requirement quality tracked output quality.'
     },
+    {
+        setup: 'A 2023 study found zero-shot reasoning prompts robust across six models, including GPT-4.',
+        question: 'Why should that not guide a 2026 reasoning model?',
+        a: 'It was fabricated',
+        b: 'It used tiny data',
+        c: 'It predates built-in reasoning',
+        e: 'It used images',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Model Generations'],
+        explanation: 'The 2023 study tested davinci-002, davinci-003, GPT-3.5-turbo, GPT-4, Flan-T5-xxl and Cohere command, before built-in reasoning models. On 2025 reasoning models, chain-of-thought requests gave marginal gains at a large token cost.'
+    },
+    {
+        setup: 'You must choose reasoning traces to fine-tune a smaller model, and reviewers prefer the tidiest ones.',
+        question: 'What does 2025 evidence say about that preference?',
+        a: 'It maximizes accuracy',
+        b: 'It changes nothing',
+        c: 'It may cost accuracy',
+        e: 'It halves training',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Distillation'],
+        explanation: 'In 2025, fine-tuning LLaMA and Qwen on raw DeepSeek-R1 traces gave the strongest performance, while 100 participants rated those traces the least interpretable. Readable traces and useful training signals can diverge.'
+    },
+    {
+        setup: 'Your compliance team requires a reasoning model\'s internal reasoning to avoid certain topics.',
+        question: 'Can you rely on reasoning-level instructions in 2025 models?',
+        a: 'Yes, fully',
+        b: 'Yes, mostly',
+        c: 'Only rarely',
+        e: 'Only in English',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Instruction Following'],
+        explanation: 'Across GPT-OSS, Qwen3 and DeepSeek-R1 in 2025, fewer than 25 percent of reasoning traces complied with given instructions, and compliance worsened as tasks got harder. Fine-tuning raised one model only from 0.11 to 0.27.'
+    },
+    {
+        setup: 'A 2024 Nature study tracked GPT, LLaMA and BLOOM families as they were scaled and instruction-tuned.',
+        question: 'What happened to stability across rephrasings?',
+        a: 'It got worse',
+        b: 'It became perfect',
+        c: 'It improved, with gaps',
+        e: 'It stopped mattering',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Reliability'],
+        explanation: 'Scaling up and shaping up improved stability to different natural phrasings of the same question, but pockets of variability persisted across difficulty levels in the 2024 study.'
+    },
+    {
+        setup: 'Your data-labeling pipeline uses a prompt that also asks for XML output and includes a common jailbreak wrapper.',
+        question: 'What did such choices do to the labels?',
+        a: 'Nothing at all',
+        b: 'Small, random noise',
+        c: 'Large label changes',
+        e: 'Faster labeling',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Prompt Sensitivity'],
+        explanation: 'In 2024, requesting XML output and using common jailbreak wrappers had cataclysmic effects on the labels a model assigned, and even adding a space at the end of a prompt changed some answers.'
+    },
+    {
+        setup: 'Your procurement team compares vendors on a leaderboard where each model was tested with one template.',
+        question: 'How much weight can that single score bear?',
+        a: 'Full weight',
+        b: 'Most weight',
+        c: 'Limited weight',
+        e: 'No weight at all',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Benchmarks'],
+        explanation: 'Across 20 models and 39 tasks, different instruction templates led to very different absolute and relative performance, and a 2025 study found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet. A single-template score is one sample from a distribution.'
+    },
+    {
+        setup: 'You compare retrieving a few similar examples with filling a long context with thousands of them.',
+        question: 'Where did retrieval lose its edge in 2024?',
+        a: 'At short lengths',
+        b: 'Never at all',
+        c: 'At long lengths',
+        e: 'On small labels',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Long Context'],
+        explanation: 'In a 2024 study of long-context in-context learning, example retrieval performed best at short context lengths but its gains diminished as more demonstrations were added, while long-context performance kept rising on large label spaces.'
+    },
+    {
+        setup: 'For bug fixing, you use generic examples instead of carefully selected, ordered and counted ones.',
+        question: 'What did a 2023 study find well-built examples gave?',
+        a: 'Under 1% gains',
+        b: 'No gains',
+        c: 'Large gains',
+        e: 'Only shorter code',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Code Examples'],
+        explanation: 'For code summarization, bug fixing and program synthesis in 2023, carefully constructed demonstrations beat simple ones by 9.9 percent BLEU-4 or more, and selection, order and number all mattered.'
+    },
+    {
+        setup: 'Your team pushes many-shot prompting for both classification and multi-step reasoning tasks.',
+        question: 'For reasoning tasks, what did a 2024 study find?',
+        a: 'Steady gains',
+        b: 'Large gains',
+        c: 'Unclear trend',
+        e: 'Total collapse',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Many-Shot'],
+        explanation: 'Across 12 long-context models in 2024, classification and summarization improved with more demonstrations, while translation and reasoning tasks did not show clear trends.'
+    },
+    {
+        setup: 'A 2026 study tested expert personas on instruction-tuned and reasoning models across task types.',
+        question: 'Where did personas help most?',
+        a: 'Classification tasks',
+        b: 'Multiple-choice tests',
+        c: 'Generative tasks',
+        e: 'Arithmetic drills',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Expert personas improved human preference and alignment on generative tasks while damaging accuracy on discriminative tasks in 2026. The authors routed personas by intent to keep the benefit.'
+    },
+    {
+        setup: 'You plan a persona study and need a control condition for ordinary prompt sensitivity.',
+        question: 'What control did a 2024 study use?',
+        a: 'No prompt at all',
+        b: 'One fixed persona',
+        c: 'Rewordings of "helpful assistant"',
+        e: 'Random tokens',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Persona Variance'],
+        explanation: 'A 2024 study compared 162 personas with 30 paraphrases of "a helpful assistant" as a control for prompt sensitivity, and found personas varied model behavior more than the control.'
+    },
+    {
+        setup: 'Across 27 tasks, an expert persona sometimes helped and sometimes made no difference.',
+        question: 'Which summary fits the 2025 nine-model evidence?',
+        a: 'Reliable large gain',
+        b: 'Reliable loss',
+        c: 'Positive or neutral',
+        e: 'Always neutral',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Across nine 2025 models and 27 tasks, expert personas usually led to positive or non-significant performance changes, not a reliable gain, while irrelevant persona details could cost almost 30 points.'
+    },
+    {
+        setup: 'Your agent receives a task whose requirements were revised several times during the dialogue.',
+        question: 'Why did a 2026 study find state tracking insufficient?',
+        a: 'It slowed models',
+        b: 'It added cost',
+        c: 'It left gaps',
+        e: 'It caused crashes',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Changing Requirements'],
+        explanation: 'Across eight models in 2026, explicitly maintaining active requirements improved mean task score from 0.367 to 0.467, but even providing the true final state did not recover single-turn performance.'
+    },
+    {
+        setup: 'Your benchmark compares models only on fresh single-turn prompts.',
+        question: 'Which multi-turn risk does that miss, per 2024 work?',
+        a: 'Prompt length',
+        b: 'Token pricing',
+        c: 'Error propagation',
+        e: 'Font rendering',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Error Propagation'],
+        explanation: 'A 2024 benchmark of ten models found significant degradation in multi-turn settings compared with matched single-turn versions, with distance to relevant content and error propagation the key factors.'
+    },
+    {
+        setup: 'A user refutes the model\'s answer, and many turns later asks a related question.',
+        question: 'What did a 2024 benchmark find models tend to do?',
+        a: 'Keep the correction',
+        b: 'Ask for sources',
+        c: 'Revert to theirs',
+        e: 'Refuse the topic',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Corrective Feedback'],
+        explanation: 'Across numerous 2024 models, models were stubborn toward refuting feedback and, as conversations lengthened, gradually forgot it and rolled back to their own responses. Recall-and-repeat prompts helped.'
+    },
+    {
+        setup: 'The best prompt from an automated optimizer reads like nonsense, so a reviewer wants to discard it.',
+        question: 'What did 2024 work find about such eccentric prompts?',
+        a: 'They always fail',
+        b: 'They never transfer',
+        c: 'They can score best',
+        e: 'They crash models',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Prompt Optimization'],
+        explanation: 'A 2024 study across three models from 7B to 70B found that automated prompt optimization beat hand-tuned "positive thinking" prompts and that the highest-scoring prompt was remarkably eccentric. A 2022 optimizer\'s gibberish prompts even transferred.'
+    },
+    {
+        setup: 'You can tune one shared prompt pattern for seven models, or search patterns per model.',
+        question: 'What did a 2025 per-model search gain on average?',
+        a: 'Nothing at all',
+        b: 'About 1 point',
+        c: 'About 9 points',
+        e: 'About 70 points',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Prompt Patterns'],
+        explanation: 'An automated search over prompting patterns and demonstrations gained 9.21 points on average, and up to 67.5, across seven models from 3B to 70B in 2025, and the best strategy varied across models and tasks.'
+    },
+    {
+        setup: 'A 2024 replication retested five famous prompting techniques with manually checked benchmark subsets.',
+        question: 'What did it conclude about the prompting literature?',
+        a: 'It is fully sound',
+        b: 'It is overcautious',
+        c: 'It has method problems',
+        e: 'It is too small',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Replication'],
+        explanation: 'Testing chain of thought, emotional, expert, sandbagging and re-reading prompts on six models in 2024, the replication found no significant differences for nearly all techniques and highlighted methodological weaknesses in earlier studies.'
+    },
 ];
 exports.default = staffPromptingQuestions;

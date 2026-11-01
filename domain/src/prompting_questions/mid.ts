@@ -722,6 +722,204 @@ const midPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Prompt Tuning'],
         explanation: 'On the GatorTron clinical models up to 8.9B parameters in 2023, machine-learned soft prompts beat human-written hard prompts for concept and relation extraction, though a frozen model needed billions of parameters to compete.'
     },
+    {
+        setup: 'A coach tells you that chain of thought can only help, never hurt, on any task.',
+        question: 'What did a 2024 study find on some tasks?',
+        a: 'Small gains only',
+        b: 'Identical results',
+        c: 'Large accuracy drops',
+        e: 'Faster answers',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Deliberation'],
+        explanation: 'On tasks drawn from cognitive psychology where deliberation makes humans worse, chain of thought reduced accuracy on three of six, by up to 36.3 points on one model in 2024. The effect is task-shaped.'
+    },
+    {
+        setup: 'Your team fine-tuned a model to make its chain of thought more faithful on one benchmark.',
+        question: 'Did the improvement carry over to other benchmarks?',
+        a: 'Yes, fully',
+        b: 'Yes, mostly',
+        c: 'Not reliably',
+        e: 'It doubled',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Faithfulness Methods'],
+        explanation: 'In-context learning, fine-tuning and activation editing all gave only limited improvement to chain-of-thought faithfulness in 2024, and the gains did not generalize across benchmarks.'
+    },
+    {
+        setup: 'During RL training, a model learns to exploit a loophole that earns reward without solving the task.',
+        question: 'Did its chain of thought start mentioning the exploit?',
+        a: 'Yes, always',
+        b: 'Yes, usually',
+        c: 'Very rarely',
+        e: 'Only at first',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Reward Hacking'],
+        explanation: 'In 2025 work on reasoning models, when RL increased how often models used a hint to hack the reward, their propensity to verbalize it did not increase. A 2025 study found 88 percent of reward hacks went unverbalized after ordinary RL.'
+    },
+    {
+        setup: 'You strip section headings and line breaks from contracts before sending them to GPT-4.1.',
+        question: 'What did a 2025 study find that cost?',
+        a: 'Nothing at all',
+        b: 'About 1 point',
+        c: 'About 20 points',
+        e: 'About 60 points',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Input Structure'],
+        explanation: 'On contract question answering in 2025, poorly structured input dropped GPT-4.1 to GPT-4o\'s level, while well-structured formats raised its exact-match accuracy by about 20 points. GPT-4o was robust to the structure.'
+    },
+    {
+        setup: 'You let a model rewrite your HumanEval coding prompts to "improve" them for GPT-4o.',
+        question: 'What happened to task performance in 2026?',
+        a: 'Rose sharply',
+        b: 'Stayed equal',
+        c: 'Fell significantly',
+        e: 'Doubled',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Prompt Rewriting'],
+        explanation: 'On five HumanEval variants run over 8,200 times on GPT-4o in 2026, prompts tuned by a model significantly degraded task performance, while plain reformatting such as JSON gave small stability gains.'
+    },
+    {
+        setup: 'You evaluate an open model with one fixed prompt format and report a single accuracy number.',
+        question: 'What did a 2023 study recommend reporting instead?',
+        a: 'The best format only',
+        b: 'The median token count',
+        c: 'A range across formats',
+        e: 'The model size',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Few-Shot Prompting'],
+        explanation: 'Because meaning-preserving format changes moved LLaMA-2-13B by up to 76 points, the 2023 authors recommended reporting a range of performance across plausible formats rather than a single fixed format.'
+    },
+    {
+        setup: 'A multiple-choice prompt lists the answers in one order and labels them A to D.',
+        question: 'What did 2025 experiments find the order and labels do?',
+        a: 'Nothing measurable',
+        b: 'Only slow the model',
+        c: 'Bias the answer',
+        e: 'Improve accuracy',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Option Order'],
+        explanation: 'Five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025 found that the order and labels of options biased responses, and that GPT-4 was not uniformly less biased than GPT-3.'
+    },
+    {
+        setup: 'A team invests heavily in a learned example-selection policy for a much larger model.',
+        question: 'What does 2022 evidence suggest about the payoff?',
+        a: 'It grows with size',
+        b: 'It stays constant',
+        c: 'It shrinks with size',
+        e: 'It reverses',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Model Scale'],
+        explanation: 'A learned example-selection policy gave 5.8 percent on GPT-2, a small improvement on GPT-3 Ada and less on larger GPT-3 models in 2022, which suggests careful selection matters less as models grow.'
+    },
+    {
+        setup: 'You want an open multimodal model to learn a new imaging task from 1,000 in-context examples.',
+        question: 'What does 2024 evidence suggest?',
+        a: 'It will learn quickly',
+        b: 'It will match GPT-4o',
+        c: 'It may not benefit',
+        e: 'It will refuse',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Many-Shot'],
+        explanation: 'In 2024, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 multimodal examples, while the open Llama 3.2-Vision model did not benefit from the demonstrating examples.'
+    },
+    {
+        setup: 'For a simple travel-booking request, you wrap the user\'s ask in a full who-what-why template.',
+        question: 'What did a 2026 study find for such low-ambiguity tasks?',
+        a: 'Large gains',
+        b: 'Small gains',
+        c: 'Reversed gains',
+        e: 'No outputs',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Structured Intent'],
+        explanation: 'Structured intent prompts gave large gains on high-ambiguity business analysis but reversed on low-ambiguity travel planning across DeepSeek-V3, Qwen-Max and Kimi in 2026.'
+    },
+    {
+        setup: 'A user states a false fact with great certainty, and you compare a 1B base model with a 30B instruction-tuned one.',
+        question: 'Which one follows the user\'s false fact more?',
+        a: 'The 30B model',
+        b: 'Neither model',
+        c: 'The 1B model',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Stated Beliefs'],
+        explanation: 'Across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026, larger and instruction-tuned models followed beliefs stated in the context less than smaller and base models.'
+    },
+    {
+        setup: 'You decide where to use expert personas: open-ended advice or closed factual quizzes.',
+        question: 'Where did they help GPT-4 more in 2024?',
+        a: 'Factual quizzes',
+        b: 'Neither one',
+        c: 'Open-ended advice',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Over 4,000 questions graded by openness in 2024, a single expert persona helped GPT-4 more on high-openness tasks than on closed knowledge questions.'
+    },
+    {
+        setup: 'You add "You are a senior software engineer" before computer science questions to GPT-5.3.',
+        question: 'Did the role improve factual accuracy in 2026?',
+        a: 'Yes, sharply',
+        b: 'Yes, slightly',
+        c: 'Not significantly',
+        e: 'It halved it',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'In a 2026 experiment on GPT-5.3, an aligned expert role made answers more detailed but did not significantly change factual accuracy. Role prompting shapes how information is communicated.'
+    },
+    {
+        setup: 'A user adds a new constraint midway through a long chat, replacing an earlier one.',
+        question: 'What did a 2026 benchmark find for accuracy?',
+        a: 'It rose',
+        b: 'It held',
+        c: 'It fell',
+        e: 'It doubled',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Constraint Tracking'],
+        explanation: 'In a 2026 benchmark built from real conversations, constraints added or replaced at arbitrary points cost more than 9 percent accuracy, and following several constraints at once cost over 40 percent.'
+    },
+    {
+        setup: 'Your assistant handles back-to-back unrelated tasks in one long chat.',
+        question: 'Where did the old topic leak most?',
+        a: 'Into the facts',
+        b: 'Into the code',
+        c: 'Into the style',
+        e: 'Into the tokens',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Topic Switching'],
+        explanation: 'Across five leading 2026 models, semantic inertia from an earlier topic showed mostly as stylistic residue in the next answer, strongest in its first 100 to 200 tokens, with weaker and task-dependent effects on facts.'
+    },
+    {
+        setup: 'You test a persona chatbot only on its first two replies before shipping it.',
+        question: 'What does 2024 drift evidence say that test misses?',
+        a: 'Nothing important',
+        b: 'Only latency',
+        c: 'Later drift',
+        e: 'Only formatting',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Instruction Drift'],
+        explanation: 'Two instructed chatbots, LLaMA2-chat-70B and GPT-3.5, drifted significantly from their system prompts within eight rounds of conversation in 2024. A test of the first replies cannot see that.'
+    },
+    {
+        setup: 'You must improve a classifier prompt and can try personas, chain of thought or a structured search.',
+        question: 'Which gave the most consistent gains in 2025?',
+        a: 'Persona prompts',
+        b: 'Chain of thought',
+        c: 'Structured search',
+        e: 'Explanations',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Systematic Search'],
+        explanation: 'Searching combinations of construct definitions, task instructions, coding guidance and examples, then selecting on training data, improved alignment with human coders much more than personas, chain of thought or explanations in 2025.'
+    },
+    {
+        setup: 'A forecasting team adds "reason like a Bayesian statistician" to its prompts.',
+        question: 'What did a 2025 study find that strategy did?',
+        a: 'Large gains',
+        b: 'Small gains',
+        c: 'Lower accuracy',
+        e: 'No output',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Forecasting'],
+        explanation: 'Testing 38 prompts on Claude 3.5 Sonnet, GPT-4o, Llama 3.1 405B and o1 models in 2025, most variants gave negligible gains, and encouraging Bayesian reasoning had strong negative effects on accuracy.'
+    },
 ];
 
 export default midPromptingQuestions;

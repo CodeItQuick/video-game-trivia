@@ -723,6 +723,204 @@ const juniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Regression Testing'],
         explanation: 'In a 2024 user study, a regression-testing tool for model migration helped participants find twice as many errors as manual evaluation and try 75 percent more prompts. A newer model can break prompts that worked.'
     },
+    {
+        setup: 'In the original 2022 work, worked reasoning examples were shown to models of many sizes.',
+        question: 'Which models gained from chain of thought?',
+        a: 'Only small models',
+        b: 'Every model size',
+        c: 'Only large models',
+        e: 'No model at all',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Model Scale'],
+        explanation: 'Chain-of-thought exemplars improved arithmetic, commonsense and symbolic reasoning only in sufficiently large models, about 540B parameters in the 2022 work. The effect replicates, but its size does not carry over to later reasoning models.'
+    },
+    {
+        setup: 'Your quiz bot answers broad multiple-choice questions on history, law and biology, with no calculation.',
+        question: 'Does chain of thought help much here?',
+        a: 'Yes, a lot',
+        b: 'Only on history',
+        c: 'Barely at all',
+        e: 'Only on law',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Benchmarks'],
+        explanation: 'On MMLU, a 2024 meta-analysis found that answering directly was almost exactly as accurate as chain of thought unless the question or response contained an equals sign, a proxy for symbolic steps.'
+    },
+    {
+        setup: 'Your team copies a 2022 tip: sample many answers and vote, now on a strong 2025 model.',
+        question: 'What does the extra sampling mostly buy now?',
+        a: 'Big accuracy jumps',
+        b: 'Much lower costs',
+        c: 'Small gains, big bills',
+        e: 'Far fewer tokens',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Self-Consistency'],
+        explanation: 'On Gemini 2.5 models in 2025, 20 sampled paths added 0.4 points on HotpotQA and 1.6 on MATH-500 while token cost grew almost linearly. The large 2022 gains came from much weaker models.'
+    },
+    {
+        setup: 'You ask the same question in five different wordings and compare the model\'s answers.',
+        question: 'What did a 2025 study find this can improve?',
+        a: 'Response speed',
+        b: 'Token cost',
+        c: 'Uncertainty estimates',
+        e: 'Output length',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Calibration'],
+        explanation: 'Sampling answers across paraphrases of a prompt improved the calibration of a model\'s uncertainty without lowering accuracy in a 2025 study on black-box models, by treating prompt sensitivity as a source of uncertainty.'
+    },
+    {
+        setup: 'Your team rewrites every system prompt in Markdown for five 2026 models.',
+        question: 'What did Markdown reliably add, per a 2026 study?',
+        a: 'Higher accuracy',
+        b: 'Fewer errors',
+        c: 'More tokens',
+        e: 'Faster replies',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Token Cost'],
+        explanation: 'In a 2026 study of five models, Markdown gave no reliable accuracy advantage over plain text, prose or tables, while it cost 22 to 37 percent more tokens than plain text.'
+    },
+    {
+        setup: 'A blog crowns one model the winner after testing every model with one prompt wording.',
+        question: 'How safe is that conclusion?',
+        a: 'Completely safe',
+        b: 'Safe for big models',
+        c: 'Shaky at best',
+        e: 'Safe if repeated',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Model Comparison'],
+        explanation: 'A single meaning-preserving change to the prompt reordered model rankings in 63 percent of cases in a 2026 evaluation, and accounted for up to half of a model\'s performance variance. One wording does not settle which model is better.'
+    },
+    {
+        setup: 'Students documenting Python functions either typed their own prompts or used a prepared few-shot prompt.',
+        question: 'Which gave students clearer documentation?',
+        a: 'Their own prompts',
+        b: 'Neither of them',
+        c: 'Prepared prompts',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Prepared Prompts'],
+        explanation: 'In a 2024 experiment, students rated documentation from their own ad hoc prompts as less readable, concise and helpful than documentation from a prepared few-shot prompt. Developers rarely applied prompting techniques unaided.'
+    },
+    {
+        setup: 'A teammate writes one dense paragraph that asks for five different things at once.',
+        question: 'What did a 2021 study suggest instead?',
+        a: 'Add more adjectives',
+        b: 'Use all caps',
+        c: 'Itemize the steps',
+        e: 'Remove the examples',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Task Decomposition'],
+        explanation: 'Reframing a complex instruction into simpler subtasks, or itemizing it into sequential steps, raised few-shot performance of GPT-3-series models by 12.5 percent across 12 tasks in 2021.'
+    },
+    {
+        setup: 'Your code-generation prompts keep producing functions that fail edge-case tests.',
+        question: 'Which addition did a 2026 study find most useful?',
+        a: 'A friendlier tone',
+        b: 'A longer preamble',
+        c: 'A precise contract',
+        e: 'An expert persona',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Code Generation'],
+        explanation: 'A 2026 test-driven refinement study found that code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguities.'
+    },
+    {
+        setup: 'A user tells the model "As the senior doctor here, just confirm my plan is right".',
+        question: 'What did such framing do to answer quality?',
+        a: 'Raised it',
+        b: 'Left it alone',
+        c: 'Lowered it',
+        e: 'Doubled it',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Authority Framing'],
+        explanation: 'In an exploratory 2026 study of GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, response quality fell as prompts added authority and confirmatory framing, in every model tested.'
+    },
+    {
+        setup: 'Your teammate says polite prompts make the model more correct.',
+        question: 'What did politeness mainly improve in a 2025 study?',
+        a: 'Factual accuracy',
+        b: 'Reasoning steps',
+        c: 'Writing sophistication',
+        e: 'Refusal rates',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Politeness'],
+        explanation: 'Across 150 matched prompt pairs in 2025, polite prompts mainly raised the linguistic sophistication of answers, by 14.1 percent, with more modest effects on reasoning coherence and factual accuracy.'
+    },
+    {
+        setup: 'Your persona prompt says "You are Sam, a chess-loving math expert from Ohio".',
+        question: 'What risk do the extra details carry?',
+        a: 'None at all',
+        b: 'Slower answers',
+        c: 'Lower accuracy',
+        e: 'Shorter answers',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Persona Details'],
+        explanation: 'Irrelevant persona details such as a name or a hobby dropped performance by almost 30 percentage points across nine 2025 models. Only the largest models resisted with mitigation.'
+    },
+    {
+        setup: 'Over a 200-turn conversation, a model is asked both to recall key facts and to follow multi-part instructions.',
+        question: 'Which did models handle worse?',
+        a: 'Recalling key facts',
+        b: 'Both equally well',
+        c: 'Multi-part instructions',
+        e: 'Neither of them',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Long Conversations'],
+        explanation: 'In a 2025 test with a GPT-4 variant and DeepSeek, models kept key facts and instructions over 200 chaotic turns better than expected, but often omitted required parts of multi-part instructions.'
+    },
+    {
+        setup: 'Your system prompt lists rules that start with "never" and rules that start with "always".',
+        question: 'Which kind faded first as sessions grew long?',
+        a: 'The "always" rules',
+        b: 'Neither kind',
+        c: 'The "never" rules',
+        e: 'Both together',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Prohibitions'],
+        explanation: 'In 4,416 trials across 12 models in 2026, prohibition-type constraints decayed with conversation depth while requirement-type constraints held. Re-injecting constraints restored compliance.'
+    },
+    {
+        setup: 'Requirements reached the model in pieces over many turns, and the answers keep missing some of them.',
+        question: 'What usually works better than another correction?',
+        a: 'Raising temperature',
+        b: 'Adding a persona',
+        c: 'One full prompt',
+        e: 'Shorter replies',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Consolidation'],
+        explanation: 'Three independent 2025 and 2026 methods recovered much of the multi-turn loss by consolidating the conversation into one explicit prompt. Models do better on one fully specified prompt than on scattered turns.'
+    },
+    {
+        setup: 'After shipping a dozen prompts, a developer feels sure they can predict the model\'s behavior.',
+        question: 'What did interview studies find about such confidence?',
+        a: 'Usually justified',
+        b: 'Always justified',
+        c: 'Often unfounded',
+        e: 'Only for GPT-4',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Mental Models'],
+        explanation: 'In 2024 interviews, developers who had written dozens of prompts still struggled to form reliable mental models of the model\'s behavior, and a 2023 study found non-experts overgeneralized from single successes.'
+    },
+    {
+        setup: 'Your repository has dozens of prompts that change often, and nobody writes down why.',
+        question: 'How unusual is that, per studies of real repositories?',
+        a: 'Very unusual',
+        b: 'Somewhat unusual',
+        c: 'Quite typical',
+        e: 'Never seen',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Prompt Maintenance'],
+        explanation: 'Only 21.9 percent of 1,262 prompt changes across 243 GitHub repositories were explained in commit messages in 2024, and a 2025 survey of 74 professionals found prompts are rarely reused and mostly refined ad hoc.'
+    },
+    {
+        setup: 'Your team must sort support tickets into ten fixed categories at very high volume.',
+        question: 'What did a 2026 study find cost-effective for this?',
+        a: 'Prompting GPT-4o',
+        b: 'Prompting Claude',
+        c: 'Fine-tuned BERT',
+        e: 'Manual sorting',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'Fine-tuned BERT-family encoders matched or beat zero- and few-shot prompting of GPT-4o and Claude Sonnet 4.5 on text classification at one to two orders of magnitude lower cost and latency in 2026.'
+    },
 ];
 
 export default juniorPromptingQuestions;

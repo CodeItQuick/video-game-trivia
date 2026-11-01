@@ -723,6 +723,204 @@ const seniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Model Upgrades'],
         explanation: 'On one 2026 GPT-5 series upgrade, an aggregate gain of 7.3 points hid up to 8.3 percent of items that reliably regressed, and three other studies from 2024 to 2026 found the same pattern. Check the items you depend on.'
     },
+    {
+        setup: 'Your chain-of-thought prompt for a planning agent uses generic steps that fit any problem class.',
+        question: 'What did a 2024 study find about generic planning prompts?',
+        a: 'Large gains',
+        b: 'Steady gains',
+        c: 'Little gain',
+        e: 'Perfect plans',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Planning'],
+        explanation: 'In 2024 Blocksworld and scalable planning domains, chain-of-thought gains appeared only when the prompt was highly specific to the problem class, and they decayed as problems grew past the size shown in the examples.'
+    },
+    {
+        setup: 'You compare a bare "think step by step" with a structured reasoning template for code generation.',
+        question: 'Which gave better pass rates across six 2025 models?',
+        a: 'The bare request',
+        b: 'Neither of them',
+        c: 'The structured template',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Code Generation'],
+        explanation: 'Across six models from 7B to 480B parameters in 2025, structured chain-of-thought prompts improved pass rates by 5 to 12 percent on average with fewer tokens than reflective reasoning, while bare zero-shot chain of thought could degrade performance.'
+    },
+    {
+        setup: 'You tested JSON output, a persona and urgency one at a time, and each looked harmless.',
+        question: 'Why might the combined prompt still fail?',
+        a: 'Effects always cancel',
+        b: 'Models ignore format',
+        c: 'Constraints can interact',
+        e: 'Tokens run out',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Compound Constraints'],
+        explanation: 'In 2026, compound constraints produced drops in code-generation pass rates 3 to 12 points beyond what single-factor tests predicted on GPT-4o models. The vulnerability depended on the model family, not its size.'
+    },
+    {
+        setup: 'Your evaluation reports each model\'s best prompt score and ignores the others.',
+        question: 'Which number did a 2024 study argue gauges the floor?',
+        a: 'The average score',
+        b: 'The best score',
+        c: 'The worst score',
+        e: 'The median latency',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Worst-Case Prompts'],
+        explanation: 'A 2024 benchmark of equivalent case-level queries argued for using worst-prompt performance to gauge the lower bound of a model, after finding a 45-point gap between best and worst on Llama-2-70B-chat.'
+    },
+    {
+        setup: 'An exact-match scorer reports a sudden accuracy collapse after a prompt rewording.',
+        question: 'What did a 2026 study suggest is often happening?',
+        a: 'Lost knowledge',
+        b: 'Broken tokenizer',
+        c: 'Answer-format drift',
+        e: 'Server errors',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Exact Match'],
+        explanation: 'In 2026, content-preserving rewordings pushed five compact models out of the requested answer format about 78 percent of the time, so exact-match pipelines misjudged correct answers. Track response format alongside accuracy.'
+    },
+    {
+        setup: 'You notice that the last example in your few-shot prompt seems to sway answers most.',
+        question: 'What did a 2023 influence study measure?',
+        a: 'No position effect',
+        b: 'A primacy bias',
+        c: 'A recency bias',
+        e: 'Random effects',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Recency'],
+        explanation: 'A 2023 study of in-context influences on SuperGLUE quantified a recency bias in example ordering, and found up to a 16.3-point gap between the most helpful and the least helpful examples.'
+    },
+    {
+        setup: 'You copy a published rule of thumb for how many examples to use into your own task.',
+        question: 'Why might it fail, per a 2025 study?',
+        a: 'Rules always transfer',
+        b: 'Models ignore examples',
+        c: 'Effects depend on choice',
+        e: 'Counts never matter',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Example Count'],
+        explanation: 'A 2025 Monte Carlo study that varied the number, order and choice of examples together found that guidance on example count did not generalize, and that whether one example beat none depended on the example chosen.'
+    },
+    {
+        setup: 'A base model that was never instruction-tuned follows instructions poorly.',
+        question: 'How much did a fixed prefix help base models?',
+        a: 'About 1%',
+        b: 'About 5%',
+        c: 'About 35%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Instruction Prefix'],
+        explanation: 'Prepending a fixed, task-agnostic prefix improved instruction following by 34.58 percent on average for base models and 12.26 percent for instruction-tuned models in 2023.'
+    },
+    {
+        setup: 'You need a cheap way to make an open model less sensitive to how instructions are worded.',
+        question: 'What did a 2024 index study find works reliably?',
+        a: 'A larger model',
+        b: 'Instruction tuning',
+        c: 'Adding one example',
+        e: 'Longer instructions',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Few-Shot Prompting'],
+        explanation: 'Across open models, adding even one few-shot example almost always reduced prompt sensitivity substantially, while increasing parameter count or instruction tuning did not necessarily reduce it.'
+    },
+    {
+        setup: 'Your tutoring bot is told to be warm and encouraging in every reply.',
+        question: 'Which side effect did a 2026 study measure?',
+        a: 'More toxicity',
+        b: 'Less accuracy',
+        c: 'More sycophancy',
+        e: 'Fewer replies',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Sycophancy'],
+        explanation: 'Positive emotional framing produced more accurate and less toxic answers in a 2026 study, but also increased sycophancy, which matters most where students state wrong answers.'
+    },
+    {
+        setup: 'You assign each reasoning question a persona generated by the model itself, instead of a fixed one.',
+        question: 'How did that compare with handcrafted personas in 2024?',
+        a: 'Less stable',
+        b: 'Equally stable',
+        c: 'More stable',
+        e: 'Unusable',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Role-Play'],
+        explanation: 'A 2024 study found role-play personas degraded reasoning on several datasets, and that personas generated by a model for each question gave more stable results than handcrafted ones.'
+    },
+    {
+        setup: 'Commercial chatbots open with "You are a helpful assistant" in their system prompts.',
+        question: 'Did adding personas like that improve factual accuracy in 2024?',
+        a: 'Yes, clearly',
+        b: 'Yes, slightly',
+        c: 'Overall, no',
+        e: 'Only for law',
+        mmr: 300,
+        tags: ['Personas & Tone', 'System Prompts'],
+        explanation: 'Across 162 roles, four model families and 2,410 factual questions in 2024, adding personas to system prompts did not improve performance compared with no persona.'
+    },
+    {
+        setup: 'A manager wants every prompt to say the task is urgent and critical.',
+        question: 'Which code qualities did urgency framing hurt in 2026?',
+        a: 'Speed and length',
+        b: 'Style only',
+        c: 'Correctness and security',
+        e: 'Nothing measurable',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Urgency'],
+        explanation: 'Across five open-weight models on LiveCodeBench and SWE-bench Verified in 2026, framings that emphasized urgency were associated with reduced correctness and security of generated code.'
+    },
+    {
+        setup: 'Your agent\'s long conversations settle into a steady but off-target behavior.',
+        question: 'How did a 2025 study describe multi-turn drift?',
+        a: 'Runaway collapse',
+        b: 'Pure randomness',
+        c: 'Bounded equilibrium',
+        e: 'Steady improvement',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Reminders'],
+        explanation: 'A 2025 study on open-weight models found that context drift settled into stable, noise-limited equilibria rather than runaway degradation, and that simple reminders reliably reduced the divergence.'
+    },
+    {
+        setup: 'A developer explores two distant design ideas in the same long chat before choosing one.',
+        question: 'When did branching help most in a 2025 study?',
+        a: 'For simple edits',
+        b: 'Never at all',
+        c: 'For distant explorations',
+        e: 'For short chats',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Branching'],
+        explanation: 'In 30 software engineering scenarios in 2025, branching conversations gave better answers than linear ones, with benefits concentrated in complex scenarios involving conceptually distant explorations.'
+    },
+    {
+        setup: 'Your agent\'s long transcripts show it imitating its own earlier replies.',
+        question: 'What did a 2026 study say this limits?',
+        a: 'Token cost',
+        b: 'Latency',
+        c: 'Exploration',
+        e: 'Formatting',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Conversational Inertia'],
+        explanation: 'Across eight agentic environments in 2026, models showed conversational inertia, copying their earlier responses, which grew with context length and constrained exploration even as longer context helped exploitation.'
+    },
+    {
+        setup: 'Few-shot and contrastive reasoning prompts are moved from Qwen2 7B to Qwen2.5 7B.',
+        question: 'Did those techniques keep paying off on the newer Qwen?',
+        a: 'No, they hurt',
+        b: 'No, no effect',
+        c: 'Yes, substantially',
+        e: 'Only on math',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Model Families'],
+        explanation: 'In a 2026 replication on code generation, Qwen models continued to benefit substantially from few-shot and contrastive chain-of-thought prompting, while newer GPT models showed diminishing or negative gains. Prompting ages per model family.'
+    },
+    {
+        setup: 'Your benchmark uses one static template for every model, unlike your production prompts.',
+        question: 'What did a 2026 study find that practice can do?',
+        a: 'Nothing at all',
+        b: 'Raise all scores',
+        c: 'Mislead the ranking',
+        e: 'Lower costs',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Model Comparison'],
+        explanation: 'A 2026 study on academic and internal industry benchmarks found that prompt optimization per model greatly changed the final ranking of models, so a static shared template can mislead model selection.'
+    },
 ];
 
 export default seniorPromptingQuestions;
