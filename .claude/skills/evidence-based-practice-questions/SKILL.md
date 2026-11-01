@@ -123,6 +123,22 @@ Two further bounds apply:
 Each ledger lists all four of its tiers, `junior`, `mid`, `senior` and `staff`,
 as `prompting` does, because a new track starts every player at the entry tier.
 
+**Two more AI areas were added on 2026-11-01 by E25**, both admitted on the
+`prompting` reading, and both `prompting` bounds apply to each of them unchanged.
+
+- **`vibe_coding`** (QUIZ-327) owns the outcome of software built from prompts
+  by someone who does not read the code: who builds this way, prototype against
+  production fitness, whether a whole generated application works, and when a
+  builder must start to read the code. It never grades vulnerability rates
+  (`security`), what a review catches (`ai_code_review`), productivity or
+  learning (`ai_workflow`), per-line defects or smells (`code_quality`,
+  `prompting-26` and `-27`), or benchmark validity and guardrails (`agentic_coding`).
+- **`agent_specs`** (QUIZ-329) owns the document that a developer writes before
+  the hand-off to a coding agent: the specification, the plan, the breakdown into
+  tasks, and the acceptance criteria that the agent can check. What happens
+  during the run stays with `agentic_coding`, and the wording of one prompt stays
+  with `prompting`. The general ability of a model to plan is not graded here.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical

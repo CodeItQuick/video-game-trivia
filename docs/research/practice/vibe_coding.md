@@ -1,0 +1,190 @@
+# Vibe Coding: Practice Evidence
+
+- **Area:** `vibe_coding`
+- **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
+- **Maturity:** L2
+- **Passes:** 2
+- **Last researched:** 2026-11-01
+
+This area was opened on 2026-11-01 by QUIZ-327, for the Vibe Coding branch of
+the AI-Assisted Developer track (E25). It covers software built from prompts by
+someone who does not read the generated code: who builds this way, prototype
+against production use, the measured quality of the whole result, and the point
+at which a builder must start to read the code.
+
+**Every claim names the model generation it was measured on**, in the claim or
+in the boundary, on the `prompting` reading in the skill's Scope section. Many
+vibe coding studies observe commercial tools and do not name the model behind
+them. Those claims say so, and give the year of the observation instead.
+
+**The overlap line (ADR 0003), drawn before any claim was graded.** This ledger
+owns the outcome of not reading the code at all. Five neighbours already own
+parts of the subject:
+
+- **`security` keeps the vulnerability rate of generated code** (`security-48`,
+  `-68`, `-75`, `-135`). A vibe coding benchmark that reports a security score
+  or a secure-solution rate is not graded here. Its functional and engineering
+  findings are.
+- **`ai_code_review` keeps what a review of generated code catches**, and the
+  merge and rejection rates of agent pull requests. This ledger grades what
+  happens when there is no review: verification by running the app, and what
+  that misses.
+- **`ai_workflow` keeps productivity, time saved and skill atrophy**, including
+  learning loss from AI use and comprehension of one's own AI-assisted code.
+  This ledger never grades a speed-up or a learning outcome. Where a source
+  reports both, only its finding on the built artifact or on the builder's
+  practice is used.
+- **`code_quality` keeps defect density, complexity and smells of AI-written
+  code against manual code** (`code_quality-29`, `-84`, `-104`), and
+  **`prompting` keeps** repository quality costs of agents and later
+  evolvability (`prompting-26`, `-27`). This ledger grades whether a whole
+  generated application works and is ready to ship, not its per-line metrics.
+- **`agentic_coding` keeps** agent loops, guardrails, verifier gaming and
+  benchmark validity (`agentic_coding-01` to `-04`). The end-to-end application
+  benchmarks below measure whether a prompt-built app works for its user, which
+  is the vibe coding outcome.
+
+Definitional facts stay out: who coined the term, or what a given app builder
+platform is. The ledger holds what happens when someone builds this way.
+
+## Claims ledger
+
+| ID | Claim | Grade | Boundary | Sources | Questions |
+|---|---|---|---|---|---|
+| vibe_coding-01 | Vibe coding is a spectrum of practice, not one practice: some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates | moderate | Three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named in the abstracts | [1][2][9] | `senior.ts#7:key` |
+| vibe_coding-02 | Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience | moderate | A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit | [5][6] | `mid.ts#9:key` |
+| vibe_coding-03 | What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts | moderate | The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives | [5][3] | `junior.ts#10:key` |
+| vibe_coding-04 | Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills | moderate | A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts | [7][4] | `junior.ts#1:key`, `senior.ts#10:key` |
+| vibe_coding-05 | Vibe coding removes the need for programming knowledge | folklore | Searched for and contradicted: CS achievement predicts vibe coding performance, debugging needs programming concepts, expertise is redistributed rather than eliminated, and the capacity to verify stays experience-dependent. 2025 and 2026 tools | [7][4][2][5] | `junior.ts#1:distractor`, `senior.ts#6:distractor` |
+| vibe_coding-06 | Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code | moderate | A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named | [3][6][8] | `junior.ts#2:key` |
+| vibe_coding-07 | Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent | moderate | One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025 | [1] | `junior.ts#7:key` |
+| vibe_coding-08 | Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built | moderate | Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement | [3][12] | `senior.ts#9:key` |
+| vibe_coding-09 | The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited | moderate | A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate | [12][17] | `junior.ts#4:key`, `staff.ts#8:key` |
+| vibe_coding-10 | Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise | moderate | A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026 | [17][8][23] | `junior.ts#8:key` |
+| vibe_coding-11 | A vibe-coded app that works in the demo is close to production ready | folklore | Searched for and contradicted: app builder platforms showed a steep production-readiness cliff, the best frontier models built fully working apps under two thirds of the time, and deployed builder-made tools carried defects that only an independent audit found. 2025 and 2026 tools | [11][13][21][22] | `junior.ts#4:distractor`, `mid.ts#6:distractor` |
+| vibe_coding-12 | AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality | moderate | Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security` | [11] | `mid.ts#6:key`, `staff.ts#5:key` |
+| vibe_coding-13 | Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent | strong | Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero | [13][14][24][26] | `mid.ts#1:key`, `staff.ts#1:key` |
+| vibe_coding-14 | Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy | moderate | Vibe Code Bench, 16 frontier models of 2026. Correlational. RepoZero independently names self-verification through generated tests as the critical direction | [13][26] | `mid.ts#3:key`, `staff.ts#4:key` |
+| vibe_coding-15 | Errors compound when a model extends code it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply | moderate | ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026 | [14] | `mid.ts#2:key`, `staff.ts#6:key` |
+| vibe_coding-16 | Extending a stable reference codebase is easier for a model than building the same application from zero | moderate | The same 2026 ViBench study as `-15` | [14] | `senior.ts#2:key` |
+| vibe_coding-17 | Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks | moderate | FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions | [15] | `senior.ts#3:key` |
+| vibe_coding-18 | As structural requirements accumulate, agent-built backends fail more: assertion pass rates fell 27.28 points on average from baseline to fully specified tasks, with data-layer defects the leading cause | moderate | 80 greenfield and 20 feature tasks across eight web frameworks, 2026. Mid-tier models did well on minimal frameworks such as Flask and worse on convention-heavy ones such as Django | [25] | `senior.ts#1:key`, `staff.ts#10:key` |
+| vibe_coding-19 | The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes | moderate | Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named | [21][22] | `junior.ts#5:key`, `senior.ts#5:key` |
+| vibe_coding-20 | If the users like the app and its tests pass, the app is correct | folklore | Searched for and contradicted: high usability scores and a fully passing automated suite coexisted with wrong clinical results, accessibility failures and a broken privacy claim, and the worst agent-built failures produced plausible outputs. 2026 case reports | [21][22] | `senior.ts#5:distractor` |
+| vibe_coding-21 | People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly | moderate | A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025 | [20][18][19] | `mid.ts#5:key`, `staff.ts#7:key` |
+| vibe_coding-22 | Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes | moderate | 32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write | [18] | `junior.ts#6:key` |
+| vibe_coding-23 | Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice | moderate | A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor. Models not named | [1][2][4] | `senior.ts#6:key` |
+| vibe_coding-24 | Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line | moderate | 13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis naming the decision of when to edit by hand as a core vibe coding skill | [27][2] | `mid.ts#4:key` |
+| vibe_coding-25 | Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11 | moderate | One 2024 study with ChatGPT of that year | [28] | `junior.ts#3:key`, `senior.ts#4:key` |
+| vibe_coding-26 | When the AI is stuck, re-prompting until it works will get there | folklore | Searched for and contradicted: repeated prompts often restate an earlier intent, regeneration is experienced as rolling the dice, unhelpful responses drive abandonment, and models degrade when they extend their own code. 2024 to 2026 | [1][28][14] | `junior.ts#7:distractor` |
+| vibe_coding-27 | An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks | moderate | A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance | [30][31] | `mid.ts#8:key` |
+| vibe_coding-28 | Asking the AI to explain an error in plain language is enough for a novice to fix it | folklore | Searched for and contradicted by two controlled studies, 2024 with GPT-4 and 2026: explanations felt better and did not reliably speed up repair | [30][31] | `mid.ts#8:distractor` |
+| vibe_coding-29 | Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated | moderate | 20 experiments with 737 participants, 2026. Models not named in the abstract | [10] | `mid.ts#7:key`, `staff.ts#9:key` |
+| vibe_coding-30 | An AI can direct a vibe coding build as well as a person can | folklore | Searched for and contradicted by a 20-experiment controlled framework in 2026, where AI-led instruction often ended in performance collapse | [10] | `mid.ts#7:distractor`, `staff.ts#9:distractor` |
+| vibe_coding-31 | Domain experts with little or no coding experience can build working single-purpose tools quickly: an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app meeting all eight requirements in about 13 hours | moderate | 2026 case reports written by the builders, one with Claude Code on Claude Sonnet 4.6. Self-evaluated, narrow scope, and silent on long-term upkeep | [29][16][23] | `junior.ts#9:key` |
+| vibe_coding-32 | A vibe-coded tool can be maintained by other people who do not code | contested | One 2026 case found three non-coders fixing bugs in one or two prompts with Claude Sonnet 4.6. A 2026 mixed-methods study found non-technical users consistently blocked at maintenance, and a multivocal review found maintainability evidence limited. The structure around the build and the size of the tool decide it | [16][17][12] | — |
+| vibe_coding-33 | Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt | moderate | A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions | [12][2][1] | `mid.ts#10:key` |
+| vibe_coding-34 | Vibe coding means one prompt that produces the finished app | folklore | Searched for and contradicted: the review names one-shot prompting as the common framing and finds an iterative loop in the evidence, and recorded sessions show cycles of prompting, testing and repair. 2025 | [12][2][1] | `mid.ts#10:distractor` |
+| vibe_coding-35 | Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans | moderate | One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts | [32] | `senior.ts#8:key` |
+| vibe_coding-36 | Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts | moderate | Two 2026 end-to-end web application benchmarks with frontier models | [13][14] | `staff.ts#2:key` |
+| vibe_coding-37 | Generated projects pass basic functionality and fail on system design, the data layer and resource management | moderate | ProjDevBench with six agents in 2026, and the 2026 backend constraint study naming data-layer defects the leading root cause | [24][25] | `staff.ts#3:key` |
+
+## Research log
+
+| Pass | Date | Level reached | Queries | Added |
+|---|---|---|---|---|
+| 1 | 2026-11-01 | L1 | 3 | 25 claims enumerated from the landscape queries |
+| 2 | 2026-11-01 | L2 | 7 | Every claim graded, 7 folklore rows added from belief-aimed queries, 12 more claims |
+
+Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
+names L2 as its target. Pass 2 aimed at practitioner belief: the misconception
+query and the manual-edit query asked what builders assert, and they earned the
+folklore rows on programming knowledge, one-shot prompting and re-prompting. One
+further belief query, on whether end users overestimate the correctness of code
+they cannot read, was rate-limited and did not run. It is not logged below.
+
+### Queries already run
+
+Verbatim, so a later pass can target what these did not reach.
+
+- `vibe coding empirical study who builds software from prompts without reading code`
+- `vibe coded applications quality maintainability production readiness evaluation`
+- `non-programmers building applications with LLMs debugging difficulties without code understanding`
+- `vibe coding misconceptions beliefs anyone can build production software without programming knowledge evidence`
+- `LLM agents extending their own generated code iterative modification errors compound end-to-end application benchmark`
+- `deployed AI-built web apps by non-developers failures exposed data abandoned maintenance study`
+- `when do developers stop prompting and edit generated code manually, prompt-only constraint no manual edits outcomes`
+
+## Open gaps
+
+**What the queries returned and this ledger did not grade, by ADR 0003.** A
+vibe coding security benchmark found 57 percent of SWE-Agent with Claude 4
+Sonnet solutions functionally correct and 11.8 percent secure, and the app
+builder study reported security scores. Both belong to `security`. A static
+analysis comparison of Lovable, v0 and Replit, and a study of technical debt
+from 302.6k AI-authored commits, belong to `code_quality` and `prompting`.
+Productivity figures in the reviews belong to `ai_workflow`. Vibe coding
+self-efficacy studies of students were not graded, because confidence after a
+course is a learning outcome. A later pass here must not re-query those
+subjects.
+
+**`-32` is contested, and it is the next query.** The boundary is the structure
+around the build and the size of the tool. An L3 query on maintenance of
+vibe-coded tools by their non-programmer owners over months is the one that can
+settle it.
+
+**Folklore rows: 7, and the bank placed all 7.** The rate-limited query on
+overconfidence is the obvious source of an eighth.
+
+**Thin sourcing.** `-07`, `-25` and `-35` rest on one study each, and `-19`
+and `-31` on case reports. Several claims cite tools whose model is not named.
+An L3 pass needs to bound each of them by model generation.
+
+**Not reached, and worth a pass of its own.**
+
+- A measured threshold for when a builder must start to read the code: app
+  size, data sensitivity or user count. `-24` shows that editing rises with
+  task complexity; no study names a point.
+- Abandonment and survival of vibe-coded apps after launch.
+- Whether regulated domains, such as clinical tools, see more harm from
+  vibe-coded software than from other in-house software.
+
+**What no claim here can reach.** The behavior of a named app builder or a
+current model release. Every rate above is attached to a model and a date, and
+a question written from it must ask about the direction and the order of
+magnitude, not the exact figure for a named product.
+
+## Sources
+
+1. [Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding](https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop) (Yi-Hung Chou et al., 2025, 17 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3797105)
+2. [Vibe coding: programming through conversation with artificial intelligence](https://consensus.app/papers/details/cfcc0e2049045418a3d16e9ae06a7317/?utm_source=claude_desktop) (Advait Sarkar et al., 2025, 95 citations, ArXiv, DOI: 10.48550/arxiv.2506.23253)
+3. [Vibe Coding in Practice: Motivations, Challenges, and a Future Outlook – a Grey Literature Review](https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop) (Ahmed Fawzy et al., 2025, 78 citations, Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice, DOI: 10.1145/3786583.3786866)
+4. [Vibe Coding in Practice: Building a Driving Simulator Without Expert Programming Skills](https://consensus.app/papers/details/df7bdee7ec015e42b4d1f7eda00bcb97/?utm_source=claude_desktop) (Margarida Fortes-Ferreira et al., 2025, 10 citations, Adjunct Proceedings of the 17th International Conference on Automotive User Interfaces and Interactive Vehicular Applications, DOI: 10.1145/3744335.3758482)
+5. [From Prompting to Verification: How Experience Shapes Vibe Coding Practices](https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop) (Ahmed Fawzy et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2605.24521)
+6. [Exploring Student-AI Interactions in Vibe Coding](https://consensus.app/papers/details/1a7812dc8619577b979db9a616691042/?utm_source=claude_desktop) (Francis Geng et al., 2025, 26 citations, Proceedings of the 28th Australasian Computing Education Conference, DOI: 10.1145/3786228.3786236)
+7. [Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency](https://consensus.app/papers/details/3c7395bc45cc5874a8d2ce5eceeb2e5a/?utm_source=claude_desktop) (S. Thorgeirsson et al., 2026, 4 citations, Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3772318.3791666)
+8. ["Can you feel the vibes?": An exploration of novice programmer engagement with vibe coding](https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop) (Kiev Gama et al., 2025, 4 citations, Proceedings of the IEEE/ACM 48th International Conference on Software Engineering, DOI: 10.1145/3786580.3786992)
+9. [Good Vibrations? A Qualitative Study of Co-Creation, Communication, Flow, and Trust in Vibe Coding](https://consensus.app/papers/details/7e2e4a87462858b8827307f23b5cddf1/?utm_source=claude_desktop) (V. Pimenova et al., 2025, 45 citations, ArXiv, DOI: 10.48550/arxiv.2509.12491)
+10. [Why Human Guidance Matters in Collaborative Vibe Coding](https://consensus.app/papers/details/f7c0f092b8285251879b219ac919dc8b/?utm_source=claude_desktop) (Haoyu Hu et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2602.10473)
+11. [SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies](https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop) (Siddhant Saxena et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2605.04637)
+12. [Vibe Coding in Software Development: A Multivocal Literature Review](https://consensus.app/papers/details/772ef77321155db0a9f76a22319e4ac5/?utm_source=claude_desktop) (Shahbaz Siddeeq et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2607.21652)
+13. [Vibe Code Bench: Evaluating AI Models on End-to-End Web Application Development](https://consensus.app/papers/details/3a5167cbba275188ab1f07f6421ce910/?utm_source=claude_desktop) (H. Tran et al., 2026, 14 citations, Proceedings of the ACM Conference on AI and Agentic Systems, DOI: 10.1145/3786335.3813180)
+14. [ViBench: A Benchmark on Vibe Coding](https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop) (P. Zhong et al., 2026, 3 citations, Proceedings of the ACM Conference on AI and Agentic Systems, DOI: 10.1145/3786335.3813162)
+15. [FeatBench: Evaluating Coding Agents on Feature Implementation for Vibe Coding](https://consensus.app/papers/details/c71080e4ca49567ab301358e8d69fad8/?utm_source=claude_desktop) (Haoru Chen et al., 2025, 12 citations, ArXiv, DOI: 10.48550/arxiv.2509.22237)
+16. [AI‐assisted software development for brachytherapy seed inventory management](https://consensus.app/papers/details/64e604ffba9b52889fbc25460edae9cc/?utm_source=claude_desktop) (Tong-He Wang et al., 2026, 0 citations, Journal of Applied Clinical Medical Physics, DOI: 10.1002/acm2.70795)
+17. [From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels](https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop) (Charlotte Kobiella et al., 2026, 5 citations, Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3772318.3790757)
+18. [``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code](https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop) (Yangtian Zi et al., 2025, 17 citations, Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering, DOI: 10.1145/3696630.3731663)
+19. [How Beginning Programmers and Code LLMs (Mis)read Each Other](https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop) (S. Nguyen et al., 2024, 117 citations, Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3613904.3642706)
+20. [Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data](https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop) (Yuvraj Virk et al., 2025, 5 citations, 2025 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC), DOI: 10.1109/vl-hcc65237.2025.00044)
+21. [Clinician-led, AI-assisted clinical software development: multi-domain verification of a deployed ePROM application.](https://consensus.app/papers/details/901e5c8cd2215893a3bb439aa5059b3e/?utm_source=claude_desktop) (A. Munuera et al., 2026, 0 citations, International journal of medical informatics, DOI: 10.1016/j.ijmedinf.2026.106676)
+22. [Building a research-software catalog with a coding agent: from hackathon prototype to public deployment](https://consensus.app/papers/details/72f2cef22cdd579b86c41d34852cee6f/?utm_source=claude_desktop) (Kazuyoshi Yoshimi et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.04711)
+23. [When end users can build: AI-assisted application development and the new accountability gap in digital health](https://consensus.app/papers/details/34f30ad83a065b71be43d16148760387/?utm_source=claude_desktop) (Bo Xie, 2026, 1 citations, Digital Health, DOI: 10.1177/20552076261481598)
+24. [ProjDevBench: Benchmarking AI Coding Agents on End-to-End Project Development](https://consensus.app/papers/details/fdc535bca5e45ff0bb25077c6bf6aaf9/?utm_source=claude_desktop) (Peng-Rui Lu et al., 2026, 10 citations, ArXiv, DOI: 10.48550/arxiv.2602.01655)
+25. [Constraint Decay: The Fragility of LLM Agents in Backend Code Generation](https://consensus.app/papers/details/3fc44ce403e255d69c38aba9dd9aee20/?utm_source=claude_desktop) (Francesco Dente et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2605.06445)
+26. [RepoZero: Can LLMs Generate a Code Repository from Scratch?](https://consensus.app/papers/details/17c1d5bf96785e89b4df9fbdc74da0e1/?utm_source=claude_desktop) (Zhao-Xi Zhang et al., 2026, 15 citations, ArXiv, DOI: 10.48550/arxiv.2605.07122)
+27. [Interleaving Natural Language Prompting with Code Editing for Solving Programming Tasks with Generative AI Models](https://consensus.app/papers/details/2ff41de42cac5be2bb749a7750fa8cbf/?utm_source=claude_desktop) (Victor-Alexandru Pădurean et al., 2025, 1 citations, Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 1, DOI: 10.1145/3803400.3809312)
+28. ["Should I Give Up Now?" Investigating LLM Pitfalls in Software Engineering](https://consensus.app/papers/details/dad08bb768795753ac27d8ee13ddb109/?utm_source=claude_desktop) (Jiessie Tie et al., 2024, 9 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3801972)
+29. [Vibe Coding Omics Data Analysis Applications](https://consensus.app/papers/details/bb8adcea86e1510ebdfbd942c06debac/?utm_source=claude_desktop) (Jesse G. Meyer, 2026, 8 citations, Journal of Proteome Research, DOI: 10.1021/acs.jproteome.5c00984)
+30. [Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice](https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop) (Eddie Antonio Santos et al., 2024, 20 citations, Proceedings of the 2024 Conference on United Kingdom & Ireland Computing Education Research, DOI: 10.1145/3689535.3689554)
+31. [Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors](https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop) (Alexandru-Radu Moraru et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.20896)
+32. [LLM4FaaS: No-Code Application Development using LLMs and FaaS](https://consensus.app/papers/details/ce8cdfdc82b851378b339011375d796f/?utm_source=claude_desktop) (Minghe Wang et al., 2025, 5 citations, Proceedings of the 18th IEEE/ACM International Conference on Utility and Cloud Computing, DOI: 10.1145/3773274.3774686)
