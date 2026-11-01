@@ -535,5 +535,203 @@ const juniorQuestions = [
         tags: ['Building Eval Sets', 'Error Bars'],
         explanation: 'A 2025 position paper with simulations found CLT-based error bars usually too narrow on evals of fewer than a few hundred items. A 2026 Monte Carlo study of evals under 100 items agreed and also warned against bootstrap intervals.'
     },
+    {
+        setup: 'Your judge prefers whichever answer it sees first in most of your comparisons.',
+        question: 'What should each comparison do to fix this?',
+        a: 'Show one order only',
+        b: 'Show the shorter first',
+        c: 'Run both orders',
+        e: 'Show the better first',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Balanced Order'],
+        explanation: 'Order alone let Vicuna-13B beat ChatGPT on 66 of 80 queries with ChatGPT as the judge in 2023. Running each comparison in both orders and combining the verdicts removed much of that bias and moved results closer to human labels.'
+    },
+    {
+        setup: 'Claude 3.5 Sonnet grades a test set that includes some of its own answers.',
+        question: 'What did a 2025 study with expert labels find?',
+        a: 'It underrated itself',
+        b: 'It graded fairly',
+        c: 'It favored itself',
+        e: 'It refused to grade',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Self-Grading'],
+        explanation: 'Over 5,000 pairs with expert labels in 2025, GPT-4o and Claude 3.5 Sonnet gave their own outputs higher scores than an independent judge did, and favored their own model family too.'
+    },
+    {
+        setup: 'A teammate says your judge\'s preference for the first slot is just random noise.',
+        question: 'What did 150,000 judge comparisons show about it?',
+        a: 'It is random noise',
+        b: 'It vanished in 2024',
+        c: 'It is systematic',
+        e: 'It favors the longest',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Systematic Bias'],
+        explanation: 'Fifteen judges over more than 150,000 instances in 2024 showed position bias as systematic rather than random, and strongest when the candidates were close in quality. It still appeared in 2026 production judges.'
+    },
+    {
+        setup: 'Your judge agreed with experts on physics problems, so you plan to use it on essays.',
+        question: 'What did 2026 frontier judges show across those formats?',
+        a: 'Same strong agreement',
+        b: 'Better on essays',
+        c: 'Near zero on essays',
+        e: 'Perfect on both',
+        mmr: 100,
+        tags: ['Judge Validation', 'Task Dependence'],
+        explanation: 'GPT-5.2, Claude Opus 4.5 and Gemini 3 Pro held rank agreement above 0.6 on structured physics questions and near zero on essays in 2026. Across 20 datasets in 2024, agreement varied sharply with the task and the property judged.'
+    },
+    {
+        setup: 'You need to score code translations and can use ChrF++ or an LLM judge.',
+        question: 'What Pearson correlation did the direct judge reach?',
+        a: 'About 0.10',
+        b: 'About 0.34',
+        c: 'About 0.81',
+        e: 'Exactly 1.00',
+        mmr: 100,
+        tags: ['Judge Validation', 'Code Translation'],
+        explanation: 'On 2024 software engineering datasets, judges that output a score directly reached a Pearson correlation of 81.32 with human scores on code translation, against 34.23 for ChrF++. Lexical matching also correlated poorly across 36 models in 2026.'
+    },
+    {
+        setup: 'Your judge runs twenty times on each answer, and its verdicts sometimes disagree.',
+        question: 'What should low agreement between runs trigger?',
+        a: 'Discarding the answer',
+        b: 'A higher score',
+        c: 'Human review',
+        e: 'One more run',
+        mmr: 100,
+        tags: ['Judge Validation', 'Escalation'],
+        explanation: 'In 2026, routing only low-agreement answers from 20 runs to people kept human-level grading accuracy and cut manual grading by 40 to 90 percent. Disagreement across runs flags the wrong grades.'
+    },
+    {
+        setup: 'Your LLM feature passed its test once, so the build marks that test green.',
+        question: 'What should a test for an LLM feature measure?',
+        a: 'One pass or fail',
+        b: 'Only the latency',
+        c: 'Outcomes over many runs',
+        e: 'Only the format',
+        mmr: 100,
+        tags: ['Repeatability', 'Outcome Distributions'],
+        explanation: 'A 2025 analysis of six open-source LLM testing frameworks found them treating each run as isolated, with no aggregation over repeated runs. The correctness of an LLM feature is a distribution of outcomes.'
+    },
+    {
+        setup: 'A safety check sends each risky prompt once to Llama 3.1 8B.',
+        question: 'How often did single-shot results match multi-sample truth?',
+        a: 'Every single time',
+        b: 'Almost never',
+        c: 'About 92 percent',
+        e: 'About 10 percent',
+        mmr: 100,
+        tags: ['Repeatability', 'Single-Shot Safety'],
+        explanation: 'For Llama 3.1 8B in 2025, single-shot evaluation agreed with the multi-sample ground truth only 92.5 percent of the time when pooled across temperatures. Across four models, 18 to 28 percent of prompts flipped.'
+    },
+    {
+        setup: 'You retrain a small model with a new random seed and rerun the benchmark.',
+        question: 'What does the new seed alone change?',
+        a: 'Nothing at all',
+        b: 'Only the speed',
+        c: 'The benchmark score',
+        e: 'Only the cost',
+        mmr: 100,
+        tags: ['Repeatability', 'Training Seeds'],
+        explanation: 'A 2024 study of Llama-2-era models and models pretrained from scratch found seed variance large enough that small score differences between training choices are not meaningful.'
+    },
+    {
+        setup: 'Your benchmark questions come from news published last month.',
+        question: 'Why does that limit contamination?',
+        a: 'News is short',
+        b: 'Models skip news',
+        c: 'Cutoffs predate it',
+        e: 'News lacks answers',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Post-Cutoff Sources'],
+        explanation: 'Benchmarks built only from text published after a model\'s training cutoff showed little memorization: LatestEval in 2023 and LiveBench with monthly updates in 2024, where top models scored below 70 percent.'
+    },
+    {
+        setup: 'A popular code benchmark\'s solutions sit in public GitHub repositories.',
+        question: 'How does that change model scores on it?',
+        a: 'Lowers them',
+        b: 'Leaves them unchanged',
+        c: 'Raises them',
+        e: 'Randomizes them',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Public Solutions'],
+        explanation: 'In 2024, models scored significantly higher on code benchmark items whose solutions appeared in open training corpora. GPT model pass rates in 2023 tracked how popular a problem was on GitHub.'
+    },
+    {
+        setup: 'LiveCodeBench keeps adding contest problems as they are published.',
+        question: 'What does dating each problem let you check?',
+        a: 'Problem difficulty level',
+        b: 'Code style rules',
+        c: 'Contamination by cutoff',
+        e: 'Runtime speed limits',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Dated Problems'],
+        explanation: 'LiveCodeBench collected problems from May 2023 to May 2024 so that scores before and after a model\'s cutoff can be compared. GPT models in 2023 passed more problems released before their cutoff.'
+    },
+    {
+        setup: 'One MMLU subject area seems unusually hard for every model you test.',
+        question: 'What did MMLU-Redux find in its Virology subset?',
+        a: 'Zero labeling errors',
+        b: 'A single error',
+        c: 'Errors in most',
+        e: 'Perfect clean labels',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Subset Errors'],
+        explanation: 'MMLU-Redux in 2024 found errors in 57 percent of the analyzed Virology questions and estimated 6.49 percent of MMLU overall. Ground-truth errors hide what models can really do.'
+    },
+    {
+        setup: 'You need the best model for coding prompts, not for general chat.',
+        question: 'What should you look at on an arena?',
+        a: 'The overall rank',
+        b: 'The vote count',
+        c: 'The coding slice',
+        e: 'The release date',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Task Slices'],
+        explanation: 'Rankings change across prompt slices: prompt-level leaderboards from Chatbot Arena data in 2025 and LMArena slices in 2026 showed it. An averaged ranking hides which model is best for your kind of prompt.'
+    },
+    {
+        setup: 'Your team still compares frontier models on a benchmark they all ace.',
+        question: 'Why does that comparison tell you little?',
+        a: 'The benchmark is new',
+        b: 'Models were not tested',
+        c: 'The benchmark is saturated',
+        e: 'Scores are hidden',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Ceiling Effects'],
+        explanation: 'Across 16 models and 10 benchmarks in 2026, several established benchmarks had become less discriminative for frontier models. A score near the ceiling cannot separate them.'
+    },
+    {
+        setup: 'You add generic rules to a retrieval prompt for a small local model.',
+        question: 'What happened to Qwen 2.5 7B on retrieval checks?',
+        a: 'It improved slightly',
+        b: 'It held steady',
+        c: 'It dropped sharply',
+        e: 'It doubled',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Prompt Regressions'],
+        explanation: 'In 2026, appending generic rules to the user prompt dropped Qwen 2.5 7B from 26 to 9 of 30 retrieval compliance cases. Prompt edits are regression risks to test against the task suite.'
+    },
+    {
+        setup: 'You check human annotations against four local LLMs that extract the same fields.',
+        question: 'Where were most human errors found?',
+        a: 'Where all agreed',
+        b: 'Spread evenly',
+        c: 'Where models disagreed',
+        e: 'In short reports',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Disagreement Signals'],
+        explanation: 'In 2026, human error rates rose as LLM agreement fell, from 0 percent where most models agreed to 76 percent where none did. The lowest-agreement 6.5 percent of annotations held about 80 percent of the errors.'
+    },
+    {
+        setup: 'Your eval set needs labels for emotions, which people often disagree about.',
+        question: 'What do zero-shot LLM labels miss?',
+        a: 'The majority label',
+        b: 'The label names',
+        c: 'The disagreement spread',
+        e: 'The text language',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Label Distributions'],
+        explanation: 'Across 640,000 responses on GoEmotions and EmoBank in 2026, zero-shot LLMs diverged substantially from human label distributions, and in-domain fine-tuning rather than scale closed the gap.'
+    },
 ];
 exports.default = juniorQuestions;

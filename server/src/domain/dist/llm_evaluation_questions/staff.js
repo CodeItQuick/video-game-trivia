@@ -529,5 +529,203 @@ const staffQuestions = [
         tags: ['Building Eval Sets', 'Leakage Safeguards'],
         explanation: 'A 2026 review of 229 studies and 440 tasks found that locking the test set before prompt optimization went unreported in 99.8 percent of tasks. Only 13.2 percent of 159 medical studies reported test-data independence in 2025.'
     },
+    {
+        setup: 'A 2026 audit of 21 judges measures verbosity bias under one pairwise rubric.',
+        question: 'How large was the verbosity bias?',
+        a: 'Very large',
+        b: 'Larger than position',
+        c: 'Quite small overall',
+        e: 'Over 0.5',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Verbosity Size'],
+        explanation: 'A 21-judge audit through April 2026 measured verbosity bias below 0.011 under a single pairwise rubric. Verbosity bias in 2025 and 2026 judges is model-specific: some families prefer longer answers and Claude preferred concise ones.'
+    },
+    {
+        setup: 'A colleague proposes greedy decoding for the judge to make its grades more accurate.',
+        question: 'What does greedy judging mainly improve?',
+        a: 'Grading accuracy',
+        b: 'Human alignment',
+        c: 'Run consistency',
+        e: 'Bias removal',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Greedy Judging'],
+        explanation: 'In 2025 open models, sampled judging aligned better with human preferences than greedy judging. A 2026 study found that higher temperature exposed uncertainty that greedy decoding hid. Lower temperature buys consistency rather than accuracy.'
+    },
+    {
+        setup: 'Your judge was never told which of the graded answers it wrote.',
+        question: 'Can it still tell its own outputs apart?',
+        a: 'Never without labels',
+        b: 'Only after training',
+        c: 'Yes, above chance',
+        e: 'Only for code',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Spotting Own Output'],
+        explanation: 'Out of the box in 2024, GPT-4 and Llama 2 distinguished their own outputs from other models and from people with non-trivial accuracy. The stronger that self-recognition, the stronger the self-preference.'
+    },
+    {
+        setup: 'Selective evaluation escalates low-confidence judge verdicts to people, using Mistral-7B as the judge.',
+        question: 'What did that approach guarantee in 2024?',
+        a: 'Zero human work',
+        b: 'Perfect accuracy',
+        c: 'High human agreement',
+        e: 'Half the cost',
+        mmr: 400,
+        tags: ['Judge Validation', 'Selective Evaluation'],
+        explanation: 'Selective evaluation with confidence-based escalation guaranteed over 80 percent human agreement using Mistral-7B in 2024. In 2026, routing low-agreement answers to people cut manual grading by 40 to 90 percent.'
+    },
+    {
+        setup: 'Your best code judge is GPT-4-turbo, grading whether Java and Python methods are correct.',
+        question: 'How reliable were its correctness verdicts?',
+        a: 'Nearly flawless',
+        b: 'Better than experts',
+        c: 'Often wrong',
+        e: 'Always lenient',
+        mmr: 400,
+        tags: ['Judge Validation', 'Code Correctness'],
+        explanation: 'In 2025, the best code judge, GPT-4-turbo, still often misjudged whether Java and Python methods were correct. On hard correctness pairs in 2024, GPT-4o scored only slightly above random.'
+    },
+    {
+        setup: 'Your team still scores generated code with lexical answer matching across many models.',
+        question: 'How did lexical matching correlate with humans?',
+        a: 'Strongly',
+        b: 'Perfectly',
+        c: 'Poorly',
+        e: 'Inversely',
+        mmr: 400,
+        tags: ['Judge Validation', 'Lexical Matching'],
+        explanation: 'Lexical answer matching correlated poorly with human judgment across 36 models and 15 tasks in 2026. Judges that output a score directly beat ChrF++ by a wide margin on 2024 code tasks.'
+    },
+    {
+        setup: 'Your team reports avg@N and pass@k from a handful of trials on AIME.',
+        question: 'What does a posterior interval add?',
+        a: 'Higher scores',
+        b: 'Faster sampling',
+        c: 'Explicit uncertainty',
+        e: 'Larger k values',
+        mmr: 400,
+        tags: ['Repeatability', 'Posterior Intervals'],
+        explanation: 'A 2025 Bayesian framework replaced pass@k with posterior estimates and credible intervals, gave more stable rankings at small sample counts and showed when an observed gap was noise.'
+    },
+    {
+        setup: 'You compare training choices with small 7B models on MMLU in multiple-choice format.',
+        question: 'What reduced seed variance for those models?',
+        a: 'Item response theory',
+        b: 'More answer options',
+        c: 'Completion-style framing',
+        e: 'Higher temperature',
+        mmr: 400,
+        tags: ['Repeatability', 'Variance Reduction'],
+        explanation: 'A 2024 study found that framing choice tasks such as MMLU as completion tasks often reduced variance for models of about 7B, while item response theory struggled to reduce it.'
+    },
+    {
+        setup: 'Your model repeats one answer across runs, and that answer matches no annotation.',
+        question: 'What does high reproducibility show here?',
+        a: 'High overall accuracy',
+        b: 'Low hidden bias',
+        c: 'Stable behavior only',
+        e: 'Good confidence calibration',
+        mmr: 400,
+        tags: ['Repeatability', 'Reproducibility Limits'],
+        explanation: 'Eight open models in 2026 showed that reproducibility could not be read as accuracy when checked against annotations. In 2025, eleven LLMs repeated the same wrong option on some anatomy items.'
+    },
+    {
+        setup: 'A 13B model trains on rephrased test samples from MMLU, GSM8K and HumanEval.',
+        question: 'Which model did it match?',
+        a: 'Random baseline',
+        b: 'Small 1B model',
+        c: 'GPT-4 itself',
+        e: 'No other model',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Rephrased Samples'],
+        explanation: 'In 2023, a 13B model trained on rephrased test samples matched GPT-4 because n-gram decontamination missed the paraphrases. Translated test sets also evaded overlap detection in 2024.'
+    },
+    {
+        setup: 'Your eval team selects the best checkpoint by its score on the test set itself.',
+        question: 'Which leakage route does that create?',
+        a: 'Direct data leakage',
+        b: 'User prompt leakage',
+        c: 'Overfitting through selection',
+        e: 'No leakage at all',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Selection Leakage'],
+        explanation: 'A 2024 study of code generation test sets named three leakage routes: direct leakage, indirect leakage through synthetic data, and overfitting to the evaluation set during model selection. It released a new uncontaminated benchmark as a result.'
+    },
+    {
+        setup: 'You compare SFT and GRPO after contaminated pretraining of the same checkpoint.',
+        question: 'Which one also inflated uncontaminated counterpart tasks?',
+        a: 'Neither method',
+        b: 'SFT only',
+        c: 'GRPO only',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Post-Training Effects'],
+        explanation: 'In 2026 Qwen2.5 and Gemma3 experiments, SFT resurfaced leaked information only on the contaminated tasks, while GRPO also inflated performance on uncontaminated counterparts such as GSMPlus and HumanEval.'
+    },
+    {
+        setup: 'Frontier models fail some elementary math word problems on a platinum benchmark.',
+        question: 'Why did the original benchmark hide these failures?',
+        a: 'It had no math',
+        b: 'It was too hard',
+        c: 'It had label errors',
+        e: 'It used old models',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Masked Failures'],
+        explanation: 'Pervasive label errors and ambiguity in 15 popular benchmarks hid unreliable behavior that platinum revisions exposed in 2025. A saturated-looking score can hide simple failures.'
+    },
+    {
+        setup: 'A 2026 radiology review checks whether LLM studies gave the model version.',
+        question: 'What share of studies specified the version?',
+        a: 'All of them',
+        b: 'About 90 percent',
+        c: 'About 28 percent',
+        e: 'None at all',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Version Reporting'],
+        explanation: 'Of 246 radiology LLM studies reviewed in 2026, all named the model but only 27.6 percent specified the version and 35.8 percent the access date. Reporting gaps leave scores unreproducible.'
+    },
+    {
+        setup: 'You average a benchmark score while ignoring correlations among its items.',
+        question: 'What can those correlations change?',
+        a: 'Nothing',
+        b: 'Only the means',
+        c: 'Model rankings',
+        e: 'Item counts',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Item Correlations'],
+        explanation: 'A 2024 study of major benchmarks found that items are not a random sample of one use case, and correlations among items changed model rankings. Arena prompts in 2026 also skewed toward some topics.'
+    },
+    {
+        setup: 'Experts, lay users and an LLM each draft evaluation criteria for the same task.',
+        question: 'What happened between early and late criteria?',
+        a: 'They never changed',
+        b: 'They grew identical',
+        c: 'They drifted, then converged',
+        e: 'They became vague',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Staged Criteria'],
+        explanation: 'A 2024 study of staged evaluation found criteria drifting between the stages before and after reading outputs, with convergence in the later stage. EvalGen users in 2024 also refined criteria as they graded.'
+    },
+    {
+        setup: 'You audit a hallucination benchmark where strong models disagree with the original labels.',
+        question: 'Whom did 2026 adjudicators often side with?',
+        a: 'The original labels',
+        b: 'Neither side',
+        c: 'The models',
+        e: 'A coin flip',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Adjudication'],
+        explanation: 'Re-adjudicating conflicted QAGS-C and SummEval samples in 2026, human adjudicators often sided with GPT-5 Mini and Gemini 2.5 Flash over the original labels when the models gave explicit reasoning. Model disagreement points to label errors.'
+    },
+    {
+        setup: 'You use reasoning models trained with verifiable rewards to label items where annotators disagree.',
+        question: 'What did that reasoning do to disagreement modeling?',
+        a: 'Improved it greatly',
+        b: 'Had no effect',
+        c: 'Degraded it',
+        e: 'Solved it fully',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Reasoning Annotators'],
+        explanation: 'Across 60 setups in 2025, reasoning trained with verifiable rewards degraded how well LLMs modeled human disagreement, while plain chain of thought helped RLHF models. LLM labels miss the spread of human judgment.'
+    },
 ];
 exports.default = staffQuestions;

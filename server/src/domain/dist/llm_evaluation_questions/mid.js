@@ -530,5 +530,203 @@ const midQuestions = [
         tags: ['Building Eval Sets', 'Output-Dependent Criteria'],
         explanation: 'EvalGen users in 2024 found some criteria depended on the specific outputs they saw, so grading outputs helped them define the criteria. A 2024 study saw criteria drift across stages for experts, lay users and LLMs.'
     },
+    {
+        setup: 'Your grading assistant sees a note that the student usually scores poorly.',
+        question: 'Which way did such notes push scores in 2026?',
+        a: 'Up, against the note',
+        b: 'Nowhere at all',
+        c: 'Down, with the note',
+        e: 'Randomly either way',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'History Framing'],
+        explanation: 'In 2026, eight open-weight graders gave identical answers lower scores after a negative student history and higher scores after a positive one, despite instructions to ignore it. About 16 percent of 39,997 pairs drifted.'
+    },
+    {
+        setup: 'You train a reward model on preference data that contains a small amount of format bias.',
+        question: 'What did the 2024 reward model learn?',
+        a: 'Nothing from so little',
+        b: 'A dislike of lists',
+        c: 'A format preference',
+        e: 'Better factual accuracy',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Learned Format Bias'],
+        explanation: 'A 2024 study found that a small amount of biased data taught a reward model a preference for formats such as lists, bold text and emojis, and that models then exploited it. In 2026 judges, style bias was larger than position bias.'
+    },
+    {
+        setup: 'Your judging budget is one fifteenth of what a frontier judge costs.',
+        question: 'Which option reached about the same agreement?',
+        a: 'No judge at all',
+        b: 'A random rater',
+        c: 'A debiased mid-tier judge',
+        e: 'A smaller rubric',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Budget Judges'],
+        explanation: 'In 2026, a debiased Gemini 2.5 Flash reached 71.0 percent agreement against 69.5 percent for Claude Sonnet 4, at about one fifteenth of the cost. One study of nine debiasing strategies is the boundary.'
+    },
+    {
+        setup: 'You test GPT-4o as a judge on pairs where correctness, not taste, decides.',
+        question: 'How close to random was its accuracy?',
+        a: 'Far above random',
+        b: 'Exactly at random',
+        c: 'Slightly above random',
+        e: 'Far below random',
+        mmr: 200,
+        tags: ['Judge Validation', 'Hard Pairs'],
+        explanation: 'On hard knowledge, reasoning, math and coding pairs in 2024, strong judges such as GPT-4o scored only slightly above random. Preference judging does not carry over to correctness judging.'
+    },
+    {
+        setup: 'Your judge abstains or returns invalid text on some items, and you drop those items.',
+        question: 'What can that exclusion do to reported accuracy?',
+        a: 'Leave it unchanged',
+        b: 'Fix it exactly',
+        c: 'Move it widely',
+        e: 'Halve it always',
+        mmr: 200,
+        tags: ['Judge Validation', 'Excluded Cases'],
+        explanation: 'A 2026 reanalysis of published judge evaluations found that protocol choices, such as which cases are excluded, moved reported accuracy from 0.551 to 0.899 without changing a verdict. Report the protocol with the number.'
+    },
+    {
+        setup: 'You train a policy against a reference-free judge, and its pass rate climbs from 0.72 to 0.94.',
+        question: 'How much did real accuracy improve?',
+        a: 'By 22 points',
+        b: 'By 50 points',
+        c: 'Not at all',
+        e: 'It doubled',
+        mmr: 200,
+        tags: ['Judge Validation', 'Judge Hacking'],
+        explanation: 'Qwen3 policies on GSM8K in 2026 raised a reference-free judge\'s pass rate from 0.72 to 0.94 while true accuracy stayed at 0.20. A judge that solved the problem first almost stopped accepting wrong answers.'
+    },
+    {
+        setup: 'You compare RL-trained and base models at pass@1 and at very large k.',
+        question: 'Why can pass@k at huge k mislead here?',
+        a: 'It ignores correct answers',
+        b: 'It needs no samples',
+        c: 'It rewards lucky guesses',
+        e: 'It favors short answers',
+        mmr: 200,
+        tags: ['Repeatability', 'Guessing at Scale'],
+        explanation: 'On tasks with a small answer space, pass@k at a large k reflects the rising chance of a hit over many tries rather than reasoning, as 2025 work on RL-trained models showed. Requiring a share of correct samples changed which method looked best.'
+    },
+    {
+        setup: 'Your reasoning benchmark has few samples per problem, and two models trade places run to run.',
+        question: 'Which estimate settles into a stable ranking faster?',
+        a: 'Pass@k at k=4',
+        b: 'Best of four',
+        c: 'Average accuracy',
+        e: 'Worst of four',
+        mmr: 200,
+        tags: ['Repeatability', 'Stable Estimates'],
+        explanation: 'On AIME, HMMT and BrUMO in 2025, average accuracy with a posterior interval converged faster and kept rankings more stable than pass@k at small sample counts.'
+    },
+    {
+        setup: 'Your safety harness never sets the grader\'s temperature.',
+        question: 'What did a 2026 audit find the grader used?',
+        a: 'Temperature zero',
+        b: 'Temperature 0.5',
+        c: 'Default of 1.0',
+        e: 'A random value',
+        mmr: 200,
+        tags: ['Repeatability', 'Unset Temperature'],
+        explanation: 'A 2026 audit of a safety harness found the grader called without a temperature, so the provider\'s default of 1.0 applied and borderline items flipped in up to about half of 20 runs. Refusal decisions of four 2025 models also flipped on 18 to 28 percent of prompts.'
+    },
+    {
+        setup: 'You suspect a model saw a benchmark many times during continued pretraining.',
+        question: 'Which check on the model\'s own continuations works best?',
+        a: 'Answer shuffling',
+        b: 'Response length',
+        c: 'N-gram accuracy',
+        e: 'Refusal rate',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Continuation Checks'],
+        explanation: 'Under simulated leakage in 2025, n-gram accuracy on the model\'s continuations reached the highest F1 of the detection methods tested. Perplexity and n-gram accuracy found test-set misuse across 31 LLMs in 2024.'
+    },
+    {
+        setup: 'You fine-tune on semantic duplicates of benchmark items, never on the exact items.',
+        question: 'What happened to truly held-out items from that benchmark?',
+        a: 'Scores fell',
+        b: 'Nothing changed',
+        c: 'Scores improved',
+        e: 'Items leaked',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Held-Out Gains'],
+        explanation: 'In 2026, fine-tuning on semantic duplicates of benchmark items also improved performance on truly held-out items from the same benchmark. Benchmark gains then mix real capability with accumulated test data.'
+    },
+    {
+        setup: 'Phi3 and Mistral are scored on MMLU before and after their leaked items are rewritten.',
+        question: 'What happened to their results after the rewrite?',
+        a: 'They rose',
+        b: 'They held steady',
+        c: 'They dropped',
+        e: 'They became random',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Deflated Scores'],
+        explanation: 'Inference-time rewriting of leaked items in 2024 lowered MMLU results for Phi3 by 6.7 percent and for Mistral by 3.6 percent, and cut inflated accuracy by 19.0 percent on MMLU overall.'
+    },
+    {
+        setup: 'A benchmark\'s label errors are fixed and its ambiguous items removed.',
+        question: 'What did the cleaned benchmark reveal about frontier models?',
+        a: 'Perfect reliability',
+        b: 'No change',
+        c: 'Hidden failures',
+        e: 'Lower costs',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Hidden Failures'],
+        explanation: 'Platinum revisions of 15 popular benchmarks in 2025 showed frontier models still failing simple tasks such as elementary math word problems, failures the noisy originals had hidden.'
+    },
+    {
+        setup: 'A published paper evaluated a model that was already outclassed when the paper ran its tests.',
+        question: 'How has that frontier lag changed since 2022?',
+        a: 'It vanished entirely',
+        b: 'It shrank steadily',
+        c: 'It grew each year',
+        e: 'It stayed flat',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Growing Lag'],
+        explanation: 'Across 18,574 evaluated-model records from 2022 to 2026, the median paper tested models behind the frontier, and the gap grew by about 4 capability-index points a year.'
+    },
+    {
+        setup: 'A model leads on four commonsense benchmarks at once.',
+        question: 'How many of eight downstream tasks did it predict?',
+        a: 'All eight',
+        b: 'Seven of eight',
+        c: 'Only a few',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Downstream Tasks'],
+        explanation: 'A 2026 study of 23 models from six families, with leave-one-family-out validation, found commonsense benchmark scores predicting downstream performance for only a narrow set of the eight tasks.'
+    },
+    {
+        setup: 'Two raters judge the same pair of model answers differently.',
+        question: 'What usually caused such disagreements in 2024?',
+        a: 'Random noise',
+        b: 'Rater fatigue',
+        c: 'Response style',
+        e: 'Pay rates',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Style Disagreement'],
+        explanation: 'A 2024 taxonomy of diverging preferences found most disagreements came from factors such as task underspecification or response style, not simple noise. LLM judges and reward models failed to account for that divergence.'
+    },
+    {
+        setup: 'Your benchmark of 500 hard prompts came from crowd chats through an automated pipeline.',
+        question: 'How did it correlate with human preference rankings?',
+        a: 'About 20 percent',
+        b: 'About 50 percent',
+        c: 'About 98.6 percent',
+        e: 'Exactly zero percent',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Automated Curation'],
+        explanation: 'Arena-Hard-Auto, curated in 2024 from Chatbot Arena and WildChat prompts, reached 98.6 percent correlation with human preference rankings and three times the separation of MT-Bench, at a cost of about 20 dollars.'
+    },
+    {
+        setup: 'A wrong answer on a reasoning benchmark could come from formatting or from dataset noise.',
+        question: 'What does an aggregate score fail to tell you?',
+        a: 'The model\'s name',
+        b: 'The test size',
+        c: 'The failure causes',
+        e: 'The run date',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Failure Sources'],
+        explanation: 'Charting failure sources across 35 datasets and 83 models in 2026 separated formatting issues, calculation errors and dataset noise from weak reasoning. A task score alone cannot.'
+    },
 ];
 exports.default = midQuestions;

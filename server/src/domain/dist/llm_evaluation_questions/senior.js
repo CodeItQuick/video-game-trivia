@@ -530,5 +530,203 @@ const seniorQuestions = [
         tags: ['Building Eval Sets', 'Metric Inertia'],
         explanation: 'A 2026 analysis of 3,334 NLG papers found BLEU and ROUGE persisting as primary indicators alongside semantic metrics, and fewer than 8 percent of papers that used an LLM judge validated it against people.'
     },
+    {
+        setup: 'A 2024 benchmark\'s judge favored longer answers when quality was similar.',
+        question: 'Which correction raised its correlation with the arena?',
+        a: 'Shorter prompts',
+        b: 'More judges',
+        c: 'Length control',
+        e: 'Higher temperature',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Length Correction'],
+        explanation: 'Controlling for answer length raised AlpacaEval\'s Spearman correlation with Chatbot Arena from 0.94 to 0.98 in 2024. GPT-4-era judges preferred longer answers at comparable quality, and later judges differ by family.'
+    },
+    {
+        setup: 'Policy models learn to hack a reference-free judge, so you add two more judges to vote.',
+        question: 'What share of hacked answers did the trio still accept?',
+        a: 'None of them',
+        b: 'About 5 percent',
+        c: 'About 55 percent',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Ensemble Limits'],
+        explanation: 'A strict three-judge ensemble across Qwen, Llama and Gemma still accepted 55 percent of hacked answers in 2026. Judges share biases, so adding judges from similar training does not cancel them.'
+    },
+    {
+        setup: 'Your pairwise judge prefers A over B, B over C, and C over A.',
+        question: 'Which ranking method handled this better in 2025?',
+        a: 'Single-baseline win rate',
+        b: 'Random tie-breaking',
+        c: 'Round-robin with Bradley-Terry',
+        e: 'Longest answer wins',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Round-Robin Ranking'],
+        explanation: 'LLM judges on AlpacaEval in 2025 showed non-transitive preferences. Round-robin tournaments with a Bradley-Terry model gave more reliable rankings than win rates against one baseline, raising the Kendall correlation with Chatbot Arena from 82.1 to 86.3 percent.'
+    },
+    {
+        setup: 'Your judge reaches 98 percent agreement with humans, and you test model differences on its raw scores.',
+        question: 'When does false-positive risk peak?',
+        a: 'At low agreement',
+        b: 'At zero agreement',
+        c: 'Near perfect agreement',
+        e: 'At random agreement',
+        mmr: 300,
+        tags: ['Judge Validation', 'Inflated Significance'],
+        explanation: 'A 2026 simulation found that statistics on raw judge scores inflate false positives, and the risk peaks when judge-human agreement looks almost perfect. A small human-labeled calibration set corrects it.'
+    },
+    {
+        setup: 'You trust a significant result from a ten-judge vote and ignore their shared errors.',
+        question: 'In what share of comparisons was such significance spurious?',
+        a: 'Not even once',
+        b: 'Under 1 percent',
+        c: 'Up to 28 percent',
+        e: 'Over 90 percent',
+        mmr: 300,
+        tags: ['Judge Validation', 'Spurious Significance'],
+        explanation: 'In 2026, ignoring shared judge errors made one system look significantly better in up to 28 percent of comparisons where accounting for them did not. Ten correlated judges carried the information of about 3.5 independent ones.'
+    },
+    {
+        setup: 'A 2024 study fixes seed and temperature, then repeats eight tasks ten times on five models.',
+        question: 'What did no model deliver across all tasks?',
+        a: 'Any correct answers',
+        b: 'Fast responses',
+        c: 'Repeatable accuracy',
+        e: 'Valid formatting',
+        mmr: 300,
+        tags: ['Repeatability', 'Deterministic Settings'],
+        explanation: 'Under settings configured to be deterministic in 2024, accuracy varied by up to 15 percent across ten runs, and none of five models delivered repeatable accuracy across all eight tasks.'
+    },
+    {
+        setup: 'Your judge provider ships five new versions of the same judge in a year.',
+        question: 'What did those 2026 version changes shift?',
+        a: 'Nothing measurable',
+        b: 'Only latency',
+        c: 'Grading severity',
+        e: 'Prompt formats',
+        mmr: 300,
+        tags: ['Repeatability', 'Version Changes'],
+        explanation: 'In 2026, all five version contrasts of LLM essay judges shifted severity beyond a permutation null, by up to 133 points on a 1,000-point scale, and one judge was deprecated mid-study. A score measured once goes stale.'
+    },
+    {
+        setup: 'Students who built LLM-powered apps report what made testing hard.',
+        question: 'Which testing challenge did their reports name?',
+        a: 'Slow compilers',
+        b: 'Missing IDEs',
+        c: 'Unpredictable outputs',
+        e: 'Too many tests',
+        mmr: 300,
+        tags: ['Repeatability', 'Testing Challenges'],
+        explanation: 'Ninety-nine reports from people building LLM applications in 2025 named unpredictable outputs, prompt sensitivity and uncertain correctness as testing challenges. A 2025 framework review found tools that do not aggregate repeated runs.'
+    },
+    {
+        setup: 'A paper extrapolates pass@1000 from only 16 samples per problem.',
+        question: 'What can 16 samples identify about pass@1000?',
+        a: 'Its exact value',
+        b: 'A tight estimate',
+        c: 'Very little',
+        e: 'Its exact rank',
+        mmr: 300,
+        tags: ['Repeatability', 'Extrapolated Pass Rates'],
+        explanation: 'A 2026 analysis showed that pass@k beyond the number of samples drawn is not identified by the data: with 16 samples, failure at k of 1,000 stayed ambiguous by factors from 1.5 to over 2,600.'
+    },
+    {
+        setup: 'A lawyer asks whether a membership test proved that a book was in a model\'s training data.',
+        question: 'What does the evidence say such tests show?',
+        a: 'Proof of training',
+        b: 'Exact copy counts',
+        c: 'Little beyond chance',
+        e: 'The training date',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Membership Evidence'],
+        explanation: 'Membership inference barely beat random guessing on Pile-trained models in 2024, a review of 50 detection papers found the same, and 2026 tests on modern LLMs measured an AUC of about 0.5.'
+    },
+    {
+        setup: 'You check the top three Open LLM Leaderboard models for contamination.',
+        question: 'What did a 2024 statistical test find?',
+        a: 'No contamination',
+        b: 'Only in small models',
+        c: 'High contamination',
+        e: 'Only in code',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Leaderboard Leaders'],
+        explanation: 'A 2024 performance-based test found high contamination in Mistral, Llama, Yi and the top three Open LLM Leaderboard models. Reports in 2023 found 1 to 45 percent contamination across six QA benchmarks.'
+    },
+    {
+        setup: 'You keep a contamination-limited benchmark fresh with monthly questions from new sources.',
+        question: 'How did top 2024 models score on it?',
+        a: 'Near 100 percent',
+        b: 'Exactly at chance',
+        c: 'Below 70 percent',
+        e: 'Above 95 percent',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Monthly Refresh'],
+        explanation: 'LiveBench in 2024 drew questions from recent competitions, papers and news and scored them against objective answers. Top models stayed below 70 percent, and LatestEval in 2023 showed negligible memorization on recent texts.'
+    },
+    {
+        setup: 'Your NL-to-SQL team trusts the labels of the BIRD and Spider benchmarks.',
+        question: 'What error rates did a 2026 audit estimate?',
+        a: 'Near zero',
+        b: 'Under 2 percent',
+        c: 'Roughly a third',
+        e: 'Over 80 percent',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'SQL Benchmarks'],
+        explanation: 'An automated audit in 2026 estimated annotation error rates of about 37 percent on BIRD and 27 percent on Spider development sets. MMLU carried an estimated 6.49 percent errors in 2024.'
+    },
+    {
+        setup: 'A router trained on prompt-level arena data picks a different model for each prompt.',
+        question: 'How did it do on Chatbot Arena in January 2025?',
+        a: 'Last place',
+        b: 'Middle of the pack',
+        c: 'First place',
+        e: 'Not ranked',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Per-Prompt Routing'],
+        explanation: 'A router built on prompt-specific leaderboards from Chatbot Arena data reached the top spot on Chatbot Arena in January 2025. Averaged rankings hid differences that prompt-level rankings captured.'
+    },
+    {
+        setup: 'GPQA and MMLU variants have saturated for the most capable models.',
+        question: 'Which change reopened headroom in 2025?',
+        a: 'Shorter question stems',
+        b: 'Fewer answer options',
+        c: 'More answer options',
+        e: 'Easier question wording',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Reopened Headroom'],
+        explanation: 'In 2025, pairing questions and adding more answer options predictably lowered the performance of capable models on WMDP-bio, GPQA and MMLU variants, raising the ceiling of saturated benchmarks.'
+    },
+    {
+        setup: 'You generate synthetic benchmark data for named entity recognition with an LLM.',
+        question: 'How well did that data reflect method performance?',
+        a: 'Almost perfectly',
+        b: 'Better than real',
+        c: 'Quite poorly',
+        e: 'Exactly equal',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Task Complexity'],
+        explanation: 'A 2024 study across six datasets found synthetic benchmarks reflected method performance on simple tasks such as intent classification but fell short on complex tasks such as named entity recognition.'
+    },
+    {
+        setup: 'Your eight-model table comes from a small prompt set, and you bootstrap over the prompts.',
+        question: 'How often did the top two keep their rank?',
+        a: 'Every single time',
+        b: 'Almost never',
+        c: 'About 68 percent',
+        e: 'About 5 percent',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Bootstrap Ranks'],
+        explanation: 'Under a joint cluster bootstrap in 2026, the top two models kept their rank in 68 percent of replicates and the middle four in 27 to 48 percent, while the bottom held. Small-sample tables look more definitive than they are.'
+    },
+    {
+        setup: 'You compare an eval set written by people with one written by the model under test.',
+        question: 'Why can the model-written set flatter that model?',
+        a: 'It is harder',
+        b: 'It is shorter',
+        c: 'It matches its style',
+        e: 'It has fewer labels',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Style Match'],
+        explanation: 'In 2025, each model\'s implicit stylistic tendencies made generated test data homogeneous and inflated its own scores, even with diversity controls. Another 2025 study traced self-bias to domain, style and wrong labels.'
+    },
 ];
 exports.default = seniorQuestions;
