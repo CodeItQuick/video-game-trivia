@@ -16060,7 +16060,7 @@ Specs & Planning branch, rated like every other branch.
 ---
 
 ### QUIZ-331 · Take the agentic coding ledger to L3 on harnesses and unattended runs
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E25 on 2026-11-01. The `## Open gaps` section of
 `docs/research/practice/agentic_coding.md` lists permission models, the
 checkpoint interval and agent memory as subjects that no query reached. An
@@ -16081,6 +16081,12 @@ the loop, useful whether or not a question is ever written from it.
 - `Maturity:` reads L3, and `## Open gaps` is rewritten for L4
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/agentic_coding.md`
 - **One rung only.** No questions are authored in this ticket
+
+**Shipped:** 2026-11-01. `docs/research/practice/agentic_coding.md` at Maturity L3 after a
+third pass, 73 claims. The pass added 21 rows, `-53` to `-73`: 16 moderate, 4 folklore
+and 1 unsupported. `-16` stays contested, because its query returned no study with a
+positive arm. No study measured whether developers read an approval prompt.
+`validate-ledger.mjs` passes.
 
 ---
 

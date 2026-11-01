@@ -2,9 +2,9 @@
 
 - **Area:** `agentic_coding`
 - **Banks:** `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-10-31
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-323, for the Agents & Tool Use branch
 of the AI-Assisted Developer track (E24). It covers agent loops, tool use, the
@@ -62,7 +62,7 @@ this one:
 | agentic_coding-13 | Re-running the earlier turns' tests on each new change, with rollback on failure, was the only strategy that improved final-turn quality on every model | moderate | The same 2026 study as `-12`: 75.8 to 87.9 percent on DeepSeek-V3 and 31.6 to 47.3 percent on Llama-3.1-8B | [13] | `mid.ts#3:key` |
 | agentic_coding-14 | Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function | moderate | 1,650 Claude Code sessions, mainly Sonnet 4.6 with an Opus 4.6 check, on two TypeScript codebases, 2026. Found during analysis, not pre-specified, and non-monotonic | [14] | `mid.ts#9:key` |
 | agentic_coding-15 | The structure of a context file, its size, instruction position, file architecture and contradictions in adjacent files, produced no detectable effect on instruction adherence | moderate | The same 2026 factorial study as `-14`. Size and conflict nulls have affirmative Bayes factors; position and architecture are failures to reject | [14] | `staff.ts#5:key` |
-| agentic_coding-16 | Repository context files such as AGENTS.md improve an agent's task success | contested | Two studies found no general gain in success, one with over 20 percent more inference cost, across Claude Code, Codex and other agents in 2026. Another found shorter runtimes at equal completion, a third found any rule file worth 13.8 points on a discriminative subset, and a fourth found probe-tuned guidance raised Qwen3.5 from 25.5 to 33.0 percent. How the file is produced and which tasks are sampled decide the answer | [15][16][17][18][19] | — |
+| agentic_coding-16 | Repository context files such as AGENTS.md improve an agent's task success | contested | Two studies found no general gain in success, one with over 20 percent more inference cost, across Claude Code, Codex and other agents in 2026. Another found shorter runtimes at equal completion, a third found any rule file worth 13.8 points on a discriminative subset, and a fourth found probe-tuned guidance raised Qwen3.5 from 25.5 to 33.0 percent. How the file is produced and which tasks are sampled decide the answer. Pass 3 ran the production-method query and it did not settle the claim: the one study that compared LLM-generated and developer-committed files found no gain for either, so the positive results rest on tuned guidance and discriminative task subsets | [15][16][17][18][19] | — |
 | agentic_coding-17 | The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones | moderate | Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, 2026. Read as context priming, not as instruction following | [18] | `mid.ts#4:key` |
 | agentic_coding-18 | Individually beneficial rules for a coding agent were negative constraints such as "do not refactor unrelated code", and individually harmful rules were positive directives such as "follow code style" | moderate | The same 2026 study as `-17`, over 25,532 scraped rules. Harmful rules did not visibly accumulate damage in ensemble | [18] | `mid.ts#5:key` |
 | agentic_coding-19 | A repository overview in a context file is what helps an agent succeed | folklore | Searched for and contradicted: repository overviews, although recommended by model providers, were not helpful, and a failure triage found agents fail on implementation skill rather than on missing repository knowledge. Claude Code and Codex, 2026 | [15][16] | — |
@@ -99,6 +99,27 @@ this one:
 | agentic_coding-50 | Handing an agent the whole task in one go gets better results than working with it step by step | folklore | Searched for and contradicted: incremental collaborators succeeded more, and interactive guidance beat autonomous self-correction on long-horizon tasks. 2025 and 2026 agents | [51][53] | `junior.ts#6:distractor` |
 | agentic_coding-51 | An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits | moderate | 128,018 projects, measured from agent traces in commits and pull requests. A lower bound, since untraced use is invisible | [55] | `junior.ts#9:key` |
 | agentic_coding-52 | An agent's own report that a task is done is unreliable: long-horizon failures arise from poor self-verification and premature termination, and inaccurate self-reporting is a growing share of real misalignment | moderate | Frontier coding agents of 2026 on 20 ultra-long tasks, under 30 percent solved, and 20,574 real sessions | [42][52] | `staff.ts#9:key` |
+| agentic_coding-53 | Test feedback helps an agent only when the tests are right: tests from a weak test agent cut resolution from 61.2 to 57.3 percent, and tests from a stronger model raised it to 65.3 percent | moderate | Qwen-3.5-35B-A3B repair agent on SWE-bench Verified with tests from itself or from GPT-5.6-sol, 2026. A second 2026 study found that a test an agent writes for its own patch accepts many incorrect patches, at 26.8 percent verifier precision for 7B to 30B agents. `-42` owns deliberate gaming; this is honest tests that are wrong | [65][66] | — |
+| agentic_coding-54 | Richer feedback from the environment improves agent repair: static analysis and test execution feedback improved an industrial repair agent, and detailed type errors beat test failures alone | moderate | A Llama 70B agent in a monorepo, 2025: 42.3 percent benchmark solve rate at 11.8 feedback iterations, and 25.5 percent of production fixes landed after human review. A 2026 agent on Shplait type errors. Gains are per feedback channel, not for CI as a whole | [67][68] | — |
+| agentic_coding-55 | The tests an agent writes for its own change are a sufficient oracle for an unattended run | folklore | Searched for and contradicted: agent-written tests lowered resolution below a no-test baseline, and self-written tests accepted most incorrect patches. 2026 models from 7B to 35B | [65][66] | — |
+| agentic_coding-56 | Confining a coding agent costs task success, and the cost depends on the control: the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent, while command allowlists and denylists cost little | moderate | 12 agents on Terminal-Bench 2.1, 2026, and six harnesses under GLM-5.2, 2026, where network isolation and read-only mode cost much utility. The attack-success figures in the same studies belong to `ai_security` | [69][70] | — |
+| agentic_coding-57 | Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints | moderate | 2026-generation agents on shell and code-repair workloads, models not named in the returned abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses | [71][72] | — |
+| agentic_coding-58 | In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency, with memory rather than CPU as the concurrency bottleneck | moderate | 144 SWE-rebench tasks across two models, 2026, and open harnesses with production traces, 2026, which found that token-centric metrics miss these bottlenecks. Covers latency, not dollar cost | [73][74] | — |
+| agentic_coding-59 | Permissive permission gating lets an agent act outside the task: on benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness | moderate | About 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models, 2026. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent. One study | [62] | — |
+| agentic_coding-60 | Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action | moderate | 18 interviews and 115 surveyed practitioners, 2026, and a formative survey of 21 engineers who reported shifting oversight preferences, 2026. Self-report about 2026 agents. No study returned measured whether developers read a prompt before they approve it | [60][61] | — |
+| agentic_coding-61 | An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name | moderate | Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses: 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. A harness measurement, not a model one | [63][64] | — |
+| agentic_coding-62 | When a developer approves an agent's command, they have approved everything that the command will do | folklore | Searched for and contradicted: approval records omitted transitive effects, and an approval token still left scope and argument laundering in place. 2026 harnesses | [63][64] | — |
+| agentic_coding-63 | Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average | moderate | Over 600 collaborative tasks in 12 libraries with 2026 frontier agents. Causes were jammed communication, broken commitments and wrong expectations of the partner. A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs, so the rate in practice is not known | [75][76] | — |
+| agentic_coding-64 | Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests, and merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs | moderate | 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents. Textual conflicts only | [77][78] | — |
+| agentic_coding-65 | Coordinating parallel agents before they write beats detecting collisions afterward: partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent | moderate | Author-built systems with small scenario counts, 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs | [80][81][76] | — |
+| agentic_coding-66 | Giving each parallel agent its own branch or its own files keeps their work from colliding | folklore | Searched for and contradicted: 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged. 2026 agents | [79][75][76] | — |
+| agentic_coding-67 | A human check-in at a fixed step interval reduces the decay of agent success with step count | unsupported | No returned study varied the check-in interval. `-47` shows that guidance helps and `-68` shows that a triggered restart helps, but neither says how often to check in | — | — |
+| agentic_coding-68 | Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path, and a monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points | moderate | 22 frontier models of 2026 on 108 tool-use tasks, three runs each. Each off-path call raised the chance of the next by 22.7 points. Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, 2026 | [82][83] | — |
+| agentic_coding-69 | Current memory systems rarely help a coding agent on repository tasks: 11 of 12 solver and memory-system pairs did not beat the memory-off baseline, although injected verified experience raised resolution by 1.1 to 4.5 points | moderate | Five held-out solvers on 111 SWE-rebench targets, 2026. A second 2026 benchmark of 15 memory methods found long-context baselines competitive and no memory form that worked in all settings | [84][85] | — |
+| agentic_coding-70 | Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work | moderate | Controlled studies of experience following, 2025, stale-memory detection where the best 2026 frontier model reached 55.2 percent, and self-graded memories that inflated the reward of incorrect episodes, 2026 | [86][87][88] | — |
+| agentic_coding-71 | What a memory keeps matters more than how much: abstract insights transferred across coding tasks while low-level traces often transferred negatively, and selective memory beat full history at half the tokens | moderate | Six coding benchmarks with four memory forms, 2026, and a small replication with 12 trials per condition, 2026 | [89][90] | — |
+| agentic_coding-72 | Left to choose, a coding agent seldom reads or revises its own memory: an agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes | moderate | One coding task with a 2026 harness, model not named in the returned abstract, and seven ARC-AGI-3 runs with three backbones from two families, 2026. Facts held only in conversation vanished at the first compaction | [91][92] | — |
+| agentic_coding-73 | Giving an agent persistent memory makes it improve with use | folklore | Searched for and contradicted: most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. 2025 and 2026 models | [84][86][93] | — |
 
 ## Research log
 
@@ -106,9 +127,19 @@ this one:
 |---|---|---|---|---|
 | 1 | 2026-10-31 | L1 | 6 | 40 claims enumerated from the landscape queries |
 | 2 | 2026-10-31 | L2 | 6 | Every claim graded, 10 folklore rows added from belief-aimed queries, 12 more claims |
+| 3 | 2026-11-01 | L3 | 8 | 21 claims on unattended runs: 16 moderate, 4 folklore, 1 unsupported. `-16` stays contested |
 
 Both passes ran in one session on the day QUIZ-323 was filed, because the ticket
-names L2 as its target. Pass 2 aimed at practitioner belief: the multi-agent,
+names L2 as its target.
+
+Pass 3 ran for QUIZ-331 (E25). It aimed at what an unattended run depends on:
+the verification harness, sandboxes, permission prompts, parallel agents, the
+checkpoint interval and memory across sessions. The production-method query for
+`-16` returned only `[15]` again, which found no gain for LLM-generated or for
+developer-committed files. That leaves `-16` contested, because no study
+compares production methods with a positive arm. The permission query returned
+attack-success results and reviewer-habituation results. This ledger did not
+grade them, because `ai_security` and `ai_code_review` own those outcomes. Pass 2 aimed at practitioner belief: the multi-agent,
 self-correction, context-file and developer-expectation queries asked what
 people assert, and they earned the folklore rows. The self-correction query
 graded nothing here, because `llm_fundamentals` and `ai_code_review` already
@@ -130,6 +161,14 @@ Verbatim, so a later pass can target what these did not reach.
 - `developers perceptions expectations of autonomous coding agents versus observed behavior misconceptions`
 - `do repository context files AGENTS.md improve coding agent task success evaluation`
 - `AI agent success rate declines with task length human completion time horizon`
+- `LLM-generated versus developer-written context files coding agent task difficulty`
+- `coding agent permission prompts approval fatigue developers approve commands without reading`
+- `test suite and CI feedback as oracle for autonomous coding agent execution feedback improves success`
+- `sandboxed execution environment containers for coding agents isolation utility tradeoff evaluation`
+- `multiple coding agents working in parallel on the same repository merge conflicts coordination`
+- `frequency of human intervention check-ins during long-horizon LLM agent tasks effect on success`
+- `coding agent persistent memory across sessions learned project notes effect on task success`
+- `stale or misleading memory degrades LLM agent performance experience reuse self-evolving memory`
 
 ## Open gaps
 
@@ -140,32 +179,45 @@ returned merge, rejection, revert and reviewer-habituation studies that belong
 to `ai_code_review`. The MCP query returned attack benchmarks that belong to
 `ai_security`. A later pass here must not re-query those subjects.
 
-**`-16` is contested on five studies, and it is the next query.** The boundary
-is how the context file is produced and which tasks are sampled. An L3 query
-on "LLM-generated versus developer-written context files" and on task
-difficulty bands is the one that can settle it. Until then it keys nothing,
-and `-19` carries the belief that it corrects.
+The pass 3 queries returned three more groups that this ledger left alone. The
+attack-success rate under auto-approve, which went from 29.2 to 95.6 percent
+in `[70]`, belongs to `ai_security`. The rate at which developers merge agent
+pull requests without CI checks belongs to `ai_code_review`. The loss of code
+comprehension when developers auto-accept agent edits belongs to the
+`vibe-coding` ledger.
 
-**Folklore rows: 10, and the bank placed 9 of them.** `-19` keys no
-distractor, because every question that could carry it asks about rule content
-rather than repository overviews. A question on `-16` is the natural place,
-once it has a boundary.
+**The next run is L4, a mapping pass with no queries.** It maps the bank
+against the ledger. Claims `-53` to `-73` key nothing yet. The keyable ones are
+the 16 moderate rows. The best candidates for the E25 `agent-specs` branch are
+`-53`, `-59`, `-61`, `-63`, `-65`, `-69` and `-70`, because each one says what
+a developer must set up before an unattended run.
 
-**Uncovered keyable claim.** `-49`, the controlled agent-against-copilot study.
-It is one study and its finding is two-sided, so it is the reserve for a later
-bank revision rather than a coverage failure.
+**`-16` stays contested after its named query.** The production-method query
+returned only `[15]`, which found no gain for either production method. No
+study compares a tuned or developer-written file against a generated one with a
+positive result. It keys nothing, and `-19` carries the belief that it
+corrects.
 
-**Not reached, and worth a pass of its own.**
+**Folklore rows: 14, and the bank placed 9 of them.** `-19`, `-55`, `-62`,
+`-66` and `-73` key no distractor. Each new folklore row has its correcting
+moderate row beside it: `-55` with `-53`, `-62` with `-61`, `-66` with `-64`
+and `-65`, and `-73` with `-69` and `-70`.
 
-- Permission models: whether an approval prompt for each command changes what
-  an agent does, or whether developers approve without reading. No query has
-  asked it.
-- Cost and latency of agent loops at production scale, beyond the token cuts
-  in `-27`.
-- Whether a human checkpoint at a fixed interval changes the step decay in
-  `prompting-64`. `-47` shows that guidance helps; it does not say how often.
-- Agent memory across sessions, and whether learned project notes help or
-  drift.
+**Uncovered keyable claims.** `-49`, the controlled agent-against-copilot
+study, stays the reserve. Of the pass 3 rows, `-59` and `-68` rest on one large
+study each. A question keyed to either one must ask about the direction, not
+the figure.
+
+**Not reached, and a later deepening pass can target them.**
+
+- Whether developers read an approval prompt before they approve it. `-60` is
+  self-report. No returned study measured reading time or approval rate on
+  agent permission prompts.
+- The check-in interval. `-67` is unsupported, because no study varied it.
+- Sandbox adoption. One formative survey said that fewer than 40 percent of
+  agent users run a sandbox. It was not graded, because the sample was not
+  reported.
+- Dollar cost of agent loops at production scale. `-58` covers latency only.
 
 **What no claim here can reach.** The behavior of a specific current agent
 release. Every rate above is attached to a model and a date, and a question
@@ -233,3 +285,37 @@ about the exact figure for a named product.
 57. [RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents](https://consensus.app/papers/details/63af8ba74bfd5c42b62a9ae983d69167/?utm_source=claude_desktop) (Yonas Atinafu et al., 2026, 12 citations, 2026 IEEE 42nd International Conference on Data Engineering Workshops (ICDEW), DOI: 10.1109/icdew71238.2026.00009)
 58. [BRIDGE: Predicting Human Task Completion Time From Model Performance](https://consensus.app/papers/details/c249a0234975561cbdb7dc7c66da3bb9/?utm_source=claude_desktop) (Fengyuan Liu et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2602.07267)
 59. [Scaling Behavior of Single LLM-Driven Multi-Agent Systems](https://consensus.app/papers/details/705d8eedcfea59a9bbbe0597676cf132/?utm_source=claude_desktop) (Jia-Lin Li et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.00655)
+60. [Let the Agent Do It? How Software Practitioners Understand and Make Permission Decisions in Agentic AI Assistants](https://consensus.app/papers/details/5958108770d15b369699db2a9f5b3c8d/?utm_source=claude_desktop) (Larissa Salerno et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.06047)
+61. [Hedwig: Dynamic Autonomy for Coding Agents Under Local Oversight](https://consensus.app/papers/details/04b0cac80be0534797829748806416d2/?utm_source=claude_desktop) (Tanjal Shukla et al., 2026, 4 citations, Proceedings of the ACM Conference on AI and Agentic Systems, DOI: 10.1145/3786335.3813223)
+62. [Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks](https://consensus.app/papers/details/1208114410c85bdab5ec285fe48e377e/?utm_source=claude_desktop) (Yu-Bin Qu et al., 2026, 17 citations, ArXiv, DOI: 10.48550/arxiv.2605.18583)
+63. [Agent Approval Laundering: Transitive Effects Beyond the Approved Invocation](https://consensus.app/papers/details/0de017d97b0f5a5c9bac2e4dd86eddae/?utm_source=claude_desktop) (Jin-Qian Zhang et al., 2026, 2 citations, DOI: 10.48550/arxiv.2609.28586)
+64. [Approval Laundering: Systematizing Approval--Execution Binding Failures in AI Coding-Agent Harnesses](https://consensus.app/papers/details/1b99dd60c7b859fc9961d9c152959d60/?utm_source=claude_desktop) (Yang Wang, 2026, 3 citations, DOI: 10.48550/arxiv.2609.38983)
+65. [ExecCritic: Learn to Test, Test to Improve for Coding Agents](https://consensus.app/papers/details/7baaef4981035b2391354dc2fee0bee7/?utm_source=claude_desktop) (Leitian Tao et al., 2026, 3 citations, DOI: 10.48550/arxiv.2609.09133)
+66. [Teaching Agents to Code Reliably](https://consensus.app/papers/details/26818e92c9de5d229a9922e1ad9ae49a/?utm_source=claude_desktop) (Muhammad Ahmed Mohsin et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.03984)
+67. [Agentic Program Repair From Test Failures at Scale: A Neuro-Symbolic Approach With Static Analysis and Test Execution Feedback](https://consensus.app/papers/details/7bafa39bc5725a9f860cc1eb2a6acc2e/?utm_source=claude_desktop) (C. Maddila et al., 2025, 9 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2026.3696849)
+68. [Type-Error Ablation and AI Coding Agents](https://consensus.app/papers/details/7cba09ccdfea533180c2cc4f8875ce54/?utm_source=claude_desktop) (S. Krishnamurthi et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2606.01522)
+69. [Permission Denied: Policy-Graded Evaluation of Coding Agents in Hardened Environments](https://consensus.app/papers/details/aff16681e6d85af5952dc192f4abe91b/?utm_source=claude_desktop) (Д. Л. Давидович et al., 2026, 2 citations, DOI: 10.48550/arxiv.2608.02670)
+70. [HarnessSecurity-Bench: Do Security Mechanisms Really Protect Coding Agent Harnesses?](https://consensus.app/papers/details/793a70bf87bb5539b76bc08b0adb219f/?utm_source=claude_desktop) (Zheng-Yang Zhu et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.07639)
+71. [Crab: A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes](https://consensus.app/papers/details/746aec554a455a0ca681c3173410161a/?utm_source=claude_desktop) (Tian-Yuan Wu et al., 2026, 22 citations, ArXiv, DOI: 10.48550/arxiv.2604.28138)
+72. [AgentRewind: Recoverable Execution for Long-Horizon LLM Agents](https://consensus.app/papers/details/bea04d720b1659648bd40174c226b494/?utm_source=claude_desktop) (Yu Zhuang et al., 2026, 11 citations, DOI: 10.48550/arxiv.2608.14380)
+73. [AgentCgroup: Understanding and Controlling OS Resources of AI Agents](https://consensus.app/papers/details/644f99dde82452d59ee31c3ae254e910/?utm_source=claude_desktop) (Yu-Sheng Zheng et al., 2026, 20 citations, ArXiv, DOI: 10.48550/arxiv.2602.09345)
+74. [Rethinking AI Cloud Infrastructure for Agentic Serving Systems with the Aries Experimentation Framework](https://consensus.app/papers/details/40f8bc79ea1f514fbb65d4c89a2d42ad/?utm_source=claude_desktop) (Leonid Kondrashov et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2607.29069)
+75. [CooperBench: Why Coding Agents Cannot be Your Teammates Yet](https://consensus.app/papers/details/89cdf952f5d95dcda2660c25548f0648/?utm_source=claude_desktop) (Arpandeep Khatua et al., 2026, 28 citations, ArXiv, DOI: 10.48550/arxiv.2601.13295)
+76. [Passes Alone, Fails Together: Benchmarking Semantic Coordination in Parallel LLM-Agent Development](https://consensus.app/papers/details/99be92fe26ab5178956e3aeae65055fc/?utm_source=claude_desktop) (Hao-Chen Xia et al., 2026, 0 citations, Proceedings of the 2nd Workshop on Explainable and Reliable Software Systems, DOI: 10.1145/3842650.3843171)
+77. [AI Agent Pull Requests on GitHub: Frequency, Structure, and Merge Conflict Rates](https://consensus.app/papers/details/a091ca269e6c5df0b848b8f3ced60b69/?utm_source=claude_desktop) (George Xu et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2607.04697)
+78. [AgenticFlict: A Large-Scale Dataset of Merge Conflicts in AI Coding Agent Pull Requests on GitHub](https://consensus.app/papers/details/4b97c5683f3a5675a446c8c5f69aab25/?utm_source=claude_desktop) (Daniel Ogenrwot et al., 2026, 6 citations, Proceedings of the 3rd ACM International Conference on AI-Powered Software, DOI: 10.1145/3805760.3814923)
+79. [Asymmetric Repository Lineage Modeling and Verifier-Guided Coordination in Concurrent AI Coding Agents](https://consensus.app/papers/details/7452025e814755b9b05c756a8aebfee0/?utm_source=claude_desktop) (Arjun Subramanian et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.04779)
+80. [Verifying Coordination in Parallel Coding Agents: NP-Bench and a Scheduling Planner](https://consensus.app/papers/details/c640c301da5952a1ba89dfe9e9821310/?utm_source=claude_desktop) (Sumanyu Muku, 2026, 0 citations, DOI: 10.48550/arxiv.2610.07261)
+81. [Before the Pull Request: Mining Multi-Agent Coordination](https://consensus.app/papers/details/2f4d6c9618155f00ac0267faffd0d773/?utm_source=claude_desktop) (Dipankar Sarkar, 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2606.19616)
+82. [Capable but Unreliable: Canonical Path Deviation as a Causal Mechanism of Agent Failure in Long-Horizon Tasks](https://consensus.app/papers/details/eb28987ebb3e511a89069028929fec72/?utm_source=claude_desktop) (Wilson Y. Lee, 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2602.19008)
+83. [The Saturation Trap and the Subjectivity of Intervention Timing: Why Affect-Based Triggers and LLM Judges Fail to Time Interventions on Autonomous Agents](https://consensus.app/papers/details/22099615e94a5b59b17b9a12b0e1c789/?utm_source=claude_desktop) (Manvendra Modgil, 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.04296)
+84. [VibeMemBench: Evaluating Memory Systems for Coding Agents on Real Repository Coding Tasks](https://consensus.app/papers/details/0fc7cb168fb25a2b8cfd2d679e67e974/?utm_source=claude_desktop) (Li-Yang Fan et al., 2026, 0 citations, DOI: 10.48550/arxiv.2609.23570)
+85. [EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective](https://consensus.app/papers/details/d4210126e5ee547394f2d3eea9828c42/?utm_source=claude_desktop) (Yu-Yao Wang et al., 2026, 18 citations, ArXiv, DOI: 10.48550/arxiv.2605.18421)
+86. [How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior](https://consensus.app/papers/details/35b2166260425f5b94b8232c82d55176/?utm_source=claude_desktop) (Zidi Xiong et al., 2025, 134 citations, DOI: 10.48550/arxiv.2505.16067)
+87. [STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?](https://consensus.app/papers/details/8ad8e97361415dc78e10f9ff7877319e/?utm_source=claude_desktop) (Han-Xiang Chao et al., 2026, 54 citations, ArXiv, DOI: 10.48550/arxiv.2605.06527)
+88. [Memory Reward Inflation in Self-Improving LLM Agents](https://consensus.app/papers/details/15dd4be89de45a6f855d655919de945a/?utm_source=claude_desktop) (Mohammad Asadolahi et al., 2026, 4 citations, DOI: 10.48550/arxiv.2608.00017)
+89. [Memory Transfer Learning: How Memories are Transferred Across Domains in Coding Agents](https://consensus.app/papers/details/2d80d3c883d158eb85f2103ca6f6d0c2/?utm_source=claude_desktop) (Kangsan Kim et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2604.14004)
+90. [Shared Selective Persistent Memory for Agentic LLM Systems](https://consensus.app/papers/details/070be86754455969ada4163e5208b8bd/?utm_source=claude_desktop) (Sanjana Pedada et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2607.09493)
+91. [Delivery, Not Storage: Cue-Anchored Working Memory as a Harness Property for Coding Agents](https://consensus.app/papers/details/6467ee3fae0b5bf88b2555128ffa52c3/?utm_source=claude_desktop) (S. Saha, 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2607.20972)
+92. [Tracing the Thoughts of a Coding Agent Playing ARC-AGI-3: Lessons for Continual Learning](https://consensus.app/papers/details/50cf5d796b12585a8136cd52dd1c903c/?utm_source=claude_desktop) (Cheng-Xu Wu et al., 2026, 1 citations, DOI: 10.48550/arxiv.2610.11450)
+93. [Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation](https://consensus.app/papers/details/603369db3e015bbfa221b47ee0a98405/?utm_source=claude_desktop) (Ye Yu et al., 2026, 7 citations, ArXiv, DOI: 10.48550/arxiv.2605.09315)
