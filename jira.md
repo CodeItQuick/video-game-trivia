@@ -17985,7 +17985,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-387 · Harvest the folklore the Building on LLM APIs distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 18
+new sources, **six folklore rows** (`-75`, `-78`, `-80`, `-81`, `-82`, `-90`),
+each from a source that names the belief before it measures against it, and
+**18 keyable findings** banked on the way (`-74` to `-97`). Folklore goes from
+6 to 12. Keyable goes from 66 to 84. **Folklore per line:** Tool Calling &
+Selection 1, Structured Output & Schemas 2, Caching & Reuse 2, Cost & Model
+Selection 4, Latency & Streaming 2, Failures & Maintenance 1. No new belief
+came back for Failures & Maintenance or Tool Calling & Selection, and none was
+manufactured. Lines: Tool Calling & Selection 18, Structured Output & Schemas
+19, Caching & Reuse 13, Cost & Model Selection 16, Latency & Streaming 10,
+Failures & Maintenance 8. Measured rate: 6 keyable claims a query.
 **Discovered by:** planning E30 on 2026-11-01.
 
 6 folklore rows serve forty questions today, and 400 questions need

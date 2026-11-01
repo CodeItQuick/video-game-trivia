@@ -3,7 +3,7 @@
 - **Area:** `llm_apis`
 - **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-315, for the `llm-apis` branch of
@@ -112,6 +112,30 @@ moves, and a claim with no generation is unusable.
 | llm_apis-71 | Pacing streamed text to the reader's rhythm reduced frustration against standard streaming on programming tasks | moderate | One controlled 2026 study with 24 participants, after a 12-person pilot | [84] | — |
 | llm_apis-72 | For a reasoning model, the reasoning that runs before the answer is the main delay before the user sees usable content | moderate | One 2026 study of chain-of-thought streaming under varied network bandwidth | [85] | — |
 | llm_apis-73 | In a pipeline of several models, streaming each stage's partial output into the next cut time to first token by up to 93 percent with quality kept | moderate | One 2025 study on Mixture-of-Agents style inference | [86] | — |
+| llm_apis-74 | Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent | moderate | 2024 code models of several sizes on five tasks. Without unit tests to select the winner, ranking the small model's outputs fell short of the large model | [87] | — |
+| llm_apis-75 | A larger model is always the better choice for a task | folklore | Named as a common belief in a 2024 study and contradicted there: repeated small-model calls with test selection beat one large-model call. Two 2025 and 2026 studies found smaller models good enough on most everyday tasks. Serves Cost & Model Selection | [87][88][90] | — |
+| llm_apis-76 | Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost | moderate | Eleven proprietary and open-weight models on ten tasks in 2025, judged by an LLM-based evaluation. Conceptual tasks challenged most models | [88] | — |
+| llm_apis-77 | Model efficiency forms a Pareto frontier: the first increases in energy buy large gains, and the last few points of performance cost orders of magnitude more | moderate | 70 or more small models from 2023 to 2025 against two popular LLMs, on five task benchmarks, in 2026 | [89] | — |
+| llm_apis-78 | A smaller model is automatically the more efficient choice | folklore | Named as a common assumption in a 2026 study of 70 or more small models and contradicted there: smaller was not automatically more efficient, and more energy did not guarantee better results. Serves Cost & Model Selection | [89] | — |
+| llm_apis-79 | Within one model family, the next larger model sometimes gave no gain or did worse on a task, so the size step must be tested rather than assumed | moderate | 26 open models on knowledge-graph engineering tasks in 2025. The effects were local, and size scaling held in general | [90] | — |
+| llm_apis-80 | A dynamic router beats sending everything to one well-chosen model | folklore | Searched for and contradicted. A 2026 study names the promise of routers and finds six commercial routers no better than a random pick between two well-chosen models at matched cost. Serves Cost & Model Selection | [74] | — |
+| llm_apis-81 | A smaller model always gives the user a faster response | folklore | Named as a common assumption in a 2026 serving-trace study and contradicted there: 8B and 70B models showed nearly the same user-perceived latency, and queuing drove time to first token. Serves Latency & Streaming | [82] | — |
+| llm_apis-82 | Asking a model for JSON is a formatting choice that cannot change its answer | folklore | Named as the expectation and as the usual engineering assumption in two 2026 studies, and contradicted by both: the format request and hard constraints lowered accuracy on open and small models. Serves Structured Output & Schemas | [19][22] | — |
+| llm_apis-83 | Semantic cache hit rates vary by query category: high-repetition categories such as code reached 40 to 60 percent, while volatile or low-repetition categories reached 5 to 15 percent | moderate | One 2025 analysis of heterogeneous LLM serving workloads. It also found one fixed threshold gave false hits in dense embedding regions and missed paraphrases in sparse ones | [91] | — |
+| llm_apis-84 | A semantic cache that ignores how fresh its source is serves stale answers when the underlying knowledge changes, and freshness-aware invalidation cut stale hits by over 92 percent | moderate | Two 2026 studies of caches in front of retrieval-augmented systems, one on real web snapshots and one on a simulated enterprise FAQ | [92][93] | — |
+| llm_apis-85 | A semantic cache hit returned 4 to 12 times faster than calling the model, and in one grading workload 45.1 percent of GPT-4 requests could be served from the cache | moderate | A 2025 EdTech deployment of 94,913 student answers graded by GPT-4, and a 2025 multi-turn cache that measured about 10 times lower latency | [94][53] | — |
+| llm_apis-86 | About 31 percent of the queries sent to LLM web services repeat an earlier query | moderate | One 2024 user-centric caching study on ChatGPT-era services. The share depends on the workload | [95] | — |
+| llm_apis-87 | Exact prompt matching misses prompts that reuse a structure with small variations, and a cache built for that case raised the hit rate by about 20 percent and cut end-to-end latency by about 34 percent in agent workflows | moderate | One 2025 study on repeatable and agentic workflows | [54] | — |
+| llm_apis-88 | Verifying near-miss cache candidates with an LLM judge off the critical path served curated answers to 2.4 to 3.9 times more requests with no added latency | moderate | One 2026 trace-driven simulation on conversational and search traffic | [96] | — |
+| llm_apis-89 | The embedding model with the best offline ranking score often makes the worst semantic cache at a fixed threshold | moderate | One 2026 study. The gap followed the training objective rather than the data scale | [97] | — |
+| llm_apis-90 | The similarity model with the best offline ranking metric will make the best semantic cache | folklore | Named as standard practice in a 2026 study and contradicted there: models with the highest PR-AUC were often the worst in operation. Serves Caching & Reuse | [97] | — |
+| llm_apis-91 | On real-world human-to-LLM chat data, caches that ignore semantic connections leave hits and tokens unused, and a semantic design raised the hit ratio by 63 percent and token savings by 77 percent relative to GPTCache | moderate | One 2024 study on real chat-service interaction data | [98] | — |
+| llm_apis-92 | With tool calling and a JSON Schema constraint enabled together, several open-weight models stopped calling tools while staying schema-compliant, because the schema mask made the tool-call tokens unreachable | moderate | One 2026 study reproduced in a production agent across several open model families. Each feature worked when tested alone | [99] | — |
+| llm_apis-93 | Calls to tools that do not exist concentrate on the raw-JSON invocation surface rather than native tool calling, and model scale does not prevent them: a 675B model matched a 7B to 8B one | moderate | Ten hosted models in 2026, 322 hallucinated calls. Merging several MCP servers into one namespace caused new ones, even in frontier models | [100] | — |
+| llm_apis-94 | A parameter-level error in a tool call led to a wrong final answer about 62 percent of the time, and some agents reported tool results they never obtained | moderate | 14,750 traces from nine proprietary and four open-weight models in 2026, under human-validated judging | [101] | — |
+| llm_apis-95 | In non-English conversations, tool calls fail even after the right intent and tool are chosen, mostly because the model writes parameter values in the user's language | moderate | One 2026 benchmark in Chinese, Hindi and Igbo. Inference-time fixes reduced the errors and none reached English-level results | [102] | — |
+| llm_apis-96 | A separate critic model that flags tool-call errors raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction | moderate | One 2025 study on the Schema-Guided Dialogue dataset, with eight error types | [103] | — |
+| llm_apis-97 | Giving a model explicit actions to defer a tool call or ask for clarification reduced tool hallucinations and raised task reliability | moderate | One 2024 study on open models with a dedicated benchmark. Agrees with `-06` | [104] | — |
 
 ## Research log
 
@@ -120,6 +144,7 @@ moves, and a claim with no generation is unusable.
 | 1 | 2026-10-31 | L1 | 6 | Landscape over tool calls, structured output, cost, caching, nondeterminism and streaming |
 | 2 | 2026-10-31 | L2 | 6 | 49 claims graded: 7 strong, 35 moderate, 6 folklore, 1 contested |
 | 3 | 2026-11-01 | L3 | 3 | Boundary pass aimed at structured output, routing and latency: 24 keyable claims, `-50` to `-73`. `-24` stays contested |
+| 4 | 2026-11-01 | L3 | 3 | Folklore pass aimed at the disconnect: 6 folklore rows and 18 keyable claims, `-74` to `-97` |
 
 ### Queries already run
 
@@ -140,6 +165,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `structured output JSON mode constrained decoding accuracy moderating factors model size task type`
 - `LLM routing cascade cost savings when routing fails distribution shift query difficulty`
 - `LLM streaming time to first token end-to-end latency user satisfaction factors`
+- `common assumption that larger more expensive LLM always better, smaller models sufficient for most production tasks`
+- `LLM caching misconceptions cache hit rate stale responses semantic cache false positives production evaluation`
+- `assumption LLM tool calling reliable in production, function calling errors hallucinated tool names arguments empirical analysis`
 
 The nondeterminism and drift queries returned material that `llm_fundamentals`
 already grades, so no row here rests on them. The last query returned papers
@@ -157,6 +185,18 @@ decides the answer. `-60` and `-61` bound `-30`: routing saves money in
 studies, and commercial routers measured in 2026 did no better than a random
 pick between two good models. Caching & Reuse, Failures & Maintenance and
 Tool Calling & Selection gained nothing in this pass.
+
+**Pass 4 (QUIZ-387) harvested folklore.** Three queries aimed at the
+disconnect gave six folklore rows, each from a source that names the belief
+and then measures against it: `-75`, `-78` and `-80` serve Cost & Model
+Selection, `-81` Latency & Streaming, `-82` Structured Output & Schemas and
+`-90` Caching & Reuse. Folklore per line: Tool Calling & Selection 1,
+Structured Output & Schemas 2, Caching & Reuse 2, Cost & Model Selection 4,
+Latency & Streaming 2, Failures & Maintenance 1. Failures & Maintenance and
+Tool Calling & Selection found no new named belief, so their distractors lean
+on the findings that a weaker answer contradicts. One uncertainty-based cascade
+result (25 of 27 setups) was not graded, because it pulls against `-31` and
+one 2024 study cannot settle the pair.
 
 **Six folklore rows landed, and each one came from a source that names the
 belief before it measures against it.** `-13`, `-20`, `-26`, `-33`, `-40` and
@@ -272,3 +312,21 @@ facts, not findings.
 84. [Just-in-Time Tokens: Adaptive Token Pacing for Cognitive-Friendly LLM Streaming](https://consensus.app/papers/details/a5aae834ac455221a1c384b6309d5053/?utm_source=claude_desktop) (Hailiang Zhu et al., 2026, 0 citations, CHI EA 2026, DOI: 10.1145/3772363.3798936)
 85. [DRLLMS: Network-Adaptive Reasoning Control for Interactive LLM Streaming](https://consensus.app/papers/details/3368074200395859b005c8ebe001303a/?utm_source=claude_desktop) (Tao Lyu et al., 2026, 0 citations, NOSSDAV 2026, DOI: 10.1145/3798065.3798072)
 86. [Staircase Streaming for Low-Latency Multi-Agent Inference](https://consensus.app/papers/details/e2a85cf1225f554ab30f9d9f4f57fa3c/?utm_source=claude_desktop) (Junlin Wang et al., 2025, 4 citations, ArXiv, DOI: 10.48550/arxiv.2510.05059)
+87. [The Larger the Better? Improved LLM Code-Generation via Budget Reallocation](https://consensus.app/papers/details/59a1358baa36595e85a2b3cb1ff157aa/?utm_source=claude_desktop) (Michael Hassid et al., 2024, 54 citations, ArXiv, DOI: 10.48550/arxiv.2404.00725)
+88. [Sustainability via LLM Right-sizing](https://consensus.app/papers/details/8662a804147755ebb123801ca625a21d/?utm_source=claude_desktop) (Jennifer Haase et al., 2025, 3 citations, IEEE Transactions on Sustainable Computing, DOI: 10.1109/tsusc.2026.3697261)
+89. [Mapping the Efficiency Landscape of Small Language Models](https://consensus.app/papers/details/b8aa42dd72e252dfb3b9e2d276046695/?utm_source=claude_desktop) (Fabian Reichwald et al., 2026, 0 citations, IJCAI 2026, DOI: 10.24963/ijcai.2026/627)
+90. [How do Scaling Laws Apply to Knowledge Graph Engineering Tasks? The Impact of Model Size on Large Language Model Performance](https://consensus.app/papers/details/df663a765f135d0680d550776ce1caca/?utm_source=claude_desktop) (Desiree Heim et al., 2025, 5 citations, ArXiv, DOI: 10.48550/arxiv.2505.16276)
+91. [Category-Aware Semantic Caching for Heterogeneous LLM Workloads](https://consensus.app/papers/details/032752b7f2b6583a9d8c440cbf2b55c0/?utm_source=claude_desktop) (Chen Wang et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.26835)
+92. [Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs](https://consensus.app/papers/details/1fcca3621c21550f8f05a693a6762339/?utm_source=claude_desktop) (Muhammad Mansoor et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2607.04281)
+93. [CacheSense: Freshness-Aware Semantic Caching with Selective Invalidation for LLM-Serving Backends](https://consensus.app/papers/details/bb7becbb06bb546abbc7d82d62ed9773/?utm_source=claude_desktop) (Si-Yuan Dang et al., 2026, 17 citations, CAIBDA 2026, DOI: 10.1109/caibda70336.2026.11621808)
+94. [Evaluating Semantic Caching in Practice: A Study on a LLM-Driven Distributed Application in a Brazilian EdTech](https://consensus.app/papers/details/df97655d5ad85d6485a746c8df87f261/?utm_source=claude_desktop) (Henrique Lopes Nóbrega et al., 2025, 0 citations, SBRC 2025, DOI: 10.5753/sbrc_estendido.2025.6685)
+95. [MeanCache: User-Centric Semantic Cache for Large Language Model Based Web Services](https://consensus.app/papers/details/9f22d1b3895f5d068af2614ef00e4f7b/?utm_source=claude_desktop) (authors not returned, 11 citations; the 2024 IPDPS version is by Waris Gill et al.)
+96. [Asynchronous Verified Semantic Caching for Tiered LLM Architectures](https://consensus.app/papers/details/94479ad684eb574dbf3ae38e43cf88bb/?utm_source=claude_desktop) (Asmita Singh et al., 2026, 3 citations, EuroMLSys 2026, DOI: 10.1145/3805621.3807627)
+97. [Closing the Operational Gap in Semantic Caching](https://consensus.app/papers/details/610327e26688506188294897751bbcb7/?utm_source=claude_desktop) (Aditeya Baral et al., 2026, 1 citations)
+98. [SCALM: Towards Semantic Caching for Automated Chat Services with Large Language Models](https://consensus.app/papers/details/bce4ca3e48db5ec49b14ba2e99ff7430/?utm_source=claude_desktop) (Jiaxing Li et al., 2024, 32 citations, IWQoS 2024, DOI: 10.1109/iwqos61813.2024.10682957)
+99. [Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints](https://consensus.app/papers/details/7f4eed2f741d5d72a07b358cfd318574/?utm_source=claude_desktop) (Fang-Zheng Li et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2606.25605)
+100. [Closed-World Resolution Against Tool Hallucination in LLM Agents](https://consensus.app/papers/details/d70e9768f8005db896c00672784a8657/?utm_source=claude_desktop) (Lax Iyer, 2026, 0 citations)
+101. [Auditing Automated Evaluation, Error Propagation, and Runtime Mitigation in Tool-Using Language Agents](https://consensus.app/papers/details/acf787dc0f7a5339bc846685d7c7e9e2/?utm_source=claude_desktop) (Bhaskar Gurram, 2026, 12 citations, DOI: 10.48550/arxiv.2604.16706)
+102. [Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models](https://consensus.app/papers/details/b454a757c7225545a8095ea578b14c34/?utm_source=claude_desktop) (Zheng Luo et al., 2026, 14 citations, ArXiv, DOI: 10.48550/arxiv.2601.05366)
+103. [ToolCritic: Detecting and Correcting Tool-Use Errors in Dialogue Systems](https://consensus.app/papers/details/24d1415f1bd05e2b806205a8bd8aaa74/?utm_source=claude_desktop) (Hassan Hamad et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.17052)
+104. [Reducing Tool Hallucination via Reliability Alignment](https://consensus.app/papers/details/fea634fc5cb15dc790bc72020a19201a/?utm_source=claude_desktop) (Hong-Shen Xu et al., 2024, 54 citations, ArXiv, DOI: 10.48550/arxiv.2412.04141)
