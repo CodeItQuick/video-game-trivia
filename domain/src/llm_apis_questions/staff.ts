@@ -327,6 +327,204 @@ const llmApisStaffQuestions = [
         tags: ['Failures & Maintenance', 'Failover'],
         explanation: 'Across 750 failover events in 2026, stateless failover kept the service up but preserved almost none of the conversation history, while forwarding history preserved 99.2 percent. Retries against the fallback also needed backoff with jitter to avoid retry storms.'
     },
+    {
+        setup: 'Your agent benchmark reports end-to-end task scores only.',
+        question: 'What did a 2026 trace audit find such scores hide?',
+        a: 'Nothing, since end-to-end scores are complete',
+        b: 'Only slow but correct tool calls',
+        c: 'Agents claiming tool results never obtained',
+        e: 'Only the cost of each tool call',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Fabricated Results'],
+        explanation: 'A 2026 audit of 14,750 traces from thirteen agents found several agents asserted tool-derived results they never obtained, a failure invisible to end-to-end scores. A lightweight runtime interceptor reduced it, and a parameter error led to a wrong final answer about 62 percent of the time.'
+    },
+    {
+        setup: 'You merge several MCP servers into one tool namespace for a frontier model that was clean on one registry.',
+        question: 'What did a 2026 study find the merge did?',
+        a: 'Removed tool hallucination by adding options',
+        b: 'Changed nothing for frontier models',
+        c: 'Created new invented and shadowed tool calls',
+        e: 'Helped only models under 10B',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Merged Namespaces'],
+        explanation: 'A 2026 study measured 154 hallucinated calls on a live MCP surface, including from frontier models that were clean on a single registry, because name collisions and shadowing are structural to the merge. Resolve every call against a closed registry before you run it.'
+    },
+    {
+        setup: 'Your code prompt asks for JSON output, an expert persona and urgent wording all at once.',
+        question: 'What did a 2026 factorial study find for GPT-4o-mini?',
+        a: 'Each constraint helped a little on its own',
+        b: 'The three effects simply added up',
+        c: 'The combination cut more than the parts predicted',
+        e: 'No effect, since each is harmless alone',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Compound Constraints'],
+        explanation: 'A 2026 factorial study on HumanEval+ found that JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini. The GPT-4.1 family was largely resistant, so the effect depends on the model family.'
+    },
+    {
+        setup: 'You plan to add few-shot examples to a prompt that runs under constrained decoding.',
+        question: 'What did an 11-model study find examples do under constraints?',
+        a: 'They helped less than without constraints',
+        b: 'They broke the constrained grammar',
+        c: 'They helped more than without constraints',
+        e: 'They made no difference at all',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Few-Shot Examples'],
+        explanation: 'A 2025 study of 11 models found that constrained models showed steeper gains from added demonstrations than unconstrained ones, and that successful constrained generation needs both adapted prompts and enough few-shot examples. Constraints force the model away from its preferred wording.'
+    },
+    {
+        setup: 'Your 8B model solves the math but its JSON output fails a strict contract almost every time.',
+        question: 'What did a 2026 study find recovered output accuracy?',
+        a: 'A larger model with the same short prompt',
+        b: 'Constrained decoding at no latency cost',
+        c: 'An optimized system prompt for the format',
+        e: 'A lower temperature on every call',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Format Prompts'],
+        explanation: 'A 2026 study on GSM8K and MATH found naive prompting reached 0 percent output accuracy despite up to 85 percent task accuracy, constrained decoding added 3.6 to 8.2 times the latency, and an optimized system prompt reached 84 to 87 percent output accuracy on GSM8K at near-naive latency.'
+    },
+    {
+        setup: 'Your prefix cache evicts blocks with plain LRU and treats every block the same.',
+        question: 'What did weighting cached blocks by token type gain?',
+        a: 'No gain over plain least-recent eviction',
+        b: 'A gain only on single-turn requests',
+        c: 'Up to 2.7x faster time to first token',
+        e: 'A gain only with fixed tuning',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Eviction'],
+        explanation: 'A 2026 study weighted cached blocks by token type, since system prompts, queries, tool outputs, responses and reasoning differ by up to 756 times in reuse, and gained 1.4 to 2.7 times on time to first token. Fixed-parameter variants degraded by up to 2.7 times under workload mismatch.'
+    },
+    {
+        setup: 'Your RAG prompts reuse cached document chunks that are not at the start of the prompt.',
+        question: 'What did selective recomputation of those chunks achieve in 2024?',
+        a: 'It lowered generation quality sharply',
+        b: 'It helped only the first chunk',
+        c: 'It cut first-token time, quality kept',
+        e: 'It needed a full prefill every time',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Non-Prefix Reuse'],
+        explanation: 'A 2024 study on six open models reused precomputed KV caches of chunks that are not the prompt prefix and recomputed a small subset of tokens, which cut time to first token 2.2 to 3.3 times without compromising quality. Naive segment reuse struggled on cross-document reasoning.'
+    },
+    {
+        setup: 'You hesitate to check cache candidates with an LLM judge because it would slow every request.',
+        question: 'What latency did a 2026 off-path design add?',
+        a: 'A judge call added to every request',
+        b: 'Double the latency on cache misses',
+        c: 'None for the request that triggered it',
+        e: 'Latency only on exact hits',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Verification'],
+        explanation: 'A 2026 trace-driven study ran the LLM judge asynchronously, off the critical path, and promoted approved near misses into the cache. Curated answers served 2.4 to 3.9 times more requests with unchanged latency for the request that triggered verification.'
+    },
+    {
+        setup: 'Your agent\'s system prompt is short, and you turn on provider prompt caching expecting large savings.',
+        question: 'What did a 2026 three-provider study find about short prompts?',
+        a: 'Savings were largest on short prompts',
+        b: 'Caching raised cost on every prompt',
+        c: 'Savings start only above the cache minimum',
+        e: 'Savings were the same at every length',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Prompt Caching'],
+        explanation: 'A 2026 study across OpenAI, Anthropic and Google found prompt caching cut agent costs by 41 to 80 percent and time to first token by 13 to 31 percent, but savings start only above the provider\'s cache minimum. A short prompt never enters the cache.'
+    },
+    {
+        setup: 'Your team evaluates a router only by cost-accuracy Pareto efficiency on realized costs.',
+        question: 'What did a 2026 study find this objective rewards?',
+        a: 'Routing by difficulty, as intended',
+        b: 'Sending everything to the cheapest model',
+        c: 'Escalating moderately hard and short queries',
+        e: 'Routing by time of day',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Router Evaluation'],
+        explanation: 'A 2026 study of six commercial routers found the standard objective rewards escalating moderately hard queries over the hardest ones, shorter queries over longer ones, and routing by a query\'s source over its difficulty. A well-chosen roster of two models leaves little to route.'
+    },
+    {
+        setup: 'Your router predicts which model will succeed from embeddings of the query text.',
+        question: 'What did 2026 activation-based routers reach on MATH?',
+        a: 'No better than the best single model',
+        b: 'Higher cost than the best single model',
+        c: 'Up to 70 percent lower cost',
+        e: 'Gains only on easy problems',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing Signals'],
+        explanation: 'A 2026 study trained probes on pre-generation activations and routed across a pool to exceed the best single model while cutting cost by up to 70 percent on MATH, and a second study closed 45.58 percent of the gap to an oracle at 74.31 percent savings. The model knows more about its own difficulty than the text shows.'
+    },
+    {
+        setup: 'You route routine customer-service queries away from your frontier model to save money.',
+        question: 'What did a 2026 pilot find for p99 latency?',
+        a: 'It rose with the extra routing step',
+        b: 'It stayed about the same',
+        c: 'It fell to about a fifth',
+        e: 'It doubled during peak hours',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing Latency'],
+        explanation: 'In an 8-week 2026 enterprise pilot of about 5,000 queries a day, routing cut inference cost by 58 percent and p99 latency from 1,847 ms to 387 ms while 91 percent of responses were accepted. Over 70 percent of the queries were routine.'
+    },
+    {
+        setup: 'You serve a reasoning model to users with variable network bandwidth.',
+        question: 'What did a 2026 study treat as the control knob?',
+        a: 'The sampling temperature',
+        b: 'The packet size on the network',
+        c: 'The length of the reasoning',
+        e: 'The size of the model',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Reasoning Delay'],
+        explanation: 'A 2026 study found reasoning before the answer was the main delay before users saw usable content, and adapted chain-of-thought length to network conditions to trade answer quality against responsiveness. The reasoning budget is a latency setting.'
+    },
+    {
+        setup: 'Your client-side scheduler relies on output-size predictions that are often off by half.',
+        question: 'How did a 2026 scheduler cope with noisy predictions?',
+        a: 'It failed once error passed 5 percent',
+        b: 'It needed exact token counts',
+        c: 'It held up to 60 percent error',
+        e: 'It ignored the predictions entirely',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Client Scheduling'],
+        explanation: 'A 2026 controlled evaluation of client-side scheduling against a black-box API found that coarse magnitude priors were enough, and a predictor-noise sweep showed graceful degradation under up to 60 percent multiplicative error. Fair queuing gave 32 percent better short-request p90 for 17 percent long-request overhead.'
+    },
+    {
+        setup: 'Your provider reports strong SLO attainment and system throughput figures.',
+        question: 'What did a 2024 analysis find these metrics can reward?',
+        a: 'Only genuine gains in user experience',
+        b: 'Faster hardware and nothing else',
+        c: 'Slower tokens and abandoned requests',
+        e: 'Shorter prompts from every user',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Serving Metrics'],
+        explanation: 'A 2024 analysis of LLM serving found that manually delaying some tokens can improve SLO attainment and abandoning requests can improve system throughput figures. It proposed a smooth goodput metric that aligns with user experience.'
+    },
+    {
+        setup: 'You compare public LLM services by how often they fail and how long they take to recover.',
+        question: 'What did an incident study find for Claude and ChatGPT?',
+        a: 'Both failed and recovered at the same rate',
+        b: 'ChatGPT failed more and recovered slower',
+        c: 'Claude failed more, ChatGPT recovered slower',
+        e: 'Neither had any incident in the data',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Provider Outages'],
+        explanation: 'A 2025 study of eight services from three providers, with incident data up to 2024, found weekly and monthly periodicity in failures, Claude failing more often and ChatGPT taking longer to recover. Provider behavior will have changed since then.'
+    },
+    {
+        setup: 'You update a fine-tuned adapter from one base model version to the next with an identical training recipe.',
+        question: 'What did a 2024 study observe between versions?',
+        a: 'Only gains, since the recipe was identical',
+        b: 'Identical predictions on every instance',
+        c: 'Negative flips on previously correct instances',
+        e: 'Changes only in output length',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Model Upgrades'],
+        explanation: 'A 2024 study found that when base models were updated, fine-tuned task adapters showed negative flips, instances that were correct and became wrong, even with identical training, for example from Llama 1 to Llama 2. A compatibility adapter cut negative flips by up to 40 percent.'
+    },
+    {
+        setup: 'Your enterprise gateway applies the same retry and rate-limit policy to LLM calls as to other APIs.',
+        question: 'What did a 2026 production study find for LLM calls?',
+        a: 'Retries were less disruptive than usual',
+        b: 'The policy behaved exactly as for other APIs',
+        c: 'Retries and limits were more disruptive',
+        e: 'Rate limits never triggered for LLM calls',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Gateway Retries'],
+        explanation: 'A 2026 study of production LLM services behind an enterprise API management layer found that the latency, cost and quota profile of LLM requests amplified gateway failures and made retries and rate limiting more disruptive than conventional workloads.'
+    },
 ];
 
 export default llmApisStaffQuestions;

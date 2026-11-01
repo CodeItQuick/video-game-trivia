@@ -18172,8 +18172,24 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-393 · Grow the Building on LLM APIs bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-391
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor
+ratcheted to 28, zero empty cells, tier spread 1.00x. Lines hold 28 to 34.
+Every one of the 117 keyable claims now carries at least one question: `-14`,
+`-27`, `-54`, `-67`, `-79`, `-109`, `-112`, `-115` and `-121` took their
+first, and the validator reports no warning. `-54` is keyed with the engine
+named in its setup, so it cannot be read against `-129`. The append refused
+nothing. The hand read of every key against its stem changed one distractor
+that a reader could defend (constrained decoding as a fix for output accuracy,
+reworded to state its latency cost). Four answers flagged for length, nine
+option-shape flags and 24 stems or setups over the friction budget were fixed
+in the round file before the apply. Length, friction and parallelism 0 on the
+new questions. Entry diff **72 added, 0 changed, 0 removed**. 184 questions
+over 117 claims, none at the ceiling. 4 questions record a folklore distractor
+(`-20`, `-33`, `-40`, `-44`). Domain 459 and server 319 passing, and the domain
+linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-391 apply, less the

@@ -333,6 +333,204 @@ const llmApisJuniorQuestions = [
         tags: ['Failures & Maintenance', 'Retry Strategy'],
         explanation: 'When independent clients share a quota, none of them sees the others\' load, and plain exponential backoff in a 2025 emulation caused excessive retries and costs. Adaptive client-side retry scheduling cut HTTP 429 errors by up to 97.3 percent. Backoff is necessary, but on a shared limit it is not enough.'
     },
+    {
+        setup: 'Your tool needs a required `account_id`, and users often leave it out of their request.',
+        question: 'Which fix did a tool-use study find improved results?',
+        a: 'Let the model guess a likely account',
+        b: 'Remove the field from the schema',
+        c: 'Prompt the model to ask for it',
+        e: 'Raise the temperature so it explores',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Missing Arguments'],
+        explanation: 'Models trained on next-token prediction tend to invent a missing argument and call the tool anyway, as a 2024 benchmark built from real user instructions found. Prompting the model to ask when information is missing improved results, and checking required arguments in code catches the rest.'
+    },
+    {
+        setup: 'Your tool description says the `date` parameter must use ISO format, such as 2026-11-01.',
+        question: 'How reliably did frontier models follow rules like this?',
+        a: 'Always, once the rule was in the description',
+        b: 'Never, since models ignore descriptions',
+        c: 'Often broke the format with otherwise right values',
+        e: 'Only when the date was in the user message',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Parameter Rules'],
+        explanation: 'A 2025 benchmark of 750 cases on models including GPT-5 and Claude 4.1 Opus found that frontier models frequently broke format rules written into a tool parameter description, even when the argument was otherwise right. Validate the format in code instead of trusting the description.'
+    },
+    {
+        setup: 'You replace a few lines of routing code with LLM function calling on a local 7B model.',
+        question: 'What did a 2026 study measure as the main cost?',
+        a: 'Frequent schema errors in the calls',
+        b: 'A much larger codebase to maintain',
+        c: 'Hundreds of milliseconds added per request',
+        e: 'Lower accuracy than the old code',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Function Calling Cost'],
+        explanation: 'A 2026 study on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B found function calling added 200 to 800 ms per request, 100 to 1,600 times the latency of deterministic code, while keeping 100 percent schema adherence at temperature 0. The codebase shrank by about a third, so the cost was latency, not correctness.'
+    },
+    {
+        setup: 'In 2024 you require GPT-3.5, Claude 3 and Gemini 1.5 to answer reasoning tasks in strict JSON.',
+        question: 'What happened to reasoning accuracy as the format got stricter?',
+        a: 'It rose with each added constraint',
+        b: 'It stayed flat at every strictness level',
+        c: 'It fell, and fell further with strictness',
+        e: 'It fell only for the XML format',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'A 2024 study of models from the GPT-3.5, Claude 3 and Gemini 1.5 generation found that requiring JSON or XML lowered reasoning accuracy, and stricter format constraints lowered it more. Later work traces most of this cost to schema design and model capacity.'
+    },
+    {
+        setup: 'Your model answers math questions directly into a JSON schema, and accuracy is lower than in plain text.',
+        question: 'Which change did 2026 studies find recovers the loss?',
+        a: 'Shorten the schema to a single field',
+        b: 'Ask for the answer before any reasoning',
+        c: 'Let the model reason first, then format',
+        e: 'Switch the output format from JSON to XML',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Draft Then Format'],
+        explanation: 'Five 2026 studies found that letting the model reason before it formats recovers most of the accuracy that structured output costs: a reasoning field before the answer field, a free draft before constrained decoding, or a second formatting pass. The order of work matters more than the format.'
+    },
+    {
+        setup: 'Your test only checks that each response parses against the JSON schema, and every response passes.',
+        question: 'What did a 2026 small-model study find behind such passes?',
+        a: 'Nothing, since a valid output is a correct one',
+        b: 'Mostly harmless formatting differences',
+        c: 'Many outputs that were valid and wrong',
+        e: 'Errors that appear only in long outputs',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Valid but Wrong'],
+        explanation: 'On sub-3B models in 2026, hard schema decoding raised validity to 100 percent while the share of outputs that were valid but wrong rose from 49.5 to 88.9 percent. A schema checks shape, so report validity and correctness as separate numbers.'
+    },
+    {
+        setup: 'Your agent sends the same 10,000-token system prompt on every call to a hosted API.',
+        question: 'What did provider prompt caching do in a 2026 study?',
+        a: 'Raised cost because cached tokens cost extra',
+        b: 'Cut cost only on the first call',
+        c: 'Cut API cost by 41 to 80 percent',
+        e: 'Changed nothing, since prompts are reread',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Prompt Caching'],
+        explanation: 'Across OpenAI, Anthropic and Google in 2026, over 500 sessions with 10,000-token system prompts, provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent. Savings start only above the provider\'s cache minimum.'
+    },
+    {
+        setup: 'Your cached prompt block ends with the latest tool results, which change on every call.',
+        question: 'What did a 2026 study find gives steadier savings?',
+        a: 'Caching every tool result with the prompt',
+        b: 'Turning caching off for agent workloads',
+        c: 'Leaving dynamic tool results out of the cache',
+        e: 'Putting tool results at the very start',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Cache Boundaries'],
+        explanation: 'A 2026 study across three providers found that putting dynamic content at the end of the system prompt and leaving dynamic tool results out of the cached block gave more consistent savings than caching the full context, which could even increase latency.'
+    },
+    {
+        setup: 'Your users send requests that share one solution structure but differ in variable names and constants.',
+        question: 'What did reusing verified steps of cached answers do?',
+        a: 'Raised latency and lowered correctness',
+        b: 'Matched a full model call on every measure',
+        c: 'Cut latency and raised checked correctness',
+        e: 'Helped only requests that matched exactly',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Step Reuse'],
+        explanation: 'A 2026 micro-benchmark on math and JSON variants reused the steps of a cached answer that passed lightweight checks and regenerated only the failing parts. Mean latency fell from 2.13 to 0.67 seconds and checked correctness rose from 72.5 to 100 percent.'
+    },
+    {
+        setup: 'A coding assistant sends all of its traffic to one frontier model, and the monthly bill is large.',
+        question: 'What did a routing proxy on Claude Code traffic cut?',
+        a: 'About 2 percent of the cost',
+        b: 'Nothing, since coding needs the top model',
+        c: 'About 46 percent of the cost',
+        e: 'About 95 percent of the cost',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2026 routing proxy on Claude Code traffic cut cost by 45.8 percent, and an 8-week production pilot cut cost by 58 percent. Earlier GPT-4-era studies reported savings from 40 percent of GPT-4 cost up to 98 percent. Most traffic does not need the strongest model.'
+    },
+    {
+        setup: 'A teammate sets every request to high reasoning effort because more thinking must mean better answers.',
+        question: 'What did GPT-5 and o-series tests find on easy tasks?',
+        a: 'High effort beat low effort on every task',
+        b: 'Low effort failed most easy tasks',
+        c: 'Equal accuracy at low and high effort',
+        e: 'Effort changed latency but not tokens',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Reasoning Effort'],
+        explanation: 'Benchmarks of 53 and 33 models in 2025 found reasoning models spent about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high effort on easy tasks. Hard problems still benefit, so set effort per task.'
+    },
+    {
+        setup: 'Your document pipeline sends every summary to one expensive model with the full input text.',
+        question: 'What did per-request model choice and input trimming do?',
+        a: 'Raised cost while quality stayed the same',
+        b: 'Cut cost but lowered quality sharply',
+        c: 'Cut cost 40 to 90 percent, quality up',
+        e: 'Changed cost only for the shortest documents',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Model Selection'],
+        explanation: 'A 2024 study predicted each model\'s output quality without calling it, chose the model per request and trimmed input tokens in a quality-aware way. On enterprise and open document-processing datasets this cut costs by 40 to 90 percent while raising quality by 4 to 7 percent.'
+    },
+    {
+        setup: 'In an experiment, some users waited 2 seconds for the first token and others waited 20 seconds.',
+        question: 'How did the wait change how users interacted?',
+        a: 'Users with short waits sent far more prompts',
+        b: 'Users with long waits quit far more often',
+        c: 'Their interaction behavior did not change',
+        e: 'Users with long waits wrote longer prompts',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Perceived Quality'],
+        explanation: 'A controlled 2026 experiment found that users\' interaction behavior was robust to latency, while users with 2-second waits rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds. Behavior varied by task type instead.'
+    },
+    {
+        setup: 'Your voice agent sometimes takes over 4 seconds to answer, and it stays silent during the wait.',
+        question: 'What did studies find eases the harm of such waits?',
+        a: 'A longer and more detailed final answer',
+        b: 'A fixed delay added to every answer',
+        c: 'A filler or typing cue during the wait',
+        e: 'A shorter system prompt for every call',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Wait Feedback'],
+        explanation: 'Three 2024 and 2025 studies of LLM-powered chatbots and agents found that visible or audible feedback during the wait, such as a typing indicator or conversational fillers, reduced perceived latency and its harm to satisfaction. In one, latency above 4 seconds hurt the experience without fillers.'
+    },
+    {
+        setup: 'You model user satisfaction as falling in a straight line with every extra second of latency.',
+        question: 'What did 2,189 ratings of an LLM interface show instead?',
+        a: 'Satisfaction did not depend on latency',
+        b: 'Satisfaction depended on length alone',
+        c: 'Non-linear effects of latency and length',
+        e: 'A straight-line fall, as you modeled',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Waiting Satisfaction'],
+        explanation: 'A 2025 crowdsourced study of 178 workers in an emulated LLM interface found that waiting-time satisfaction depended on end-to-end latency and response length in non-linear ways. A straight-line model of latency cost misses where users stop noticing and where they start to mind.'
+    },
+    {
+        setup: 'Your team sees occasional rate-limit errors from the model API and plans to deal with them later.',
+        question: 'How did fault injection rank rate limiting for tool-using agents?',
+        a: 'The least damaging of the faults tested',
+        b: 'About as damaging as partial responses',
+        c: 'The most damaging of the faults tested',
+        e: 'Harmless once retries were enabled',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Rate Limits'],
+        explanation: 'Over 1,280 episodes with Gemini 2.0 Flash and GPT-4o in 2026, rate limiting was the most damaging injected fault, and an enterprise gateway study found LLM workloads make retries and rate limiting more disruptive than conventional workloads. Plan for limits in the design.'
+    },
+    {
+        setup: 'A card-charging tool call times out after dispatch. A teammate says it failed, so a retry is safe.',
+        question: 'What did a 2026 study find about blind retries here?',
+        a: 'They are always safe after a timeout',
+        b: 'They fail only if the network is down',
+        c: 'They cause duplicate actions, which keys prevent',
+        e: 'They cost tokens but never change state',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Idempotency'],
+        explanation: 'Tool calls are not atomic: a timeout after dispatch can hide a call that succeeded. A 2026 study with injected failures found that blind retries caused duplicate actions, and verify-before-retry with idempotency keys reduced them.'
+    },
+    {
+        setup: 'You want to know when public LLM services tend to fail, so you can plan your fallback.',
+        question: 'What pattern did an outage study of eight services find?',
+        a: 'Failures arrived at random with no pattern',
+        b: 'Failures came only after model launches',
+        c: 'Weekly and monthly cycles in failures',
+        e: 'Failures came only during US nights',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Provider Outages'],
+        explanation: 'A study of eight services from three providers, with incident data up to 2024, found weekly and monthly periodicity in failures, with Claude failing more often and ChatGPT taking longer to recover. Provider behavior will have changed since, so measure your own.'
+    },
 ];
 
 export default llmApisJuniorQuestions;

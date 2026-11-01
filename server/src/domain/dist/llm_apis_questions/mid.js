@@ -330,5 +330,203 @@ const llmApisMidQuestions = [
         tags: ['Failures & Maintenance', 'API Gateways'],
         explanation: 'A 2026 study of production LLM services behind an enterprise gateway found that identity and SDK choices changed runtime behavior, private deployments made faults harder to localize, and LLM workloads made retries and rate limiting more disruptive. The gateway is not operationally neutral.'
     },
+    {
+        setup: 'Your MCP server, which exposes tools to a model, offers 200 tools, and prompts grow long.',
+        question: 'What did a per-query tool shortlist cost in accuracy?',
+        a: 'A sharp fall in selection accuracy',
+        b: 'No change, but tokens doubled',
+        c: 'Nothing; accuracy rose and tokens fell',
+        e: 'A small fall in exchange for fewer tokens',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Tool Retrieval'],
+        explanation: 'Four 2025 and 2026 studies on catalogs of 100 tools or more found that retrieving a short list before the call cut tool-description tokens by half or more and raised selection accuracy. The retriever becomes the new bottleneck when it misses the right tool.'
+    },
+    {
+        setup: 'Your workflow chains 20 dependent API calls, and the model solves each step alone 93 percent of the time.',
+        question: 'What did a 2026 benchmark measure for clean 20-call chains?',
+        a: 'About 93 percent, the single-step rate',
+        b: 'Near zero, the product of the step rates',
+        c: 'About 74 percent end to end',
+        e: 'About 99 percent, since steps reinforce',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Dependent Calls'],
+        explanation: 'Across 19 models in 2026, success fell from 93 percent on single subtasks to 74 percent on clean 20-call chains, and chain success sat 33 points above the product of the subtask rates, so the errors were not independent. Repeated-run reliability separated models by 44 points.'
+    },
+    {
+        setup: 'Your evaluation counts tool calls the model makes wrongly and tool calls it should have made but did not.',
+        question: 'Which error was more common across ten 2026 models?',
+        a: 'Wrong calls, as precision lagged recall',
+        b: 'Both errors were equally common',
+        c: 'Missed calls, as recall lagged precision',
+        e: 'Neither, since accuracy was near perfect',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Missed Calls'],
+        explanation: 'A 2026 benchmark of ten models including GPT-5 Mini and Grok 4.1 Fast found recall lower than precision, about 72 against 88 percent overall, so models missed calls more often than they made wrong ones. Count the calls that never happened.'
+    },
+    {
+        setup: 'You run a 7B model locally and turn on constrained decoding with a standard library to enforce JSON.',
+        question: 'What latency did a 2026 study measure for this setup?',
+        a: 'About the same as unconstrained output',
+        b: 'Half the latency, since fewer tokens are tried',
+        c: '3.6 to 8.2 times the unconstrained latency',
+        e: 'Ten times faster than a hosted API',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Decoding Overhead'],
+        explanation: 'One 2026 study on 7B to 9B local models measured 3.6 to 8.2 times the latency of unconstrained generation under constrained decoding, and it also degraded task performance in several settings. Optimized grammar engines report overhead near zero, so the engine decides the cost.'
+    },
+    {
+        setup: 'Claude Haiku loses many points when you require a strict output structure on hard math.',
+        question: 'What caused most of that loss in a 2026 study?',
+        a: 'Wrong keys in the output schema',
+        b: 'Slower decoding of the JSON',
+        c: 'Truncation before the answer finished',
+        e: 'Refusals to follow the schema',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Model Capacity'],
+        explanation: 'A 2026 study found the cost of structured output depends on model capacity: Claude Haiku lost 36.2 points, mostly to truncation, GPT-4o-mini lost 28 points, and Opus 4.7 still lost 5.3 points on competition math. Models near their limits run out of room.'
+    },
+    {
+        setup: 'A schema field description says score 1 to 10, while your prompt says 1 to 5.',
+        question: 'What did a 2026 study find conflicts like this do?',
+        a: 'The prompt always wins over the schema',
+        b: 'The model averages the two instructions',
+        c: 'The accuracy falls by up to 45 points',
+        e: 'The API rejects the request',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Schema Descriptions'],
+        explanation: 'A 2026 study of ten configurations including GPT-4.1, GPT-5.4 and GPT-5.5 found that schema field descriptions act as a second instruction channel. When they conflicted with the prompt, accuracy fell by 5 to 45 points, Claude Haiku 4.5 from 52.5 to 7 percent.'
+    },
+    {
+        setup: 'You add query-aware prompt compression to cut tokens, and your provider also offers prefix caching.',
+        question: 'What did a 2026 cost study find the combination did?',
+        a: 'Doubled savings by stacking the two',
+        b: 'Saved exactly as much as caching alone',
+        c: 'Cost 40 percent more than doing nothing',
+        e: 'Saved money only on short prompts',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Compression and Caching'],
+        explanation: 'Query-aware compression changes the prompt prefix on every call, so it defeats prefix caching. On a public agent benchmark with the Claude Sonnet 4.6 API in 2026, it cost 40.1 percent more than no optimization at all.'
+    },
+    {
+        setup: 'A teammate says a semantic cache is safe because two similar questions deserve the same answer.',
+        question: 'What did 2025 cache studies find breaks this in conversations?',
+        a: 'Nothing, since similar wording means the same',
+        b: 'Only spelling mistakes in the question',
+        c: 'Earlier turns that change what a question means',
+        e: 'Only questions longer than one sentence',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Multi-Turn Caching'],
+        explanation: 'Three 2025 studies of embedding caches found static thresholds give no correctness guarantee, and that the same words can need different answers once earlier turns in a conversation change their meaning. Context-aware caches encode the conversation, not only the last message.'
+    },
+    {
+        setup: 'A customer-service bot answers the same few dozen questions all day through a GPT model.',
+        question: 'How many API calls did a semantic cache save here?',
+        a: 'Under 5 percent of the calls',
+        b: 'All of them, with no wrong hits',
+        c: 'Up to about 69 percent, nearly all correct',
+        e: 'None, since every chat is unique',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'In 2023 and 2024 deployments in front of GPT models, a semantic cache cut API calls by up to 68.8 percent on repetitive customer-service queries, with more than 97 percent of hits correct. The savings depend on how repetitive the traffic is.'
+    },
+    {
+        setup: 'You cluster incoming queries, send each cluster to its cheapest adequate model, and escalate low-quality answers.',
+        question: 'How much of the strongest model\'s accuracy did this keep?',
+        a: 'About half of its accuracy',
+        b: 'About three quarters of its accuracy',
+        c: '97 to 99 percent of its accuracy',
+        e: 'More than the strongest model alone',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Cascades'],
+        explanation: 'A 2026 cluster-then-escalate cascade kept 97 to 99 percent of the strongest model\'s accuracy while cutting time per output token. It needed only task-correctness labels and adapted when the model pool changed.'
+    },
+    {
+        setup: 'You plan to upgrade to the next larger model in the same open family to raise accuracy on your task.',
+        question: 'What did a 26-model study find about such steps?',
+        a: 'Every larger model scored strictly higher',
+        b: 'Larger models were always worse on tasks',
+        c: 'Some steps up gave no gain or did worse',
+        e: 'Size had no relation to scores at all',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2025 study of 26 open models on knowledge-graph engineering tasks found that size scaling held in general, but some steps to the next larger model in a family gave no gain or did worse. Test the size step on your task rather than assuming it.'
+    },
+    {
+        setup: 'Your cascade escalates to the large model whenever the small model\'s raw confidence falls below a threshold.',
+        question: 'What did routing research identify as the weak point?',
+        a: 'The price of the large model',
+        b: 'The number of models in the cascade',
+        c: 'The quality estimate deciding escalation',
+        e: 'The network latency between the models',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Escalation'],
+        explanation: 'A 2024 analysis identified the quality estimate that decides when to escalate as the critical factor in routing and cascading, and raw model confidence is miscalibrated for it. Two 2026 studies replaced raw confidence with calibrated scores on open models.'
+    },
+    {
+        setup: 'A large model answers in 50 tokens, while a small model needs 600 tokens to reach the same answer.',
+        question: 'Which finished sooner end to end in a 2026 study?',
+        a: 'The small one, since small models are fast',
+        b: 'Both took the same time',
+        c: 'The large one, by writing fewer tokens',
+        e: 'Neither, since both hit the time limit',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Model Size and Latency'],
+        explanation: 'A 2026 study of vision-language models found that a large model answering in few tokens could finish sooner than a small model answering at length, with comparable accuracy. Output length can matter more than model size for latency.'
+    },
+    {
+        setup: 'Your product must answer within a strict output-token budget to meet a latency target.',
+        question: 'What did a 30-model study find under such budgets?',
+        a: 'The best unconstrained model always stayed best',
+        b: 'The largest model always won',
+        c: 'The best model size and prompt changed',
+        e: 'Every model scored the same',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Length Budgets'],
+        explanation: 'A 2025 study of about 30 LLMs on reasoning datasets found that under strict output-length budgets the best choice of model size and prompt style differed from the unconstrained choice. Choose the model under the budget you will actually ship.'
+    },
+    {
+        setup: 'Users on unstable mobile networks report that streamed answers freeze and then jump ahead.',
+        question: 'What did a 2024 chat app measurement find causes this?',
+        a: 'The model pausing to think mid-answer',
+        b: 'The browser rendering each token slowly',
+        c: 'A lost packet blocking later tokens',
+        e: 'The server sending tokens out of order',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Streaming Stalls'],
+        explanation: 'A 2024 measurement of ChatGPT, Claude and Bard found that streamed responses stall under unstable networks because one lost packet blocks the rendering of later tokens that already arrived. Putting unacknowledged tokens into each new packet removed most stalls in simulation.'
+    },
+    {
+        setup: 'Your team is stuck on an LLM API integration issue and plans to search Stack Overflow.',
+        question: 'What share of LLM questions there went unresolved in 2024?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 79 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Developer Support'],
+        explanation: 'A 2024 study found that 79.03 percent of LLM questions on Stack Overflow had no accepted resolution, far more than in established fields, and a second study of 29,057 OpenAI forum questions also rated LLM API questions as hard. Budget time for problems nobody has solved yet.'
+    },
+    {
+        setup: 'You audit self-admitted technical debt comments in Python projects that call LLMs.',
+        question: 'Which integration carried the largest share in a 2025 study?',
+        a: 'LangChain pipelines',
+        b: 'Local Hugging Face models',
+        c: 'OpenAI API integrations',
+        e: 'Vector database clients',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Technical Debt'],
+        explanation: 'A 2025 study of 93,142 Python files found OpenAI integrations accounted for 54.49 percent of LLM-specific self-admitted technical debt, with prompt configuration the leading source, and LangChain use for 12.35 percent.'
+    },
+    {
+        setup: 'You review bug reports for AI coding CLIs such as Claude Code, Codex CLI and Gemini CLI.',
+        question: 'What share stemmed from API, integration or configuration errors?',
+        a: 'About 5 percent',
+        b: 'About 15 percent',
+        c: 'About 37 percent',
+        e: 'About 80 percent',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Integration Bugs'],
+        explanation: 'A 2026 study of 3.8K public GitHub issues found that 37.3 percent of bugs in Claude Code, Codex CLI and Gemini CLI came from API, integration or configuration errors, and API errors were the most common symptom at 18.3 percent.'
+    },
 ];
 exports.default = llmApisMidQuestions;

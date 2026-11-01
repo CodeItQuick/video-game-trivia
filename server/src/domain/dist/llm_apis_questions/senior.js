@@ -329,5 +329,203 @@ const llmApisSeniorQuestions = [
         tags: ['Failures & Maintenance', 'Self-Hosting'],
         explanation: 'A 2026 study of 705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems found that self-hosting moved the reliability bottleneck from the model to the deployment stack. Crashes signaled infrastructure friction, and wrong output often pointed to tokenizer defects.'
     },
+    {
+        setup: 'Each tool call in your task needs the result of the call before it.',
+        question: 'How did the best of 14 models score here?',
+        a: 'About 95 percent, near solved',
+        b: 'About 75 percent',
+        c: 'About 49 percent',
+        e: 'Under 5 percent',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Multi-Hop Calls'],
+        explanation: 'A 2025 benchmark of 995 multi-hop queries across five model families found the best of 14 models, GPT-4o, reached 49.04 percent. Tool use where each call depends on the previous result was far from solved for that generation.'
+    },
+    {
+        setup: 'You give a model tools for tasks that need none, as a control, and watch what it does.',
+        question: 'What did a 19-model diagnostic find some Llama-3.1 models do?',
+        a: 'Answer directly and ignore the tools',
+        b: 'Refuse every control task',
+        c: 'Call tools the task did not need',
+        e: 'Ask the user which tool to use',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Unneeded Calls'],
+        explanation: 'A 2026 diagnostic benchmark found Llama-3.1 models called tools on control tasks that needed none, and at the same scale Llama-3.1-70B and Qwen2.5-72B differed by 89 points on control-task accuracy. Aggregate scores hide how a model fails.'
+    },
+    {
+        setup: 'You add free-form chain-of-thought prompting to improve your model\'s function calls.',
+        question: 'What did a 2025 study find works better?',
+        a: 'More free-form reasoning on every call',
+        b: 'No reasoning at all before the call',
+        c: 'Structured reasoning templates for the call',
+        e: 'A higher temperature during reasoning',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Reasoning Before Calls'],
+        explanation: 'A 2025 study across several open and closed model series found free-form chain of thought insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative.'
+    },
+    {
+        setup: 'Structured output raised one model\'s accuracy on your radiology task, so you plan to use it for all models.',
+        question: 'What did a 2026 radiology study warn against?',
+        a: 'Assuming a gain on one model ever happens',
+        b: 'Using structure on any medical task',
+        c: 'Assuming the effect carries to other models',
+        e: 'Testing structure on more than one model',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Model Choice'],
+        explanation: 'On 100 radiology cases in 2026, structured output raised Gemini 2.5 Pro from 53 to 66 percent fully correct and cut GPT-5-Thinking from 76 to 53 percent, and a factorial study saw o3-mini improve while the GPT-4o family degraded. Test each model you ship.'
+    },
+    {
+        setup: 'Coarse metrics show your structured output helping in some scenarios and hurting in others on GPT-4o.',
+        question: 'What did a causal analysis of 48 scenarios find instead?',
+        a: 'A strong harmful effect in every scenario',
+        b: 'A strong helpful effect in most scenarios',
+        c: 'A null causal effect in 43 of 48',
+        e: 'An effect only on the smallest tasks',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Causal Measurement'],
+        explanation: 'A 2025 causal-inference study on GPT-4o found no causal effect of structured output in 43 of 48 scenarios where coarse metrics had reported positive, negative or neutral effects. OpenAI o3 was more resilient to output format than GPT-4o and GPT-4.1.'
+    },
+    {
+        setup: 'Your extraction schema grows deeply nested, and you check the output for wrong values.',
+        question: 'Which failure did a 2026 study find appears first?',
+        a: 'Wrong values in the right fields',
+        b: 'Invalid JSON that fails to parse',
+        c: 'Right values put in the wrong fields',
+        e: 'Missing fields at the top level',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Nested Output'],
+        explanation: 'Across six 2026 models from 7B to frontier, models put correct values in the wrong place before they got values wrong as nesting grew: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity and Qwen2.5-7B 74 percent. Check placement, not only values.'
+    },
+    {
+        setup: 'Your semantic cache uses one fixed similarity threshold for code questions and chat alike.',
+        question: 'What did a 2025 workload analysis find this causes?',
+        a: 'Equal precision across all the query types',
+        b: 'Only missed hits and never any false ones',
+        c: 'False hits in dense regions, misses in sparse',
+        e: 'Errors only in multilingual chat traffic',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Similarity Thresholds'],
+        explanation: 'A 2025 analysis found code queries cluster densely in embedding space and conversational queries sparsely, so one fixed threshold gave false hits in dense regions and missed valid paraphrases in sparse ones. It proposed thresholds, TTLs and quotas set per category.'
+    },
+    {
+        setup: 'Your RAG knowledge base changes, and you must decide which semantic cache entries to drop.',
+        question: 'What did selective invalidation achieve in a 2026 study?',
+        a: 'It emptied the cache after every update',
+        b: 'It kept stale hits at the same rate',
+        c: 'It cut stale hits by over 92 percent',
+        e: 'It made the cache too slow to use',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Invalidation'],
+        explanation: 'A 2026 study monitored document-level changes in a RAG knowledge base and invalidated only cache entries similar to the changed content, which cut the stale hit rate by over 92 percent against standard semantic caching while keeping competitive hit rates.'
+    },
+    {
+        setup: 'A teammate proposes semantic caching for prompts that share a template but differ in one critical value.',
+        question: 'What risk did a 2025 study name with that approach?',
+        a: 'Too few hits to justify the cache',
+        b: 'Higher latency on every cache hit',
+        c: 'Wrong answers that ignore the changed value',
+        e: 'Cached answers expiring too quickly',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Structural Reuse'],
+        explanation: 'A 2025 study found that semantic caching may produce incorrect responses by ignoring critical differences between structurally similar prompts, while exact matching misses them. Its variation-aware cache raised hit rate about 20 percent with minimal incorrect hits.'
+    },
+    {
+        setup: 'You see that your reasoning model\'s longest chains are often its wrong answers, at equal difficulty.',
+        question: 'What did 2025 and 2026 studies find about chain length?',
+        a: 'Longer chains were reliably more accurate',
+        b: 'Chain length had no link to accuracy',
+        c: 'Accuracy generally fell as chains grew',
+        e: 'Only the shortest chains were ever wrong',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Reasoning Length'],
+        explanation: 'Studies of o1-mini and o3-mini on Omni-MATH in 2025 and a 2026 budget sweep found accuracy generally declined as reasoning chains grew, even with difficulty controlled, and newer generations declined less. This is a correlation, not proof that cutting a chain helps.'
+    },
+    {
+        setup: 'You plan to move most of your office-task traffic from GPT-4o to a small open model.',
+        question: 'Which tasks did a 2025 study find hardest?',
+        a: 'Short text summaries',
+        b: 'Schedule generation',
+        c: 'Conceptual tasks',
+        e: 'Email drafts',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Right-Sizing'],
+        explanation: 'A 2025 study of eleven models on ten occupational tasks found smaller models such as Gemma-3 and Phi-4 strong on most tasks, while conceptual tasks challenged most models and aggregation and transformation tasks went best. Route by task type, not by habit.'
+    },
+    {
+        setup: 'You plan to put as many samples as possible into each batched prompt to save cost.',
+        question: 'What did a 2023 study find limits batching gains?',
+        a: 'Nothing, since savings grow without limit',
+        b: 'Only the provider\'s rate limit',
+        c: 'The batch size and the task complexity',
+        e: 'Only the length of each sample',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Batch Prompting'],
+        explanation: 'A 2023 study of batch prompting on Codex, GPT-3.5 and GPT-4 cut token and time cost by up to five times, and found that the number of samples in each batch and the complexity of the task both affect accuracy. Tune the batch size per task.'
+    },
+    {
+        setup: 'You want to put short requests first, using each request\'s prompt features to guess its output length.',
+        question: 'What did a public serving trace find about such guesses?',
+        a: 'They were accurate within a few tokens',
+        b: 'They worked well for every model size',
+        c: 'They predicted output length poorly',
+        e: 'They mattered only on short prompts',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Length Prediction'],
+        explanation: 'A 2025 to 2026 trace of 337,000 requests to Apertus models found that observable input features were weak predictors of output length, which makes size-aware scheduling at arrival hard. Other work treats length as a distribution rather than a point estimate.'
+    },
+    {
+        setup: 'Your team plans to stream tokens even faster, since faster streaming should always feel better.',
+        question: 'What did a 2026 pacing study find for programming tasks?',
+        a: 'Faster streaming always cut frustration',
+        b: 'Pacing made no measurable difference',
+        c: 'Reader-paced delivery cut frustration',
+        e: 'Users preferred waiting for the full text',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Token Pacing'],
+        explanation: 'A controlled 2026 study with 24 participants on programming tasks found that delivering text in structured units paced to the reader reduced frustration against standard streaming. Unpredictable bursts disrupt reading.'
+    },
+    {
+        setup: 'Your reasoning model writes 10,000-token chains before answering, and users wait a long time.',
+        question: 'How does latency grow as such chains get longer?',
+        a: 'It stays flat after the first token',
+        b: 'It grows only with the prompt length',
+        c: 'It grows linearly with chain length',
+        e: 'It shrinks as the model warms up',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Reasoning Latency'],
+        explanation: 'Decoding writes one token at a time, so latency grows linearly with the length of the reasoning chain, as a 2025 compression study on Qwen2.5-14B noted for chains over 10,000 tokens. Compressing the chain by 40 percent cost under 0.4 percent accuracy on GSM8K there.'
+    },
+    {
+        setup: 'A third-party gateway resells access to a named model at a discount, and every call returns HTTP 200.',
+        question: 'What did a ten-gateway study find behind such codes?',
+        a: 'Exactly the model and price announced',
+        b: 'Errors that always surfaced as HTTP 500',
+        c: 'Silent model swaps and truncated output',
+        e: 'Failures only on streaming requests',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'API Gateways'],
+        explanation: 'A 2026 measurement of ten commercial gateways found silent model substitution, truncated output and deviations from announced pricing, and a failure catalog found the most severe gateway failures return HTTP 200. Verify the model you receive.'
+    },
+    {
+        setup: 'Your clients share a quota and retry with plain backoff. You consider an adaptive client-side retry scheduler.',
+        question: 'How far did adaptive scheduling cut HTTP 429 errors?',
+        a: 'By about 5 percent',
+        b: 'Not at all, since quotas are fixed',
+        c: 'By up to about 97 percent',
+        e: 'By half, at triple the latency',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Retry Strategy'],
+        explanation: 'A 2025 emulation with real-world traces and up to 100 clients found adaptive client-side retry scheduling, which infers congestion from minimal feedback, cut HTTP 429 errors by up to 97.3 percent against exponential backoff, with a modest rise in completion time.'
+    },
+    {
+        setup: 'Two providers retire models: one gives a year of notice, the other about two months.',
+        question: 'How did notice length relate to late migration?',
+        a: 'It made no difference to late migration',
+        b: 'Longer notice led to more late migration',
+        c: 'Longer notice sharply cut late migration',
+        e: 'Only popular repositories migrated in time',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Deprecation Notice'],
+        explanation: 'A 2024 to 2026 study of migrations off retired models found 89 percent committed after shutdown under Anthropic\'s 60 to 114 days of notice against 13 percent under OpenAI\'s one-year notice. Repository popularity and a provider-abstraction layer did not change the share.'
+    },
 ];
 exports.default = llmApisSeniorQuestions;
