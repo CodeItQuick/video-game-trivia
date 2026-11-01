@@ -17954,7 +17954,20 @@ passing.
 ---
 
 ### QUIZ-386 · Take the Building on LLM APIs ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Three queries, 21 new sources, **24 new
+keyable rows** (`-50` to `-73`, one `strong`). Maturity reads L3 and
+`validate-ledger.mjs` passes. Every keyable row already carried its model
+generation and regime in the Boundary column, so the queries went at the
+lines whose boundary decides an answer. `-24` stays `contested` with the
+reason logged: recent closed-weight models show little or no format tax
+(`-58`), while small and open models pay one (`-16`, `-19`, `-51`). `-60` and
+`-61` bound `-30`: six commercial routers did no better than a random pick
+between two good models. Keyable claims go from 42 to 66. Lines: Tool Calling
+& Selection 12, Structured Output & Schemas 19, Caching & Reuse 5, Cost &
+Model Selection 12, Latency & Streaming 10, Failures & Maintenance 8.
+**Measured rate: 8 keyable claims a query.**
 **Discovered by:** planning E30 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.

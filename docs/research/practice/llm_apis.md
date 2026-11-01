@@ -2,9 +2,9 @@
 
 - **Area:** `llm_apis`
 - **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-10-31
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-315, for the `llm-apis` branch of
 the AI-Assisted Developer track (E24). The ticket asked for the ledger at L2 in
@@ -88,6 +88,30 @@ moves, and a claim with no generation is unusable.
 | llm_apis-47 | LLM questions go unresolved far more often than questions in established fields: 79.03 percent of LLM questions on Stack Overflow had no accepted resolution | moderate | Stack Overflow and the OpenAI forum in 2024. A second study of 29,057 forum questions also rated LLM API questions as hard | [61][62] | `staff.ts#7:key` |
 | llm_apis-48 | OpenAI integrations account for 54.49 percent of LLM-specific self-admitted technical debt in 93,142 Python files, with prompt configuration the leading source | moderate | One 2025 repository study. LangChain use accounted for 12.35 percent | [63] | `staff.ts#8:key` |
 | llm_apis-49 | 37.3 percent of 3.8K reported bugs in Claude Code, Codex CLI and Gemini CLI stem from API, integration or configuration errors | moderate | One 2026 study of public GitHub issues. API errors were the most common symptom at 18.3 percent | [64] | `staff.ts#9:key` |
+| llm_apis-50 | Constrained decoding helped base models and degraded instruction-tuned models on generation tasks, while classification tasks stayed stable | moderate | 11 models across several benchmarks in 2025. Constrained models gained more from added few-shot examples than unconstrained ones | [66] | — |
+| llm_apis-51 | Constrained decoding takes schema validity to 100 percent on small models but does not reliably raise semantic accuracy, and it can lower it for smaller models and complex grammars | strong | Three 2026 studies on 0.5B to 8B open models, including Qwen2.5, SmolLM2 and 11 on-device models. Frontier API models were not measured this way | [19][67][68] | — |
+| llm_apis-52 | Constrained decoding rescues type-coercion failures but not instruction-semantic failures such as a wrong multi-step function call | moderate | Five 0.6B to 4B models from three families, 14 tasks, Outlines and XGrammar, in 2026 | [67] | — |
+| llm_apis-53 | A correct answer can be unusable: with no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence | moderate | One 2026 study on GSM8K and MATH. An optimized system prompt reached 84 to 87 percent output accuracy | [69] | — |
+| llm_apis-54 | Constrained decoding added 3.6 to 8.2 times the latency of unconstrained generation on 7B to 9B models | moderate | One 2026 study with local serving. Provider-hosted structured output was not timed | [69] | — |
+| llm_apis-55 | JSON is not always the most efficient output format: CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance | moderate | One 2026 study on local open models and commercial lightweight models, measuring correctness, latency and tokens | [70] | — |
+| llm_apis-56 | Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others | moderate | Seven models on GSM8K and Math500 in 2026, stronger on GSM8K. Agrees with `-21` on field descriptions | [71][21] | — |
+| llm_apis-57 | Format-following success varies widely by output shape: lists and composite objects failed most, with success from 0 to 100 percent across tasks | moderate | Gemini 1.5 Pro and a 4-bit Llama 3 8B in 2024, 82.55 percent on average over 24 experiments | [72] | — |
+| llm_apis-58 | Most recent closed-weight API models show little or no format tax, and in open-weight models most of the loss comes from the format instruction in the prompt rather than from the decoder | moderate | Six open-weight and four API models in 2026. Decoupling reasoning from formatting recovered most of the loss | [22] | — |
+| llm_apis-59 | Plain JSON generation was more accurate than constrained-decoding JSON, which used the fewest tokens | moderate | One 2026 benchmark on several open models, with significant degradation for some models under constraint | [73] | — |
+| llm_apis-60 | Six commercial LLM routers across 14 settings did no better than a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse | moderate | One 2026 study on a benchmark of eight task categories. The authors trace the gap to routers that ignore difficulty and prefer short queries | [74] | — |
+| llm_apis-61 | As the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices | moderate | One 2026 study on RouterBench, unimodal and multimodal. A ranking-based router cut cost about 17 percent at GPT-4-level quality | [75] | — |
+| llm_apis-62 | Sampling several answers from a small model and keeping the best one lets a router cut cost by up to 60 percent with under a 1 percent quality drop | moderate | One 2025 study on real-world datasets, small open models against a large one | [76] | — |
+| llm_apis-63 | Routing on the reasoning strategy as well as the model matched or beat the best single model while cutting tokens and API cost by up to 60 percent | moderate | One 2025 study on reasoning benchmarks, published at the Web Conference 2026 | [77] | — |
+| llm_apis-64 | A model's own notion of difficulty differs from human difficulty, and routers that read the model's internal activations beat routers that read surface features such as query length | moderate | Two 2026 studies with open-weight encoders, one predicting closed-model success. Cost cut up to 70 percent on MATH and 74 percent in the other | [78][79] | — |
+| llm_apis-65 | Whether a query can go safely to a cheaper model depends jointly on the model pair and the task | moderate | One 2026 study routing between Mixtral-8x7B and GPT-4 at a 24.5 times cost gap, plus all ten Router-Bench models | [80] | — |
+| llm_apis-66 | In a production customer-service workload, over 70 percent of queries were routine and within reach of smaller models, and routing cut p99 latency from 1,847 to 387 ms | moderate | One 8-week 2026 enterprise pilot, about 5,000 queries a day | [40] | — |
+| llm_apis-67 | A cluster-then-escalate cascade kept 97 to 99 percent of the strongest model's accuracy while cutting time per output token | moderate | One 2026 study. The cascade needs only correctness labels and adapts when the model pool changes | [81] | — |
+| llm_apis-68 | Time to first token on a public serving system was often driven by queuing rather than prompt processing, and 8B and 70B models showed nearly the same user-perceived latency | moderate | A five-month trace of 337,000 requests to Apertus models, 2025 to 2026. One open model family on one public deployment | [82] | — |
+| llm_apis-69 | The observable features of a request predict its output length poorly, so scheduling by expected size at arrival is hard | moderate | The same 2025 to 2026 Apertus trace | [82] | — |
+| llm_apis-70 | Standard serving metrics can improve while the user experience gets worse: delaying some tokens can raise SLO attainment, and abandoning requests can raise system throughput figures | moderate | One 2024 analysis across several open LLM serving systems and workloads | [83] | — |
+| llm_apis-71 | Pacing streamed text to the reader's rhythm reduced frustration against standard streaming on programming tasks | moderate | One controlled 2026 study with 24 participants, after a 12-person pilot | [84] | — |
+| llm_apis-72 | For a reasoning model, the reasoning that runs before the answer is the main delay before the user sees usable content | moderate | One 2026 study of chain-of-thought streaming under varied network bandwidth | [85] | — |
+| llm_apis-73 | In a pipeline of several models, streaming each stage's partial output into the next cut time to first token by up to 93 percent with quality kept | moderate | One 2025 study on Mixture-of-Agents style inference | [86] | — |
 
 ## Research log
 
@@ -95,6 +119,7 @@ moves, and a claim with no generation is unusable.
 |---|---|---|---|---|
 | 1 | 2026-10-31 | L1 | 6 | Landscape over tool calls, structured output, cost, caching, nondeterminism and streaming |
 | 2 | 2026-10-31 | L2 | 6 | 49 claims graded: 7 strong, 35 moderate, 6 folklore, 1 contested |
+| 3 | 2026-11-01 | L3 | 3 | Boundary pass aimed at structured output, routing and latency: 24 keyable claims, `-50` to `-73`. `-24` stays contested |
 
 ### Queries already run
 
@@ -112,12 +137,26 @@ Verbatim, so a later pass can target what these did not reach.
 - `number of tools in context degrades LLM tool selection accuracy tool retrieval`
 - `LLM API rate limits errors retries reliability production failures measurement`
 - `practitioner assumptions about LLM applications not supported by evidence misconceptions developers`
+- `structured output JSON mode constrained decoding accuracy moderating factors model size task type`
+- `LLM routing cascade cost savings when routing fails distribution shift query difficulty`
+- `LLM streaming time to first token end-to-end latency user satisfaction factors`
 
 The nondeterminism and drift queries returned material that `llm_fundamentals`
 already grades, so no row here rests on them. The last query returned papers
 on LLMs as research participants and yielded nothing for this area.
 
 ## Open gaps
+
+**Pass 3 (QUIZ-386) took the ledger to L3.** Every `strong` and `moderate` row
+already named its model generation and its regime, so the three boundary
+queries went at the three lines whose boundaries decide an answer: structured
+output, routing and latency. `-24` stays `contested` with its reason: `-58`
+finds little or no format tax on recent closed-weight models, while `-16`,
+`-19` and `-51` find a real cost on small and open models, so model capacity
+decides the answer. `-60` and `-61` bound `-30`: routing saves money in
+studies, and commercial routers measured in 2026 did no better than a random
+pick between two good models. Caching & Reuse, Failures & Maintenance and
+Tool Calling & Selection gained nothing in this pass.
 
 **Six folklore rows landed, and each one came from a source that names the
 belief before it measures against it.** `-13`, `-20`, `-26`, `-33`, `-40` and
@@ -212,3 +251,24 @@ facts, not findings.
 63. [PromptDebt: A Comprehensive Study of Technical Debt Across LLM Projects](https://consensus.app/papers/details/a07373a327b856719e01cfc792a08165/?utm_source=claude_desktop) (Ahmed Aljohani et al., 2025, 8 citations, EASE 2025, DOI: 10.1145/3756681.3756976)
 64. [Engineering Pitfalls in AI Coding Tools: An Empirical Study of Bugs in Claude Code, Codex, and Gemini CLI](https://consensus.app/papers/details/0020add312c5549c935ef34b758b66a9/?utm_source=claude_desktop) (Ruixin Zhang et al., 2026, 9 citations, FSE 2026, DOI: 10.1145/3803437.3805213)
 65. [Large Language Models as a Stress Test for Enterprise API Gateways](https://consensus.app/papers/details/27bda4bd5882568f9dfbbea761f3f5e1/?utm_source=claude_desktop) (Zi-Xin Wang, 2026, 0 citations, ICDCSW 2026, DOI: 10.1109/icdcsw72724.2026.00028)
+66. [The Hidden Cost of Structure: How Constrained Decoding Affects Language Model Performance](https://consensus.app/papers/details/35a57311c4e65b379c95c6f320e1b862/?utm_source=claude_desktop) (Maximilian Schall et al., 2025, 15 citations, DOI: 10.26615/978-954-452-098-4-124)
+67. [Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap](https://consensus.app/papers/details/bc93cf25ad62511abd46c208f4032e88/?utm_source=claude_desktop) (Akash Chavan, 2026, 1 citations, DOI: 10.48550/arxiv.2609.23742)
+68. [StructureBench: A Unified Benchmark Suite for Multi-Scenario Structured Generation Tasks with On-Device Models](https://consensus.app/papers/details/9bcc0308f2cf5b5290786eb6b6c65cfa/?utm_source=claude_desktop) (Xiao-Kun Xiong et al., 2026, 0 citations, IJCAI 2026, DOI: 10.24963/ijcai.2026/267)
+69. [When Correct Isn't Usable: Improving Structured Output Reliability in Small Language Models](https://consensus.app/papers/details/c681b96f67fe5162ae4119ac060f025a/?utm_source=claude_desktop) (C. Galeone et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2605.02363)
+70. [Research on Structured Output of Large Language Models Based on Dual-Dimensional Testing](https://consensus.app/papers/details/53a4c56247b45c69bae682b35d66b5d9/?utm_source=claude_desktop) (Chao Zhang, 2026, 0 citations, Applied and Computational Engineering, DOI: 10.54254/2755-2721/2026.gl37071)
+71. [Schema Key Wording as an Instruction Channel in Structured Generation under Constrained Decoding](https://consensus.app/papers/details/b2abf9fd18275f3ab25b5ee9de214f65/?utm_source=claude_desktop) (Yi-Fan Le, 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2604.14862)
+72. [StructuredRAG: JSON Response Formatting with Large Language Models](https://consensus.app/papers/details/249b875153365e7581af57cf9cac82a3/?utm_source=claude_desktop) (C. Shorten et al., 2024, 48 citations, ArXiv, DOI: 10.48550/arxiv.2408.11061)
+73. [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://consensus.app/papers/details/b6fd8cd92abc5701baed61ebbbfd1e96/?utm_source=claude_desktop) (I. Matveev, 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2603.03306)
+74. [Dynamic LLM Routers are Often Misguided](https://consensus.app/papers/details/cc8e4e1ff5695a20924f856deeaf60f1/?utm_source=claude_desktop) (Sam Wang et al., 2026, 1 citations, DOI: 10.48550/arxiv.2610.02762)
+75. [When Routing Collapses: On the Degenerate Convergence of LLM Routers](https://consensus.app/papers/details/da6fa589e0af5c5790074b8ecf2b53a8/?utm_source=claude_desktop) (Guannan Lai et al., 2026, 13 citations, ArXiv, DOI: 10.48550/arxiv.2602.03478)
+76. [BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute](https://consensus.app/papers/details/73d082688c81538f99d1268283b4d715/?utm_source=claude_desktop) (Dujian Ding et al., 2025, 85 citations, ArXiv, DOI: 10.48550/arxiv.2506.22716)
+77. [Adaptive Model and Strategy Routing for Cost-Efficient LLM Services](https://consensus.app/papers/details/23c8cfd6347757c39a5156aa9d8e81d6/?utm_source=claude_desktop) (Zhi-Hong Pan et al., 2025, 23 citations, Proceedings of the ACM Web Conference 2026, DOI: 10.1145/3774904.3792556)
+78. [LLMs Encode Their Failures: Predicting Success from Pre-Generation Activations](https://consensus.app/papers/details/373e7f7191ab504cab5962ba051fa9ca/?utm_source=claude_desktop) (William Lugoloobi et al., 2026, 18 citations, ArXiv, DOI: 10.48550/arxiv.2602.09924)
+79. [LLM Router: Rethinking Routing with Prefill Activations](https://consensus.app/papers/details/f61a71b8813e54aea5372cf046c91da5/?utm_source=claude_desktop) (Tanay Varshney et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2603.20895)
+80. [Conformal LLM Routing with Distribution-Free Safety Guarantees](https://consensus.app/papers/details/11b88673388f539db2c5f762f9a00a66/?utm_source=claude_desktop) (I. Uddin et al., 2026, 7 citations, DOI: 10.18653/v1/2026.acl-srw.70)
+81. [Cluster, Route, Escalate: Cascaded Framework for Cost-Aware LLM Serving](https://consensus.app/papers/details/dec219bf885a531ebee7102d709683c8/?utm_source=claude_desktop) (Yasmin Moslem et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.27457)
+82. [Where the Time Goes: Analysis of a Public LLM Serving System](https://consensus.app/papers/details/ecd8977d4aa25c07bf72532a4f0df1ac/?utm_source=claude_desktop) (Ehsan Yousefzadeh-Asl-Miandoab et al., 2026, 0 citations, EuroMLSys 2026, DOI: 10.1145/3805621.3807650)
+83. [Revisiting Service Level Objectives and System Level Metrics in Large Language Model Serving](https://consensus.app/papers/details/836adbd7216a5301b45e50941027ed43/?utm_source=claude_desktop) (Zhi-Bin Wang et al., 2024, 13 citations, DOI: 10.48550/arxiv.2410.14257)
+84. [Just-in-Time Tokens: Adaptive Token Pacing for Cognitive-Friendly LLM Streaming](https://consensus.app/papers/details/a5aae834ac455221a1c384b6309d5053/?utm_source=claude_desktop) (Hailiang Zhu et al., 2026, 0 citations, CHI EA 2026, DOI: 10.1145/3772363.3798936)
+85. [DRLLMS: Network-Adaptive Reasoning Control for Interactive LLM Streaming](https://consensus.app/papers/details/3368074200395859b005c8ebe001303a/?utm_source=claude_desktop) (Tao Lyu et al., 2026, 0 citations, NOSSDAV 2026, DOI: 10.1145/3798065.3798072)
+86. [Staircase Streaming for Low-Latency Multi-Agent Inference](https://consensus.app/papers/details/e2a85cf1225f554ab30f9d9f4f57fa3c/?utm_source=claude_desktop) (Junlin Wang et al., 2025, 4 citations, ArXiv, DOI: 10.48550/arxiv.2510.05059)
