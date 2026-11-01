@@ -17816,7 +17816,22 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-376 · Take the remaining Evaluating LLM Output categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 6, re-sliced by QUIZ-375 from three queries to
+seven. 34 new sources, **18 keyable claims** (`-111` to `-128`: 2 `strong`, 16
+`moderate`) and one folklore row, `-129`, on LLM annotators as a replacement for
+human labels. Repeatability went from 13 to 16 (pass@k and test aggregation),
+Contamination from 12 to 18 (indirect leakage, detector failure, soft
+contamination), Benchmark Validity to 17 (reporting gaps) and Eval Sets to 19
+(error analysis, locked test sets, annotator disagreement). `-26`, `-27` and
+`-50` gained a source. **Keyable 108, 106 of them inside the lines, and every
+line at 16 or more by hand count**: Judge Bias 17, Judge Validation 19,
+Repeatability 16, Contamination 18, Benchmark Validity 17, Eval Sets 19.
+`claim-budget.mjs` still reports per referenced claim, so QUIZ-377 is what makes
+it read the ledger, as QUIZ-288 recorded for security. Rate 2.6 keyable claims a
+query, because the late queries aimed at the lines with the fewest claims.
+Folklore 17.
 **Depends on:** QUIZ-375
 **Discovered by:** planning E29 on 2026-11-01.
 
