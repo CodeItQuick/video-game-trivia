@@ -18193,7 +18193,21 @@ passed alone and on the next full run. It is not touched here.
 ---
 
 ### QUIZ-399 · Take the Reviewing AI-Generated Code ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Three queries, 22 new sources, **14 new
+keyable rows** (`-48` to `-61`, all `moderate`). Maturity reads L3 and
+`validate-ledger.mjs` passes. Every keyable row already named its model
+generation, so the queries went at the open boundaries: `-15` gains a field
+study and still has no agent-era replication, `-17` has no experience
+moderator, and `-31` to `-36` gain the one enterprise study outside the
+AIDev dataset (`-60`) and a finding that mining trends flip under equally
+defensible analysis choices. `-28` stays `contested` with its reason
+logged: two new trials disagree, and who sees the AI output decides. `-37`
+stays `contested`. Keyable claims go from 36 to 50. Lines: Generated Code
+Defects 6, Verification & Tests 6, Human Review 10, Trust & Acceptance 6, AI
+Reviewers 10, Pull Request Outcomes 12. **Measured rate: 4.7 keyable claims a
+query.**
 **Discovered by:** planning E31 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
