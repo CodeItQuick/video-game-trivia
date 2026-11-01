@@ -91,8 +91,8 @@ describe('the AI-Assisted Developer track, E24', () => {
         expect(trackProblems(aiAssistedDeveloperTrack)).toEqual([]);
     });
 
-    it('draws all ten branches', () => {
-        expect(aiAssistedDeveloperTrack.branches).toHaveLength(10);
+    it('draws all twelve branches', () => {
+        expect(aiAssistedDeveloperTrack.branches).toHaveLength(12);
     });
 
     it('starts from a branch that depends on nothing', () => {

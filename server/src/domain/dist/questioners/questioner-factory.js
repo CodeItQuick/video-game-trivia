@@ -27,6 +27,8 @@ const llm_apis_questioner_js_1 = require("./llm-apis-questioner.js");
 const ai_code_review_questioner_js_1 = require("./ai-code-review-questioner.js");
 const ai_governance_questioner_js_1 = require("./ai-governance-questioner.js");
 const agentic_coding_questioner_js_1 = require("./agentic-coding-questioner.js");
+const vibe_coding_questioner_js_1 = require("./vibe-coding-questioner.js");
+const agent_specs_questioner_js_1 = require("./agent-specs-questioner.js");
 const ai_security_questioner_js_1 = require("./ai-security-questioner.js");
 // QUIZ-132. This and `role-track.js` import each other: the track names the
 // types the factory dispatches, and the factory builds a sitting out of the
@@ -66,6 +68,8 @@ const QUESTIONERS = {
     'ai-governance': () => new ai_governance_questioner_js_1.AIGovernanceQuestioner(),
     'agentic-coding': () => new agentic_coding_questioner_js_1.AgenticCodingQuestioner(),
     'ai-security': () => new ai_security_questioner_js_1.AISecurityQuestioner(),
+    'vibe-coding': () => new vibe_coding_questioner_js_1.VibeCodingQuestioner(),
+    'agent-specs': () => new agent_specs_questioner_js_1.AgentSpecsQuestioner(),
     // QUIZ-132. A role test is keyed by its track id.
     'backend-developer': () => roleTest(role_track_js_1.backendDeveloperTrack),
     'ai-assisted-developer': () => roleTest(role_track_js_1.aiAssistedDeveloperTrack),

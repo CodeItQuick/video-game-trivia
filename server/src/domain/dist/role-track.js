@@ -45,6 +45,8 @@ exports.aiAssistedDeveloperTrack = {
         branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
         branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
         branch('ai-security', 'AI Security', 'ai-security', ['agentic-coding']),
+        branch('vibe-coding', 'Vibe Coding', 'vibe-coding', ['prompting']),
+        branch('agent-specs', 'Agent Specs & Planning', 'agent-specs', ['agentic-coding']),
     ],
 };
 exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloperTrack];
