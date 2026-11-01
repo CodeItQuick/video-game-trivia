@@ -16912,7 +16912,15 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-364 · Map the Context & Retrieval ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **79 keyable claims are uncovered**
+and listed by line in `## Open gaps`, with the folklore per line beside them,
+which is what the rounds draw from. The validator names each as a warning and
+passes. `validate-citation-wiring.mjs` passes, the dry run cites 40 of 40, and
+`citation-entry-diff.mjs --area context_retrieval` reads 0 added, 3 changed, 0 removed against the commit before, and every one of the three is a `boundary` or `sources` field of `-09` or `-53`, which pass 3 edited. No stem moved. The regenerated file ships in this diff, so the rounds diff clean against it.
 **Depends on:** QUIZ-361, QUIZ-363
 **Discovered by:** planning E28 on 2026-11-01.
 

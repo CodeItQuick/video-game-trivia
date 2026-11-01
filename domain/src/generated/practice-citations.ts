@@ -43149,7 +43149,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "context_retrieval-53",
             "claim": "Semantic or LLM-based chunking beats fixed-size chunking",
             "grade": "contested",
-            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer",
+            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer. Pass 3 kept the grade: `-57` keys the token-window comparison and `-36` the character-window one",
             "role": "distractor",
             "sources": [
                 {
@@ -75875,7 +75875,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "context_retrieval-09",
             "claim": "In a modular retrieval pipeline, the choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect",
             "grade": "moderate",
-            "boundary": "One 2026 study with ANOVA across indexes, retrievers, rerankers and metrics on a QA system. Index choice still matters for latency and cost",
+            "boundary": "A 2026 study with ANOVA across indexes, retrievers, rerankers and metrics on a QA system, and a 2026 benchmark where HNSW matched exact search. Index choice still matters for latency and cost",
             "role": "key",
             "sources": [
                 {
@@ -75883,6 +75883,13 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "An Empirical Evaluation of Retrieval, Reranking, and Similarity for a Q&A-Based Retrieval Augmented Generation System",
                     "url": "https://consensus.app/papers/details/7a0393178d7e5451ae02d0e57b8d12f6/?utm_source=claude_desktop",
                     "authors": "Harun Elkiran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 84,
+                    "title": "Comparative evaluation of embedding and generative model combinations in retrieval-augmented generation pipelines",
+                    "url": "https://consensus.app/papers/details/cc7309c40355570e8826977b7942e7b5/?utm_source=claude_desktop",
+                    "authors": "Mateo Hitl et al.",
                     "year": 2026
                 }
             ]
@@ -75925,7 +75932,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "context_retrieval-53",
             "claim": "Semantic or LLM-based chunking beats fixed-size chunking",
             "grade": "contested",
-            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer",
+            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer. Pass 3 kept the grade: `-57` keys the token-window comparison and `-36` the character-window one",
             "role": "distractor",
             "sources": [
                 {

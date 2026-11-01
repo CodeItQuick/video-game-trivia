@@ -2,8 +2,8 @@
 
 - **Area:** `context_retrieval`
 - **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-311, for the Context & Retrieval
@@ -198,6 +198,7 @@ say exactly that.
 | 4 | 2026-11-01 | L3 | 3 | 21 claims: 11 `folklore`, each beside the finding that corrects it, and 10 keyable, 2 `strong` and 8 `moderate` |
 | 5 | 2026-11-01 | L3 | 3 | 15 claims aimed at the thinnest lines: 14 keyable, 1 `strong` and 13 `moderate`, and 1 `contested` |
 | 6 | 2026-11-01 | L3 | 3 | 16 claims aimed at the gate: 15 keyable, 2 `strong` and 13 `moderate`, and 1 `folklore` |
+| 7 | 2026-11-01 | L4 | 0 | Mapping pass: all 40 questions key a `strong` or `moderate` claim, none rests on folklore, 79 keyable claims uncovered and listed by line |
 
 ### Queries already run
 
@@ -237,6 +238,24 @@ source, and graded 37 keyable claims and one `contested` row, `-87`. The rate
 was 6.2 keyable claims a query. Per line after the pass, by hand count: Grounding
 in Sources 16, Search & Ranking 15, Chunking & Document Preparation 13, Context
 Selection 14, Long Context & Placement 11, Code & Repository Context 9.
+
+**Pass 7, the L4 mapping pass, ran no queries.** All forty questions already
+key a `strong` or `moderate` claim, and none keys folklore or a contested row,
+so nothing was rewritten and no index moved. `-17` and `-18` keep their two
+questions and key no new one, by the seam with `llm_fundamentals`. The rounds
+of E28 draw from the uncovered keyable claims below, by line:
+
+- **Grounding in Sources**, 14: `-25`, `-66`, `-67`, `-68`, `-69`, `-70`, `-71`, `-105`, `-137`, `-138`, `-139`, `-140`, `-141`, `-142`
+- **Search & Ranking**, 11: `-28`, `-29`, `-72`, `-73`, `-74`, `-75`, `-76`, `-94`, `-96`, `-98`, `-99`
+- **Chunking & Document Preparation**, 18: `-55`, `-56`, `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-63`, `-64`, `-65`, `-106`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`
+- **Context Selection**, 12: `-77`, `-78`, `-79`, `-80`, `-81`, `-82`, `-83`, `-125`, `-126`, `-127`, `-128`, `-135`
+- **Long Context & Placement**, 10: `-84`, `-85`, `-86`, `-114`, `-115`, `-117`, `-118`, `-119`, `-136`, `-144`
+- **Code & Repository Context**, 14: `-88`, `-89`, `-90`, `-91`, `-92`, `-101`, `-102`, `-103`, `-104`, `-120`, `-121`, `-122`, `-123`, `-124`
+
+Folklore by line, for the distractors: Grounding `-44`, `-108`, `-143`. Search
+& Ranking `-48`, `-51`, `-93`, `-95`, `-97`, `-113`. Chunking `-107`, `-111`.
+Selection `-46`, `-109`. Long Context `-45`, `-47`, `-49`, `-50`, `-110`. Code
+`-52`, `-100`, `-112`.
 
 **Pass 6 took every line to the gate.** Three queries took Chunking & Document
 Preparation from 14 to 20 on parsing, tables, metadata and overlap, Grounding
