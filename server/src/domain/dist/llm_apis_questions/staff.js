@@ -17,7 +17,7 @@ const llmApisStaffQuestions = [
     },
     {
         setup: 'Two models post the same aggregate score on a tool-use benchmark.',
-        question: 'What did a diagnostic benchmark across 19 models find about pairs like these?',
+        question: 'What did a 19-model diagnostic find about such pairs?',
         a: 'They fail on the same tasks in the same ways',
         b: 'The single score fully describes their tool use',
         c: 'They can fail in very different ways',
@@ -29,7 +29,8 @@ const llmApisStaffQuestions = [
             'called tools on control tasks that needed none. Choose a model on the failure that would hurt you most.'
     },
     {
-        question: 'Which task property lowered tool-call accuracy most across ten models in a 2026 benchmark?',
+        setup: 'A 2026 benchmark sorts tool-use tasks into ten categories of difficulty across ten models.',
+        question: 'Which task property lowered accuracy most?',
         a: 'The number of parameters in the function',
         b: 'Whether some parameters were optional',
         c: 'The number of calls needed in one response',
@@ -68,9 +69,8 @@ const llmApisStaffQuestions = [
             'an effect of either sign that the format did not cause, which is why the wider question stays contested.'
     },
     {
-        setup: 'Your tool-calling agent fills arguments wrongly, and a colleague proposes adding free-form chain of ' +
-            'thought before each call.',
-        question: 'What did a study of function calling find about this kind of change?',
+        setup: 'Your tool-calling agent fills arguments wrongly. A colleague proposes free-form chain of thought before each call.',
+        question: 'What did a function-calling study find about this change?',
         a: 'It reliably fixes errors in the arguments',
         b: 'It helps only on calls to a single tool',
         c: 'It can fall short or hurt, unlike a template',
@@ -82,7 +82,8 @@ const llmApisStaffQuestions = [
             'errors by 3 to 12 percent relative across model series.'
     },
     {
-        question: 'In a 2024 study, what share of LLM-related questions on Stack Overflow went unresolved?',
+        setup: 'Your team plans to rely on Stack Overflow answers for LLM API problems.',
+        question: 'What share went unresolved in a 2024 study?',
         a: 'About 10 percent, like other fields',
         b: 'About a third of the questions asked',
         c: 'About 79 percent of the questions',
@@ -95,7 +96,7 @@ const llmApisStaffQuestions = [
     },
     {
         setup: 'Self-admitted technical debt is debt that developers flag themselves, for example in a TODO comment.',
-        question: 'In 93,142 Python files, which source carried the largest share of LLM-specific debt of this kind?',
+        question: 'Which source carried the largest share of such LLM debt?',
         a: 'Code that wraps LangChain',
         b: 'Code for local model hosting',
         c: 'Code that integrates OpenAI',
@@ -120,7 +121,8 @@ const llmApisStaffQuestions = [
             'is often the plumbing around the model rather than the model itself.'
     },
     {
-        question: 'What did a study of outages in public LLM services find about when failures occur?',
+        setup: 'You plan fallbacks for your dependency on public LLM services.',
+        question: 'When did failures occur, per an outage study?',
         a: 'At random, with no pattern in time',
         b: 'Only during new model launches',
         c: 'With weekly and monthly periodicity',
@@ -922,6 +924,204 @@ const llmApisStaffQuestions = [
         mmr: 400,
         tags: ['Failures & Maintenance', 'API Gateways'],
         explanation: 'A 2026 study of production LLM services behind an enterprise gateway found interactions among authentication mechanisms, SDKs and model interfaces created abstraction leaks in which identity choices affected runtime behavior.'
+    },
+    {
+        setup: 'Your 20-call workflow succeeds more often end to end than the product of its step rates predicts.',
+        question: 'What did a 2026 benchmark infer from this gap?',
+        a: 'The steps were measured wrongly',
+        b: 'The chain had fewer steps',
+        c: 'The step errors were not independent',
+        e: 'The model cached its answers',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Dependent Calls'],
+        explanation: 'A 2026 benchmark of 19 models found chain success 33 points above the product of the subtask rates, so errors across dependent calls were not independent. Success still fell from 93 percent on single steps to 74 percent on clean 20-call chains.'
+    },
+    {
+        setup: 'You replace routing logic with function calling on local 7B models in an enterprise backend.',
+        question: 'How did codebase size change in a 2026 study?',
+        a: 'It doubled in size',
+        b: 'It stayed the same size',
+        c: 'It shrank by about a third',
+        e: 'It shrank by about 90 percent',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Function Calling Cost'],
+        explanation: 'A 2026 controlled study found the codebase shrank by about a third with LLM function calling on local 7B and 8B models, while each request gained 200 to 800 ms of latency. The trade was latency for less code.'
+    },
+    {
+        setup: 'You test repair rules on outputs cut off at early, middle and late exit layers.',
+        question: 'Which exit layer gave the least stable JSON in 2026?',
+        a: 'The late exit layer',
+        b: 'The middle exit layer',
+        c: 'The earliest exit layer',
+        e: 'All were equally stable',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'JSON Repair'],
+        explanation: 'A 2026 study of early-exit decoding found the earliest exit layer produced the most unstable JSON, while later layers were already stable, and simple repair rules reached 100 percent parse success at sub-millisecond cost.'
+    },
+    {
+        setup: 'Your structured outputs come in large inference batches, and constraint checks slow each step.',
+        question: 'What did a 2025 automaton-based engine improve?',
+        a: 'Model accuracy by about 40 percent',
+        b: 'Prompt length by about 36 percent',
+        c: 'Time per token, up to 40 percent',
+        e: 'Nothing under the large batches',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Decoding Overhead'],
+        explanation: 'A 2025 engine that turned grammars into deterministic pushdown automata cut time per output token by up to 40 percent and raised throughput by up to 36 percent, and a 2024 engine reported near-zero end-to-end overhead.'
+    },
+    {
+        setup: 'You treat your JSON schema as a fixed contract written for humans.',
+        question: 'What did a 2025 study treat the schema as instead?',
+        a: 'A fixed contract and nothing more',
+        b: 'A kind of database index',
+        c: 'An instruction the model reads',
+        e: 'A format used for logging',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Schema Design'],
+        explanation: 'A 2025 study treated JSON schemas as a natural-language contract that a model interprets, optimized them for model consumption with backward compatibility, and raised extraction accuracy by up to 64.7 percent on SWDE.'
+    },
+    {
+        setup: 'GPT-4o-mini loses accuracy when you require structured output on hard tasks.',
+        question: 'About how many points did it lose in 2026?',
+        a: 'About 2 points',
+        b: 'About 10 points',
+        c: 'About 28 points',
+        e: 'About 60 points',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Model Capacity'],
+        explanation: 'A 2026 study found GPT-4o-mini lost 28 points under structured output, Claude Haiku 36.2 points mostly to truncation, and Opus 4.7 5.3 points on competition math. Models near their capacity pay most.'
+    },
+    {
+        setup: 'Your providers differ in how their prompt caching treats dynamic content.',
+        question: 'What did a 2026 three-provider study find about cache strategies?',
+        a: 'One strategy worked best everywhere',
+        b: 'Providers behaved identically',
+        c: 'Savings differed by provider',
+        e: 'Caching saved nothing anywhere',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Boundaries'],
+        explanation: 'A 2026 study across OpenAI, Anthropic and Google found that dynamic content at the end and excluding dynamic tool results gave more consistent savings, with provider-specific differences in how much each strategy saved.'
+    },
+    {
+        setup: 'You need a semantic cache with a guaranteed maximum error rate for a regulated product.',
+        question: 'What did a 2025 verified cache offer?',
+        a: 'No guarantee of any kind',
+        b: 'A guarantee only on hit rate',
+        c: 'Guarantees on a user-defined error rate',
+        e: 'A guarantee only for exact repeats',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Similarity Thresholds'],
+        explanation: 'A 2025 verified semantic cache learned an optimal threshold for each cached prompt online and consistently met user-specified error bounds, where static thresholds gave unexpected error rates.'
+    },
+    {
+        setup: 'Your two serving runtimes show different prefix-caching gains under the same workload.',
+        question: 'Where did a 2026 benchmark find such differences arise?',
+        a: 'In the cache structure itself',
+        b: 'In the model weights themselves',
+        c: 'In the scheduling layer above the cache',
+        e: 'In the network stack between them',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 H100 benchmark of vLLM and TensorRT-LLM found cache effectiveness was largely insensitive to concurrency and output length, and the cross-runtime differences that remained arose above the cache, in the scheduling layer.'
+    },
+    {
+        setup: 'Offline LLM work is deterministic and throughput-oriented, unlike chat.',
+        question: 'How did online systems use these properties in 2026?',
+        a: 'Exploit both fully',
+        b: 'Exploit only determinism',
+        c: 'Exploit neither',
+        e: 'Exploit only throughput',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Offline Batch Work'],
+        explanation: 'A 2026 analysis of 1.5 million production tasks found the inherent determinism and throughput orientation of offline workloads were exploited neither by online serving systems nor by existing offline frameworks. A task-aware system gave up to 3.9 times output cost-efficiency.'
+    },
+    {
+        setup: 'Your knowledge-graph tasks show the same score for the 32B and 70B members of one family.',
+        question: 'What did a 2025 study call this pattern?',
+        a: 'A violation of scaling laws',
+        b: 'A leak of the test data',
+        c: 'A plateau or ceiling effect',
+        e: 'An error in the tokenizer',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2025 study of 26 open models on knowledge-graph engineering found plateau or ceiling effects where the next larger model barely changed the score, so a smaller model could be far more cost-effective there.'
+    },
+    {
+        setup: 'Your router compares one large-model answer against several small-model samples.',
+        question: 'Why can several small samples stay cheaper, per 2025 work?',
+        a: 'Small models cost nothing at all',
+        b: 'All samples share one single call',
+        c: 'Small answers cost far less each',
+        e: 'Large models refuse most queries',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2025 routing study relied on the fact that generating multiple responses from a small model and selecting the best can raise quality while remaining cheaper than one large-model response. It cut cost up to 60 percent with under 1 percent quality drop.'
+    },
+    {
+        setup: 'You fit your service\'s output lengths to a distribution for capacity planning.',
+        question: 'Which distribution fit output lengths in a 2026 study?',
+        a: 'A normal distribution',
+        b: 'A uniform distribution',
+        c: 'A log-t distribution',
+        e: 'A fixed constant',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Output Distribution'],
+        explanation: 'A 2026 study found LLM output length heavy-tailed, as the end token is sampled stochastically, and fitted it with a log-t distribution. A queueing study in 2024 showed a few long outputs dominate the wait.'
+    },
+    {
+        setup: 'You consider streaming partial outputs between stages of your multi-model pipeline.',
+        question: 'What did a 2025 study keep while cutting first-token time?',
+        a: 'Only half the stages',
+        b: 'Only short answers',
+        c: 'Their response quality',
+        e: 'Nothing of the original output',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Pipeline Streaming'],
+        explanation: 'A 2025 study of staircase streaming began the final response from partial outputs of earlier steps and cut time to first token by up to 93 percent while maintaining response quality.'
+    },
+    {
+        setup: 'Your small model writes long reasoning, and a large one answers tersely with equal accuracy.',
+        question: 'What did a 2026 study propose to combine their strengths?',
+        a: 'Always use the small model',
+        b: 'Always use the large model',
+        c: 'Large model plus small model\'s key reasoning',
+        e: 'Use neither of the two models',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Model Size and Latency'],
+        explanation: 'A 2026 study found a large model with fewer output tokens could be more efficient than a small model with long output, and proposed keeping large models with short responses while transferring key reasoning tokens from the small model when needed.'
+    },
+    {
+        setup: 'Most of your requests are small, and their time to first token is high.',
+        question: 'What drives it for small requests, per a trace?',
+        a: 'Prompt processing compute',
+        b: 'Decoding of long outputs',
+        c: 'Queuing before processing',
+        e: 'Network transfer time',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Queuing'],
+        explanation: 'A 2025 to 2026 trace of 337,000 requests found time to first token was often driven by queuing rather than prefill compute, especially for small requests, and that many requests were prefill or queuing dominated rather than decode dominated.'
+    },
+    {
+        setup: 'You compare the share of LLM-specific technical debt from OpenAI and LangChain code.',
+        question: 'What share came from LangChain use in a 2025 study?',
+        a: 'About 54 percent',
+        b: 'About 30 percent',
+        c: 'About 12 percent',
+        e: 'About 1 percent',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Technical Debt'],
+        explanation: 'A 2025 study of 93,142 Python files found OpenAI integrations accounted for 54.49 percent of LLM-specific self-admitted technical debt and LangChain use for 12.35 percent, with prompt configuration the leading source.'
+    },
+    {
+        setup: 'Your instruction-following benchmark scores a new model under strict and loose scoring.',
+        question: 'What did a 2026 migration study find between the two?',
+        a: 'Both rules always agreed on it',
+        b: 'Loose scoring found more regressions',
+        c: 'Loose scoring nearly erased a 3.9-point loss',
+        e: 'Strict scoring hid every single loss',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Model Upgrades'],
+        explanation: 'In a 2026 study of GPT-5.4 to GPT-5.6 upgrades, a 3.9-point regression under strict instruction-following scoring shrank to 0.04 points under loose scoring. The scoring rule decides what an upgrade appears to cost.'
     },
 ];
 exports.default = llmApisStaffQuestions;

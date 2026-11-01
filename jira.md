@@ -17792,6 +17792,21 @@ Measured on 2026-11-01, before any change:
 | Claims | **49**: 7 `strong`, 35 `moderate`, 6 `folklore` |
 | Keyable claims | **42** |
 
+**E30 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 131 rows at L4 with
+117 keyable and 13 folklore, from 42 keyable and 6 folklore at the start,
+after four research passes and 12 queries. Every one of the 400 questions keys
+a `strong` or `moderate` claim, at **3.42 questions a claim**, and 12 of the
+360 new questions record a folklore distractor. All three sharpening gates
+report 0 flagged across all 400, the original forty included, and a hand read
+of every key against its claim changed eight questions. Thirteen tickets
+shipped in one day and no defect was filed: QUIZ-296 fired on each tier file
+in round 1, as the E26 rules predicted. No claim sits at the ceiling of five.
+**Failures & Maintenance is the line nearest its ceiling**, 66 questions over
+17 claims with 14 of them at four, so it is where the next pass on this bank
+starts, and it needs research first. Two duplicates with other ledgers are left
+for the coordinator, as the boundary table below records.
+
 The tier order is junior, mid, senior, staff, which is the order
 `LLMApisQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
 extreme. The ledger sits at L2, so the order is E23's: **retag first, then
@@ -18246,8 +18261,45 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-396 · Grow the Building on LLM APIs bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-395
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The append refused nothing. Twenty-four answers flagged for
+length, eleven option-shape flags and seventeen stems over ten words were fixed
+in the round file before the apply. The pre-apply read replaced two questions
+whose keys rested on a finding the claim's source reported beside the claim
+rather than in it (idle prefill capacity for `-123`, router transfer for
+`-30`).
+
+**The original forty were brought to the gates.** Twenty-one of them carried
+friction flags and five carried parallelism flags. Their stems were reworded in
+place, five gained a `setup` and two multi-line setups became one line, and
+the five flagged keys were reshaped without changing what they say. **All
+three gates now report 0 flagged in all four tier files**, 400 of 400, and no
+file holds an em or en dash.
+
+**The hand read of all 400 keys against their ledger claims** (a script
+printed each stem, its `c` and its keyed claim side by side) found **two
+defects after the apply**: `junior.ts#63` had the true answer, 8 percent of
+migrations switching provider, in `a` and a wrong 90 percent in `c`, and the
+two were swapped. `senior.ts#66` keyed `-94` but tested how well substring
+judges agree with human annotators, which is eval design and belongs to
+`llm_evaluation`, so it was rewritten in place onto `-94`'s own finding.
+Together with the pre-apply catches recorded on QUIZ-393, QUIZ-395 and this
+ticket, the read changed eight questions. Some keys state a detail that the
+claim's own source reports beyond the claim sentence, such as a mechanism or
+a second figure from the same study; those were kept, since no key
+contradicts its claim.
+
+Entry diff **94 added, 0 changed, 22 removed**: 72 new questions, and 22
+reworded stems that appear as one removal and one addition each, with no index
+moved. 400 questions over 117 claims, **3.42 questions a claim**, none at the
+ceiling. 12 of the 360 new questions record a folklore distractor. Domain 459,
+server 319 and frontend 697 passing, and the domain linter reports 0 errors.
+`NOW.md` and the E30 rows in the epics and summary tables are left to the
+coordinator.
 **Discovered by:** planning E30 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E30 row

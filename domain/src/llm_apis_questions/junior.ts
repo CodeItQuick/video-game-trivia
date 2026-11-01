@@ -1,7 +1,7 @@
 const llmApisJuniorQuestions = [
     {
         setup: 'Your assistant can call 120 internal tools, and every request sends all 120 tool definitions to the model.',
-        question: 'What does the evidence predict for how often the model picks the right tool?',
+        question: 'How often does the model pick the right tool?',
         a: 'It rises, since the model always has every option it needs',
         b: 'It holds steady, since the model ignores unused definitions',
         c: 'It falls as the tool list grows, sometimes very sharply',
@@ -14,7 +14,7 @@ const llmApisJuniorQuestions = [
     },
     {
         setup: 'You switch a small model to strict schema decoding, which forces every response to match your JSON schema.',
-        question: 'When this was measured on models under 3B parameters, what happened to answer accuracy?',
+        question: 'What happened to answer accuracy on models under 3B?',
         a: 'It rose, because every response could now be parsed',
         b: 'It held steady, because only the syntax was constrained',
         c: 'It fell, even though schema validity reached 100 percent',
@@ -27,10 +27,10 @@ const llmApisJuniorQuestions = [
     },
     {
         setup: 'A classification schema has two fields: `label` holds the answer and `reasoning` holds the explanation.',
-        question: 'Which field order did studies find keeps accuracy closest to free-form output?',
+        question: 'Which field order kept accuracy closest to free-form output?',
         a: 'Label first, so the reasoning cannot bias the answer',
         b: 'Either order, since field order has no measured effect',
-        c: 'Reasoning first, so the model reasons before it commits',
+        c: 'Reason first, so the model thinks before it commits',
         e: 'Alphabetical order, so the schema stays stable over time',
         mmr: 100,
         tags: ['Structured Output & Schemas', 'Schema Design'],
@@ -69,7 +69,7 @@ const llmApisJuniorQuestions = [
     },
     {
         setup: 'Your application sends every query, easy or hard, to the most expensive model.',
-        question: 'What did studies find when easy queries went to a cheaper model first?',
+        question: 'What happened when easy queries went to a cheaper model?',
         a: 'Quality fell in proportion to the money that was saved',
         b: 'The router cost about as much as the money it saved',
         c: 'Quality near the strong model at a fraction of the cost',
@@ -83,7 +83,7 @@ const llmApisJuniorQuestions = [
     },
     {
         setup: 'A reasoning model runs at high reasoning effort on simple arithmetic lookups.',
-        question: 'What did benchmarks of reasoning models find on easy tasks like these?',
+        question: 'What did benchmarks find on easy tasks like these?',
         a: 'More effort reliably bought a more accurate answer',
         b: 'Token use stayed low, since easy tasks need little thought',
         c: 'Many more tokens were spent with no gain in accuracy',
@@ -108,9 +108,8 @@ const llmApisJuniorQuestions = [
             'waits sometimes turned into frustration, but faster is not automatically judged better.'
     },
     {
-        setup: 'A user asks your booking tool to reserve a flight but never says which date, and `date` is a required ' +
-            'argument.',
-        question: 'What do models tend to do in this case, according to tool-use studies?',
+        setup: 'A user asks your booking tool to reserve a flight but never says which date. The `date` argument is required.',
+        question: 'What do models tend to do here, per tool-use studies?',
         a: 'Refuse to call the tool and return an error message',
         b: 'Stop and ask the user for the date before the call',
         c: 'Invent a plausible date and call the tool with it',
@@ -124,7 +123,7 @@ const llmApisJuniorQuestions = [
     },
     {
         setup: 'Researchers injected timeouts, rate limits, partial responses and schema drift into tool-using agents.',
-        question: 'Which of these faults did the most damage to task success?',
+        question: 'Which fault did the most damage to task success?',
         a: 'Schema drift in the tool definitions',
         b: 'Partial responses from the tools',
         c: 'Rate limiting by the model API',
@@ -710,9 +709,9 @@ const llmApisJuniorQuestions = [
     {
         setup: 'Your provider retires the model your app depends on, and you plan your migration.',
         question: 'How often did migrations in a GitHub study switch provider?',
-        a: 'About 8 percent of the time',
+        a: 'About 90 percent of the time',
         b: 'About half of the time',
-        c: 'About 90 percent of the time',
+        c: 'About 8 percent of the time',
         e: 'Never in any repository',
         mmr: 100,
         tags: ['Failures & Maintenance', 'Provider Switching'],
@@ -926,6 +925,204 @@ const llmApisJuniorQuestions = [
         mmr: 100,
         tags: ['Failures & Maintenance', 'API Gateways'],
         explanation: 'A 2026 study of production LLM services behind an enterprise API layer found private deployments weakened observability and made fault localization substantially harder, and that identity choices leaked into runtime behavior.'
+    },
+    {
+        setup: 'Your tool returns a whole customer record when the model needs only the email address.',
+        question: 'Which fix follows from long-input function calling studies?',
+        a: 'Return even more fields for context',
+        b: 'Raise the model\'s context window',
+        c: 'Trim the response to needed fields',
+        e: 'Repeat the record twice for emphasis',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Long Tool Responses'],
+        explanation: 'A 2025 study found answer extraction from tool output degraded by 7 to 91 percent as responses grew, well inside the context window. Trimming tool output to the fields the model needs is a reliability fix as well as a cost fix.'
+    },
+    {
+        setup: 'You test tool calling alone and JSON Schema output alone, and both work on your open model.',
+        question: 'What happened with both on together, per 2026 work?',
+        a: 'Both kept working as before',
+        b: 'The schema stopped being enforced',
+        c: 'The model stopped calling tools',
+        e: 'The model called tools twice',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Tool Suppression'],
+        explanation: 'A 2026 study reproduced tool suppression across several open-weight model families: with tool calling and a JSON Schema enabled together, models stopped invoking tools while staying schema-compliant. Testing each feature alone missed it.'
+    },
+    {
+        setup: 'Your booking tool expects city codes such as `PAR`, and a French user writes "Paris" in French.',
+        question: 'Which failure did a 2026 multilingual study find dominant?',
+        a: 'Wrong tool chosen for the request',
+        b: 'Intent misread in the user\'s language',
+        c: 'Argument values left in the user\'s language',
+        e: 'Calls refused for non-English input',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Multilingual Calls'],
+        explanation: 'A 2026 benchmark found many multilingual tool-call failures happened despite correct intent understanding and tool selection. Parameter value language mismatch was the dominant failure mode, where the model wrote values in the user\'s language instead of the API\'s convention.'
+    },
+    {
+        setup: 'In 2024, you require XML output from a GPT-3.5-era model for a reasoning task.',
+        question: 'What did a 2024 study find this did to accuracy?',
+        a: 'It raised accuracy above free text',
+        b: 'It left accuracy unchanged',
+        c: 'It lowered reasoning accuracy overall',
+        e: 'It mattered only for JSON',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'A 2024 study of models from the GPT-3.5, Claude 3 and Gemini 1.5 generation found that requiring JSON or XML output lowered reasoning accuracy, and stricter format constraints lowered it more.'
+    },
+    {
+        setup: 'You turn on constrained decoding for a classification task with an instruction-tuned model.',
+        question: 'What did an 11-model study find for classification tasks?',
+        a: 'Large accuracy gains',
+        b: 'Large accuracy losses',
+        c: 'Stable classification performance',
+        e: 'Invalid labels in most outputs',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2025 study of 11 models found instruction-tuned models often lost accuracy under constrained decoding on generation tasks but stayed stable on classification tasks, while base models often benefited.'
+    },
+    {
+        setup: 'Your small model sometimes returns a number as the string "42" where the schema wants an integer.',
+        question: 'Can constrained decoding rescue this, per a 2026 study?',
+        a: 'No, type errors resist decoding',
+        b: 'Only on models over 4B',
+        c: 'Yes, it rescues type coercion',
+        e: 'Only with fine-tuning first',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 study of five 0.6B to 4B models found constrained decoding fully rescued type-coercion failures, while instruction-semantic failures such as a wrong multi-step function call resisted it.'
+    },
+    {
+        setup: 'Your app keeps the system prompt fixed and appends each new turn to the end of the conversation.',
+        question: 'Why does this layout suit a prefix cache?',
+        a: 'The cache stores only the last turn',
+        b: 'The cache ignores the system prompt',
+        c: 'The start of each prompt stays identical',
+        e: 'The cache works only for short prompts',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A prefix cache reuses work only for an identical start of the prompt. Appending new turns keeps the start stable, while trimming old turns from the beginning changes it: enterprise use reported in 2025 found truncation can halve the prefix hit ratio.'
+    },
+    {
+        setup: 'A cached answer for a similar request fails one of your checks in a single step.',
+        question: 'What did a 2026 step-level cache do in that case?',
+        a: 'Discarded the whole cached answer',
+        b: 'Served the answer with the error',
+        c: 'Regenerated only the failing step',
+        e: 'Asked the user to retry later',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Step Reuse'],
+        explanation: 'A 2026 step-level reuse layer split answers into steps, verified each step with lightweight checks and regenerated only the failing regions. Mean latency fell from 2.13 to 0.67 seconds and checked correctness rose from 72.5 to 100 percent.'
+    },
+    {
+        setup: 'You compress each prompt differently based on the user\'s query to save tokens, and you also use prefix caching.',
+        question: 'Why can the two work against each other?',
+        a: 'Compression makes every prompt longer',
+        b: 'Caching undoes all of the compression',
+        c: 'Each compressed prefix differs per call',
+        e: 'Compression turns off streaming output',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Compression and Caching'],
+        explanation: 'Query-aware compression changes the prompt prefix on every call, so the prefix cache never matches. A 2026 study on the Claude Sonnet 4.6 API found this combination cost 40.1 percent more than no optimization at all.'
+    },
+    {
+        setup: 'A teammate says the next size up in your model family will surely do better on your task.',
+        question: 'What did a 2025 study of 26 models find?',
+        a: 'Larger sizes always scored higher',
+        b: 'Size never affected the score',
+        c: 'Some larger sizes did no better',
+        e: 'Only the smallest size worked',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2025 study of 26 open models found that size scaling generally held, but some steps to the next larger model gave plateaus or even worse results. Test the size step on your own task.'
+    },
+    {
+        setup: 'Your pipeline sends every document, untrimmed, to the most expensive model available.',
+        question: 'What did a 2024 study find per-request choices could save?',
+        a: 'About 2 percent',
+        b: 'About 10 percent',
+        c: '40 to 90 percent',
+        e: 'Over 99 percent',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Model Selection'],
+        explanation: 'A 2024 study that chose the model per request by predicted quality and trimmed input tokens cut costs by 40 to 90 percent while raising quality by 4 to 7 percent on document-processing tasks.'
+    },
+    {
+        setup: 'Your provider says its SLO attainment improved this month.',
+        question: 'Does that prove users get faster answers?',
+        a: 'Yes, SLOs always track experience',
+        b: 'Yes, if throughput also rose',
+        c: 'No, delays can raise SLO scores',
+        e: 'No, SLOs measure only cost',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Serving Metrics'],
+        explanation: 'A 2024 analysis of LLM serving found that manually delaying the delivery of some tokens can improve SLO attainment, and abandoning requests can raise system metrics. A metric can improve while users wait longer.'
+    },
+    {
+        setup: 'Your answer is built by three models in a row, and users wait for all three before seeing text.',
+        question: 'What did a 2025 study find streaming between stages did?',
+        a: 'Lowered answer quality sharply',
+        b: 'Raised time to first token',
+        c: 'Cut time to first token sharply',
+        e: 'Changed only the final length',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Pipeline Streaming'],
+        explanation: 'A 2025 study started the final response as soon as earlier stages produced partial output, which cut time to first token by up to 93 percent while keeping response quality.'
+    },
+    {
+        setup: 'You must cut latency and can either shorten answers or switch to a smaller model.',
+        question: 'What did a 2026 study find about length and size?',
+        a: 'Model size always outweighs output length',
+        b: 'Neither affects end-to-end latency at all',
+        c: 'Fewer output tokens can outweigh size',
+        e: 'Only the prompt length matters here',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Model Size and Latency'],
+        explanation: 'A 2026 study found a large model answering in few tokens could beat a small model answering at length on end-to-end latency, with comparable accuracy, because output tokens are generated one at a time.'
+    },
+    {
+        setup: 'You picked your model in tests with unlimited output length, then shipped it with a tight token budget.',
+        question: 'What did a 2025 study of about 30 LLMs warn?',
+        a: 'Budgets never change which model wins',
+        b: 'Budgets always favor the largest model',
+        c: 'Budgets can change which model is best',
+        e: 'Budgets matter only for chat tasks',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Length Budgets'],
+        explanation: 'A 2025 study of about 30 LLMs found the optimal model size and prompt style under strict output-length budgets differed from the unconstrained choice. Select under the budget you will ship.'
+    },
+    {
+        setup: 'Your agents face timeouts, partial responses, schema drift and rate limits in production.',
+        question: 'Which deserves design attention first, per a 2026 study?',
+        a: 'Schema drift',
+        b: 'Partial responses',
+        c: 'Rate limits',
+        e: 'Timeouts',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Rate Limits'],
+        explanation: 'Over 1,280 agent episodes with Gemini 2.0 Flash and GPT-4o in 2026, rate limiting was the most damaging injected fault. Backoff, queueing and a retry budget belong in the first design.'
+    },
+    {
+        setup: 'Your app uses a hosted model only through prompts, with no fine-tuning, and the model retires.',
+        question: 'How large was a typical migration for such apps?',
+        a: 'A full rewrite of the app',
+        b: 'Several hundred lines',
+        c: 'About 6 added lines',
+        e: 'No change at all',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Migration Effort'],
+        explanation: 'A 2024 to 2026 study of migrations off retired OpenAI, Anthropic and Google models found a median of 6 added lines for prompt-only applications against nearly 700 for fine-tuned ones. The hard part was migrating in time, not the size of the change.'
+    },
+    {
+        setup: 'Your self-hosted Llama model crashes at runtime after an upgrade of the serving stack.',
+        question: 'What did a 2026 study find runtime crashes usually signal?',
+        a: 'Defects in the model weights',
+        b: 'Bad prompts from users',
+        c: 'Friction in the infrastructure',
+        e: 'Attacks on the model',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Self-Hosting'],
+        explanation: 'A 2026 study of 705 failures in the DeepSeek, Llama and Qwen ecosystems found runtime crashes distinctively signaled infrastructure friction, while incorrect functionality pointed to tokenizer defects.'
     },
 ];
 

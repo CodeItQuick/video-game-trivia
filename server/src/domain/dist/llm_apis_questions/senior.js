@@ -16,7 +16,8 @@ const llmApisSeniorQuestions = [
             'success on all five runs separated models by 44 points, against 7 for best-of-five.'
     },
     {
-        question: 'As nested JSON output grows more complex, which failure appears first?',
+        setup: 'Your extraction returns nested JSON, and you make the schema more and more complex.',
+        question: 'Which output failure appears first as nesting grows?',
         a: 'Syntax errors that make the JSON fail to parse',
         b: 'Wrong values written into the intended fields',
         c: 'Correct values written into the wrong fields',
@@ -42,7 +43,7 @@ const llmApisSeniorQuestions = [
     },
     {
         setup: 'JSON output, an expert persona and urgent wording were each harmless when tested alone.',
-        question: 'What did a factorial study find when all three were combined on GPT-4o-mini?',
+        question: 'What did a factorial study find for GPT-4o-mini?',
         a: 'The three effects added up exactly',
         b: 'The constraints cancelled each other out',
         c: 'Pass rates fell beyond the additive prediction',
@@ -68,7 +69,8 @@ const llmApisSeniorQuestions = [
             'Compressing the same way for every query kept the cache working and was the cheapest option.'
     },
     {
-        question: 'Which factor did analyses of model routing and cascading identify as decisive for their success?',
+        setup: 'Your team designs a cascade that escalates from a cheap model to an expensive one.',
+        question: 'Which factor did analyses find decisive for success?',
         a: 'How many models are available in the pool',
         b: 'How large the price gap is between the models',
         c: 'How good the estimate is that decides to escalate',
@@ -94,7 +96,8 @@ const llmApisSeniorQuestions = [
             'short would help, but it does show that a long chain is not a sign of a good answer.'
     },
     {
-        question: 'Which perturbation did a stage-wise robustness benchmark find most damaging to tool-calling agents?',
+        setup: 'A benchmark perturbs tool-calling agents at each stage: the request, the interface, the output and the environment.',
+        question: 'Which perturbation was most damaging?',
         a: 'Rewording the intent of the user request',
         b: 'Renaming parts of the tool interface',
         c: 'Changing the tool output the agent reads back',
@@ -123,7 +126,7 @@ const llmApisSeniorQuestions = [
         question: 'Why did measurements find stalls in token rendering?',
         a: 'The model slows its generation to match the network',
         b: 'The client waits for the full answer before rendering',
-        c: 'One lost packet blocks later tokens that already arrived',
+        c: 'A lost packet blocks later tokens that already arrived',
         e: 'The server restarts generation after each lost packet',
         mmr: 300,
         tags: ['Latency & Streaming', 'Reliability'],
@@ -737,15 +740,15 @@ const llmApisSeniorQuestions = [
         explanation: 'A 2025 benchmark of 750 cases found frontier models including GPT-5 and Claude 4.1 Opus frequently broke format rules in tool parameter descriptions even when the argument was otherwise right. A description is a request, and validation in code is the rule.'
     },
     {
-        setup: 'You audit your agents with simple substring checks on their final answers.',
-        question: 'How well did such checks match human annotators?',
-        a: 'Almost perfectly',
-        b: 'Moderately well',
-        c: 'At chance level',
-        e: 'Better than humans',
+        setup: 'A 2026 audit measured how often a wrong tool parameter led to a wrong final answer.',
+        question: 'Did that rate hold across model types?',
+        a: 'Only for proprietary models',
+        b: 'Only for open-weight models',
+        c: 'Yes, for proprietary and open-weight',
+        e: 'No, it swung from 0 to 100 percent',
         mmr: 300,
         tags: ['Tool Calling & Selection', 'Error Propagation'],
-        explanation: 'A 2026 audit of 14,750 agent traces found substring-heuristic judging agreed with human annotation only at chance level, a kappa of 0.049, while a single GPT-4o-mini judge reached 0.567. Under validated judging, a parameter error led to a wrong answer about 62 percent of the time.'
+        explanation: 'A 2026 audit of 14,750 traces from nine proprietary and four open-weight agents found that a parameter-level error led to a wrong final answer with a human-calibrated probability of about 0.62, and the rate replicated across proprietary and open-weight models. Validate arguments before the call.'
     },
     {
         setup: 'You expect a larger model to stop calling tools that do not exist.',
@@ -922,6 +925,204 @@ const llmApisSeniorQuestions = [
         mmr: 300,
         tags: ['Failures & Maintenance', 'Self-Hosting'],
         explanation: 'A 2026 study of 705 failures in open-model ecosystems found that white-box orchestration relocated the reliability bottleneck from model defects to the fragility of the deployment stack, with configuration struggles in fine-tuning and environment incompatibilities at inference.'
+    },
+    {
+        setup: 'You let your agent act by writing Python, which the runtime then executes.',
+        question: 'What extra cost comes with code actions?',
+        a: 'Lower success on API tasks',
+        b: 'A ban on multi-tool steps',
+        c: 'A sandbox to run the code',
+        e: 'No way to revise actions',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Code Actions'],
+        explanation: 'A 2024 study of 17 LLMs found code actions raised success by up to 20 percent and let agents compose tools and revise earlier actions. Executing model-written code needs a sandbox, which is a separate engineering cost.'
+    },
+    {
+        setup: 'You want the model to ask for missing values without making every user answer extra questions.',
+        question: 'What did a 2024 study\'s framework prompt models to do?',
+        a: 'Ask before every single tool call',
+        b: 'Never ask and always guess',
+        c: 'Ask only on obstacles from unclear input',
+        e: 'Ask only after a call has failed',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Missing Arguments'],
+        explanation: 'A 2024 study proposed prompting models to ask questions whenever they meet obstacles from unclear instructions, rather than always or never, and it outperformed existing tool-learning frameworks on a benchmark of real noisy instructions.'
+    },
+    {
+        setup: 'Your monitoring counts only wrong tool calls, never calls the model failed to make.',
+        question: 'What would ten-model 2026 results say this misses?',
+        a: 'Very little, since recall is high',
+        b: 'Only argument errors',
+        c: 'Many missed calls, since recall lagged',
+        e: 'Only calls to wrong tools',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Missed Calls'],
+        explanation: 'A 2026 benchmark of ten models found recall of about 72 percent below precision of about 88 percent, and tool name recall about 81 percent against precision near 99.8 percent. Most errors were calls that never happened.'
+    },
+    {
+        setup: 'Your open-weight model loses accuracy in JSON, and you plan to fix the decoder.',
+        question: 'What fix recovered most of the loss in 2026?',
+        a: 'A stricter grammar engine for JSON',
+        b: 'A larger and richer JSON schema',
+        c: 'A split of reasoning from formatting',
+        e: 'A lower sampling temperature',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'A 2026 study found most of the format tax entered through the format instruction, and decoupling reasoning from formatting, by a free-form first pass then reformatting or by extended thinking, recovered most of the lost accuracy.'
+    },
+    {
+        setup: 'You compare plain JSON, constrained-decoding JSON and a new compact notation for generated output.',
+        question: 'Which gave the best accuracy in a 2026 benchmark?',
+        a: 'Constrained-decoding JSON',
+        b: 'The compact notation',
+        c: 'Plain JSON generation',
+        e: 'All three equally',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 benchmark found plain JSON generation gave the best one-shot and final accuracy, constrained decoding used the fewest tokens with some degradation, and a new compact notation lost much of its token advantage to its prompt overhead.'
+    },
+    {
+        setup: 'You try to close the gap between offline and deployed semantic cache quality with more training data.',
+        question: 'What did a 2026 study find governs that gap?',
+        a: 'The size of the training data',
+        b: 'The number of cache servers',
+        c: 'The model\'s training objective',
+        e: 'The query language',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Model Choice'],
+        explanation: 'A 2026 study decomposed the gap between offline and deployed cache quality and found the recoverable part was governed by the training objective rather than data scale, yielding only to score re-normalization or a different objective.'
+    },
+    {
+        setup: 'Your cache vendor reports hit rates from synthetic benchmarks only.',
+        question: 'What did a 2024 study use to find caching gaps?',
+        a: 'Synthetic queries only',
+        b: 'Vendor marketing claims',
+        c: 'Real human-to-LLM chat data',
+        e: 'Static web page logs',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'A 2024 study analyzed real human-to-LLM interaction data for the first time to find where existing caches fail, and found they left semantic connections unused. Its design raised hit ratio by 63 percent and token savings by 77 percent against GPTCache.'
+    },
+    {
+        setup: 'A fixed-parameter eviction policy works well on your benchmark workload.',
+        question: 'What did a 2026 study find under workload mismatch?',
+        a: 'No change in performance',
+        b: 'A small 5 percent gain',
+        c: 'Degradation of up to 2.7 times',
+        e: 'A crash of the cache',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Eviction'],
+        explanation: 'A 2026 study found fixed-parameter eviction policies could degrade by up to 2.7 times under workload mismatch, a failure its online-adaptive policy avoided while gaining 1.4 to 2.7 times on time to first token.'
+    },
+    {
+        setup: 'You cut input tokens with simple rules to save money on a summarization pipeline.',
+        question: 'What did a 2024 study say such trimming must be?',
+        a: 'As aggressive as it can be',
+        b: 'Applied only to short documents',
+        c: 'Aware of its effect on quality',
+        e: 'Done by the provider itself',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Model Selection'],
+        explanation: 'A 2024 study proposed deterministic heuristics for reducing tokens in a quality-aware manner, together with model selection by predicted quality, and cut costs by 40 to 90 percent while raising quality by 4 to 7 percent.'
+    },
+    {
+        setup: 'Your few-shot prompts repeat the same examples for every sample you classify.',
+        question: 'How did costs scale with batch size in 2023?',
+        a: 'They rose with batch size',
+        b: 'They stayed flat',
+        c: 'They fell almost inverse-linearly',
+        e: 'They fell only for two samples',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Batch Prompting'],
+        explanation: 'A 2023 study showed theoretically that under few-shot in-context learning, inference costs fall almost inverse-linearly with the number of samples per batch, since the shared examples are paid once, and measured up to fivefold savings.'
+    },
+    {
+        setup: 'You plan a cascade but have no good estimate of when the small model\'s answer is good enough.',
+        question: 'What did a 2024 analysis say then limits the cascade?',
+        a: 'The number of models',
+        b: 'The provider\'s rate limits',
+        c: 'The poor quality estimate',
+        e: 'The length of the prompt',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Escalation'],
+        explanation: 'A 2024 theoretical and empirical analysis of routing and cascading identified good quality estimators as the critical factor for success. Without one, a cascade escalates the wrong queries.'
+    },
+    {
+        setup: 'You want a serving metric that cannot be gamed by delaying or dropping requests.',
+        question: 'What did a 2024 analysis propose?',
+        a: 'Raw request counts only',
+        b: 'Peak tokens per second',
+        c: 'Smooth goodput of requests',
+        e: 'Average prompt length',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Serving Metrics'],
+        explanation: 'A 2024 analysis showed standard SLOs and system metrics can be improved by delaying tokens or abandoning requests, and proposed smooth goodput, which integrates both to reflect user experience in LLM serving.'
+    },
+    {
+        setup: 'You map output-token budgets to the latency each device can afford.',
+        question: 'What did a 30-model study do with that mapping?',
+        a: 'Ignored device latency',
+        b: 'Used it to pick one fixed model',
+        c: 'Studied the best choices per budget',
+        e: 'Used it to set temperature',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Length Budgets'],
+        explanation: 'A 2025 study of about 30 LLMs mapped token budgets to on-device latency budgets and analyzed which model sizes and prompt styles won under each, finding the best choices differed from the unconstrained case.'
+    },
+    {
+        setup: 'Your model must keep working while slow functions run.',
+        question: 'What did a 2024 asynchronous design need besides a protocol?',
+        a: 'A much larger model',
+        b: 'A much faster network',
+        c: 'A fine-tuning step for interrupts',
+        e: 'A brand new tokenizer',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Asynchronous Calls'],
+        explanation: 'A 2024 asynchronous function-calling system designed an in-context protocol for calls and interrupts and a fine-tuning strategy to adapt models to the interrupt semantics, then cut task completion latency by 1.6 to 5.4 times.'
+    },
+    {
+        setup: 'Your tool wrapper adds postcondition checks, verify-before-retry and idempotency keys.',
+        question: 'What did this keep while cutting duplicates?',
+        a: 'Higher latency on every call',
+        b: 'Lower task success',
+        c: 'Comparable task success',
+        e: 'Fewer tool calls in total',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Idempotency'],
+        explanation: 'A 2026 study with injected non-atomic failures found a verification-aware tool wrapper significantly reduced duplicate actions while keeping task success rates comparable, without changing the underlying model.'
+    },
+    {
+        setup: 'You compare announced prices with what a third-party LLM gateway actually charges.',
+        question: 'What did a ten-gateway study find on pricing?',
+        a: 'Prices matched exactly',
+        b: 'Prices were always lower',
+        c: 'Deviations from announced pricing',
+        e: 'No gateway published prices',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'API Gateways'],
+        explanation: 'A 2026 measurement of ten commercial LLM API gateways found silent model substitution, truncated output and deviations from announced pricing. Audit what a gateway delivers and what it bills.'
+    },
+    {
+        setup: 'You compare how often LLM questions get resolved with established programming topics.',
+        question: 'How did LLM questions compare in a 2024 study?',
+        a: 'Resolved more often',
+        b: 'Resolved about as often',
+        c: 'Resolved far less often',
+        e: 'Never asked at all',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Developer Support'],
+        explanation: 'A 2024 study of Stack Overflow and the OpenAI developer forum found 79.03 percent of LLM questions on Stack Overflow had no accepted resolution, far more than in established fields.'
+    },
+    {
+        setup: 'Your migration tool also explains how the new model\'s outputs differ from the old one\'s.',
+        question: 'What did a 2024 study find this error discovery supports?',
+        a: 'Skipping the migration entirely',
+        b: 'Rolling back every single change',
+        c: 'Refining prompts for the new model',
+        e: 'Retraining the old model again',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Migration Testing'],
+        explanation: 'A 2024 regression-testing tool for model migration included an error discovery module that described differences between model outputs, which gave actionable insight for prompt refinement. Users found twice as many errors as with manual review.'
     },
 ];
 exports.default = llmApisSeniorQuestions;

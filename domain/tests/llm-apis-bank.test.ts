@@ -64,8 +64,9 @@ describe('the floor under each Building on LLM APIs category', () => {
     // bought cannot be quietly spent later. QUIZ-385 filed it at 3, which was
     // the whole of Latency & Streaming after the retag, and QUIZ-391 raised it
     // to 16 with round 1, QUIZ-393 to 28 with round 2, and QUIZ-394 to 40
-    // with round 3, and QUIZ-395 to 52 with round 4.
-    const QUESTIONS_PER_CATEGORY = 52;
+    // with round 3, QUIZ-395 to 52 with round 4, and QUIZ-396 to 66, where
+    // every category holds 66 or 67 of the 400.
+    const QUESTIONS_PER_CATEGORY = 66;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
