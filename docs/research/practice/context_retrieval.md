@@ -3,7 +3,7 @@
 - **Area:** `context_retrieval`
 - **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-311, for the Context & Retrieval
@@ -156,6 +156,21 @@ say exactly that.
 | context_retrieval-111 | Semantic chunking is always worth its extra computation | folklore | Searched for and contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost. Serves Chunking & Document Preparation. See `-57` | [76][60] | — |
 | context_retrieval-112 | The most similar code in the repository is the best context for generating new code | folklore | Searched for and contradicted: retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval. Serves Code & Repository Context. See `-88` and `-89` | [97][98][99] | — |
 | context_retrieval-113 | Adding a reranker always improves retrieval results | folklore | Searched for and contradicted. A 2026 study names universal reranking as common practice and finds it degrades results when first-stage retrieval is strong. Serves Search & Ranking. See `-75` | [109][87] | — |
+| context_retrieval-114 | Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost | moderate | A 2024 study on Gemini-1.5 and GPT-4 where the model's own judgment did the routing, and a 2026 cost model on HotpotQA that found distinct regimes and about 25 percent fewer tokens at comparable quality | [39][127] | — |
+| context_retrieval-115 | Long-context inference costs more on every call as the context grows, even with prompt caching, while a retrieval store's read cost stays roughly fixed | moderate | A 2026 cost model with GPT-5-mini, where retrieval-based memory became cheaper after about ten turns at 100K tokens, and a 2026 testbed where a retrieval baseline matched the top accuracy cluster at 8.4 times lower total cost | [128][129] | — |
+| context_retrieval-116 | Answering from a retrieved memory store beats passing the full history to a long-context model | contested | 2026 studies disagree. Long-context GPT-5-mini recalled more facts on two memory benchmarks, while a hybrid retrieval store beat full context by 10.4 points with 8 times fewer tokens. The retrieval design decides it | [128][130] | — |
+| context_retrieval-117 | Scaling inference compute for retrieval, through more retrieved documents and more generation steps, gives near-linear gains when the budget is allocated well | moderate | One 2024 study on long-context models, with gains of up to 58.9 percent over standard retrieval at the optimal allocation | [131] | — |
+| context_retrieval-118 | For text-to-SQL, a long-context model did not get lost in extra schema, examples and hints, and the added context raised accuracy | moderate | One 2025 study on Gemini 1.5 Pro across several benchmarks, with a latency cost. A task where the extra context is all relevant, unlike `-19` | [132] | — |
+| context_retrieval-119 | Splitting a long retrieved context into parts, answering over each and then combining the answers reduced lost-in-the-middle errors | moderate | One 2025 study on medical question answering with several LLM backbones and no weight changes | [133] | — |
+| context_retrieval-120 | Retrieving API documentation lets a code model use libraries it was not trained on, with large gains | strong | Three independent studies from 2022 to 2026, on CodeT5 and GPT-Neo through 2025 LLMs. Gains ranged from 52 percent relative pass@1 to 83 to 220 percent on less-common Python libraries | [134][135][136] | — |
+| context_retrieval-121 | In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists | moderate | A 2026 study on four less-common Python libraries and 1,017 APIs, and a 2026 study where example complexity, readability and correctness decided the gain across five private-library benchmarks | [134][137] | — |
+| context_retrieval-122 | Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how | moderate | Two 2026 studies on three or more mainstream LLMs with oracle documentation retrieval | [138][139] | — |
+| context_retrieval-123 | When retrieved documentation describes an API change, models often keep the outdated usage they learned in training | moderate | One 2026 study of 270 real API updates across eight Python libraries and 11 models: 42.55 percent of code ran without full documentation and 66.36 percent with structured documentation | [140] | — |
+| context_retrieval-124 | For project-specific completion, retrieving the project's internal API information beats retrieving similar code | moderate | A 2025 study on CrossCodeEval and a new benchmark free of leaked imports, with 22.72 percent relative gain in exact match, and a 2025 study where similar code added noise | [141][97] | — |
+| context_retrieval-125 | Duplicate or paraphrased retrieved documents do not improve answers, while documents of diverse genres improved correctness by 17 to 47 percent | moderate | One 2026 controlled study on a fictional QA set that the generator cannot answer from memory | [142] | — |
+| context_retrieval-126 | Diversifying the retrieved set helps only when the candidate pool is redundant and the question needs several pieces of evidence, and it harms answers on clean pools | moderate | A 2026 study with controlled near-duplicate injection across datasets and encoders, and a 2026 study with 4 to 10 percent F1 gains on reasoning-heavy QA | [143][144] | — |
+| context_retrieval-127 | Removing exact duplicate chunks cut a quarter of enterprise-style context with no measurable quality loss, but almost nothing on clean academic corpora | moderate | One 2026 study across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1: 24.03 percent on enterprise patterns against 0.16 percent on BEIR | [145] | — |
+| context_retrieval-128 | Knowledge the model already holds can be pruned from the corpus with little loss, and that redundant knowledge hurt questions the model could answer alone | moderate | One 2025 study that pruned 30 percent of Wikipedia and sped retrieval by 27 percent with under 2 points of loss | [146] | — |
 
 ## Research log
 
@@ -165,6 +180,7 @@ say exactly that.
 | 2 | 2026-10-31 | L2 | 6 | 23 claims, and every claim graded: 15 strong, 28 moderate, 9 folklore, 1 contested, 1 unsupported |
 | 3 | 2026-11-01 | L3 | 6 | 38 claims: 37 keyable, 4 `strong` and 33 `moderate`, and 1 `contested`. Every keyable row bounded; `-53` kept `contested` |
 | 4 | 2026-11-01 | L3 | 3 | 21 claims: 11 `folklore`, each beside the finding that corrects it, and 10 keyable, 2 `strong` and 8 `moderate` |
+| 5 | 2026-11-01 | L3 | 3 | 16 claims aimed at the thinnest lines: 15 keyable, 1 `strong` and 14 `moderate`, and 1 `contested` |
 
 ### Queries already run
 
@@ -189,6 +205,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `practitioners' challenges and beliefs building retrieval-augmented generation systems interview study`
 - `common assumptions about embeddings and vector search contradicted by empirical evaluation`
 - `more context does not help code language models repository context assumption evaluation`
+- `long-context LLM versus retrieval augmentation cost latency and accuracy comparison 2025 frontier models`
+- `retrieving API documentation improves code generation for unfamiliar or private libraries`
+- `redundant or duplicate retrieved passages diversity effect on retrieval-augmented generation answer quality`
 
 ## Open gaps
 
@@ -198,6 +217,12 @@ source, and graded 37 keyable claims and one `contested` row, `-87`. The rate
 was 6.2 keyable claims a query. Per line after the pass, by hand count: Grounding
 in Sources 16, Search & Ranking 15, Chunking & Document Preparation 13, Context
 Selection 14, Long Context & Placement 11, Code & Repository Context 9.
+
+**Pass 5 aimed at the thinnest lines.** Three queries took Long Context &
+Placement from 11 to 16, Code & Repository Context from 13 to 18 and Context
+Selection from 14 to 18, at 5 keyable claims a query. `-116`, memory store
+against full history, is `contested`. Chunking & Document Preparation, at 14,
+is the one line still short of 16.
 
 **Pass 4 harvested folklore for the distractors.** Three queries aimed at the
 disconnect between belief and measurement earned eleven folklore rows, `-93`,
@@ -366,3 +391,23 @@ any of them carries more than one keyed question.
 124. [When Large Language Models Confront Repository-Level Automatic Program Repair: How Well They Done?](https://consensus.app/papers/details/4424e99f5aff57eda138e47408c5c457/?utm_source=claude_desktop) (Yu-Xiao Chen et al., 2024, 40 citations, 2024 IEEE/ACM 46th International Conference on Software Engineering: Companion Proceedings (ICSE-Companion), DOI: 10.1145/3639478.3647633)
 125. [Retrieval-Augmented Generation in Industry: An Interview Study on Use Cases, Requirements, Challenges, and Evaluation](https://consensus.app/papers/details/861246c820105c87801046527d3a2aa6/?utm_source=claude_desktop) (Lorenz Brehme et al., 2025, 16 citations, Unknown Journal, DOI: 10.5220/0013739500004000)
 126. [Data Quality Challenges in Retrieval-Augmented Generation](https://consensus.app/papers/details/9ebaad7d0b1254e09dd60a08c0e5b557/?utm_source=claude_desktop) (Leopold Müller et al., 2025, 3 citations, ArXiv, DOI: 10.48550/arxiv.2510.00552)
+127. [The Efficiency Frontier: A Unified Framework for Cost–Performance Optimization in LLM Context Management](https://consensus.app/papers/details/4a91e94ffef359278013e57f07cfe7bd/?utm_source=claude_desktop) (Bin-Qi Shen et al., 2026, 8 citations, 2026 International Conference on Large Models and Intelligent Agent Technologies (LMIAT), DOI: 10.1109/lmiat70705.2026.11682707)
+128. [Beyond the Context Window: A Cost-Performance Analysis of Fact-Based Memory vs. Long-Context LLMs for Persistent Agents](https://consensus.app/papers/details/042c9b30709554caa06c059c1ddbea95/?utm_source=claude_desktop) (Natchanon Pollertlam et al., 2026, 14 citations, ArXiv, DOI: 10.48550/arxiv.2603.04814)
+129. [Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models](https://consensus.app/papers/details/dbc2b7511c8f548385f6dc60994dff51/?utm_source=claude_desktop) (Benedict Wolff et al., 2026, 1 citations, 2026 IEEE 50th Annual Computers, Software, and Applications Conference (COMPSAC), DOI: 10.1109/compsac69091.2026.00015)
+130. [Less Context, More Accuracy: A Bi-Temporal Memory Engine for LLM Agents Where a Lean Retrieved Context Beats the Full History](https://consensus.app/papers/details/342ca530fe025e429d9f831cb0277af3/?utm_source=claude_desktop) (Liuyin Wang, 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2606.09900)
+131. [Inference Scaling for Long-Context Retrieval Augmented Generation](https://consensus.app/papers/details/77649cddb6125322ab692738072ef6e7/?utm_source=claude_desktop) (Zhenrui Yue et al., 2024, 70 citations, ArXiv, DOI: 10.48550/arxiv.2410.04343)
+132. [Is Long Context All You Need? Leveraging LLM's Extended Context for NL2SQL](https://consensus.app/papers/details/3929ff1469df585cb7937cab602c077c/?utm_source=claude_desktop) (Yeounoh Chung et al., 2025, 48 citations, ArXiv, DOI: 10.14778/3742728.3742761)
+133. [Leveraging long context in retrieval augmented language models for medical question answering](https://consensus.app/papers/details/e55016ea68de540294713aeb397c8c4e/?utm_source=claude_desktop) (Gongbo Zhang et al., 2025, 84 citations, NPJ Digital Medicine, DOI: 10.1038/s41746-025-01651-w)
+134. [When Retrieval Augmentation Meets API Documentation: Can LLMs Code with Less-Common Libraries?](https://consensus.app/papers/details/d9a4c10d08a75a23849bdbcc0a389ecb/?utm_source=claude_desktop) (Jing-Yi Chen et al., 2026, 4 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3821424)
+135. [DocPrompting: Generating Code by Retrieving the Docs](https://consensus.app/papers/details/8c9b1ca2400458cfb72fbf6f63748191/?utm_source=claude_desktop) (Shuyan Zhou et al., 2022, 249 citations, Unknown Journal, DOI: 10.48550/arxiv.2207.05987)
+136. [When Language Model Meets Private Library](https://consensus.app/papers/details/49780dd87770550ea75bc158cb109c1d/?utm_source=claude_desktop) (Dao-Guang Zan et al., 2022, 110 citations, ArXiv, DOI: 10.48550/arxiv.2210.17236)
+137. [Example Quality Matters: Multi-Aspects Example Augmentation for Private Library Programming](https://consensus.app/papers/details/256bde8fd1c45d7587c085cd86536aff/?utm_source=claude_desktop) (Yuhao Li et al., 2026, 0 citations, Unknown Journal, DOI: 10.18653/v1/2026.acl-long.1731)
+138. [To See is Not to Master: Teaching LLMs to Use Private Libraries for Code Generation](https://consensus.app/papers/details/45209691c58856ee9133e0fe4e2baf1c/?utm_source=claude_desktop) (Yi-Tong Zhang et al., 2026, 7 citations, ArXiv, DOI: 10.48550/arxiv.2603.15159)
+139. [Learning from Execution: Self-Evolving Memory for Private-Library Code Generation](https://consensus.app/papers/details/d9692457f2345b5ca216b520b44ee6b5/?utm_source=claude_desktop) (Mo Li et al., 2026, 3 citations, Unknown Journal, DOI: 10.48550/arxiv.2604.24222)
+140. [When LLMs Lag Behind: Knowledge Conflicts from Evolving APIs in Code Generation](https://consensus.app/papers/details/d63862dbf7d35ae1826c3bfa61a37a01/?utm_source=claude_desktop) (Ahmed Nusayer Ashik et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2604.09515)
+141. [Enhancing Project-Specific Code Completion by Inferring Internal API Information](https://consensus.app/papers/details/4975073a857753f4866eed1ec98e19f4/?utm_source=claude_desktop) (Le Deng et al., 2025, 12 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2025.3592823)
+142. [How retriever redundancy and diversity impact RAG effectiveness](https://consensus.app/papers/details/78ebbcef7ef254019a789a4ea62f01b1/?utm_source=claude_desktop) (Jonathan J. Ross et al., 2026, 2 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.13956)
+143. [Finding the Right Balance: Relevance and Diversity in LLM Retrieval](https://consensus.app/papers/details/264bae70d1405d6e992521b28e69e873/?utm_source=claude_desktop) (Guillaume Brouillette et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2610.09412)
+144. [DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation](https://consensus.app/papers/details/96e226e9adff5e45b652d7780e05b8b1/?utm_source=claude_desktop) (S. Khan et al., 2026, 10 citations, Unknown Journal, DOI: 10.48550/arxiv.2601.17212)
+145. [Byte-Exact Deduplication in Retrieval-Augmented Generation: A Three-Regime Empirical Analysis Across Public Benchmarks](https://consensus.app/papers/details/f0bb860f5ff65f5d829060b7e8131da1/?utm_source=claude_desktop) (Sietse Schelpe, 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2605.09611)
+146. [Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge](https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop) (Qi Luo et al., 2025, 4 citations, Frontiers of Computer Science, DOI: 10.1007/s11704-026-50986-4)
