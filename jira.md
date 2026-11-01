@@ -18067,8 +18067,17 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-390 · Map the Building on LLM APIs ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-387, QUIZ-389
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **77 keyable claims are uncovered**
+and listed by line in `## Open gaps`, with the folklore rows by line beside
+them, which is what the rounds draw from. The validator names each as a
+warning and passes. `validate-citation-wiring.mjs` passes and the entry diff
+reads **0 added, 0 changed, 0 removed**, since no boundary of a referenced
+claim changed in E30.
 **Discovered by:** planning E30 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.

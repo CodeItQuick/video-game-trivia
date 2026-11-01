@@ -2,8 +2,8 @@
 
 - **Area:** `llm_apis`
 - **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-315, for the `llm-apis` branch of
@@ -181,6 +181,7 @@ moves, and a claim with no generation is unusable.
 | 4 | 2026-11-01 | L3 | 3 | Folklore pass aimed at the disconnect: 6 folklore rows and 18 keyable claims, `-74` to `-97` |
 | 5 | 2026-11-01 | L3 | 3 | Aimed at Failures & Maintenance and Latency & Streaming: 17 keyable claims and 1 folklore row, `-98` to `-115` |
 | 6 | 2026-11-01 | L3 | 3 | Aimed at Caching & Reuse, batch cost and streamed tool calls: 16 keyable claims, `-116` to `-131`. Every line at the gate |
+| 7 | 2026-11-01 | L4 | 0 | Mapping pass: 40 of 40 questions key a `strong` or `moderate` claim, 77 keyable claims listed as uncovered by line |
 
 ### Queries already run
 
@@ -250,27 +251,45 @@ runs when a provider retires a model, which is an engineering task. The
 deprecated-API rows that came back (code models that call retired library
 functions) are `llm_fundamentals` material and were not graded.
 
-**Six folklore rows landed, and each one came from a source that names the
-belief before it measures against it.** `-13`, `-20`, `-26`, `-33`, `-40` and
-`-44`. The L3 pass needs boundaries more than new claims: most rows rest on
-one 2025 or 2026 study, and the subject moves faster than replication does.
+**Pass 6 (QUIZ-389) took every line to the gate.** Caching & Reuse went from
+13 to 19 on prefix caching (`-116` to `-121`). Cost & Model Selection gained
+batch work (`-122`, `-123`), Tool Calling & Selection gained parallel calls,
+tool outputs and code actions (`-124`, `-128`, `-131`), Latency & Streaming
+gained non-blocking and streamed calls (`-125`, `-126`), and Structured Output
+& Schemas gained JSON repair, engine overhead and schema rewriting (`-127`,
+`-129`, `-130`). Streaming moderation came back and was left to the guardrail
+owners. `-54` and `-129` form a pair: a question on decoding overhead must
+name the engine.
 
-**Thin, and worth an aimed query each:**
+**Pass 7 (QUIZ-390) is the L4 mapping pass.** It ran no queries. All forty
+questions key a `strong` or `moderate` claim and none rests on folklore, so
+nothing was rewritten and no index moved. **77 keyable claims are uncovered**,
+listed by line below. This is what the rounds of E30 draw from. The validator
+names each one as a warning.
 
-- Streaming as an engineering choice. Every streaming row is about perception
-  or transport. Nothing measured whether streaming changes error handling,
-  partial-output bugs, or how often a client acts on an answer that later
-  changes.
-- Rate limits as a design input. `-41` and `-42` measure the damage. Nothing
-  measured which client strategy, such as queueing, batching or token budgets,
-  reduces it.
-- Batch APIs and cost. No query reached asynchronous batch endpoints.
-- Long-running cost in production. The cost rows are per-request or per-session.
-  Nothing tracked an application's token bill over months.
+- **Tool Calling & Selection** (21 claims): `-92`, `-93`, `-94`, `-95`, `-96`,
+  `-97`, `-124`, `-128`, `-131`
+- **Structured Output & Schemas** (22 claims): `-14`, `-50`, `-51`, `-52`,
+  `-53`, `-54`, `-55`, `-56`, `-57`, `-58`, `-59`, `-127`, `-129`, `-130`
+- **Caching & Reuse** (19 claims): `-83`, `-84`, `-85`, `-86`, `-87`, `-88`,
+  `-89`, `-91`, `-116`, `-117`, `-118`, `-119`, `-120`, `-121`
+- **Cost & Model Selection** (19 claims): `-60`, `-61`, `-62`, `-63`, `-64`,
+  `-65`, `-66`, `-67`, `-74`, `-76`, `-77`, `-79`, `-115`, `-122`, `-123`
+- **Latency & Streaming** (19 claims): `-27`, `-68`, `-69`, `-70`, `-71`,
+  `-72`, `-73`, `-108`, `-109`, `-110`, `-111`, `-112`, `-113`, `-114`,
+  `-125`, `-126`
+- **Failures & Maintenance** (17 claims): `-98`, `-99`, `-101`, `-102`,
+  `-103`, `-104`, `-105`, `-106`, `-107`
 
-**Uncovered by the bank:** `-14` and `-27` key no question. `-14` is the 2024
-form of a finding that `-15` and `-16` refine, and `-27` is a weaker form of
-`-25`. The contested row `-24` keys nothing by design.
+**Folklore by line, for the distractors:** Tool Calling & Selection `-13`.
+Structured Output & Schemas `-20`, `-82`. Caching & Reuse `-40`, `-90`. Cost &
+Model Selection `-33`, `-75`, `-78`, `-80`. Latency & Streaming `-26`, `-81`.
+Failures & Maintenance `-44`, `-100`. The contested row `-24` keys nothing by
+design.
+
+**Still thin, for the next pass on this bank:** whether streaming changes how
+often a client acts on an answer that later changes, and the token bill of one
+application tracked over months. No query reached either.
 
 **What no claim here can reach.** Prices, rate-limit numbers and parameter
 names for a given provider. These change by the month and are reference
