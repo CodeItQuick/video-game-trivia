@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 import { HOST, SESSION } from '../../support/api';
+import { mockFetchHolding } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -259,16 +260,11 @@ describe('GamePlay – answerQuestion fetch', () => {
   });
 
   it('disables the answer buttons while an answer is in flight', async () => {
-    let releaseAnswer: () => void = () => {};
-    const answerHeld = new Promise<void>((resolve) => { releaseAnswer = resolve; });
-    let call = 0;
-    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => {
-      const responses = [makeAskResponse(), makeAnswerResponse(), makeEndTurnResponse(), makeAskResponse()];
-      const body = responses[call] ?? responses[responses.length - 1];
-      if (call === 1) await answerHeld; // hold the answer request open
-      call++;
-      return { ok: true, json: () => Promise.resolve(body) };
-    }));
+    // Call 1 is the answer request, held open.
+    const releaseAnswer = mockFetchHolding(
+      [makeAskResponse(), makeAnswerResponse(), makeEndTurnResponse(), makeAskResponse()],
+      1,
+    );
 
     const wrapper = mountGamePlay();
     await flushPromises();
