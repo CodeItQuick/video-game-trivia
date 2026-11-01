@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
 import { openTrack, startBranch, playToGameOver, firstOption } from './support/candidate';
+import { contrastRatio } from './support/styles';
 const { branchId, quiz } = trackBranches[0]!;
 
 /**
@@ -43,13 +44,14 @@ test('a failed end-turn does not raise a banner the player cannot act on', async
     await page.route('**/api/end-turn**', route => route.abort());
 
     await startBranch(page, branchId);
+    const endTurnFailed = page.waitForEvent('requestfailed', request => request.url().includes('/api/end-turn'));
     await firstOption(page).click();
-    await page.waitForTimeout(600);
+    await endTurnFailed;
 
     // The answer landed and the next question loaded, so there is nothing for
     // the player to retry. Previously this painted "Failed to advance turn".
-    await expect(page.getByText('Failed to advance turn')).toHaveCount(0);
     await expect(firstOption(page)).toBeVisible();
+    await expect(page.getByText('Failed to advance turn')).toHaveCount(0);
 });
 
 test.describe('the result modals are real dialogs', () => {
@@ -57,30 +59,27 @@ test.describe('the result modals are real dialogs', () => {
         await startBranch(page, branchId);
         await playToGameOver(page, quiz);
         await page.getByRole('button', { name: 'Review your answers' }).click();
-        await page.waitForTimeout(400);
+        await expect(page.locator('#question-history-modal')).toBeVisible();
     };
 
     test('it opens modally, moves focus in and names itself', async ({ page }) => {
         await openHistory(page);
 
-        const state = await page.evaluate(() => {
-            const d = document.querySelector('#question-history-overlay') as HTMLDialogElement;
-            return {
-                open: d.open,
-                isTopLayer: d.matches(':modal'),
-                labelledBy: d.getAttribute('aria-labelledby'),
-                focusInside: d.contains(document.activeElement),
-            };
+        const dialogState = () => page.locator('#question-history-overlay').evaluate((d: HTMLDialogElement) => ({
+            open: d.open,
+            isTopLayer: d.matches(':modal'),
+            labelledBy: d.getAttribute('aria-labelledby'),
+            focusInside: d.contains(document.activeElement),
+        }));
+        await expect.poll(dialogState).toEqual({
+            open: true, isTopLayer: true, labelledBy: 'question-history-title', focusInside: true,
         });
-        expect(state).toMatchObject({ open: true, isTopLayer: true, labelledBy: 'question-history-title' });
-        expect(state.focusInside).toBe(true);
     });
 
     test('Escape closes it and focus returns to the trigger', async ({ page }) => {
         await openHistory(page);
 
         await page.keyboard.press('Escape');
-        await page.waitForTimeout(300);
 
         await expect(page.locator('#question-history-modal')).toHaveCount(0);
         await expect(page.getByRole('button', { name: 'Review your answers' })).toBeFocused();
@@ -99,18 +98,15 @@ test.describe('the result modals are real dialogs', () => {
 
 test('landmark, skip link and nav semantics', async ({ page }) => {
     await page.goto('/?track=backend-developer');
-    const probe = await page.evaluate(() => ({
+    const landmarks = () => page.evaluate(() => ({
         mains: document.querySelectorAll('main').length,
         navIsButton: document.querySelector('nav [aria-current], nav button')?.tagName,
         navLinks: document.querySelectorAll('nav a').length,
     }));
-    console.log('PROBE ' + JSON.stringify(probe));
-    expect(probe).toMatchObject({ mains: 1, navIsButton: 'BUTTON', navLinks: 0 });
+    await expect.poll(landmarks).toEqual({ mains: 1, navIsButton: 'BUTTON', navLinks: 0 });
 
     await page.keyboard.press('Tab');
-    const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
-    console.log('FIRST_TAB ' + JSON.stringify(first));
-    expect(first).toBe('Skip to content');
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
 
 test('the answer options carry a 3:1 boundary', async ({ page }) => {
@@ -119,26 +115,23 @@ test('the answer options carry a 3:1 boundary', async ({ page }) => {
     // button, whose sage border reads 4.35 and passed for the wrong reason.
     const option = firstOption(page);
     await expect(option).toBeVisible();
-    const c = await option.evaluate(b => ({
-        border: getComputedStyle(b).borderColor,
-        page: getComputedStyle(document.body).backgroundColor,
-    }));
-    const n = (s: string) => s.match(/\d+/g)!.slice(0, 3).map(Number);
-    const lum = (t: number[]) => { const f = (v: number) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
-        return 0.2126 * f(t[0]!) + 0.7152 * f(t[1]!) + 0.0722 * f(t[2]!); };
-    const [a, b] = [lum(n(c.border)), lum(n(c.page))];
-    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    console.log('BORDER_RATIO ' + ratio.toFixed(2));
-    expect(ratio).toBeGreaterThanOrEqual(3);
+    const borderRatio = async () => {
+        const colors = await option.evaluate(b => ({
+            border: getComputedStyle(b).borderColor,
+            page: getComputedStyle(document.body).backgroundColor,
+        }));
+        return contrastRatio(colors.border, colors.page);
+    };
+    await expect.poll(borderRatio).toBeGreaterThanOrEqual(3);
 });
 
 test('the modal heading does not outrank the page h1', async ({ page }) => {
     await startBranch(page, branchId);
     await playToGameOver(page, quiz);
-    const h1 = await page.locator('h1').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    const fontSizeOf = (selector: string) =>
+        page.locator(selector).evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    const h1 = await fontSizeOf('h1');
     await page.getByRole('button', { name: 'Review your answers' }).click();
-    await page.waitForTimeout(400);
-    const h2 = await page.locator('#question-history-modal h2').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-    console.log(`HEADINGS h1=${h1} h2=${h2}`);
-    expect(h2).toBeLessThan(h1);
+
+    await expect.poll(() => fontSizeOf('#question-history-modal h2')).toBeLessThan(h1);
 });
