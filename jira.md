@@ -18149,8 +18149,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-392 · Offer the Building on LLM APIs topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-391
+
+**Shipped:** 2026-11-01. `llm-apis-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state on this branch. `bank-grid.mjs` shows every category at 16 or more and
+no empty cell. Server 319 and frontend 697 passing. No component work: the
+picker has been one component since QUIZ-162. Other epics running in parallel
+may add their own areas to `UNDER_CONVERSION`, and the merge keeps theirs.
 **Discovered by:** planning E30 on 2026-11-01.
 
 QUIZ-291 is the template.
