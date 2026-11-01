@@ -16662,8 +16662,22 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-350 · Take the remaining How LLMs Work categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-349
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 25 sources, **15 keyable
+claims and 2 folklore rows** (`-115` to `-131`). Sampling & Reproducibility went
+from 13 to 19 on decoding strategy, Hallucination & Fabrication from 15 to 20
+on fabricated references (graded `strong` on four studies), and
+Self-Correction & Sycophancy from 15 to 19 on multi-model debate, where the
+finding that voting carries most of the gain is graded `strong`. The attack in
+which one persuasive agent misleads a debate came back in the same query and is
+left to `ai_security`. **Keyable claims 110, every line at 16 or more by hand
+count**, so the gate holds. `claim-budget.mjs` still reports 2 to 8 a line
+because it counts referenced claims only, and QUIZ-351 is what makes it report
+the ledger, as QUIZ-288 recorded for E23. Rate 5 keyable a query. Folklore 19.
+Lines: Sampling 19, Tokens & Training 16, Hallucination 20, Confidence 16,
+Self-Correction & Sycophancy 19, Model Versions & Scale 16.
 **Discovered by:** planning E27 on 2026-11-01.
 
 QUIZ-288 is the template.

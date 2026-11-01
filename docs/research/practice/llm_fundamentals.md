@@ -3,7 +3,7 @@
 - **Area:** `llm_fundamentals`
 - **Banks:** `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-309, for the `llm-fundamentals`
@@ -152,6 +152,23 @@ moves, and a claim with no generation is unusable.
 | llm_fundamentals-112 | Reasoning models collapse to near-zero accuracy beyond a complexity threshold, and on easy tasks a standard model can beat them | moderate | Frontier reasoning models in controllable puzzles in 2025. Their reasoning effort fell near the collapse point despite budget to spare. One study | [126] | — |
 | llm_fundamentals-113 | Longer reasoning can make a model more distracted by irrelevant information, and each model family fails differently | moderate | Claude and OpenAI o-series reasoning models in 2025: Claude grew more distracted, o-series overfit to the problem framing. One study | [122] | — |
 | llm_fundamentals-114 | Letting a reasoning model think longer always improves its answer | folklore | Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions | [120][122][125][127] | — |
+| llm_fundamentals-115 | For a single answer, greedy decoding generally beats sampling, and high-temperature top-p or min-p sampling hurts precise tasks such as math | moderate | Open and closed models of several sizes on many benchmarks in 2024, and math reasoning in 2025, where errors came from sampling at a few sensitive positions | [128][129] | — |
+| llm_fundamentals-116 | Sampling several answers and keeping the best by a selection rule lets a small model match or beat a much larger one, such as GPT-4-Turbo | moderate | Open models of several sizes in 2024 with best-of-N selection. The selection rule is what makes it work, see `-11` and `-75`. One study | [128] | — |
+| llm_fundamentals-117 | On reasoning tasks with one checkable answer, a majority vote over several sampled reasoning paths beats one greedy pass, while self-reflection adds little | moderate | A 2026 controlled comparison with 9 to 15 points over greedy, and a 2026 study of 34 configurations where self-consistency gained but saturated early. Read with `-75`, where no single answer can be checked | [130][131] | — |
+| llm_fundamentals-118 | Nucleus sampling grows incoherent at high temperature, and sampling methods that adapt the cut-off to the model's confidence keep more quality | moderate | Mistral and Llama 3 families from 1B to 123B with min-p in 2024, and math reasoning with selective sampling in 2025 | [129][132] | — |
+| llm_fundamentals-119 | Choosing tokens by the gap between a strong and a weak model, called contrastive decoding, beats greedy decoding on reasoning: LLaMA-65B then outperformed GPT-3.5 on GSM8K | moderate | LLaMA-65B in 2023 on HellaSwag and GSM8K. One study | [133] | — |
+| llm_fundamentals-120 | In generated code, a few hard tokens at the start of a block carry most of the uncertainty, so a temperature adapted per token beats one fixed temperature | moderate | Code models of several sizes on two code datasets, 2023. One study | [134] | — |
+| llm_fundamentals-121 | Chat models fabricate a large share of the references they cite | strong | GPT-3.5 and GPT-4 literature reviews in 2023 (55 and 18 percent of 636 citations), 69 percent of 59 references in medical answers in 2023, GPT-3.5 and GPT-4 at 36 and 5.4 percent in 2024, and Bard at 91 percent in 2024 | [135][136][137][138] | — |
+| llm_fundamentals-122 | Newer models fabricate fewer references, but not none: rates fell from GPT-3.5 to GPT-4 and stayed above zero in 2025 and 2026 models | moderate | GPT-3.5 to GPT-4 in 2023 to 2024, GPT-4o at 19.9 percent in 2025, and GPT-5.3, DeepSeek-V3 and Grok-4 at 8 to 50 percent fabrication in 2026 | [135][138][139][140] | — |
+| llm_fundamentals-123 | Reference fabrication rises when the topic is less familiar or the request more specialized | moderate | GPT-4o on mental health topics in 2025 (6 percent for a familiar disorder, about 29 for less familiar ones), and GPT-3.5 and GPT-4 on economics topics in 2023, less reliable as prompts got more specific | [140][141] | — |
+| llm_fundamentals-124 | Fabricated references are plausible recombinations of real authors, real journals and fitting titles, so they look credible | moderate | ChatGPT in 2023 on medical questions, student-submitted citations in 2023, and ChatGPT 5-mini in 2026, whose phantom citations recurred across many papers | [137][143][144] | — |
+| llm_fundamentals-125 | Even the real references that a model cites often carry substantive errors | moderate | 43 percent of GPT-3.5's and 24 percent of GPT-4's real citations in 2023, and 45.4 percent of GPT-4o's in 2025, most often a wrong DOI | [135][140] | — |
+| llm_fundamentals-126 | A reference with a fitting title, real author names and a proper DOI format is real | folklore | Searched for and contradicted: fabricated references reuse real authors and credible journal formats, and "deceptively real" was the 2023 verdict | [137][143] | — |
+| llm_fundamentals-127 | Most of the gain from making several models debate comes from majority voting, and debate alone does not improve expected correctness | strong | The 2023 debate paper reported gains over one model. Systematic 2023 to 2025 evaluations on seven to nine benchmarks found debate often no better than chain of thought or self-consistency at more cost | [145][147][148][149] | — |
+| llm_fundamentals-128 | Debate among similar models converges on the majority view, including a misconception the models share | moderate | A 2024 theoretical and empirical analysis on four benchmarks, and a 2025 controlled logic-puzzle study where majority pressure suppressed independent correction | [150][151] | — |
+| llm_fundamentals-129 | Debate helps when the debating models differ: a mix of model families beats copies of one model | moderate | Gemini-Pro, Mixtral and PaLM 2-M beat GPT-4 on GSM-8K after four rounds in 2024, and 2025 studies found heterogeneity the most reliable improvement | [147][151][152] | — |
+| llm_fundamentals-130 | Once a model is confident in an answer, reflecting on it rarely produces a new idea even when the answer is wrong | moderate | ChatGPT-era models in 2023, named Degeneration-of-Thought, and a 2026 comparison where self-reflection gave only marginal gains for smaller non-reasoning models | [130][146] | — |
+| llm_fundamentals-131 | Making several copies of one model debate an answer reliably beats taking a simple majority vote | folklore | Searched for and contradicted: majority voting accounted for most of the gains attributed to debate, and debate often failed to beat self-consistency | [147][148][149] | — |
 
 ## Research log
 
@@ -162,6 +179,7 @@ moves, and a claim with no generation is unusable.
 | 3 | 2026-11-01 | L3 | 3 | Boundaries tightened on `-08`, `-22` and `-37`, and 21 keyable claims, `-42` to `-62`, from the moderators that the boundary queries returned |
 | 4 | 2026-11-01 | L3 | 5 | Folklore pass: 7 folklore rows, 1 contested, and 26 keyable claims, `-63` to `-96`, on scale, outdated APIs, user mental models and abstention |
 | 5 | 2026-11-01 | L3 | 3 | Aimed at Tokens & Training and Model Versions & Scale: 16 keyable claims and 2 folklore rows, `-97` to `-114`, on the reversal curse, pretraining frequency and test-time reasoning length |
+| 6 | 2026-11-01 | L3 | 3 | Aimed at Sampling, Hallucination and Self-Correction & Sycophancy: 15 keyable claims and 2 folklore rows, `-115` to `-131`, on decoding strategy, fabricated references and multi-model debate |
 
 ### Queries already run
 
@@ -188,6 +206,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `reversal curse language models trained on A is B fail to infer B is A`
 - `pretraining term frequency predicts LLM accuracy long-tail knowledge memorization`
 - `reasoning models overthinking longer chains of thought reduce accuracy test-time compute scaling limits`
+- `decoding strategies greedy versus nucleus top-p sampling effect on LLM code generation and reasoning quality`
+- `fabricated references citations generated by ChatGPT GPT-4 hallucination rate`
+- `multi-agent debate between language models improves factuality and reasoning versus self-refine`
 
 ## Open gaps
 
@@ -215,6 +236,14 @@ Model Versions & Scale gained test-time reasoning length (`-108` to `-114`).
 The test-time rows sit on the seam with `prompting`, which owns chain of
 thought as a prompt. They are graded here because they measure a reasoning
 model's own thinking budget, not the wording of a prompt.
+
+**Pass 6 took every line past the gate of 16.** Hand count of keyable rows by
+line: Sampling & Reproducibility 19, Tokens & Training 16 (plus the 4
+provisional long-context rows), Hallucination & Fabrication 20, Confidence &
+Calibration 16, Self-Correction & Sycophancy 19, Model Versions & Scale 16.
+Multi-model debate (`-127` to `-131`) is graded here as feedback from other
+models. The attack in which one persuasive agent misleads a debate came back
+in the same query and is left to `ai_security`.
 
 **The category lines, from QUIZ-345.** Sampling & Reproducibility,
 Tokens & Training, Hallucination & Fabrication, Confidence & Calibration,
@@ -382,3 +411,28 @@ they are used.
 125. [Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet](https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop) (J. Zhao et al., 2025, 11 citations, ArXiv, DOI: 10.48550/arxiv.2509.06861)
 126. [The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity](https://consensus.app/papers/details/d816f0f098225e7d9127e087e9ccde99/?utm_source=claude_desktop) (P. Shojaee et al., 2025, 529 citations, ArXiv, DOI: 10.48550/arxiv.2506.06941)
 127. [Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models](https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop) (Soumya Suvra Ghosal et al., 2025, 45 citations, Advances in Neural Information Processing Systems 38, DOI: 10.52202/085713-5747)
+128. [The Good, The Bad, and The Greedy: Evaluation of LLMs Should Not Ignore Non-Determinism](https://consensus.app/papers/details/4ab39857b9db5eeea34395e18c708ca1/?utm_source=claude_desktop) (Yifan Song et al., 2024, 197 citations, DOI: 10.48550/arxiv.2407.10457)
+129. [Control the Temperature: Selective Sampling for Diverse and High-Quality LLM Outputs](https://consensus.app/papers/details/b9dc11d88e3259269b8c73ced65c558a/?utm_source=claude_desktop) (S. Troshin et al., 2025, 23 citations, ArXiv, DOI: 10.48550/arxiv.2510.01218)
+130. [Enhancing reasoning accuracy in large language models during inference time](https://consensus.app/papers/details/8bc91e3687ba523687a8477a74f43f84/?utm_source=claude_desktop) (Vinayak Sharma et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2603.21301)
+131. [Multi-Agent Reasoning Improves Compute Efficiency: Pareto-Optimal Test-Time Scaling](https://consensus.app/papers/details/8027f2009ae9533cb7e3133e19adbd8b/?utm_source=claude_desktop) (F. Wunderlich et al., 2026, 5 citations, ArXiv, DOI: 10.18653/v1/2026.acl-srw.1)
+132. [Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs](https://consensus.app/papers/details/62b7ec28b3a0528c86632fe083c6b805/?utm_source=claude_desktop) (M. Nguyen et al., 2024, 183 citations, DOI: 10.48550/arxiv.2407.01082)
+133. [Contrastive Decoding Improves Reasoning in Large Language Models](https://consensus.app/papers/details/35731ac283625f448fcd166e3cba82d8/?utm_source=claude_desktop) (Sean O'Brien et al., 2023, 75 citations, ArXiv, DOI: 10.48550/arxiv.2309.09117)
+134. [Hot or Cold? Adaptive Temperature Sampling for Code Generation with Large Language Models](https://consensus.app/papers/details/5531d689f4115c6085c1ef530309b4e1/?utm_source=claude_desktop) (Yu-Qi Zhu et al., 2023, 98 citations, DOI: 10.1609/aaai.v38i1.27798)
+135. [Fabrication and errors in the bibliographic citations generated by ChatGPT](https://consensus.app/papers/details/c5feb2bfe92c5dd5a79feb667ebfbd4a/?utm_source=claude_desktop) (William H. Walters et al., 2023, 548 citations, Scientific Reports, DOI: 10.1038/s41598-023-41032-5)
+136. [Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis](https://consensus.app/papers/details/5cd8dd78481e561688e4712599e8078a/?utm_source=claude_desktop) (Michaël Chelli et al., 2024, 473 citations, Journal of Medical Internet Research, DOI: 10.2196/53164)
+137. [Learning to Fake It: Limited Responses and Fabricated References Provided by ChatGPT for Medical Questions](https://consensus.app/papers/details/a2878b8591915342a485e2db3aa7ca63/?utm_source=claude_desktop) (J. Gravel et al., 2023, 237 citations, Mayo Clinic Proceedings: Digital Health, DOI: 10.1016/j.mcpdig.2023.05.004)
+138. [ChatGPT as Research Scientist: Probing GPT's capabilities as a Research Librarian, Research Ethicist, Data Generator, and Data Predictor](https://consensus.app/papers/details/ee0fe362fa135e06a5758ec12ad87837/?utm_source=claude_desktop) (Steven A. Lehr et al., 2024, 82 citations, Proceedings of the National Academy of Sciences of the United States of America, DOI: 10.1073/pnas.2404328121)
+139. [Hallucination Rate of Peer-Reviewed Citations Generated by Large Language Models in Neurocritical Care](https://consensus.app/papers/details/e30b2b5bc4905ac99df84359a499b76f/?utm_source=claude_desktop) (Ali Seifi et al., 2026, 0 citations, Critical Care Explorations, DOI: 10.1097/cce.0000000000001474)
+140. [Influence of Topic Familiarity and Prompt Specificity on Citation Fabrication in Mental Health Research Using Large Language Models: Experimental Study](https://consensus.app/papers/details/6ef2738d0ec6551584b3db1716be0089/?utm_source=claude_desktop) (Jake Linardon et al., 2025, 48 citations, JMIR Mental Health, DOI: 10.2196/80371)
+141. [ChatGPT Hallucinates Non-existent Citations: Evidence from Economics](https://consensus.app/papers/details/5c98b404a34a55e3a797168696ab8ca2/?utm_source=claude_desktop) (Joy A. Buchanan et al., 2023, 42 citations, The American Economist, DOI: 10.1177/05694345231218454)
+142. [Hallucination in AI-generated financial literature reviews: evaluating bibliographic accuracy](https://consensus.app/papers/details/01dc114ed2ed5b6ea2160a16a0a2075d/?utm_source=claude_desktop) (Orhan Erdem et al., 2024, 16 citations, International Journal of Data Science and Analytics, DOI: 10.1007/s41060-025-00731-0)
+143. [How unique are hallucinated citations offered by generative Artificial Intelligence models?](https://consensus.app/papers/details/588c7161b9c751b88fe33376a9f1cccb/?utm_source=claude_desktop) (D. H. Spennemann, 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2604.16407)
+144. [Hallucinated Citation Analysis: Delving into Student-Submitted AI-Generated Sources at the University of Mississippi](https://consensus.app/papers/details/3a8533b0a6415124b774f44df7278808/?utm_source=claude_desktop) (A. Watson, 2024, 9 citations, The Serials Librarian, DOI: 10.1080/0361526x.2024.2433640)
+145. [Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://consensus.app/papers/details/9f340342ab41509887e5a52bc07e6dd0/?utm_source=claude_desktop) (Yilun Du et al., 2023, 2534 citations, DOI: 10.48550/arxiv.2305.14325)
+146. [Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate](https://consensus.app/papers/details/208317d4064351d0a3b0e032ccbd38de/?utm_source=claude_desktop) (Tian Liang et al., 2023, 1495 citations, DOI: 10.48550/arxiv.2305.19118)
+147. [If Multi-Agent Debate is the Answer, What is the Question?](https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop) (Hang-Fan Zhang et al., 2025, 28 citations, ArXiv, DOI: 10.48550/arxiv.2502.08788)
+148. [Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?](https://consensus.app/papers/details/17ad64aabfbf5fae8c9857a62cfcecc5/?utm_source=claude_desktop) (Hyeong Kyu Choi et al., 2025, 108 citations, ArXiv, DOI: 10.48550/arxiv.2508.17536)
+149. [Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs](https://consensus.app/papers/details/f6d1268fa91c578198b21a1b10cdf078/?utm_source=claude_desktop) (Andries P. Smit et al., 2023, 174 citations, DOI: 10.48550/arxiv.2311.17371)
+150. [Multi-LLM Debate: Framework, Principals, and Interventions](https://consensus.app/papers/details/57f6b2f30186577697000afe85cbdc60/?utm_source=claude_desktop) (Andrew Estornell et al., 2024, 136 citations, Advances in Neural Information Processing Systems 37, DOI: 10.52202/079017-0911)
+151. [Can LLM Agents Really Debate? A Controlled Study of Multi-Agent Debate in Logical Reasoning](https://consensus.app/papers/details/bc0318f81967591683a3349c0ea91a56/?utm_source=claude_desktop) (Hao-Lun Wu et al., 2025, 37 citations, ArXiv, DOI: 10.48550/arxiv.2511.07784)
+152. [Diversity of Thought Elicits Stronger Reasoning Capabilities in Multi-Agent Debate Frameworks](https://consensus.app/papers/details/cb0dec2135195613aaa4b18e439fd347/?utm_source=claude_desktop) (Mahmood Hegazy, 2024, 20 citations, ArXiv, DOI: 10.33140/jrar)
