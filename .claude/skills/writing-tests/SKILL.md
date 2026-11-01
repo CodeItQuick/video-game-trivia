@@ -48,6 +48,7 @@ false hit fewer. Five checks came in as failures on the same day:
 | Test with no assertion | 0 |
 | Comparison folded into a boolean assertion | 0 |
 | One test body written twice in one file | 0 |
+| A fake, spy or stub left in place after the test | 5 in 3 frontend files, all `vi.stubGlobal` |
 
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
@@ -140,10 +141,10 @@ ledger grades came in:
 
 Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
 
-`scripts/validate-tests.e2e.test.mjs` has one `describe` for each failure
-rule. Its `fails` test holds the smallest test that breaks the rule, and its
-`passes` test holds the same test, fixed. Read it for a worked example of a
-rule. The validator's own tests run with
+`scripts/validate-tests.e2e.test.mjs` is a taxonomy of test smells in seven
+families, from "an assertion that does not run on every pass" to "what the
+validator reads as a test". Each rule has several failing variants, each with
+its reason, and the fixes that pass. Read it for a worked example of a rule. The validator's own tests run with
 `node --test ".claude/skills/writing-tests/scripts/*.test.mjs"` and must pass its own
 checks.
 
@@ -202,6 +203,13 @@ checks.
 - **One test body is not written twice in one file.** The check is per file:
   the bank tests share a body word for word and check different banks through
   their imports. code_quality-48 (moderate).
+- **Restore every fake, spy and stub in an `afterEach` or `afterAll`.**
+  `useFakeTimers` needs `useRealTimers`, `spyOn` needs `restoreAllMocks` or
+  `mockRestore`, `stubGlobal` needs `unstubAllGlobals`, and `stubEnv` needs
+  `unstubAllEnvs`. A restore at the end of a test body does not count: a
+  failed assertion before it skips it, and every later test inherits the
+  fake. software_testing-15 and -83 (strong). The check reads one file, so a
+  setup inside a `support/` helper is not seen.
 
 ## Fixing the shapes
 

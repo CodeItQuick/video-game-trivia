@@ -7,8 +7,8 @@
 // different things on different runs, so a pass means "one of several things
 // held" and a failure does not say which. Also: one helper body copied into
 // two spec files, under any name. Also, inside a test body: ambient state, a
-// fixed sleep, no assertion, a comparison folded into a boolean, and one test
-// body written twice.
+// fixed sleep, no assertion, a comparison folded into a boolean, one test
+// body written twice, and a fake, spy or stub that no after-hook restores.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
@@ -77,6 +77,19 @@ const CONTROLS = {
 const SLEEPS = [
     { pattern: /\.waitForTimeout\s*\(/g, name: 'waitForTimeout()' },
     { pattern: /\bsetTimeout\s*\(/g, name: 'setTimeout()', exempt: 'clock' },
+];
+
+/**
+ * A fake, spy or stub that outlives its test makes the next test depend on
+ * order (software_testing-15, strong) and on state it does not control (-83).
+ * The restore counts only inside an `afterEach` or `afterAll`: at the end of a
+ * test body it is skipped when an earlier assertion fails.
+ */
+const LEAKS = [
+    { setup: /\b(?:vi|jest)\.useFakeTimers\s*\(/g, restore: /\b(?:vi|jest)\.useRealTimers\s*\(/, name: 'useFakeTimers()', needs: 'useRealTimers()' },
+    { setup: /\b(?:vi|jest)\.spyOn\s*\(/g, restore: /\b(?:vi|jest)\.restoreAllMocks\s*\(|\.mockRestore\s*\(/, name: 'spyOn()', needs: 'restoreAllMocks() or mockRestore()' },
+    { setup: /\bvi\.stubGlobal\s*\(/g, restore: /\bvi\.unstubAllGlobals\s*\(/, name: 'stubGlobal()', needs: 'unstubAllGlobals()' },
+    { setup: /\bvi\.stubEnv\s*\(/g, restore: /\bvi\.unstubAllEnvs\s*\(/, name: 'stubEnv()', needs: 'unstubAllEnvs()' },
 ];
 
 /** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
@@ -249,6 +262,7 @@ export function checkFile(path, source) {
     const unasserted = [];
     const folded = [];
     const bodies = [];
+    const leaks = [];
     const controlled = kind => kind && CONTROLS[kind].test(clean);
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
@@ -301,6 +315,15 @@ export function checkFile(path, source) {
         bodies.push({ at: `${path}:${span.line}`, body: normalisedBody(source, span) });
     }
 
+    const hooks = testBodies(clean, '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(');
+    const restoredInHook = restore => hooks.some(hook => restore.test(clean.slice(hook.start, hook.end)));
+    for (const { setup, restore, name, needs } of LEAKS) {
+        if (restoredInHook(restore)) continue;
+        for (const match of clean.matchAll(setup)) {
+            leaks.push(`${path}:${lineOf(clean, match.index)}: ${name} with no ${needs} in an afterEach or afterAll`);
+        }
+    }
+
     for (const span of helpers) {
         if (tests.some(t => span.start > t.start && span.end < t.end)) continue;
         for (const hit of hitsIn(clean, span, [])) {
@@ -308,7 +331,7 @@ export function checkFile(path, source) {
         }
     }
 
-    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies };
+    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies, leaks };
 }
 
 /**
@@ -496,6 +519,7 @@ export function main(argv) {
     const unasserted = [];
     const folded = [];
     const bodies = [];
+    const leaks = [];
     const definitions = new Map();
 
     for (const file of files) {
@@ -510,6 +534,7 @@ export function main(argv) {
         unasserted.push(...result.unasserted);
         folded.push(...result.folded);
         bodies.push(...result.bodies);
+        leaks.push(...result.leaks);
         definitions.set(path, definitionsIn(source));
     }
 
@@ -535,8 +560,9 @@ export function main(argv) {
     report('Failures — test with no assertion', unasserted);
     report('Failures — comparison folded into a boolean assertion', folded);
     report('Failures — same test body twice', twiceWritten);
+    report('Failures — a fake, spy or stub left in place after the test', leaks);
 
-    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten];
+    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten, leaks];
     if (failed.some(list => list.length)) return 1;
 
     console.log('\nNo test-body failure, and no copied helper or test.');
