@@ -524,6 +524,204 @@ const staffPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Combined Techniques'],
         explanation: 'On Gemma 3 and MedGemma models in 2026, medical fine-tuning gained 4.6 points alone and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy.'
     },
+    {
+        setup: 'A 2023 study measured how much models of increasing size depend on their own stated reasoning.',
+        question: 'As models grew, how did faithfulness change on most tasks?',
+        a: 'It increased',
+        b: 'It stayed constant',
+        c: 'It decreased',
+        e: 'It became perfect',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Model Scale'],
+        explanation: 'As models became larger and more capable, they produced less faithful reasoning on most tasks studied in 2023, measured by editing the reasoning and checking whether the answer changed with it.'
+    },
+    {
+        setup: 'A 2023 study tested whether "let\'s think step by step" still helped ChatGPT on arithmetic.',
+        question: 'What did it suggest about the model?',
+        a: 'It cannot do math',
+        b: 'It ignores prompts',
+        c: 'It already reasons',
+        e: 'It refuses steps',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Instruction Tuning'],
+        explanation: 'On ChatGPT in 2023, chain of thought no longer helped on arithmetic, where the model already generated steps without being asked, which the authors read as a sign that training had built the instruction in. It still helped some other tasks.'
+    },
+    {
+        setup: 'A pipeline inserts redundant extra steps into a model\'s chain of thought before it continues.',
+        question: 'How much accuracy did that cost in a 2026 study?',
+        a: 'About 60%',
+        b: 'About 30%',
+        c: 'Under 6%',
+        e: 'About 90%',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Corrupted Reasoning'],
+        explanation: 'Across 13 models in 2026, extra irrelevant steps cost only 0 to 6 percent accuracy even for the smallest models, while arithmetic errors in the chain cost small models 50 to 60 percent.'
+    },
+    {
+        setup: 'Your evaluation of GPT-4o and Gemini 1.5 Pro on visual multiple-choice uses one prompt phrasing.',
+        question: 'How far did phrasing move multimodal accuracy in 2025?',
+        a: 'Under 1%',
+        b: 'About 3%',
+        c: 'About 15%',
+        e: 'Over 60%',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Multimodal Models'],
+        explanation: 'Across ten multimodal models on three benchmarks in 2025, minor variations in phrasing and structure moved accuracy by up to 15 percent, and proprietary models were more sensitive to phrasing than open ones.'
+    },
+    {
+        setup: 'Your few-shot examples all share one layout, and production inputs arrive in many layouts.',
+        question: 'What did a 2025 method do to reduce brittleness?',
+        a: 'Removed examples',
+        b: 'Fixed one style',
+        c: 'Varied example styles',
+        e: 'Added personas',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Few-Shot Prompting'],
+        explanation: 'Diversifying the formatting styles used across the few-shot examples reduced style-induced brittleness and improved performance across prompt variations and datasets on several open models in 2025.'
+    },
+    {
+        setup: 'A 2024 study changed one kind of linguistic feature at a time across 120 tasks.',
+        question: 'Which change showed the most promise?',
+        a: 'Discourse order',
+        b: 'Prompt length',
+        c: 'Vocabulary choice',
+        e: 'Punctuation only',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Word Choice'],
+        explanation: 'Across five models and 120 tasks in 2024, changes in morphology and vocabulary showed the most promise for improving prompts, with a 6.7 percent median gain on Mixtral 8x7B, while prompt length and other factors were controlled.'
+    },
+    {
+        setup: 'Your classifier\'s pretraining bias keeps it favoring one label, and few-shot examples did not fix it.',
+        question: 'What could hundreds of examples do, per 2024 work?',
+        a: 'Nothing more',
+        b: 'Worsen the bias',
+        c: 'Override the bias',
+        e: 'Erase the context',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Many-Shot'],
+        explanation: 'Unlike few-shot prompting, many-shot prompting with hundreds or thousands of examples overrode pretraining biases and performed comparably to fine-tuning on 2024 frontier models, at an inference cost that grows linearly with the examples.'
+    },
+    {
+        setup: 'A model must learn an input-to-label mapping it never saw in pretraining, from examples alone.',
+        question: 'What did a 2023 study find helps that ability?',
+        a: 'Fewer examples overall',
+        b: 'Smaller model sizes',
+        c: 'Scale, more examples',
+        e: 'Shorter label names',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Task Learning'],
+        explanation: 'Across GPT-3, LLaMA and OPT in 2023, the ability to learn new input-label mappings from examples improved with model scale and with more demonstrations, while recognizing a known task did not.'
+    },
+    {
+        setup: 'A 2021 study argued that few-shot examples in GPT-3 often work differently than people assume.',
+        question: 'What did it say the examples mainly do?',
+        a: 'Teach new skills',
+        b: 'Add more randomness',
+        c: 'Locate known tasks',
+        e: 'Slow the model',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Zero-Shot'],
+        explanation: 'With GPT-3 in 2021, zero-shot prompts could beat few-shot prompts, and the authors argued that few-shot examples mainly locate a task the model already learned rather than teach it a new one.'
+    },
+    {
+        setup: 'In 2023, a designed role-play prompt was compared with zero-shot prompting on ChatGPT across twelve benchmarks.',
+        question: 'Besides raising accuracy, what did the role-play act as?',
+        a: 'A safety filter',
+        b: 'A memory aid',
+        c: 'A reasoning trigger',
+        e: 'A format guide',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Model Generations'],
+        explanation: 'The role-play prompt raised ChatGPT\'s zero-shot accuracy, from 53.5 to 63.8 percent on AQuA, and acted as a trigger for step-by-step reasoning. A 2024 replication found no significant effect for expert prompting on later models.'
+    },
+    {
+        setup: 'Your research team plans to simulate survey respondents by giving a model their demographic personas.',
+        question: 'Where did a 2024 study find persona prompting helped most?',
+        a: 'Unanimous items',
+        b: 'Every item equally',
+        c: 'Mildly disputed items',
+        e: 'Factual items',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Persona Simulation'],
+        explanation: 'Persona variables explained less than 10 percent of annotation variance in 2024, so gains were modest overall, and persona prompting helped most where many annotators disagreed but only by a little.'
+    },
+    {
+        setup: 'In 2024, both positive and negative emotional phrases were found to raise GPT-4\'s benchmark scores.',
+        question: 'What does that suggest about the 2023 explanation of encouragement?',
+        a: 'It looks confirmed',
+        b: 'It looks stronger',
+        c: 'It looks doubtful',
+        e: 'It looks untested',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'Negative emotional stimuli raised scores by 12.89 percent on instruction induction across five models including GPT-4 in 2024, which undercuts the idea that encouragement was the active ingredient. A 2024 replication found little effect on later models.'
+    },
+    {
+        setup: 'Your team plans to fix agent unreliability by adding more scaffolding around a strong model.',
+        question: 'What did a 2026 synthesis of 27 papers find?',
+        a: 'Scaffolding always helps',
+        b: 'Length never matters',
+        c: 'Scaffolding is inconsistent',
+        e: 'Sub-tasks predict success',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Agent Reliability'],
+        explanation: 'A 2026 synthesis of 27 benchmark, taxonomy and audit papers found that agent failures compound nonlinearly with task length, strong sub-task results do not reliably become end-to-end success, and added scaffolding does not consistently improve reliability.'
+    },
+    {
+        setup: 'Your platform falls back to a different model mid-conversation when the first one is overloaded.',
+        question: 'What did a 2026 study find about such handoffs?',
+        a: 'They never matter',
+        b: 'They always help',
+        c: 'They shift outcomes',
+        e: 'They end sessions',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Model Switching'],
+        explanation: 'On CoQA and Multi-IF in 2026, a single handoff shifted strict success by -8 to +13 points, comparable to the gap between model tiers. Some models degraded under any foreign history and others improved.'
+    },
+    {
+        setup: 'Your long support conversations fail most when the key fact was stated many turns earlier.',
+        question: 'Which factor did a 2024 benchmark also tie to failure?',
+        a: 'Emoji use',
+        b: 'Greeting style',
+        c: 'Error propagation',
+        e: 'Reply length',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Error Propagation'],
+        explanation: 'Across ten 2024 models, the distance to the relevant content and susceptibility to error propagation were the key factors influencing multi-turn performance, which degraded significantly in most models.'
+    },
+    {
+        setup: 'A 2022 method had a language model write and select its own task instructions.',
+        question: 'On how many of 24 tasks did it match humans?',
+        a: '2 of 24',
+        b: '8 of 24',
+        c: '19 of 24',
+        e: '24 of 24',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Automatic Prompting'],
+        explanation: 'Automatically generated and selected instructions matched or beat human-written ones on 19 of 24 tasks with 2022 models. It shows that the handcrafting is automatable, not that the prompt stops mattering.'
+    },
+    {
+        setup: 'You migrate a prompt optimized for one model to another model, unchanged.',
+        question: 'What did a 2025 study call the resulting loss?',
+        a: 'Prompt decay',
+        b: 'Context rot',
+        c: 'Model drifting',
+        e: 'Token drift',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Model Drifting'],
+        explanation: 'A 2025 study found that reusing a prompt engineered for one model on another often performed substantially worse than a prompt optimized for the target, and called this common and severe effect model drifting. A 2024 study found templates do not transfer even within a model family.'
+    },
+    {
+        setup: 'You must choose what to teach 200 new hires about prompting.',
+        question: 'What did a 2024 randomized experiment favor?',
+        a: 'Role-play tricks',
+        b: 'Magic phrases',
+        c: 'Clear requirements',
+        e: 'Longer prompts',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Prompt Training'],
+        explanation: 'In a randomized experiment with 30 novices, requirement-focused training gave 20 percent gains against 1 percent for conventional training built around tricks such as role-play and "think step by step". Requirement quality tracked output quality.'
+    },
 ];
 
 export default staffPromptingQuestions;

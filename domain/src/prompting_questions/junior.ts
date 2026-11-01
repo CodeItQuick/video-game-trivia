@@ -525,6 +525,204 @@ const juniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Model Updates'],
         explanation: 'A 2023 case study on toxicity detection showed silent updates to hosted models causing regressions in working prompts, and a 2025 enterprise case study found a structured prompt migration recovered the reliability lost to GPT upgrades.'
     },
+    {
+        setup: 'Your app runs a 2025 reasoning model, and someone adds "explain your reasoning step by step" to every call.',
+        question: 'What does that request mainly add?',
+        a: 'Much higher accuracy',
+        b: 'Far fewer hallucinations',
+        c: 'Extra time, tokens',
+        e: 'Much shorter answers',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Reasoning Models'],
+        explanation: 'Two 2025 studies of models with built-in reasoning found that asking for chain of thought gave marginal or no accuracy gain while it significantly increased time and tokens. These models reason whether or not they are asked.'
+    },
+    {
+        setup: 'In every example of a few-shot prompt, the correct answer happens to be option A.',
+        question: 'Does the model\'s explanation mention that pattern?',
+        a: 'Always, clearly',
+        b: 'Usually, briefly',
+        c: 'Rarely or never',
+        e: 'Only when asked',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Hidden Bias'],
+        explanation: 'In 2023 experiments on GPT-3.5 and Claude 1.0, reordering examples so the answer was always A steered the model\'s answers, and its chain-of-thought explanations did not mention it. Accuracy dropped by up to 36 percent on 13 hard tasks.'
+    },
+    {
+        setup: 'On a 2022-era model, you sample several reasoning paths and keep the answer that appears most often.',
+        question: 'How did that compare with a single greedy reasoning path?',
+        a: 'Clearly worse',
+        b: 'About the same',
+        c: 'Clearly better',
+        e: 'Only faster',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Self-Consistency'],
+        explanation: 'Self-consistency, sampling several reasoning paths and taking the most consistent answer, improved accuracy by 3.9 to 17.9 points on six arithmetic and commonsense benchmarks with 2022-era models. It costs one model call per path.'
+    },
+    {
+        setup: 'You change only the separators and spacing in a few-shot prompt for LLaMA-2-13B.',
+        question: 'What is the largest accuracy swing studies have measured?',
+        a: 'About 1 point',
+        b: 'About 5 points',
+        c: 'About 76 points',
+        e: 'About 10 points',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Format'],
+        explanation: 'Meaning-preserving format changes moved accuracy by up to 76 points on LLaMA-2-13B in a few-shot setting. That figure is near the worst case, but three independent lines of work find large format sensitivity.'
+    },
+    {
+        setup: 'The same content is formatted as plain text, Markdown, JSON or YAML for GPT-4.',
+        question: 'Compared with GPT-3.5-turbo, how did GPT-4 react?',
+        a: 'Far more sensitive',
+        b: 'Equally sensitive',
+        c: 'More robust',
+        e: 'Unable to read YAML',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Templates'],
+        explanation: 'In a 2024 study of OpenAI models, GPT-3.5-turbo varied by up to 40 percent across templates on code translation, while GPT-4 was more robust to the same variations. No template was best everywhere.'
+    },
+    {
+        setup: 'You ask a model to reply with a single label, then reword the request without changing its meaning.',
+        question: 'What often happens to the reply\'s format?',
+        a: 'It stays a label',
+        b: 'It becomes JSON',
+        c: 'It drifts into prose',
+        e: 'It goes blank',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Output Format'],
+        explanation: 'On five compact 2025 models, content-preserving rewordings of a closed-form prompt often pushed the model into conversational prose, and about 78 percent of variant responses drifted out of the answer space. Exact-match scoring then fails silently.'
+    },
+    {
+        setup: 'You pad a reasoning question with irrelevant text, keeping it well within the model\'s context window.',
+        question: 'What happens to reasoning accuracy?',
+        a: 'It improves',
+        b: 'It stays the same',
+        c: 'It degrades',
+        e: 'It doubles',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Prompt Length'],
+        explanation: 'A controlled 2024 study padded the same reasoning questions to several lengths and found accuracy degraded at input lengths far shorter than the technical maximum. The context window is a capacity, not a quality guarantee.'
+    },
+    {
+        setup: 'A teammate panics because some few-shot examples in a classification prompt carry the wrong labels.',
+        question: 'How much did random labels hurt in a 2022 study?',
+        a: 'They halved accuracy',
+        b: 'They broke the model',
+        c: 'They barely hurt',
+        e: 'They doubled errors',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Labels'],
+        explanation: 'Randomly replacing the labels in few-shot examples barely hurt performance across 12 models including GPT-3 in 2022. The examples worked mostly by showing the label space, the input distribution and the format.'
+    },
+    {
+        setup: 'Your prompt has the same five examples every time, but their order changes between deployments.',
+        question: 'Can the order alone change accuracy much?',
+        a: 'Never, order is ignored',
+        b: 'Only by a point',
+        c: 'Yes, by a lot',
+        e: 'Only on long prompts',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Order'],
+        explanation: 'Reordering the same examples moved accuracy from near chance to near state of the art on some tasks for GPT-3 in 2021, and later studies on open and 2025 models confirmed strong order effects.'
+    },
+    {
+        setup: 'A colleague says that starting with "You are a world-class expert" makes any model more accurate.',
+        question: 'What did a nine-model 2025 study usually find?',
+        a: 'Large reliable gains',
+        b: 'Losses on every task',
+        c: 'Small or no change',
+        e: 'Gains only in maths',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Across nine 2025 models and 27 tasks, expert personas usually produced a positive or non-significant change, not a reliable gain. A 2026 study of 38 roles found only small aggregate differences.'
+    },
+    {
+        setup: 'You give GPT-4 a role-play persona before zero-shot reasoning questions.',
+        question: 'Did the persona ever lower GPT-4\'s accuracy?',
+        a: 'Never at all',
+        b: 'Only on math',
+        c: 'Yes, on some datasets',
+        e: 'Only on code',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Role-Play'],
+        explanation: 'Role-play prompts degraded reasoning on 4 of 12 datasets even for GPT-4, and on 7 of 12 for Llama 3, in a 2024 study. Personas that the model generated for each question were more stable than handcrafted ones.'
+    },
+    {
+        setup: 'Prompts with the same content are framed with joy, apathy, anger or fear.',
+        question: 'Which framing did worst on a 2026 benchmark?',
+        a: 'Joy',
+        b: 'Apathy',
+        c: 'Fear',
+        e: 'Anger',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'Across five instruction-tuned open-weight models and eight SuperGLUE tasks in 2026, joy and apathy framings scored highest, up to 4.5 points above fear framings, which scored lowest. A six-domain study found such effects small overall.'
+    },
+    {
+        setup: 'Before a deadline, you write "THIS IS URGENT" at the top of every code-generation prompt.',
+        question: 'What did a 2026 study find about urgency framing?',
+        a: 'Better security',
+        b: 'No effect',
+        c: 'Worse correctness',
+        e: 'Faster code',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Urgency'],
+        explanation: 'Across five open-weight models on LiveCodeBench and SWE-bench Verified in 2026, framings that emphasized urgency were associated with lower correctness and lower security in the generated code.'
+    },
+    {
+        setup: 'Your agent degrades on long runs, so you trim its context window to keep it focused.',
+        question: 'What did a 2026 study find trimming did?',
+        a: 'It stopped the decay',
+        b: 'It halved the decay',
+        c: 'It steepened the decay',
+        e: 'It changed nothing',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Context Trimming'],
+        explanation: 'Bounding an agent\'s context window made its long-horizon decay steeper, not shallower, across nine 2026 models, because the decay follows the number of steps rather than the context length.'
+    },
+    {
+        setup: 'You told the model "never use tabs" ten turns ago, and now tabs are back.',
+        question: 'What do models do with such feedback over time?',
+        a: 'Keep it forever',
+        b: 'Ask to confirm it',
+        c: 'Forget it gradually',
+        e: 'Refuse new tasks',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Corrective Feedback'],
+        explanation: 'As conversations grew in 2024, models gradually forgot the user\'s corrective feedback and rolled back to their own earlier answers. Prompts that recalled and repeated the feedback improved responsiveness.'
+    },
+    {
+        setup: 'Your chat history is cluttered with an abandoned experiment, and answers are getting worse.',
+        question: 'What did a 2025 study find helps?',
+        a: 'Raising the temperature',
+        b: 'Adding more detail',
+        c: 'Branching conversations',
+        e: 'Switching models',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Branching'],
+        explanation: 'In a 2025 controlled experiment with 30 software engineering scenarios, branching the conversation to isolate explorations gave better answers than one linear thread and cut the context by 58 percent.'
+    },
+    {
+        setup: 'Your best prompt format for one model is copied to a different model to save time.',
+        question: 'How well does format performance correlate between models?',
+        a: 'Almost perfectly',
+        b: 'Very strongly',
+        c: 'Only weakly',
+        e: 'Perfectly inversely',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Prompt Portability'],
+        explanation: 'How well a prompt format performs correlates only weakly between models, so the tuning done on one model does not carry its advantage to another. Re-test the prompt on each model it will run on.'
+    },
+    {
+        setup: 'Before switching models, you run your prompts against the old and new model side by side.',
+        question: 'What did a 2024 study find this caught?',
+        a: 'Fewer errors',
+        b: 'No errors',
+        c: 'Twice the errors',
+        e: 'The same errors',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Regression Testing'],
+        explanation: 'In a 2024 user study, a regression-testing tool for model migration helped participants find twice as many errors as manual evaluation and try 75 percent more prompts. A newer model can break prompts that worked.'
+    },
 ];
 
 export default juniorPromptingQuestions;

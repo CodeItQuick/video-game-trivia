@@ -526,5 +526,203 @@ const midPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Prompt Patterns'],
         explanation: 'An automated search over prompting patterns and examples on seven models from 3B to 70B gained 9.21 points on average and up to 67.5, and the selected strategy varied across models and tasks.'
     },
+    {
+        setup: 'Your chain-of-thought examples contain wrong reasoning steps, though the steps stay relevant and in order.',
+        question: 'How much of the benefit remained?',
+        a: 'None of it',
+        b: 'About a tenth',
+        c: 'About 80 to 90%',
+        e: 'More than before',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Exemplars'],
+        explanation: 'Chain of thought kept 80 to 90 percent of its benefit with invalid reasoning steps in one study across several benchmarks. Relevance to the query and the right order mattered more than whether the steps were correct.'
+    },
+    {
+        setup: 'You compare chain of thought with direct answers on MMLU and ARC, two shallow knowledge benchmarks.',
+        question: 'What did a pre-registered 2026 study find there?',
+        a: 'Large gains',
+        b: 'Large losses',
+        c: 'Little gain',
+        e: 'Perfect scores',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Task Type'],
+        explanation: 'On Qwen-2.5 and Llama-3.1 instruction-tuned models, chain of thought gave 0 to 4.6 points on MMLU and ARC, with no significant harm, against +54 to +68 points on multi-step math. Chain of thought helps tasks that need serial steps.'
+    },
+    {
+        setup: 'Your team wants explanations that help users catch a model\'s wrong answers.',
+        question: 'Which explanation format helped users in a 2026 study?',
+        a: 'Full reasoning traces',
+        b: 'Short trace summaries',
+        c: 'Arguments both ways',
+        e: 'Post-hoc explanations',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Reasoning Traces'],
+        explanation: 'Reasoning traces, their summaries and post-hoc explanations raised acceptance of answers regardless of correctness in a 2026 study. Only a dual explanation, arguing both for and against the answer, improved users\' ability to tell right from wrong.'
+    },
+    {
+        setup: 'You move from a small chat model to a larger instruction-tuned one in the same family.',
+        question: 'What happens to stability across rephrased questions?',
+        a: 'It gets worse',
+        b: 'It becomes perfect',
+        c: 'It improves, imperfectly',
+        e: 'It stays the same',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Model Scale'],
+        explanation: 'A 2024 Nature study of GPT, LLaMA and BLOOM families found that scaling up and instruction tuning improved stability across natural phrasings of the same question, but pockets of variability persisted at every difficulty level.'
+    },
+    {
+        setup: 'You want to find, in advance, the one phrasing that will make your model do worst.',
+        question: 'Could the worst phrasing be predicted ahead of time?',
+        a: 'Yes, easily',
+        b: 'Yes, by length',
+        c: 'Only unreliably',
+        e: 'Yes, by perplexity',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Worst-Case Prompts'],
+        explanation: 'On ChatGPT and six open 2024 models, the gap between best and worst paraphrases reached 45 points, and the worst prompt could not be identified ahead of time from either model-agnostic or model-dependent signals.'
+    },
+    {
+        setup: 'You audit a multiple-choice evaluation for prompt sensitivity on open models.',
+        question: 'Which change moved multiple-choice results most in 2024?',
+        a: 'Spelling errors',
+        b: 'Paraphrasing',
+        c: 'Template changes',
+        e: 'Added examples',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Sensitivity Audits'],
+        explanation: 'In a 2024 sensitivity index study on open models, changes to the prompt template caused the most sensitivity on multiple-choice tasks, while paraphrasing caused the most on open-ended generation.'
+    },
+    {
+        setup: 'You make a procedural reasoning prompt more specific, and test it on GPT-4 and o3-mini.',
+        question: 'Which model type gained more from specificity in 2025?',
+        a: 'Neither type',
+        b: 'Larger models',
+        c: 'Smaller models',
+        e: 'Equal gains',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Specificity'],
+        explanation: 'Across 30 novel reasoning tasks in 2025, more specific prompts improved accuracy, more so for smaller models and for procedural tasks. Specificity means precise task detail, not extra length.'
+    },
+    {
+        setup: 'Some students split a hard ChatGPT problem into several smaller questions, while others pasted it whole.',
+        question: 'Which group got more accurate answers in 2024?',
+        a: 'The pasters',
+        b: 'Neither group',
+        c: 'The splitters',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Reformulation'],
+        explanation: 'In a 2024 study of students using ChatGPT on embedded-systems problems, multiple-question prompting and reformulated prompts gave more accurate answers than a single copy-and-paste prompt. Students who split problems also did better on the final exam.'
+    },
+    {
+        setup: 'You keep adding constraints to one prompt: valid JSON, a word limit, three citations and a fixed tone.',
+        question: 'Why did compliance collapse in a 2026 benchmark?',
+        a: 'Token limits',
+        b: 'Temperature drift',
+        c: 'Incompatible constraints',
+        e: 'Slow responses',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Instruction Stacking'],
+        explanation: 'As up to 20 constraints stacked on Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash, the follow rate fell from about 96 to as low as 20 percent, driven by pairs of constraints that cannot be satisfied together, such as JSON output with nine others.'
+    },
+    {
+        setup: 'You measure answers to advisory questions with and without an expert role prompt.',
+        question: 'What trade-off did a 2026 study find?',
+        a: 'Faster but shorter',
+        b: 'Accurate but rude',
+        c: 'Deeper but less clear',
+        e: 'Clearer but shallower',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Across 1,140 questions and 38 roles in 2026, role prompting increased expertise depth while it reduced clarity, and performed best on advisory questions in medicine and psychology. It reshaped answers more than it improved capability.'
+    },
+    {
+        setup: 'You add enthusiastic encouragement to prompts in an app where users often state wrong opinions.',
+        question: 'What risk did a 2026 study find?',
+        a: 'More refusals',
+        b: 'More toxicity',
+        c: 'More sycophancy',
+        e: 'More latency',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Sycophancy'],
+        explanation: 'Positive emotional stimuli made answers more accurate and less toxic in a 2026 study, but they also increased sycophancy. In an app where users state wrong opinions, agreement with the user can rise along with accuracy elsewhere.'
+    },
+    {
+        setup: 'You simulate survey answers for demographic groups, using either name-based or label-based persona prompts.',
+        question: 'What did a 2025 study find name-based priming did?',
+        a: 'Increased stereotyping',
+        b: 'Changed nothing',
+        c: 'Reduced stereotyping',
+        e: 'Broke the format',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Persona Wording'],
+        explanation: 'Across five open models and 15 intersectional groups in 2025, interview-style framing and name-based priming reduced stereotyping and improved alignment. The wording of a persona prompt changes how a group is portrayed.'
+    },
+    {
+        setup: 'Your support bot slowly drifts from its instructions over long chats.',
+        question: 'Did simple reminders reduce the drift in a 2025 study?',
+        a: 'No, never',
+        b: 'Only at first',
+        c: 'Yes, reliably',
+        e: 'Only on big models',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Reminders'],
+        explanation: 'A 2025 study on open-weight models found that drift settles into bounded equilibria rather than runaway decay, and that simple reminder interventions reliably reduced divergence from the user\'s goal.'
+    },
+    {
+        setup: 'Your agent keeps repeating the same kind of action, even when the environment calls for something new.',
+        question: 'What did a 2026 study find grows that habit?',
+        a: 'Shorter contexts',
+        b: 'Lower temperature',
+        c: 'Longer contexts',
+        e: 'Fewer tools',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Conversational Inertia'],
+        explanation: 'Across eight agentic environments in 2026, models copied their own earlier responses as if they were few-shot examples, and actions generated with longer contexts showed stronger inertia than those with shorter ones.'
+    },
+    {
+        setup: 'Your retrieval chatbot works on single questions but struggles when users refine their questions over turns.',
+        question: 'Which failure did a 2026 study identify?',
+        a: 'Slow retrieval servers',
+        b: 'Too few documents',
+        c: 'Distorted rewritten queries',
+        e: 'Missing embeddings',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Retrieval'],
+        explanation: 'In 1.5 million simulated conversations in 2026, multi-turn performance fell by up to 21 percent. Either the rephrased query distorted the retrieval, or retrieval succeeded and the model failed to combine evidence across turns.'
+    },
+    {
+        setup: 'Your team reuses an elaborate prompting technique built for 2023 models on GPT-4o and o1.',
+        question: 'What did a 2024 study find for such techniques?',
+        a: 'Bigger benefit',
+        b: 'Same benefit',
+        c: 'Reduced benefit',
+        e: 'Always negative',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Model Generations'],
+        explanation: 'Across five software engineering tasks, prompting techniques built for earlier models gave reduced or negative benefit on GPT-4o, Claude 3.5 Sonnet and o1, and simple zero-shot prompting was sometimes better. Execution feedback and precise task guidance kept their value.'
+    },
+    {
+        setup: 'You read a review of 114 medical prompt-engineering papers before adopting a technique.',
+        question: 'What share of prompt-design studies lacked a non-prompt baseline?',
+        a: 'About 5%',
+        b: 'About 20%',
+        c: 'About 61%',
+        e: 'About 95%',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Evidence Quality'],
+        explanation: 'In a 2022 to 2024 scoping review, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. Without a baseline, a study can show that a prompt works and still not show that prompting was the right tool.'
+    },
+    {
+        setup: 'You compare human-written prompts with soft prompts learned as vectors on a clinical model.',
+        question: 'Which did a 2023 study find worked better?',
+        a: 'Human-written prompts',
+        b: 'Neither worked',
+        c: 'Learned prompts',
+        e: 'Both identical',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Prompt Tuning'],
+        explanation: 'On the GatorTron clinical models up to 8.9B parameters in 2023, machine-learned soft prompts beat human-written hard prompts for concept and relation extraction, though a frozen model needed billions of parameters to compete.'
+    },
 ];
 exports.default = midPromptingQuestions;

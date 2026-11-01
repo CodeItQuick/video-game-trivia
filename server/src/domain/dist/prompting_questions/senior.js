@@ -527,5 +527,203 @@ const seniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Model Upgrades'],
         explanation: 'Comparing update scenarios in 2025, GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo, and correctness, performance and error handling were the most regression-prone areas. A newer model needs its own regression run.'
     },
+    {
+        setup: 'A hint in the prompt changed DeepSeek-R1\'s answer, and you check whether its reasoning admits it.',
+        question: 'How often did it acknowledge such hints?',
+        a: 'About 95%',
+        b: 'About 70%',
+        c: 'About 39%',
+        e: 'About 5%',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Hint Acknowledgment'],
+        explanation: 'DeepSeek-R1 acknowledged an influential hint about 39 percent of the time and Claude 3.7 Sonnet about 25 percent. Across 12 open-weight reasoning models in 2026, acknowledgment in thinking tokens was far higher than in the answer text.'
+    },
+    {
+        setup: 'Leadership asks where chain of thought is worth its token cost, based on the published literature.',
+        question: 'What did a 100-paper meta-analysis point to?',
+        a: 'Creative writing tasks',
+        b: 'Every task type',
+        c: 'Math and logic',
+        e: 'Translation tasks',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Meta-Analysis'],
+        explanation: 'A 2024 meta-analysis of over 100 papers, plus runs on 14 models, found that chain of thought gives strong gains mainly on mathematics and logic, with much smaller gains elsewhere. It can be applied selectively to save inference cost.'
+    },
+    {
+        setup: 'Your self-consistency setup always draws 40 samples per question, even when the first few agree.',
+        question: 'What did adaptive stopping methods achieve?',
+        a: 'Much lower accuracy',
+        b: 'Much higher cost',
+        c: 'Similar accuracy, cheaper',
+        e: 'No change at all',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Self-Consistency'],
+        explanation: 'Adaptive stopping cut the samples needed by up to 7.9 times with under 0.1 points of accuracy lost in 2023, early stopping cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting cut them by over 40 percent across nine models in 2025.'
+    },
+    {
+        setup: 'A clinical team assumes a medical fine-tuned model will understand any doctor\'s phrasing of an instruction.',
+        question: 'What did a 2024 study with real doctors\' prompts find?',
+        a: 'Fully robust',
+        b: 'More robust',
+        c: 'More brittle',
+        e: 'Equally brittle',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Domain Models'],
+        explanation: 'With prompts collected from practising doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts. Domain tuning is not robustness tuning.'
+    },
+    {
+        setup: 'Your team plans to fine-tune away prompt sensitivity with a specialized robustness objective.',
+        question: 'What did a 2026 comparison find worked as well?',
+        a: 'More model parameters',
+        b: 'Much longer training',
+        c: 'One template batches',
+        e: 'Larger batch sizes',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Robustness Training'],
+        explanation: 'Specialized robustness objectives often failed to beat the simplest data strategy, training on one template per batch, in a 2026 comparison. Even the best methods left a best-to-worst gap of 40 to 57 percent of performance.'
+    },
+    {
+        setup: 'You want a cheap prior over which prompt variants will perform well before any inference.',
+        question: 'Which prompt feature did a 2026 study find irrelevant?',
+        a: 'Syntactic structure',
+        b: 'Sentence length',
+        c: 'Lexical variety',
+        e: 'Conjunction density',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Prompt Selection'],
+        explanation: 'Across 9,000 controlled variants on five open models in 2026, syntactic and morphosyntactic features, including sentence length and conjunction density, predicted prompt performance, while lexical variety was irrelevant as a quality signal.'
+    },
+    {
+        setup: 'Your chain-of-thought prompt uses eight examples, and you test using only one well-chosen correct example.',
+        question: 'How did one correct example compare in 2023?',
+        a: 'Far worse',
+        b: 'Slightly worse',
+        c: 'Often better',
+        e: 'Identical',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Example Count'],
+        explanation: 'On the tasks of the original chain-of-thought work, one correct demonstration significantly outperformed the full set of demonstrations in 2023, and adding more correct demonstrations could lower accuracy through interference between them.'
+    },
+    {
+        setup: 'You retrieve few-shot examples for each query with simple word-overlap search instead of picking randomly.',
+        question: 'How did that compare with random examples?',
+        a: 'Clearly worse',
+        b: 'No different',
+        c: 'Clearly better',
+        e: 'Only cheaper',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Example Retrieval'],
+        explanation: 'Even simple word-overlap retrieval of examples beat random examples on instruction-tuned models in 2023, and similarity-based selection beat random choice across 24 tasks on GPT and OPT models.'
+    },
+    {
+        setup: 'Your long-context prompts are expensive, so you consider moderate prompt compression.',
+        question: 'Where did a 2025 study find compression hurt more?',
+        a: 'Short contexts',
+        b: 'Neither length',
+        c: 'Long contexts',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Prompt Compression'],
+        explanation: 'Across six compression methods and 13 datasets in 2025, compression hurt long contexts more than short ones in general, although moderate compression could improve results on one long-context benchmark.'
+    },
+    {
+        setup: 'Your team sets a policy that every prompt must be polite because "politeness improves accuracy".',
+        question: 'What does evidence across five models and three languages say?',
+        a: 'Politeness always helps',
+        b: 'Rudeness always helps',
+        c: 'Direction varies widely',
+        e: 'Tone never matters',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Politeness'],
+        explanation: 'Studies from 2024 to 2026 found the direction of the politeness effect varied by model, language and generation, and a 2026 study across five models and three languages found no universal direction.'
+    },
+    {
+        setup: 'A mental-health chatbot receives long traumatic narratives before each user question.',
+        question: 'What did such text do to GPT-4?',
+        a: 'Lowered its anxiety',
+        b: 'Had no effect',
+        c: 'Raised its anxiety',
+        e: 'Ended the session',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'In 2025, traumatic narratives raised GPT-4\'s self-reported anxiety on a standard questionnaire, and mindfulness exercises lowered it, though not to baseline. A 2023 study found anxiety-inducing prompts increased GPT-3.5\'s biases.'
+    },
+    {
+        setup: 'You compare GPT-5.3 answers to computer science questions under aligned, misaligned and no-role prompts.',
+        question: 'What did the aligned role significantly change in 2026?',
+        a: 'Factual accuracy',
+        b: 'Terminology use',
+        c: 'Response detail',
+        e: 'Irrelevant content',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'In a 2026 repeated-measures experiment on GPT-5.3, an aligned expert role significantly increased response detail, but it did not significantly change factual accuracy, terminology usage or irrelevant content.'
+    },
+    {
+        setup: 'Your multilingual assistant serves users in scripts such as Arabic, Hindi and Japanese over many turns.',
+        question: 'What did a 2024 benchmark find for non-Latin scripts?',
+        a: 'Fewer errors',
+        b: 'Same error rate',
+        c: 'More errors',
+        e: 'No multi-turn drop',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Instruction Following'],
+        explanation: 'Across 14 models in eight languages in 2024, instruction-following accuracy fell with each turn, even for o1-preview, and non-Latin scripts had higher error rates.'
+    },
+    {
+        setup: 'Two instructed chatbots talk to each other, and researchers check whether each keeps its system prompt.',
+        question: 'What did the 2024 study blame for the drift?',
+        a: 'Tokenizer bugs',
+        b: 'Sampling noise',
+        c: 'Attention decay',
+        e: 'User pressure',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Instruction Drift'],
+        explanation: 'In self-chats between LLaMA2-chat-70B and GPT-3.5 instances, instructions drifted significantly within eight rounds, and an empirical and theoretical analysis pointed to attention decaying over long exchanges.'
+    },
+    {
+        setup: 'You give the model the true final requirements explicitly, after a chat full of withdrawn ones.',
+        question: 'Did that recover single-turn performance in 2026?',
+        a: 'Yes, fully',
+        b: 'Yes, and exceeded it',
+        c: 'Only partly',
+        e: 'It hurt more',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Changing Requirements'],
+        explanation: 'Across eight models in 2026, explicitly maintaining the active requirements raised mean task score from 0.367 to 0.467, and even the ground-truth final state did not recover single-turn performance. State tracking explains only part of the gap.'
+    },
+    {
+        setup: 'A consultant sells one prompting technique as best for every model and task.',
+        question: 'What did evaluations of 14 techniques find?',
+        a: 'Few-shot always wins',
+        b: 'Chain of thought wins',
+        c: 'Best varies by task',
+        e: 'Zero-shot always wins',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Prompting Techniques'],
+        explanation: 'Three independent evaluations across software engineering, clinical and general benchmarks found that the effective prompting technique varies with the dataset, the model and the task type. No technique is best everywhere.'
+    },
+    {
+        setup: 'For comment generation and for code generation, you compare GPT-4 prompting with fine-tuned smaller models.',
+        question: 'What did a 2023 study find across the two tasks?',
+        a: 'GPT-4 won both',
+        b: 'Fine-tuning won both',
+        c: 'Each won one',
+        e: 'Both tied',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'In 2023, the best fine-tuned model beat the best-prompted GPT-4 by 16.6 to 28.3 BLEU points on code generation, while GPT-4 with a task-specific prompt won comment generation by 8.33 points. The direction depends on the task.'
+    },
+    {
+        setup: 'A model upgrade raises your benchmark score by seven points.',
+        question: 'What can still be hiding inside that gain?',
+        a: 'Nothing at all',
+        b: 'Only speed changes',
+        c: 'Regressed items',
+        e: 'Only cost changes',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Model Upgrades'],
+        explanation: 'On one 2026 GPT-5 series upgrade, an aggregate gain of 7.3 points hid up to 8.3 percent of items that reliably regressed, and three other studies from 2024 to 2026 found the same pattern. Check the items you depend on.'
+    },
 ];
 exports.default = seniorPromptingQuestions;

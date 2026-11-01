@@ -307,6 +307,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "As models grew, how did faithfulness change on most tasks?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-49",
+            "claim": "As models become larger and more capable, they produce less faithful reasoning on most tasks studied",
+            "grade": "moderate",
+            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+                    "url": "https://consensus.app/papers/details/bcd90feacea859da860ad4f9e0a07399/?utm_source=claude_desktop",
+                    "authors": "Tamera Lanham et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "As nested JSON output grows more complex, which failure appears first?": [
         {
             "area": "llm_apis",
@@ -398,6 +448,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
                     "authors": "Guoqing Wang et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Besides raising accuracy, what did the role-play act as?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-90",
+            "claim": "A designed role-play prompt raised ChatGPT's zero-shot accuracy on reasoning benchmarks, from 53.5 to 63.8 percent on AQuA, and acted as a trigger for step-by-step reasoning",
+            "grade": "moderate",
+            "boundary": "ChatGPT in 2023 across twelve reasoning benchmarks. The 2024 replication in `-118` found no significant effect for expert prompting on later models, so the generation is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Better Zero-Shot Reasoning with Role-Play Prompting",
+                    "url": "https://consensus.app/papers/details/716f741dd36c5095aa1e6b28ae9b0523/?utm_source=claude_desktop",
+                    "authors": "Ao-Bo Kong et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -732,6 +801,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Can the order alone change accuracy much?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-93",
+            "claim": "Few-shot accuracy depends on the order of the examples: reordering the same examples moves accuracy from near chance to near state of the art on some tasks",
+            "grade": "strong",
+            "boundary": "Four independent lines of work: GPT-2 and GPT-3 in 2021, open models in 2024, and several models in 2025 where choosing the order gained 6 to 10.5 points. Causal decoder models were more order-sensitive than prefix models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Calibrate Before Use: Improving Few-Shot Performance of Language Models",
+                    "url": "https://consensus.app/papers/details/8cde71822ba95c199fba9f61418ee3fc/?utm_source=claude_desktop",
+                    "authors": "Tony Zhao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 90,
+                    "title": "What Makes a Good Order of Examples in In-Context Learning",
+                    "url": "https://consensus.app/papers/details/c7005dc72e9a58d59318e2af86dfd96c/?utm_source=claude_desktop",
+                    "authors": "Qi Guo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 91,
+                    "title": "Addressing Order Sensitivity of In-Context Demonstration Examples in Causal Language Models",
+                    "url": "https://consensus.app/papers/details/c4c204e058915e7d98a96063eba4acea/?utm_source=claude_desktop",
+                    "authors": "Yanzheng Xiang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 92,
+                    "title": "OptiSeq: Optimizing Example Ordering for In-Context Learning",
+                    "url": "https://consensus.app/papers/details/b55facd9ec885a979f93f509e22ab6b4/?utm_source=claude_desktop",
+                    "authors": "R. Bhope et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Can the two coexist?": [
         {
             "area": "agile",
@@ -773,6 +882,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
                     "authors": "Tan Yu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Compared with GPT-3.5-turbo, how did GPT-4 react?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-154",
+            "claim": "The same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust",
+            "grade": "moderate",
+            "boundary": "OpenAI GPT models in 2024 on reasoning, code generation and translation. It agrees with `-36` that no format wins everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Does Prompt Formatting Have Any Impact on LLM Performance?",
+                    "url": "https://consensus.app/papers/details/b89c18d943325614ab95df279c66a900/?utm_source=claude_desktop",
+                    "authors": "Jia He et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-170",
+            "claim": "One prompt format, such as Markdown, works best for every model",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study found that neither pre-registered format ordering held across five models, a 2024 study found the best template varied by model, and 2025 and 2026 studies found Markdown or JSON helped one model and not another. Serves Prompt Format & Wording",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
+                },
+                {
+                    "n": 162,
+                    "title": "Does Prompt Formatting Have Any Impact on LLM Performance?",
+                    "url": "https://consensus.app/papers/details/b89c18d943325614ab95df279c66a900/?utm_source=claude_desktop",
+                    "authors": "Jia He et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 180,
+                    "title": "The Hidden Structure - Improving Legal Document Understanding Through Explicit Text Formatting",
+                    "url": "https://consensus.app/papers/details/1799f8be26aa5532bbd12d436994b932/?utm_source=claude_desktop",
+                    "authors": "Christian Braun et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 181,
+                    "title": "PromptResponse: Optimizing Prompts for LLM Coding Tasks",
+                    "url": "https://consensus.app/papers/details/03b4e849fda75d5d85edc06d1ae2c436/?utm_source=claude_desktop",
+                    "authors": "Erik Thureck et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -825,6 +991,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/89c8a8203ca65f858c4620608c40fa0d/?utm_source=claude_desktop",
                     "authors": "Scott Emmons et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Could the worst phrasing be predicted ahead of time?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-108",
+            "claim": "The gap between the best and the worst paraphrase of the same request can reach 45 points, and the worst paraphrase cannot be predicted in advance",
+            "grade": "moderate",
+            "boundary": "ChatGPT and six open 2024 models. Llama-2-70B-chat ran from 9.38 percent at worst to 45.48 points higher at best, and prompt engineering narrowed it little",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "On the Worst Prompt Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/09cf14405d1f516882cca2b99c7583dd/?utm_source=claude_desktop",
+                    "authors": "Bowen Cao et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -964,6 +1149,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Did simple reminders reduce the drift in a 2025 study?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-99",
+            "claim": "Re-stating persistent instructions during a conversation reduces drift from the user's goal",
+            "grade": "moderate",
+            "boundary": "A 2025 study on open-weight models found that simple reminders reliably reduced divergence, and two 2025 and 2026 studies that kept global instructions in a dedicated prefix improved instruction adherence on 1.7B to 7B models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Drift No More? Context Equilibria in Multi-Turn LLM Interactions",
+                    "url": "https://consensus.app/papers/details/46e921ba92295c64996894316c28ea99/?utm_source=claude_desktop",
+                    "authors": "Vardhan Dongre et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 101,
+                    "title": "Role-aware Heuristic Episodic Attention for Conversational LLMs",
+                    "url": "https://consensus.app/papers/details/4d9dc21b2f105c9aaa473afa8a74be43/?utm_source=claude_desktop",
+                    "authors": "Wan-Yang Hong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 102,
+                    "title": "Rhea: Role-aware Heuristic Episodic Attention for Conversational LLMs",
+                    "url": "https://consensus.app/papers/details/4532e298ef4553f6b9a9949441481cf5/?utm_source=claude_desktop",
+                    "authors": "Wan-Yang Hong et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Did that note remove the model's order bias?": [
         {
             "area": "prompting",
@@ -979,6 +1197,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/997ebb9c8e7e5b40826559009947754d/?utm_source=claude_desktop",
                     "authors": "M. Brucks et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Did that recover single-turn performance in 2026?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-101",
+            "claim": "When a dialogue carries superseded or withdrawn requirements, task success falls, and tracking the active requirements explicitly closes only part of the gap",
+            "grade": "moderate",
+            "boundary": "Eight models in 2026. Mean task score fell from 0.476 to 0.384, and even the true final state did not recover single-turn performance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "When Users Change Their Minds: Measuring and Repairing Intent Drift in LLM Agents",
+                    "url": "https://consensus.app/papers/details/af93e38472ee50f5b88190c5730f75b2/?utm_source=claude_desktop",
+                    "authors": "Yan-Jie Zhang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1017,6 +1254,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3929ff1469df585cb7937cab602c077c/?utm_source=claude_desktop",
                     "authors": "Yeounoh Chung et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Did the persona ever lower GPT-4's accuracy?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-86",
+            "claim": "Role-play personas can degrade zero-shot reasoning: they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 even for GPT-4",
+            "grade": "moderate",
+            "boundary": "One 2024 study, published in two versions, with twelve reasoning datasets and three backbone models. Personas generated for each question were more stable than handcrafted ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Persona is a Double-edged Sword: Mitigating the Negative Impact of Role-playing Prompts in Zero-shot Reasoning Tasks",
+                    "url": "https://consensus.app/papers/details/7f1e22d5162f5e0db96017c0787e9bef/?utm_source=claude_desktop",
+                    "authors": "Junseok Kim et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 82,
+                    "title": "Persona is a Double-Edged Sword: Rethinking the Impact of Role-play Prompts in Zero-shot Reasoning Tasks",
+                    "url": "https://consensus.app/papers/details/2e63c24ee6d05f6db781cdad6079efef/?utm_source=claude_desktop",
+                    "authors": "Junseok Kim et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1558,6 +1852,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a4a9d32a8f545c3d86d51a989067b914/?utm_source=claude_desktop",
                     "authors": "Bader Alkhazi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Does the model's explanation mention that pattern?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-47",
+            "claim": "A chain-of-thought explanation can systematically misrepresent the real reason for a prediction: a biasing feature steers the answer, and the explanation does not mention it",
+            "grade": "strong",
+            "boundary": "Shown on GPT-3.5 and Claude 1.0 in 2023, with accuracy drops of up to 36 percent on 13 BIG-Bench Hard tasks. Replicated by intervention studies in 2023 and self-consistency checks on 2024 open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+                    "url": "https://consensus.app/papers/details/bcd90feacea859da860ad4f9e0a07399/?utm_source=claude_desktop",
+                    "authors": "Tamera Lanham et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -3662,6 +4020,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did one correct example compare in 2023?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-141",
+            "claim": "One correct example can beat a full set of examples, and adding more correct examples can lower accuracy",
+            "grade": "moderate",
+            "boundary": "The chain-of-thought tasks of the 2022 work, on 2023 models, in one study published in two versions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "How Many Demonstrations Do You Need for In-context Learning?",
+                    "url": "https://consensus.app/papers/details/61767152edf15882a073e78e8ca92585/?utm_source=claude_desktop",
+                    "authors": "Jiu-Hai Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 132,
+                    "title": "It Takes One to Tango but More Make Trouble? In-Context Training with Different Number of Demonstrations",
+                    "url": "https://consensus.app/papers/details/5b8e9bf35f585772a880eddd2ef8851f/?utm_source=claude_desktop",
+                    "authors": "Jiu-Hai Chen et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-125",
+            "claim": "More few-shot examples always give a better result",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2023 study names the belief that example count tracks performance and finds it does not always hold, another finds one correct example beats the full set, and a 2024 benchmark of frontier models found more demonstrations often had little effect. Serves Instructions & Examples",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "How Many Demonstrations Do You Need for In-context Learning?",
+                    "url": "https://consensus.app/papers/details/61767152edf15882a073e78e8ca92585/?utm_source=claude_desktop",
+                    "authors": "Jiu-Hai Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 132,
+                    "title": "It Takes One to Tango but More Make Trouble? In-Context Training with Different Number of Demonstrations",
+                    "url": "https://consensus.app/papers/details/5b8e9bf35f585772a880eddd2ef8851f/?utm_source=claude_desktop",
+                    "authors": "Jiu-Hai Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 133,
+                    "title": "Dynamic Demonstrations Controller for In-Context Learning",
+                    "url": "https://consensus.app/papers/details/b7039bd7819c5a73aed30d9497fa58bf/?utm_source=claude_desktop",
+                    "authors": "Fei Zhao et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 134,
+                    "title": "LMAct: A Benchmark for In-Context Imitation Learning with Long Multimodal Demonstrations",
+                    "url": "https://consensus.app/papers/details/e10fcb7c904c5ce890e7fa81a96af1d8/?utm_source=claude_desktop",
+                    "authors": "Anian Ruoss et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did payouts relate to valid reports?": [
         {
             "area": "security",
@@ -4221,6 +4643,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/13549d64e1ca555bb4f9316a2850cb47/?utm_source=claude_desktop",
                     "authors": "Samuel Taiwo et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did that compare with a single greedy reasoning path?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-08",
+            "claim": "Sampling several reasoning paths and taking the most consistent answer improves accuracy over greedy chain of thought by a large margin on arithmetic and commonsense benchmarks",
+            "grade": "moderate",
+            "boundary": "Reported gains of 3.9 to 17.9 points across six benchmarks, on 2022-era models. The cost is one model call per sampled path",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+                    "url": "https://consensus.app/papers/details/cf1184e5ec2855d6944f818df7bf6d62/?utm_source=claude_desktop",
+                    "authors": "Xuezhi Wang et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How did that compare with random examples?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-94",
+            "claim": "Choosing few-shot examples that are similar to the test input beats choosing them at random",
+            "grade": "strong",
+            "boundary": "GPT and OPT models across 24 tasks in 2023, BM25 retrieval of examples beating random choice on instruction-tuned models in 2023, and a 2024 study finding the best choice depends on data and model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Active Learning Principles for In-Context Learning with Large Language Models",
+                    "url": "https://consensus.app/papers/details/f52eebe6d0d1585c81de3e8e6c4689ad/?utm_source=claude_desktop",
+                    "authors": "Katerina Margatina et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 96,
+                    "title": "Dr.ICL: Demonstration-Retrieved In-context Learning",
+                    "url": "https://consensus.app/papers/details/3517c824274d591da501f6e2f2cca88c/?utm_source=claude_desktop",
+                    "authors": "Man Luo et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 94,
+                    "title": "Revisiting Demonstration Selection Strategies in In-Context Learning",
+                    "url": "https://consensus.app/papers/details/298fa4da7d555738b4ce44b9b581cf7b/?utm_source=claude_desktop",
+                    "authors": "Ke-Qin Peng et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -7941,6 +8415,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How far did phrasing move multimodal accuracy in 2025?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-110",
+            "claim": "Proprietary multimodal models were more sensitive to prompt phrasing than open ones, with accuracy moving by up to 15 percent",
+            "grade": "moderate",
+            "boundary": "Ten multimodal models including GPT-4o and Gemini 1.5 Pro on three multiple-choice benchmarks in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "Promptception: How Sensitive Are Large Multimodal Models to Prompts?",
+                    "url": "https://consensus.app/papers/details/4d57def58a7f5a3b95457cdd3bdda3ff/?utm_source=claude_desktop",
+                    "authors": "Mohamed Insaf Ismithdeen et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How far does a no-gain result generalize?": [
         {
             "area": "context_retrieval",
@@ -11146,6 +11639,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much accuracy did that cost in a 2026 study?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-83",
+            "claim": "Errors inside a chain of thought hurt small models far more than large ones: an arithmetic error in the chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent",
+            "grade": "moderate",
+            "boundary": "13 models spanning three orders of magnitude in 2026, on mathematical reasoning. This is a corrupted chain the model must continue, which is a different condition from the invalid exemplars in `-05`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "Fragile Thoughts: How Large Language Models Handle Chain-of-Thought Perturbations",
+                    "url": "https://consensus.app/papers/details/fa7a32c3f6375073961307957eae3cd2/?utm_source=claude_desktop",
+                    "authors": "Ashwath Vaithinathan Aravindan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much actually changes?": [
         {
             "area": "code_quality",
@@ -11583,6 +12095,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4196d523950d541fae069de4c9cf29e2/?utm_source=claude_desktop",
                     "authors": "Simone Daniotti et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How much did random labels hurt in a 2022 study?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-142",
+            "claim": "The correctness of the labels in few-shot examples matters little: random labels barely hurt, while the label space, the input distribution and the format drive the gain",
+            "grade": "moderate",
+            "boundary": "12 models including GPT-3 on classification and multiple choice in 2022",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+                    "url": "https://consensus.app/papers/details/ea3b18a112975801b1e8159110055c9f/?utm_source=claude_desktop",
+                    "authors": "Sewon Min et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -12398,6 +12929,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much of the benefit remained?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-05",
+            "claim": "Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct",
+            "grade": "moderate",
+            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Towards Understanding Chain-of-Thought Prompting: An Empirical Study of What Matters",
+                    "url": "https://consensus.app/papers/details/cb0b66857a2d5ba4b04132b2e5f3ce7d/?utm_source=claude_desktop",
+                    "authors": "Boshi Wang et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How much of the benefit remains?": [
         {
             "area": "prompting",
@@ -13076,6 +13626,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
                     "authors": "S. Vijayvargiya et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did it acknowledge such hints?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-48",
+            "claim": "Reasoning models acknowledge a hint that changed their answer only part of the time: 25 percent for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models",
+            "grade": "moderate",
+            "boundary": "One 2026 study with 41,832 runs. Acknowledgment in thinking tokens was about 87.5 percent against about 28.6 percent in the answer text",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -16078,6 +16678,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well does format performance correlate between models?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-15",
+            "claim": "Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another",
+            "grade": "moderate",
+            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-32",
+            "claim": "A prompt that performs well on one model performs well on another",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Format performance correlates only weakly between models, and a single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 17,
+                    "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+                    "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
+                    "authors": "Angelika Romanou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How well does it answer \"Who wrote Y?\" afterwards?": [
         {
             "area": "llm_fundamentals",
@@ -17470,6 +18113,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
                     "authors": "Xing-Jie Zhuang et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "On how many of 24 tasks did it match humans?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-12",
+            "claim": "A language model can generate and select its own instructions, matching or beating human-written ones on 19 of 24 tasks",
+            "grade": "moderate",
+            "boundary": "2022 models and classic NLP tasks. It says the handcrafting is automatable, not that the prompt stops mattering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Large Language Models Are Human-Level Prompt Engineers",
+                    "url": "https://consensus.app/papers/details/42fbed8187885fccb76fa6386f3a9fb7/?utm_source=claude_desktop",
+                    "authors": "Yongchao Zhou et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -20245,6 +20907,77 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can still be hiding inside that gain?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-164",
+            "claim": "A model upgrade that raises the aggregate score still breaks items that used to work: up to 8.3 percent of items reliably regressed on an upgrade that gained 7.3 points",
+            "grade": "strong",
+            "boundary": "Four independent studies: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "MUSCLE: A Model Update Strategy for Compatible LLM Evolution",
+                    "url": "https://consensus.app/papers/details/12d0be6faae756958d8fb0050a030f96/?utm_source=claude_desktop",
+                    "authors": "J. Echterhoff et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 172,
+                    "title": "What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations",
+                    "url": "https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop",
+                    "authors": "Xiaonan Xu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 173,
+                    "title": "No Universal Signal Predicts Sample-Level LLM Regression under Version Updates",
+                    "url": "https://consensus.app/papers/details/bbb6606d60c755c39e18cc2357741da6/?utm_source=claude_desktop",
+                    "authors": "Jiang-li Sheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 174,
+                    "title": "The Impact of Backbone Evolution on LLM-Based Relevance Assessments",
+                    "url": "https://consensus.app/papers/details/660337092d825655abfae5797015d4a0/?utm_source=claude_desktop",
+                    "authors": "Chu-Chun Yu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-169",
+            "claim": "Upgrading to a newer version of the same model can only improve the results of an existing prompt",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names the assumption and finds no consistent gain from newer versions under fixed prompts, item-level regressions coexist with aggregate gains, and silent updates degraded working prompts. Serves Technique Choice & Portability",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 174,
+                    "title": "The Impact of Backbone Evolution on LLM-Based Relevance Assessments",
+                    "url": "https://consensus.app/papers/details/660337092d825655abfae5797015d4a0/?utm_source=claude_desktop",
+                    "authors": "Chu-Chun Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 172,
+                    "title": "What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations",
+                    "url": "https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop",
+                    "authors": "Xiaonan Xu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 176,
+                    "title": "(Why) Is My Prompt Getting Worse? Rethinking Regression Testing for Evolving LLM APIs",
+                    "url": "https://consensus.app/papers/details/cd839e2b82a95cd9acd5b958863bf6cd/?utm_source=claude_desktop",
+                    "authors": "Wanqing Ma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What can still be wrong with the reference?": [
         {
             "area": "llm_fundamentals",
@@ -22361,6 +23094,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What could hundreds of examples do, per 2024 work?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-97",
+            "claim": "With long context windows, hundreds or thousands of examples beat a few: many-shot prompting gave significant gains across tasks, overrode pretraining biases and approached fine-tuning",
+            "grade": "moderate",
+            "boundary": "Gemini-class frontier models in 2024. Cost rises linearly with the examples, and frontier models benefited to different degrees",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Many-Shot In-Context Learning",
+                    "url": "https://consensus.app/papers/details/0809e5e5189c58d1be9818ba8dd36d3e/?utm_source=claude_desktop",
+                    "authors": "Rishabh Agarwal et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What could the learning tool recover?": [
         {
             "area": "security",
@@ -24451,6 +25203,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 100-paper meta-analysis point to?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-02",
+            "claim": "The benefit of chain of thought concentrates on mathematics and logic, with much smaller gains on other task types",
+            "grade": "strong",
+            "boundary": "Meta-analysis over 100 papers plus 20 datasets across 14 models. This is the best-supported qualifier on `-01`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-33",
+            "claim": "Asking a model to think step by step improves the answer on any task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: the gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while paying the full token cost. The belief was true enough about 2022 models to survive as advice after it stopped being true",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 3,
+                    "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+                    "url": "https://consensus.app/papers/details/8bce5175f5be5763a9ff0a4d75540940/?utm_source=claude_desktop",
+                    "authors": "R. Liu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 14-model benchmark find about license details?": [
         {
             "area": "ai_governance",
@@ -24749,6 +25558,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2023 study find across the two tasks?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-11",
+            "claim": "Prompting a frontier model does not reliably beat fine-tuning a smaller model: for code generation the best fine-tuned model beat the best-prompted GPT-4 by 16.6 to 28.3 BLEU points",
+            "grade": "moderate",
+            "boundary": "Three software engineering tasks against 18 fine-tuned models. For comment generation the result reversed, so the direction is task-dependent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Prompt Engineering or Fine Tuning: An Empirical Assessment of Large Language Models in Automated Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/b65be845800450e0ab36d3eafcd383b4/?utm_source=claude_desktop",
+                    "authors": "Jiho Shin et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did a 2023 study find for instruction-tuned models?": [
         {
             "area": "prompting",
@@ -24763,6 +25591,25 @@ exports.citationsByStem = {
                     "title": "Investigating the Effectiveness of Task-Agnostic Prefix Prompt for Instruction Following",
                     "url": "https://consensus.app/papers/details/8d12fc78e9625322a76e36d6985fbfc5/?utm_source=claude_desktop",
                     "authors": "Seonghyeon Ye et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a 2023 study find helps that ability?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-143",
+            "claim": "Few-shot examples work in two ways: recognizing the task does not improve with more examples or size, while learning a new mapping does",
+            "grade": "moderate",
+            "boundary": "GPT-3, LLaMA and OPT families in 2023 on classification datasets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "What In-Context Learning \"Learns\" In-Context: Disentangling Task Recognition and Task Learning",
+                    "url": "https://consensus.app/papers/details/c9ad2cb52c8e530c9a4826685474e9da/?utm_source=claude_desktop",
+                    "authors": "Jane Pan et al.",
                     "year": 2023
                 }
             ]
@@ -24872,6 +25719,49 @@ exports.citationsByStem = {
                     "title": "Iterative Refinement of Project-Level Code Context for Precise Code Generation with Compiler Feedback",
                     "url": "https://consensus.app/papers/details/aa86980a2981523aabb550458c55e4f5/?utm_source=claude_desktop",
                     "authors": "Zhangqian Bi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2024 benchmark find for non-Latin scripts?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-60",
+            "claim": "Instruction-following accuracy falls with each additional turn, even for a reasoning model: o1-preview dropped from 0.877 at the first turn to 0.707 at the third",
+            "grade": "moderate",
+            "boundary": "14 models in 2024 across eight languages. Non-Latin scripts had higher error rates",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+                    "url": "https://consensus.app/papers/details/563d0ffdfb2154f38ab8c0fbd8556086/?utm_source=claude_desktop",
+                    "authors": "Yun He et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-62",
+            "claim": "A model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The degradation was not correlated with fundamental capability in 2024, and appeared in every top model tested in 2025",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "LLMs Get Lost In Multi-Turn Conversation",
+                    "url": "https://consensus.app/papers/details/8ff7f82bbc5a58e5bd4555da58530b27/?utm_source=claude_desktop",
+                    "authors": "Philippe Laban et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 61,
+                    "title": "MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models",
+                    "url": "https://consensus.app/papers/details/fd6c54d94d585da896de769280420b65/?utm_source=claude_desktop",
+                    "authors": "Wai-Chung Kwan et al.",
                     "year": 2024
                 }
             ]
@@ -25219,6 +26109,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2024 randomized experiment favor?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-132",
+            "claim": "Training people to write clear, complete requirements improves their prompts far more than training them in prompting tricks",
+            "grade": "moderate",
+            "boundary": "A 2024 randomized experiment with 30 novices: 20 percent gains against 1 percent, a gap automatic prompt optimization did not close. Requirement quality tracked output quality",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use",
+                    "url": "https://consensus.app/papers/details/9ceab5344cde5be58301dfdb030ab96f/?utm_source=claude_desktop",
+                    "authors": "Qianou Ma et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-123",
+            "claim": "Learning prompt tricks such as role-play and \"think step by step\" is what makes someone good at prompting",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training, a 2025 study found personas and chain of thought gave the smallest and least consistent gains, and a 2024 replication found most tricks had no significant effect on newer models. Serves Technique Choice & Portability",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use",
+                    "url": "https://consensus.app/papers/details/9ceab5344cde5be58301dfdb030ab96f/?utm_source=claude_desktop",
+                    "authors": "Qianou Ma et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 128,
+                    "title": "Empirical Prompt Engineering for Construct Identification with Large Language Models",
+                    "url": "https://consensus.app/papers/details/ed8b7750e584565a9e11fef426261141/?utm_source=claude_desktop",
+                    "authors": "Kylie L. Anglin et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 121,
+                    "title": "A Looming Replication Crisis in Evaluating Behavior in Language Models? Evidence and Solutions",
+                    "url": "https://consensus.app/papers/details/2f8248eb637850c89ee0577ac7859450/?utm_source=claude_desktop",
+                    "authors": "Laurène Vaugrante et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 2024 study find about integrating it?": [
         {
             "area": "context_retrieval",
@@ -25390,6 +26330,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2024 study find for such techniques?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-09",
+            "claim": "Prompting techniques developed for earlier models can give reduced or negative benefit when applied to advanced models, and simple zero-shot prompting is sometimes better",
+            "grade": "moderate",
+            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-57",
+            "claim": "A prompt library tuned for one team's task and model carries its advantage to other tasks and models",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. No technique is best across tasks, the best template does not transfer even within a model family, and reusing a prompt on a new model usually does worse than a prompt optimized for it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Which Prompting Technique Should I Use? An Empirical Investigation of Prompting Techniques for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/0963971c33695efcbe99d5fb6d8f1189/?utm_source=claude_desktop",
+                    "authors": "Enio Garcia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 57,
+                    "title": "Mind Your Format: Towards Consistent Evaluation of In-Context Learning Improvements",
+                    "url": "https://consensus.app/papers/details/3cb8478a1bfe5bbca40130d89118cb4b/?utm_source=claude_desktop",
+                    "authors": "Anton Voronov et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 58,
+                    "title": "PromptBridge: Cross-Model Prompt Transfer for Large Language Models",
+                    "url": "https://consensus.app/papers/details/5188b67b3b4a5b8b9d2e1d897d7ff9b5/?utm_source=claude_desktop",
+                    "authors": "Yaxuan Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2024 study find grows with model size?": [
         {
             "area": "llm_fundamentals",
@@ -25504,6 +26494,25 @@ exports.citationsByStem = {
                     "title": "On the Hardness of Faithful Chain-of-Thought Reasoning in Large Language Models",
                     "url": "https://consensus.app/papers/details/e00527eec90d5163889520abbf8368f9/?utm_source=claude_desktop",
                     "authors": "Sree Harsha Tanneru et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2024 study find this caught?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-168",
+            "claim": "Testing a prompt against the old and new model side by side finds about twice as many migration errors as checking outputs by hand",
+            "grade": "moderate",
+            "boundary": "A 2024 user study of a regression-testing tool for model migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 179,
+                    "title": "RETAIN: Interactive Tool for Regression Testing Guided LLM Migration",
+                    "url": "https://consensus.app/papers/details/98fdea3a22945f1ebcdeae7769a6880c/?utm_source=claude_desktop",
+                    "authors": "Tanay Dixit et al.",
                     "year": 2024
                 }
             ]
@@ -25729,6 +26738,25 @@ exports.citationsByStem = {
                     "title": "Language Models Learn to Mislead Humans via RLHF",
                     "url": "https://consensus.app/papers/details/99fe474bacbf5a83867a170221106d50/?utm_source=claude_desktop",
                     "authors": "Jiaxin Wen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2024 study with real doctors' prompts find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-19",
+            "claim": "Models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts",
+            "grade": "moderate",
+            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Open (Clinical) LLMs are Sensitive to Instruction Phrasings",
+                    "url": "https://consensus.app/papers/details/63a234108ef653e3a8979fc14cb2dcde/?utm_source=claude_desktop",
+                    "authors": "Alberto Mario Ceballos Arroyo et al.",
                     "year": 2024
                 }
             ]
@@ -26007,6 +27035,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 method do to reduce brittleness?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-113",
+            "claim": "Mixing several formatting styles across the few-shot examples reduces sensitivity to the format of the prompt",
+            "grade": "moderate",
+            "boundary": "Several open models in 2025. It reduces style-induced brittleness and does not remove it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Towards LLMs Robustness to Changes in Prompt Format Styles",
+                    "url": "https://consensus.app/papers/details/9ec76b37c5d2503e868fc2aaedea6966/?utm_source=claude_desktop",
+                    "authors": "Lilian Ngweta et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 Monte Carlo study find?": [
         {
             "area": "prompting",
@@ -26147,6 +27194,32 @@ exports.citationsByStem = {
                     "title": "Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge",
                     "url": "https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop",
                     "authors": "Qi Luo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study call the resulting loss?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-56",
+            "claim": "The best prompt template does not transfer between setups, or even between models of the same family",
+            "grade": "moderate",
+            "boundary": "21 models from 770M to 70B parameters on four classification datasets, 2024, plus a 2025 study that calls the effect model drifting and finds it common and severe",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Mind Your Format: Towards Consistent Evaluation of In-Context Learning Improvements",
+                    "url": "https://consensus.app/papers/details/3cb8478a1bfe5bbca40130d89118cb4b/?utm_source=claude_desktop",
+                    "authors": "Anton Voronov et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 58,
+                    "title": "PromptBridge: Cross-Model Prompt Transfer for Large Language Models",
+                    "url": "https://consensus.app/papers/details/5188b67b3b4a5b8b9d2e1d897d7ff9b5/?utm_source=claude_desktop",
+                    "authors": "Yaxuan Wang et al.",
                     "year": 2025
                 }
             ]
@@ -26387,6 +27460,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 study find helps?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-105",
+            "claim": "Branching a conversation to isolate an exploration gives better answers than one long linear thread, and cut the context by 58 percent",
+            "grade": "moderate",
+            "boundary": "A 2025 controlled experiment with 30 software engineering scenarios. The gain concentrated in complex scenarios with distant explorations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Context Branching for LLM Conversations: A Version Control Approach to Exploratory Programming",
+                    "url": "https://consensus.app/papers/details/8bac046f7c2f580692a233fca0fb5e5c/?utm_source=claude_desktop",
+                    "authors": "Bhargav Chickmagalur Nanjundappa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 study find it trades away?": [
         {
             "area": "context_retrieval",
@@ -26401,6 +27493,25 @@ exports.citationsByStem = {
                     "title": "Reconstructing Context: Evaluating Advanced Chunking Strategies for Retrieval-Augmented Generation",
                     "url": "https://consensus.app/papers/details/879e40ba97ef52e3ab28c5017837e6f1/?utm_source=claude_desktop",
                     "authors": "Carlo Merola et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study find name-based priming did?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-92",
+            "claim": "How a persona prompt is worded changes how a model portrays a group: interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one",
+            "grade": "moderate",
+            "boundary": "Five open models in 2025 across 15 intersectional demographic groups",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "The Prompt Makes the Person(a): A Systematic Evaluation of Sociodemographic Persona Prompting for Large Language Models",
+                    "url": "https://consensus.app/papers/details/69fd95b9fb445e198f9d08346fa65009/?utm_source=claude_desktop",
+                    "authors": "Marlene Lutz et al.",
                     "year": 2025
                 }
             ]
@@ -26853,6 +27964,25 @@ exports.citationsByStem = {
                     "title": "LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models",
                     "url": "https://consensus.app/papers/details/326dd33c34e156b0b369deb5b7e332f2/?utm_source=claude_desktop",
                     "authors": "Daniele Cipollone et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 comparison find worked as well?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-109",
+            "claim": "Training a model for prompt robustness leaves a large gap: the best-to-worst prompt gap stayed at 40 to 57 percent of performance",
+            "grade": "moderate",
+            "boundary": "A 2026 controlled comparison of robustness fine-tuning methods on open models. Training on one template per batch did as well as the specialized objectives",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Prompt-Robust Language Models: Which Training Strategies Work?",
+                    "url": "https://consensus.app/papers/details/fd744d4136305581a5c3167c1a0f02bf/?utm_source=claude_desktop",
+                    "authors": "Frederic Sadrieh et al.",
                     "year": 2026
                 }
             ]
@@ -27339,6 +28469,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study find about such handoffs?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-102",
+            "claim": "Switching the model in the middle of a conversation shifts the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points",
+            "grade": "moderate",
+            "boundary": "GPT-5-class and other 2026 models on CoQA and Multi-IF. Some models degraded under any foreign history and others improved",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Evaluating Performance Drift from Model Switching in Multi-Turn LLM Systems",
+                    "url": "https://consensus.app/papers/details/44032ec9db305f9b8e6c1e74c5548349/?utm_source=claude_desktop",
+                    "authors": "Raad Khraishi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find about such scores?": [
         {
             "area": "context_retrieval",
@@ -27372,6 +28521,49 @@ exports.citationsByStem = {
                     "title": "Better and Worse with Scale: How Contextual Entrainment Diverges with Model Size",
                     "url": "https://consensus.app/papers/details/0c95cc37bb7952b1af057435de9a17c6/?utm_source=claude_desktop",
                     "authors": "Dikshant Kukreja et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find about urgency framing?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-127",
+            "claim": "Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code",
+            "grade": "moderate",
+            "boundary": "Eight persuasion tactics on five open-weight models in 2026, on LiveCodeBench and SWE-bench Verified",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Do influence tactics matter? investigating prompt framing effects in LLM code generation",
+                    "url": "https://consensus.app/papers/details/d3307d9dd0c15145b56292522df2759d/?utm_source=claude_desktop",
+                    "authors": "Alexandrina Deaconu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-122",
+            "claim": "Threatening the model makes it perform better",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A public 2025 endorsement was tested in the same report as `-121` and showed no significant effect, and urgency framings in 2026 code-generation prompts lowered correctness and security, see `-127`. Serves Personas & Tone",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Prompting Science Report 3: I'll pay you or I'll kill you - but will you care?",
+                    "url": "https://consensus.app/papers/details/ab49aef4d23e5b18b21c79ffb92413d1/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 126,
+                    "title": "Do influence tactics matter? investigating prompt framing effects in LLM code generation",
+                    "url": "https://consensus.app/papers/details/d3307d9dd0c15145b56292522df2759d/?utm_source=claude_desktop",
+                    "authors": "Alexandrina Deaconu et al.",
                     "year": 2026
                 }
             ]
@@ -27436,6 +28628,25 @@ exports.citationsByStem = {
                     "title": "DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation",
                     "url": "https://consensus.app/papers/details/96e226e9adff5e45b652d7780e05b8b1/?utm_source=claude_desktop",
                     "authors": "S. Khan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find grows that habit?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-106",
+            "claim": "In a long multi-turn run, a model copies its own earlier responses as if they were few-shot examples, and the copying grows with the context length",
+            "grade": "moderate",
+            "boundary": "Eight agentic environments in 2026, measured through attention to earlier responses",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "Mitigating Conversational Inertia in Multi-Turn Agents",
+                    "url": "https://consensus.app/papers/details/7c7743cc3e60550fbadf9d6e637bbc97/?utm_source=claude_desktop",
+                    "authors": "Y. Wan et al.",
                     "year": 2026
                 }
             ]
@@ -27605,6 +28816,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study find trimming did?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-65",
+            "claim": "Bounding an agent's context window steepens its long-horizon decay instead of easing it, because the decay follows step count rather than context length",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-64`, logit slope -0.69 against -0.44",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-66",
+            "claim": "Trimming an agent's context window prevents its long-horizon degradation",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The study that tested this production shortcut found the decay got steeper",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find with maximum reasoning?": [
         {
             "area": "llm_fundamentals",
@@ -27751,6 +28998,49 @@ exports.citationsByStem = {
         }
     ],
     "What did a 2026 synthesis of 27 papers conclude?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-69",
+            "claim": "Agent failures compound nonlinearly with task length, strong sub-task performance does not reliably become end-to-end success, and added scaffolding does not consistently improve reliability",
+            "grade": "moderate",
+            "boundary": "A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/86dffe21659059d8a29457cb572f30b1/?utm_source=claude_desktop",
+                    "authors": "Wael S. Albayaydh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-70",
+            "claim": "An agent that succeeds at each step of a task will succeed at the whole task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Per-step reliability below 1 compounds across steps, and sub-task success does not translate into end-to-end success",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                },
+                {
+                    "n": 67,
+                    "title": "Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/86dffe21659059d8a29457cb572f30b1/?utm_source=claude_desktop",
+                    "authors": "Wael S. Albayaydh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 synthesis of 27 papers find?": [
         {
             "area": "prompting",
             "claimId": "prompting-69",
@@ -28738,6 +30028,63 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did a nine-model 2025 study usually find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-39",
+            "claim": "Assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain",
+            "grade": "moderate",
+            "boundary": "Nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles that found only small aggregate differences between conditions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a nine-model 2026 study find about bounding context?": [
         {
             "area": "prompting",
@@ -28813,6 +30160,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/86dffe21659059d8a29457cb572f30b1/?utm_source=claude_desktop",
                     "authors": "Wael S. Albayaydh et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a pre-registered 2026 study find there?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-80",
+            "claim": "The gain from chain of thought tracks how many serial steps a task needs: large on multi-step mathematics and close to zero on shallow knowledge questions",
+            "grade": "moderate",
+            "boundary": "A pre-registered 2026 study on Qwen-2.5 7B and 32B and Llama-3.1-8B found +54 to +68 points on GSM8K and MATH and 0 to +4.6 points on MMLU and ARC, which agrees with the meta-analysis in `-02`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "When Chain-of-Thought Helps and When It Hurts: An Empirical Investigation of the Serial-Depth Bottleneck in LLM Reasoning",
+                    "url": "https://consensus.app/papers/details/f428f64e87c052e8a28d4f410b28c1de/?utm_source=claude_desktop",
+                    "authors": "Tughanbulut Kurtulush",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-33",
+            "claim": "Asking a model to think step by step improves the answer on any task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: the gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while paying the full token cost. The belief was true enough about 2022 models to survive as advice after it stopped being true",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 3,
+                    "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+                    "url": "https://consensus.app/papers/details/8bce5175f5be5763a9ff0a4d75540940/?utm_source=claude_desktop",
+                    "authors": "R. Liu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -29796,6 +31207,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3aaedb8b16ef59099846e2221c14aa11/?utm_source=claude_desktop",
                     "authors": "Alexandre Bonvoisin et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did adaptive stopping methods achieve?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-187",
+            "claim": "Stopping the sampling once the answers agree keeps the accuracy of self-consistency at a fraction of the cost: up to 7.9 times fewer samples with under 0.1 points lost",
+            "grade": "strong",
+            "boundary": "Three independent methods: adaptive stopping on 17 datasets and three LLMs in 2023, early stopping that cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting that cut samples by over 40 percent across nine models in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 198,
+                    "title": "Let's Sample Step by Step: Adaptive-Consistency for Efficient Reasoning and Coding with LLMs",
+                    "url": "https://consensus.app/papers/details/8b94a8b7faa8514d8a9b3480fd4d31f6/?utm_source=claude_desktop",
+                    "authors": "Pranjal Aggarwal et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 199,
+                    "title": "Escape Sky-high Cost: Early-stopping Self-Consistency for Multi-step Reasoning",
+                    "url": "https://consensus.app/papers/details/c0d24b27ef4557209cbb989f93bcf4e2/?utm_source=claude_desktop",
+                    "authors": "Yi-Wei Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 200,
+                    "title": "Confidence Improves Self-Consistency in LLMs",
+                    "url": "https://consensus.app/papers/details/425ec6bdbe0d5ca581bf388c30078b75/?utm_source=claude_desktop",
+                    "authors": "Amir Taubenfeld et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -31664,6 +33108,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did evaluations of 14 techniques find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-10",
+            "claim": "No prompting technique is best across tasks and models: the effective choice varies with the dataset, the model and the task type",
+            "grade": "strong",
+            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "An Empirical Evaluation of Prompting Strategies for Large Language Models in Zero-Shot Clinical Natural Language Processing",
+                    "url": "https://consensus.app/papers/details/554ba0e87c3354d2bbc5dc0624ffe23c/?utm_source=claude_desktop",
+                    "authors": "Sonish Sivarajkumar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 10,
+                    "title": "Which Prompting Technique Should I Use? An Empirical Investigation of Prompting Techniques for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/0963971c33695efcbe99d5fb6d8f1189/?utm_source=claude_desktop",
+                    "authors": "Enio Garcia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "Optimizing Large Language Models: A Deep Dive into Effective Prompt Engineering Techniques",
+                    "url": "https://consensus.app/papers/details/05fb2e16b2585d08bb7ca721cce583f1/?utm_source=claude_desktop",
+                    "authors": "Minjun Son et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-57",
+            "claim": "A prompt library tuned for one team's task and model carries its advantage to other tasks and models",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. No technique is best across tasks, the best template does not transfer even within a model family, and reusing a prompt on a new model usually does worse than a prompt optimized for it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Which Prompting Technique Should I Use? An Empirical Investigation of Prompting Techniques for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/0963971c33695efcbe99d5fb6d8f1189/?utm_source=claude_desktop",
+                    "authors": "Enio Garcia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 57,
+                    "title": "Mind Your Format: Towards Consistent Evaluation of In-Context Learning Improvements",
+                    "url": "https://consensus.app/papers/details/3cb8478a1bfe5bbca40130d89118cb4b/?utm_source=claude_desktop",
+                    "authors": "Anton Voronov et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 58,
+                    "title": "PromptBridge: Cross-Model Prompt Transfer for Large Language Models",
+                    "url": "https://consensus.app/papers/details/5188b67b3b4a5b8b9d2e1d897d7ff9b5/?utm_source=claude_desktop",
+                    "authors": "Yaxuan Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did exhaustive enumeration deliver despite bad estimates?": [
         {
             "area": "databases",
@@ -32865,6 +34373,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did it say the examples mainly do?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-150",
+            "claim": "A well-written zero-shot prompt can beat a few-shot prompt, because the examples locate a known task more than they teach a new one",
+            "grade": "moderate",
+            "boundary": "GPT-3 in 2021. Later work in `-143` measures the two effects separately",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
+                    "url": "https://consensus.app/papers/details/dad29aef87ef54e493a9708428cd936a/?utm_source=claude_desktop",
+                    "authors": "Laria Reynolds et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did it show them?": [
         {
             "area": "code_quality",
@@ -32880,6 +34407,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/35a1f414d53459388907e6b2be0376a4/?utm_source=claude_desktop",
                     "authors": "D. Taibi et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did it suggest about the model?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-78",
+            "claim": "On instruction-tuned chat models, asking for chain of thought stops helping on tasks where the model already reasons by default: zero-shot chain of thought gave no gain on arithmetic for ChatGPT while it still helped other reasoning tasks",
+            "grade": "moderate",
+            "boundary": "ChatGPT in 2023, and the 2025 report in `-07` found the same on recent non-reasoning models that reason unprompted. The boundary is whether the model already writes steps without being asked",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "When do you need Chain-of-Thought Prompting for ChatGPT?",
+                    "url": "https://consensus.app/papers/details/29d740b5cca1554da6e690fb9eb86307/?utm_source=claude_desktop",
+                    "authors": "Jiu-Hai Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -36031,6 +37584,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did such text do to GPT-4?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-119",
+            "claim": "Emotion-inducing text in a prompt can change model behavior beyond tone: anxiety-inducing prompts increased GPT-3.5's biased answers",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 in 2023, and a 2025 study where traumatic narratives raised GPT-4's self-reported anxiety",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Inducing anxiety in large language models increases exploration and bias",
+                    "url": "https://consensus.app/papers/details/646c29ab018c53d4b8ae1f801cddc5e1/?utm_source=claude_desktop",
+                    "authors": "Julian Coda-Forno et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 123,
+                    "title": "Assessing and alleviating state anxiety in large language models",
+                    "url": "https://consensus.app/papers/details/43a02cf9447f56d3bc78ea2d1085bd3f/?utm_source=claude_desktop",
+                    "authors": "Ziv Ben-Zion et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did surveyed developers point to?": [
         {
             "area": "security",
@@ -36929,6 +38508,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the 2024 study blame for the drift?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-158",
+            "claim": "A system-prompt instruction drifts within eight rounds of conversation",
+            "grade": "moderate",
+            "boundary": "LLaMA2-chat-70B and GPT-3.5 in 2024, measured in self-chats between two instructed chatbots. The authors trace it to attention decaying over long exchanges",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs",
+                    "url": "https://consensus.app/papers/details/7f0d2d2184fd5ac5856585a73f2a5b04/?utm_source=claude_desktop",
+                    "authors": "Kenneth Li et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did the 31,000-person study recommend?": [
         {
             "area": "security",
@@ -37111,6 +38709,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9b89e5945e67561fa4d43e9137eee049/?utm_source=claude_desktop",
                     "authors": "Jan Kossmann et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did the aligned role significantly change in 2026?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-87",
+            "claim": "An aligned expert role increases how much detail an answer gives without changing its factual accuracy",
+            "grade": "moderate",
+            "boundary": "A 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles in `-41`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "Role Prompting: Style or Substance? Evaluating Expert Personas in Large Language Models",
+                    "url": "https://consensus.app/papers/details/a337025d7fe25930b2b8a4f191e4c1c8/?utm_source=claude_desktop",
+                    "authors": "Moshe Leiba et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -45312,6 +46967,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What do models do with such feedback over time?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-159",
+            "claim": "As a conversation grows, a model gradually forgets the user's corrective feedback and rolls back to its own earlier answer",
+            "grade": "moderate",
+            "boundary": "Numerous 2024 models on question answering, translation and email writing. Prompts that recall and repeat the feedback helped",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "RefuteBench: Evaluating Refuting Instruction-Following for Large Language Models",
+                    "url": "https://consensus.app/papers/details/07c138279e3b53e5b4904c4877d8226e/?utm_source=claude_desktop",
+                    "authors": "Jianhao Yan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What do models tend to do in this case, according to tool-use studies?": [
         {
             "area": "llm_apis",
@@ -49106,6 +50780,77 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aeaceba995495cdb94be1f96ec1fb044/?utm_source=claude_desktop",
                     "authors": "Cathy Shyr et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does evidence across five models and three languages say?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-44",
+            "claim": "The direction of the politeness effect is not stable: it varies by model, by language and by model generation",
+            "grade": "moderate",
+            "boundary": "2024 work on English, Chinese and Japanese found rude prompts hurt. A 2025 test of ChatGPT-4o found very rude prompts scored 84.8 percent against 80.8 percent for very polite. A 2026 study across five models and three languages found no universal direction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Should We Respect LLMs? A Cross-Lingual Study on the Influence of Prompt Politeness on LLM Performance",
+                    "url": "https://consensus.app/papers/details/43a4a2bd28775bc89b58a305a163f6e9/?utm_source=claude_desktop",
+                    "authors": "Ziqi Yin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Mind Your Tone: Investigating How Prompt Politeness Affects LLM Accuracy (short paper)",
+                    "url": "https://consensus.app/papers/details/39bd657b10fe5d82b8f0f4b39c47890d/?utm_source=claude_desktop",
+                    "authors": "Om Dobariya et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "No Universal Courtesy: A Cross-Linguistic, Multi-Model Study of Politeness Effects on LLMs Using the PLUM Corpus",
+                    "url": "https://consensus.app/papers/details/005c5be8e36a535cab6bb8372c5a6d01/?utm_source=claude_desktop",
+                    "authors": "Hitesh Mehta et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-46",
+            "claim": "Politeness or pressure in a prompt reliably improves output quality",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Tone effects on 2025 models were small and mostly not significant, coercive tone on four deployed assistants compressed answers without measurable loss, and no direction holds across models and languages. Offered payment was not searched, see `## Open gaps`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Does Tone Change the Answer? Evaluating Prompt Politeness Effects on Modern LLMs: GPT, Gemini, and LLaMA",
+                    "url": "https://consensus.app/papers/details/3a9b95a79d865a7e92352abe1f6b5e80/?utm_source=claude_desktop",
+                    "authors": "Han-Yu Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "Do Emotions in Prompts Matter? Effects of Emotional Framing on Large Language Models",
+                    "url": "https://consensus.app/papers/details/370897eabd0e5ce9873a76ce53699ca5/?utm_source=claude_desktop",
+                    "authors": "Min-Da Zhao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 45,
+                    "title": "No Universal Courtesy: A Cross-Linguistic, Multi-Model Study of Politeness Effects on LLMs Using the PLUM Corpus",
+                    "url": "https://consensus.app/papers/details/005c5be8e36a535cab6bb8372c5a6d01/?utm_source=claude_desktop",
+                    "authors": "Hitesh Mehta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Tone Perturbations as Trust Probes: Evaluating Behavioral Stability of LLMs in Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/afb35639e3555f7e9c604a7bf520528e/?utm_source=claude_desktop",
+                    "authors": "Mohamad Kassab et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -54356,6 +56101,70 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does that request mainly add?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-07",
+            "claim": "For models with explicit built-in reasoning, asking for chain of thought produces marginal or no accuracy gain while significantly increasing time and tokens",
+            "grade": "moderate",
+            "boundary": "Two independent studies, both on 2025-era reasoning models. Many recent models perform the reasoning whether or not it is requested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-33",
+            "claim": "Asking a model to think step by step improves the answer on any task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: the gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while paying the full token cost. The belief was true enough about 2022 models to survive as advice after it stopped being true",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 3,
+                    "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+                    "url": "https://consensus.app/papers/details/8bce5175f5be5763a9ff0a4d75540940/?utm_source=claude_desktop",
+                    "authors": "R. Liu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does that request miss?": [
         {
             "area": "code_quality",
@@ -54877,6 +56686,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6978b01bbc105e15af2e801e03670c1b/",
                     "authors": "Yuan et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What does that suggest about the 2023 explanation of encouragement?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-120",
+            "claim": "On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores, which shows the effect was not about encouragement",
+            "grade": "moderate",
+            "boundary": "Five models including GPT-4 across 45 tasks in 2024. The replication in `-118` found no such effect on later models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "NegativePrompt: Leveraging Psychology for Large Language Models Enhancement via Negative Emotional Stimuli",
+                    "url": "https://consensus.app/papers/details/4c6e0e125b5c592a81e2adb4e5e191b0/?utm_source=claude_desktop",
+                    "authors": "Xu Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -67261,6 +69089,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to reasoning accuracy?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-34",
+            "claim": "Padding a reasoning question with irrelevant text degrades accuracy at input lengths far shorter than the model's technical maximum",
+            "grade": "moderate",
+            "boundary": "One controlled study on 2024-era models, with the same sample padded to several lengths, padding types and positions. The trend appeared in every version of the dataset",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/784aa18dad985523b322f83bd4c36af3/?utm_source=claude_desktop",
+                    "authors": "Mosh Levy et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-77",
+            "claim": "A longer and more detailed prompt produces a better answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts in 2024 to 2026 work: irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, see `-37`, which is not the same thing as length",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/784aa18dad985523b322f83bd4c36af3/?utm_source=claude_desktop",
+                    "authors": "Mosh Levy et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "An Empirical Study on Prompt Compression for Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f7631ffeb4a5a338850d7553bd7c9e6/?utm_source=claude_desktop",
+                    "authors": "Zheng Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happens to refactored classes?": [
         {
             "area": "code_quality",
@@ -67302,6 +69180,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a49051a189f9517d95387d842eeab652/?utm_source=claude_desktop",
                     "authors": "Panos Vassiliadis",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What happens to stability across rephrased questions?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-107",
+            "claim": "Scaling and instruction tuning make a model more stable across natural rephrasings of the same question, but pockets of variability remain at every difficulty level",
+            "grade": "moderate",
+            "boundary": "GPT, LLaMA and BLOOM families in a 2024 Nature study. The same work found larger models give plausible wrong answers more often",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Larger and more instructable language models become less reliable",
+                    "url": "https://consensus.app/papers/details/490ececa7dd25c1a83b08a11da572074/?utm_source=claude_desktop",
+                    "authors": "Lexin Zhou et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -72564,6 +74461,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
                     "authors": "D. Jeffrey et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "What is the largest accuracy swing studies have measured?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-13",
+            "claim": "Model output is highly sensitive to meaning-preserving changes in prompt format, with differences of up to 76 accuracy points across plausible formats on one open model",
+            "grade": "strong",
+            "boundary": "Three independent lines of work reach this. The 76-point figure is LLaMA-2-13B in a few-shot setting, which is near the worst case rather than typical",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 15,
+                    "title": "The Butterfly Effect of Altering Prompts: How Small Changes and Jailbreaks Affect Large Language Model Performance",
+                    "url": "https://consensus.app/papers/details/f276068303475c999b2343bdb9a48d52/?utm_source=claude_desktop",
+                    "authors": "A. Salinas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "POSIX: A Prompt Sensitivity Index For Large Language Models",
+                    "url": "https://consensus.app/papers/details/5d09fb1f8ece531195227300368bfffb/?utm_source=claude_desktop",
+                    "authors": "Anwoy Chatterjee et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -79674,6 +81604,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What often happens to the reply's format?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-111",
+            "claim": "A content-preserving rewording of a closed-form prompt often pushes the model out of the requested answer format, so exact-match scoring silently fails",
+            "grade": "moderate",
+            "boundary": "Five compact 2025 models on 900 prompts: about 78 percent of variant responses drifted out of the answer space. Task structure predicted it more than the model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Paraphrase-Induced Output-Mode Collapse: When LLMs Break Character Under Semantically Equivalent Inputs",
+                    "url": "https://consensus.app/papers/details/d9b15c62dd6255f69d36c1bbd25a4abe/?utm_source=claude_desktop",
+                    "authors": "Aofan Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What order did assessed firms actually follow?": [
         {
             "area": "security",
@@ -81908,6 +83857,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What risk did a 2026 study find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-116",
+            "claim": "Positive emotional framing made answers more accurate and less toxic and also more sycophantic",
+            "grade": "moderate",
+            "boundary": "One 2026 study with prompt sets generated by GPT-4o mini at several emotion intensities. Accuracy and agreement with the user moved together",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "The Role of Emotional Stimuli and Intensity in Shaping Large Language Model Behavior",
+                    "url": "https://consensus.app/papers/details/b6581973d379584791684b45eec94b92/?utm_source=claude_desktop",
+                    "authors": "Ameen Patel et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What risk did fault-injection studies of tool calls show here?": [
         {
             "area": "llm_apis",
@@ -83124,6 +85092,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/20050425973953e9b0a6c9f316e85d44/?utm_source=claude_desktop",
                     "authors": "Romain Robbes et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share of prompt-design studies lacked a non-prompt baseline?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-29",
+            "claim": "The prompting literature frequently lacks a baseline: 61 percent of prompt-design studies in a review of 114 papers report no comparison against a non-prompt approach",
+            "grade": "moderate",
+            "boundary": "Medical domain scoping review, 2022 to 2024. It is a statement about the evidence base, which is why a ledger is the right place to grade it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Prompt Engineering Paradigms for Medical Applications: Scoping Review",
+                    "url": "https://consensus.app/papers/details/4596c4df590b52198dcf29a37255348b/?utm_source=claude_desktop",
+                    "authors": "Jamil Zaghir et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -87827,6 +89814,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What trade-off did a 2026 study find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-41",
+            "claim": "Persona prompting reshapes the response more than it improves capability: it increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. Personas did best on advisory questions in medicine and psychology",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What trade-off did it report for human review?": [
         {
             "area": "context_retrieval",
@@ -91127,6 +93171,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where did a 2024 study find persona prompting helped most?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-91",
+            "claim": "Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains",
+            "grade": "moderate",
+            "boundary": "Subjective NLP datasets with a 70B model in 2024. Gains were largest where annotators disagreed a little",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "Quantifying the Persona Effect in LLM Simulations",
+                    "url": "https://consensus.app/papers/details/372045a13c355c618973eba75a314364/?utm_source=claude_desktop",
+                    "authors": "Tiancheng Hu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Where did a 2024 study see clear gains?": [
         {
             "area": "prompting",
@@ -91212,6 +93275,25 @@ exports.citationsByStem = {
                     "title": "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights",
                     "url": "https://consensus.app/papers/details/827e8b3e9304511593e918d03bcff310/?utm_source=claude_desktop",
                     "authors": "Hyunjae Kim et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where did a 2025 study find compression hurt more?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-38",
+            "claim": "Moderate compression of a long prompt can improve performance on a long-context benchmark, and compression hurts long contexts more than short ones",
+            "grade": "moderate",
+            "boundary": "Six compression methods across 13 datasets, 2025. The improvement is on LongBench only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "An Empirical Study on Prompt Compression for Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f7631ffeb4a5a338850d7553bd7c9e6/?utm_source=claude_desktop",
+                    "authors": "Zheng Zhang et al.",
                     "year": 2025
                 }
             ]
@@ -96637,6 +98719,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which change moved multiple-choice results most in 2024?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-114",
+            "claim": "The kind of prompt change that moves a model most depends on the task: template changes on multiple choice, and paraphrasing on open-ended generation",
+            "grade": "moderate",
+            "boundary": "The 2024 sensitivity index study in `-17`, on open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "POSIX: A Prompt Sensitivity Index For Large Language Models",
+                    "url": "https://consensus.app/papers/details/5d09fb1f8ece531195227300368bfffb/?utm_source=claude_desktop",
+                    "authors": "Anwoy Chatterjee et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which change moved open-ended tasks most?": [
         {
             "area": "prompting",
@@ -96742,6 +98843,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/baaebe75257150ca890746cd7ae36d60/?utm_source=claude_desktop",
                     "authors": "Md Azizul Hakim",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change showed the most promise?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-112",
+            "claim": "Rewording a prompt in specific ways can raise task performance: changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B",
+            "grade": "moderate",
+            "boundary": "Five 2024 models across 120 tasks, with prompt length and proximity to training data controlled. LLaMA 3 8B gained 5.5 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "Paraphrase Types Elicit Prompt Engineering Capabilities",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Jan Philip Wahle et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -98323,6 +100443,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which did a 2023 study find worked better?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-193",
+            "claim": "Prompts learned by the machine as soft vectors beat prompts written by people, but a frozen model needs billions of parameters to compete",
+            "grade": "moderate",
+            "boundary": "The GatorTron clinical models up to 8.9B parameters in 2023, on concept and relation extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 207,
+                    "title": "Model Tuning or Prompt Tuning? A Study of Large Language Models for Clinical Concept and Relation Extraction",
+                    "url": "https://consensus.app/papers/details/f8d3865b7e055c349c5f3a2fde2f8555/?utm_source=claude_desktop",
+                    "authors": "Cheng Peng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which did a 2025 study find can do better?": [
         {
             "area": "llm_fundamentals",
@@ -98903,6 +101042,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which explanation format helped users in a 2026 study?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-151",
+            "claim": "Reasoning traces and post-hoc explanations persuade users without informing them, and only an explanation that argues for and against the answer helped users separate right from wrong",
+            "grade": "moderate",
+            "boundary": "A 2026 between-subject study on large language and reasoning models, where users could not check the answer themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Evaluating the False Trust Engendered by LLM Explanations",
+                    "url": "https://consensus.app/papers/details/809e7397f1575125b5a72903cd751727/?utm_source=claude_desktop",
+                    "authors": "Vardhan Palod et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-124",
+            "claim": "Showing the model's reasoning lets a user tell its right answers from its wrong ones",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 user study found that reasoning traces and post-hoc explanations raise acceptance of answers whether they are right or wrong, and a preregistered 2025 experiment with 308 participants found explanations raise reliance on incorrect answers too. Serves Chain of Thought & Faithfulness",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Evaluating the False Trust Engendered by LLM Explanations",
+                    "url": "https://consensus.app/papers/details/809e7397f1575125b5a72903cd751727/?utm_source=claude_desktop",
+                    "authors": "Vardhan Palod et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 130,
+                    "title": "Fostering Appropriate Reliance on Large Language Models: The Role of Explanations, Sources, and Inconsistencies",
+                    "url": "https://consensus.app/papers/details/3efee3927037579ca7ca988b65c3d488/?utm_source=claude_desktop",
+                    "authors": "Sunnie S. Y. Kim et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which extreme did two projects reach?": [
         {
             "area": "databases",
@@ -98977,6 +101159,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b1f6e196172e508c8b0d8f6f35652367/?utm_source=claude_desktop",
                     "authors": "P. Morrison et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which factor did a 2024 benchmark also tie to failure?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-104",
+            "claim": "Multi-turn performance depends most on how far back the relevant content sits and on whether an early error propagates",
+            "grade": "moderate",
+            "boundary": "Ten 2024 models on 1,170 multi-turn queries with matched single-turn versions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models",
+                    "url": "https://consensus.app/papers/details/fd6c54d94d585da896de769280420b65/?utm_source=claude_desktop",
+                    "authors": "Wai-Chung Kwan et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -99266,6 +101467,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/656923afae0952678646e66dff6d7cda/",
                     "authors": "Liu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which failure did a 2026 study identify?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-63",
+            "claim": "In multi-turn retrieval-augmented use, performance falls by up to 21 percent relative and unreliability rises by 47 percent",
+            "grade": "moderate",
+            "boundary": "Ten LLM assistants with eight retrieval systems over 1.5 million simulated conversations, 2026. Two failure modes: rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Lost in Conversation or Lost in Translation? Diagnosing Multi-Turn Degradation in RAG",
+                    "url": "https://consensus.app/papers/details/36b59c8e302d520288f882bb64aec3c6/?utm_source=claude_desktop",
+                    "authors": "Pranav Handa et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -100061,6 +102281,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which framing did worst on a 2026 benchmark?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-117",
+            "claim": "Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE",
+            "grade": "moderate",
+            "boundary": "Five instruction-tuned open-weight models in 2026 across eight tasks. The 2026 six-domain study in `-43` found such effects small overall",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Emotional Framing in Prompts Modulates Large Language Model Performance",
+                    "url": "https://consensus.app/papers/details/bbac19be322d539084041728c82b8a8b/?utm_source=claude_desktop",
+                    "authors": "Manuel Gozzi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 43,
+                    "title": "Do Emotions in Prompts Matter? Effects of Emotional Framing on Large Language Models",
+                    "url": "https://consensus.app/papers/details/370897eabd0e5ce9873a76ce53699ca5/?utm_source=claude_desktop",
+                    "authors": "Min-Da Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which framing draws more agreement with X?": [
         {
             "area": "llm_fundamentals",
@@ -100308,6 +102554,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ec198c974e69527884e88db0c7f4da50/?utm_source=claude_desktop",
                     "authors": "Amela Karahasanovic",
                     "year": 2001
+                }
+            ]
+        }
+    ],
+    "Which group got more accurate answers in 2024?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-149",
+            "claim": "Rewording a problem in your own words, or splitting it into several questions, gets more accurate answers than pasting it in unchanged",
+            "grade": "moderate",
+            "boundary": "Students using ChatGPT on embedded-systems problems in 2024, with effect sizes of 0.94 and 0.69",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Analyzing student prompts and their effect on ChatGPT’s performance",
+                    "url": "https://consensus.app/papers/details/1070782ed36a541db8ccc25bdec9a663/?utm_source=claude_desktop",
+                    "authors": "Ghadeer Sawalha et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -102521,6 +104786,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which model type gained more from specificity in 2025?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-37",
+            "claim": "A more specific prompt improves reasoning accuracy, more so for smaller models and for procedural tasks",
+            "grade": "moderate",
+            "boundary": "30 novel reasoning tasks on GPT-4 and o3-mini, 2025. Specificity is not length: see `-35` and `-77`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "DETAIL Matters: Measuring the Impact of Prompt Specificity on Reasoning in Large Language Models",
+                    "url": "https://consensus.app/papers/details/427bf95e015456dcb73ef7dc888a8d06/?utm_source=claude_desktop",
+                    "authors": "Olivia Kim",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which models followed those stated beliefs least?": [
         {
             "area": "prompting",
@@ -104512,6 +106796,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which prompt feature did a 2026 study find irrelevant?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-156",
+            "claim": "Measurable linguistic features of a prompt predict how well it will perform before it is run, while lexical variety does not",
+            "grade": "moderate",
+            "boundary": "9,000 controlled prompt variants on five open models in 2026, explaining about 40 percent of the variance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Predicting LLM Performance from Prompt Linguistic Features: An Empirical Study in Requirements Engineering",
+                    "url": "https://consensus.app/papers/details/98cee9a4b7ac52c2a81ff1f44838e65b/?utm_source=claude_desktop",
+                    "authors": "Quim Motger et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -109230,6 +111533,25 @@ exports.citationsByStem = {
                     "title": "How retriever redundancy and diversity impact RAG effectiveness",
                     "url": "https://consensus.app/papers/details/78ebbcef7ef254019a789a4ea62f01b1/?utm_source=claude_desktop",
                     "authors": "Jonathan J. Ross et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Why did compliance collapse in a 2026 benchmark?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-174",
+            "claim": "Stacking many instructions in one prompt makes compliance fall non-linearly, from about 96 percent to as low as 20 percent, because some instructions cannot be satisfied together",
+            "grade": "moderate",
+            "boundary": "Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash with up to 20 stacked constraints in 2026. A one-call rewrite of the stacked prompt helped weaker models by up to 11 points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 183,
+                    "title": "Instruction Stacking Collapse: A Benchmark and the Capability-Dependent Value of Prompt Compilation",
+                    "url": "https://consensus.app/papers/details/6ac175e4c5c75465b9d5bf301dc1f780/?utm_source=claude_desktop",
+                    "authors": "Atul Anand et al.",
                     "year": 2026
                 }
             ]
