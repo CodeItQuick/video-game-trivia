@@ -1676,6 +1676,34 @@ file inherits the value, so one failure reads as several.
 
 ---
 
+### QUIZ-503 · The test validator does not see a boolean collapsed by every, some or has
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a manual read of
+`frontend/test/features/gameplay/GamePlay.test.ts` against the validator's
+report, on 2026-11-01, after QUIZ-501.
+
+`GamePlay.test.ts:278` is `expect(buttons.every(b => b.disabled)).toBe(true)`.
+A failure reports `expected false to be true`, and it does not say which button
+was enabled. That is the reason that the folded-comparison check gives
+(software_testing-100, moderate). But `foldedComparisons()` looks only for a
+comparison operator, so it does not report this shape. A single-line grep
+finds 17 hits across 14 files, in all three unit-test packages: `.every`,
+`.some`, `.has`, `.includes` and `.startsWith` inside `expect(...)`, then
+`toBe(true|false)`. Multi-line calls are not counted.
+
+**The cost:** a red run gives no value to debug from, and the gate reports
+the test as clean.
+
+**Acceptance Criteria:**
+- The shape is measured on the repo before it becomes a rule, multi-line
+  calls included, and each hit is read for noise
+- If it becomes a rule, it gets a failing and a passing case in
+  `.claude/skills/writing-tests/scripts/e2e/02-assertion-checks-too-little.test.mjs`
+- `writing-tests` names the matcher to use instead, for example
+  `expect(buttons.filter(b => !b.disabled)).toEqual([])`
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21634,3 +21662,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
 | QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
+| QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | No        |
