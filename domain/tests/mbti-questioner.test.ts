@@ -14,7 +14,7 @@ describe('MBTI Questioner', () => {
 
     it('should return valid question format', () => {
         const questioner = new MBTIQuestioner();
-        const question = questioner.displayQuestionAndAnswers(0);
+        const question = questioner.displayQuestionAndAnswers();
 
         // The old version guarded the per-entry check with `question &&`, so a
         // missing question skipped it and the test still passed.
@@ -25,19 +25,19 @@ describe('MBTI Questioner', () => {
 
     it('should handle answer scoring correctly on Likert scale', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const answer0 = questioner.answer(0);
         expect(answer0.isCorrect).toBe(false);
         expect(answer0.partialCredit).toBe(0.0);
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const answer1 = questioner.answer(1);
         expect(answer1.isCorrect).toBe(false);
         expect(answer1.partialCredit).toBeCloseTo(0.333, 2);
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const answer2 = questioner.answer(2);
         expect(answer2.isCorrect).toBe(true);
         expect(answer2.partialCredit).toBeCloseTo(0.666, 2);
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const answer3 = questioner.answer(3);
         expect(answer3.isCorrect).toBe(true);
         expect(answer3.partialCredit).toBe(1.0);
@@ -45,7 +45,7 @@ describe('MBTI Questioner', () => {
 
     it('should track MBTI dimension scores', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         questioner.answer(3);
         const scores = questioner.getMBTIScores();
         expect(scores).toBeDefined();
@@ -69,7 +69,7 @@ describe('MBTI Questioner', () => {
 
     it('should provide category information', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const category = questioner.displayCategory();
         expect(category).toContain('MBTI:');
         expect(['Extraversion', 'Introversion', 'Sensing', 'Intuition', 'Thinking', 'Feeling', 'Judging', 'Perceiving']
@@ -78,7 +78,7 @@ describe('MBTI Questioner', () => {
 
     it('should track current question details', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
         const currentQuestion = questioner.getCurrentQuestion();
         expect(currentQuestion).toBeDefined();
         expect(currentQuestion?.message()).toBeDefined();
@@ -90,7 +90,7 @@ describe('MBTI Questioner', () => {
 
     it('should provide answer ordering', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(5);
+        questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
         expect(ordering).toBeDefined();
         expect(ordering.length).toBe(6); // Now 6 (for 6 answers)
@@ -98,7 +98,7 @@ describe('MBTI Questioner', () => {
     });
 
     it('shows all four Likert labels and two empty slots', () => {
-        const displayed = new MBTIQuestioner().displayQuestionAndAnswers(0);
+        const displayed = new MBTIQuestioner().displayQuestionAndAnswers();
 
         expect(displayed.slice(1)).toEqual([
             'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', '',
@@ -110,7 +110,7 @@ describe('MBTI Questioner', () => {
         // positive, so the score is the raw weight.
         const scoreFor = (guess: number) => {
             const questioner = new MBTIQuestioner();
-            questioner.displayQuestionAndAnswers(0);
+            questioner.displayQuestionAndAnswers();
             questioner.answer(guess);
             return questioner.getMBTIScores().EI;
         };
@@ -121,7 +121,7 @@ describe('MBTI Questioner', () => {
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
         const resultFor = (guess: number) => {
             const questioner = new MBTIQuestioner();
-            questioner.displayQuestionAndAnswers(0);
+            questioner.displayQuestionAndAnswers();
             return questioner.answer(guess);
         };
         const results = [0, 1, 2, 3].map(resultFor);
@@ -183,8 +183,8 @@ describe('MBTI Questioner', () => {
 
     it('never moves mmr, since a personality quiz has no right answer', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0);
+        questioner.displayQuestionAndAnswers();
 
-        expect(questioner.onAnswerResult(5, 5)).toEqual({ resetCorrect: false, resetWrong: false });
+        expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
     });
 });
