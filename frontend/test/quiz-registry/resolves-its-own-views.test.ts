@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { quizRegistry } from '../../src/quiz-registry/quiz-registry';
+import { quizDefinitionFor, quizRegistry } from '../../src/quiz-registry/quiz-registry';
 
 /**
  * QUIZ-297. The check `lobby-smoke.spec.ts` used to make, without a browser.
  *
- * Four views resolve a definition with
- * `quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!`.
+ * Three views resolve a definition with `quizDefinitionFor(props.questionerType)`,
+ * which falls back to the first quiz in the registry.
  * A quiz the lookup misses does not fail: it silently renders the Developer
  * Quiz's results screen and its completion sentence, which reads as the wrong
  * quiz rather than as a bug.
@@ -16,9 +16,6 @@ import { quizRegistry } from '../../src/quiz-registry/quiz-registry';
  * quizzes and the hidden ones included, which the lobby never reached either.
  */
 describe('every quiz resolves its own views', () => {
-  const resolve = (questionerType: string) =>
-    quizRegistry.find(quiz => quiz.questionerType === questionerType) ?? quizRegistry[0]!;
-
   it('answers to a questionerType no other quiz claims', () => {
     const types = quizRegistry.map(quiz => quiz.questionerType);
 
@@ -27,7 +24,7 @@ describe('every quiz resolves its own views', () => {
 
   it('finds itself by its own questionerType, not the fallback', () => {
     for (const quiz of quizRegistry) {
-      expect(resolve(quiz.questionerType).id, quiz.id).toBe(quiz.id);
+      expect(quizDefinitionFor(quiz.questionerType).id, quiz.id).toBe(quiz.id);
     }
   });
 
@@ -41,6 +38,6 @@ describe('every quiz resolves its own views', () => {
   it('falls back to the developer quiz only for a type nothing claims', () => {
     // The fallback itself is correct behaviour and stays. What must not happen
     // is a real quiz reaching it, which the case above covers.
-    expect(resolve('no-questioner-answers-to-this').id).toBe(quizRegistry[0]!.id);
+    expect(quizDefinitionFor('no-questioner-answers-to-this').id).toBe('developer');
   });
 });

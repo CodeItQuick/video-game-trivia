@@ -14,6 +14,7 @@ import {
     askUntilCited,
     CLIMB_TO_STAFF,
     indicesOtherThan,
+    lastCategoryLogged,
     mmrOf,
     questionerScoring,
     takeTurns,
@@ -21,6 +22,13 @@ import {
 
 /** A player wins on their tenth answered question. */
 const QUESTIONS_TO_WIN = 10;
+
+/** Player.mmr before any answer, domain/src/player.ts:6. */
+const STARTING_MMR = 2000;
+
+/** The lowest and highest question MMR in a developer bank. */
+const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev_questions/junior_dev.ts
+const MID_MMR = { min: 145, max: 185 };     // domain/src/dev_questions/mid_level_dev.ts
 
 const runner = {
     names: [] as string[],
@@ -40,8 +48,8 @@ const runner = {
     }
 };
 
-describe('The test environment', () => {
-    it("should run a successful game", async () => {
+describe('Game turns', () => {
+    it('plays a three-player game through GameRunner and logs a score', async () => {
         const consoleWrapper = new ConsoleWrapper()
         runner.names = ["Dan", "Evan", "Chet"]
         runner.numPlayers = [3];
@@ -55,17 +63,16 @@ describe('The test environment', () => {
         expect(messages.some(m => m.includes("correct answers"))).to.eq(true);
     });
 
-    it('when player added game should record player number', () => {
+    it('logs a player that joins, with their player number', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
 
         game.add("Chet");
 
-        expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
-        expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
+        expect(consoleWrapper.getMessages()).to.deep.eq(["Chet was added", "They are player number 1"]);
     });
 
-    it('when two player game should change player and give second player correct answer credit', () => {
+    it('credits the second player with their own correct answer, at Junior Developer', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
@@ -78,16 +85,16 @@ describe('The test environment', () => {
 
         game.correctAnswer();
 
-        // After first correct answer, still at Junior Developer
-        // After second correct (2 in a row for Chet), difficulty moved to Mid-Level Developer
-        // But Pat is a different player, so Pat starts fresh at Junior Developer
-        expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Junior Developer`);
-        expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
-        expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
+        // The last four lines are Pat's turn: category, stem, verdict, score.
+        // Each player keeps their own tier, so Pat starts at Junior Developer.
+        const [category, , verdict, score] = consoleWrapper.getMessages().slice(-4);
+        expect(category).to.eq("The category is Junior Developer");
+        expect(verdict).to.eq("Answer was correct!!!!");
+        expect(score).to.include("Pat now has 1/1 correct answers");
+        expect(score).to.include("MMR:");
     });
 
-    it('when one player game after game roll wrongAnswer should deduct MMR penalty', () => {
+    it("logs the MMR lost on the first player's wrong answer, and no one has won", () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
@@ -98,14 +105,14 @@ describe('The test environment', () => {
 
         game.rotatePlayer();
 
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[7]).to.include("lost");
-        expect(consoleWrapper.getMessages()[7]).to.include("MMR");
+        const [verdict, penalty] = consoleWrapper.getMessages().slice(-2);
+        expect(verdict).to.eq("Question was incorrectly answered");
+        expect(penalty).to.include("lost");
+        expect(penalty).to.include("MMR");
         expect(winner).to.eq(false);
     });
 
-
-    it('when two player game after game roll wrongAnswer should deduct MMR penalty', () => {
+    it("logs the MMR lost on the second player's wrong answer, and no one has won", () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
@@ -119,13 +126,14 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
         game.rotatePlayer();
 
-        expect(consoleWrapper.getMessages()[10]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[11]).to.include("lost");
-        expect(consoleWrapper.getMessages()[11]).to.include("MMR");
+        const [verdict, penalty] = consoleWrapper.getMessages().slice(-2);
+        expect(verdict).to.eq("Question was incorrectly answered");
+        expect(penalty).to.include("lost");
+        expect(penalty).to.include("MMR");
         expect(winner).to.eq(false);
     });
 
-    it('when one player game after game roll wasCorrectlyAnswered should give player MMR', () => {
+    it('logs the score after a correct answer in a one-player game', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
@@ -135,12 +143,13 @@ describe('The test environment', () => {
 
         game.currentPlayerWon();
 
-        expect(consoleWrapper.getMessages()[4]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[5]).to.include("Chet now has 1/1 correct answers");
-        expect(consoleWrapper.getMessages()[5]).to.include("MMR:");
-
+        const [verdict, score] = consoleWrapper.getMessages().slice(-2);
+        expect(verdict).to.eq("Answer was correct!!!!");
+        expect(score).to.include("Chet now has 1/1 correct answers");
+        expect(score).to.include("MMR:");
     });
-    it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
+
+    it("logs the second player's score after their correct answer, and no one has won", () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
@@ -153,38 +162,40 @@ describe('The test environment', () => {
         game.correctAnswer();
         const winner = game.currentPlayerWon()
 
-        expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
-        expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
+        const [verdict, score] = consoleWrapper.getMessages().slice(-2);
+        expect(verdict).to.eq("Answer was correct!!!!");
+        expect(score).to.include("Pat now has 1/1 correct answers");
+        expect(score).to.include("MMR:");
         expect(winner).to.eq(false);
     });
-    it('when one player game after 10 total questions answered should end game', () => {
+
+    it('ends a one-player game on the tenth answer, right or wrong', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
 
-        // Answer 10 questions total (mix of correct and wrong)
         answerCorrectly(game, 7);
-        answerWrongly(game, 3);
+        answerWrongly(game, QUESTIONS_TO_WIN - 7);
 
         const winner = game.currentPlayerWon();
         expect(winner).to.eq(true);
     });
-    it('should randomize the question answers when prompted for display', () => {
+});
+
+describe('Questioner answer display', () => {
+    it("shows the current question's four answers in slots 1 to 4, and leaves slots 5 and 6 empty", () => {
         const questioner = new Questioner();
 
-        const question = questioner.displayQuestionAndAnswers();
+        const shown = questioner.displayQuestionAndAnswers();
+        const current = questioner.getCurrentQuestion()!;
+        // A developer question fills slots a, b, c and e, and leaves d empty.
+        const offered = [0, 1, 2, 3, 4, 5].map(index => current.answer(index)).filter(answer => answer !== '');
 
-        expect(question.length).to.eq(7);
-        expect(question[1]).to.exist;
-        expect(question[2]).to.exist;
-        expect(question[3]).to.exist;
-        expect(question[4]).to.exist;
-        // Only four answers are offered; the last two slots are unused
-        expect(question[5]).to.eq('');
-        expect(question[6]).to.eq('');
+        expect(shown).to.have.length(7);
+        expect(shown.slice(1, 5)).to.have.members(offered);
+        expect(shown.slice(5)).to.deep.eq(['', '']);
     })
-    it('when randomized the question answers when prompted for display should know the answer', () => {
+    it('scores the shown position of original answer c as correct, with full credit', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
@@ -193,16 +204,7 @@ describe('The test environment', () => {
         expect(answer.isCorrect).to.eq(true);
         expect(answer.partialCredit).to.eq(1.0);
     })
-    it('when not randomized the question answers when prompted for display should know the answer', () => {
-        const questioner = new Questioner();
-        questioner.displayQuestionAndAnswers();
-        const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const answer = questioner.answer(correctIdx);
-        expect(answer.isCorrect).to.eq(true);
-        expect(answer.partialCredit).to.eq(1.0);
-    })
-    it('when not randomized the question answers when prompted for display should know when wrong', () => {
+    it('scores the shown position of original answer a as wrong, with no credit', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
@@ -211,6 +213,27 @@ describe('The test environment', () => {
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0);
     })
+    it('gives no partial credit: every answer but c scores zero', () => {
+        const questioner = new Questioner();
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const correctIdx = ordering.indexOf(2);
+        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+
+        const scored = wrongGuesses.map(guess => {
+            const answer = questioner.answer(guess);
+            return { guess, isCorrect: answer.isCorrect, partialCredit: answer.partialCredit };
+        });
+
+        // One assertion over all three, so a failure names the guess that
+        // scored rather than stopping at the first.
+        expect(scored).to.deep.eq(
+            wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
+        );
+    })
+});
+
+describe('Game question details', () => {
     it('getLastQuestionDetails() exposes the explanation slot for the asked question', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new Questioner(), consoleWrapper);
@@ -248,321 +271,219 @@ describe('The test environment', () => {
         expect(citations.length).to.be.greaterThan(0);
         expect(citations[0].claimId).to.match(/^software_testing-\d+$/);
     })
-    it('should give no partial credit - every answer but c scores zero', () => {
-        const questioner = new Questioner();
-        questioner.displayQuestionAndAnswers();
-        const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+});
 
-        const scored = wrongGuesses.map(guess => {
-            const answer = questioner.answer(guess);
-            return { guess, isCorrect: answer.isCorrect, partialCredit: answer.partialCredit };
-        });
+describe('Game MMR', () => {
+    it('adds the MMR of a Junior question, 40 to 60, for a correct answer', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        game.correctAnswer();
 
-        // One assertion over all three, so a failure names the guess that
-        // scored rather than stopping at the first.
-        expect(scored).to.deep.eq(
-            wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
-        );
-    })
+        const gain = mmrOf(game) - STARTING_MMR;
 
-    describe('MMR calculation tests', () => {
-        it('should award correct MMR when player answers correctly', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            game.askQuestion();
-            game.correctAnswer();
-
-            const currentPlayer = game.currentPlayer();
-            const startingMmr = 2000;
-
-            // MMR should have increased from 2000
-            expect(currentPlayer?.mmr).to.be.greaterThan(startingMmr);
-            // Game starts at Junior Developer (easy) - questions range from 40-60 MMR
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 40);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 60);
-        });
-
-        it('should deduct 50% MMR penalty when player answers incorrectly', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            game.askQuestion();
-            game.wrongAnswer();
-
-            const currentPlayer = game.currentPlayer();
-            const startingMmr = 2000;
-            expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
-            // Game starts at Junior Developer (40-60 MMR)
-            // Penalty is 50% of question MMR, so 20-30 penalty
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 30);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 20);
-        });
-
-        it('should award different MMR for different difficulty questions', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            const startingMmr = mmrOf(game);
-
-            // Get a Junior Developer question (starting difficulty)
-            answerCorrectly(game, 1);
-            const mmrAfterJunior = mmrOf(game);
-            const juniorGain = mmrAfterJunior - startingMmr;
-
-            // Get 2 correct to move to Mid-Level Developer (medium)
-            answerCorrectly(game, 2);
-            const mmrAfterMid = mmrOf(game);
-            const midGain = mmrAfterMid - mmrAfterJunior;
-
-            // Mid-Level questions should award more than Junior (145-185 vs 40-60)
-            expect(midGain).to.be.greaterThan(juniorGain);
-        });
-        it('should accumulate MMR correctly over multiple correct answers', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            game.rotatePlayer();
-
-            const startingMmr = 2000;
-
-            // Answer 3 questions correctly
-            // First 2 at Junior Developer (40-60 each)
-            // After 2 correct, moves to Mid-Level Developer (145-185)
-            answerCorrectly(game, 3);
-
-            const finalMmr = mmrOf(game);
-
-            // Should have gained MMR from all 3 questions
-            expect(finalMmr).to.be.greaterThan(startingMmr);
-            // Minimum: 2*40 + 145 = 225, Maximum: 2*60 + 185 = 305
-            expect(finalMmr).to.be.at.least(startingMmr + 225);
-            expect(finalMmr).to.be.at.most(startingMmr + 305);
-        });
-
-        it('should track correct answers count independently of MMR', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            game.rotatePlayer();
-
-            const currentPlayer = game.currentPlayer();
-
-            // Answer 2 correctly, 1 incorrectly
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-
-            // Correct answers should only count the correct ones
-            expect(currentPlayer?.correctAnswers).to.eq(2);
-
-            // The 2 correct answers are Junior (40-60 each). They also climb the
-            // tier, so the wrong one is Mid-Level (145-185) and costs half.
-            // Minimum: 2*40 - 185/2 = -12.5, Maximum: 2*60 - 145/2 = 47.5
-            expect(currentPlayer?.mmr).to.be.at.least(2000 - 12.5);
-            expect(currentPlayer?.mmr).to.be.at.most(2000 + 47.5);
-        });
-
-        it('should handle Staff Developer (extreme) difficulty questions with higher MMR values', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-
-            // Climb Junior -> Mid-Level -> Senior -> Staff Developer
-            answerCorrectly(game, CLIMB_TO_STAFF);
-            const mmrAfter6Correct = mmrOf(game);
-
-            // Now at Staff Developer difficulty
-            answerCorrectly(game, 1);
-
-            const staffGain = mmrOf(game) - mmrAfter6Correct;
-
-            // Staff developer questions should award significantly more (350-385 MMR range)
-            expect(staffGain).to.be.at.least(350);
-            expect(staffGain).to.be.at.most(385);
-        });
-
-        it('should award no MMR for any answer other than the correct one', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            const startingMmr = mmrOf(game);
-
-            game.askQuestion();
-            const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
-            const [wrongGuess] = indicesOtherThan(correctIdx, 4);
-            const result = game.answerQuestion(wrongGuess as number);
-
-            expect(result.isCorrect).to.eq(false);
-            expect(result.partialCredit).to.eq(0);
-
-            game.wrongAnswer();
-            const player = game.currentPlayer();
-
-            expect(mmrOf(game)).to.be.lessThan(startingMmr);
-            expect(player?.correctAnswers).to.eq(0);
-            expect(player?.totalQuestionsAnswered).to.eq(1);
-        });
+        expect(gain).to.be.at.least(JUNIOR_MMR.min);
+        expect(gain).to.be.at.most(JUNIOR_MMR.max);
     });
 
-    describe('Adaptive difficulty tests', () => {
-        it('should start at Junior Developer (easy) difficulty', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            game.askQuestion();
+    it('takes half the MMR of a Junior question, 20 to 30, for a wrong answer', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        game.wrongAnswer();
 
-            // First question should be Junior Developer
-            expect(consoleWrapper.getMessages()[2]).to.include("Junior Developer");
-        });
+        // Player.deductPenalty takes half of the question MMR, domain/src/player.ts:34.
+        const loss = STARTING_MMR - mmrOf(game);
 
-        it('should move up one level after 2 correct answers in a row', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
+        expect(loss).to.be.at.least(JUNIOR_MMR.min / 2);
+        expect(loss).to.be.at.most(JUNIOR_MMR.max / 2);
+    });
 
-            // First question at Junior Developer
-            game.askQuestion();
-            game.correctAnswer();
+    it('awards more for a Mid-Level question than for a Junior one', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        const startingMmr = mmrOf(game);
 
-            // Second correct answer
-            game.askQuestion();
-            game.correctAnswer();
+        // The first correct answer is at Junior Developer, the starting tier.
+        answerCorrectly(game, 1);
+        const mmrAfterJunior = mmrOf(game);
+        const juniorGain = mmrAfterJunior - startingMmr;
 
-            // Third question should be at Mid-Level Developer (moved up)
-            game.askQuestion();
+        // Two more correct climb to Mid-Level Developer.
+        answerCorrectly(game, 2);
+        const mmrAfterMid = mmrOf(game);
+        const midGain = mmrAfterMid - mmrAfterJunior;
 
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Mid-Level Developer");
-        });
+        expect(midGain).to.be.greaterThan(juniorGain);
+    });
 
-        it('should move down one level after 3 wrong answers in a row', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
+    it('adds up the MMR of two Junior questions and one Mid-Level question', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.rotatePlayer();
 
-            // Climb to Mid-Level Developer first, then get 3 wrong
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
+        // Two correct at Junior Developer climb the tier, so the third is Mid-Level.
+        answerCorrectly(game, 3);
 
-            // Next question should be at Junior Developer (moved down)
-            game.askQuestion();
+        const gain = mmrOf(game) - STARTING_MMR;
 
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Junior Developer");
-        });
+        expect(gain).to.be.at.least(2 * JUNIOR_MMR.min + MID_MMR.min);
+        expect(gain).to.be.at.most(2 * JUNIOR_MMR.max + MID_MMR.max);
+    });
 
-        it('should stay at same level with mixed results', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
+    it('counts only the correct answers, apart from the MMR', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        game.rotatePlayer();
 
-            // Start at Junior Developer
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.correctAnswer();
+        const currentPlayer = game.currentPlayer();
 
-            // Should still be at Junior Developer (no 2 correct or 3 wrong in a row)
-            game.askQuestion();
+        game.askQuestion();
+        game.correctAnswer();
+        game.askQuestion();
+        game.correctAnswer();
+        game.askQuestion();
+        game.wrongAnswer();
 
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Junior Developer");
-        });
+        expect(currentPlayer?.correctAnswers).to.eq(2);
 
-        it('should not move up beyond Staff Developer (extreme)', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
+        // The 2 correct answers are Junior. They also climb the tier, so the
+        // wrong one is Mid-Level and costs half.
+        expect(currentPlayer?.mmr).to.be.at.least(STARTING_MMR + 2 * JUNIOR_MMR.min - MID_MMR.max / 2);
+        expect(currentPlayer?.mmr).to.be.at.most(STARTING_MMR + 2 * JUNIOR_MMR.max - MID_MMR.min / 2);
+    });
 
-            // Get to Staff Developer (three climbs of 2 correct each)
-            answerCorrectly(game, CLIMB_TO_STAFF);
+    it('awards a Staff Developer question its higher MMR', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
 
-            // Now at Staff Developer, get 2 more correct
-            answerCorrectly(game, 2);
+        answerCorrectly(game, CLIMB_TO_STAFF);
+        const mmrAtStaff = mmrOf(game);
 
-            // Should still be at Staff Developer (can't go higher)
-            game.askQuestion();
+        answerCorrectly(game, 1);
 
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Staff Developer");
-        });
+        const staffGain = mmrOf(game) - mmrAtStaff;
 
-        it('should not move down beyond Junior Developer (easy)', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
+        expect(staffGain).to.be.at.least(350);
+        expect(staffGain).to.be.at.most(385);
+    });
 
-            // The game already starts at Junior Developer, the lowest difficulty
+    it('takes MMR and credits no correct answer for a wrong guess', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        const startingMmr = mmrOf(game);
 
-            // Get 3 wrong
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
+        game.askQuestion();
+        const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
+        const [wrongGuess] = indicesOtherThan(correctIdx, 4);
+        const result = game.answerQuestion(wrongGuess as number);
 
-            // Should still be at Junior Developer (can't go lower)
-            game.askQuestion();
+        expect(result.isCorrect).to.eq(false);
+        expect(result.partialCredit).to.eq(0);
 
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Junior Developer");
-        });
+        game.wrongAnswer();
+        const player = game.currentPlayer();
 
-        it('should reset consecutive correct counter after difficulty increases', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            const currentPlayer = game.currentPlayer();
+        expect(mmrOf(game)).to.be.lessThan(startingMmr);
+        expect(player?.correctAnswers).to.eq(0);
+        expect(player?.totalQuestionsAnswered).to.eq(1);
+    });
+});
 
-            // Get 2 correct to move up
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
+describe('Game adaptive difficulty', () => {
+    it('starts at Junior Developer', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        game.askQuestion();
 
-            // Counter should reset after moving up
-            expect(currentPlayer?.consecutiveCorrect).to.eq(0);
-        });
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Junior Developer");
+    });
 
-        it('should reset consecutive wrong counter after difficulty decreases', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            const currentPlayer = game.currentPlayer();
+    it('moves up one level after two correct answers in a row', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
 
-            // Get 3 wrong to move down
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
+        answerCorrectly(game, 2);
+        game.askQuestion();
 
-            // Counter should reset after moving down
-            expect(currentPlayer?.consecutiveWrong).to.eq(0);
-        });
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Mid-Level Developer");
+    });
+
+    it('moves down one level after three wrong answers in a row', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+
+        // Climb to Mid-Level Developer first.
+        answerCorrectly(game, 2);
+        answerWrongly(game, 3);
+        game.askQuestion();
+
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Junior Developer");
+    });
+
+    it('stays at the same level with mixed results', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+
+        // No two correct and no three wrong in a row.
+        answerCorrectly(game, 1);
+        answerWrongly(game, 1);
+        answerCorrectly(game, 1);
+        game.askQuestion();
+
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Junior Developer");
+    });
+
+    it('does not move up past Staff Developer', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+
+        answerCorrectly(game, CLIMB_TO_STAFF);
+        answerCorrectly(game, 2);
+        game.askQuestion();
+
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Staff Developer");
+    });
+
+    it('does not move down past Junior Developer', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+
+        // The game starts at Junior Developer, the lowest tier.
+        answerWrongly(game, 3);
+        game.askQuestion();
+
+        expect(lastCategoryLogged(consoleWrapper)).to.eq("The category is Junior Developer");
+    });
+
+    it('resets the correct streak after it moves up', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        const currentPlayer = game.currentPlayer();
+
+        answerCorrectly(game, 2);
+
+        expect(currentPlayer?.consecutiveCorrect).to.eq(0);
+    });
+
+    it('resets the wrong streak after it moves down', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        const currentPlayer = game.currentPlayer();
+
+        answerWrongly(game, 3);
+
+        expect(currentPlayer?.consecutiveWrong).to.eq(0);
     });
 });
 

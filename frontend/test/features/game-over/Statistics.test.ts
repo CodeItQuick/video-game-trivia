@@ -409,33 +409,34 @@ describe('Statistics – belief audit', () => {
 // Developer quiz – performance CSS classes
 // ---------------------------------------------------------------------------
 
+// The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:115.
 describe('Statistics – performance CSS classes', () => {
-  it('applies performance-excellent class for percentage >= 80', async () => {
+  it('colours a topic chip green at 80% or more', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
-    expect(wrapper.find('#topic-chip-algorithms').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-[#68d391]');
   });
 
-  it('applies performance-good class for percentage >= 60 and < 80', async () => {
+  it('colours a topic chip blue from 60% to below 80%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
-    expect(wrapper.find('#topic-chip-networking').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-[#63b3ed]');
   });
 
-  it('applies performance-average class for percentage >= 40 and < 60', async () => {
+  it('colours a topic chip orange from 40% to below 60%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
-    expect(wrapper.find('#topic-chip-security').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-[#f6ad55]');
   });
 
-  it('applies performance-poor class for percentage < 40', async () => {
+  it('colours a topic chip red below 40%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
-    expect(wrapper.find('#topic-chip-cloud').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-[#fc8181]');
   });
 });
 

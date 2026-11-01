@@ -112,3 +112,11 @@ export const quizRegistry: QuizDefinition[] = [
   aiAssistedDeveloperQuizDefinition,
 ];
 
+/**
+ * The definition that answers to a questionerType. A type that nothing claims
+ * falls back to the developer quiz, which renders its views, so a quiz that the
+ * lookup misses reads as the wrong quiz rather than as an error.
+ */
+export const quizDefinitionFor = (questionerType: string): QuizDefinition =>
+  quizRegistry.find(quiz => quiz.questionerType === questionerType) ?? quizRegistry[0]!;
+

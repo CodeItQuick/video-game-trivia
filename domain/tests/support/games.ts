@@ -1,3 +1,4 @@
+import { ConsoleWrapper } from '../../src/consoleWrapper.js';
 import { Game } from '../../src/game.js';
 import { GameRunner } from '../../src/game-runner.js';
 import { Questioner } from '../../src/questioners/questioner.js';
@@ -57,6 +58,11 @@ export function askUntilCited(game: Game, attempts: number) {
         citations = game.getLastQuestionDetails().citations;
     }
     return citations;
+}
+
+/** The last "The category is …" line the game logged, or undefined before the first ask. */
+export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | undefined {
+    return consoleWrapper.getMessages().filter(message => message.includes('The category is')).pop();
 }
 
 /** Every answer index below `count` except `index`. */
