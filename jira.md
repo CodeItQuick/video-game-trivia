@@ -1603,6 +1603,45 @@ code is broken. QUIZ-490 and QUIZ-497 are flakes that already cost runs.
 - The validator reports 0 ambient-state and 0 fixed-sleep failures
 
 ---
+
+### QUIZ-500 · Three frontend specs stub fetch and never unstub it
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the leak rule added to `validate-tests.mjs` on 2026-11-01.
+
+`auth-session.test.ts:105` and `:117`, `features/game-over/Statistics.test.ts:163`
+and `features/gameplay/GamePlay.test.ts:74` and `:263` call `vi.stubGlobal` with
+no `vi.unstubAllGlobals()` in an `afterEach`. The comment in
+`support/fetch-stubs.ts` says that every spec does. **The cost:** a later test
+in the same file runs against the last stub, so its result depends on order.
+
+**Acceptance Criteria:**
+- Each file restores its globals in an `afterEach`
+- `validate-tests.mjs` reports 0 leak failures
+- The frontend suite passes
+
+---
+
+### QUIZ-501 · Four shapes pass the test validator that its rules mean to catch
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the e2e taxonomy for `validate-tests.mjs` on 2026-11-01.
+
+- `expect(a ?? b)` hides which side held, as `||` does, and is not flagged.
+- `Math.random = () => 0` counts as control of the draw, but nothing restores
+  it, so it leaks as a stub does.
+- Two test bodies that differ only in spacing inside parentheses, such as
+  `scoreOf( answer )`, read as different.
+- A fake, spy or stub set up inside a `support/` helper is not seen, because
+  the leak check reads one file.
+
+**The cost:** each one is a smell that the gate reports as clean.
+
+**Acceptance Criteria:**
+- Each shape is measured on the repo before it becomes a rule
+- Each shape that becomes a rule gets a failing and a passing case in
+  `validate-tests.e2e.test.mjs`
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21558,3 +21597,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
 | QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | No        |
