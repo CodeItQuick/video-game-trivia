@@ -1,8 +1,9 @@
 # Ideas for `writing-tests` and for test readability
 
 Date: 2026-11-01. Status: Part 1 applied on 2026-11-01 to
-`.claude/skills/writing-tests/`. Part 2 and the three examples are not applied.
-No test file changed.
+`.claude/skills/writing-tests/`. Part 2 is applied to `domain/tests/game.test.ts`
+only (`5f8cd1b`), with Example 1. The other files, and Examples 2 and 3, are
+not applied. The user stopped the pass there on 2026-11-01.
 
 What changed from the ideas when applied:
 
