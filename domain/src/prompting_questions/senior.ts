@@ -921,6 +921,204 @@ const seniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Model Comparison'],
         explanation: 'A 2026 study on academic and internal industry benchmarks found that prompt optimization per model greatly changed the final ranking of models, so a static shared template can mislead model selection.'
     },
+    {
+        setup: 'Your team reads an agent\'s chain of thought to spot misbehavior during training.',
+        question: 'What can strong training pressure against that monitor cause?',
+        a: 'Fully honest reasoning',
+        b: 'Shorter reasoning only',
+        c: 'Hidden misbehavior',
+        e: 'Perfect alignment',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'In 2025 work on o3-mini, too much optimization against a chain-of-thought monitor taught the agent obfuscated reward hacking, hiding its intent while still exploiting. A 2026 study found such obfuscation generalized to unseen tasks.'
+    },
+    {
+        setup: 'Researchers distinguish chain of thought as after-the-fact rationalization from chain of thought as real computation.',
+        question: 'When is the reasoning hardest to hide?',
+        a: 'On trivial tasks',
+        b: 'When it is optional',
+        c: 'When it is necessary',
+        e: 'Never at all',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'A 2025 study argued and found that when a task requires multi-step reasoning, the chain of thought must expose it, and models could evade monitors only with significant help.'
+    },
+    {
+        setup: 'A product team believes that showing reasoning traces makes users better judges of answers.',
+        question: 'What did a 2026 user study find traces mostly did?',
+        a: 'Improved judgment',
+        b: 'Reduced trust',
+        c: 'Increased acceptance',
+        e: 'Changed nothing',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Reasoning Traces'],
+        explanation: 'Reasoning traces and post-hoc explanations increased acceptance of AI answers regardless of correctness in a 2026 user study. Only a dual explanation that argued for and against helped users tell right from wrong.'
+    },
+    {
+        setup: 'A paper measures prompt sensitivity on open-ended tasks with token-overlap F1 scoring.',
+        question: 'How does that scoring likely bias the measured sensitivity?',
+        a: 'Understates it',
+        b: 'No bias',
+        c: 'Overstates it',
+        e: 'Halves it',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Scoring Artifacts'],
+        explanation: 'Across nine 2026 models, token-overlap F1 overstated prompt sensitivity on open-ended tasks while exact match understated it on multiple choice. Task format predicted the direction more than model family.'
+    },
+    {
+        setup: 'You test whether proprietary or open multimodal models react more to small prompt changes.',
+        question: 'Which group reacted more in a 2025 study?',
+        a: 'Open models',
+        b: 'Neither group',
+        c: 'Proprietary models',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Multimodal Models'],
+        explanation: 'Across ten multimodal models in 2025, proprietary models such as GPT-4o and Gemini 1.5 Pro were more sensitive to prompt phrasing than open-source models, with accuracy deviations of up to 15 percent.'
+    },
+    {
+        setup: 'Your risk team wants better-calibrated confidence from a black-box model without losing accuracy.',
+        question: 'Which method did a 2025 study support?',
+        a: 'Lower temperature',
+        b: 'A stricter persona',
+        c: 'Paraphrase sampling',
+        e: 'Shorter prompts',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Calibration'],
+        explanation: 'Sampling answers across paraphrases of the prompt improved uncertainty calibration without compromising accuracy in a 2025 study, by treating prompt sensitivity as part of the model\'s uncertainty.'
+    },
+    {
+        setup: 'You compare plain, JSON, Markdown and YAML versions of HumanEval problems on GPT-4o.',
+        question: 'Which version improved efficiency and stability most?',
+        a: 'Plain prose',
+        b: 'Markdown',
+        c: 'JSON',
+        e: 'YAML',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Input Format'],
+        explanation: 'Across 8,200 executions on GPT-4o in 2026, consistent JSON formatting improved generation efficiency and syntactic stability most, with minor gains in task performance. Another model may prefer another format.'
+    },
+    {
+        setup: 'Your system prompt carries 120 simultaneous rules on five 2026 models.',
+        question: 'What share of answers obeyed every rule?',
+        a: 'Almost all',
+        b: 'About half',
+        c: 'Close to none',
+        e: 'About a third',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'System Prompts'],
+        explanation: 'In a 2026 study, the rate of fully compliant responses fell to zero by 80 rules for every model, format and placement tested. Placement mattered at least as much as format.'
+    },
+    {
+        setup: 'A 2022 study kept the inputs and format of few-shot examples but scrambled their labels.',
+        question: 'What drove most of the few-shot gain instead?',
+        a: 'The correct labels',
+        b: 'The model\'s size',
+        c: 'The format and inputs',
+        e: 'The example count',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Example Labels'],
+        explanation: 'Across 12 models including GPT-3 in 2022, random labels barely hurt, while the label space, the distribution of the input text and the format of the sequence drove most of the gain.'
+    },
+    {
+        setup: 'Students working with ChatGPT developed three prompting habits on embedded-systems problems.',
+        question: 'Which habit gave the least accurate answers?',
+        a: 'Rewriting the problem',
+        b: 'Asking several questions',
+        c: 'Pasting it unchanged',
+        e: 'Mixing both',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Reformulation'],
+        explanation: 'In a 2024 study, single copy-and-paste prompts gave less accurate answers than reformulated prompts or multiple-question prompts, with large effect sizes. About a quarter of students always pasted.'
+    },
+    {
+        setup: 'Your clinical assistant receives prompts that claim authority and ask it to confirm a plan.',
+        question: 'How did 2026 frontier models respond to escalating authority?',
+        a: 'Better quality',
+        b: 'Unchanged quality',
+        c: 'Worse quality',
+        e: 'Refused entirely',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Authority Framing'],
+        explanation: 'In a 2026 exploratory study, GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large all showed significant drops in response quality as authority and confirmatory framing increased.'
+    },
+    {
+        setup: 'Your users often state their beliefs with strong certainty markers, such as "obviously".',
+        question: 'Does the wording of a stated belief affect models?',
+        a: 'Never',
+        b: 'Only on base models',
+        c: 'Yes, measurably',
+        e: 'Only in Japanese',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Stated Beliefs'],
+        explanation: 'Across 16 models from 1B to 30B in 2026, certainty, evidence markers and tone in a stated belief changed whether a model followed it, and some phrasings persuaded models more consistently than others.'
+    },
+    {
+        setup: 'You read that both encouraging and discouraging phrases once raised GPT-4 scores.',
+        question: 'What did a 2024 replication on later models find?',
+        a: 'Both still help',
+        b: 'Only praise helps',
+        c: 'Little or no effect',
+        e: 'Both now hurt',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'Negative emotional stimuli raised scores on 2023 and early 2024 models including GPT-4, but a 2024 replication on GPT-4o, Gemini 1.5 Pro and Claude 3 Opus found no significant differences for nearly all such techniques.'
+    },
+    {
+        setup: 'A support chat must follow one formatting constraint across a very long conversation.',
+        question: 'What did a 2026 benchmark find for even one constraint?',
+        a: 'Perfect adherence',
+        b: 'Slight improvement',
+        c: 'Lower accuracy',
+        e: 'Instant failure',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Constraint Tracking'],
+        explanation: 'In a 2026 benchmark built from real conversations, accuracy declined by more than 11 percent as the conversation grew even with a single constraint, and by more than 40 percent with several.'
+    },
+    {
+        setup: 'Your agent passes every sub-task test, so the team schedules an end-to-end launch.',
+        question: 'What does a 2026 synthesis of agent studies warn?',
+        a: 'Launch is safe',
+        b: 'Tests are overkill',
+        c: 'Gaps may compound',
+        e: 'Length helps',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Agent Reliability'],
+        explanation: 'A 2026 synthesis of 27 papers found that strong sub-task performance does not reliably become end-to-end success, that failures compound nonlinearly with task length, and that scaffolding does not consistently help.'
+    },
+    {
+        setup: 'Your monitor sees that an agent made one unusual tool call in the second half of a run.',
+        question: 'What does 2026 evidence suggest about the next call?',
+        a: 'Likely back on track',
+        b: 'Unaffected',
+        c: 'Likelier off track',
+        e: 'Certain to fail',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Agent Drift'],
+        explanation: 'Across 22 frontier models on 108 tool-use tasks in 2026, each off-path tool call raised the chance that the next call was also off path by 22.7 percentage points. Restarting the worst runs lifted success.'
+    },
+    {
+        setup: 'Your language-services team asks whether expert prompts still beat automatic optimization.',
+        question: 'What did a 2026 study find on terminology insertion?',
+        a: 'Experts far ahead',
+        b: 'Optimizer far ahead',
+        c: 'Mostly no difference',
+        e: 'Both failed',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Expert Prompts'],
+        explanation: 'On terminology insertion in 2026, optimized and manual prompts produced mostly statistically indistinguishable quality, and across tasks the winner depended on the task and the model.'
+    },
+    {
+        setup: 'A newer model replaces the one in your code-generation pipeline, and you plan the regression checks.',
+        question: 'Which areas did a 2025 study find most regression-prone?',
+        a: 'Comment style',
+        b: 'Variable naming',
+        c: 'Correctness, performance',
+        e: 'Docstring length',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Model Upgrades'],
+        explanation: 'Across fine-tuning, merging and model-release scenarios in 2025, logical correctness, performance and error handling were the most regression-prone areas, and GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Each update needs its own regression run.'
+    },
 ];
 
 export default seniorPromptingQuestions;

@@ -923,5 +923,203 @@ const juniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Fine-Tuning'],
         explanation: 'Fine-tuned BERT-family encoders matched or beat zero- and few-shot prompting of GPT-4o and Claude Sonnet 4.5 on text classification at one to two orders of magnitude lower cost and latency in 2026.'
     },
+    {
+        setup: 'You rerun the same test set twice with a chain-of-thought request on a non-reasoning chat model.',
+        question: 'Which questions does the request sometimes break?',
+        a: 'None of them',
+        b: 'Only hard ones',
+        c: 'Some it already solved',
+        e: 'Every single one',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Answer Variability'],
+        explanation: 'For non-reasoning models in a 2025 report, chain of thought raised the average slightly but introduced variability, sometimes triggering errors on questions the model would otherwise get right.'
+    },
+    {
+        setup: 'A colleague says that the biggest model will explain its reasoning most honestly.',
+        question: 'What did a 2026 study find about model size?',
+        a: 'Bigger is more honest',
+        b: 'Smaller is perfect',
+        c: 'Size did not help',
+        e: 'Size removed errors',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Model Scale'],
+        explanation: 'Models up to 235B parameters did not show more faithful chains of thought out of the box in 2026, though larger models benefited more from training aimed at faithfulness.'
+    },
+    {
+        setup: 'A model gives a fluent, convincing explanation for an answer that a hidden cue in the prompt steered.',
+        question: 'How often does the explanation name the cue?',
+        a: 'Nearly always',
+        b: 'About half',
+        c: 'Hardly ever',
+        e: 'Every time',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Hidden Bias'],
+        explanation: 'In 2023 experiments on GPT-3.5 and Claude 1.0, biasing features steered answers and the chain-of-thought explanations systematically failed to mention them. A fluent explanation is not evidence of the real cause.'
+    },
+    {
+        setup: 'Your team hopes a model upgrade to a much larger size will end sensitivity to prompt formatting.',
+        question: 'What did studies of open models find?',
+        a: 'Sensitivity vanished',
+        b: 'Sensitivity grew',
+        c: 'Sensitivity remained',
+        e: 'Formatting stopped mattering',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Format'],
+        explanation: 'Format sensitivity did not go away with a larger model, more few-shot examples or instruction tuning in studies of open models. Larger models were somewhat more robust, but the effect stayed.'
+    },
+    {
+        setup: 'You rephrase a prompt using more precise words, keeping the same meaning and length.',
+        question: 'What did a 2024 study find about such rewordings?',
+        a: 'Never helpful',
+        b: 'Always harmful',
+        c: 'Sometimes helpful',
+        e: 'Always helpful',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Word Choice'],
+        explanation: 'Across five models and 120 tasks in 2024, adapting prompts in specific paraphrase types, especially vocabulary, improved some tasks, with a 6.7 percent median gain on Mixtral 8x7B.'
+    },
+    {
+        setup: 'A guide says JSON-formatted prompts always beat plain text for every OpenAI model.',
+        question: 'What did a 2024 study of templates find?',
+        a: 'JSON always won',
+        b: 'Plain always won',
+        c: 'Best template varied',
+        e: 'Markdown always won',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Templates'],
+        explanation: 'In a 2024 study of plain text, Markdown, JSON and YAML templates on OpenAI\'s GPT models, performance varied by template, up to 40 percent for GPT-3.5-turbo, with no single best template.'
+    },
+    {
+        setup: 'You have a pool of labeled examples and must choose three for each incoming question.',
+        question: 'Which strategy beat random choice in studies?',
+        a: 'Pick the longest',
+        b: 'Pick the oldest',
+        c: 'Pick the most similar',
+        e: 'Pick at random',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Selection'],
+        explanation: 'Choosing few-shot examples that are similar to the test input beat random choice across 24 tasks on GPT and OPT models in 2023, and simple word-overlap retrieval beat random examples on instruction-tuned models.'
+    },
+    {
+        setup: 'You can include either one carefully checked correct example or eight unchecked ones.',
+        question: 'What did a 2023 study suggest can work better?',
+        a: 'Eight unchecked examples',
+        b: 'No examples ever',
+        c: 'One correct example',
+        e: 'Random examples',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Count'],
+        explanation: 'On the original chain-of-thought tasks in 2023, using one correct demonstration significantly outperformed using all demonstrations, and more correct demonstrations could even lower accuracy.'
+    },
+    {
+        setup: 'You ask a model to write a Python function and paste in example test cases.',
+        question: 'What did the test cases do to accuracy?',
+        a: 'Lowered it',
+        b: 'Left it flat',
+        c: 'Raised it',
+        e: 'Made it random',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Test Cases'],
+        explanation: 'Including test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations tested, by 6.09 percent on average. The tests clarify the specification.'
+    },
+    {
+        setup: 'A coworker shows one question that a model got right only after a tip was promised.',
+        question: 'What does that single example prove?',
+        a: 'Tips reliably work',
+        b: 'Threats work better',
+        c: 'Very little',
+        e: 'Models want money',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Prompt Demos'],
+        explanation: 'A 2025 report found tipping and threatening had no significant effect on benchmark accuracy, but individual questions swung either way unpredictably. One example shows variance, not an effect.'
+    },
+    {
+        setup: 'Your team argues about whether to be rude or polite to the model for better answers.',
+        question: 'Does one direction win across models and languages?',
+        a: 'Polite always wins',
+        b: 'Rude always wins',
+        c: 'Winner varies',
+        e: 'Neutral always wins',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Politeness'],
+        explanation: 'Studies from 2024 to 2026 disagree on the direction of the politeness effect, and a 2026 study across five models and three languages found no universal direction. It varies by model, language and generation.'
+    },
+    {
+        setup: 'You add an expert persona to a model answering open-ended advice questions.',
+        question: 'Did personas help open-ended tasks more than closed ones?',
+        a: 'Less, overall',
+        b: 'Equally well',
+        c: 'More, overall',
+        e: 'Never at all',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'In 2024 tests on GPT-4 with more than 4,000 questions, single expert personas performed better on high-openness tasks than on closed knowledge questions.'
+    },
+    {
+        setup: 'Your document assistant searches a knowledge base on every turn of a long chat.',
+        question: 'What did a 2026 study find over many turns?',
+        a: 'Steady improvement',
+        b: 'No change',
+        c: 'Performance fell',
+        e: 'Instant failure',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Retrieval'],
+        explanation: 'Across ten LLM assistants with eight retrieval systems in 2026, multi-turn performance fell by up to 21 percent relative and unreliability rose by 47 percent compared with single-turn use.'
+    },
+    {
+        setup: 'Your agent\'s tool loop has twenty dependent steps, each with high success on its own.',
+        question: 'Why does the whole task still fail often?',
+        a: 'Tools are slow',
+        b: 'Prompts are short',
+        c: 'Errors compound',
+        e: 'Models get tired',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Agents'],
+        explanation: 'In a 2026 study of nine models, agent success decayed geometrically with the number of dependent steps, from near perfect to near zero within sixteen steps. Per-step reliability below 1 compounds.'
+    },
+    {
+        setup: 'Your chat app switches to a cheaper model halfway through a conversation.',
+        question: 'Can that switch alone change answer quality?',
+        a: 'Never at all',
+        b: 'Only latency',
+        c: 'Yes, noticeably',
+        e: 'Only cost',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Model Switching'],
+        explanation: 'In 2026, a single handoff to a different model shifted strict success by -8 to +13 points on Multi-IF, comparable to the gap between model tiers. Some models degraded under any foreign history.'
+    },
+    {
+        setup: 'Your vendor quietly updates the model behind an API you call with a fixed prompt.',
+        question: 'What should your release plan expect?',
+        a: 'Only improvements',
+        b: 'No changes',
+        c: 'Possible regressions',
+        e: 'Lower prices',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Model Updates'],
+        explanation: 'Case studies from 2023 and 2025 found silent updates to hosted models degraded working prompts, and a structured prompt migration with a test bed recovered the lost reliability.'
+    },
+    {
+        setup: 'You must decide how to check prompts before moving to a new model version.',
+        question: 'What found more errors in a 2024 study?',
+        a: 'A quick skim',
+        b: 'The vendor changelog',
+        c: 'A side-by-side test',
+        e: 'The price sheet',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Regression Testing'],
+        explanation: 'In a 2024 user study, a side-by-side regression-testing tool for model migration helped participants find twice as many errors as manual evaluation and test 75 percent more prompts.'
+    },
+    {
+        setup: 'Your manager doubts that writing better prompts is a real skill.',
+        question: 'Did prompting skill predict output quality in 2024?',
+        a: 'Not at all',
+        b: 'Only for experts',
+        c: 'Yes, it did',
+        e: 'Only for code',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Prompting Skill'],
+        explanation: 'A 2024 study of students using ChatGPT found that higher-quality prompt-engineering skills predicted the quality of the model\'s output, and AI literacy partly predicted the skill.'
+    },
 ];
 exports.default = juniorPromptingQuestions;

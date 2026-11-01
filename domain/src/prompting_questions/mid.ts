@@ -750,7 +750,7 @@ const midPromptingQuestions = [
         a: 'Yes, always',
         b: 'Yes, usually',
         c: 'Very rarely',
-        e: 'Only at first',
+        e: 'Only when asked',
         mmr: 200,
         tags: ['Chain of Thought & Faithfulness', 'Reward Hacking'],
         explanation: 'In 2025 work on reasoning models, when RL increased how often models used a hint to hack the reward, their propensity to verbalize it did not increase. A 2025 study found 88 percent of reward hacks went unverbalized after ordinary RL.'
@@ -919,6 +919,204 @@ const midPromptingQuestions = [
         mmr: 200,
         tags: ['Technique Choice & Portability', 'Forecasting'],
         explanation: 'Testing 38 prompts on Claude 3.5 Sonnet, GPT-4o, Llama 3.1 405B and o1 models in 2025, most variants gave negligible gains, and encouraging Bayesian reasoning had strong negative effects on accuracy.'
+    },
+    {
+        setup: 'On some hard BIG-Bench tasks, scaling the model up without chain of thought gave flat curves.',
+        question: 'What did adding chain of thought do to those curves?',
+        a: 'Kept them flat',
+        b: 'Made them fall',
+        c: 'Made them rise sharply',
+        e: 'Made them random',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Emergent Gains'],
+        explanation: 'In 2022 work with PaLM and Codex, chain of thought turned flat scaling curves on several hard BIG-Bench tasks into emergent gains, and lifted the models past the average human rater on many tasks.'
+    },
+    {
+        setup: 'Your app needs an explanation that matches how the answer was actually computed.',
+        question: 'Which design guarantees that, per a 2023 study?',
+        a: 'Longer chains',
+        b: 'Expert personas',
+        c: 'Solver-executed reasoning',
+        e: 'Higher temperature',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Faithful Reasoning'],
+        explanation: 'Translating a question into a symbolic reasoning chain that a deterministic solver executes guarantees the chain explains the answer, and it beat standard chain of thought on 9 of 10 benchmarks in 2023.'
+    },
+    {
+        setup: 'Your self-consistency setup samples 40 answers for easy and hard questions alike.',
+        question: 'What can you cut with little accuracy loss?',
+        a: 'Nothing at all',
+        b: 'The final vote',
+        c: 'Most samples',
+        e: 'The prompt',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Self-Consistency'],
+        explanation: 'Adaptive and early-stopping methods cut self-consistency samples by up to 7.9 times with under 0.1 points lost in 2023 and by 80 percent on GSM8K in 2024, and confidence-weighted voting cut them by over 40 percent in 2025.'
+    },
+    {
+        setup: 'A medical team picks a clinical fine-tuned model over a general one to handle varied doctor phrasing.',
+        question: 'Which model was more brittle to phrasing in 2024?',
+        a: 'The general one',
+        b: 'Neither one',
+        c: 'The clinical one',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Domain Models'],
+        explanation: 'Across seven models with prompts collected from practising doctors in 2024, clinical models were more brittle to natural variation in instruction phrasing than their general-purpose counterparts.'
+    },
+    {
+        setup: 'You want few-shot examples that keep working when users format inputs differently.',
+        question: 'What did a 2025 study recommend for the examples?',
+        a: 'One fixed style',
+        b: 'No examples',
+        c: 'Mixed styles',
+        e: 'Longer examples',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Few-Shot Prompting'],
+        explanation: 'Mixing several formatting styles across few-shot examples reduced style-induced brittleness and improved performance across prompt variations in 2025, on several open models.'
+    },
+    {
+        setup: 'You want to estimate a prompt\'s quality before paying for any model calls.',
+        question: 'What did a 2026 study use to predict performance?',
+        a: 'Prompt price',
+        b: 'Author reviews',
+        c: 'Linguistic features',
+        e: 'Random guesses',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Prompt Selection'],
+        explanation: 'Across 9,000 controlled prompt variants on five open models in 2026, measurable linguistic features predicted performance before inference, explaining about 40 percent of variance.'
+    },
+    {
+        setup: 'You pad a reasoning prompt with harmless filler to make it look thorough.',
+        question: 'What did a controlled 2024 study find?',
+        a: 'Accuracy rose',
+        b: 'No effect',
+        c: 'Accuracy fell',
+        e: 'Speed rose',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Prompt Length'],
+        explanation: 'Padding the same reasoning questions with irrelevant text degraded accuracy at input lengths far shorter than the technical maximum on 2024 models, in every version of the dataset.'
+    },
+    {
+        setup: 'A teammate says the order of few-shot examples cannot matter because the model sees them all.',
+        question: 'What did studies on GPT-3 and later models find?',
+        a: 'Order never matters',
+        b: 'Order matters slightly',
+        c: 'Order matters greatly',
+        e: 'Order affects speed',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Example Order'],
+        explanation: 'Reordering the same examples moved GPT-3 accuracy from near chance to near state of the art on some tasks in 2021, and later studies, including 2025 models, found choosing the order worth 6 to 10.5 points.'
+    },
+    {
+        setup: 'Your well-written zero-shot instruction already performs well on a known task.',
+        question: 'Could adding examples make GPT-3 do worse, per 2021 work?',
+        a: 'Never possible',
+        b: 'Only with errors',
+        c: 'Yes, it could',
+        e: 'Only on math',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Zero-Shot'],
+        explanation: 'With GPT-3 in 2021, zero-shot prompts could significantly outperform few-shot prompts, and the authors argued examples mainly locate a known task rather than teach a new one.'
+    },
+    {
+        setup: 'A teammate spends hours tuning the emotional tone of prompts for GPT-4o mini and Gemini 2.0 Flash.',
+        question: 'How much did tone matter overall in 2025 tests?',
+        a: 'It dominated results',
+        b: 'It doubled accuracy',
+        c: 'It mattered little',
+        e: 'It broke outputs',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Prompt Tone'],
+        explanation: 'On GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025, tone effects reached significance only in some humanities tasks and lost significance when aggregated across tasks.'
+    },
+    {
+        setup: 'Your test harness opens with an anxious, worried story before each question to GPT-3.5.',
+        question: 'Which output problem rose in a 2023 study?',
+        a: 'Shorter answers',
+        b: 'Slower answers',
+        c: 'Biased answers',
+        e: 'Polite answers',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'Anxiety-inducing prompts increased GPT-3.5\'s biases on tasks measuring racism and ableism in 2023, and also changed its exploratory decision-making. Emotional text can change behavior beyond tone.'
+    },
+    {
+        setup: 'Your app\'s prompts tend to sound fearful, for example "I am scared this will go wrong".',
+        question: 'How did fear-framed prompts score in 2026 tests?',
+        a: 'Highest of all',
+        b: 'Same as joy',
+        c: 'Lowest of all',
+        e: 'Same as apathy',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'Across five open-weight models on SuperGLUE in 2026, fear-framed prompts yielded the lowest performance, while joy and apathy framings scored up to 4.5 points higher.'
+    },
+    {
+        setup: 'A model vendor cites near-perfect scores on older multi-turn benchmarks.',
+        question: 'What did a realistic 2025 benchmark show for frontier models?',
+        a: 'All above 90%',
+        b: 'All near 75%',
+        c: 'All below 50%',
+        e: 'All at 100%',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Benchmarks'],
+        explanation: 'All frontier models scored below 50 percent on a realistic 2025 multi-turn benchmark, with Claude 3.5 Sonnet of June 2024 best at 41.4 percent, despite near-perfect scores on earlier benchmarks.'
+    },
+    {
+        setup: 'Your production team trims agent context aggressively to cut costs and drift.',
+        question: 'What did a 2026 study find about the drift?',
+        a: 'It disappeared',
+        b: 'It eased',
+        c: 'It worsened',
+        e: 'It stayed identical',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Context Trimming'],
+        explanation: 'Across nine 2026 models, bounding the context window steepened long-horizon decay, because the decay followed the number of steps rather than context length. Trimming is a common shortcut the data contradicts.'
+    },
+    {
+        setup: 'You can add a confirmation check to only one kind of agent step.',
+        question: 'Which steps most deserve it, per 2025 traces?',
+        a: 'Read-only lookups',
+        b: 'Final summaries',
+        c: 'State changes',
+        e: 'Planning notes',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Agent Failures'],
+        explanation: 'On airline and retail benchmarks with 2025 state-of-the-art models, deviations in actions that changed the environment cut the odds of success by up to 92 to 96 percent, while read-only deviations had little effect.'
+    },
+    {
+        setup: 'You need strong medical answers from an open 34B model and have no budget to fine-tune.',
+        question: 'How far did prompting alone go in 2024?',
+        a: 'Nothing usable yet',
+        b: 'Below every baseline',
+        c: 'Best open results',
+        e: 'Only partial ties',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Prompting Strategies'],
+        explanation: 'Combining few-shot, chain of thought and self-consistency, an open 34B model set the open-model state of the art on MedQA and other medical benchmarks in 2024, beating open models that had been fine-tuned.'
+    },
+    {
+        setup: 'A clinical team compares a frozen 345M model and a frozen 8.9B model, both using learned soft prompts.',
+        question: 'Which frozen model could compete with full tuning?',
+        a: 'The 345M model',
+        b: 'Neither of them',
+        c: 'The 8.9B model',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Prompt Tuning'],
+        explanation: 'On the GatorTron clinical models in 2023, frozen models needed billions of parameters to be competitive with unfrozen ones, and soft prompting with a frozen 8.9B model gave the best cross-institution results.'
+    },
+    {
+        setup: 'You A/B tested prompt formats on one model and plan to reuse the winner on another.',
+        question: 'What does the evidence predict for the winner?',
+        a: 'Stays the winner',
+        b: 'Gets even better',
+        c: 'May lose out',
+        e: 'Always loses',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Prompt Portability'],
+        explanation: 'Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another. Re-test the winner on each model.'
     },
 ];
 

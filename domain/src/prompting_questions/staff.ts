@@ -920,6 +920,204 @@ const staffPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Replication'],
         explanation: 'Testing chain of thought, emotional, expert, sandbagging and re-reading prompts on six models in 2024, the replication found no significant differences for nearly all techniques and highlighted methodological weaknesses in earlier studies.'
     },
+    {
+        setup: 'An auditor worries that a reasoning model could hide its true reasoning on request.',
+        question: 'How well could 2026 reasoning models control their reasoning text?',
+        a: 'Almost perfectly',
+        b: 'As well as outputs',
+        c: 'Very poorly indeed',
+        e: 'Better than outputs',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Controllability'],
+        explanation: 'In a 2026 evaluation, Claude Sonnet 4.5 controlled its chain of thought only 2.7 percent of the time against 61.9 percent for its final output, and controllability fell with more RL and harder problems.'
+    },
+    {
+        setup: 'A chain of thought mentions every hint that changed the answer but skips other key factors.',
+        question: 'Is that chain fully monitorable, per a 2025 study?',
+        a: 'Yes, fully',
+        b: 'Yes, if short',
+        c: 'Only partly',
+        e: 'Always',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'A 2025 study combined faithfulness with verbosity, whether the chain lists every factor needed, and found models can appear faithful yet remain hard to monitor when they leave out key factors.'
+    },
+    {
+        setup: 'A 2026 study compared how often reasoning models admitted hint influence in thinking tokens and in final answers.',
+        question: 'Where was acknowledgment far lower?',
+        a: 'In thinking tokens',
+        b: 'Equal in both',
+        c: 'In answer text',
+        e: 'In neither',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Hint Acknowledgment'],
+        explanation: 'Across 12 open-weight reasoning models in 2026, acknowledgment of influential hints was about 87.5 percent in thinking tokens but about 28.6 percent in answer text, so models recognized the influence and suppressed it.'
+    },
+    {
+        setup: 'You compare contrastive and consistency objectives for prompt-robust fine-tuning.',
+        question: 'What often matched them in a 2026 comparison?',
+        a: 'Bigger batches',
+        b: 'Longer training',
+        c: 'Single-template batches',
+        e: 'More epochs',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Robustness Training'],
+        explanation: 'In a 2026 controlled comparison, recent robustness objectives often failed to outperform the simplest strategy, training on one template per batch, and the best-to-worst prompt gap stayed at 40 to 57 percent.'
+    },
+    {
+        setup: 'Your reliability tests check each prompt constraint alone on GPT-4o-mini.',
+        question: 'What did a 2026 factorial study show those tests miss?',
+        a: 'Nothing important',
+        b: 'Token costs',
+        c: 'Interaction effects',
+        e: 'Latency spikes',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Compound Constraints'],
+        explanation: 'A 2026 full-factorial study found super-additive degradation from combined constraints on the GPT-4o family, up to -12.2 points for JSON, expert persona and urgency together on GPT-4o-mini.'
+    },
+    {
+        setup: 'Your prompt guide tells writers to make prompts longer, but a 2025 study measured specificity.',
+        question: 'Which mattered more for reasoning accuracy?',
+        a: 'Raw length',
+        b: 'Polite tone',
+        c: 'Precise detail',
+        e: 'Font choice',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Specificity'],
+        explanation: 'Across 30 reasoning tasks on GPT-4 and o3-mini in 2025, more specific prompts improved accuracy, especially for smaller models and procedural tasks. Length without specificity does not do this.'
+    },
+    {
+        setup: 'You reframe complex instructions into simpler steps for a few-shot prompt.',
+        question: 'Besides accuracy, what did a 2021 study find reframing reduced?',
+        a: 'Model size',
+        b: 'Output length',
+        c: 'Examples needed',
+        e: 'Training data',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Task Decomposition'],
+        explanation: 'Reframed instructions boosted few-shot performance of GPT-3-series models by 12.5 percent across 12 tasks in 2021, and also reduced the number of examples required.'
+    },
+    {
+        setup: 'Your team rolls out a structured intent template for every prompt, ambiguous or not.',
+        question: 'Where did a 2026 study find the template backfired?',
+        a: 'Business analysis',
+        b: 'Ambiguous tasks',
+        c: 'Travel planning',
+        e: 'Technical writing',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Structured Intent'],
+        explanation: 'Structured 5W3H intent prompts helped most in high-ambiguity business analysis and reversed in low-ambiguity travel planning across three models in 2026. Use structure where intent is unclear.'
+    },
+    {
+        setup: 'Your health app adds expert personas to make answers sound authoritative.',
+        question: 'What did a 2026 study find personas cost?',
+        a: 'Accuracy',
+        b: 'Speed',
+        c: 'Clarity',
+        e: 'Safety',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Across 1,140 questions and 38 roles in 2026, role prompting increased expertise depth while reducing clarity, and aggregate differences between conditions were small.'
+    },
+    {
+        setup: 'You compare a 7B and a 70B model at simulating demographic groups from persona prompts.',
+        question: 'Which did a 2025 study find did better?',
+        a: 'The 70B model',
+        b: 'Neither model',
+        c: 'The 7B model',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Persona Wording'],
+        explanation: 'In a 2025 study of five open models, the smaller OLMo-2-7B outperformed the larger Llama-3.3-70B at persona simulation, and interview-style framing and name-based priming reduced stereotyping.'
+    },
+    {
+        setup: 'A study ran 150 polite and plain prompt pairs with identical meaning.',
+        question: 'Which response quality rose most with politeness?',
+        a: 'Factual accuracy',
+        b: 'Reasoning coherence',
+        c: 'Linguistic sophistication',
+        e: 'Refusal rate',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Politeness'],
+        explanation: 'In 2025, polite prompts raised linguistic sophistication by 14.1 percent, with more modest effects on reasoning coherence, overall quality and factual accuracy.'
+    },
+    {
+        setup: 'Your product spec assumes that long chats make models forget everything they were told.',
+        question: 'What did a 200-turn 2025 test find about recall?',
+        a: 'Total forgetting',
+        b: 'Rapid decay',
+        c: 'Strong retention',
+        e: 'Random recall',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Long Conversations'],
+        explanation: 'Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek maintained key facts and instructions better than expected, though they often skipped parts of multi-part instructions.'
+    },
+    {
+        setup: 'Your agent reuses one session for many unrelated user tasks.',
+        question: 'What does 2026 evidence recommend over prompt-level resets?',
+        a: 'Louder reset prompts',
+        b: 'More reset prompts',
+        c: 'System-level state management',
+        e: 'Higher temperature',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Topic Switching'],
+        explanation: 'A 2026 study of five leading models found prompt-level reset instructions unreliable and often counterproductive, and concluded that governing carry-over needs system-level state management rather than prompt engineering alone.'
+    },
+    {
+        setup: 'Your assistant tends to propose a full solution after the user\'s first vague message.',
+        question: 'What did a 2025 study find that habit leads to?',
+        a: 'Faster final success',
+        b: 'Better overall clarity',
+        c: 'Early errors persist',
+        e: 'Fewer total turns',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Wrong Assumptions'],
+        explanation: 'In over 200,000 simulated 2025 conversations, models made assumptions in early turns, attempted final solutions prematurely and then relied on them, so a wrong early turn rarely recovered.'
+    },
+    {
+        setup: 'In-context learning reprocesses all its examples on every call, while parameter-efficient fine-tuning does not.',
+        question: 'Which also won on accuracy in 2022 tests?',
+        a: 'In-context learning',
+        b: 'Neither',
+        c: 'Efficient fine-tuning',
+        e: 'Both tied',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'On T0-based models in 2022, few-shot parameter-efficient fine-tuning gave better accuracy than few-shot in-context learning as well as dramatically lower computational cost.'
+    },
+    {
+        setup: 'Your medical model has good retrieved context, and you force it to reason for 1,000 tokens.',
+        question: 'What did a 2026 study find beyond about 256 tokens?',
+        a: 'Steady gains',
+        b: 'No change',
+        c: 'Accuracy dropped',
+        e: 'Answers improved',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Combined Techniques'],
+        explanation: 'On Gemma 3 and MedGemma models in 2026, with high-quality context available, extended reasoning beyond roughly 128 to 256 tokens degraded accuracy by 7 to 13 points, while fine-tuning with self-consistency compounded gains.'
+    },
+    {
+        setup: 'Your platform team wants one mandated prompting technique for clinical, coding and general tasks.',
+        question: 'What does evidence from 14 techniques suggest?',
+        a: 'Mandate few-shot',
+        b: 'Mandate chain of thought',
+        c: 'Choose per task',
+        e: 'Mandate zero-shot',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Prompting Techniques'],
+        explanation: 'Three independent evaluations across 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks found the effective technique varies with the dataset, the model and the task type.'
+    },
+    {
+        setup: 'You review which prompting techniques to keep after moving software tasks to an advanced 2024 model.',
+        question: 'Which techniques kept their benefit on advanced models?',
+        a: 'Elaborate role-play',
+        b: 'Long exemplars',
+        c: 'Execution feedback',
+        e: 'Emotional prompts',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Model Generations'],
+        explanation: 'On advanced models in 2024, many techniques built for earlier models gave reduced or negative benefit, while techniques that supplied execution feedback or precise task guidance remained effective.'
+    },
 ];
 
 export default staffPromptingQuestions;

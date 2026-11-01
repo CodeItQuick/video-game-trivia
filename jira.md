@@ -16140,7 +16140,25 @@ Measured on 2026-11-01, before any change:
 | Claims | **77**: 10 `strong`, 51 `moderate`, 13 `folklore` |
 | Keyable claims | **61** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
+**E26 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 193 rows at L4, with
+166 keyable (155 outside the eleven provisional productivity and code-outcome
+rows) and 19 folklore, from 58 keyable and 13 folklore at the start, after four
+research passes and 18 queries. Every one of the 400 questions keys a `strong`
+or `moderate` claim, at **2.45 questions a claim** over the 163 claims keyed,
+and 112 of the 360 new questions record a folklore distractor. Thirteen
+tickets shipped in one day and no ticket was filed. QUIZ-296 fired once, on
+each tier file in round 1. The hand read of all 400 keys found no miskey and
+corrected three questions in place. No claim reached the ceiling of five; each
+carries two or three. Personas & Tone and Prompt Format & Wording carry 67
+questions over 23 claims each, and Multi-Turn & Long Runs 66 over 23. Those
+three lines are nearest the ceiling, so they are where the next pass on this
+bank starts, and it needs research first. The eight provisional questions stay
+in Technique Choice & Portability until the coordinator settles `-20` to `-28`
+against `ai_workflow` and `-26`, `-27` and `-73` to `-76` against
+`ai_code_review` and `code_quality`.
+
+**The category lines were not drawn when E26 was filed.** The first ticket drew them,
 because a line needs the three tests in `CONTEXT.md` and a read of every
 neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
 one, and E24 and E25 already drew the subject lines between them. The gate
@@ -16648,8 +16666,39 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-344 · Grow the Prompting bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-343
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The append refused one stem already in the observability bank,
+reworded. Six folklore tags were dropped before the apply because their
+options did not encode the belief. The pre-check caught one stem over ten
+words, fifteen answers off the length band and seven option shapes, all fixed
+in the round file.
+
+**The hand read of all 400.** Every question was read beside the claim it keys,
+from a dump of stem, options and claim text, for three things: `c` true per the
+claim, no other option also true, and an explanation that agrees. **No miskey
+was found:** in all 400, `c` holds the answer the claim supports. Three
+questions were corrected in place, with no index moved. `senior.ts#100` keyed
+`-167` on an execution-time figure that is in the source but not in the row,
+so its stem and options were rewritten onto the regression-prone areas the row
+names. `mid.ts#67` carried a distractor, "Only at first", that a reader of
+`-179` could defend, so it became "Only when asked". `staff.ts#100` had a
+setup that repeated its own question, and it was rewritten. Earlier rounds
+caught one more in their own hand read, in round 3, before the apply.
+
+**The gates on all 400:** length 0 of 100 in each tier file, friction 0 of
+400, parallelism 0 of 400, and no em or en dash in any file, including the
+original forty. Entry diff **72 added, 0 changed, 0 removed**: the in-place
+rewrite of `senior.ts#100` lands in the same diff as its own append. The 400
+questions key 163 distinct claims, all `strong` or `moderate`: each of the 155
+claims outside the provisional rows carries two or three questions and none
+is at the ceiling of five. 112 of the 360 new questions record a folklore
+distractor. Domain 459, server 319 and frontend 697 passing, and the domain
+linter reports 0 errors. `NOW.md` and the E26 rows in the epics and summary
+tables are left to the coordinator.
 **Discovered by:** planning E26 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E26 row
