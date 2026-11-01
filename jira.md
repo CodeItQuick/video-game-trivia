@@ -1577,10 +1577,12 @@ fail on a valid draw.
 ---
 
 ### QUIZ-499 · Eighteen test bodies fail the checks that the test validator added on 2026-11-01
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the five new failure checks in
 `.claude/skills/writing-tests/scripts/validate-tests.mjs` on 2026-11-01, and
 the fix that makes the validator read an e2e test body at all.
+
+**Shipped:** 2026-11-01, `444c243`, `44170ca`, `08662ca`, `bdfdabe`, `83fbef2`, `872655a` and `cede45e`. The session-store tests age a session on fake timers. Every e2e sleep is a wait on a request, the dialog, the focus or a gate. The leaving question block is read by a MutationObserver in `e2e/support/styles.ts`, so its assertion runs on every pass. The `??` hits and the GamePlay stub moved to `support/`. The validator reports 0 ambient-state, 0 fixed-sleep and 0 held-read findings.
 
 The validator took the `{` of `async ({ page }) =>` as the test body, so it
 never checked an e2e test. With the body read, it reports:
@@ -1614,8 +1616,10 @@ code is broken. QUIZ-490 and QUIZ-497 are flakes that already cost runs.
 ---
 
 ### QUIZ-500 · Three frontend specs stub fetch and never unstub it
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the leak rule added to `validate-tests.mjs` on 2026-11-01.
+
+**Shipped:** 2026-11-01, `e0abd19`. Each of the three specs calls `vi.unstubAllGlobals()` in an `afterEach`. The validator reports 0 leak failures.
 
 `auth-session.test.ts:105` and `:117`, `features/game-over/Statistics.test.ts:163`
 and `features/gameplay/GamePlay.test.ts:74` and `:263` call `vi.stubGlobal` with
@@ -1662,9 +1666,11 @@ spacing rule found 0 repo hits. The leak check follows one level of import.
 ---
 
 ### QUIZ-502 · Six server specs set process.env inside a test and clean up at its end
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the `process.env` warning added to `validate-tests.mjs` on
 2026-11-01.
+
+**Shipped:** 2026-11-01, `cbc15b7`. The six specs set each value with `vi.stubEnv` and call `vi.unstubAllEnvs()` in an `afterEach`. The validator reports 0 `process.env` warnings.
 
 The validator warns 22 times, all in `server/tests`: `auth.test.js` 8,
 `claim.test.js` 6, and 2 each in `answered-questions`, `player-tier`,
@@ -1896,9 +1902,11 @@ answer key that the test does not control, so it moved to QUIZ-510.
 ---
 
 ### QUIZ-510 · Four suites depend on inputs that the code under test reads and the test does not control
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01. The
 validator scans only test text, so it cannot see an input that `src/` reads.
+
+**Shipped:** 2026-11-01, `444c243`, `44170ca`, `41cce96` and `07dc19b`. The tiered and role-sitting tests spy on `Math.random` with `seededRandom()` from `support/random`, so each draw repeats. The default-TTL tests stub `SESSION_TTL_MS` unset. `app.test.js` fixes the draw at 0 and asserts `true` for the right answer and `false` for a wrong one.
 
 - `domain/tests/tiered-questioner.test.ts:393` and `:427` draw 20 to 40 times
   through `Math.random` at `domain/src/questioners/tiered-questioner.ts:130`,
@@ -21898,10 +21906,10 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
-| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | Yes       |
+| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | Yes       |
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
-| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
+| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | Yes       |
 | QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | Yes       |
 | QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | Yes       |
@@ -21909,5 +21917,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | Yes       |
 | QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | Yes       |
 | QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
-| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
