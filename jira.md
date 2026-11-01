@@ -17731,7 +17731,7 @@ draw. No-empty-cell is left for QUIZ-378. Domain 458 passing.
 **Type:** Research | **Priority:** P1 | **Status:** ✅ Done
 
 **Shipped:** 2026-11-01 as pass 3. Six queries, 55 new sources, **29 keyable
-claims** (`-49` to `-70`, `-72` to `-77`: 6 `strong`, 23 `moderate`) and one
+claims** (`-49` to `-70`, `-72` to `-77`: 7 `strong`, 22 `moderate`) and one
 `contested` row, `-71`, on expert rubrics for a judge. Every keyable row carried
 a Boundary already, so the pass aimed at the single-source rows and the thin
 lines. `-10`, `-21`, `-24` and `-41` gained a second source. `-01`, `-18` and
@@ -17758,7 +17758,17 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-374 · Harvest the folklore the Evaluating LLM Output distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 27 new
+sources, **seven folklore rows** (`-79`, `-83`, `-88`, `-94` to `-97`), each
+beside the finding that corrects it and each documented as a belief by the
+source that then measures it false, and **13 keyable findings** banked on the
+way (`-78`, `-80` to `-82`, `-84` to `-87`, `-89` to `-93`). `-16` and `-70`
+gained a source. Folklore goes from 7 to 14, keyable from 67 to 80. Folklore per
+line: Judge Bias 2, Judge Validation 3, Repeatability 3 (one on the seam),
+Contamination 2, Benchmark Validity 2, Eval Sets 2. Measured rate: 4.3 keyable
+claims a query, with the folklore as the aim.
 **Discovered by:** planning E29 on 2026-11-01.
 
 7 folklore rows serve forty questions today, and 400 questions need
