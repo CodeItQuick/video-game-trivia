@@ -8,7 +8,8 @@
 // held" and a failure does not say which. Also: one helper body copied into
 // two spec files, under any name. Also, inside a test body: ambient state, a
 // fixed sleep, no assertion, a comparison folded into a boolean, one test
-// body written twice, and a fake, spy or stub that no after-hook restores.
+// body written twice, and a fake, spy or stub that no after-hook restores,
+// including one set up in a helper that the spec imports from a relative path.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
@@ -19,7 +20,7 @@
 // parameterisation — one test per case, each still straight-line.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_PATHS = ['domain/tests', 'frontend/test', 'server/tests', 'e2e'];
@@ -84,14 +85,19 @@ const SLEEPS = [
  * A fake, spy or stub that outlives its test makes the next test depend on
  * order (software_testing-15, strong) and on state it does not control (-83).
  * The restore counts only inside an `afterEach` or `afterAll`: at the end of a
- * test body it is skipped when an earlier assertion fails.
+ * test body it is skipped when an earlier assertion fails. An assignment to
+ * `Math.random` controls the draw, and it leaks as a stub does until an
+ * after-hook assigns the original back.
  */
 const LEAKS = [
     { setup: /\b(?:vi|jest)\.useFakeTimers\s*\(/g, restore: /\b(?:vi|jest)\.useRealTimers\s*\(/, name: 'useFakeTimers()', needs: 'useRealTimers()' },
     { setup: /\b(?:vi|jest)\.spyOn\s*\(/g, restore: /\b(?:vi|jest)\.restoreAllMocks\s*\(|\.mockRestore\s*\(/, name: 'spyOn()', needs: 'restoreAllMocks() or mockRestore()' },
     { setup: /\bvi\.stubGlobal\s*\(/g, restore: /\bvi\.unstubAllGlobals\s*\(/, name: 'stubGlobal()', needs: 'unstubAllGlobals()' },
     { setup: /\bvi\.stubEnv\s*\(/g, restore: /\bvi\.unstubAllEnvs\s*\(/, name: 'stubEnv()', needs: 'unstubAllEnvs()' },
+    { setup: /\bMath\.random\s*=(?!=)/g, restore: /\bMath\.random\s*=(?!=)/, name: 'Math.random = …', needs: 'Math.random = original' },
 ];
+const AFTER_HOOK = '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(';
+const callOf = name => new RegExp(`(?<![.\\w$])${name}\\s*\\(`, 'g');
 
 /** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
 const ASSERTS = /\b(?:expect|assert)\w*\s*[.(]|\.should\b/;
@@ -266,7 +272,42 @@ const squeezed = text => text
 /** A test body with comments dropped and spacing squeezed; literals kept. */
 const normalisedBody = (source, span) => squeezed(blankComments(source.slice(span.start, span.end + 1)));
 
-export function checkFile(path, source) {
+/** Each exported function or const of a module, by name: its blanked text and the after-hooks inside it. */
+function exportedHelpers(clean) {
+    const found = new Map();
+    const add = (name, body) => found.set(name, { body, hooks: testBodies(body, AFTER_HOOK).map(hook => body.slice(hook.start, hook.end)) });
+    for (const match of clean.matchAll(/^export\s+(?:async\s+)?function\s+(\w+)/gm)) {
+        const span = bodyAfter(clean, afterParams(clean, match.index));
+        if (span) add(match[1], clean.slice(span.start, span.end));
+    }
+    for (const match of clean.matchAll(/^export\s+const\s+(\w+)\s*(?::[^=\n]+)?=/gm)) {
+        const from = match.index + match[0].length;
+        add(match[1], clean.slice(from, statementEnd(clean, from)));
+    }
+    return found;
+}
+
+/**
+ * The helpers that the spec imports by name from a relative path, read one
+ * level deep: a helper's own imports are not followed.
+ */
+function importedHelpers(source, clean, readImport) {
+    const helpers = [];
+    // Read the raw source: blanking empties the path string.
+    for (const match of source.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+        if (clean[match.index] === ' ') continue;
+        const module = readImport(match[2]);
+        if (module === null) continue;
+        const exported = exportedHelpers(blankNoise(module));
+        for (const binding of match[1].split(',').map(text => text.trim()).filter(Boolean)) {
+            const [name, local = name] = binding.split(/\s+as\s+/);
+            if (exported.has(name)) helpers.push({ local, from: match[2], ...exported.get(name) });
+        }
+    }
+    return helpers;
+}
+
+export function checkFile(path, source, readImport = () => null) {
     const clean = blankNoise(source);
     const failures = [];
     const warnings = [];
@@ -329,12 +370,27 @@ export function checkFile(path, source) {
         bodies.push({ at: `${path}:${span.line}`, body: normalisedBody(source, span) });
     }
 
-    const hooks = testBodies(clean, '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(');
-    const restoredInHook = restore => hooks.some(hook => restore.test(clean.slice(hook.start, hook.end)));
+    const hooks = testBodies(clean, AFTER_HOOK).map(hook => clean.slice(hook.start, hook.end));
+    const imported = importedHelpers(source, clean, readImport);
+    const called = (text, helper) => callOf(helper.local).test(text);
+    const passedAsHook = helper => new RegExp(`${AFTER_HOOK}\\s*${helper.local}\\s*\\)`).test(clean);
+    // A support helper restores when the spec calls it inside an after-hook or
+    // passes it as one, or when the helper registers its own after-hook and
+    // the spec calls it.
+    const restorers = [
+        ...hooks,
+        ...imported.filter(helper => passedAsHook(helper) || hooks.some(hook => called(hook, helper))).map(helper => helper.body),
+        ...imported.filter(helper => called(clean, helper)).flatMap(helper => helper.hooks),
+    ];
     for (const { setup, restore, name, needs } of LEAKS) {
-        if (restoredInHook(restore)) continue;
+        if (restorers.some(text => restore.test(text))) continue;
         for (const match of clean.matchAll(setup)) {
             leaks.push(`${path}:${lineOf(clean, match.index)}: ${name} with no ${needs} in an afterEach or afterAll`);
+        }
+        for (const helper of imported.filter(helper => helper.body.search(setup) !== -1)) {
+            for (const match of clean.matchAll(callOf(helper.local))) {
+                leaks.push(`${path}:${lineOf(clean, match.index)}: ${name} in ${helper.local}() from ${helper.from}, with no ${needs} in an afterEach or afterAll`);
+            }
         }
     }
 
@@ -626,6 +682,15 @@ export function sameNameHelpers(byFile) {
         .map(([name, found]) => `${name}: different bodies in ${found.length} spec files — ${found.map(owner => owner.file).join(', ')}`);
 }
 
+/** The source of the module that `specifier` names from `file`, or null. */
+function readRelative(file, specifier) {
+    const base = join(dirname(file), specifier);
+    const found = ['', '.ts', '.js', '.mjs', '/index.ts', '/index.js']
+        .map(extension => base + extension)
+        .find(candidate => statSync(candidate, { throwIfNoEntry: false })?.isFile());
+    return found ? readFileSync(found, 'utf8') : null;
+}
+
 export function main(argv) {
     // `--info` adds context lines for the file being edited. They never fail a run.
     const info = argv.includes('--info');
@@ -638,7 +703,7 @@ export function main(argv) {
     for (const file of files) {
         const path = relative(process.cwd(), file).replace(/\\/g, '/');
         const source = readFileSync(file, 'utf8');
-        for (const [kind, list] of Object.entries(checkFile(path, source))) merged[kind] = [...(merged[kind] ?? []), ...list];
+        for (const [kind, list] of Object.entries(checkFile(path, source, specifier => readRelative(file, specifier)))) merged[kind] = [...(merged[kind] ?? []), ...list];
         definitions.set(path, definitionsIn(source));
     }
 

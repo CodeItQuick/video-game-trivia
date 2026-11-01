@@ -1,5 +1,5 @@
 import { describe } from 'node:test';
-import { check, fails, passes, spec } from './validator-cli.mjs';
+import { check, code, fails, passes, spec } from './validator-cli.mjs';
 
 describe('4. A fake, spy or stub left in place after the test', () => {
     describe('fake timers', () => {
@@ -142,5 +142,140 @@ describe('4. A fake, spy or stub left in place after the test', () => {
                 expect(databaseUrl()).toBe('postgres://test');
             });
         `, passes(1));
+    });
+
+    describe('an assigned Math.random', () => {
+        check('fails when nothing assigns the original back, though the assignment controls the draw', spec`
+            beforeEach(() => {
+                Math.random = () => 0;
+            });
+
+            it('picks a question', () => {
+                expect(questionAt(Math.random())).toBe(firstQuestion);
+            });
+        `, fails(1, { leak: ['spec.test.ts:2: Math.random = … with no Math.random = original in an afterEach or afterAll'] }));
+
+        check('fails when the original goes back at the end of the test', spec`
+            const random = Math.random;
+
+            it('picks a question', () => {
+                Math.random = () => 0;
+                expect(questionAt(Math.random())).toBe(firstQuestion);
+                Math.random = random;
+            });
+        `, fails(1, { leak: [
+            'spec.test.ts:4: Math.random = … with no Math.random = original in an afterEach or afterAll',
+            'spec.test.ts:6: Math.random = … with no Math.random = original in an afterEach or afterAll',
+        ] }));
+
+        check('passes when an afterEach assigns the original back', spec`
+            const random = Math.random;
+            beforeEach(() => {
+                Math.random = () => 0;
+            });
+            afterEach(() => {
+                Math.random = random;
+            });
+
+            it('picks a question', () => {
+                expect(questionAt(Math.random())).toBe(firstQuestion);
+            });
+        `, passes(1));
+    });
+
+    describe('a stub set up in a support helper', () => {
+        const STUB_SCORE = code`
+            export const stubScore = score => {
+                vi.stubGlobal('fetch', vi.fn().mockResolvedValue(score));
+            };
+
+            export const restoreStubs = () => vi.unstubAllGlobals();
+        `;
+
+        check('fails at the call site when the spec never unstubs the global', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                import { stubScore } from './support/stubs';
+
+                it('shows the score', async () => {
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, fails(1, { leak: ['spec.test.ts:4: stubGlobal() in stubScore() from ./support/stubs, with no unstubAllGlobals() in an afterEach or afterAll'] }));
+
+        check('fails under the name the spec imports it as, from a function declaration', {
+            'support/stubs.ts': code`
+                export function stubScore(score) {
+                    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(score));
+                }
+            `,
+            'spec.test.ts': code`
+                import { stubScore as stub } from './support/stubs';
+
+                it('shows the score', async () => {
+                    stub(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, fails(1, { leak: ['spec.test.ts:4: stubGlobal() in stub() from ./support/stubs, with no unstubAllGlobals() in an afterEach or afterAll'] }));
+
+        check('fails when the spec imports the restore helper and never calls it', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                import { restoreStubs, stubScore } from './support/stubs';
+
+                it('shows the score', async () => {
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, fails(1, { leak: ['spec.test.ts:4: stubGlobal() in stubScore() from ./support/stubs, with no unstubAllGlobals() in an afterEach or afterAll'] }));
+
+        check('passes when an afterEach in the spec unstubs all globals', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                import { stubScore } from './support/stubs';
+
+                afterEach(() => vi.unstubAllGlobals());
+
+                it('shows the score', async () => {
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, passes(1));
+
+        check('passes when the spec passes the restore helper to an afterEach', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                import { restoreStubs, stubScore } from './support/stubs';
+
+                afterEach(restoreStubs);
+
+                it('shows the score', async () => {
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, passes(1));
+
+        check('passes when the helper registers its own afterEach, and the spec calls the helper', {
+            'support/stubs.ts': code`
+                export function useScoreStub(score) {
+                    beforeEach(() => vi.stubGlobal('fetch', vi.fn().mockResolvedValue(score)));
+                    afterEach(() => vi.unstubAllGlobals());
+                }
+            `,
+            'spec.test.ts': code`
+                import { useScoreStub } from './support/stubs';
+
+                useScoreStub(scoreResponse);
+
+                it('shows the score', async () => {
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, passes(1));
     });
 });
