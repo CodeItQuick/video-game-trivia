@@ -1592,6 +1592,10 @@ never checked an e2e test. With the body read, it reports:
   (`waitForTimeout`), and `double-click.spec.ts:70` (`setTimeout` in a route).
 - 5 `Date.now()` calls in `server/tests/session-store.test.js`, with no fake
   timers.
+- 3 `??` fallbacks, which QUIZ-501 made a failure on 2026-11-01.
+  `e2e/motion.spec.ts:82` is `expect(a ?? b).toBeTruthy()`, which decides.
+  `domain/tests/tiered-questioner.test.ts:249` and
+  `frontend/test/features/gameplay/GamePlay.test.ts:265` drive.
 
 **The cost:** a sleep or an unread clock is a cause of flakiness
 (software_testing-14 and -83, strong), and a skipped assertion passes when the
@@ -1610,7 +1614,9 @@ code is broken. QUIZ-490 and QUIZ-497 are flakes that already cost runs.
 
 `auth-session.test.ts:105` and `:117`, `features/game-over/Statistics.test.ts:163`
 and `features/gameplay/GamePlay.test.ts:74` and `:263` call `vi.stubGlobal` with
-no `vi.unstubAllGlobals()` in an `afterEach`. The comment in
+no `vi.unstubAllGlobals()` in an `afterEach`. `Statistics.test.ts:65`, `:84`
+and `:96` do the same through `mockFetchJson()` from `support/fetch-stubs`,
+which the leak check sees since QUIZ-501. The comment in
 `support/fetch-stubs.ts` says that every spec does. **The cost:** a later test
 in the same file runs against the last stub, so its result depends on order.
 
@@ -1622,8 +1628,16 @@ in the same file runs against the last stub, so its result depends on order.
 ---
 
 ### QUIZ-501 · Four shapes pass the test validator that its rules mean to catch
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the e2e taxonomy for `validate-tests.mjs` on 2026-11-01.
+
+**Shipped:** 2026-11-01, `6fc2c55` and `3875ea8`, merged in `55ed836`. All
+four shapes are rules, with failing and passing cases in `e2e/01`, `e2e/04` and
+`e2e/06`. `??` added 3 control-flow failures, filed in QUIZ-499, and 11 helper
+warnings that drive. The support-helper leak added 3 failures in
+`Statistics.test.ts`, filed in QUIZ-500. The `Math.random` assignment and the
+spacing rule found 0 repo hits. The leak check follows one level of import.
+233 validator tests pass.
 
 - `expect(a ?? b)` hides which side held, as `||` does, and is not flagged.
 - `Math.random = () => 0` counts as control of the draw, but nothing restores
@@ -21618,5 +21632,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
 | QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
-| QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
 | QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |

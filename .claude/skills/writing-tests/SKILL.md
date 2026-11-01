@@ -176,9 +176,9 @@ The validator reports at three levels:
 
 - **Every `expect` runs on every pass.** The whole rule. A test that can complete
   without reaching an assertion is a test that passes when the system is broken.
-- **No `if`, `else`, `switch`, ternary or `||` fallback inside a test body.**
-  Each one means the test does not know what it is asserting. `||` is included
-  because `expect(a || b)` hides which of the two held. The validator also fails
+- **No `if`, `else`, `switch`, ternary, `||` or `??` fallback inside a test body.**
+  Each one means the test does not know what it is asserting. `||` and `??` are
+  included because `expect(a ?? b)` hides which of the two held. The validator also fails
   an `if` in a stub inside a test body. That `if` drives, so do not delete it.
   Move the stub to `support/` (for example `frontend/test/support/fetch-stubs.ts`),
   where it becomes a warning.
@@ -200,7 +200,8 @@ The validator reports at three levels:
   flakiness in JavaScript. This is the second reason for a named driving helper:
   the wait lives in one place.
 - **No helper body is copied into two spec files.** The validator compares
-  bodies, not names, so a rename does not clear a copy. The cost of a copy is
+  bodies, not names, so a rename does not clear a copy. Spacing next to
+  punctuation does not count either. The cost of a copy is
   the change that reaches one copy and not the other (code_quality-48,
   moderate). "Duplicated code must be removed" is folklore (code_quality-52),
   so the rule is about copies that must change together, not about every shared
@@ -232,10 +233,11 @@ The validator reports at three levels:
 - **Restore every fake, spy and stub in an `afterEach` or `afterAll`.**
   `useFakeTimers` needs `useRealTimers`, `spyOn` needs `restoreAllMocks` or
   `mockRestore`, `stubGlobal` needs `unstubAllGlobals`, and `stubEnv` needs
-  `unstubAllEnvs`. A restore at the end of a test body does not count: a
-  failed assertion before it skips it, and every later test inherits the
-  fake. software_testing-15 and -83 (strong). The check reads one file, so a
-  setup inside a `support/` helper is not seen.
+  `unstubAllEnvs`. `Math.random = …` needs the original assigned back. A
+  restore at the end of a test body does not count: a failed assertion before
+  it skips it, and every later test inherits the fake. software_testing-15 and
+  -83 (strong). The check follows a spec's relative imports one level, so a
+  setup inside a `support/` helper counts at the spec's call.
 - **No `.only` in a committed file.** It runs one test, skips the rest, and
   reports the run green. Failure. software_testing-93 (moderate).
 - **Await every async assertion.** `resolves`, `rejects`, `expect.poll` and a
