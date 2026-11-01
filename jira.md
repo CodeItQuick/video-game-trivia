@@ -16343,7 +16343,23 @@ passing, and the domain linter reports 0 errors.
 ---
 
 ### QUIZ-334 · Take the Prompting ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, one aimed at the boundary of
+each category, 51 sources, **42 new keyable rows and one `contested`**
+(`-78` to `-120`, two `strong`: few-shot order sensitivity and similar
+examples beating random ones, plus `-100`, consolidating a conversation into
+one prompt). Maturity reads L3 and `validate-ledger.mjs` passes. Every keyable
+row already named its model generation in the Boundary column. Of the three
+`contested` rows, `-18` and `-27` keep their grade with the reason unchanged,
+and `-45` keeps it with a 2024 replication on GPT-4o, Gemini 1.5 Pro and
+Claude 3 Opus that found no significant difference (`-118`), so the generation
+decides. `-103`, that multi-turn loss is larger for small models, is graded
+`contested` because a 2024 benchmark found it uncorrelated with capability. No
+earlier claim was contradicted. Lines by hand count: Chain of Thought &
+Faithfulness 19, Prompt Format & Wording 16, Instructions & Examples 12,
+Personas & Tone 17, Multi-Turn & Long Runs 17, Technique Choice & Portability
+8. **Measured rate: 7 keyable claims a query.**
 **Discovered by:** planning E26 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
