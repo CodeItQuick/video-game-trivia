@@ -17949,8 +17949,18 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-380 · Grow the Evaluating LLM Output bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-378
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines: Judge Bias 33, Judge
+Validation 32, Repeatability 30, Contamination 30, Benchmark Validity 29, Eval
+Sets 30. The cell quotas follow a plan that spreads each cell's remaining need
+over the rounds left, toward a final grid of 66 or 67 a line. The append refused
+nothing. The pre-append check caught six option shapes and two key lengths,
+fixed before the apply, so all three gates read 0 of 184. Entry diff **72 added,
+0 changed, 0 removed**. 184 questions over 106 keyable claims, at most three on
+any one claim. Domain 459 and server 319 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-378 apply, less the

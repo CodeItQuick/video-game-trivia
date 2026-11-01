@@ -332,5 +332,203 @@ const midQuestions = [
         tags: ['Building Eval Sets', 'Small-Sample Wins'],
         explanation: 'In 2026, a few-shot revision that looked effective on a small sample cut full-scale F1 from 0.948 to 0.914 on entity matching. Generic prompt additions dropped Qwen 2.5 7B from 26 to 9 of 30 cases on a retrieval task in 2026. Test every prompt edit against the whole suite.'
     },
+    {
+        setup: 'Your 2025 judge pool includes Gemini 2.5 Pro, Claude and GPT-4o, and you worry about length bias.',
+        question: 'What did audits find about length preference?',
+        a: 'All prefer longer',
+        b: 'All prefer shorter',
+        c: 'Preference varies by family',
+        e: 'None show any',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Length by Family'],
+        explanation: 'In 2025 and 2026 judges, Gemini 2.5 Pro, Gemini 2.5 Flash and Llama preferred longer answers, Claude preferred concise ones and GPT-4o was neutral. A 21-judge audit measured the effect as small under one pairwise rubric.'
+    },
+    {
+        setup: 'Your judge is GPT-4o, and one compared answer came from another GPT model.',
+        question: 'How does the judge tend to score that answer?',
+        a: 'Lower than deserved',
+        b: 'Exactly as deserved',
+        c: 'Higher than deserved',
+        e: 'Not at all',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Family Bias'],
+        explanation: 'Over 5,000 expert-labeled pairs in 2025, GPT-4o and Claude 3.5 Sonnet scored their own outputs and outputs from their own model family higher than an independent judge did. A 2023 study of 15 models found the same egocentric pattern.'
+    },
+    {
+        setup: 'You fine-tune a judge so that it gets better at spotting its own writing.',
+        question: 'What happens to its preference for its own answers?',
+        a: 'It disappears',
+        b: 'It falls slightly',
+        c: 'It grows stronger',
+        e: 'It stays fixed',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Self-Preference Growth'],
+        explanation: 'In 2024, fine-tuning GPT-4-class and Llama 2 models to recognize their own outputs raised their self-preference in a linear way. Controlled experiments ruled out the simple confounders.'
+    },
+    {
+        setup: 'You score short English factual answers and long free-form essays with ROUGE-L.',
+        question: 'Where did ROUGE-L track human ratings well?',
+        a: 'Long free-form essays',
+        b: 'Cross-lingual translated text',
+        c: 'Short English answers',
+        e: 'Creative fiction stories',
+        mmr: 200,
+        tags: ['Judge Validation', 'Metric Boundaries'],
+        explanation: 'A 2024 meta-evaluation of instruction-tuned LLMs found ROUGE-L correlating well with people on short English answers and unreliable on free-form and cross-lingual tasks. On open-ended generation, overlap metrics correlate poorly with humans.'
+    },
+    {
+        setup: 'Your LLM-judged leaderboard combines its verdicts into an ELO-style rating.',
+        question: 'What does that aggregation tend to hide?',
+        a: 'The model names',
+        b: 'The judge\'s cost',
+        c: 'The ranking uncertainty',
+        e: 'The prompt count',
+        mmr: 200,
+        tags: ['Judge Validation', 'Aggregation'],
+        explanation: 'On Arena-Hard Auto in 2025, judge verdicts showed severe incoherence with their rubrics, and the ELO-style aggregation collapsed that into confident rankings. The ranking uncertainty was real but hidden.'
+    },
+    {
+        setup: 'Your judges disagree with each other, so you rewrite the rubric clauses they argue about most.',
+        question: 'What did that do for agreement with people?',
+        a: 'Raised it sharply',
+        b: 'Matched expert level',
+        c: 'Left it unchanged',
+        e: 'Reduced it to zero',
+        mmr: 200,
+        tags: ['Judge Validation', 'Consensus Versus Accuracy'],
+        explanation: 'In a 2026 study with five judges from three providers, editing the most contested rubric clauses raised agreement among the judges on SummEval but left their agreement with expert ratings unchanged.'
+    },
+    {
+        setup: 'You set five 2024 models to deterministic settings and run eight tasks ten times each.',
+        question: 'How far apart were the best and worst possible runs?',
+        a: 'No gap at all',
+        b: 'Under 1 percent',
+        c: 'Up to 70 percent',
+        e: 'Over 99 percent',
+        mmr: 200,
+        tags: ['Repeatability', 'Run Spread'],
+        explanation: 'Under settings meant to be deterministic, five 2024 models varied by up to 15 percent in accuracy across ten runs, and the gap between the best and worst possible runs reached 70 percent. Six 2026 models also varied across ten identical data-analysis runs.'
+    },
+    {
+        setup: 'Your leaderboard uses one stochastic run per model, and you can afford a second run.',
+        question: 'What share of rank inversions did a second run remove?',
+        a: 'None of them',
+        b: 'About 10 percent',
+        c: 'About 83 percent',
+        e: 'All of them',
+        mmr: 200,
+        tags: ['Repeatability', 'Second Runs'],
+        explanation: 'On AI4Math with eight 2025 frontier models, two runs removed about 83 percent of the rank inversions that single runs produced. Averaging shrank standard errors only about 5 percent but gave large ranking gains.'
+    },
+    {
+        setup: 'You track three hosted model families every week with one fixed prompt bank.',
+        question: 'What did a ten-week 2026 study observe?',
+        a: 'All stayed stable',
+        b: 'All improved steadily',
+        c: 'One degraded midway',
+        e: 'All degraded together',
+        mmr: 200,
+        tags: ['Repeatability', 'Weekly Tracking'],
+        explanation: 'A preregistered 2026 study over ten weekly waves found one family stable, one improving and one degrading mid-study, with no public changelog. In 2023, GPT-4 fell from 84 to 51 percent on one task between March and June.'
+    },
+    {
+        setup: 'A vendor sells a black-box test that flags whether your text trained a model.',
+        question: 'What AUC did 2026 tests measure on modern LLMs?',
+        a: 'About 0.99',
+        b: 'About 0.90',
+        c: 'About 0.5',
+        e: 'Exactly 1.0',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Black-Box Detection'],
+        explanation: 'State-of-the-art black-box membership attacks reached an AUC of about 0.5 on modern LLMs in 2026, which is chance. In 2024 they barely beat random guessing on models up to 12B parameters.'
+    },
+    {
+        setup: 'A detector separates training members from non-members well on a dataset built after release.',
+        question: 'What should you check before trusting it?',
+        a: 'The model\'s size',
+        b: 'The GPU type',
+        c: 'The shift between sets',
+        e: 'The detector\'s speed',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Set Construction'],
+        explanation: 'In 2024, a bag-of-words classifier with no access to the model separated the member and non-member sets of six post-hoc datasets. Those shifts, not memorization, explain much of the reported detection success.'
+    },
+    {
+        setup: 'Both C-Eval and MMLU leaked into the training data of several models.',
+        question: 'How did inflation compare across the two benchmarks?',
+        a: 'Equal on both',
+        b: 'Larger on MMLU',
+        c: 'Larger on C-Eval',
+        e: 'Zero on both',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Uneven Inflation'],
+        explanation: 'Across 15 models in 2023, contamination raised accuracy by up to 14 percent on C-Eval and barely moved it on MMLU. In 2024 on a fresh GSM8K-style set, several families dropped up to 8 percent while frontier models showed little overfitting.'
+    },
+    {
+        setup: 'You read an arena leaderboard built from prompts that the public submitted.',
+        question: 'What did a 2026 analysis find about those prompts?',
+        a: 'Evenly spread topics',
+        b: 'Expert-only prompts',
+        c: 'Topic-skewed prompts',
+        e: 'Fixed test prompts',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Prompt Skew'],
+        explanation: 'A 2026 analysis of LMArena data found prompts heavily skewed toward some topics and rankings varying by prompt slice. In 2024, correlations among benchmark items changed model rankings.'
+    },
+    {
+        setup: 'Your benchmark\'s ChatGPT score changes after you relabel items that annotators disagreed on.',
+        question: 'How far did label noise move ChatGPT\'s estimate?',
+        a: 'Not at all',
+        b: 'Under 0.1 percent',
+        c: 'Over 4 percent',
+        e: 'Over 50 percent',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Label Noise'],
+        explanation: 'A 2024 noise audit of commonsense benchmarks found label noise moving ChatGPT\'s performance estimate by more than 4 percent and human systems by almost 10 percent. Consensus-only labels overstated 2025 models where people disagree.'
+    },
+    {
+        setup: 'A medical paper reports that a chatbot scored 90 percent on licensing questions.',
+        question: 'What detail did most such papers leave out?',
+        a: 'The model name',
+        b: 'The question topic',
+        c: 'The randomness handling',
+        e: 'The journal name',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Randomness Reporting'],
+        explanation: 'Of 159 medical LLM studies in leading journals in 2025, all named the model but only 15.1 percent described how they handled randomness. In 2026, only 18.4 percent of papers stated an evaluation date.'
+    },
+    {
+        setup: 'You inspect the assertions in tests from open-source LLM agent projects.',
+        question: 'How deep do those assertions usually go?',
+        a: 'Very deep checks',
+        b: 'Formal proofs',
+        c: 'Shallow checks',
+        e: 'Full end-to-end',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Shallow Assertions'],
+        explanation: 'A 2026 study of 2,572 test methods from 240 modules, plus 10 practitioner interviews, found narrow unit tests with heavy mocking and shallow validation, with little coverage of realistic scenarios.'
+    },
+    {
+        setup: 'You predict a new frontier model\'s full benchmark score from a small subset.',
+        question: 'When did every 2025 method fail?',
+        a: 'On weaker models',
+        b: 'On short benchmarks',
+        c: 'On stronger new models',
+        e: 'On older models',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Prediction Limits'],
+        explanation: 'Across 11 methods and 19 benchmarks in 2025, a random subset plus a regression beat most careful selection methods, and every method failed on a new model stronger than those it had seen.'
+    },
+    {
+        setup: 'Your grading tool asks you to define all criteria before it shows any outputs.',
+        question: 'Why do users still revise those criteria?',
+        a: 'Tools lose them',
+        b: 'Models change criteria',
+        c: 'Outputs suggest criteria',
+        e: 'Rubrics expire',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Output-Dependent Criteria'],
+        explanation: 'EvalGen users in 2024 found some criteria depended on the specific outputs they saw, so grading outputs helped them define the criteria. A 2024 study saw criteria drift across stages for experts, lay users and LLMs.'
+    },
 ];
 exports.default = midQuestions;

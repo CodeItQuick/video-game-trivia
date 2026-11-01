@@ -332,5 +332,203 @@ const seniorQuestions = [
         tags: ['Building Eval Sets', 'Label Audits'],
         explanation: 'With four local LLMs on 4,550 clinical annotations in 2026, the 6.5 percent of annotations with the lowest model agreement held about 80 percent of the errors. Adjudicators in 2026 often sided with GPT-5 Mini and Gemini 2.5 Flash over the original labels.'
     },
+    {
+        setup: 'A benchmark adds irrelevant cues, such as authority claims, to answers and reruns both people and judges.',
+        question: 'Who proved vulnerable to those cues?',
+        a: 'Only weak judges',
+        b: 'Only human raters',
+        c: 'Humans and judges',
+        e: 'Neither group tested',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Irrelevant Cues'],
+        explanation: 'Thousands of evaluations in 2024 found human and LLM judges both vulnerable to authority, beauty, gender and misinformation perturbations, even the strongest judges. A 2024 audit of 12 bias types found them persisting in advanced judges on specific tasks.'
+    },
+    {
+        setup: 'Your grading model underscores answers, so you average twenty identical runs for each answer.',
+        question: 'What did 2026 graders find about that averaging?',
+        a: 'It removed underscoring',
+        b: 'It made scores worse',
+        c: 'It helped only partly',
+        e: 'It changed nothing',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Majority Voting'],
+        explanation: 'With gpt-4.1-nano, gpt-5-nano and gpt-oss-20b in 2026, majority voting over 20 runs improved the grades but did not remove the underscoring. Averaging repeated queries also helped 2025 open models agree with experts on research quality.'
+    },
+    {
+        setup: 'Two judge prompts differ only in wording, and a team reports results from just one of them.',
+        question: 'What risk does a single template carry?',
+        a: 'None, wording is irrelevant',
+        b: 'Only slower judging',
+        c: 'Verdicts tied to wording',
+        e: 'Higher cost only',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Template Choice'],
+        explanation: 'In 2026, equivalent templates changed the majority verdict of GPT-4o-mini and GPT-4.1-mini in 25 percent of tested cases. A 2024 study found template choice significantly changed judge reliability on alignment tasks.'
+    },
+    {
+        setup: 'One clinical note version drops a medication, and another only rephrases a sentence.',
+        question: 'Which change do overlap metrics wrongly penalize?',
+        a: 'The dropped medication',
+        b: 'Neither change',
+        c: 'The rephrased sentence',
+        e: 'Both changes equally',
+        mmr: 300,
+        tags: ['Judge Validation', 'Clinical Notes'],
+        explanation: 'With synthetic clinical cases in 2025, word-overlap metrics caught deletions and factual changes but penalized paraphrases that kept the meaning. Semantic metrics and LLM evaluators tolerated paraphrase while still catching relevant changes.'
+    },
+    {
+        setup: 'Benchmark problems keep getting harder, but the same older judge still grades them.',
+        question: 'What happens even before the benchmark saturates?',
+        a: 'Rankings sharpen clearly',
+        b: 'Judging quality improves',
+        c: 'Errors mask real gaps',
+        e: 'Scores climb evenly',
+        mmr: 300,
+        tags: ['Judge Validation', 'Judge Capability'],
+        explanation: 'Expert review of Omni-MATH in 2026 found the original Omni-Judge wrong in 96.4 percent of its disagreements with GPT-5 mini. Its errors hid real differences between models well before the benchmark saturated.'
+    },
+    {
+        setup: 'GPT-4.1-mini holds steady accuracy as you raise its sampling temperature.',
+        question: 'What happened to its run-to-run agreement?',
+        a: 'It stayed steady',
+        b: 'It rose sharply',
+        c: 'It collapsed',
+        e: 'It doubled',
+        mmr: 300,
+        tags: ['Repeatability', 'Agreement Collapse'],
+        explanation: 'Over 18,000 runs across nine temperatures in 2026, GPT-4.1-mini kept stable accuracy while agreement between runs collapsed. A 2025 medical study also found repeatability unrelated to accuracy.'
+    },
+    {
+        setup: 'An anatomy quiz shows a model picking the same wrong option on all three runs.',
+        question: 'What does a stability-only check miss here?',
+        a: 'Its speed',
+        b: 'Its cost',
+        c: 'Consistent errors',
+        e: 'Its version',
+        mmr: 300,
+        tags: ['Repeatability', 'Consistent Errors'],
+        explanation: 'Eleven LLMs on Turkish anatomy items in 2025 showed consistent and wrong patterns, repeating the same incorrect option across runs. Eight open models in 2026 confirmed that reproducibility cannot be read as accuracy.'
+    },
+    {
+        setup: 'Your monitoring must catch silent model changes behind an API every day at low cost.',
+        question: 'Which signal did a 2025 audit method use?',
+        a: 'Release notes',
+        b: 'Price changes',
+        c: 'Token logprobs',
+        e: 'Response latency',
+        mmr: 300,
+        tags: ['Repeatability', 'API Monitoring'],
+        explanation: 'A 2025 method tested the average log probability of one output token per request and detected changes as small as one fine-tuning step, at about a thousandth of the cost of earlier audits.'
+    },
+    {
+        setup: 'You contaminate translation training data for a 1B and an 8B model in a controlled study.',
+        question: 'How did inflation compare between the two sizes?',
+        a: 'Equal for both',
+        b: 'Larger for 1B',
+        c: 'Larger for 8B',
+        e: 'Absent for both',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Model Scale'],
+        explanation: 'In 2025, contamination with source and target inflated BLEU 2.5 times more for the 8B model than for the 1B model, by up to 30 points. Larger models also gained more on contaminated sets in 2023.'
+    },
+    {
+        setup: 'Contaminated test items sit early in pretraining, followed by 25 billion clean tokens.',
+        question: 'What happens to the inflation before post-training?',
+        a: 'It doubles',
+        b: 'It stays fixed',
+        c: 'It mostly fades',
+        e: 'It turns negative',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Fading Inflation'],
+        explanation: 'In 2026 Qwen2.5 and Gemma3 experiments, the inflation from injected items faded toward zero with continued pretraining. Fine-tuning and RL afterwards brought it back, so audits belong after post-training.'
+    },
+    {
+        setup: 'Your code benchmark never leaked directly, but a model trained on synthetic data from a stronger model.',
+        question: 'How can benchmark data still leak that way?',
+        a: 'It cannot leak',
+        b: 'Only by direct copy',
+        c: 'Through synthetic data',
+        e: 'Only through papers',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Synthetic Leakage'],
+        explanation: 'A 2024 study of code generation test sets found three leakage routes: direct leakage, indirect leakage through synthetic data, and overfitting during model selection. In 2023, contamination also appeared in synthetic data generated by GPT-3.5 and GPT-4.'
+    },
+    {
+        setup: 'A judge leaderboard of 2026 frontier models lists close neighbors by rank.',
+        question: 'What share of adjacent positions were indistinguishable?',
+        a: 'Under 1 percent',
+        b: 'Exactly 100 percent',
+        c: '20 to 75 percent',
+        e: 'About 99 percent',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Adjacent Ranks'],
+        explanation: 'Under a paired bootstrap in 2026, one fifth to three quarters of adjacent judge-leaderboard positions were statistically indistinguishable. On MMLU, 3 of 8 adjacent gaps among nine models were not significant after correction.'
+    },
+    {
+        setup: 'Proprietary models get far more arena battles than open-weight models over time.',
+        question: 'What can extra arena data give a provider?',
+        a: 'No measurable gain',
+        b: 'Lower arena scores',
+        c: 'Large arena-specific gains',
+        e: 'Fewer total battles',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Data Access'],
+        explanation: 'A 2025 audit estimated that two providers each received about a fifth of all arena data, while 83 open-weight models shared under a third. Extra arena data gave up to 112 percent relative gains on the arena distribution.'
+    },
+    {
+        setup: 'A clinical calculation benchmark\'s labels were partly made with LLM help.',
+        question: 'How did the original labels misjudge frontier models?',
+        a: 'Overstated accuracy',
+        b: 'Matched physicians',
+        c: 'Understated accuracy',
+        e: 'Had no effect',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Label Stewardship'],
+        explanation: 'A 2025 audit of MedCalc-Bench found at least 27 percent of test labels likely wrong, and the original labels understated frontier model accuracy by 16 to 23 points. Corrected FOLIO labels raised three 2026 models by 11 to 23 points.'
+    },
+    {
+        setup: 'You cite an academic study\'s conclusions about current AI ability.',
+        question: 'What did a 2026 audit find about evaluated models?',
+        a: 'Always the newest',
+        b: 'Ahead of the frontier',
+        c: 'Behind the frontier',
+        e: 'Unnamed in all',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Frontier Lag'],
+        explanation: 'Across 18,574 evaluated-model records from 2022 to 2026, the median paper tested models already behind the frontier when it ran, and the gap grew each year. Only 18.4 percent of papers stated an evaluation date.'
+    },
+    {
+        setup: 'You generate a reading-comprehension test set with an LLM instead of crowdworkers.',
+        question: 'How hard was it compared with the human version?',
+        a: 'Much harder overall',
+        b: 'Equally hard overall',
+        c: 'Easier for models',
+        e: 'Mostly unanswerable',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Synthetic Difficulty'],
+        explanation: 'LLM-generated versions of CondaQA and DROP in 2025 were usually valid but less challenging for LLMs than the human-authored originals. In 2024, synthetic data tracked simple tasks such as intent classification and not complex ones.'
+    },
+    {
+        setup: 'Smaller and larger LLMs each generate a classification benchmark, and each is tested on its own data.',
+        question: 'Which models favored their own generated data?',
+        a: 'Only larger models',
+        b: 'Neither size',
+        c: 'Smaller models',
+        e: 'All models equally',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Generator Size'],
+        explanation: 'A 2024 study across six datasets found smaller LLMs biased toward data they generated, while larger models were not. Self-generated benchmarks made each model rank itself first in 2025.'
+    },
+    {
+        setup: 'You survey NLG papers from 2020 to 2025 to see which metrics lead their results.',
+        question: 'Which metrics stayed the primary indicators?',
+        a: 'Human ratings',
+        b: 'Validated LLM judges',
+        c: 'BLEU and ROUGE',
+        e: 'Task success rates',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Metric Inertia'],
+        explanation: 'A 2026 analysis of 3,334 NLG papers found BLEU and ROUGE persisting as primary indicators alongside semantic metrics, and fewer than 8 percent of papers that used an LLM judge validated it against people.'
+    },
 ];
 exports.default = seniorQuestions;

@@ -329,6 +329,204 @@ const staffQuestions = [
         tags: ['Building Eval Sets', 'Error Analysis'],
         explanation: 'Charting failure sources across 35 datasets and 83 models in 2026 found error types, such as omitted details and misread questions, that task scores hid. A 2026 code-error taxonomy showed failure severity shifting while pass@k stayed level.'
     },
+    {
+        setup: 'You train a classifier that sees only the rubric text, never the answers being graded.',
+        question: 'How well could it predict the judge\'s scores?',
+        a: 'No better than chance',
+        b: 'Perfectly every time',
+        c: 'Better than chance',
+        e: 'Only for long answers',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Rubric Artifacts'],
+        explanation: 'In 2026, classifiers trained on rubric text alone predicted judge outputs well above chance, and judges often failed to update when the answer was reversed. Another 2026 study found that sharing a rubric structure restored 62 percent of judge agreement.'
+    },
+    {
+        setup: 'You switch your AlpacaEval-style baseline from one reference model to another.',
+        question: 'What can happen to the model ranking?',
+        a: 'Nothing at all',
+        b: 'Only ties shift',
+        c: 'It reorders models',
+        e: 'Scores just scale',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Intransitive Preferences'],
+        explanation: 'LLM judges on AlpacaEval in 2025 showed non-transitive preferences, so a ranking against one baseline changed with the baseline. Round-robin comparisons scored with a Bradley-Terry model gave more reliable rankings.'
+    },
+    {
+        setup: 'Your team plans to debias a judge by fine-tuning it on curated preference pairs.',
+        question: 'What did a 2024 study find that this buys?',
+        a: 'Nothing beyond prompting',
+        b: 'Worse general accuracy',
+        c: 'Robustness to known biases',
+        e: 'Faster judging only',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Debiased Fine-Tuning'],
+        explanation: 'A 2024 study identified six bias types in judge models and built a debiased preference dataset. Judges fine-tuned on it became significantly more robust against those biases and improved in most evaluation scenarios.'
+    },
+    {
+        setup: 'You plan to average the scores of nine judges into one quality verdict.',
+        question: 'How much did nine judges agree in a 2026 study?',
+        a: 'Almost perfectly',
+        b: 'Like trained humans',
+        c: 'Barely above zero',
+        e: 'Better than humans',
+        mmr: 400,
+        tags: ['Judge Validation', 'Judge Fingerprints'],
+        explanation: 'Nine judges in 2026 reached a Krippendorff alpha of 0.042 with each other while each stayed self-consistent. In 2026, 12 judges from four providers spread over 15 to 33 percent of the score range, against about 1 percent between trained humans.'
+    },
+    {
+        setup: 'Your summarization team swaps a criteria-specific metric for an open-weight LLM judge.',
+        question: 'How did open judges fare against such metrics?',
+        a: 'Far better',
+        b: 'Exactly equal',
+        c: 'Often worse',
+        e: 'Always perfect',
+        mmr: 400,
+        tags: ['Judge Validation', 'Open Judges'],
+        explanation: 'A 2025 multilingual summary meta-evaluation found proprietary judges correlating best with human ratings, then criteria-specific metrics, while open-weight judges did poorly. The judge, not the method, decides the gain.'
+    },
+    {
+        setup: 'Your judge nearly matches a small human sample, and you run significance tests on raw judge scores.',
+        question: 'Which fix did a 2026 simulation recommend?',
+        a: 'Use more judges',
+        b: 'Trust raw scores',
+        c: 'Calibrate with human labels',
+        e: 'Lower the threshold',
+        mmr: 400,
+        tags: ['Judge Validation', 'Calibrated Inference'],
+        explanation: 'A 2026 Monte Carlo study found statistics on raw judge scores inflate false positives, with the risk peaking when human-judge agreement looks almost perfect. A small human-labeled calibration set corrects the bias, as a 2025 plug-in correction also showed.'
+    },
+    {
+        setup: 'Your classification eval runs three times, and you build confidence intervals from those runs.',
+        question: 'What coverage did instance-level intervals reach with three runs?',
+        a: 'No coverage',
+        b: 'Half coverage',
+        c: 'Full coverage',
+        e: 'Random coverage',
+        mmr: 400,
+        tags: ['Repeatability', 'Interval Coverage'],
+        explanation: 'On 2025 classification tasks, intervals built from instance-level predictions reached full empirical coverage with three runs, while traditional methods reached at most 63 percent even with eight. Several generations per item also lowered variance in a 2025 hierarchical model.'
+    },
+    {
+        setup: 'Your pairwise judge flips its verdict on some questions across identical trials.',
+        question: 'How often did 2026 judges flip on average?',
+        a: 'Never',
+        b: 'About 1 percent',
+        c: 'About 14 percent',
+        e: 'About 60 percent',
+        mmr: 400,
+        tags: ['Repeatability', 'Pairwise Flips'],
+        explanation: 'GPT-4o-mini and GPT-4.1-mini flipped pairwise preferences on 13.6 percent of identical trials in 2026, with 28 percent of questions above a 20 percent flip rate. Deterministic decoding reduced the flips without ending them.'
+    },
+    {
+        setup: 'You plan to adopt a vendor\'s newer model because its overall score improved.',
+        question: 'What did GPT-4o regress on in a 2025 study?',
+        a: 'Overall correctness',
+        b: 'Syntax only',
+        c: 'Missing import handling',
+        e: 'Nothing at all',
+        mmr: 400,
+        tags: ['Repeatability', 'Regression Areas'],
+        explanation: 'A 2025 regression framework found GPT-4o regressing up to 50 percent on handling missing imports against GPT-3.5-turbo, and GPT-4o-mini up to 80 percent slower than GPT-4o. Targeted tests catch what overall scores hide.'
+    },
+    {
+        setup: 'You mask a wrong option in MMLU items and ask GPT-4 to fill it in.',
+        question: 'What exact match rate did GPT-4 reach in 2023?',
+        a: 'Near zero',
+        b: 'About 5 percent',
+        c: 'About 57 percent',
+        e: 'Exactly 100 percent',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Slot Guessing'],
+        explanation: 'In 2023, ChatGPT guessed the masked wrong option of MMLU items with 52 percent exact match and GPT-4 with 57 percent. Reconstructing content no one could infer points to memorized test data.'
+    },
+    {
+        setup: 'Your team adds benchmark answers, with augmented explanations, during instruction tuning.',
+        question: 'How well do current detectors catch this?',
+        a: 'Reliably',
+        b: 'Perfectly',
+        c: 'Poorly',
+        e: 'Instantly',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Instruction-Tuning Leaks'],
+        explanation: 'Five detection approaches tested against four state-of-the-art LLMs in 2024 had notable difficulty with contamination added during instruction fine-tuning with answer augmentation, and agreed little with each other.'
+    },
+    {
+        setup: 'You perturb the variables in GSM8K problems so that each run sees fresh numbers.',
+        question: 'What does that approach mitigate?',
+        a: 'Label errors',
+        b: 'Judge bias',
+        c: 'Contamination effects',
+        e: 'Prompt length',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Variable Perturbation'],
+        explanation: 'Sampling new variable values for GSM8K, ARC, CommonsenseQA and TruthfulQA in 2024 gave a more accurate assessment and mitigated contamination. In 2025, meaning-preserving rewrites lowered every tested model\'s score.'
+    },
+    {
+        setup: 'You audit an LLM benchmark against the psychometric idea of construct validity.',
+        question: 'Which benchmark parts did a 2025 review flag?',
+        a: 'Only the licenses',
+        b: 'Only the authors',
+        c: 'Tasks, phenomena and metrics',
+        e: 'Only file formats',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Validity Review'],
+        explanation: 'A 2025 systematic review by 29 experts of 445 LLM benchmarks found patterns in the measured phenomena, the tasks and the scoring metrics that undermine the claims made from them. A 2024 review of 23 benchmarks found similar gaps.'
+    },
+    {
+        setup: 'Your arena lacks bot protection, and an attacker can tell which model wrote a reply.',
+        question: 'Roughly how many votes did manipulation need?',
+        a: 'Millions of votes',
+        b: 'Exactly one vote',
+        c: 'About a thousand',
+        e: 'Half of all',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Vote Manipulation'],
+        explanation: 'In a simulated offline Chatbot Arena in 2025, an attacker who identified the model behind a reply with over 95 percent accuracy could shift the leaderboard with about a thousand votes. Hundreds of rigged votes also raised a target model in 2025.'
+    },
+    {
+        setup: 'You compare the robustness of crowd-voted Chatbot Arena and expert-labeled MT-bench rankings.',
+        question: 'Which ranking was more robust to dropped data?',
+        a: 'Chatbot Arena',
+        b: 'Neither one',
+        c: 'Expert MT-bench',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Expert Labels'],
+        explanation: 'In 2025, dropping 0.003 percent of preferences could change Chatbot Arena\'s top model, while rankings from MT-bench\'s expert annotators and curated prompts were notably more robust. Neither crowd nor judge preferences were systematically more fragile.'
+    },
+    {
+        setup: 'Your evaluation table ranks eight models from a small prompt set.',
+        question: 'Which part of the ranking held under a bootstrap?',
+        a: 'Only the top',
+        b: 'The whole table',
+        c: 'Only the bottom',
+        e: 'Only the middle',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Rank Certainty'],
+        explanation: 'Under a joint cluster bootstrap in 2026, only the bottom of an eight-model table held firm, while the top two kept their rank in 68 percent of replicates. Nominal differences among top anatomy models in 2025 did not survive multiplicity control.'
+    },
+    {
+        setup: 'Your evaluator correlates weakly with humans, and stakeholders still want a confident ranking.',
+        question: 'What compensates for the low correlation?',
+        a: 'A smaller set',
+        b: 'One more prompt',
+        c: 'More evaluation items',
+        e: 'Higher temperature',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Correlation Trade-Off'],
+        explanation: 'A 2024 Monte Carlo study showed a trade-off curve between evaluator correlation and eval set size: a modest increase in items makes up for lost correlation, and hundreds of items gave confident rankings.'
+    },
+    {
+        setup: 'A systematic-review study tunes its LLM prompt on the data it later reports accuracy for.',
+        question: 'Which safeguard was missing in 99.8 percent of tasks?',
+        a: 'Model naming',
+        b: 'Ethics approval',
+        c: 'Test-set locking',
+        e: 'Code release',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Leakage Safeguards'],
+        explanation: 'A 2026 review of 229 studies and 440 tasks found that locking the test set before prompt optimization went unreported in 99.8 percent of tasks. Only 13.2 percent of 159 medical studies reported test-data independence in 2025.'
+    },
 ];
 
 export default staffQuestions;

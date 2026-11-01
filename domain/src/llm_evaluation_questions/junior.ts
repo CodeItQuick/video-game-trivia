@@ -335,6 +335,204 @@ const juniorQuestions = [
         tags: ['Building Eval Sets', 'Judge Validation Rates'],
         explanation: 'A 2026 analysis of 3,334 NLG papers from 2020 to 2025 found that fewer than 8 percent of papers using an LLM judge validated it against human judgment. BLEU and ROUGE also stayed the primary indicators.'
     },
+    {
+        setup: 'Your two candidate answers are close in quality, and the judge must pick one.',
+        question: 'When is a judge\'s position bias strongest?',
+        a: 'When answers differ widely',
+        b: 'When prompts are short',
+        c: 'When answers are close',
+        e: 'When judges are large',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Close Calls'],
+        explanation: 'Over 150,000 comparisons by 15 judges in 2024, position bias was systematic and grew as the two candidates got closer in quality. It was first reported for GPT-4 in 2023, and two production judges in 2026 still showed it above 0.10.'
+    },
+    {
+        setup: 'You correct a judge-scored benchmark\'s results for answer length.',
+        question: 'What happened to its agreement with human arena rankings?',
+        a: 'It fell sharply',
+        b: 'It stayed the same',
+        c: 'It rose to 0.98',
+        e: 'It became random',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Length Control'],
+        explanation: 'GPT-4-era judges preferred longer answers at comparable quality. Controlling for length raised AlpacaEval\'s Spearman correlation with Chatbot Arena from 0.94 to 0.98 in 2024.'
+    },
+    {
+        setup: 'One answer uses bold headings and bullet lists, and the other says the same in plain prose.',
+        question: 'Which bias did 2026 judges show most strongly?',
+        a: 'Position bias',
+        b: 'Verbosity bias',
+        c: 'Style bias',
+        e: 'Recency bias',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Formatting'],
+        explanation: 'Across five judges in 2026, style bias ran from 0.10 to 0.76 while position bias stayed at or below 0.04. In 2024, lists, bold text and emojis swayed GPT-4 and reward models, and a little biased data taught a reward model the preference.'
+    },
+    {
+        setup: 'Your judge approves 96 percent of the valid code feedback items it sees.',
+        question: 'How well does it reject the invalid ones?',
+        a: 'Just as well',
+        b: 'Even better',
+        c: 'Under 25 percent',
+        e: 'Exactly half',
+        mmr: 100,
+        tags: ['Judge Validation', 'True Negatives'],
+        explanation: 'On feedback for 366 Python programs in 2025, 14 judges reached a 96 percent true positive rate against a true negative rate under 25 percent. In 2026, ChatGPT-4 and DeepSeek-3 both over-scored incorrect dental answers. Judges are lenient.'
+    },
+    {
+        setup: 'You add more judges from the same few labs to raise confidence in a verdict.',
+        question: 'Why do extra similar judges add little?',
+        a: 'Judges cost too much',
+        b: 'Votes cancel out',
+        c: 'Judges share errors',
+        e: 'Judges disagree randomly',
+        mmr: 100,
+        tags: ['Judge Validation', 'Shared Errors'],
+        explanation: 'In 2026, the errors of ten judges correlated at 0.21 on average, so they carried about as much information as 3.5 independent judges. The dependence was strongest among high-accuracy frontier judges, even across providers.'
+    },
+    {
+        setup: 'Your judge gives exactly the same verdicts on two runs a day apart.',
+        question: 'What would show that those verdicts are correct?',
+        a: 'A third identical run',
+        b: 'A lower temperature',
+        c: 'A ground-truth check',
+        e: 'A longer rubric',
+        mmr: 100,
+        tags: ['Judge Validation', 'Ground Truth Checks'],
+        explanation: 'The most deterministic of six frontier judges in 2026 reached perfect consistency by repeating wrong verdicts and agreed with ground truth 51 percent of the time. Consistency shows only that a judge repeats itself.'
+    },
+    {
+        setup: 'A model solved a coding problem once, and the team counts that problem as solved.',
+        question: 'What does a single-run pass rate overstate?',
+        a: 'Model speed',
+        b: 'Token cost',
+        c: 'Retry-free success',
+        e: 'Code length',
+        mmr: 100,
+        tags: ['Repeatability', 'Retry-Free Success'],
+        explanation: 'Across 16 models with five runs on each of 100 programming problems in 2026, the usual pass rate overstated retry-free coverage by up to 17.8 points and reversed rankings between close models. Single-trial accuracy also masked volatility in 2025.'
+    },
+    {
+        setup: 'You rerun a pinned, temperature-zero judge on a whole benchmark.',
+        question: 'Roughly what share of item verdicts flipped?',
+        a: 'None at all',
+        b: 'About half',
+        c: 'About 5 percent',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Repeatability', 'Verdict Flips'],
+        explanation: 'Four frontier judges pinned to one version at temperature zero flipped about 5 percent of verdicts on average in 2026, and about 40 percent of close-call items. Some 2026 models no longer accept a temperature setting at all.'
+    },
+    {
+        setup: 'You assume popular open models never saw the benchmark you plan to use.',
+        question: 'What did contamination reports find as time passed?',
+        a: 'It shrank to zero',
+        b: 'It stayed flat',
+        c: 'It kept growing',
+        e: 'It vanished entirely',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Growth Over Time'],
+        explanation: 'A 2023 report on over 15 models found 1 to 45 percent contamination across six QA benchmarks, rising quickly over time. High contamination showed up in Mistral, Llama, Yi and top leaderboard models in 2024.'
+    },
+    {
+        setup: 'Your team decontaminates training data by removing exact n-gram matches to the test set.',
+        question: 'Which variants slip past that filter?',
+        a: 'None at all',
+        b: 'Only exact copies',
+        c: 'Paraphrases and translations',
+        e: 'Only short items',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Filter Gaps'],
+        explanation: 'In 2023, rephrased test items evaded n-gram decontamination on MMLU, GSM8K and HumanEval, and a 13B model trained on them matched GPT-4. Translated test sets also evaded overlap detection in 2024.'
+    },
+    {
+        setup: 'You evolve a coding benchmark into new problems and rerun 51 models.',
+        question: 'What happened to their average score?',
+        a: 'It rose slightly',
+        b: 'It held steady',
+        c: 'It fell sharply',
+        e: 'It doubled',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Evolved Benchmarks'],
+        explanation: 'Evolving HumanEval into new problems cut the scores of 51 models by 39.4 percent on average in 2024 and reordered their rankings. It mixes contamination with overfitting to the problem style.'
+    },
+    {
+        setup: 'A teammate picks the top leaderboard model for your support chatbot without testing it.',
+        question: 'How many downstream tasks did benchmarks predict well?',
+        a: 'Nearly all tasks',
+        b: 'Every task',
+        c: 'A narrow few',
+        e: 'None at all',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Predictive Validity'],
+        explanation: 'Across 23 models from six families in 2026, general commonsense benchmark scores predicted downstream performance for only a narrow set of eight downstream tasks. A high rank is not evidence for your task.'
+    },
+    {
+        setup: 'You shuffle the answer contents of MMLU questions and rerun several models.',
+        question: 'What happened to the models\' accuracy?',
+        a: 'It rose for all',
+        b: 'It did not change',
+        c: 'It fell for all',
+        e: 'It turned random',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Answer Order'],
+        explanation: 'Shuffling answer contents lowered MMLU accuracy for every 2024 model tested, though not equally. Small changes such as answer order or selection method moved 2024 open models up to 8 places on a leaderboard.'
+    },
+    {
+        setup: 'Your team wonders whether public arena votes mean anything compared with experts.',
+        question: 'How did 240,000 arena votes match experts?',
+        a: 'Poorly',
+        b: 'Randomly',
+        c: 'Well',
+        e: 'Inversely',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Public Votes'],
+        explanation: 'Chatbot Arena\'s more than 240,000 votes on 2024 models agreed well with expert raters. In 2023, crowd and expert preferences agreed at about the level that humans agree with each other.'
+    },
+    {
+        setup: 'You ask product teams how they decide whether their LLM feature works.',
+        question: 'What do most of them rely on?',
+        a: 'Formal test suites',
+        b: 'Public leaderboards',
+        c: 'Informally reading outputs',
+        e: 'Significance tests',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Informal Review'],
+        explanation: 'Nineteen practitioner interviews in 2026 found teams evaluating LLM products largely by informal reading of outputs, and struggling to turn results into changes. Developers in 2023 also spent large effort reading outputs by hand.'
+    },
+    {
+        setup: 'A review covers 519 published evaluations of LLMs for health care.',
+        question: 'What did most of those evaluations measure?',
+        a: 'Real patient outcomes',
+        b: 'Cost and latency',
+        c: 'Accuracy alone',
+        e: 'User satisfaction',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Narrow Metrics'],
+        explanation: 'A 2024 review of 519 GPT-3.5 and GPT-4-era health care evaluations found 95.4 percent measured accuracy alone and only 5 percent used real patient data. One domain is the boundary.'
+    },
+    {
+        setup: 'You want to cut eval cost by testing each new model on a small subset.',
+        question: 'When did 100-item subsets fail to predict scores?',
+        a: 'On familiar models',
+        b: 'On easy tasks',
+        c: 'Out of distribution',
+        e: 'On short prompts',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Subset Limits'],
+        explanation: 'In 2024, 100 reference instances predicted performance for OpenAI models up to GPT-4 of January 2024 on similar data, but out of distribution no method won and accuracy fell. Small subsets work for models like those used to choose them.'
+    },
+    {
+        setup: 'Your eval has 60 items, and you report a CLT-based error bar.',
+        question: 'How wide is that error bar likely to be?',
+        a: 'Far too wide',
+        b: 'Exactly right',
+        c: 'Too narrow',
+        e: 'Infinitely wide',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Error Bars'],
+        explanation: 'A 2025 position paper with simulations found CLT-based error bars usually too narrow on evals of fewer than a few hundred items. A 2026 Monte Carlo study of evals under 100 items agreed and also warned against bootstrap intervals.'
+    },
 ];
 
 export default juniorQuestions;
