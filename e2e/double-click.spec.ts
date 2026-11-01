@@ -28,8 +28,9 @@ test.describe('a double-click answers one question', () => {
     for (const { branchId, quiz } of oneOfEachStyle) {
         test(`${quiz.id} ignores the second click`, async ({ page }) => {
             let answersSubmitted = 0;
-            page.on('request', request => {
-                if (request.url().includes('/api/answer-question')) answersSubmitted++;
+            await page.route('**/api/answer-question**', route => {
+                answersSubmitted++;
+                return route.continue();
             });
 
             await startBranch(page, branchId);
@@ -65,9 +66,12 @@ test('the answer buttons are disabled while an answer is in flight', async ({ pa
     const { branchId } = oneOfEachStyle[0]!;
     await startBranch(page, branchId);
 
-    // Hold the answer request open so the in-flight window is observable at all.
+    // Hold the answer request open until the assertion has run, so the
+    // in-flight window lasts as long as the test needs it.
+    let releaseAnswer: () => void = () => {};
+    const answerHeld = new Promise<void>(resolve => { releaseAnswer = resolve; });
     await page.route('**/api/answer-question**', async route => {
-        await new Promise(resolve => setTimeout(resolve, 1_500));
+        await answerHeld;
         await route.continue();
     });
 
@@ -76,4 +80,5 @@ test('the answer buttons are disabled while an answer is in flight', async ({ pa
     await option.click({ noWaitAfter: true });
 
     await expect(option).toBeDisabled();
+    releaseAnswer();
 });
