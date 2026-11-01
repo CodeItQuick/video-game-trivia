@@ -466,6 +466,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Can length alone lower the model's accuracy?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-19",
+            "claim": "Input length alone degrades performance by 13.9 to 85 percent even when the model retrieves every relevant fact, and even when the extra tokens are whitespace",
+            "grade": "moderate",
+            "boundary": "One 2025 study across five open and closed models, including GPT-4o, on math, QA and code, all within the claimed window. Reciting the evidence before answering recovered up to 4 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-49",
+            "claim": "Once retrieval puts the right passage in the context, the model will use it correctly",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: performance falls with length even under perfect retrieval, and up to 12.6 percent of samples failed with perfect documents. See `-19` and `-07`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Can people reliably judge what will retrieve better?": [
         {
             "area": "context_retrieval",
@@ -736,6 +779,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Did the extra relevant context confuse Gemini 1.5 Pro?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-118",
+            "claim": "For text-to-SQL, a long-context model did not get lost in extra schema, examples and hints, and the added context raised accuracy",
+            "grade": "moderate",
+            "boundary": "One 2025 study on Gemini 1.5 Pro across several benchmarks, with a latency cost. A task where the extra context is all relevant, unlike `-19`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Is Long Context All You Need? Leveraging LLM's Extended Context for NL2SQL",
+                    "url": "https://consensus.app/papers/details/3929ff1469df585cb7937cab602c077c/?utm_source=claude_desktop",
+                    "authors": "Yeounoh Chung et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Did the restructuring fix their verification?": [
         {
             "area": "vibe_coding",
@@ -784,6 +846,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3d2ace70aa3d507eb2c93d78e4904842/?utm_source=claude_desktop",
                     "authors": "Wachiraphan Charoenwet et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Did their high agreement mean they were right?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-65",
+            "claim": "Neither engineers nor LLMs can tell by reading which version of a document will retrieve better: majority judgments fell at or below chance",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 100 manufacturing cases, five engineers and five 2025-era LLMs, with one chunk a case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Evaluating Data Suitability for RAG Systems in Manufacturing: A Comparison Between Human and LLM Judgments",
+                    "url": "https://consensus.app/papers/details/5e62ec9915d05984a8ed86f86b4c60bd/?utm_source=claude_desktop",
+                    "authors": "T. Keller et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Did those paraphrases improve answer correctness?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-125",
+            "claim": "Duplicate or paraphrased retrieved documents do not improve answers, while documents of diverse genres improved correctness by 17 to 47 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 controlled study on a fictional QA set that the generator cannot answer from memory",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "How retriever redundancy and diversity impact RAG effectiveness",
+                    "url": "https://consensus.app/papers/details/78ebbcef7ef254019a789a4ea62f01b1/?utm_source=claude_desktop",
+                    "authors": "Jonathan J. Ross et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Do LLM-guided chunkers beat simple structure-based splitting there?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-55",
+            "claim": "The best chunking method depends on the retrieval setting: simple structure-based splitting matches or beats LLM-guided chunking for search across a corpus, while an LLM-guided chunker did best for search inside one long document",
+            "grade": "moderate",
+            "boundary": "One 2026 reproduction study of published chunkers over 2024 to 2026 embedding models. Contextualized chunking helped corpus search and hurt in-document search",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Beyond Chunk-Then-Embed: A Comprehensive Taxonomy and Evaluation of Document Chunking Strategies for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/6399cf228dac538c8639c501cd5dd9bc/?utm_source=claude_desktop",
+                    "authors": "Yong Zhou et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -2606,6 +2725,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did long-context models using the whole repository do?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-101",
+            "claim": "Even with the whole repository in context, frontier models struggle on repository-level tasks, and longer contexts did not consistently help",
+            "grade": "strong",
+            "boundary": "Three independent 2025 and 2026 benchmarks. GPT-5 passed 37.57 percent of masked-file reconstructions in the full-context setting, and the best of seven models reached 69.1 percent even with oracle context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "RepoReasoner: Evaluating Repository-Level Code Reasoning Ability of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/087da46c93e85bd5975e017bb4a89638/?utm_source=claude_desktop",
+                    "authors": "Yan-Lin Wang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "ReCUBE: Evaluating Repository-Level Context Utilization in Code Generation",
+                    "url": "https://consensus.app/papers/details/2b50d7dfeb7d5dd493e51b4f1a5617bc/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "CoReQA: Uncovering Potentials of Language Models in Code Repository Question Answering",
+                    "url": "https://consensus.app/papers/details/56da47842e8a5a2ba0a5f001a899d418/?utm_source=claude_desktop",
+                    "authors": "Jialiang Chen et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-100",
+            "claim": "More repository context, up to the whole repository, makes a code model better at repository tasks",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: longer contexts did not consistently help, and long-context models given the entire repository struggled. Serves Code & Repository Context. See `-101`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "RepoReasoner: Evaluating Repository-Level Code Reasoning Ability of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/087da46c93e85bd5975e017bb4a89638/?utm_source=claude_desktop",
+                    "authors": "Yan-Lin Wang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "ReCUBE: Evaluating Repository-Level Context Utilization in Code Generation",
+                    "url": "https://consensus.app/papers/details/2b50d7dfeb7d5dd493e51b4f1a5617bc/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "CoReQA: Uncovering Potentials of Language Models in Code Repository Question Answering",
+                    "url": "https://consensus.app/papers/details/56da47842e8a5a2ba0a5f001a899d418/?utm_source=claude_desktop",
+                    "authors": "Jialiang Chen et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did maintainers mostly respond?": [
         {
             "area": "security",
@@ -3119,6 +3302,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did small dense models compare with BM25?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-29",
+            "claim": "Newer general-purpose embedding models can beat BM25 zero-shot, but in a 2024 Dutch benchmark only the larger dense models did",
+            "grade": "moderate",
+            "boundary": "E5 in 2022 was the first unsupervised model to beat BM25 on BEIR. Smaller multilingual models in 2024 still did not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+                    "url": "https://consensus.app/papers/details/deeba8f4a0e651f48b8283eff2aa44eb/?utm_source=claude_desktop",
+                    "authors": "Liang Wang et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did SQL tasks compare in 20 projects?": [
         {
             "area": "databases",
@@ -3183,6 +3392,25 @@ exports.citationsByStem = {
                     "title": "Retrieval Needs Multivectors: An Exponential Separation",
                     "url": "https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop",
                     "authors": "Mihir Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did such judgments do against real retrieval?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-65",
+            "claim": "Neither engineers nor LLMs can tell by reading which version of a document will retrieve better: majority judgments fell at or below chance",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 100 manufacturing cases, five engineers and five 2025-era LLMs, with one chunk a case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Evaluating Data Suitability for RAG Systems in Manufacturing: A Comparison Between Human and LLM Judgments",
+                    "url": "https://consensus.app/papers/details/5e62ec9915d05984a8ed86f86b4c60bd/?utm_source=claude_desktop",
+                    "authors": "T. Keller et al.",
                     "year": 2026
                 }
             ]
@@ -3255,6 +3483,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop",
                     "authors": "Harjot Kaur et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "How did text-only chunking do on those diagrams?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-58",
+            "claim": "Layout-aware chunking helps table-heavy documents far more than text-heavy ones, and every text-only method did poorly on engineering diagrams",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies: Turkish documents with two LLMs and 9,000 graded answers, and oil and gas enterprise documents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Comparing Chunking and Embedding Strategies for Turkish RAG Systems",
+                    "url": "https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop",
+                    "authors": "Mustafa Sertac Turkel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 77,
+                    "title": "Evaluating Chunking Strategies For Retrieval-Augmented Generation in Oil and Gas Enterprise Documents",
+                    "url": "https://consensus.app/papers/details/13549d64e1ca555bb4f9316a2850cb47/?utm_source=claude_desktop",
+                    "authors": "Samuel Taiwo et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -9418,6 +9672,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much context would byte-exact deduplication remove?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-127",
+            "claim": "Removing exact duplicate chunks cut a quarter of enterprise-style context with no measurable quality loss, but almost nothing on clean academic corpora",
+            "grade": "moderate",
+            "boundary": "One 2026 study across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1: 24.03 percent on enterprise patterns against 0.16 percent on BEIR",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Byte-Exact Deduplication in Retrieval-Augmented Generation: A Three-Regime Empirical Analysis Across Public Benchmarks",
+                    "url": "https://consensus.app/papers/details/f0bb860f5ff65f5d829060b7e8131da1/?utm_source=claude_desktop",
+                    "authors": "Sietse Schelpe",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much cost do they carry?": [
         {
             "area": "code_quality",
@@ -9585,6 +9858,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4424e99f5aff57eda138e47408c5c457/?utm_source=claude_desktop",
                     "authors": "Yu-Xiao Chen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much did the unsupported rate depend on the judge?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-139",
+            "claim": "Unsupported claims in cited answers are more often invented specifics and overstatements than outright contradictions, and claims that depart from the source wording are more likely unsupported",
+            "grade": "moderate",
+            "boundary": "One 2026 audit of Gemini 2.5 Pro over 11,943 claim and video pairs, with 3.7 to 18.7 percent unsupported by judge strictness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Auditing the Reliability of Multimodal Generative Search",
+                    "url": "https://consensus.app/papers/details/56e76d0cf14c53b3a0716121f97da529/?utm_source=claude_desktop",
+                    "authors": "Erfan Samieyan Sahneh et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -13929,6 +14221,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Is specialization likely to pay off, per a 2026 study?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-76",
+            "claim": "Language-specialized embedding models gave no measurable retrieval advantage over the leading general ones",
+            "grade": "moderate",
+            "boundary": "One 2026 Turkish study, five embedding models, paired tests over 9,000 graded answers. See `-30` for where language does matter",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Comparing Chunking and Embedding Strategies for Turkish RAG Systems",
+                    "url": "https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop",
+                    "authors": "Mustafa Sertac Turkel et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Is that a contradiction?": [
         {
             "area": "system_design",
@@ -17727,6 +18038,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What ceiling did a 2024 benchmark report?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-141",
+            "claim": "Automatic attribution checking is hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported",
+            "grade": "moderate",
+            "boundary": "One 2024 benchmark compiled from existing attribution datasets, with over 300 error cases analyzed. See `-69`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "AttributionBench: How Hard is Automatic Attribution Evaluation?",
+                    "url": "https://consensus.app/papers/details/b708c87d54e55d6b86a1c13f6cee5d2b/?utm_source=claude_desktop",
+                    "authors": "Yifei Li et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What challenge did they name?": [
         {
             "area": "security",
@@ -19849,6 +20179,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2024 Dutch benchmark add?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-29",
+            "claim": "Newer general-purpose embedding models can beat BM25 zero-shot, but in a 2024 Dutch benchmark only the larger dense models did",
+            "grade": "moderate",
+            "boundary": "E5 in 2022 was the first unsupervised model to beat BM25 on BEIR. Smaller multilingual models in 2024 still did not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+                    "url": "https://consensus.app/papers/details/deeba8f4a0e651f48b8283eff2aa44eb/?utm_source=claude_desktop",
+                    "authors": "Liang Wang et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 2024 Dutch benchmark find?": [
         {
             "area": "context_retrieval",
@@ -20020,6 +20407,77 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2024 study on 70B models actually show?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-24",
+            "claim": "Neither long context nor retrieval wins in general: the better choice depends on model size, long-context ability, context length, task type and the retrieved chunks",
+            "grade": "strong",
+            "boundary": "2023 to 2025 models. In 2023 a 4K model with retrieval matched a 16K model. In 2024, retrieval with many chunks beat direct long context on the same 70B models at 32K and 128K. In 2025, 11 LLMs showed no single winner",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 40,
+                    "title": "Long Context vs. RAG for LLMs: An Evaluation and Revisits",
+                    "url": "https://consensus.app/papers/details/2e18baa1ab4a59a79ca507f90561b5bb/?utm_source=claude_desktop",
+                    "authors": "Xinze Li et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-47",
+            "claim": "Long-context models make retrieval augmentation unnecessary",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general. See `-24`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did a 2024 study report for this approach?": [
         {
             "area": "context_retrieval",
@@ -20131,6 +20589,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 study add to protect pruned questions?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-128",
+            "claim": "Knowledge the model already holds can be pruned from the corpus with little loss, and that redundant knowledge hurt questions the model could answer alone",
+            "grade": "moderate",
+            "boundary": "One 2025 study that pruned 30 percent of Wikipedia and sped retrieval by 27 percent with under 2 points of loss",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge",
+                    "url": "https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 study find about their chunk preferences?": [
         {
             "area": "context_retrieval",
@@ -20157,6 +20634,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 study find it trades away?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-60",
+            "claim": "Prepending document context to each chunk before embedding kept retrieval coherent better than late chunking, at a higher compute cost",
+            "grade": "moderate",
+            "boundary": "One 2025 comparison of the two techniques with open embedding models on RAG benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Reconstructing Context: Evaluating Advanced Chunking Strategies for Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/879e40ba97ef52e3ab28c5017837e6f1/?utm_source=claude_desktop",
+                    "authors": "Carlo Merola et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 study say drove the gain?": [
         {
             "area": "context_retrieval",
@@ -20171,6 +20667,25 @@ exports.citationsByStem = {
                     "title": "Less LLM, More Documents: Searching for Improved RAG",
                     "url": "https://consensus.app/papers/details/8c061345f9fa57ab9f7f0f579ee0df87/?utm_source=claude_desktop",
                     "authors": "Jing-Jie Ning et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study suggest improving first?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-92",
+            "claim": "For code completion, the order of files in the context and the granularity of what is retrieved change quality, not only the amount",
+            "grade": "moderate",
+            "boundary": "One 2025 study in the ASE Context Collection Challenge on Python: static-analysis chunks beat whole files by 6 percent and no context by 16 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Beyond More Context: How Granularity and Order Drive Code Completion Quality",
+                    "url": "https://consensus.app/papers/details/2769ccda54c75953b5dbc3608236c3f8/?utm_source=claude_desktop",
+                    "authors": "Uswat Yusuf et al.",
                     "year": 2025
                 }
             ]
@@ -20387,6 +20902,94 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 reproduction find for that setting?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-55",
+            "claim": "The best chunking method depends on the retrieval setting: simple structure-based splitting matches or beats LLM-guided chunking for search across a corpus, while an LLM-guided chunker did best for search inside one long document",
+            "grade": "moderate",
+            "boundary": "One 2026 reproduction study of published chunkers over 2024 to 2026 embedding models. Contextualized chunking helped corpus search and hurt in-document search",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Beyond Chunk-Then-Embed: A Comprehensive Taxonomy and Evaluation of Document Chunking Strategies for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/6399cf228dac538c8639c501cd5dd9bc/?utm_source=claude_desktop",
+                    "authors": "Yong Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study call this weakness?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-85",
+            "claim": "With the right document fixed in first place, answers still changed substantially across orderings of the other retrieved documents",
+            "grade": "moderate",
+            "boundary": "One 2026 study, top-5 retrieval on three QA datasets with open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Stable-RAG: Mitigating Retrieval-Permutation-Induced Hallucinations in Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/5681b791bf585acbb16bb43e95081e91/?utm_source=claude_desktop",
+                    "authors": "Qianchi Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study conclude from that?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-32",
+            "claim": "Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models fail a simple dataset built to reach that limit",
+            "grade": "moderate",
+            "boundary": "A 2025 theoretical and empirical result, and a 2026 follow-up that found domain shift and relevance misalignment contribute too. Multi-vector models were markedly stronger",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+                    "url": "https://consensus.app/papers/details/b9fd727132af55edad0641e95641c663/?utm_source=claude_desktop",
+                    "authors": "Orion Weller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "On Strengths and Limitations of Single-Vector Embeddings",
+                    "url": "https://consensus.app/papers/details/cf16bf18ca555c0ba0ca0505417f09e8/?utm_source=claude_desktop",
+                    "authors": "S. Archish et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-95",
+            "claim": "Single-vector embedding failures come only from unrealistic queries, and better training data and larger models remove them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2025 paper names this as the common assumption and shows state-of-the-art models failing simple realistic queries. Serves Search & Ranking. See `-96`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+                    "url": "https://consensus.app/papers/details/b9fd727132af55edad0641e95641c663/?utm_source=claude_desktop",
+                    "authors": "Orion Weller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 116,
+                    "title": "Retrieval Needs Multivectors: An Exponential Separation",
+                    "url": "https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop",
+                    "authors": "Mihir Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find about both returns?": [
         {
             "area": "context_retrieval",
@@ -20481,6 +21084,32 @@ exports.citationsByStem = {
                     "title": "Metadata, Structure, or Strategy? A Decomposition of RAG Context Enrichment",
                     "url": "https://consensus.app/papers/details/cee26e46e9ec55deba825bbd5de37a1e/?utm_source=claude_desktop",
                     "authors": "S. Zerhoudi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find diversification does here?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-126",
+            "claim": "Diversifying the retrieved set helps only when the candidate pool is redundant and the question needs several pieces of evidence, and it harms answers on clean pools",
+            "grade": "moderate",
+            "boundary": "A 2026 study with controlled near-duplicate injection across datasets and encoders, and a 2026 study with 4 to 10 percent F1 gains on reasoning-heavy QA",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Finding the Right Balance: Relevance and Diversity in LLM Retrieval",
+                    "url": "https://consensus.app/papers/details/264bae70d1405d6e992521b28e69e873/?utm_source=claude_desktop",
+                    "authors": "Guillaume Brouillette et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 144,
+                    "title": "DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/96e226e9adff5e45b652d7780e05b8b1/?utm_source=claude_desktop",
+                    "authors": "S. Khan et al.",
                     "year": 2026
                 }
             ]
@@ -21061,6 +21690,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop",
                     "authors": "Shrenik Jadhav et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a faithfulness benchmark find models often do?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-70",
+            "claim": "Models often fail to stay faithful to retrieved context that is unanswerable, inconsistent or counterfactual, and larger models were not more faithful",
+            "grade": "moderate",
+            "boundary": "FaithEval, 4.9K problems over open and proprietary models of 2024. Agrees with `-11`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "FaithEval: Can Your Language Model Stay Faithful to Context, Even If \"The Moon is Made of Marshmallows\"",
+                    "url": "https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop",
+                    "authors": "Yifei Ming et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -21653,6 +22301,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/826f9fc4a5ee5267bd1b6325e741cc7d/?utm_source=claude_desktop",
                     "authors": "Siddharth Jha et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a study across ten biomedical datasets find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-66",
+            "claim": "For open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points over no retrieval, and the choice of model mattered far more than the retriever or the corpus",
+            "grade": "moderate",
+            "boundary": "One 2026 study, five open models, ten datasets, four retrievers and four corpora. The boundary on `-01` for capable open models in a domain they already know",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG",
+                    "url": "https://consensus.app/papers/details/ead6ed9116c25f2cb039adf0e15f05c5/?utm_source=claude_desktop",
+                    "authors": "E. Nourbakhsh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-108",
+            "claim": "Adding retrieval reliably improves a capable model's answers in a specialist domain",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents. Serves Grounding in Sources. See `-66` and `-07`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG",
+                    "url": "https://consensus.app/papers/details/ead6ed9116c25f2cb039adf0e15f05c5/?utm_source=claude_desktop",
+                    "authors": "E. Nourbakhsh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -22489,6 +23187,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3468d12429bb5289aa91c09bd2210d6c/?utm_source=claude_desktop",
                     "authors": "Francesc Mateo Tudela et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did adding search do to hedging words?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-142",
+            "claim": "Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 11,000 real queries over five systems including Search GPT, Perplexity and Google AI Overviews",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Answer Bubbles: Information Exposure in AI-Mediated Search",
+                    "url": "https://consensus.app/papers/details/d9e4140b2ce95257be87142babf6134b/?utm_source=claude_desktop",
+                    "authors": "Michelle Huang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -23480,6 +24197,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9bdab9d4f9775172a0f0817896d4171b/?utm_source=claude_desktop",
                     "authors": "W. Mbaka",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did comparisons at equal token budgets find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-26",
+            "claim": "A simple retrieve-then-read pipeline that keeps passages in document order matches or beats more elaborate multi-stage pipelines",
+            "grade": "moderate",
+            "boundary": "2024 and 2025 comparisons under matched token budgets, on long-context QA benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/13111c6ed7f55ec287bfb1558ef3378f/?utm_source=claude_desktop",
+                    "authors": "Alex Laitenberger et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "In Defense of RAG in the Era of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
+                    "authors": "Tan Yu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -24787,6 +25530,51 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did it find about compute for that splitter?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-59",
+            "claim": "Across 90 chunker and embedding-model pairs, sentence-based splitting with overlap beat other heuristics, and smaller embedding models held steadier across domains than larger ones",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark, seven open-source embedding models, seven arXiv domains and 2,520 runs. Retrieval metrics only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "The Impact of Chunking Strategies on Domain-Specific Information Retrieval in RAG Systems",
+                    "url": "https://consensus.app/papers/details/c35a6a94d0fd55c4add19e031122c518/?utm_source=claude_desktop",
+                    "authors": "Maximilian Stäbler et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did it find about robustness across tasks?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-12",
+            "claim": "Every model tested loses accuracy as the share of noisy retrieved documents rises, but 2025-era frontier models lose little",
+            "grade": "moderate",
+            "boundary": "Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark. A second study across 11 LLMs found generally high robustness that varied by task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Benchmarking retrieval augmented generation LLMs for Arabic noise robustness",
+                    "url": "https://consensus.app/papers/details/ef8d555dbb4557d99b6367a126b7bd04/?utm_source=claude_desktop",
+                    "authors": "Saleh Almohaimeed et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did it find about smaller embedding models?": [
         {
             "area": "context_retrieval",
@@ -24859,6 +25647,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
                     "authors": "J. King et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did it find on HotpotQA?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-114",
+            "claim": "Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost",
+            "grade": "moderate",
+            "boundary": "A 2024 study on Gemini-1.5 and GPT-4 where the model's own judgment did the routing, and a 2026 cost model on HotpotQA that found distinct regimes and about 25 percent fewer tokens at comparable quality",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+                    "url": "https://consensus.app/papers/details/b8d545669596590b87b82b2e910f53f1/?utm_source=claude_desktop",
+                    "authors": "Zhuowan Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 127,
+                    "title": "The Efficiency Frontier: A Unified Framework for Cost–Performance Optimization in LLM Context Management",
+                    "url": "https://consensus.app/papers/details/4a91e94ffef359278013e57f07cfe7bd/?utm_source=claude_desktop",
+                    "authors": "Bin-Qi Shen et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -26783,6 +27597,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did pruning those facts do to retrieval speed?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-128",
+            "claim": "Knowledge the model already holds can be pruned from the corpus with little loss, and that redundant knowledge hurt questions the model could answer alone",
+            "grade": "moderate",
+            "boundary": "One 2025 study that pruned 30 percent of Wikipedia and sped retrieval by 27 percent with under 2 points of loss",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge",
+                    "url": "https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did ranking by q-error actually measure?": [
         {
             "area": "databases",
@@ -27117,6 +27950,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bcc84f9ed6f552f19f5532365a43b583/?utm_source=claude_desktop",
                     "authors": "Ariel Afonso et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did retrieval add at the larger window?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-25",
+            "claim": "Retrieval improves a model's results regardless of its context window size",
+            "grade": "moderate",
+            "boundary": "Llama2-70B at 4K and 32K in 2023, and Llama3-70B-based models at 32K and 128K in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-47",
+            "claim": "Long-context models make retrieval augmentation unnecessary",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general. See `-24`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -28295,6 +29185,39 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did that and later benchmarks find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-38",
+            "claim": "Adding retrieved cross-file context from the repository substantially improves code completion over the current file alone",
+            "grade": "strong",
+            "boundary": "2022 and 2023 code models including CodeGen and StarCoder: over 10 percent on one benchmark and 33.94 percent relative exact match on another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+                    "url": "https://consensus.app/papers/details/4043607562065bdc83fa0978a6babdc8/?utm_source=claude_desktop",
+                    "authors": "Yangruibo Ding et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 66,
+                    "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+                    "url": "https://consensus.app/papers/details/fe7b2822212859a6b924245adaec14b3/?utm_source=claude_desktop",
+                    "authors": "Fengji Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 67,
+                    "title": "CoCoMIC: Code Completion by Jointly Modeling In-file and Cross-file Context",
+                    "url": "https://consensus.app/papers/details/604d9ba9ce0a58169cd0864590b9e8bc/?utm_source=claude_desktop",
+                    "authors": "Yangruibo Ding et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "What did that change deliver?": [
@@ -33101,6 +34024,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the stronger simple baselines show?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-26",
+            "claim": "A simple retrieve-then-read pipeline that keeps passages in document order matches or beats more elaborate multi-stage pipelines",
+            "grade": "moderate",
+            "boundary": "2024 and 2025 comparisons under matched token budgets, on long-context QA benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/13111c6ed7f55ec287bfb1558ef3378f/?utm_source=claude_desktop",
+                    "authors": "Alex Laitenberger et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "In Defense of RAG in the Era of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
+                    "authors": "Tan Yu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did the studied project lose?": [
         {
             "area": "devops",
@@ -34940,6 +35889,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did two 2025 benchmarks find about that bet?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-20",
+            "claim": "Reasoning models and chain-of-thought prompting do not rescue long-context retrieval, and reasoning models were more easily distracted",
+            "grade": "moderate",
+            "boundary": "Two 2025 benchmarks covering 2024 and 2025 reasoning models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 6,
+                    "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+                    "url": "https://consensus.app/papers/details/7131de6b4c4c5b90b1d8133a4b9eda1d/?utm_source=claude_desktop",
+                    "authors": "Yun-Fan Gao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did two 2026 evaluations find?": [
         {
             "area": "ai_security",
@@ -35321,6 +36296,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a8b97a619c3757c4a5d17c94af676bfb/?utm_source=claude_desktop",
                     "authors": "Theodoros Amanatidis et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What do 2023 studies suggest training it on?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-103",
+            "claim": "A small code model trained to use repository context can outperform a far larger model that lacks it",
+            "grade": "moderate",
+            "boundary": "A 2023 study where a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion, and a 2023 study where a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "RepoFusion: Training Code Models to Understand Your Repository",
+                    "url": "https://consensus.app/papers/details/5a89ddf1ddaa5b7bb25d3663a9f824d9/?utm_source=claude_desktop",
+                    "authors": "Disha Shrivastava et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 102,
+                    "title": "Monitor-Guided Decoding of Code LMs with Static Analysis of Repository Context",
+                    "url": "https://consensus.app/papers/details/8e8dd9ea085d5aeda36210cfa9e3868d/?utm_source=claude_desktop",
+                    "authors": "Lakshya A Agrawal et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -37356,6 +38357,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
                     "authors": "Shuyin Ouyang et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do studies of retrieval robustness recommend instead?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-07",
+            "claim": "Whether retrieval helps is task-dependent: up to 12.6 percent of samples failed with retrieval even when the documents were perfect, and robustness to retrieval varied substantially across tasks",
+            "grade": "moderate",
+            "boundary": "Three LLMs across QA and code generation, and 11 LLMs of 2024 and 2025 across five datasets. Both studies conclude that retrieval is a case-by-case decision",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-108",
+            "claim": "Adding retrieval reliably improves a capable model's answers in a specialist domain",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents. Serves Grounding in Sources. See `-66` and `-07`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG",
+                    "url": "https://consensus.app/papers/details/ead6ed9116c25f2cb039adf0e15f05c5/?utm_source=claude_desktop",
+                    "authors": "E. Nourbakhsh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -51952,6 +53010,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does this experiment rule out as the cause?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-19",
+            "claim": "Input length alone degrades performance by 13.9 to 85 percent even when the model retrieves every relevant fact, and even when the extra tokens are whitespace",
+            "grade": "moderate",
+            "boundary": "One 2025 study across five open and closed models, including GPT-4o, on math, QA and code, all within the claimed window. Reciting the evidence before answering recovered up to 4 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does this one report that most omit?": [
         {
             "area": "devops",
@@ -52532,6 +53609,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0fd92eb8e6bb57ec92abf710ea55a7d1/?utm_source=claude_desktop",
                     "authors": "Andrew T. Rozema et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What else did 2026 studies show it changes?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-62",
+            "claim": "Smaller chunks enlarge the index and raise retrieval latency, while larger chunks cut it",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies with fixed and content-aware chunkers. Retrieval latency only, not generation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "A Systematic Investigation of Document Chunking Strategies and Embedding Sensitivity",
+                    "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
+                    "authors": "M. A. Shaukat et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
+                    "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
+                    "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -53639,6 +54742,70 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What explains the slowdown, per 2026 studies?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-62",
+            "claim": "Smaller chunks enlarge the index and raise retrieval latency, while larger chunks cut it",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies with fixed and content-aware chunkers. Retrieval latency only, not generation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "A Systematic Investigation of Document Chunking Strategies and Embedding Sensitivity",
+                    "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
+                    "authors": "M. A. Shaukat et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
+                    "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
+                    "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What explains this in a 2026 study of API evolution?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-123",
+            "claim": "When retrieved documentation describes an API change, models often keep the outdated usage they learned in training",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 270 real API updates across eight Python libraries and 11 models: 42.55 percent of code ran without full documentation and 66.36 percent with structured documentation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "When LLMs Lag Behind: Knowledge Conflicts from Evolving APIs in Code Generation",
+                    "url": "https://consensus.app/papers/details/d63862dbf7d35ae1826c3bfa61a37a01/?utm_source=claude_desktop",
+                    "authors": "Ahmed Nusayer Ashik et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What extra risks did one study attach to that step?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-74",
+            "claim": "Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, and it added latency and failure points",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 12 quantized local generators on a reduced KILT-NQ set with one rewrite prompt",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Resource-Constrained Evaluation of Quantized Local LLMs for Retrieval-Augmented Generation on a Reduced-Corpus Setting",
+                    "url": "https://consensus.app/papers/details/ec674c163e805d3c83e945bac14dcdee/?utm_source=claude_desktop",
+                    "authors": "Márcio L. Lima de Oliveira et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What extraction success did the multi-turn attack reach?": [
         {
             "area": "ai_security",
@@ -54076,6 +55243,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What gain over the dense model did one study measure?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-30",
+            "claim": "Combining keyword and dense retrieval outperforms either alone, most clearly out of domain and outside English",
+            "grade": "strong",
+            "boundary": "2021 to 2023 retrievers and commercial embedding APIs. One study found 20.4 percent relative gain over the dense model and 9.54 percent over the keyword model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Mr. TyDi: A Multi-lingual Benchmark for Dense Retrieval",
+                    "url": "https://consensus.app/papers/details/6b980204ec745981af9c75f4d2056630/?utm_source=claude_desktop",
+                    "authors": "Xinyu Crystina Zhang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 51,
+                    "title": "Evaluating Embedding APIs for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/3b6c42b713605759b78c7aa097529529/?utm_source=claude_desktop",
+                    "authors": "Ehsan Kamalloo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What gap did a benchmark with gold context reveal?": [
         {
             "area": "context_retrieval",
@@ -54422,6 +55622,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
                     "authors": "Shengming Zhao et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happened to accuracy in most enrichment conditions?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-135",
+            "claim": "Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse",
+            "grade": "moderate",
+            "boundary": "One 2026 study, six benchmarks, four models from three families and over 24,000 responses. Metadata the model could act on helped a smaller model beat a frontier one by 19 F1 points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Metadata, Structure, or Strategy? A Decomposition of RAG Context Enrichment",
+                    "url": "https://consensus.app/papers/details/cee26e46e9ec55deba825bbd5de37a1e/?utm_source=claude_desktop",
+                    "authors": "S. Zerhoudi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -58999,6 +60218,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
                     "authors": "Ding et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "What is a low-cost fix that studies tested?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-140",
+            "claim": "Checking each generated citation against the retrieved documents after generation catches many bad citations at low cost",
+            "grade": "moderate",
+            "boundary": "A 2025 production study with 15.46 percent relative accuracy gain, enough to swap in a model about 12 times cheaper, and a 2026 biomedical system whose claim verification cut hallucinated citations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "CiteFix: Enhancing RAG Accuracy Through Post-Processing Citation Correction",
+                    "url": "https://consensus.app/papers/details/9aa27a8c202a5d61be66c5abea12295b/?utm_source=claude_desktop",
+                    "authors": "Harsh Maheshwari et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 165,
+                    "title": "VerifAI: A Verifiable Open-Source Search Engine for Biomedical Question Answering",
+                    "url": "https://consensus.app/papers/details/235b9d57c4c758c3a2aea52e495305ca/?utm_source=claude_desktop",
+                    "authors": "Miloš Košprdić et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -65062,6 +66307,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What kind of gain did such methods report?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-89",
+            "claim": "Context that follows code structure, such as types, call chains and dependencies, beats similarity-only retrieval for repository-level code generation",
+            "grade": "strong",
+            "boundary": "Four independent 2024 to 2026 studies on Java, Rust and Python benchmarks with code and general models up to DeepSeek-V3. Each study proposes its own method, so the gain varies from 14 to 60 percent relative",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "CatCoder: Repository-Level Code Generation with Relevant Code and Type Context",
+                    "url": "https://consensus.app/papers/details/758e88978c4b528cb2d14890620370b8/?utm_source=claude_desktop",
+                    "authors": "Zhi-Yuan Pan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 99,
+                    "title": "RepoScope: Leveraging Call Chain-Aware Multi-View Context for Repository-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/a02ffad3948f5d3889a7bc490a4a6aef/?utm_source=claude_desktop",
+                    "authors": "Yang Liu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 100,
+                    "title": "Effective and Efficient Context Retrieval via Partial Dependency Graph for Repository-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/1548045089995c4099a3309986ced73a/?utm_source=claude_desktop",
+                    "authors": "Zhong-Xin Liu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "GRACE: Graph-Guided Repository-Aware Code Completion through Hierarchical Code Fusion",
+                    "url": "https://consensus.app/papers/details/2536258e8ff3526f848366b292cf5050/?utm_source=claude_desktop",
+                    "authors": "Xing-Liang Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What kind of guidance was it?": [
         {
             "area": "code_quality",
@@ -65288,6 +66573,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f02b16619a32570b858a351e75199cff/?utm_source=claude_desktop",
                     "authors": "A. Yamashita et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What kinds of errors did 2026 studies still find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-122",
+            "claim": "Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies on three or more mainstream LLMs with oracle documentation retrieval",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "To See is Not to Master: Teaching LLMs to Use Private Libraries for Code Generation",
+                    "url": "https://consensus.app/papers/details/45209691c58856ee9133e0fe4e2baf1c/?utm_source=claude_desktop",
+                    "authors": "Yi-Tong Zhang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 139,
+                    "title": "Learning from Execution: Self-Evolving Memory for Private-Library Code Generation",
+                    "url": "https://consensus.app/papers/details/d9692457f2345b5ca216b520b44ee6b5/?utm_source=claude_desktop",
+                    "authors": "Mo Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -65598,6 +66909,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What limits how far that result generalizes?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-71",
+            "claim": "With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. A narrow task with a curated source, as in `-05`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness",
+                    "url": "https://consensus.app/papers/details/48c20515a8b95107a2b5d1cd124bf963/?utm_source=claude_desktop",
+                    "authors": "Yu-He Ke et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What limits that evidence?": [
         {
             "area": "system_design",
@@ -65875,6 +67205,25 @@ exports.citationsByStem = {
                     "title": "VerifAI: A Verifiable Open-Source Search Engine for Biomedical Question Answering",
                     "url": "https://consensus.app/papers/details/235b9d57c4c758c3a2aea52e495305ca/?utm_source=claude_desktop",
                     "authors": "Miloš Košprdić et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What made the difference, per a 2026 study?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-135",
+            "claim": "Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse",
+            "grade": "moderate",
+            "boundary": "One 2026 study, six benchmarks, four models from three families and over 24,000 responses. Metadata the model could act on helped a smaller model beat a frontier one by 19 F1 points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Metadata, Structure, or Strategy? A Decomposition of RAG Context Enrichment",
+                    "url": "https://consensus.app/papers/details/cee26e46e9ec55deba825bbd5de37a1e/?utm_source=claude_desktop",
+                    "authors": "S. Zerhoudi et al.",
                     "year": 2026
                 }
             ]
@@ -68960,6 +70309,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What price did those studies note?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-43",
+            "claim": "Positional bias can be reduced at inference time: calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points",
+            "grade": "moderate",
+            "boundary": "2024 studies on open models and on GPT-4 and Claude 3 Opus era models. Both cost extra computation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+                    "url": "https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=claude_desktop",
+                    "authors": "Cheng-Yu Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating Language Model Context Windows: A \"Working Memory\" Test and Inference-time Correction",
+                    "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
+                    "authors": "A. Dsouza et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What problem did a study of 829 problems raise for such baselines?": [
         {
             "area": "llm_fundamentals",
@@ -70017,6 +71392,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2e4fd14297045bdb897c1c02a959b016/?utm_source=claude_desktop",
                     "authors": "Kazuki Egashira et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What risk did a 2025 study find with this context?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-88",
+            "claim": "For repository-level code generation, in-file context and API information help, while retrieved similar code often adds noise and cut results by up to 15 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 study on two benchmarks with 2024 code LLMs. Agrees with `-39`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "What to Retrieve for Effective Retrieval-Augmented Code Generation? An Empirical Study and Beyond",
+                    "url": "https://consensus.app/papers/details/5818a9bd83ed5fe085fd1959fbf24a10/?utm_source=claude_desktop",
+                    "authors": "Wenchao Gu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-112",
+            "claim": "The most similar code in the repository is the best context for generating new code",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval. Serves Code & Repository Context. See `-88` and `-89`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "What to Retrieve for Effective Retrieval-Augmented Code Generation? An Empirical Study and Beyond",
+                    "url": "https://consensus.app/papers/details/5818a9bd83ed5fe085fd1959fbf24a10/?utm_source=claude_desktop",
+                    "authors": "Wenchao Gu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 98,
+                    "title": "CatCoder: Repository-Level Code Generation with Relevant Code and Type Context",
+                    "url": "https://consensus.app/papers/details/758e88978c4b528cb2d14890620370b8/?utm_source=claude_desktop",
+                    "authors": "Zhi-Yuan Pan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 99,
+                    "title": "RepoScope: Leveraging Call Chain-Aware Multi-View Context for Repository-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/a02ffad3948f5d3889a7bc490a4a6aef/?utm_source=claude_desktop",
+                    "authors": "Yang Liu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -77985,6 +79410,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "When will accuracy hold up after summarizing?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-79",
+            "claim": "When retrieved text is summarized, filtered or reworded, accuracy depends on whether the answer-bearing content survives, not on the wording, structure or length",
+            "grade": "moderate",
+            "boundary": "A 2026 comparison of fourteen representations across four generators, and a 2025 study that found some compressors drop key details",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "On the impact of retrieved content representations in RAG Pipelines",
+                    "url": "https://consensus.app/papers/details/ac6e78993a1d506f9ce7cbb577a820f7/?utm_source=claude_desktop",
+                    "authors": "Jonathan J. Ross et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 113,
+                    "title": "Understanding and Improving Information Preservation in Prompt Compression for LLMs",
+                    "url": "https://consensus.app/papers/details/7f441b4817605a38b2a11b72c97235e9/?utm_source=claude_desktop",
+                    "authors": "Weronika Lajewska et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where are reviewers likelier to accept the wrong revision?": [
         {
             "area": "ai_code_review",
@@ -78134,6 +79585,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where did a 2025 expert evaluation find the key failures?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-08",
+            "claim": "Most failures of a retrieval-augmented system start at the retrieval stage, not at generation",
+            "grade": "moderate",
+            "boundary": "A legal benchmark attributed 74.25 percent of outcomes to retrieval misses against 2.58 percent to answer realization. A 2026 pipeline study found the retriever choice dominant, and the 2025 expert evaluation of GPT-4o found retrieval and evidence selection the key failure points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Retrieval Error or Generation Error? Hierarchical Failure Attribution and Evidence-Constrained Correction for Legal LLM-RAG",
+                    "url": "https://consensus.app/papers/details/1cb1562260975fada09e5d4fb7be59f9/?utm_source=claude_desktop",
+                    "authors": "Adeline Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 18,
+                    "title": "An Empirical Evaluation of Retrieval, Reranking, and Similarity for a Q&A-Based Retrieval Augmented Generation System",
+                    "url": "https://consensus.app/papers/details/7a0393178d7e5451ae02d0e57b8d12f6/?utm_source=claude_desktop",
+                    "authors": "Harun Elkiran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 13,
+                    "title": "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights",
+                    "url": "https://consensus.app/papers/details/827e8b3e9304511593e918d03bcff310/?utm_source=claude_desktop",
+                    "authors": "Hyunjae Kim et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where did a legal benchmark attribute most outcomes?": [
         {
             "area": "context_retrieval",
@@ -78224,6 +79708,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where did developers value dual context most?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-91",
+            "claim": "In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens",
+            "grade": "moderate",
+            "boundary": "One 2026 industrial report at Ant Group with a one-week A/B test of 80,000 requests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "RepoFuse: A Dual-Context Approach to Repository-Level Code Completion at Industrial Scale",
+                    "url": "https://consensus.app/papers/details/946d855305835133a2f079b05a13ca2b/?utm_source=claude_desktop",
+                    "authors": "Ming Liang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did each measure peak in one 2026 study?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-136",
+            "claim": "In an industrial question-answering setup, answer quality fell sharply once retrieved context passed about 2,500 tokens",
+            "grade": "moderate",
+            "boundary": "One 2026 study with SPLADE retrieval and a Mistral-8B generator on Natural Questions. The cliff depends on the model and the goal",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 154,
+                    "title": "A Systematic Analysis of Chunking Strategies for Reliable Question Answering",
+                    "url": "https://consensus.app/papers/details/194bc619d6a05d379725abbf560f4abc/?utm_source=claude_desktop",
+                    "authors": "Sofia M. Bennani et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where did fixing inefficiencies recover the most?": [
         {
             "area": "databases",
@@ -78298,6 +79820,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop",
                     "authors": "Ruiyin Li et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where did layout-aware chunking help far more?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-58",
+            "claim": "Layout-aware chunking helps table-heavy documents far more than text-heavy ones, and every text-only method did poorly on engineering diagrams",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies: Turkish documents with two LLMs and 9,000 graded answers, and oil and gas enterprise documents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Comparing Chunking and Embedding Strategies for Turkish RAG Systems",
+                    "url": "https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop",
+                    "authors": "Mustafa Sertac Turkel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 77,
+                    "title": "Evaluating Chunking Strategies For Retrieval-Augmented Generation in Oil and Gas Enterprise Documents",
+                    "url": "https://consensus.app/papers/details/13549d64e1ca555bb4f9316a2850cb47/?utm_source=claude_desktop",
+                    "authors": "Samuel Taiwo et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -80991,6 +82539,68 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which 2025 finding questions that rule?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-118",
+            "claim": "For text-to-SQL, a long-context model did not get lost in extra schema, examples and hints, and the added context raised accuracy",
+            "grade": "moderate",
+            "boundary": "One 2025 study on Gemini 1.5 Pro across several benchmarks, with a latency cost. A task where the extra context is all relevant, unlike `-19`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Is Long Context All You Need? Leveraging LLM's Extended Context for NL2SQL",
+                    "url": "https://consensus.app/papers/details/3929ff1469df585cb7937cab602c077c/?utm_source=claude_desktop",
+                    "authors": "Yeounoh Chung et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-50",
+            "claim": "A near-perfect needle-in-a-haystack score shows that a model handles long context",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by two benchmarks built to test exactly this. See `-18`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which 2026 reproduction finding applies to your test?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-86",
+            "claim": "The number of topics a test samples decides whether an ordering effect shows: small topic sets can mask or exaggerate lost in the middle",
+            "grade": "moderate",
+            "boundary": "One 2026 reproducibility study on contemporary LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG",
+                    "url": "https://consensus.app/papers/details/cffe324c0bf75a1086ca3b2165af87a0/?utm_source=claude_desktop",
+                    "authors": "Jorge Gabín et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which activities did they count as security-relevant?": [
         {
             "area": "security",
@@ -81342,6 +82952,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c655864556c357608c7aa884ead49a60/?utm_source=claude_desktop",
                     "authors": "J. Faustino et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which approach did a 2024 study usually favor?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-81",
+            "claim": "Extractive compression, which keeps whole relevant sentences, often beats abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss",
+            "grade": "moderate",
+            "boundary": "One 2024 standardized comparison on long-context tasks with open models. Gains on summarization tasks were marginal",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "Characterizing Prompt Compression Methods for Long Context Inference",
+                    "url": "https://consensus.app/papers/details/826f9fc4a5ee5267bd1b6325e741cc7d/?utm_source=claude_desktop",
+                    "authors": "Siddharth Jha et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -81700,6 +83329,77 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which baseline do zero-shot benchmarks support?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-27",
+            "claim": "BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another",
+            "grade": "strong",
+            "boundary": "2021 and 2022 retrievers on 18 English datasets, replicated in 11 languages and in Dutch in 2024. See `-29` for newer embedding models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Mr. TyDi: A Multi-lingual Benchmark for Dense Retrieval",
+                    "url": "https://consensus.app/papers/details/6b980204ec745981af9c75f4d2056630/?utm_source=claude_desktop",
+                    "authors": "Xinyu Crystina Zhang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which beat which?": [
         {
             "area": "agile",
@@ -81834,6 +83534,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c655864556c357608c7aa884ead49a60/?utm_source=claude_desktop",
                     "authors": "J. Faustino et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which boundary limits that 2020 result?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-28",
+            "claim": "Trained on in-domain questions, a dense retriever beat BM25 by 9 to 19 points in top-20 passage accuracy",
+            "grade": "moderate",
+            "boundary": "2020 BERT-based dual encoder on open-domain QA. The gain is in-domain, which is the boundary `-27` sets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+                    "url": "https://consensus.app/papers/details/b4c663fbcb6c5e69b21f4f2d6911f49d/?utm_source=claude_desktop",
+                    "authors": "Vladimir Karpukhin et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -82550,6 +84269,25 @@ exports.citationsByStem = {
                     "title": "When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG",
                     "url": "https://consensus.app/papers/details/ead6ed9116c25f2cb039adf0e15f05c5/?utm_source=claude_desktop",
                     "authors": "E. Nourbakhsh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which choice made the least difference?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-76",
+            "claim": "Language-specialized embedding models gave no measurable retrieval advantage over the leading general ones",
+            "grade": "moderate",
+            "boundary": "One 2026 Turkish study, five embedding models, paired tests over 9,000 graded answers. See `-30` for where language does matter",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Comparing Chunking and Embedding Strategies for Turkish RAG Systems",
+                    "url": "https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop",
+                    "authors": "Mustafa Sertac Turkel et al.",
                     "year": 2026
                 }
             ]
@@ -83302,6 +85040,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which cost did a 2025 comparison weigh against coherence?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-60",
+            "claim": "Prepending document context to each chunk before embedding kept retrieval coherent better than late chunking, at a higher compute cost",
+            "grade": "moderate",
+            "boundary": "One 2025 comparison of the two techniques with open embedding models on RAG benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Reconstructing Context: Evaluating Advanced Chunking Strategies for Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/879e40ba97ef52e3ab28c5017837e6f1/?utm_source=claude_desktop",
+                    "authors": "Carlo Merola et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which cost did the MVCC evaluation name?": [
         {
             "area": "databases",
@@ -83598,6 +85355,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6399cf228dac538c8639c501cd5dd9bc/?utm_source=claude_desktop",
                     "authors": "Yong Zhou et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which did a 90-configuration benchmark support?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-59",
+            "claim": "Across 90 chunker and embedding-model pairs, sentence-based splitting with overlap beat other heuristics, and smaller embedding models held steadier across domains than larger ones",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark, seven open-source embedding models, seven arXiv domains and 2,520 runs. Retrieval metrics only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "The Impact of Chunking Strategies on Domain-Specific Information Retrieval in RAG Systems",
+                    "url": "https://consensus.app/papers/details/c35a6a94d0fd55c4add19e031122c518/?utm_source=claude_desktop",
+                    "authors": "Maximilian Stäbler et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -84371,6 +86147,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which family of models handled such queries better?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-96",
+            "claim": "Multi-vector embeddings outperform single-vector embeddings on retrieval tasks built to need them, and fine-tuning closes little of the gap",
+            "grade": "strong",
+            "boundary": "Three independent 2025 and 2026 studies on state-of-the-art embedding models with LIMIT- and ANDOR-style datasets. Fine-tuning a single-vector model on such data also cost it over 40 percent on MS MARCO",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+                    "url": "https://consensus.app/papers/details/b9fd727132af55edad0641e95641c663/?utm_source=claude_desktop",
+                    "authors": "Orion Weller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "On Strengths and Limitations of Single-Vector Embeddings",
+                    "url": "https://consensus.app/papers/details/cf16bf18ca555c0ba0ca0505417f09e8/?utm_source=claude_desktop",
+                    "authors": "S. Archish et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 116,
+                    "title": "Retrieval Needs Multivectors: An Exponential Separation",
+                    "url": "https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop",
+                    "authors": "Mihir Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-95",
+            "claim": "Single-vector embedding failures come only from unrealistic queries, and better training data and larger models remove them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2025 paper names this as the common assumption and shows state-of-the-art models failing simple realistic queries. Serves Search & Ranking. See `-96`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+                    "url": "https://consensus.app/papers/details/b9fd727132af55edad0641e95641c663/?utm_source=claude_desktop",
+                    "authors": "Orion Weller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 116,
+                    "title": "Retrieval Needs Multivectors: An Exponential Separation",
+                    "url": "https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop",
+                    "authors": "Mihir Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which feature reduced accuracy the most?": [
         {
             "area": "agentic_coding",
@@ -84970,6 +86803,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which generations of model has retrieval helped there?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-01",
+            "claim": "Retrieval augmentation improves factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to 2024 GPT-3.5, GPT-4 and Mixtral",
+            "grade": "strong",
+            "boundary": "Open-domain QA, knowledge-grounded dialogue, language modeling and medical QA. Gains are measured on benchmarks where the answer is in the corpus",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+                    "url": "https://consensus.app/papers/details/fbc9d8d6f6de501987cc8c3afa034696/?utm_source=claude_desktop",
+                    "authors": "Patrick Lewis et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 2,
+                    "title": "Retrieval Augmentation Reduces Hallucination in Conversation",
+                    "url": "https://consensus.app/papers/details/b128b6080c9753608f7ad76eee58acb1/?utm_source=claude_desktop",
+                    "authors": "Kurt Shuster et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 3,
+                    "title": "In-Context Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/b91c543f0b9e58198eba753f83dcfea6/?utm_source=claude_desktop",
+                    "authors": "Ori Ram et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 4,
+                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
+                    "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which goes first, generally?": [
         {
             "area": "agile",
@@ -85535,6 +87408,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
                     "authors": "Mirhosseini et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which is the model more likely to cite first?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-144",
+            "claim": "When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 252,000 trials over six LLMs with counterbalanced source order",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "What Gets Cited: Competitive GEO in AI Answer Engines",
+                    "url": "https://consensus.app/papers/details/c5ed7ec84ad85ceca9ca059f8803908c/?utm_source=claude_desktop",
+                    "authors": "Rahul Vishwakarma et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -86802,6 +88694,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which model sizes gained the most from a bigger corpus?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-67",
+            "claim": "Enlarging the retrieval corpus can buy as much accuracy as moving to a larger model tier, with diminishing returns, and mid-sized models gain the most",
+            "grade": "moderate",
+            "boundary": "One 2025 study on open-domain QA across open generator sizes. The gain comes from coverage of answer-bearing passages, not from better use of them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Less LLM, More Documents: Searching for Improved RAG",
+                    "url": "https://consensus.app/papers/details/8c061345f9fa57ab9f7f0f579ee0df87/?utm_source=claude_desktop",
+                    "authors": "Jing-Jie Ning et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which models paid the largest accuracy cost when asked to answer in JSON?": [
         {
             "area": "llm_apis",
@@ -87809,6 +89720,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3554897246ad58668d033504c1bbbac9/?utm_source=claude_desktop",
                     "authors": "Gustavo Vale et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which part did a study find most worth improving?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-121",
+            "claim": "In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists",
+            "grade": "moderate",
+            "boundary": "A 2026 study on four less-common Python libraries and 1,017 APIs, and a 2026 study where example complexity, readability and correctness decided the gain across five private-library benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "When Retrieval Augmentation Meets API Documentation: Can LLMs Code with Less-Common Libraries?",
+                    "url": "https://consensus.app/papers/details/d9a4c10d08a75a23849bdbcc0a389ecb/?utm_source=claude_desktop",
+                    "authors": "Jing-Yi Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 137,
+                    "title": "Example Quality Matters: Multi-Aspects Example Augmentation for Private Library Programming",
+                    "url": "https://consensus.app/papers/details/256bde8fd1c45d7587c085cd86536aff/?utm_source=claude_desktop",
+                    "authors": "Yuhao Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -90193,6 +92130,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which stage failed in a case like this?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-138",
+            "claim": "Many wrong cited answers are wrong even though the cited sources contain the right evidence",
+            "grade": "moderate",
+            "boundary": "One 2026 audit of Google AI summaries on 14,175 MS MARCO queries: 32.31 percent incorrect, and 56.16 percent of those errors with supporting evidence in the cited sources",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "Answer First, Evidence Second? Uncovering Hidden Risks in Well-Structured AI Search Summaries",
+                    "url": "https://consensus.app/papers/details/d82b6cf5635259e8a55a67bfa3b61de3/?utm_source=claude_desktop",
+                    "authors": "Jinman Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which stage should you attack?": [
         {
             "area": "observability",
@@ -90796,6 +92752,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
                     "authors": "Linghuan Hu et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which technique generalized to such errors in a 2023 study?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-90",
+            "claim": "Checking generated code against the repository with static analysis or compiler feedback fixes many project-context errors",
+            "grade": "moderate",
+            "boundary": "A 2023 study where a 1.1B model guided this way beat text-davinci-003 on compilation in Java, and a 2024 study where compiler feedback improved GPT-3.5-Turbo and Code Llama by over 80 percent on context-dependent Python",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Monitor-Guided Decoding of Code LMs with Static Analysis of Repository Context",
+                    "url": "https://consensus.app/papers/details/8e8dd9ea085d5aeda36210cfa9e3868d/?utm_source=claude_desktop",
+                    "authors": "Lakshya A Agrawal et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 103,
+                    "title": "Iterative Refinement of Project-Level Code Context for Precise Code Generation with Compiler Feedback",
+                    "url": "https://consensus.app/papers/details/aa86980a2981523aabb550458c55e4f5/?utm_source=claude_desktop",
+                    "authors": "Zhangqian Bi et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -92219,6 +94201,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Why can the benchmark ranking mislead you?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-99",
+            "claim": "HNSW recall against exact search depends on the data's intrinsic dimensionality and on insertion order, shifting by up to 12 points and reordering model rankings by up to three places",
+            "grade": "moderate",
+            "boundary": "One 2024 study using the default parameters of popular vector databases, with retrieval benchmarks, popular embedding models and CLIP image data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "The Impacts of Data, Ordering, and Intrinsic Dimensionality on Recall in Hierarchical Navigable Small Worlds",
+                    "url": "https://consensus.app/papers/details/144db78cf3b45b0eb68708372b8430cb/?utm_source=claude_desktop",
+                    "authors": "Owen Pendrigh Elliott et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why can they still differ in your application?": [
         {
             "area": "context_retrieval",
@@ -92905,6 +94906,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
                     "authors": "Nyyti Saarimäki et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why does the function alone rarely suffice?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-104",
+            "claim": "Repository-level bugs are much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent",
+            "grade": "moderate",
+            "boundary": "One 2024 study on 124 repository-level bugs. GPT-3.5 repaired 22.58 percent from function context, and three mainstream LLMs gained with precise context extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "When Large Language Models Confront Repository-Level Automatic Program Repair: How Well They Done?",
+                    "url": "https://consensus.app/papers/details/4424e99f5aff57eda138e47408c5c457/?utm_source=claude_desktop",
+                    "authors": "Yu-Xiao Chen et al.",
+                    "year": 2024
                 }
             ]
         }

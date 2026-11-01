@@ -925,6 +925,204 @@ const contextRetrievalMidQuestions = [
         tags: ['Code & Repository Context', 'New APIs'],
         explanation: 'A 2026 study of 270 API updates across 11 models found only 42.55 percent of generated code executable without comprehensive documentation, rising to 66.36 percent with structured documentation.'
     },
+    {
+        setup: 'Your team plans one rule: always use retrieval for every task.',
+        question: 'What do studies of retrieval robustness recommend instead?',
+        a: 'Always retrieve for every task',
+        b: 'Never retrieve for any task',
+        c: 'Decide case by case per task',
+        e: 'Retrieve only for code tasks',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Blanket Rules'],
+        explanation: 'Studies of three LLMs in 2024 and of 11 LLMs in 2024 and 2025 found whether retrieval helps is task-dependent, with robustness varying across tasks, and concluded that retrieval is a case-by-case decision.'
+    },
+    {
+        setup: 'Your test knowledge base contains some pages with deliberately false statements.',
+        question: 'What did a faithfulness benchmark find models often do?',
+        a: 'Always flag the false pages',
+        b: 'Refuse all questions about them',
+        c: 'Fail to stay faithful to the context',
+        e: 'Ask the user to rewrite the page',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Planted Falsehoods'],
+        explanation: 'FaithEval in 2024 tested unanswerable, inconsistent and counterfactual contexts and found even state-of-the-art models often struggled to remain faithful to the given context.'
+    },
+    {
+        setup: 'You compare hedging words in model answers with and without search across 11,000 queries.',
+        question: 'What did adding search do to hedging words?',
+        a: 'It doubled them',
+        b: 'It left them unchanged',
+        c: 'It cut them sharply',
+        e: 'It removed confident language',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Hedging Words'],
+        explanation: 'A 2026 study of 11,000 real queries over five systems found incorporating search reduced hedging by up to 60 percent while preserving confidence language in AI-generated summaries.'
+    },
+    {
+        setup: 'Your pipeline adds a rewrite step that uses the answering model itself.',
+        question: 'What extra risks did one study attach to that step?',
+        a: 'Lower storage and fewer queries',
+        b: 'Better provenance recovery',
+        c: 'Added latency and failure exposure',
+        e: 'Cheaper retrieval per query',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Rewrite Risks'],
+        explanation: 'A 2026 study of quantized local generators found same-model query rewriting with the tested prompt did not outperform standard retrieval, while adding latency and failure exposure.'
+    },
+    {
+        setup: 'Your medical retrieval system answers poorly, and you can tune retrieval or generation.',
+        question: 'Where did a 2025 expert evaluation find the key failures?',
+        a: 'Only in the final wording',
+        b: 'Only in the user interface',
+        c: 'In retrieval and evidence selection',
+        e: 'In the answer\'s formatting',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Medical Failures'],
+        explanation: 'A 2025 large-scale expert evaluation of medical retrieval with GPT-4o found retrieval and evidence selection the key failure points, and a legal benchmark attributed 74.25 percent of outcomes to retrieval misses.'
+    },
+    {
+        setup: 'You need a quick, robust baseline before building a dense retriever for a new domain.',
+        question: 'Which baseline do zero-shot benchmarks support?',
+        a: 'A dense model trained elsewhere',
+        b: 'Random document ranking',
+        c: 'BM25 keyword search',
+        e: 'Exact title matching',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Quick Baselines'],
+        explanation: 'BEIR in 2021 found BM25 a robust zero-shot baseline across 18 datasets, replicated in 11 languages and in Dutch, while dense retrievers trained on one domain often fell below it on another.'
+    },
+    {
+        setup: 'You consider late chunking, which embeds the full document first and splits the vectors after.',
+        question: 'What did a 2025 study find it trades away?',
+        a: 'Efficiency, compared with other methods',
+        b: 'Coherence, at a much higher cost',
+        c: 'Relevance and completeness, for efficiency',
+        e: 'Nothing, it won on every measure',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Late Chunking'],
+        explanation: 'A 2025 comparison found late chunking more efficient but tended to sacrifice relevance and completeness, while contextual retrieval preserved semantic coherence at greater computational cost.'
+    },
+    {
+        setup: 'Your index has grown slow after you switched to very small chunks.',
+        question: 'What explains the slowdown, per 2026 studies?',
+        a: 'Small chunks shrink the index',
+        b: 'Small chunks need a new model',
+        c: 'More chunks mean a bigger, slower index',
+        e: 'Small chunks break the embeddings',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Slow Index'],
+        explanation: 'Two 2026 studies found producing more, smaller chunks increased index size and latency, while larger segments lowered latency through lower index density.'
+    },
+    {
+        setup: 'You need a cheap default splitter that holds up across several technical domains.',
+        question: 'Which did a 90-configuration benchmark support?',
+        a: 'Random character windows',
+        b: 'One chunk per page',
+        c: 'Sentence-based splitting with overlap',
+        e: 'A different splitter per paragraph',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Cheap Defaults'],
+        explanation: 'A 2025 benchmark of 90 chunker and model configurations across seven arXiv domains found a sentence-based splitter with overlap reached the highest token-level IoU while staying compute-efficient.'
+    },
+    {
+        setup: 'Each question in your system needs one fact, and the candidate pool has no duplicates.',
+        question: 'What did a 2026 study find diversification does here?',
+        a: 'It improves every answer',
+        b: 'It has no effect at all',
+        c: 'It harms relevance and answers',
+        e: 'It only affects the latency',
+        mmr: 200,
+        tags: ['Context Selection', 'Clean Pools'],
+        explanation: 'A 2026 study found diversification harmed relevance, evidence coverage and answer quality on clean pools, and helped only multi-evidence tasks where redundancy made nearest-neighbor retrieval repeat passages.'
+    },
+    {
+        setup: 'You summarize each retrieved page to a few lines before generation.',
+        question: 'When will accuracy hold up after summarizing?',
+        a: 'When the summary is shortest',
+        b: 'When the summary uses bullet points',
+        c: 'When the answer-bearing content survives',
+        e: 'When the summary repeats the question',
+        mmr: 200,
+        tags: ['Context Selection', 'Summaries'],
+        explanation: 'A 2026 comparison of fourteen representations across four generators found answer retention the primary determinant of accuracy. When retention was high, wording, structure and length had limited effect.'
+    },
+    {
+        setup: 'Your compressor keeps whole sentences, while a rival tool deletes individual tokens.',
+        question: 'Which approach did a 2024 study usually favor?',
+        a: 'Deleting individual tokens',
+        b: 'Rewriting into a summary',
+        c: 'Keeping whole sentences',
+        e: 'Neither of the two',
+        mmr: 200,
+        tags: ['Context Selection', 'Sentences or Tokens'],
+        explanation: 'A 2024 standardized comparison found extractive compression, keeping whole relevant sentences, often outperformed token pruning and abstractive summaries, with up to 10 times compression and minimal accuracy loss.'
+    },
+    {
+        setup: 'A 2025 study pads a prompt with whitespace while keeping every needed fact in it.',
+        question: 'What does this experiment rule out as the cause?',
+        a: 'The length of the input',
+        b: 'The model\'s context window',
+        c: 'Failure to retrieve the facts',
+        e: 'The position of the question',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Whitespace Padding'],
+        explanation: 'A 2025 study kept every relevant fact in the input and padded with whitespace, yet performance fell by 13.9 to 85 percent within the claimed window. That rules out retrieval failure, since length alone did it.'
+    },
+    {
+        setup: 'Your team writes a rule never to add hints or examples to long prompts.',
+        question: 'Which 2025 finding questions that rule?',
+        a: 'Self-consistency fixes long prompts',
+        b: 'Needle tests prove long prompts work',
+        c: 'Relevant extra context helped text-to-SQL',
+        e: 'Long prompts are always cheaper',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'No-Hints Rule'],
+        explanation: 'A 2025 study found Gemini 1.5 Pro did not get lost in extra schema, examples, hints and documentation for text-to-SQL, and accuracy rose. Relevant context behaves differently from padding.'
+    },
+    {
+        setup: 'An analyst claims a 2024 study proves long context beats retrieval for good.',
+        question: 'What did a 2024 study on 70B models actually show?',
+        a: 'Long context won at every length',
+        b: 'Retrieval lost at every length',
+        c: 'Retrieval with many chunks could win',
+        e: 'Both scored zero on long tasks',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Reading Studies'],
+        explanation: 'A 2024 study found retrieval with many chunks beat direct long context on the same 70B models at 32K and 128K. Across 2023 to 2025, the better choice depended on model, task, length and the chunks.'
+    },
+    {
+        setup: 'A 2026 ICSE paper builds a graph of call chains before generating repository code.',
+        question: 'What kind of gain did such methods report?',
+        a: 'No gain over similarity retrieval',
+        b: 'Losses on every benchmark',
+        c: 'Large relative gains in pass@1',
+        e: 'Gains only on toy examples',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Call-Chain Graphs'],
+        explanation: 'Structure-aware methods from 2024 to 2026, including call-chain-aware RepoScope with up to 36.35 percent relative pass@1, beat similarity-only retrieval, though each study evaluates its own method.'
+    },
+    {
+        setup: 'A model is given the exact API page it needs from an unfamiliar private library.',
+        question: 'What kinds of errors did 2026 studies still find?',
+        a: 'None, the page fixed everything',
+        b: 'Only spelling errors in comments',
+        c: 'Misuse, bad composition and wrong strategy',
+        e: 'Only errors in the import lines',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Exact API Pages'],
+        explanation: 'A 2026 study found that even with oracle API documents, models made recurring errors at the API, cross-API and task levels: misuse or hallucination, flawed composition and wrong solution strategies.'
+    },
+    {
+        setup: 'Your generated code calls methods with the wrong number of arguments.',
+        question: 'Which technique generalized to such errors in a 2023 study?',
+        a: 'Sampling at a higher temperature',
+        b: 'Asking for shorter answers',
+        c: 'Static analysis monitoring the decoding',
+        e: 'Removing all type hints',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Argument Counts'],
+        explanation: 'A 2023 study generalized monitor-guided decoding, which uses static analysis during generation, to multiple languages and scenarios, including the correct number of arguments in method calls.'
+    },
 ];
 
 export default contextRetrievalMidQuestions;

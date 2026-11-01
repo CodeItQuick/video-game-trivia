@@ -926,6 +926,204 @@ const contextRetrievalSeniorQuestions = [
         tags: ['Code & Repository Context', 'Missing Imports'],
         explanation: 'A 2025 study noted import statements usually do not exist when needed internal APIs have not yet been used in a file, and inferred internal API information without them, beating similar-code retrieval by 22.72 percent relative.'
     },
+    {
+        setup: 'A study finds GPT-4 with retrieval beat clinicians on pre-operative questions.',
+        question: 'What limits how far that result generalizes?',
+        a: 'Clinicians were not tested',
+        b: 'GPT-4 used no retrieval',
+        c: 'A narrow, curated task',
+        e: 'Only one model was tested',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Narrow Tasks'],
+        explanation: 'The 2025 study tested ten LLMs on 14 scenarios with curated local and international guidelines. A strong result in a narrow task with a curated source does not transfer to open retrieval.'
+    },
+    {
+        setup: 'An audit uses three LLM judges to check claims grounded in videos.',
+        question: 'How much did the unsupported rate depend on the judge?',
+        a: 'Not at all, every judge agreed',
+        b: 'It doubled with every judge',
+        c: 'From 3.7 to 18.7 percent by strictness',
+        e: 'It applied only to medical claims',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Judge Strictness'],
+        explanation: 'A 2026 audit of Gemini 2.5 Pro found between 3.7 and 18.7 percent of video-grounded claims unsupported, depending on the judge\'s strictness, with 87.7 percent inter-rater agreement.'
+    },
+    {
+        setup: 'Your knowledge-intensive questions have answers that sit in your document corpus.',
+        question: 'Which generations of model has retrieval helped there?',
+        a: 'Only the 2020 seq2seq models',
+        b: 'Only GPT-4 and later models',
+        c: 'Both 2020 and GPT-4-era models',
+        e: 'No model since 2023',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Model Generations'],
+        explanation: 'Retrieval improved factual accuracy on knowledge-intensive tasks from 2020 seq2seq models to 2024 GPT-3.5, GPT-4 and Mixtral, measured on benchmarks where the answer is in the corpus.'
+    },
+    {
+        setup: 'A 2026 study compares chunking, embedding and LLM choices on Turkish documents with paired tests.',
+        question: 'Which choice made the least difference?',
+        a: 'Layout-aware chunking for tables',
+        b: 'The choice of LLM',
+        c: 'The choice among leading embeddings',
+        e: 'The document\'s layout type',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Least Difference'],
+        explanation: 'A 2026 fully crossed Turkish study found the three leading embedding models statistically indistinguishable, while layout-aware chunking helped table-heavy documents far more than text-heavy ones.'
+    },
+    {
+        setup: 'Your evaluation shows a large dense model beating BM25 zero-shot on English data.',
+        question: 'What did a 2024 Dutch benchmark add?',
+        a: 'All dense models beat BM25 in Dutch',
+        b: 'BM25 failed on Dutch entirely',
+        c: 'Only the larger dense models beat BM25',
+        e: 'Dense models were never tested in Dutch',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Dutch Benchmark'],
+        explanation: 'A 2024 Dutch benchmark found only the larger dense models beat BM25 zero-shot, while smaller multilingual models fell behind, after E5 in 2022 first beat BM25 on BEIR.'
+    },
+    {
+        setup: 'Your hybrid search fuses BM25 and dense scores for out-of-domain queries.',
+        question: 'What gain over the dense model did one study measure?',
+        a: 'None, since fusion lost',
+        b: 'Over 200 percent',
+        c: 'About 20 percent',
+        e: 'Under 1 percent',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Hybrid Gains'],
+        explanation: 'A 2022 zero-shot hybrid study found 20.4 percent relative gain over the dense model and 9.54 percent over the keyword model, and other studies found hybrid wins most clearly out of domain and outside English.'
+    },
+    {
+        setup: 'Five LLMs vote on which document variant is more retrievable, and they agree with each other often.',
+        question: 'Did their high agreement mean they were right?',
+        a: 'Yes, agreement proved accuracy',
+        b: 'Yes, but only for short cases',
+        c: 'No, they still missed retrieval winners',
+        e: 'No, they agreed on nothing',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Agreeing Judges'],
+        explanation: 'A 2026 study found LLMs showed much higher within-group agreement than engineers, yet neither group consistently matched the retrieval-derived winners, and majority decisions fell below chance.'
+    },
+    {
+        setup: 'You adopt contextualized chunking, which embeds before splitting, for search inside one document.',
+        question: 'What did a 2026 reproduction find for that setting?',
+        a: 'It helped in-document search most',
+        b: 'It had no effect anywhere',
+        c: 'It generally degraded in-document search',
+        e: 'It only changed the index size',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Contextualized Chunking'],
+        explanation: 'A 2026 SIGIR reproduction found contextualized chunking improved in-corpus effectiveness but generally degraded in-document retrieval, and chunk size correlated only moderately with in-document effectiveness.'
+    },
+    {
+        setup: 'A benchmark reports a sentence splitter with a 512-token window and 200-token overlap as best.',
+        question: 'What did it find about compute for that splitter?',
+        a: 'It was the most expensive tested',
+        b: 'It needed a GPU per document',
+        c: 'It remained efficient to compute',
+        e: 'It could not run on long texts',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Splitter Cost'],
+        explanation: 'A 2025 benchmark of 2,520 retrieval runs found the sentence-based splitter with a 512-token window and 200-token overlap reached the highest token-level IoU while remaining compute-efficient.'
+    },
+    {
+        setup: 'An LLM paraphrases each retrieved document into three versions to reinforce the answer.',
+        question: 'Did those paraphrases improve answer correctness?',
+        a: 'Yes, by about half',
+        b: 'Yes, but only for long answers',
+        c: 'No significant improvement at all',
+        e: 'No, they caused refusals',
+        mmr: 300,
+        tags: ['Context Selection', 'Paraphrases'],
+        explanation: 'A 2026 controlled study found duplicate redundancy and LLM paraphrasing did not significantly improve answer correctness, while documents of diverse genres improved it by 17 to 47 percent.'
+    },
+    {
+        setup: 'You plan to deduplicate retrieved chunks on a clean academic corpus to save tokens.',
+        question: 'How much context would byte-exact deduplication remove?',
+        a: 'About half of it',
+        b: 'About a quarter of it',
+        c: 'Almost none of it',
+        e: 'All of it',
+        mmr: 300,
+        tags: ['Context Selection', 'Clean Corpora'],
+        explanation: 'A 2026 study found byte-exact deduplication removed only 0.16 percent on 22.2M clean BEIR passages, against 24.03 percent on enterprise patterns and 80.34 percent in multi-turn conversation.'
+    },
+    {
+        setup: 'Metadata in your context helps a small model beat a frontier model on one task.',
+        question: 'What made the difference, per a 2026 study?',
+        a: 'The total amount of metadata',
+        b: 'The frontier model\'s size',
+        c: 'Metadata the model could use',
+        e: 'The number of retrieved passages',
+        mmr: 300,
+        tags: ['Context Selection', 'Usable Metadata'],
+        explanation: 'A 2026 study found answer quality depended not on how much metadata the context carried but on whether the model could act on it, and aligned metadata let a smaller model beat a frontier model by 19 F1 points.'
+    },
+    {
+        setup: 'Your evaluation tracks both semantic quality and exact match as retrieved context grows.',
+        question: 'Where did each measure peak in one 2026 study?',
+        a: 'Both peaked at the longest context',
+        b: 'Both peaked at the same size',
+        c: 'Semantic quality small, exact match larger',
+        e: 'Neither changed with context size',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Two Measures'],
+        explanation: 'A 2026 study with SPLADE and Mistral-8B found semantic quality peaked at small contexts and exact match at larger ones, with a quality cliff beyond about 2,500 tokens.'
+    },
+    {
+        setup: 'A model gets the right document first in a top-5 set, and you shuffle the rest.',
+        question: 'What did a 2026 study call this weakness?',
+        a: 'Lost in the middle',
+        b: 'Needle in a haystack',
+        c: 'Sensitivity to permutations',
+        e: 'Context window overflow',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Shuffled Rest'],
+        explanation: 'A 2026 study named retrieval permutation sensitivity: answers varied substantially across orders of the top-5 set even with the gold document first, a weakness distinct from positional bias.'
+    },
+    {
+        setup: 'Your lost-in-the-middle test relies on an LLM judge and a few topics.',
+        question: 'Which 2026 reproduction finding applies to your test?',
+        a: 'Judges and topic counts never matter',
+        b: 'LLM judges remove all variance',
+        c: 'Few topics or judges can skew it',
+        e: 'Only oracle documents bias results',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Judges and Topics'],
+        explanation: 'A 2026 SIGIR reproducibility study found topic sampling a major source of variance, and traced a discrepancy with an industry study to limited topic coverage and reliance on LLM-based judges.'
+    },
+    {
+        setup: 'Your context pipeline sends whole files, sorted alphabetically, to the completion model.',
+        question: 'What did a 2025 study suggest improving first?',
+        a: 'Sending more whole files',
+        b: 'Sorting files by size',
+        c: 'Finer chunks and better ordering',
+        e: 'Removing all cross-file context',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Alphabetical Files'],
+        explanation: 'A 2025 study found the order and granularity of context significantly influenced completion, and static-analysis chunk retrieval beat its best whole-file strategy by 6 percent.'
+    },
+    {
+        setup: 'Your model keeps generating a deprecated function even after reading the update.',
+        question: 'What explains this in a 2026 study of API evolution?',
+        a: 'Models never see updates',
+        b: 'Documentation was always missing',
+        c: 'Outdated training patterns persist',
+        e: 'The update notes were too short',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Deprecated Calls'],
+        explanation: 'A 2026 study of 270 real API updates found LLMs struggle to prioritize external context over parametric knowledge, and outdated patterns persisted even when update specifications were provided.'
+    },
+    {
+        setup: 'A repository QA benchmark draws its questions from real GitHub issues.',
+        question: 'How did long-context models using the whole repository do?',
+        a: 'They answered nearly every question',
+        b: 'More context made them better each time',
+        c: 'They struggled to answer effectively',
+        e: 'They could not load the repository',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Repository Questions'],
+        explanation: 'CoReQA, built from GitHub issues and comments across 176 repositories, found state-of-the-art proprietary and long-context models struggled to answer repository-level questions effectively.'
+    },
 ];
 
 export default contextRetrievalSeniorQuestions;

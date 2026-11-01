@@ -16643,6 +16643,17 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+**E28 is complete, 2026-11-01.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 144 rows at L4 with 119
+keyable and 21 folklore, from 43 keyable and 9 folklore at the start. Every one
+of the 400 questions keys a `strong` or `moderate` claim, at **3.36 questions a
+claim**, and none is uncited. Thirteen tickets shipped in one day, and no
+defect was filed. No claim reached the ceiling of five. The line nearest its
+ceiling is Code & Repository Context, 67 questions over 18 claims with twelve
+of them at four, so that line is where the next pass on this bank starts, and
+it needs research first: retrieval over issue trackers and bug reports is still
+unsearched.
+
 ### The boundary with the other banks
 
 ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
@@ -17075,8 +17086,32 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-370 · Grow the Context & Retrieval bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-369
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x.
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 17 | 17 | 16 | 17 | 67 |
+| Search & Ranking | 17 | 16 | 17 | 17 | 67 |
+| Chunking & Document Preparation | 16 | 17 | 17 | 16 | 66 |
+| Context Selection | 17 | 16 | 17 | 16 | 66 |
+| Long Context & Placement | 16 | 17 | 17 | 17 | 67 |
+| Code & Repository Context | 17 | 17 | 16 | 17 | 67 |
+
+The append refused nothing. The pre-append check caught three stems at eleven
+words and two keys at plus 36 to 40 percent, fixed before the apply.
+`answer-length-stats.mjs` reads 0 of 100 per file, friction 0 of 72 on the new
+questions, and no em or en dash in any tier file. Entry diff **72 added, 0
+changed, 0 removed**. 400 questions over 119 claims, the most on any one claim
+is four, and 72 distractor references point at folklore or contested rows.
+Domain 445, server 319 and frontend 697 passing, and the domain linter reports
+0 errors. One full server run failed `session-continuity.test.js` on a timeout
+under load, and two isolated reruns and a full rerun passed. The epics table
+and `NOW.md` are left to the coordinator, who merges this branch.
 **Discovered by:** planning E28 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E28 row

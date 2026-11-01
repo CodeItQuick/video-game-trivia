@@ -927,6 +927,204 @@ const contextRetrievalJuniorQuestions = [
         tags: ['Code & Repository Context', 'Oracle Documentation'],
         explanation: 'Two 2026 studies found that even with oracle documentation retrieval, LLMs made recurring errors: API misuse or hallucination, flawed API composition and wrong solution strategies.'
     },
+    {
+        setup: 'An AI summary gives a wrong answer, but its cited page holds the correct fact.',
+        question: 'Which stage failed in a case like this?',
+        a: 'The retrieval stage found nothing',
+        b: 'The citation linked the wrong site',
+        c: 'The generation stage misused the evidence',
+        e: 'The user\'s browser showed old data',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Which Stage Failed'],
+        explanation: 'A 2026 audit found 56.16 percent of incorrect Google AI summaries had supporting evidence in their cited sources. Retrieval worked, and generation did not use the evidence correctly.'
+    },
+    {
+        setup: 'Your retrieval chatbot sometimes cites a page that does not support the sentence.',
+        question: 'What is a low-cost fix that studies tested?',
+        a: 'Remove every citation from answers',
+        b: 'Switch to a far larger model',
+        c: 'Cross-check each citation after generation',
+        e: 'Ask users to verify every link',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Citation Fixes'],
+        explanation: 'A 2025 production study cross-checked generated citations against retrieved articles with keyword, semantic and lightweight LLM checks, and raised accuracy by 15.46 percent relative at minimal latency and cost.'
+    },
+    {
+        setup: 'Your team assumes that adding retrieval will make a strong open model much better at medicine.',
+        question: 'What did a study across ten biomedical datasets find?',
+        a: 'Large gains on every dataset',
+        b: 'Retrieval made answers far worse',
+        c: 'Small, inconsistent gains only',
+        e: 'Gains only for the smallest model',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Strong Open Models'],
+        explanation: 'A 2026 study of five open models from 7B to 72B, across ten biomedical datasets, four retrievers and four corpora, found retrieval yielded only small and inconsistent improvements, typically 1 to 2 points.'
+    },
+    {
+        setup: 'You pick a small multilingual embedding model to search Dutch documents without training.',
+        question: 'How did small dense models compare with BM25?',
+        a: 'They beat it by a wide margin',
+        b: 'They matched it exactly',
+        c: 'They still fell behind it',
+        e: 'They could not run on Dutch',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Small Multilingual Models'],
+        explanation: 'A 2024 Dutch benchmark found only the larger dense models beat BM25 zero-shot, while smaller multilingual models still fell behind. E5 in 2022 had been the first unsupervised model to beat BM25 on BEIR.'
+    },
+    {
+        setup: 'Your team wants a language-specific embedding model for Turkish customer documents.',
+        question: 'Is specialization likely to pay off, per a 2026 study?',
+        a: 'Yes, by a large margin',
+        b: 'Yes, but only for tables',
+        c: 'No measurable retrieval advantage',
+        e: 'No, it made retrieval fail',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Turkish Embeddings'],
+        explanation: 'A 2026 Turkish study found the three leading embedding models statistically indistinguishable over 9,000 graded answers, so language specialization yielded no measurable retrieval advantage.'
+    },
+    {
+        setup: 'Your single-vector search misses documents that satisfy two conditions at once.',
+        question: 'Which family of models handled such queries better?',
+        a: 'Larger single-vector models',
+        b: 'Keyword search with stop words',
+        c: 'Multi-vector embedding models',
+        e: 'Lower-dimension single vectors',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Two Conditions'],
+        explanation: 'Studies in 2025 and 2026 found single-vector models fail on tasks built to need certain document combinations, even at state-of-the-art scale, while multi-vector models were markedly stronger.'
+    },
+    {
+        setup: 'You choose a chunking method for search across thousands of support articles.',
+        question: 'Do LLM-guided chunkers beat simple structure-based splitting there?',
+        a: 'Yes, they win by a wide margin',
+        b: 'Yes, but only for short articles',
+        c: 'No, simple splitting matched or beat them',
+        e: 'No, both of them failed completely',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Support Articles'],
+        explanation: 'A 2026 SIGIR reproduction found simple structure-based methods, such as fixed-size, sentence or paragraph splitting, matched or outperformed LLM-guided chunkers for search across a corpus.'
+    },
+    {
+        setup: 'Your manuals contain piping and instrumentation diagrams, not just text.',
+        question: 'How did text-only chunking do on those diagrams?',
+        a: 'It worked well with any method',
+        b: 'It worked only with semantic chunking',
+        c: 'Every method had limited effect',
+        e: 'It beat multimodal models',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Engineering Diagrams'],
+        explanation: 'A 2026 study on oil and gas documents found all four text-only chunking strategies limited on piping and instrumentation diagrams, and called for multimodal models for visually encoded documents.'
+    },
+    {
+        setup: 'Your writers believe they can tell which article version the search will find first.',
+        question: 'How did such judgments do against real retrieval?',
+        a: 'They matched retrieval most of the time',
+        b: 'They were perfect for long articles',
+        c: 'They did no better than chance',
+        e: 'They beat every automated metric',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Writer Judgment'],
+        explanation: 'A 2026 study compared engineer and LLM judgments with retrieval results on 100 cases, and majority decisions fell below chance in non-tied cases. Perceived retrieval fitness was not a reliable proxy.'
+    },
+    {
+        setup: 'You can add extra pipeline stages or keep a simple retrieve-then-read design.',
+        question: 'What did comparisons at equal token budgets find?',
+        a: 'Extra stages always won',
+        b: 'Simple design failed on long texts',
+        c: 'The simple design held its own',
+        e: 'Neither design could be measured',
+        mmr: 100,
+        tags: ['Context Selection', 'Pipeline Stages'],
+        explanation: '2024 and 2025 comparisons under matched token budgets found a simple retrieve-then-read pipeline that keeps passages in document order matched or beat more elaborate multi-stage pipelines.'
+    },
+    {
+        setup: 'Your Wikipedia-based corpus repeats many facts that the model learned in training.',
+        question: 'What did pruning those facts do to retrieval speed?',
+        a: 'Retrieval slowed sharply',
+        b: 'No change in speed',
+        c: 'Retrieval got faster',
+        e: 'Retrieval stopped working',
+        mmr: 100,
+        tags: ['Context Selection', 'Learned Facts'],
+        explanation: 'A 2025 study pruned 30 percent of a Wikipedia corpus that the model already mastered, accelerated retrieval by 27 percent, and lost under 2 points on average.'
+    },
+    {
+        setup: 'You add quality labels and structured records to each retrieved passage, hoping for better answers.',
+        question: 'What happened to accuracy in most enrichment conditions?',
+        a: 'It rose in every condition',
+        b: 'It did not change at all',
+        c: 'It went down in most of them',
+        e: 'It rose only for frontier models',
+        mmr: 100,
+        tags: ['Context Selection', 'Quality Labels'],
+        explanation: 'A 2026 study over six benchmarks, four models and over 24,000 responses found most enrichment reduced accuracy. Answer quality depended on whether the model could act on the metadata for the task.'
+    },
+    {
+        setup: 'Your retrieval finds every needed fact, but the prompt is very long.',
+        question: 'Can length alone lower the model\'s accuracy?',
+        a: 'No, only missing facts lower it',
+        b: 'No, long prompts always help',
+        c: 'Yes, even with every fact present',
+        e: 'Only if the facts are in tables',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Length Alone'],
+        explanation: 'A 2025 study across five open and closed models, including GPT-4o, found input length alone degraded performance by 13.9 to 85 percent even when every relevant fact was retrieved.'
+    },
+    {
+        setup: 'Your text-to-SQL prompt includes the whole schema, sample values and hints.',
+        question: 'Did the extra relevant context confuse Gemini 1.5 Pro?',
+        a: 'Yes, accuracy dropped sharply',
+        b: 'Yes, it ignored the schema',
+        c: 'No, accuracy rose',
+        e: 'It refused to answer',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Schema Context'],
+        explanation: 'A 2025 study found Gemini 1.5 Pro robust to extended contextual information for text-to-SQL, and its long-context pipeline achieved strong performance across benchmarks, at a latency cost.'
+    },
+    {
+        setup: 'Two equally good sources sit first and fifth in the retrieved list.',
+        question: 'Which is the model more likely to cite first?',
+        a: 'The fifth, being more recent in the prompt',
+        b: 'Either one, at random',
+        c: 'The one listed first',
+        e: 'Neither, the model cites none',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'First or Fifth'],
+        explanation: 'A 2026 study of 252,000 trials over six LLMs found list position, along with topical relevance, among the biggest drivers of which source a model cited first.'
+    },
+    {
+        setup: 'Your code generator retrieves look-alike functions from other parts of the codebase.',
+        question: 'What risk did a 2025 study find with this context?',
+        a: 'None, it is always the best context',
+        b: 'It makes compilation faster',
+        c: 'It can add noise and lower accuracy',
+        e: 'It removes the need for tests',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Look-Alike Functions'],
+        explanation: 'A 2025 ICSE study found retrieved similar code often introduces noise, degrading results by up to 15 percent, while in-context code and API information significantly helped.'
+    },
+    {
+        setup: 'A bug sits in one function, but its cause lies in another file.',
+        question: 'Why does the function alone rarely suffice?',
+        a: 'Bugs never span more than one file',
+        b: 'Models cannot read functions',
+        c: 'The cause lies outside that function',
+        e: 'Only syntax errors can be fixed',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Bug Causes'],
+        explanation: 'A 2024 study of 124 repository-level bugs found GPT-3.5 repaired only 22.58 percent from the buggy function alone, and precise repository context raised repair by up to 160 percent.'
+    },
+    {
+        setup: 'You can improve one part of your library docs before connecting them to a code assistant.',
+        question: 'Which part did a study find most worth improving?',
+        a: 'The changelog',
+        b: 'The parameter tables',
+        c: 'The code examples',
+        e: 'The license file',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Improving Docs'],
+        explanation: 'A 2026 study on four less-common Python libraries found code examples contributed most to model performance, more than descriptive text and parameter lists, and advised attention to example quality and diversity.'
+    },
 ];
 
 export default contextRetrievalJuniorQuestions;

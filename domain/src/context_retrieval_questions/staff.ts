@@ -925,6 +925,204 @@ const contextRetrievalStaffQuestions = [
         tags: ['Code & Repository Context', 'Dynamic Languages'],
         explanation: 'A 2024 study found prompting-phase dependency integration best overall, but the best combination differed: decoding-phase for Java and post-processing for Python, because of limits in statically analyzing dynamic languages.'
     },
+    {
+        setup: 'A 2025 study varies both generator size and retrieval corpus size.',
+        question: 'Which model sizes gained the most from a bigger corpus?',
+        a: 'The tiniest models',
+        b: 'The very largest models',
+        c: 'The mid-sized models',
+        e: 'Every size gained equally',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Corpus Beneficiaries'],
+        explanation: 'A 2025 study found corpus scaling consistently strengthened retrieval and could match a larger model tier, with mid-sized models gaining the most and tiny and very large models benefiting less.'
+    },
+    {
+        setup: 'You plan to rely on a fine-tuned checker to grade attribution across a product.',
+        question: 'What ceiling did a 2024 benchmark report?',
+        a: 'Over 99 percent accuracy',
+        b: 'Below random chance',
+        c: 'About 80 percent macro-F1',
+        e: 'Exactly human-level agreement',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Checker Ceiling'],
+        explanation: 'AttributionBench in 2024 found even a fine-tuned GPT-3.5 reached only about 80 percent macro-F1 on binary attribution, so automatic attribution checks still need human spot checks.'
+    },
+    {
+        setup: 'A 2024 study tests Llama3-70B-based models at 32K and 128K windows.',
+        question: 'What did retrieval add at the larger window?',
+        a: 'Nothing at 128K',
+        b: 'Losses at 128K only',
+        c: 'Gains at both sizes',
+        e: 'Gains only below 8K',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Larger Windows'],
+        explanation: 'A 2024 study on Llama3-70B-based models at 32K and 128K, following 2023 results on Llama2-70B at 4K and 32K, found retrieval improved results regardless of the context window size.'
+    },
+    {
+        setup: 'Your team cites the 2020 dense passage retrieval result to justify dense search for a new domain.',
+        question: 'Which boundary limits that 2020 result?',
+        a: 'It used no BM25 baseline',
+        b: 'It was run on code search',
+        c: 'It was measured in-domain',
+        e: 'It tested only 10 questions',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Citation Boundaries'],
+        explanation: 'The 2020 dual encoder beat BM25 by 9 to 19 points in top-20 accuracy after training on in-domain questions. Out of domain, BEIR later found dense retrievers often fell below BM25.'
+    },
+    {
+        setup: 'You compare two embedding models on a benchmark but serve production with HNSW.',
+        question: 'Why can the benchmark ranking mislead you?',
+        a: 'HNSW returns identical results to KNN',
+        b: 'Benchmarks never use embeddings',
+        c: 'HNSW can reorder the model ranking',
+        e: 'Production always uses exact search',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Benchmark Rankings'],
+        explanation: 'A 2024 study found running benchmark datasets with HNSW instead of exact KNN shifted model rankings by up to three positions, with recall tied to intrinsic dimensionality and insertion order.'
+    },
+    {
+        setup: 'Theory says a 2k+1 dimension embedding suffices for top-k retrieval.',
+        question: 'What did a 2026 study conclude from that?',
+        a: 'Bigger models will fix LIMIT',
+        b: 'Dimension is the whole explanation',
+        c: 'Other drivers explain the failures',
+        e: 'Multi-vector models are unnecessary',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Dimension Bounds'],
+        explanation: 'A 2026 follow-up noted that 2k+1 dimensions suffice for top-k retrieval, so dimension alone cannot explain LIMIT failures, and found domain shift and relevance misalignment major contributors.'
+    },
+    {
+        setup: 'Your capacity plan assumes chunk size affects only retrieval quality.',
+        question: 'What else did 2026 studies show it changes?',
+        a: 'Only the embedding model\'s license',
+        b: 'Nothing else at all',
+        c: 'Index size and retrieval latency',
+        e: 'The generator\'s training data',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Capacity Planning'],
+        explanation: 'Two 2026 studies found smaller chunks enlarge the index and raise retrieval latency, while larger chunks lower latency through lower index density, so chunk size is also a capacity decision.'
+    },
+    {
+        setup: 'A fully crossed 2026 study tests layout-aware chunking on documents with contrasting layouts.',
+        question: 'Where did layout-aware chunking help far more?',
+        a: 'On text-heavy documents',
+        b: 'On handwritten notes',
+        c: 'On table-heavy documents',
+        e: 'On single-page memos',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Contrasting Layouts'],
+        explanation: 'A 2026 Turkish study with 9,000 graded answers found the preferred configuration depended on content type, since layout-aware chunking helped table-heavy documents far more than text-heavy ones.'
+    },
+    {
+        setup: 'Your team adds an LLM-written context line to every chunk before embedding.',
+        question: 'Which cost did a 2025 comparison weigh against coherence?',
+        a: 'Lost relevance and completeness',
+        b: 'Lower recall on every query',
+        c: 'More computational resources needed',
+        e: 'Worse support for long documents',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Context Lines'],
+        explanation: 'A 2025 comparison found contextual retrieval preserved semantic coherence more effectively but required greater computational resources, while late chunking was efficient but less complete.'
+    },
+    {
+        setup: 'A 2025 paper revisits retrieval baselines under matched token budgets with long-context models.',
+        question: 'What did the stronger simple baselines show?',
+        a: 'Multi-stage pipelines win by far',
+        b: 'Simple baselines fail at long inputs',
+        c: 'Simple retrieve-then-read holds up well',
+        e: 'No baseline can be matched fairly',
+        mmr: 400,
+        tags: ['Context Selection', 'Stronger Baselines'],
+        explanation: '2024 and 2025 comparisons under matched token budgets found a simple retrieve-then-read pipeline, keeping passages in document order, matched or beat more elaborate multi-stage pipelines.'
+    },
+    {
+        setup: 'Your corpus pruning removes facts the model has mastered, then routes those questions inward.',
+        question: 'What did a 2025 study add to protect pruned questions?',
+        a: 'A larger index',
+        b: 'A second retriever',
+        c: 'A query router',
+        e: 'A slower generator',
+        mmr: 400,
+        tags: ['Context Selection', 'Mastered Questions'],
+        explanation: 'Zero-RAG in 2025 pruned 30 percent of Wikipedia that the model had mastered, and added a query router and noise-tolerant tuning so mastered questions relied on internal knowledge, losing under 2 points.'
+    },
+    {
+        setup: 'A 2025 study tests 11 LLMs for robustness to retrieval across five datasets.',
+        question: 'What did it find about robustness across tasks?',
+        a: 'Identical on every task',
+        b: 'Absent on every task',
+        c: 'Generally high but task-dependent',
+        e: 'High only on code tasks',
+        mmr: 400,
+        tags: ['Context Selection', 'Task Robustness'],
+        explanation: 'A 2025 study of 11 LLMs across five datasets found generally high retrieval robustness that varied substantially by task, and a 2026 benchmark found frontier models lost little to heavy noise.'
+    },
+    {
+        setup: 'Your roadmap bets that reasoning models will fix long-context retrieval failures.',
+        question: 'What did two 2025 benchmarks find about that bet?',
+        a: 'Reasoning fixed the failures fully',
+        b: 'Reasoning removed the need for retrieval',
+        c: 'Reasoning did not rescue it',
+        e: 'Reasoning only helped on short inputs',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Reasoning Bets'],
+        explanation: 'Two 2025 benchmarks covering 2024 and 2025 reasoning models found reasoning and chain-of-thought did not rescue long-context retrieval, and reasoning models were more easily distracted.'
+    },
+    {
+        setup: 'A 2026 framework models when retrieval or compressed memory beats full-context prompting.',
+        question: 'What did it find on HotpotQA?',
+        a: 'Full context was always cheapest',
+        b: 'One strategy won in every regime',
+        c: 'Distinct regimes with transition points',
+        e: 'No cost differences at all',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Operating Regimes'],
+        explanation: 'A 2026 cost-performance framework found distinct operating regimes and transition boundaries between retrieval-based and preprocessing-based strategies, with about 25 percent fewer tokens at comparable performance.'
+    },
+    {
+        setup: 'Permutation voting improved long-context accuracy in 2024 studies.',
+        question: 'What price did those studies note?',
+        a: 'Lower accuracy on short inputs',
+        b: 'Loss of all citations',
+        c: 'Extra computation per query',
+        e: 'A need for fine-tuning',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Voting Costs'],
+        explanation: '2024 studies found calibrating attention or permuting documents across runs and voting improved long-context accuracy by up to 15 and 24 points, and both methods cost extra computation.'
+    },
+    {
+        setup: 'A 2022 study jointly models in-file and cross-file context for code completion.',
+        question: 'What did that and later benchmarks find?',
+        a: 'Cross-file context added nothing',
+        b: 'In-file context alone was best',
+        c: 'Cross-file context improved completion',
+        e: 'Completion became slower and worse',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'In-File and Cross-File'],
+        explanation: 'CoCoMIC in 2022, and RepoCoder and CrossCodeEval in 2023, found adding retrieved cross-file context substantially improved code completion over the current file alone.'
+    },
+    {
+        setup: 'Your budget forces a small code model, and you can fine-tune it.',
+        question: 'What do 2023 studies suggest training it on?',
+        a: 'Only single files from the web',
+        b: 'Random code with no context',
+        c: 'Repository context it will see',
+        e: 'Natural language prose only',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Fine-Tuning Choices'],
+        explanation: 'A 2023 study trained models with repository context, and they beat the 73 times larger CodeGen-16B on single-line completion. A small model that uses context well can outrun a larger one that lacks it.'
+    },
+    {
+        setup: 'A one-week A/B test runs 80,000 completion requests at a large company.',
+        question: 'Where did developers value dual context most?',
+        a: 'In single-file scripts',
+        b: 'In documentation files',
+        c: 'Across microservice boundaries',
+        e: 'In configuration files',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'A/B Results'],
+        explanation: 'A 2026 report at Ant Group found developers valued the dual-context approach most when working across microservice boundaries, with 73 percent reporting reduced context switching between files.'
+    },
 ];
 
 export default contextRetrievalStaffQuestions;
