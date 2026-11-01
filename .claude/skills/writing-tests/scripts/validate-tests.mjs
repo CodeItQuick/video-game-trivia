@@ -6,7 +6,9 @@
 // Errors: branching or looping inside a test body. Such a test asserts
 // different things on different runs, so a pass means "one of several things
 // held" and a failure does not say which. Also: one helper body copied into
-// two spec files, under any name.
+// two spec files, under any name. Also, inside a test body: ambient state, a
+// fixed sleep, no assertion, a comparison folded into a boolean, and one test
+// body written twice.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
@@ -52,6 +54,33 @@ const WEAK_ASSERTIONS = [
     { pattern: /\.length\)\s*\.toBeGreaterThan\(\s*0\s*\)/g, name: 'length > 0' },
     { pattern: /\.to\.(?:be\.)?(?:ok|exist)\b/g, name: 'chai ok/exist' },
 ];
+
+/**
+ * Inputs the test does not control (software_testing-83, strong; -101). The
+ * file is exempt when it controls the input: fake timers for the clock, a spy
+ * on `Math.random` for the draw.
+ */
+const AMBIENT = [
+    { pattern: /\bDate\.now\s*\(/g, name: 'Date.now()', exempt: 'clock' },
+    { pattern: /\bnew\s+Date\s*\(\s*\)/g, name: 'new Date()', exempt: 'clock' },
+    { pattern: /\bMath\.random\s*\(/g, name: 'Math.random()', exempt: 'random' },
+];
+const CONTROLS = {
+    clock: /\b(?:useFakeTimers|setSystemTime)\b|\bclock\s*\.\s*(?:install|setFixedTime|setSystemTime)\b/,
+    random: /\bspyOn\s*\(\s*Math\s*,|\bMath\.random\s*=[^=]/,
+};
+
+/**
+ * A wait for a fixed time, the async-wait cause of flakiness
+ * (software_testing-14, strong). `setTimeout` under fake timers is not a wait.
+ */
+const SLEEPS = [
+    { pattern: /\.waitForTimeout\s*\(/g, name: 'waitForTimeout()' },
+    { pattern: /\bsetTimeout\s*\(/g, name: 'setTimeout()', exempt: 'clock' },
+];
+
+/** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
+const ASSERTS = /\b(?:expect|assert)\w*\s*[.(]|\.should\b/;
 
 /** Blanks comments and string bodies so keywords inside them do not match. */
 export function blankNoise(source) {
@@ -122,6 +151,32 @@ function findAll(source, starter, { skipParams = false, arrowBody = false } = {}
     return spans;
 }
 
+/**
+ * The body of the callback in each test call matching `starter`: the brace
+ * after the first `=>` or after the parameters of the first `function`, inside
+ * the call's own parentheses. A call with no callback there, such as
+ * `test.skip(condition, 'reason')` inside a test, is not a test. An arrow with
+ * no brace is an expression body, which runs to the end of the call.
+ */
+function testBodies(source, starter) {
+    const spans = [];
+    for (const match of source.matchAll(new RegExp(starter, 'g'))) {
+        const close = closingParen(source, match.index + match[0].length - 1);
+        if (close === -1) continue;
+        const call = source.slice(match.index, close);
+        const arrow = call.search(/=>/);
+        const fn = call.search(/\bfunction\b/);
+        if (arrow === -1 && fn === -1) continue;
+
+        const viaFunction = fn !== -1 && (arrow === -1 || fn < arrow);
+        const from = viaFunction ? afterParams(source, match.index + fn) : match.index + arrow + 2;
+        const braced = viaFunction || /^\s*\{/.test(source.slice(from));
+        const body = braced ? bodyAfter(source, from) : { start: from, end: close };
+        if (body) spans.push({ ...body, line: lineOf(source, match.index) });
+    }
+    return spans;
+}
+
 /** Control-flow hits inside a span, excluding any nested test bodies. */
 function hitsIn(source, span, nested) {
     const found = [];
@@ -136,14 +191,72 @@ function hitsIn(source, span, nested) {
     return found.sort((a, b) => a.line - b.line);
 }
 
+/** Index of the `)` that closes the `(` at `open`, or -1. */
+function closingParen(source, open) {
+    let depth = 0;
+    for (let i = open; i < source.length; i++) {
+        if (source[i] === '(') depth++;
+        else if (source[i] === ')' && --depth === 0) return i;
+    }
+    return -1;
+}
+
+/** The text of `argument` at bracket depth zero, up to its first top-level comma. */
+function topLevel(argument) {
+    let depth = 0;
+    let out = '';
+    for (const char of argument) {
+        if ('([{'.includes(char)) depth++;
+        else if (')]}'.includes(char)) depth--;
+        else if (depth === 0 && char === ',') break;
+        else if (depth === 0) out += char;
+    }
+    return out;
+}
+
+const COMPARISON = /===?|!==?|<=?|>=?/;
+const BOOLEAN_MATCHER = /^\s*\.\s*(?:not\s*\.\s*)?(?:(?:toBe|toEqual|toStrictEqual)\s*\(\s*(?:true|false)\s*\)|(?:toBeTruthy|toBeFalsy)\s*\(\s*\))/;
+
+/**
+ * `expect(a === b).toBe(true)` and `assert(a === b)`: the comparison runs
+ * before the matcher sees it, so a failure reports `false` and hides both
+ * values (software_testing-100: an assert observes less state than it can).
+ */
+function foldedComparisons(source, span) {
+    const found = [];
+    for (const match of source.slice(span.start, span.end).matchAll(/\b(expect|assert(?:\s*\.\s*ok)?)\s*\(/g)) {
+        const open = span.start + match.index + match[0].length - 1;
+        const close = closingParen(source, open);
+        if (close === -1) continue;
+        const argument = topLevel(source.slice(open + 1, close)).replace(/=>/g, '');
+        if (!COMPARISON.test(argument)) continue;
+        if (match[1] === 'expect' && !BOOLEAN_MATCHER.test(source.slice(close + 1))) continue;
+        found.push(lineOf(source, open));
+    }
+    return found;
+}
+
+/** A test body with comments dropped and whitespace collapsed; literals kept. */
+const normalisedBody = (source, span) => blankComments(source.slice(span.start, span.end + 1)).replace(/\s+/g, ' ').trim();
+
 export function checkFile(path, source) {
     const clean = blankNoise(source);
     const failures = [];
     const warnings = [];
     const weak = [];
+    const ambient = [];
+    const sleeps = [];
+    const unasserted = [];
+    const folded = [];
+    const bodies = [];
+    const controlled = kind => kind && CONTROLS[kind].test(clean);
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
-    const tests = findAll(clean, '\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
+    // The body follows the callback's `=>` or its parameter list. The first `{`
+    // after `test(` is the wrong one: in `async ({ page }) => {` it is the
+    // destructured parameter, which hid every Playwright body until 2026-11-01.
+    // Not `.test(`, which is a regex call such as `/^Maps/.test(description)`.
+    const tests = testBodies(clean, '(?<!\\.)\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
     // Both helper shapes, and an optional type annotation before the `=`.
     // Without arrow consts, moving a ternary into `const choose = q => ...`
     // hides it from this report entirely rather than demoting it to a warning;
@@ -159,11 +272,33 @@ export function checkFile(path, source) {
         for (const hit of hitsIn(clean, span, [])) {
             failures.push(`${path}:${hit.line}: ${hit.name} inside a test body (test starts line ${span.line})`);
         }
+        const body = clean.slice(span.start, span.end);
         for (const { pattern, name } of WEAK_ASSERTIONS) {
-            for (const match of clean.slice(span.start, span.end).matchAll(pattern)) {
+            for (const match of body.matchAll(pattern)) {
                 weak.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name}`);
             }
         }
+        for (const { pattern, name, exempt } of AMBIENT) {
+            if (controlled(exempt)) continue;
+            // Confirmed on the raw source: blanking turns `new Date('2026-11-01')` into `new Date(   )`.
+            const raw = new RegExp(pattern.source, 'y');
+            for (const match of body.matchAll(pattern)) {
+                raw.lastIndex = span.start + match.index;
+                if (!raw.test(source)) continue;
+                ambient.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body, and the file does not control it`);
+            }
+        }
+        for (const { pattern, name, exempt } of SLEEPS) {
+            if (controlled(exempt)) continue;
+            for (const match of body.matchAll(pattern)) {
+                sleeps.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body`);
+            }
+        }
+        if (!ASSERTS.test(body)) unasserted.push(`${path}:${span.line}: test has no assertion`);
+        for (const line of foldedComparisons(clean, span)) {
+            folded.push(`${path}:${line}: comparison inside the assertion; compare with a matcher so a failure shows both values`);
+        }
+        bodies.push({ at: `${path}:${span.line}`, body: normalisedBody(source, span) });
     }
 
     for (const span of helpers) {
@@ -173,7 +308,28 @@ export function checkFile(path, source) {
         }
     }
 
-    return { failures, warnings, weak };
+    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies };
+}
+
+/**
+ * One test body written twice in one file. The second copy adds no check, and
+ * a change that reaches one copy and not the other is the cost of duplication
+ * (code_quality-48).
+ *
+ * Only within a file. Fourteen bank tests share a body word for word and check
+ * fourteen different banks through their imports, as `const bank` does for
+ * `definitionsIn`.
+ */
+export function duplicatedTests(bodies) {
+    const copies = new Map();
+    for (const { at, body } of bodies) {
+        const key = `${at.slice(0, at.lastIndexOf(':'))}\n${body}`;
+        copies.set(key, [...(copies.get(key) ?? []), at]);
+    }
+
+    return [...copies.values()]
+        .filter(places => places.length > 1)
+        .map(places => `same test body at ${places.join(', ')}`);
 }
 
 function testFilesUnder(path) {
@@ -335,6 +491,11 @@ export function main(argv) {
     const failures = [];
     const warnings = [];
     const weak = [];
+    const ambient = [];
+    const sleeps = [];
+    const unasserted = [];
+    const folded = [];
+    const bodies = [];
     const definitions = new Map();
 
     for (const file of files) {
@@ -344,11 +505,17 @@ export function main(argv) {
         failures.push(...result.failures);
         warnings.push(...result.warnings);
         weak.push(...result.weak);
+        ambient.push(...result.ambient);
+        sleeps.push(...result.sleeps);
+        unasserted.push(...result.unasserted);
+        folded.push(...result.folded);
+        bodies.push(...result.bodies);
         definitions.set(path, definitionsIn(source));
     }
 
     const duplicates = duplicatedHelpers(definitions);
     const sameNames = sameNameHelpers(definitions);
+    const twiceWritten = duplicatedTests(bodies);
 
     // Each list under its own heading, so no total adds two kinds of finding.
     const report = (heading, entries) => {
@@ -363,10 +530,16 @@ export function main(argv) {
     report('Warnings — weak assertion inside a test', weak);
     report('Failures — copied helper', duplicates);
     report('Failures — control flow inside a test', failures);
+    report('Failures — ambient state inside a test', ambient);
+    report('Failures — fixed sleep inside a test', sleeps);
+    report('Failures — test with no assertion', unasserted);
+    report('Failures — comparison folded into a boolean assertion', folded);
+    report('Failures — same test body twice', twiceWritten);
 
-    if (failures.length || duplicates.length) return 1;
+    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten];
+    if (failed.some(list => list.length)) return 1;
 
-    console.log('\nNo control flow inside a test body, and no copied helper.');
+    console.log('\nNo test-body failure, and no copied helper or test.');
     return 0;
 }
 

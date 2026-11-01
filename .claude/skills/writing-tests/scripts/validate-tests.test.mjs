@@ -1,8 +1,259 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkFile, definitionsIn, duplicatedHelpers, sameNameHelpers } from './validate-tests.mjs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkFile, definitionsIn, duplicatedHelpers, duplicatedTests, main, sameNameHelpers } from './validate-tests.mjs';
 
 const filesOf = sources => new Map(Object.entries(sources).map(([file, source]) => [file, definitionsIn(source)]));
+const inTest = body => `it('does one thing', () => {\n${body}\n});\n`;
+const check = source => checkFile('s.test.ts', source);
+
+const CONTROL_FLOW = {
+    'if': 'if (ready) expect(a).toBe(1);',
+    'switch': 'switch (kind) { case 1: go(); }\nexpect(a).toBe(1);',
+    'try/catch': 'try { parse(bad); } catch (error) { expect(error).toBe(1); }',
+    'ternary': 'expect(score).toBe(reversed ? 2 : 4);',
+    '|| fallback': 'expect(a || b).toBe(1);',
+    'for': 'for (const x of xs) expect(x).toBe(1);',
+    'while': 'while (more()) next();\nexpect(a).toBe(1);',
+    'forEach': 'xs.forEach(x => expect(x).toBe(1));',
+};
+
+for (const [name, body] of Object.entries(CONTROL_FLOW)) {
+    test(`${name} inside a test body is a failure`, () => {
+        assert.deepEqual(check(inTest(body)).failures, [
+            `s.test.ts:2: ${name} inside a test body (test starts line 1)`,
+        ]);
+    });
+}
+
+test('an if and its else inside a test body are two failures', () => {
+    assert.deepEqual(check(inTest('if (ready) go();\nelse stop();\nexpect(a).toBe(1);')).failures, [
+        's.test.ts:2: if inside a test body (test starts line 1)',
+        's.test.ts:3: else inside a test body (test starts line 1)',
+    ]);
+});
+
+test('a loop in a describe body around the tests is parameterisation, not a failure', () => {
+    const source = "describe('banks', () => {\n    for (const bank of banks) {\n        it(bank.name, () => { expect(bank).toBe(1); });\n    }\n});\n";
+
+    assert.deepEqual(check(source).failures, []);
+});
+
+test('control flow in a module-level helper is a warning, not a failure', () => {
+    const source = 'function answer(question) {\n    if (question.likert) return 3;\n    return 0;\n}\n' + inTest('expect(answer(q)).toBe(0);');
+
+    const result = check(source);
+
+    assert.deepEqual(result.failures, []);
+    assert.deepEqual(result.warnings, ['s.test.ts:2: if in a test-file helper (helper starts line 1)']);
+});
+
+test('a typed arrow helper is read as a helper', () => {
+    const source = 'const choose: Strategy = question => question.likert ? 3 : 0;\n';
+
+    assert.deepEqual(check(source).warnings, ['s.test.ts:1: ternary in a test-file helper (helper starts line 1)']);
+});
+
+test('an object type on a helper parameter does not hide the helper body', () => {
+    const source = 'function order(ordered: ReadonlyArray<{ factor: string }>) {\n    if (ordered.length) return 1;\n}\n';
+
+    assert.deepEqual(check(source).warnings, ['s.test.ts:2: if in a test-file helper (helper starts line 1)']);
+});
+
+test('keywords inside comments and strings are not control flow', () => {
+    const source = inTest("// if (x) this would branch\nexpect(label).toBe('if (x) or y || z');");
+
+    assert.deepEqual(check(source).failures, []);
+});
+
+test('a Playwright test body after a destructured parameter is checked', () => {
+    const source = "test('opens', async ({ page }) => {\n    if (await page.isVisible()) await expect(page).toHaveTitle('x');\n});\n";
+
+    assert.deepEqual(check(source).failures, ['s.test.ts:2: if inside a test body (test starts line 1)']);
+});
+
+test('a test written with a function callback is checked', () => {
+    const source = "it('opens', function () {\n    if (open) expect(a).toBe(1);\n});\n";
+
+    assert.deepEqual(check(source).failures, ['s.test.ts:2: if inside a test body (test starts line 1)']);
+});
+
+test('a test with an expression body is checked', () => {
+    const source = "it('scores', () => expect(a || b).toBe(1));\n";
+
+    assert.deepEqual(check(source).failures, ['s.test.ts:1: || fallback inside a test body (test starts line 1)']);
+});
+
+test('a regex .test( call is not a test', () => {
+    const result = check(inTest('expect(/^Maps/.test(description)).toBe(true);'));
+
+    assert.deepEqual(result.bodies.map(body => body.at), ['s.test.ts:1']);
+});
+
+test('test.skip with a condition inside a test is not a second test', () => {
+    const source = "test('a survey', async ({ page }) => {\n    test.skip(likert === undefined, 'no survey');\n    await expect(page).toHaveTitle('x');\n});\n";
+
+    assert.deepEqual(check(source).bodies.map(body => body.at), ['s.test.ts:1']);
+});
+
+const WEAK = {
+    'toBeDefined()': 'expect(session).toBeDefined();',
+    'toBeTruthy()': 'expect(session).toBeTruthy();',
+    'toBeFalsy()': 'expect(session).toBeFalsy();',
+    'expect(typeof …)': "expect(typeof session).toBe('object');",
+    'length > 0': 'expect(list.length).toBeGreaterThan(0);',
+    'chai ok/exist': 'expect(session).to.be.ok;',
+};
+
+for (const [name, line] of Object.entries(WEAK)) {
+    test(`${name} inside a test is a weak assertion`, () => {
+        assert.deepEqual(check(inTest(line)).weak, [`s.test.ts:2: ${name}`]);
+    });
+}
+
+const AMBIENT = {
+    'Date.now()': 'session.createdAt = Date.now();\nexpect(store.size).toBe(1);',
+    'new Date()': 'session.createdAt = new Date();\nexpect(store.size).toBe(1);',
+    'Math.random()': 'const pick = Math.random();\nexpect(store.size).toBe(1);',
+};
+
+for (const [name, body] of Object.entries(AMBIENT)) {
+    test(`${name} inside a test is ambient state`, () => {
+        assert.deepEqual(check(inTest(body)).ambient, [
+            `s.test.ts:2: ${name} inside a test body, and the file does not control it`,
+        ]);
+    });
+}
+
+test('the clock is controlled when the file uses fake timers', () => {
+    const source = 'beforeEach(() => vi.useFakeTimers());\n' + inTest('session.createdAt = Date.now();\nexpect(store.size).toBe(1);');
+
+    assert.deepEqual(check(source).ambient, []);
+});
+
+test('a fixed date is not ambient state', () => {
+    const source = inTest("session.createdAt = new Date('2026-11-01');\nexpect(store.size).toBe(1);");
+
+    assert.deepEqual(check(source).ambient, []);
+});
+
+test('the random draw is controlled when the file spies on Math.random', () => {
+    const source = "beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));\n" + inTest('const pick = Math.random();\nexpect(pick).toBe(0);');
+
+    assert.deepEqual(check(source).ambient, []);
+});
+
+test('fake timers do not control the random draw', () => {
+    const source = 'beforeEach(() => vi.useFakeTimers());\n' + inTest('const pick = Math.random();\nexpect(store.size).toBe(1);');
+
+    assert.deepEqual(check(source).ambient, ['s.test.ts:3: Math.random() inside a test body, and the file does not control it']);
+});
+
+test('ambient state outside a test is not reported', () => {
+    const source = 'const STARTED = Date.now();\n' + inTest('expect(STARTED).toBe(1);');
+
+    assert.deepEqual(check(source).ambient, []);
+});
+
+test('waitForTimeout inside a test is a fixed sleep', () => {
+    const source = "test('answers', async ({ page }) => {\n    await page.waitForTimeout(600);\n    await expect(page).toHaveTitle('x');\n});\n";
+
+    assert.deepEqual(check(source).sleeps, ['s.test.ts:2: waitForTimeout() inside a test body']);
+});
+
+test('setTimeout inside a test is a fixed sleep', () => {
+    const source = inTest('await new Promise(resolve => setTimeout(resolve, 1_500));\nexpect(a).toBe(1);');
+
+    assert.deepEqual(check(source).sleeps, ['s.test.ts:2: setTimeout() inside a test body']);
+});
+
+test('setTimeout under fake timers is not a sleep', () => {
+    const source = 'beforeEach(() => vi.useFakeTimers());\n' + inTest('setTimeout(tick, 1_000);\nexpect(a).toBe(1);');
+
+    assert.deepEqual(check(source).sleeps, []);
+});
+
+test('fake timers do not excuse waitForTimeout', () => {
+    const source = "beforeEach(() => vi.useFakeTimers());\ntest('answers', async ({ page }) => {\n    await page.waitForTimeout(600);\n    await expect(page).toHaveTitle('x');\n});\n";
+
+    assert.deepEqual(check(source).sleeps, ['s.test.ts:3: waitForTimeout() inside a test body']);
+});
+
+test('a test with no assertion is reported on its first line', () => {
+    assert.deepEqual(check(inTest('store.create(1);')).unasserted, ['s.test.ts:1: test has no assertion']);
+});
+
+test('an assertion word in a comment does not count as an assertion', () => {
+    assert.deepEqual(check(inTest('// expect(a).toBe(1)\nstore.create(1);')).unasserted, ['s.test.ts:1: test has no assertion']);
+});
+
+const ASSERTING = {
+    'expect': 'expect(a).toBe(1);',
+    'expect.poll': 'await expect.poll(() => a).toBe(1);',
+    'node assert': 'assert.equal(a, 1);',
+    'a helper named for an assertion': 'expectScore(page, 3);',
+    'chai should': 'a.should.equal(1);',
+};
+
+for (const [name, body] of Object.entries(ASSERTING)) {
+    test(`a test that asserts with ${name} has an assertion`, () => {
+        assert.deepEqual(check(inTest(body)).unasserted, []);
+    });
+}
+
+const FOLDED = {
+    'expect(a === b).toBe(true)': 'expect(a === b).toBe(true);',
+    'expect(a !== b).toBe(false)': 'expect(a !== b).toBe(false);',
+    'expect(a > b).toBeTruthy()': 'expect(a > b).toBeTruthy();',
+    'expect(a <= b).not.toEqual(false)': 'expect(a <= b).not.toEqual(false);',
+    'assert(a === b)': 'assert(a === b);',
+    'assert.ok(a < b)': 'assert.ok(a < b);',
+};
+
+for (const [name, line] of Object.entries(FOLDED)) {
+    test(`${name} folds a comparison into a boolean`, () => {
+        assert.deepEqual(check(inTest(line)).folded, [
+            's.test.ts:2: comparison inside the assertion; compare with a matcher so a failure shows both values',
+        ]);
+    });
+}
+
+const NOT_FOLDED = {
+    'a matcher comparison': 'expect(a).toBe(b);',
+    'a comparison nested in a call': 'expect(count(a === b)).toBe(true);',
+    'an arrow inside the subject': 'expect(xs.filter(x => x)).toEqual([]);',
+    'a comparison with a non-boolean matcher': 'expect(a === b).toEqual(answer);',
+    'a comparison in an assert message': "assert.equal(total, 3, 'a < b');",
+};
+
+for (const [name, line] of Object.entries(NOT_FOLDED)) {
+    test(`${name} is not a folded comparison`, () => {
+        assert.deepEqual(check(inTest(line)).folded, []);
+    });
+}
+
+test('one test body written twice in one file is a duplicate', () => {
+    const source = "it('first', () => {\n    expect(a).toBe(1);\n});\nit('second', () => {\n    expect(a).toBe(1); // the same\n});\n";
+
+    assert.deepEqual(duplicatedTests(check(source).bodies), ['same test body at s.test.ts:1, s.test.ts:4']);
+});
+
+test('two test bodies that differ in a literal are not duplicates', () => {
+    const source = "it('first', () => {\n    expect(a).toBe('x');\n});\nit('second', () => {\n    expect(a).toBe('y');\n});\n";
+
+    assert.deepEqual(duplicatedTests(check(source).bodies), []);
+});
+
+test('one test body in two files is not a duplicate, since imports can make them differ', () => {
+    const bodies = [
+        ...checkFile('agile.test.ts', inTest('expect(bank).toHaveLength(400);')).bodies,
+        ...checkFile('devops.test.ts', inTest('expect(bank).toHaveLength(400);')).bodies,
+    ];
+
+    assert.deepEqual(duplicatedTests(bodies), []);
+});
 
 test('a helper renamed in its second spec file is still a copy', () => {
     const files = filesOf({
@@ -43,11 +294,51 @@ test('one helper name with two bodies is a warning, not a copy', () => {
     assert.deepEqual(sameNameHelpers(files), ['sit: different bodies in 2 spec files — a.test.js, b.test.js']);
 });
 
-test('a weak assertion inside a test is reported on its line', () => {
-    const source = "it('stores a session', () => {\n    expect(store.get('abc')).toBeDefined();\n    expect(typeof session.createdAt).toBe('number');\n});\n";
+/** Runs `main` on one file in a fresh folder, with the report silenced. */
+function exitCodeFor(source) {
+    const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
+    const file = join(folder, 's.test.ts');
+    writeFileSync(file, source);
+    const log = console.log;
+    console.log = () => {};
+    try {
+        return main(['node', 'validate-tests.mjs', file]);
+    } finally {
+        console.log = log;
+        rmSync(folder, { recursive: true });
+    }
+}
 
-    assert.deepEqual(checkFile('s.test.js', source).weak, [
-        's.test.js:2: toBeDefined()',
-        's.test.js:3: expect(typeof …)',
-    ]);
+const FAILING_FILES = {
+    'control flow': inTest('if (a) expect(a).toBe(1);'),
+    'ambient state': inTest('const now = Date.now();\nexpect(a).toBe(1);'),
+    'a fixed sleep': inTest('setTimeout(done, 10);\nexpect(a).toBe(1);'),
+    'no assertion': inTest('store.create(1);'),
+    'a folded comparison': inTest('expect(a === b).toBe(true);'),
+    'a test written twice': inTest('expect(a).toBe(1);') + inTest('expect(a).toBe(1);'),
+};
+
+for (const [name, source] of Object.entries(FAILING_FILES)) {
+    test(`a file with ${name} fails the run`, () => {
+        assert.equal(exitCodeFor(source), 1);
+    });
+}
+
+test('a file with a copied helper fails the run', () => {
+    const helper = 'function startQuiz(page) {\n    return page.click("#start");\n}\n';
+    const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
+    writeFileSync(join(folder, 'a.test.ts'), helper);
+    writeFileSync(join(folder, 'b.test.ts'), helper);
+    const log = console.log;
+    console.log = () => {};
+    try {
+        assert.equal(main(['node', 'validate-tests.mjs', folder]), 1);
+    } finally {
+        console.log = log;
+        rmSync(folder, { recursive: true });
+    }
+});
+
+test('a clean file passes the run, weak assertions included', () => {
+    assert.equal(exitCodeFor(inTest('expect(session).toBeDefined();')), 0);
 });

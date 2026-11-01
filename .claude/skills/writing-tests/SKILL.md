@@ -36,6 +36,19 @@ helpers. On 2026-11-01, across 80 files, it reported:
 | One helper name with different bodies | 8 | warning |
 | Weak assertion inside a test | 66 (domain 23, frontend 9, server 34, e2e 0) | warning |
 
+Later on 2026-11-01, the validator found that it had never read an e2e test
+body. It took the `{` of `async ({ page }) =>` as the body. With the body
+read, control flow inside a test went from 32 to 40: 9 new e2e hits, and 1
+false hit fewer. Five checks came in as failures on the same day:
+
+| Finding | Count |
+|---|---|
+| Ambient state inside a test | 5, all `Date.now()` in `server/tests/session-store.test.js` |
+| Fixed sleep inside a test | 4 in `e2e` |
+| Test with no assertion | 0 |
+| Comparison folded into a boolean assertion | 0 |
+| One test body written twice in one file | 0 |
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
@@ -167,6 +180,21 @@ Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
   `toBeTruthy()`, `toBeFalsy()`, `expect(typeof …)`, `length > 0` and chai
   `ok`/`exist` pass for almost any value. The validator counts them as
   warnings. Each one is correct only where "it exists" is the whole contract.
+- **No ambient state inside a test.** `Date.now()`, `new Date()` and
+  `Math.random()` fail unless the file controls them: fake timers for the
+  clock, a spy on `Math.random` for the draw. software_testing-83 (strong),
+  -101 (moderate).
+- **No fixed sleep.** `waitForTimeout()` always fails. `setTimeout()` fails
+  unless the file uses fake timers. Wait for a condition instead.
+  software_testing-14 (strong).
+- **Every test asserts.** A test body with no `expect`, `assert`, `should` or
+  helper named `expect…`/`assert…` fails. software_testing-97 (strong).
+- **Compare with a matcher, not inside the assertion.** `expect(a === b).toBe(true)`
+  and `assert(a < b)` fail, because a failure reports `false` and hides both
+  values. software_testing-100 (moderate).
+- **One test body is not written twice in one file.** The check is per file:
+  the bank tests share a body word for word and check different banks through
+  their imports. code_quality-48 (moderate).
 
 ## Fixing the shapes
 
