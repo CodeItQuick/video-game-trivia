@@ -44,12 +44,12 @@
 | E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
 | E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 |
 | E25 | Vibe and Agentic Coding | Widen the AI-Assisted Developer track with a Vibe Coding branch and an Agent Specs & Planning branch, and take the agentic coding ledger to L3. Complete 2026-11-01 |
-| E26 | Prompting Bank Depth | Take the Prompting bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E26 | Prompting Bank Depth | Take the Prompting bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E27 | How LLMs Work Bank Depth | Take the How LLMs Work bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E28 | Context & Retrieval Bank Depth | Take the Context & Retrieval bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
-| E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
+| E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
+| E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -17861,6 +17861,11 @@ exists for the e2e suite.
   lookup by stem that misses, or a draw that returns no question
 - The test passes in 50 consecutive full domain runs
 
+**Cause found by E31 on 2026-11-01:** four stems in `senior_tester.ts` are
+also stems in other banks. Citations are keyed by stem, so these draws resolve
+against the wrong bank. This is the QUIZ-247 class, and the fix is likely the
+same fix.
+
 ---
 
 ## E29 — Evaluating LLM Output Bank Depth
@@ -19462,6 +19467,93 @@ To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E31 row
 in the epics table record the completion date. The E31 header gains a
 completion paragraph with the final questions a claim and the line nearest
 its ceiling, which is where the next pass on this bank starts.
+
+---
+
+### QUIZ-493 · Three AI ledgers grade findings that the AI workflow ledger also grades
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** E26 and E31 on 2026-11-01. Each agent reported the overlap and drew a hand seam.
+
+ADR 0003 says that two banks may not own one subject. These rows grade the
+same findings as rows in `ai_workflow`:
+
+- `ai_code_review-22`, `-24` and `-33` against `ai_workflow-31`, `-08` and `-22`
+- `prompting-20` to `-28` against `ai_workflow`
+
+E32 AI-Assisted Workflow is the next epic, and it draws its lines over these
+findings. **The cost:** a regrade in one ledger leaves the other unchanged, and
+E32 can key new questions to a finding that two banks already own.
+
+**Acceptance Criteria:**
+- Each duplicated finding has one owning ledger, recorded in both ledger headers
+- The other ledger retires its row. Its questions are rewritten in place, never moved
+- `citation-entry-diff.mjs` reads 0 changed for each touched area
+- `validate-ledger.mjs` passes for every touched ledger
+
+---
+
+### QUIZ-494 · Four AI ledgers grade findings that a neighbouring AI ledger also grades
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** E29, E30 and E31 on 2026-11-01. Each agent reported the overlap and drew a hand seam.
+
+These rows grade the same findings, against ADR 0003:
+
+- `llm_evaluation-20`, `-22` and `-42` against `llm_fundamentals-08`, `-57` and `-09`
+- `llm_evaluation-24` against `llm_fundamentals-10`
+- `llm_fundamentals-114` against `llm_apis-33`
+- `agentic_coding-26` against `llm_apis-01` and `-02`
+- `ai_code_review-10` against `llm_fundamentals-32`
+
+No new question keys the duplicate rows. **The cost:** two banks can cite
+different grades for one finding after a regrade, and claim counts count it twice.
+
+**Acceptance Criteria:**
+- As QUIZ-487 did: one owner for each finding, recorded in both ledger headers
+- The other row is retired, and its questions are rewritten in place
+- `citation-entry-diff.mjs` reads 0 changed for each touched area
+
+---
+
+### QUIZ-495 · The friction gate does not read a setup split across string parts
+**Type:** Bug | **Priority:** P3
+**Discovered by:** E26 on 2026-11-01.
+
+`sharpening-quiz-questions/scripts/question-friction.mjs` reads a `setup` only
+when it is one string literal. A setup written as two parts joined by `+`
+is not counted. **The cost:** a long setup passes the friction gate unread.
+
+**Acceptance Criteria:**
+- The script counts a setup written in several joined parts
+- The gate reports any setup that exceeds the budget, in every tier file
+
+---
+
+### QUIZ-496 · The option gate flags "is often" as a passive verb
+**Type:** Bug | **Priority:** P3
+**Discovered by:** E26 on 2026-11-01.
+
+`sharpening-quiz-questions/scripts/option-parallelism.mjs` reads "is" before a
+word that ends in "-en" as the passive voice, so "is often" fails an option
+shape check. **The cost:** an author rewrites a correct option to satisfy the gate.
+
+**Acceptance Criteria:**
+- "is often" and similar adverbs do not read as passive
+- A true passive, for example "is written", still reads as passive
+
+---
+
+### QUIZ-497 · The grade-the-claim questioner test exceeds the test timeout
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** E30 on 2026-11-01. It timed out once in a full domain run.
+
+`domain/tests/questioner-factory.test.ts` creates a `grade-the-claim` questioner,
+which reads every ledger. Each depth epic makes the ledgers larger, so the test
+nears the default timeout. **The cost:** a red domain suite that is not a
+product failure, as QUIZ-490.
+
+**Acceptance Criteria:**
+- The cause of the time is measured and written in the Shipped note
+- The test passes in 50 consecutive full domain runs
 
 ---
 
@@ -21250,19 +21342,19 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding     | P2 | Yes       |
 | QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
 | QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-332 | Group the Prompting bank into categories                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-333 | Hold the Prompting tiers level and ratchet a per-category floor                                                               | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-334 | Take the Prompting ledger to L3                                                                                               | E26 Prompting Bank Depth        | P1 | No        |
-| QUIZ-335 | Harvest the folklore the Prompting distractors need                                                                           | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-336 | Evidence for the thinnest Prompting categories                                                                                | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-337 | Take the remaining Prompting categories to the gate                                                                           | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-338 | Map the Prompting ledger to the bank at L4                                                                                    | E26 Prompting Bank Depth        | P1 | No        |
-| QUIZ-339 | Grow the Prompting bank, round 1 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-340 | Offer the Prompting topics in the picker                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-341 | Grow the Prompting bank, round 2 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-332 | Group the Prompting bank into categories                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-333 | Hold the Prompting tiers level and ratchet a per-category floor                                                               | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-334 | Take the Prompting ledger to L3                                                                                               | E26 Prompting Bank Depth        | P1 | Yes       |
+| QUIZ-335 | Harvest the folklore the Prompting distractors need                                                                           | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-336 | Evidence for the thinnest Prompting categories                                                                                | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-337 | Take the remaining Prompting categories to the gate                                                                           | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-338 | Map the Prompting ledger to the bank at L4                                                                                    | E26 Prompting Bank Depth        | P1 | Yes       |
+| QUIZ-339 | Grow the Prompting bank, round 1 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-340 | Offer the Prompting topics in the picker                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-341 | Grow the Prompting bank, round 2 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
+| QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
 | QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
 | QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth    | P2 | Yes       |
 | QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth    | P1 | Yes       |
@@ -21289,45 +21381,45 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth | P1 | No        |
-| QUIZ-374 | Harvest the folklore the Evaluating LLM Output distractors need                                                               | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-375 | Evidence for the thinnest Evaluating LLM Output categories                                                                    | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-376 | Take the remaining Evaluating LLM Output categories to the gate                                                               | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-377 | Map the Evaluating LLM Output ledger to the bank at L4                                                                        | E29 Evaluating LLM Output Bank Depth | P1 | No        |
-| QUIZ-378 | Grow the Evaluating LLM Output bank, round 1 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-379 | Offer the Evaluating LLM Output topics in the picker                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-380 | Grow the Evaluating LLM Output bank, round 2 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-381 | Grow the Evaluating LLM Output bank, round 3 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-382 | Grow the Evaluating LLM Output bank, round 4 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-383 | Grow the Evaluating LLM Output bank, round 5 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
-| QUIZ-384 | Group the Building on LLM APIs bank into categories                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-385 | Hold the Building on LLM APIs tiers level and ratchet a per-category floor                                                    | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-386 | Take the Building on LLM APIs ledger to L3                                                                                    | E30 Building on LLM APIs Bank Depth | P1 | No        |
-| QUIZ-387 | Harvest the folklore the Building on LLM APIs distractors need                                                                | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-388 | Evidence for the thinnest Building on LLM APIs categories                                                                     | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-389 | Take the remaining Building on LLM APIs categories to the gate                                                                | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-390 | Map the Building on LLM APIs ledger to the bank at L4                                                                         | E30 Building on LLM APIs Bank Depth | P1 | No        |
-| QUIZ-391 | Grow the Building on LLM APIs bank, round 1 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-392 | Offer the Building on LLM APIs topics in the picker                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-393 | Grow the Building on LLM APIs bank, round 2 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-394 | Grow the Building on LLM APIs bank, round 3 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-395 | Grow the Building on LLM APIs bank, round 4 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-396 | Grow the Building on LLM APIs bank, round 5 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
-| QUIZ-397 | Group the Reviewing AI-Generated Code bank into categories                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-398 | Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor                                             | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-399 | Take the Reviewing AI-Generated Code ledger to L3                                                                             | E31 Reviewing AI-Generated Code Bank Depth | P1 | No        |
-| QUIZ-400 | Harvest the folklore the Reviewing AI-Generated Code distractors need                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-401 | Evidence for the thinnest Reviewing AI-Generated Code categories                                                              | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-402 | Take the remaining Reviewing AI-Generated Code categories to the gate                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-403 | Map the Reviewing AI-Generated Code ledger to the bank at L4                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P1 | No        |
-| QUIZ-404 | Grow the Reviewing AI-Generated Code bank, round 1 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-405 | Offer the Reviewing AI-Generated Code topics in the picker                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-406 | Grow the Reviewing AI-Generated Code bank, round 2 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth | P1 | Yes       |
+| QUIZ-374 | Harvest the folklore the Evaluating LLM Output distractors need                                                               | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-375 | Evidence for the thinnest Evaluating LLM Output categories                                                                    | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-376 | Take the remaining Evaluating LLM Output categories to the gate                                                               | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-377 | Map the Evaluating LLM Output ledger to the bank at L4                                                                        | E29 Evaluating LLM Output Bank Depth | P1 | Yes       |
+| QUIZ-378 | Grow the Evaluating LLM Output bank, round 1 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-379 | Offer the Evaluating LLM Output topics in the picker                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-380 | Grow the Evaluating LLM Output bank, round 2 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-381 | Grow the Evaluating LLM Output bank, round 3 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-382 | Grow the Evaluating LLM Output bank, round 4 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-383 | Grow the Evaluating LLM Output bank, round 5 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
+| QUIZ-384 | Group the Building on LLM APIs bank into categories                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-385 | Hold the Building on LLM APIs tiers level and ratchet a per-category floor                                                    | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-386 | Take the Building on LLM APIs ledger to L3                                                                                    | E30 Building on LLM APIs Bank Depth | P1 | Yes       |
+| QUIZ-387 | Harvest the folklore the Building on LLM APIs distractors need                                                                | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-388 | Evidence for the thinnest Building on LLM APIs categories                                                                     | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-389 | Take the remaining Building on LLM APIs categories to the gate                                                                | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-390 | Map the Building on LLM APIs ledger to the bank at L4                                                                         | E30 Building on LLM APIs Bank Depth | P1 | Yes       |
+| QUIZ-391 | Grow the Building on LLM APIs bank, round 1 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-392 | Offer the Building on LLM APIs topics in the picker                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-393 | Grow the Building on LLM APIs bank, round 2 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-394 | Grow the Building on LLM APIs bank, round 3 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-395 | Grow the Building on LLM APIs bank, round 4 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-396 | Grow the Building on LLM APIs bank, round 5 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
+| QUIZ-397 | Group the Reviewing AI-Generated Code bank into categories                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-398 | Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor                                             | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-399 | Take the Reviewing AI-Generated Code ledger to L3                                                                             | E31 Reviewing AI-Generated Code Bank Depth | P1 | Yes       |
+| QUIZ-400 | Harvest the folklore the Reviewing AI-Generated Code distractors need                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-401 | Evidence for the thinnest Reviewing AI-Generated Code categories                                                              | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-402 | Take the remaining Reviewing AI-Generated Code categories to the gate                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-403 | Map the Reviewing AI-Generated Code ledger to the bank at L4                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P1 | Yes       |
+| QUIZ-404 | Grow the Reviewing AI-Generated Code bank, round 1 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-405 | Offer the Reviewing AI-Generated Code topics in the picker                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-406 | Grow the Reviewing AI-Generated Code bank, round 2 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
+| QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
 | QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
 | QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth | P1 | No        |
@@ -21411,3 +21503,8 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |
 | QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | No |
 | QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | No |
+| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
+| QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
+| QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
