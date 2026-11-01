@@ -531,6 +531,204 @@ const contextRetrievalJuniorQuestions = [
         tags: ['Code & Repository Context', 'Context Order'],
         explanation: 'A 2025 study in the ASE Context Collection Challenge found the order of files and the granularity of retrieval changed completion quality: static-analysis chunks beat whole files by 6 percent and no context by 16 percent.'
     },
+    {
+        setup: 'A team compares the same model with and without retrieval on questions whose answers sit in a document collection.',
+        question: 'Which result has held from 2020 models to GPT-4?',
+        a: 'Retrieval makes answers less accurate',
+        b: 'Retrieval only helps creative writing',
+        c: 'Retrieval makes answers more accurate',
+        e: 'Retrieval has no measurable effect',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Accuracy'],
+        explanation: 'From 2020 seq2seq models to 2024 GPT-3.5, GPT-4 and Mixtral, retrieval improved factual accuracy on knowledge-intensive tasks where the answer is in the corpus. The gain is measured on such benchmarks, not on every task.'
+    },
+    {
+        setup: 'Your AI search answers sound very confident whenever they cite web pages.',
+        question: 'What did a study find search does to hedging?',
+        a: 'Search adds more caveats to answers',
+        b: 'Search makes no change to the tone',
+        c: 'It cuts hedging by up to 60 percent',
+        e: 'It makes answers refuse more often',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Confident Tone'],
+        explanation: 'A 2026 study of 11,000 real queries over five systems found adding search reduced hedging language by up to 60 percent while preserving confident language. Confident wording is not evidence that the sources support the answer.'
+    },
+    {
+        setup: 'Your team worries that approximate nearest-neighbor search will return worse answers than exact search.',
+        question: 'What did 2026 pipeline studies find?',
+        a: 'Approximate search cut answer quality in half',
+        b: 'Exact search is required for any production use',
+        c: 'Quality matched, and latency was lower',
+        e: 'Approximate search only works on images',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Exact or Approximate'],
+        explanation: '2026 studies of QA pipelines found HNSW approximate search matched exact search quality while cutting latency. Index structure decides latency and cost far more than answer quality.'
+    },
+    {
+        setup: 'A teammate adds a step where the same small model rewrites every question before searching.',
+        question: 'Did that rewrite step beat plain retrieval in one study?',
+        a: 'Yes, it doubled the accuracy',
+        b: 'Yes, and it cut latency too',
+        c: 'No, and it added latency',
+        e: 'It worked only in English',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Rewrite Step'],
+        explanation: 'A 2026 study of 12 quantized local generators found same-model query rewriting did not outperform standard retrieve-then-answer, while adding latency and failure points. Other rewriters and prompts can behave differently.'
+    },
+    {
+        setup: 'You rebuild your HNSW index with the same vectors added in a different order.',
+        question: 'Can that alone change which neighbors are found?',
+        a: 'No, order never affects the results',
+        b: 'Only if the vectors also change',
+        c: 'Yes, recall can shift noticeably',
+        e: 'Only for indexes over a billion vectors',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Insertion Order'],
+        explanation: 'A 2024 study using the default parameters of popular vector databases found insertion order and intrinsic dimensionality shifted HNSW recall against exact search by up to 12 points.'
+    },
+    {
+        setup: 'Your documents mix plain paragraphs with large tables of prices and limits.',
+        question: 'Which questions are most sensitive to how you split documents?',
+        a: 'Questions about the document title',
+        b: 'Questions answered by one sentence',
+        c: 'Questions answered from the tables',
+        e: 'Questions phrased in the future tense',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Table Questions'],
+        explanation: 'A 2026 study found table-dependent questions drove the largest accuracy differences between pipelines, a 33-point gap between basic and hierarchical splitting. Structure-aware table chunking also helped in a second study.'
+    },
+    {
+        setup: 'Your writer edits a help article so that the assistant will retrieve it more easily.',
+        question: 'Can people reliably judge what will retrieve better?',
+        a: 'Yes, writers judge it very accurately',
+        b: 'Yes, but only for short articles',
+        c: 'No, judgments fell to about chance',
+        e: 'Only engineers can judge it reliably',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Judging by Reading'],
+        explanation: 'A 2026 study found neither five engineers nor five LLMs could reliably pick which of two document versions would retrieve better, and majority decisions fell at or below chance. Test retrieval on the real index.'
+    },
+    {
+        setup: 'You add each section\'s heading path, such as Billing then Refunds, to the start of every chunk.',
+        question: 'What did a careful ablation find this does?',
+        a: 'It always hurts retrieval quality',
+        b: 'Any added text helps just as much',
+        c: 'It helps retrieval a little',
+        e: 'It doubles retrieval accuracy',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Heading Paths'],
+        explanation: 'A 2026 preregistered ablation found structure-aligned chunks with real heading paths beat contextualized windows and a shuffled-heading placebo, with small but consistent effects.'
+    },
+    {
+        setup: 'Retrieving more passages keeps raising the chance that the answer is somewhere in the prompt.',
+        question: 'Does answer quality keep rising along with it?',
+        a: 'Yes, quality follows recall upward',
+        b: 'Yes, with no limit at all',
+        c: 'No, it rises and then declines',
+        e: 'No, it falls from the start',
+        mmr: 100,
+        tags: ['Context Selection', 'Recall and Quality'],
+        explanation: 'Four independent studies on 2024 to 2026 models found answer quality first rises and then falls as passages are added, even while recall keeps rising. Hard negatives, passages that look relevant and are not, drive the decline.'
+    },
+    {
+        setup: 'Your generator is a small open model, and your users ask vague questions.',
+        question: 'Is a passage-filtering step more or less valuable here?',
+        a: 'Less valuable than with a strong model',
+        b: 'Of no value with any model',
+        c: 'More valuable than with a strong model',
+        e: 'Valuable only for very short questions',
+        mmr: 100,
+        tags: ['Context Selection', 'Weak Generators'],
+        explanation: 'A 2024 controlled study found a selection step helped weaker generators and ambiguous tasks most, while for a strong generator on a clear task, recall mattered most.'
+    },
+    {
+        setup: 'You need to shrink retrieved text to fit the prompt and want to lose little accuracy.',
+        question: 'Which simple method often worked best in a 2024 comparison?',
+        a: 'Summaries rewritten by another model',
+        b: 'Dropping words with low information',
+        c: 'Keeping only the most relevant sentences',
+        e: 'Cutting the text at a fixed length',
+        mmr: 100,
+        tags: ['Context Selection', 'Shrinking Text'],
+        explanation: 'A 2024 standardized comparison found extractive compression, which keeps whole relevant sentences, often beat abstractive summaries and token pruning, with up to 10 times compression and little accuracy loss.'
+    },
+    {
+        setup: 'Your corpus includes many facts that the model already knows well.',
+        question: 'What can removing those already-known facts do?',
+        a: 'Ruin answers to those questions',
+        b: 'Make the index much larger',
+        c: 'Speed retrieval with little quality loss',
+        e: 'Stop the model from answering anything',
+        mmr: 100,
+        tags: ['Context Selection', 'Known Facts'],
+        explanation: 'A 2025 study pruned 30 percent of a Wikipedia corpus, the knowledge the model already held, sped retrieval by 27 percent and lost under 2 points. That redundant knowledge had hurt questions the model could answer alone.'
+    },
+    {
+        setup: 'You switch to a reasoning model, hoping it will find facts buried in a long input.',
+        question: 'What did 2025 long-context benchmarks find?',
+        a: 'Reasoning models solved long inputs fully',
+        b: 'Reasoning removed the position effect',
+        c: 'Reasoning did not rescue long-context retrieval',
+        e: 'Reasoning helped only on short inputs',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Reasoning Models'],
+        explanation: 'Two 2025 benchmarks covering 2024 and 2025 reasoning models found that reasoning and chain-of-thought prompting did not rescue long-context retrieval, and reasoning models were more easily distracted.'
+    },
+    {
+        setup: 'Your small 8B generator gets more and more retrieved text per question.',
+        question: 'What did one study find past a few thousand tokens?',
+        a: 'Quality kept rising without any limit',
+        b: 'Nothing changed in answer quality',
+        c: 'Quality dropped off a sharp cliff',
+        e: 'Quality rose only for yes or no questions',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Small Generators'],
+        explanation: 'A 2026 end-to-end study with SPLADE retrieval and Mistral-8B found a context cliff: quality fell sharply once retrieved context passed about 2,500 tokens. Larger models and other tasks can place the cliff elsewhere.'
+    },
+    {
+        setup: 'Your code assistant often calls methods that do not exist on the project\'s types.',
+        question: 'Which kind of check fixed many such errors?',
+        a: 'Asking the model to be more careful',
+        b: 'Raising the model\'s temperature',
+        c: 'Static analysis of the repository',
+        e: 'Removing comments from the prompt',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Type Errors'],
+        explanation: 'A 2023 study let static analysis of the repository guide decoding, and a 1.1B model then beat text-davinci-003 on compilation. A 2024 study fed compiler feedback back in and improved GPT-3.5-Turbo and Code Llama by over 80 percent.'
+    },
+    {
+        setup: 'An IDE completion tool must answer within 200 milliseconds.',
+        question: 'Can it still use cross-file context in production?',
+        a: 'No, cross-file context is too slow',
+        b: 'Only by dropping the language model',
+        c: 'Yes, and acceptance rose in practice',
+        e: 'Only for files under ten lines',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Latency Budget'],
+        explanation: 'A 2026 production report at Ant Group combined dependency and similar-code context within a 200 ms budget, served over 10,000 developers, and raised completion acceptance by 18 percent.'
+    },
+    {
+        setup: 'Your team has only a small code model, but it is trained to use repository context.',
+        question: 'Can it beat much larger models without that context?',
+        a: 'Never, since size always wins',
+        b: 'Only on documentation tasks',
+        c: 'Yes, studies found it can',
+        e: 'Only when the repository is tiny',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Model Size'],
+        explanation: 'A 2023 study found a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion. Another 2023 study let a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation.'
+    },
+    {
+        setup: 'Your library\'s documentation is long on prose but has almost no code examples.',
+        question: 'What part of documentation helped models most in studies?',
+        a: 'Long descriptive prose about each function',
+        b: 'The list of contributors to the project',
+        c: 'Code examples that show the API in use',
+        e: 'The license text of the library',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Documentation Content'],
+        explanation: 'A 2026 study on four less-common Python libraries found example code contributed most to code generation, more than descriptive text and parameter lists, and a second 2026 study found example quality decided the gain.'
+    },
 ];
 
 export default contextRetrievalJuniorQuestions;

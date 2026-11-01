@@ -532,5 +532,203 @@ const contextRetrievalSeniorQuestions = [
         tags: ['Code & Repository Context', 'Explored Context'],
         explanation: 'A 2026 benchmark of 1,136 issue tasks with human-annotated gold context tracked agent trajectories and found substantial gaps between explored and utilized context. Agents favored recall over precision.'
     },
+    {
+        setup: 'A product team wants to use a 12 times cheaper model for its retrieval answers.',
+        question: 'What made that possible in a 2025 production study?',
+        a: 'Removing citations from the answers',
+        b: 'Shorter retrieved passages only',
+        c: 'Checking citations after generation',
+        e: 'A larger context window',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Cheaper Models'],
+        explanation: 'A 2025 production study added post-processing that cross-checks citations against retrieved articles, raised accuracy by 15.46 percent relative, and found this could let a model about 12 times cheaper keep comparable performance.'
+    },
+    {
+        setup: 'An automatic attribution checker disagrees with human annotators on hundreds of cases.',
+        question: 'What did a 2024 error analysis find behind most failures?',
+        a: 'Bugs in the benchmark\'s labels',
+        b: 'Claims written in passive voice',
+        c: 'Missed nuance and unseen information',
+        e: 'Very long cited documents',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Attribution Errors'],
+        explanation: 'AttributionBench analyzed over 300 errors and found most failures came from missed nuance and from a gap between what the model saw and what human annotators had. A fine-tuned GPT-3.5 reached about 80 percent macro-F1.'
+    },
+    {
+        setup: 'Doubling the retrieval corpus lifted a mid-sized model to match a larger one.',
+        question: 'What did a 2025 study say drove the gain?',
+        a: 'Better use of each retrieved passage',
+        b: 'Faster generation at inference time',
+        c: 'More answer-bearing passages being covered',
+        e: 'Fewer passages retrieved per question',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Coverage'],
+        explanation: 'A 2025 study found corpus scaling can match moving to a larger model tier, and the gain came mainly from coverage of answer-bearing passages, while how well the model used them stayed largely unchanged.'
+    },
+    {
+        setup: 'You compare your team\'s retrieval evaluation practice with industry interview data.',
+        question: 'What did 2025 interviews find about industry evaluation?',
+        a: 'Heavy reliance on automated metrics',
+        b: 'No evaluation of any kind',
+        c: 'Mostly human review, little automation',
+        e: 'Evaluation only by model vendors',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Industry Evaluation'],
+        explanation: 'Two 2025 interview studies found industry retrieval systems evaluated predominantly by humans rather than automated methods, with requirements focused on data protection, security and quality.'
+    },
+    {
+        setup: 'A 2022 embedding model was the first unsupervised model to beat BM25 on BEIR.',
+        question: 'Why does that not settle it for smaller models?',
+        a: 'BEIR has no English datasets',
+        b: 'BM25 was not tested on BEIR',
+        c: 'Smaller dense models still trailed BM25',
+        e: 'Unsupervised models cannot be deployed',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Smaller Embeddings'],
+        explanation: 'E5 in 2022 beat BM25 on BEIR without supervision, but a 2024 Dutch benchmark found only the larger dense models did. Smaller multilingual models still fell behind the keyword baseline.'
+    },
+    {
+        setup: 'Your clinical search must separate findings that are present from findings that are absent.',
+        question: 'Why is a plain embedding search risky here?',
+        a: 'Embeddings cannot store medical words',
+        b: 'Embeddings are too slow for clinics',
+        c: 'Embeddings often score negations as near-identical',
+        e: 'Embeddings only match exact spelling',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Clinical Negation'],
+        explanation: 'Three studies, on 2019 biomedical sentence embeddings, 2025 universal embeddings and 2026 dual encoders, found text embeddings largely blind to negation. A finding and its absence can score as near-identical.'
+    },
+    {
+        setup: 'You must cut retrieval latency without changing the embedding model.',
+        question: 'Which chunking change tends to lower latency?',
+        a: 'Smaller chunks with more overlap',
+        b: 'Doubling the number of chunks',
+        c: 'Larger chunks and fewer of them',
+        e: 'Splitting every sentence in two',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Latency Tuning'],
+        explanation: 'Two 2026 studies found larger segments reduced retrieval latency through lower index density, while more, smaller chunks enlarged the index and raised latency. The trade is against precision on short answers.'
+    },
+    {
+        setup: 'Your corpus includes engineering diagrams that carry key information in their layout.',
+        question: 'How did text-only chunking methods do on them?',
+        a: 'As well as on plain text',
+        b: 'Better than on plain text',
+        c: 'Poorly, whatever the method',
+        e: 'Well, if chunks were large',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Diagrams'],
+        explanation: 'A 2026 study on oil and gas enterprise documents found all four text-only chunking methods had limited effectiveness on piping and instrumentation diagrams, which encode meaning visually and spatially.'
+    },
+    {
+        setup: 'A vendor sells per-chunk LLM enrichment with summaries, keywords and questions.',
+        question: 'What did a preregistered test find under hybrid retrieval?',
+        a: 'Large gains over every baseline',
+        b: 'Gains only in a second language',
+        c: 'No gain over a free section-path prefix',
+        e: 'Lower recall than raw character windows',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Per-Chunk Enrichment'],
+        explanation: 'A 2026 study with a committed analysis plan found per-chunk LLM enrichment gave no planned-comparison gain over a free section-path prefix or over contextual retrieval under hybrid retrieval, at about 1,000 input tokens per chunk.'
+    },
+    {
+        setup: 'Your long-context model supports 128K tokens, so you retrieve hundreds of passages.',
+        question: 'What drives the decline in quality as you add more?',
+        a: 'Truncation of the final answer',
+        b: 'Passages in other languages',
+        c: 'Hard negatives that look relevant',
+        e: 'The model\'s tokenizer limits',
+        mmr: 300,
+        tags: ['Context Selection', 'Hard Negatives'],
+        explanation: 'Four studies on 2024 to 2026 models, including long-context models, found quality rises then falls as passages are added, and identified hard negatives, passages that look relevant and are not, as the driver.'
+    },
+    {
+        setup: 'A translate-then-compress pipeline is proposed for non-English retrieved context.',
+        question: 'How did it compare with compressing natively?',
+        a: 'It failed on every language tested',
+        b: 'It doubled the token cost',
+        c: 'Often matched it at half the tokens',
+        e: 'It only helped Chinese text',
+        mmr: 300,
+        tags: ['Context Selection', 'Translate First'],
+        explanation: 'A 2026 audit found English-trained compressors stripped useful content outside English, and a translate-then-compress pipeline matched or beat native compression at roughly half the token cost in three of five languages tested.'
+    },
+    {
+        setup: 'Your generator is a frontier model, and your questions are precise and well defined.',
+        question: 'What matters most for answer quality then?',
+        a: 'A heavy passage selection step',
+        b: 'Adding more distractor passages',
+        c: 'Recall, getting the evidence in',
+        e: 'Shorter questions from users',
+        mmr: 300,
+        tags: ['Context Selection', 'Strong Generators'],
+        explanation: 'A 2024 controlled study found that with a strong generator on clear tasks, improving knowledge recall was key and a selection step added little. Selection mattered more for weaker generators and ambiguous tasks.'
+    },
+    {
+        setup: 'You add chain-of-thought prompting to a long-context retrieval task.',
+        question: 'What did 2025 benchmarks find about reasoning models there?',
+        a: 'They ignored the distracting content',
+        b: 'They solved the task at any length',
+        c: 'They were more easily distracted',
+        e: 'They needed no retrieval at all',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Chain of Thought'],
+        explanation: 'Two 2025 benchmarks found chain-of-thought and reasoning models did not rescue long-context retrieval, and reasoning models were more easily distracted by irrelevant content.'
+    },
+    {
+        setup: 'In one industrial study, the best semantic quality and the best exact match came at different context sizes.',
+        question: 'What does that imply for choosing context length?',
+        a: 'Longer context is always better',
+        b: 'One length suits every goal',
+        c: 'The goal decides the length',
+        e: 'Context length never matters',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Choosing Length'],
+        explanation: 'A 2026 study with SPLADE and Mistral-8B found semantic quality peaked at small contexts and exact match at larger ones, with a quality cliff past about 2,500 tokens. The best context size depends on what you measure.'
+    },
+    {
+        setup: 'A production completion system splits cross-file context into dependency context and similar-code context.',
+        question: 'What did combining both buy at Ant Group?',
+        a: 'Slower completions above one second',
+        b: 'Lower acceptance than either alone',
+        c: 'Higher acceptance at fewer tokens',
+        e: 'Gains only for single-file projects',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Dual Context'],
+        explanation: 'A 2026 report at Ant Group found the dual-context approach raised completion acceptance by 18 percent, used about 25 percent of baseline tokens, and kept average latency at 156 ms for over 10,000 developers.'
+    },
+    {
+        setup: 'Your repair pipeline gives the model the whole surrounding repository for every bug.',
+        question: 'What did a 2024 study find about that broad context?',
+        a: 'It was always precise enough',
+        b: 'It fixed every bug it was shown',
+        c: 'It was often redundant and imprecise',
+        e: 'It made the model refuse to answer',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Broad Repair Context'],
+        explanation: 'A 2024 study of repository-level bugs found naive repository context often redundant, imprecise and over the prompt limit. A precise context extraction method raised repair by up to 160 percent.'
+    },
+    {
+        setup: 'A 2023 study trains a code model with repository context, then compares it with far larger models.',
+        question: 'Which larger model did it nearly match?',
+        a: 'None, it lost to every model',
+        b: 'Only models under one billion parameters',
+        c: 'StarCoderBase, about 70 times larger',
+        e: 'Only text-davinci-003 on prose',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Trained Context'],
+        explanation: 'RepoFusion, in 2023, trained models with repository context that beat the 73 times larger CodeGen-16B and closely matched the roughly 70 times larger StarCoderBase on single-line completion.'
+    },
+    {
+        setup: 'A method decomposes a coding task into steps and retrieves APIs by description.',
+        question: 'Which source did its preliminary study find noisy?',
+        a: 'In-file code around the target',
+        b: 'API information for each step',
+        c: 'Similar code from elsewhere',
+        e: 'The user\'s task description',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Noisy Sources'],
+        explanation: 'A 2025 ICSE study found in-file code and API information helped while similar code often added noise, degrading results by up to 15 percent. Its method retrieves APIs by semantic description instead.'
+    },
 ];
 exports.default = contextRetrievalSeniorQuestions;

@@ -529,6 +529,204 @@ const contextRetrievalStaffQuestions = [
         tags: ['Code & Repository Context', 'Oracle Context'],
         explanation: 'A 2026 benchmark found the best of seven models reached only 69.1 percent Pass@1 on output prediction even with oracle context, and longer contexts did not consistently improve results because of noise.'
     },
+    {
+        setup: 'Your system predicts per question whether retrieval will help, using only post-retrieval signals.',
+        question: 'What did 2026 studies find about such predictors?',
+        a: 'They cannot beat retrieving every time',
+        b: 'They need the model\'s internal weights',
+        c: 'They improve answers over always retrieving',
+        e: 'They only work without a retriever',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Retrieval Prediction'],
+        explanation: '2026 studies found post-retrieval query performance prediction correlated with answer quality, and selective retrieval guided by such predictors beat retrieving for every query, with the largest gains on hard queries.'
+    },
+    {
+        setup: 'You choose a generator for a retrieval system that must flag contradictory sources.',
+        question: 'Is picking the largest model enough to ensure faithfulness?',
+        a: 'Yes, faithfulness rises with size',
+        b: 'Yes, but only for English sources',
+        c: 'No, larger was not reliably more faithful',
+        e: 'No, smaller models are always better',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Model Scale'],
+        explanation: 'FaithEval in 2024 tested unanswerable, inconsistent and counterfactual contexts across open and proprietary models and found even state-of-the-art models struggled, and larger models were not necessarily more faithful.'
+    },
+    {
+        setup: 'Your evaluation of query rewriting used one prompt and small quantized local models.',
+        question: 'How far does a no-gain result generalize?',
+        a: 'To every rewriter and every model',
+        b: 'To all cloud models in production',
+        c: 'Only to that setup, not rewriting in general',
+        e: 'To any task that uses retrieval',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Generalizing Results'],
+        explanation: 'A 2026 study of 12 quantized local generators found same-model rewriting with the tested prompt did not beat standard retrieval and added latency. Its bound is one prompt on a reduced corpus, so it does not settle rewriting in general.'
+    },
+    {
+        setup: 'Two embedding models trade places on a benchmark when exact search is swapped for HNSW.',
+        question: 'What did a 2024 study find about such rank changes?',
+        a: 'They cannot occur with good parameters',
+        b: 'They come from tokenizer differences only',
+        c: 'HNSW reordered rankings by up to three',
+        e: 'They only occur on image data',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Rank Changes'],
+        explanation: 'A 2024 study found that running popular benchmarks with HNSW instead of exact KNN shifted model rankings by up to three positions, and that recall depended on intrinsic dimensionality and insertion order.'
+    },
+    {
+        setup: 'A 2020 dense passage retriever beat BM25 by 9 to 19 points on open-domain questions.',
+        question: 'Why did dense retrieval win in that study?',
+        a: 'It searched a bigger corpus',
+        b: 'It was tested out of domain',
+        c: 'It was trained on in-domain questions',
+        e: 'BM25 was misconfigured in that study',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Why Dense Won'],
+        explanation: 'The 2020 BERT-based dual encoder was trained on questions from the same domain it was tested on. That in-domain training is the boundary: BEIR later found dense retrievers often fall below BM25 out of domain.'
+    },
+    {
+        setup: 'Your neighbor-expansion policy recovers evidence split across chunk boundaries.',
+        question: 'What cost did a 2026 study weigh against the gain?',
+        a: 'A loss of recall on whole chunks',
+        b: 'A switch to a different embedding',
+        c: 'Extra tokens, kept low by selective expansion',
+        e: 'Loss of all citation links',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Expansion Cost'],
+        explanation: 'A 2026 study found static windowing and parent retrieval improve recall at a significant token cost. Its selective expansion reached 92.8 percent recall on boundary-split queries with 22.9 percent fewer chunks than static windowing.'
+    },
+    {
+        setup: 'A benchmark of seven embedding models finds the larger ones less stable across domains.',
+        question: 'What did it find about smaller embedding models?',
+        a: 'They failed outside their training domain',
+        b: 'They needed semantic chunking to work',
+        c: 'They held steadier across domains',
+        e: 'They matched only on finance texts',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Cross-Domain Stability'],
+        explanation: 'A 2025 benchmark of 90 chunker and model pairs across seven arXiv domains found smaller embeddings delivered more stable cross-domain performance than larger ones, and sentence splitting consistently beat other heuristics.'
+    },
+    {
+        setup: 'Your context-enriched chunks cost far more to build than late-chunked embeddings.',
+        question: 'What did that extra cost buy in a 2025 comparison?',
+        a: 'Lower relevance and completeness',
+        b: 'Nothing measurable at all',
+        c: 'Better semantic coherence',
+        e: 'Faster query latency only',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Context Cost'],
+        explanation: 'A 2025 comparison found contextual retrieval preserved semantic coherence more effectively at greater computational cost, while late chunking was more efficient but sacrificed relevance and completeness.'
+    },
+    {
+        setup: 'A university builds structure-aware chunks that keep table rows and nested headers together.',
+        question: 'What did a RAGAS evaluation find against standard chunking?',
+        a: 'Lower answer accuracy than baselines',
+        b: 'No change in retrieval relevance',
+        c: 'The highest answer accuracy tested',
+        e: 'Gains only on text paragraphs',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Nested Headers'],
+        explanation: 'A 2026 study on table-rich course documents found structure-aware chunking reached the highest answer accuracy, 0.73, and improved retrieval relevance and contextual precision over standard parsing and chunking.'
+    },
+    {
+        setup: 'Recent papers claim that token pruning beats extractive compression on long contexts.',
+        question: 'What did a standardized 2024 comparison find instead?',
+        a: 'Token pruning won on every task',
+        b: 'Abstractive summaries won on every task',
+        c: 'Extractive often beat token pruning',
+        e: 'No method preserved any accuracy',
+        mmr: 400,
+        tags: ['Context Selection', 'Pruning Claims'],
+        explanation: 'A 2024 standardized characterization found, despite recent claims, that token pruning often lagged extractive compression, which allowed up to 10 times compression with minimal degradation. Gains on summarization were marginal.'
+    },
+    {
+        setup: 'Your profiler predicts a latency break-even point for prompt compression on each GPU.',
+        question: 'What can compression also enable beyond speed?',
+        a: 'Training a new model from scratch',
+        b: 'Removing the need for retrieval',
+        c: 'Moving workloads to commodity GPUs',
+        e: 'Longer answers at the same cost',
+        mmr: 400,
+        tags: ['Context Selection', 'Memory Savings'],
+        explanation: 'A 2026 study found effective compression can reduce memory enough to move workloads from data center GPUs to commodity cards with about 0.3 seconds added latency, and that speed-ups appear only in a matched operating window.'
+    },
+    {
+        setup: 'A paper credits its gain to a clever reformulation of retrieved text.',
+        question: 'What control did a 2026 study say such claims need?',
+        a: 'A larger test set of questions',
+        b: 'A second language model judge',
+        c: 'Control for whether answers were retained',
+        e: 'A comparison with no retrieval at all',
+        mmr: 400,
+        tags: ['Context Selection', 'Retention Control'],
+        explanation: 'A 2026 comparison found answer retention the primary determinant of accuracy, so gains credited to specific transformations can be partly explained by how well they preserve answer-bearing content. Only a retention control settles it.'
+    },
+    {
+        setup: 'Your system runs the generator under several retrieval orders and clusters the results.',
+        question: 'What problem is this designed to reduce?',
+        a: 'Slow retrieval from large indexes',
+        b: 'Answers that change with document order',
+        c: 'Missing documents in the corpus',
+        e: 'High cost of embedding models',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Permutation Sensitivity'],
+        explanation: 'A 2026 study found answers varied substantially across permutations of the top-5 retrieved set, even with the gold document first, and ran the generator under multiple orders to stabilize the answer.'
+    },
+    {
+        setup: 'You re-examine an industry claim about context size using a retriever, not oracle documents.',
+        question: 'What did a 2026 reproduction find about such conclusions?',
+        a: 'They transfer unchanged to real pipelines',
+        b: 'Context size never matters in practice',
+        c: 'Idealized results do not always transfer',
+        e: 'Only proprietary models change behavior',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Idealized Setups'],
+        explanation: 'A 2026 SIGIR reproducibility study found retrieval order and context size interact strongly with retrieval quality and model choice, so conclusions from idealized setups do not always transfer to real pipelines.'
+    },
+    {
+        setup: 'A medical team counters lost in the middle without changing model weights.',
+        question: 'Which approach did a 2025 study evaluate?',
+        a: 'Fine-tuning on position-shuffled data',
+        b: 'Sampling five answers and voting',
+        c: 'Map-reduce over the context parts',
+        e: 'Doubling the context window size',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Weight-Free Fixes'],
+        explanation: 'A 2025 study proposed a map-reduce strategy for medical QA that answers over smaller parts of the retrieved context and then combines them, reducing lost-in-the-middle errors across several LLM backbones without weight changes.'
+    },
+    {
+        setup: 'Your team compares static-analysis guidance with simply using a larger code model.',
+        question: 'What did a 2023 study show is possible?',
+        a: 'Guidance never beats a larger model',
+        b: 'Guidance only helps dynamic languages',
+        c: 'A guided small model won',
+        e: 'Guidance lowered compilation rates',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Guided Decoding'],
+        explanation: 'A 2023 study let static analysis monitor decoding for type-consistent dereferences, and SantaCoder-1.1B then beat text-davinci-003 on compilation rate and next-identifier match.'
+    },
+    {
+        setup: 'You design a context collection pipeline for a code completion challenge.',
+        question: 'Which factors did a 2025 study highlight?',
+        a: 'Model size, temperature and latency',
+        b: 'Language, license and repository age',
+        c: 'Granularity, ordering and hybrid strategies',
+        e: 'Comments, tests and documentation',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Collection Pipelines'],
+        explanation: 'A 2025 study in the ASE Context Collection Challenge found the amount and order of context significantly influenced completion, and highlighted retrieval granularity, ordering and hybrid strategies for context collection.'
+    },
+    {
+        setup: 'Your private library\'s examples vary widely in complexity, readability and correctness.',
+        question: 'What did a 2026 study find about example quality?',
+        a: 'Any example helps equally',
+        b: 'Only correctness has any effect',
+        c: 'Moderate complexity and correctness helped most',
+        e: 'Longer examples always helped more',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Example Quality'],
+        explanation: 'A 2026 study across five private-library benchmarks found the best examples showed moderate complexity, semantic correctness and step-by-step execution patterns, and enhancing examples gave up to 22 percent accuracy gains.'
+    },
 ];
 
 export default contextRetrievalStaffQuestions;

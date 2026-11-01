@@ -531,5 +531,203 @@ const contextRetrievalMidQuestions = [
         tags: ['Code & Repository Context', 'Documentation Gains'],
         explanation: 'Studies from 2022 to 2026 found large gains: DocPrompting improved CodeT5 by 52 percent relative pass@1, and retrieved API documentation raised LLM performance by 83 to 220 percent on less-common Python libraries.'
     },
+    {
+        setup: 'An audit finds that many wrong AI search answers cite pages that contain the right fact.',
+        question: 'What does that tell you about where they fail?',
+        a: 'Retrieval found nothing useful',
+        b: 'The citations were invented',
+        c: 'Generation misused good evidence',
+        e: 'Users asked unclear questions',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Evidence Ignored'],
+        explanation: 'A 2026 audit of Google AI summaries on 14,175 queries found 56.16 percent of incorrect answers had supporting evidence in the cited sources. Better retrieval alone does not fix that generation failure.'
+    },
+    {
+        setup: 'A multimodal search system cites videos, and an audit checks its claims.',
+        question: 'Which claims were more likely to be unsupported?',
+        a: 'Claims quoted word for word from the video',
+        b: 'Claims about the video\'s title',
+        c: 'Claims that departed from the source wording',
+        e: 'Claims with no numbers in them',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Source Wording'],
+        explanation: 'A 2026 audit of Gemini 2.5 Pro over 11,943 claim and video pairs found claims departing from source vocabulary, or with low similarity to the transcript, were significantly more likely to be unsupported.'
+    },
+    {
+        setup: 'Your evaluation uses an automatic metric to decide whether each citation supports its sentence.',
+        question: 'Which case do such metrics handle worst?',
+        a: 'Citations in fully supported sentences',
+        b: 'Citations to very short documents',
+        c: 'Citations giving only partial support',
+        e: 'Citations written in English',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Partial Support'],
+        explanation: '2024 comparisons with human judgment found the best faithfulness metrics struggled most to separate partial support from full or no support, and no single metric was best across evaluations.'
+    },
+    {
+        setup: 'Your domain has labelled question and passage pairs, and BM25 is your current baseline.',
+        question: 'What did in-domain dense retrievers achieve in 2020?',
+        a: 'They lost to BM25 by 20 points',
+        b: 'They tied BM25 exactly',
+        c: 'They beat BM25 by 9 to 19 points',
+        e: 'They beat BM25 only on short passages',
+        mmr: 200,
+        tags: ['Search & Ranking', 'In-Domain Training'],
+        explanation: 'In 2020, a BERT-based dual encoder trained on in-domain questions beat BM25 by 9 to 19 points in top-20 passage accuracy. Out of domain the picture reverses, as BEIR later showed.'
+    },
+    {
+        setup: 'You choose between a general multilingual embedding model and one tuned for a single language.',
+        question: 'What did paired tests find between the leading models?',
+        a: 'The tuned model won by a wide margin',
+        b: 'The general model failed on Turkish',
+        c: 'No statistically significant difference at all',
+        e: 'Only the slowest model was accurate',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Paired Tests'],
+        explanation: 'A 2026 Turkish study used paired McNemar tests over 9,000 graded answers and found the three leading embedding models statistically indistinguishable, so language specialization gave no measurable advantage.'
+    },
+    {
+        setup: 'Your search runs inside one long document rather than across a corpus.',
+        question: 'Which chunker did a 2026 reproduction favor for that?',
+        a: 'Simple fixed-size splitting',
+        b: 'Paragraph splitting, every time',
+        c: 'An LLM-guided chunker',
+        e: 'No chunking at all',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'In-Document Search'],
+        explanation: 'A 2026 SIGIR reproduction found an LLM-guided chunker best for in-document retrieval, while simple structure-based methods matched or beat it across a corpus. Contextualized chunking helped corpus search and hurt in-document search.'
+    },
+    {
+        setup: 'Two embedding models differ in size, and you test both on the same chunking.',
+        question: 'What did studies find about their chunk sensitivity?',
+        a: 'Only small models are sensitive to chunking',
+        b: 'Larger models remove the need to tune it',
+        c: 'Models differ in which chunk size suits them',
+        e: 'All models prefer the same chunk size',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Chunk Sensitivity'],
+        explanation: '2025 and 2026 studies across five or more embedding models found larger models score higher but stay sensitive to poor segmentation, and models differ in which chunk size suits them.'
+    },
+    {
+        setup: 'Your questions are mostly single facts, and you consider indexing propositions, not passages.',
+        question: 'What did a 2025 comparison find for single-hop questions?',
+        a: 'Propositions lowered recall sharply',
+        b: 'Passages beat propositions clearly',
+        c: 'Propositions raised recall and accuracy',
+        e: 'Granularity had no effect at all',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Propositions'],
+        explanation: 'A 2025 study with DPR and Contriever and LLaMA-2-7B-Chat found proposition-level indexing raised Recall@20 by up to 6.8 points and gave the best exact match on single-hop questions. The advantage faded on multi-hop questions.'
+    },
+    {
+        setup: 'You plan the quality checks for a new enterprise retrieval system.',
+        question: 'Where do interview studies say checks are needed most?',
+        a: 'Only on the final generated answers',
+        b: 'Only on the user\'s question wording',
+        c: 'Early, at extraction and transformation',
+        e: 'Only on the language model\'s settings',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Quality Checks'],
+        explanation: 'A 2025 study of 16 practitioner interviews derived 15 data quality dimensions and found the new ones concentrated in early pipeline steps, with problems propagating downstream. That argues for front-loaded quality checks.'
+    },
+    {
+        setup: 'You rewrite retrieved documents into a cleaner style before the model reads them.',
+        question: 'What must the rewrite preserve to keep accuracy?',
+        a: 'The original formatting and layout',
+        b: 'The exact original word count',
+        c: 'The content that carries the answer',
+        e: 'The order of the original paragraphs',
+        mmr: 200,
+        tags: ['Context Selection', 'Rewriting Passages'],
+        explanation: 'A 2026 controlled comparison of fourteen representations across four generators found answer retention was the primary determinant of accuracy, and a 2025 study found some compressors dropped key details.'
+    },
+    {
+        setup: 'Your prompts are short, your GPUs are fast, and you add a prompt compressor.',
+        question: 'What can happen to end-to-end latency?',
+        a: 'It always falls by half',
+        b: 'It cannot change at all',
+        c: 'Compression overhead can erase the gain',
+        e: 'It falls only on CPUs',
+        mmr: 200,
+        tags: ['Context Selection', 'Compression Overhead'],
+        explanation: 'A 2026 study of 30,000 queries found compression sped things up only when prompt length, compression ratio and hardware matched. Outside that window the compression step dominated and cancelled the gain.'
+    },
+    {
+        setup: 'You add a confidence score to each retrieved passage and tell the model to use it.',
+        question: 'What did a 2026 study find about such scores?',
+        a: 'Models ignored them completely',
+        b: 'They raised accuracy on every benchmark',
+        c: 'Models used them, yet answered worse',
+        e: 'Only frontier models could read them',
+        mmr: 200,
+        tags: ['Context Selection', 'Confidence Scores'],
+        explanation: 'A 2026 study over six benchmarks and four models found models prompted to use confidence scores complied yet produced worse answers. What mattered was whether the model could act on the metadata for the task.'
+    },
+    {
+        setup: 'Your evaluation always places the gold document first in the retrieved set.',
+        question: 'What can still change the model\'s answer?',
+        a: 'Nothing, the gold document decides it',
+        b: 'Only the length of the question',
+        c: 'The order of the other documents',
+        e: 'Only the model\'s temperature',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Gold First'],
+        explanation: 'A 2026 study with top-5 retrieval found answers varied substantially across permutations of the retrieved set, even with the gold document fixed in first place.'
+    },
+    {
+        setup: 'Two papers on lost in the middle disagree, and each tested a small set of topics.',
+        question: 'What did a 2026 study identify as a major cause?',
+        a: 'Different tokenizers in the models',
+        b: 'Different hardware for each paper',
+        c: 'Variance from topic sampling',
+        e: 'Random errors in the answer keys',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Topic Sampling'],
+        explanation: 'A 2026 SIGIR reproducibility study found topic sampling a major source of variance, since small topic sets can mask or exaggerate ordering effects, and offered a calibration for stable topic counts.'
+    },
+    {
+        setup: 'Your long retrieved context buries key facts in the middle of the prompt.',
+        question: 'Which restructuring did a medical study find helpful?',
+        a: 'Moving all facts into one paragraph',
+        b: 'Doubling the length of the context',
+        c: 'Answering per part, then merging',
+        e: 'Removing every retrieved document',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Restructuring'],
+        explanation: 'A 2025 study on medical QA found a map-reduce strategy, answering over smaller parts of the retrieved context and then combining, reduced lost-in-the-middle errors without changing model weights.'
+    },
+    {
+        setup: 'You can retrieve in-file code, API information or similar snippets for a code task.',
+        question: 'Which source often hurt results in a 2025 study?',
+        a: 'In-file context around the cursor',
+        b: 'Information about relevant APIs',
+        c: 'Similar code snippets from elsewhere',
+        e: 'None of them ever hurt results',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Context Sources'],
+        explanation: 'A 2025 ICSE study found in-file code and API information significantly helped repository-level generation, while retrieved similar code often introduced noise and degraded results by up to 15 percent.'
+    },
+    {
+        setup: 'Two context pipelines give a code model the same files in different orders.',
+        question: 'Can the file order alone change completion quality?',
+        a: 'No, models ignore file order',
+        b: 'Only for files over 1,000 lines',
+        c: 'Yes, order changed quality significantly',
+        e: 'Only when no static analysis is used',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'File Order'],
+        explanation: 'A 2025 study in the ASE Context Collection Challenge found the amount and order of context significantly influenced code completion, and static-analysis chunks beat whole-file retrieval by 6 percent.'
+    },
+    {
+        setup: 'Your project defines many internal helper APIs that new code needs to call.',
+        question: 'Which retrieved information helped project-specific completion most?',
+        a: 'Similar code snippets from other projects',
+        b: 'Generic language documentation',
+        c: 'Information about internal APIs',
+        e: 'The project\'s commit history',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Project APIs'],
+        explanation: 'A 2025 study inferred internal API information without relying on imports and beat similar-code retrieval by 22.72 percent relative in exact match. Integrating it into other methods boosted code match by 47.80 percent on average.'
+    },
 ];
 exports.default = contextRetrievalMidQuestions;
