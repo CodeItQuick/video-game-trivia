@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../context_retrieval_questions/juni
 const mid_js_1 = __importDefault(require("../context_retrieval_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../context_retrieval_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../context_retrieval_questions/staff.js"));
+const context_retrieval_categories_js_1 = require("../context_retrieval_questions/context-retrieval-categories.js");
 class ContextRetrievalQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Context & Retrieval (Junior Retrieval Engineer)',

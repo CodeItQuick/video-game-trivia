@@ -118,17 +118,17 @@ const midPromptingQuestions = [
             'did not recover. Starting a fresh conversation with the full request is often cheaper than steering.'
     },
     {
-        setup: 'Your retrieval system returns a passage that contradicts a fact GPT-4o already knew correctly.',
-        question: 'How often did 2024 models adopt the wrong passage?',
-        a: 'Never',
-        b: 'Rarely',
-        c: 'Usually',
-        e: 'Always',
+        setup: 'A prompt scores very differently under small formatting changes, such as separators and casing.',
+        question: 'Which change made the sensitivity go away?',
+        a: 'A larger model',
+        b: 'More examples',
+        c: 'None of these',
+        e: 'Instruction tuning',
         mmr: 200,
-        tags: ['Retrieval Augmentation', 'Knowledge Conflicts'],
-        explanation: 'Six top models, GPT-4o among them, adopted incorrect retrieved content over their own correct ' +
-            'prior knowledge more than 60 percent of the time. The more unrealistic the error, the less often the model ' +
-            'took it. Retrieval quality is part of answer quality.'
+        tags: ['Prompt Sensitivity', 'Prompt Format'],
+        explanation: 'Format sensitivity did not go away with a larger model, with more few-shot examples or with instruction ' +
+            'tuning, in studies on open models. Larger models were somewhat more robust, but the effect stayed. Test ' +
+            'a prompt across several formats before you trust one score.'
     }
 ];
 exports.default = midPromptingQuestions;

@@ -13,6 +13,7 @@ export const lLMFundamentalsQuizDefinition: QuizDefinition = {
   questionerType: 'llm-fundamentals',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: lLMFundamentalsGameOver,
   statisticsComponent: lLMFundamentalsStatistics,
 };

@@ -217,7 +217,9 @@ describe('the banks that offer a topic picker', () => {
      * `system-design` was listed between QUIZ-178 and QUIZ-187, and
      * `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
      * their epic made the picker honest, and `agile` between QUIZ-249 and
-     * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291.
+     * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291,
+     * `llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
+     * between QUIZ-358 and QUIZ-366.
      */
     const UNDER_CONVERSION = [];
 

@@ -15,4 +15,5 @@ export const contextRetrievalQuizDefinition: QuizDefinition = {
   answerCount: 4,
   gameOverComponent: contextRetrievalGameOver,
   statisticsComponent: contextRetrievalStatistics,
+  topicsPickable: true,
 };

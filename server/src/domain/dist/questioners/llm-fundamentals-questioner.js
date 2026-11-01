@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../llm_fundamentals_questions/junio
 const mid_js_1 = __importDefault(require("../llm_fundamentals_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../llm_fundamentals_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../llm_fundamentals_questions/staff.js"));
+const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
 class LLMFundamentalsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is How LLMs Work (Junior LLM Practitioner)',
