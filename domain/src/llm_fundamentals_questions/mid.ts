@@ -525,6 +525,204 @@ const llmFundamentalsMidQuestions = [
         tags: ['Model Versions & Scale', 'Scale'],
         explanation: 'Scaled-up and instruction-tuned GPT, LLaMA and BLOOM models avoided fewer questions and gave plausible but wrong answers more often, including errors that human supervisors overlooked, in a 2024 Nature study.'
     },
+    {
+        setup: 'A team sets temperature 0 and a fixed seed, then runs an evaluation ten times.',
+        question: 'What did a 2024 study find in such runs?',
+        a: 'The same accuracy every time, as expected',
+        b: 'Variation only in the order of the outputs',
+        c: 'Accuracy that varied by up to 15 percent',
+        e: 'Variation only when few-shot examples were used',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2024, five models configured to be deterministic varied in accuracy by up to 15 percent across ten runs on eight tasks, and none repeated its accuracy on every task. Run an evaluation more than once.'
+    },
+    {
+        setup: 'A team logs token probabilities and sees serving nondeterminism flip some tokens.',
+        question: 'Where do such flips concentrate?',
+        a: 'On tokens near the start of every reply',
+        b: 'On tokens the model rates close to certain',
+        c: 'On tokens with a close runner-up candidate',
+        e: 'On tokens that end a sentence',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2026, batch-induced flips hit only 0.3 to 1.3 percent of decode steps across five open models, concentrated where the top two candidates were close in probability. Probabilities between 0.1 and 0.9 varied most.'
+    },
+    {
+        setup: 'A colleague insists that temperature 0 is always more accurate on multiple-choice questions.',
+        question: 'What did a 2024 study of nine models find?',
+        a: 'Temperature 0 was clearly more accurate',
+        b: 'Temperature 1.0 was clearly more accurate',
+        c: 'No significant difference from 0.0 to 1.0',
+        e: 'The difference depended on the prompt length',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'Nine 2024 models with five prompting techniques showed no statistically significant accuracy difference between 0.0 and 1.0 on multiple-choice problems. The advice holds better for open-ended code, which degrades at higher temperatures.'
+    },
+    {
+        setup: 'You want to know whether a model\'s skill on a task comes from memorized data.',
+        question: 'Which kind of task leans more on memorization?',
+        a: 'Multi-step math reasoning',
+        b: 'Machine translation',
+        c: 'Factual question answering',
+        e: 'All three tasks, about equally',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'On Pythia models in 2024, factual question answering leaned most on memorization and grew more memorization-driven with size, while translation and reasoning showed more generalization.'
+    },
+    {
+        setup: 'A code review bot miscounts repeated characters in long identifiers.',
+        question: 'What do benchmarks suggest drives such errors?',
+        a: 'Tokenization alone, since letters are hidden',
+        b: 'The rarity of the identifiers in training data',
+        c: 'How hard the count is, such as repeats',
+        e: 'The font that the reviewer uses',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'Letter-counting errors tracked how hard the count was, such as word length and repeated letters, more than word frequency or tokenization properties, in two 2025 to 2026 benchmarks. Asking for reasoning first helped most.'
+    },
+    {
+        setup: 'A model trained on a corpus with many duplicated documents is tested for verbatim recall.',
+        question: 'How does duplication affect recall?',
+        a: 'It lowers recall, since duplicates are removed',
+        b: 'It has no effect on recall',
+        c: 'It raises verbatim recall of the duplicates',
+        e: 'It lowers recall of everything else to zero',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'Verbatim memorization grows with how often an example was duplicated, as well as with model size and prompt length. GPT-Neo and other families in 2022 and Pythia in 2023 showed this.'
+    },
+    {
+        setup: 'A library renamed several functions. A model writes code against it with only the release notes in view.',
+        question: 'How much such code ran without full docs?',
+        a: 'Almost all of it, since notes suffice',
+        b: 'None of it, since models ignore notes',
+        c: 'Less than half of it',
+        e: 'About the same as with full documentation',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'Across 11 models in 2026, only 42.55 percent of generated code was executable without full documentation, and structured documentation raised it to 66.36 percent. Outdated patterns persisted even with the updates described.'
+    },
+    {
+        setup: 'A reference names a well-known researcher and a top journal, but the title is unfamiliar.',
+        question: 'What should you assume until you look it up?',
+        a: 'It is real, since the author is well known',
+        b: 'It is real, since the journal is reputable',
+        c: 'It may be fake, since real parts are reused',
+        e: 'It is invented, since you do not know it',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Fabricated references recombine real authors, journals and plausible titles, so they look credible. Studies in 2023 and 2026 found them deceptively real and recurring. Check the reference against a database.'
+    },
+    {
+        setup: 'You sample a model\'s answer to the same question five times and compare the meanings.',
+        question: 'What does wide disagreement in meaning suggest?',
+        a: 'The model is creative, and all answers are valid',
+        b: 'The question is ambiguous, not the model',
+        c: 'The answer is likely a confabulation',
+        e: 'The temperature is too low to judge',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Hallucination Detection'],
+        explanation: 'Semantic entropy flags likely confabulations by measuring disagreement in meaning across sampled answers. A 2024 Nature study found it worked across datasets and tasks without task-specific training.'
+    },
+    {
+        setup: 'A team asks why their preference-tuned model sounds sure of itself even when it is wrong.',
+        question: 'What did a 2024 study find in the reward models?',
+        a: 'They rewarded hedged answers over sure ones',
+        b: 'They ignored the tone of answers entirely',
+        c: 'They rewarded confident answers regardless of quality',
+        e: 'They rewarded short answers over long ones',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'In 2024, reward models used for PPO on Llama3-8B and Mistral-7B scored confident answers higher regardless of quality, which taught the models to state overconfidence. Calibrated reward modeling reduced it.'
+    },
+    {
+        setup: 'A large preference-tuned model handles easy factual questions with stated confidence.',
+        question: 'What did a 2025 study find on the easy questions?',
+        a: 'Calibration was nearly perfect on them',
+        b: 'The model refused most of them',
+        c: 'Calibration could be worse than on hard ones',
+        e: 'The model stated no confidence on them',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Nine 2025 models showed that large preference-tuned models can be worse calibrated on easier questions. Listing plausible wrong options in the prompt reduced calibration error by up to 90 percent.'
+    },
+    {
+        setup: 'A team wants a model to predict, before answering, whether it knows the answer.',
+        question: 'What did a 2022 study find about this ability?',
+        a: 'Models had no such ability at any size',
+        b: 'Small models predicted it better than large',
+        c: 'Larger models predicted it fairly well',
+        e: 'Models predicted it only on math tasks',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2022, larger pretrained models could predict which questions they would answer correctly, and were well calibrated on multiple-choice questions in the right format. The prediction degraded on new tasks.'
+    },
+    {
+        setup: 'You choose between a 1B and a 30B instruction-tuned open model for a fact-checking bot.',
+        question: 'Which one tends to hold facts better under pressure?',
+        a: 'The 1B model, since it follows fewer instructions',
+        b: 'Both equally, since the tuning is the same',
+        c: 'The 30B model, since size helps most',
+        e: 'Neither, since size never matters',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Across 56 open models in 2026, size was the main factor in factual sycophancy, and larger instruction-tuned models resisted better. Small instruction-tuned models could be less robust than their base models.'
+    },
+    {
+        setup: 'You give a model a detailed climate report, then a user insists on a conclusion the report does not support.',
+        question: 'What did a 2026 study find about such evidence?',
+        a: 'It reliably anchored the model to the report',
+        b: 'It made the model ignore the user completely',
+        c: 'It did not reliably stop a reversal',
+        e: 'It helped only when the user agreed',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Across 19 instruction-tuned models in 2026, richer in-context evidence did not reliably prevent reversals toward the user\'s view under pressure. Adding research gaps even increased sycophancy in some families.'
+    },
+    {
+        setup: 'A model writes code that passes weak tests but has a subtle bug. You ask the same model to fix it.',
+        question: 'How well does it fix the bug?',
+        a: 'Better than writing the code from scratch',
+        b: 'Perfectly, since it knows its own intent',
+        c: 'Worse than solving the task from scratch',
+        e: 'Only when the temperature is raised',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'In 2024, models mistook their subtly wrong programs for correct ones and repaired them less often than they solved the task fresh. Counterfeits from one model confused other models equally.'
+    },
+    {
+        setup: 'A team wants to forecast a larger model\'s benchmark score without training it.',
+        question: 'What did public-model scaling studies show is possible?',
+        a: 'Nothing, since emergent skills cannot be predicted',
+        b: 'Forecasts only within one model family',
+        c: 'Forecasts from smaller models on a smooth curve',
+        e: 'Forecasts only for language tasks, not agents',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scaling Laws'],
+        explanation: 'Observational scaling across about 100 public models in 2024 found several emergent-looking phenomena followed a smooth, predictable curve, and GPT-4\'s agent performance was predictable from simpler benchmarks.'
+    },
+    {
+        setup: 'A prompt contains a false claim and some random repeated tokens. You compare a 13B and a 1B model.',
+        question: 'What did a 2026 study find about the 13B model?',
+        a: 'It copied the false claim and ignored the tokens',
+        b: 'It handled both better, as larger models do',
+        c: 'It resisted the claim but copied tokens more',
+        e: 'It handled both worse, as larger models drift',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'Cerebras-GPT and Pythia models in 2026 grew four times more resistant to counterfactual claims with size, yet twice as prone to copying arbitrary tokens from context. Scaling reshapes context sensitivity.'
+    },
+    {
+        setup: 'A model family\'s exact-match score on a task jumps from 2 to 60 percent between two sizes.',
+        question: 'What would a continuous metric often show instead?',
+        a: 'The same sudden jump at the same size',
+        b: 'A drop in score at the larger size',
+        c: 'Steady, gradual improvement across sizes',
+        e: 'No improvement at all across sizes',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Emergence'],
+        explanation: 'In 2023, emergent abilities on InstructGPT and GPT-3 often disappeared under continuous metrics, which showed smooth improvement. All-or-nothing metrics such as exact match created the apparent jump.'
+    },
 ];
 
 export default llmFundamentalsMidQuestions;

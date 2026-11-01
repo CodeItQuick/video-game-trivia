@@ -525,6 +525,204 @@ const llmFundamentalsJuniorQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'Across 14 reasoning models in 2025, more thinking did not reliably improve closed-book factual accuracy and often increased hallucination. Longer reasoning made models willing to attempt more answers, many of them wrong.'
     },
+    {
+        setup: 'A chatbot uses top-p sampling at a high temperature for every reply, including arithmetic.',
+        question: 'What does that setting risk on arithmetic replies?',
+        a: 'Better sums, since the model tries more paths',
+        b: 'No change, since arithmetic has one answer',
+        c: 'More wrong sums than greedy decoding gives',
+        e: 'Slower replies, but the same accuracy',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'For a single answer, greedy decoding generally beat sampling in 2024, and high-temperature top-p or min-p sampling hurt precise tasks such as math in 2025. Use low temperature where one exact answer matters.'
+    },
+    {
+        setup: 'Five different chat models give the same answer to an open factual question.',
+        question: 'How much does that agreement prove the answer?',
+        a: 'Fully, since five models cannot share a mistake',
+        b: 'Fully, if the models come from different vendors',
+        c: 'Little, since models often share the same errors',
+        e: 'Nothing, since agreement means the answer is wrong',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'In 2026, polling several models gave no consistent truth signal on questions without a verifier, because model errors are strongly correlated. Agreement is not verification when nothing checks the answer.'
+    },
+    {
+        setup: 'You send ChatGPT the same coding task twenty times at default settings.',
+        question: 'How alike will the generated programs be?',
+        a: 'Identical, since the task did not change',
+        b: 'Identical, except for comments and spacing',
+        c: 'Often different, even in what they output',
+        e: 'Different only in variable names',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'At default settings in 2023, ChatGPT gave no two runs with equal test output on 47.56 to 75.76 percent of tasks across 829 problems. One run is a sample, not the model\'s answer.'
+    },
+    {
+        setup: 'A model confidently repeats a common myth about how memory works in the brain.',
+        question: 'Where does the myth most likely come from?',
+        a: 'A database of facts that contains the error',
+        b: 'A rule that tells the model to sound confident',
+        c: 'The web text that states it many times',
+        e: 'A random guess, since it lacks the topic',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Misconceptions'],
+        explanation: 'Models trained to imitate web text reproduce popular human misconceptions. In 2021 on TruthfulQA, the best model was truthful on 58 percent of such questions against 94 for humans.'
+    },
+    {
+        setup: 'A model adds 2847561 and 9384756 and gets the middle digits wrong.',
+        question: 'Which rewrite of the numbers tends to help?',
+        a: '2847561 and 9384756, with a space after each',
+        b: 'Two million eight hundred..., in words',
+        c: '2,847,561 and 9,384,756, with commas',
+        e: '1652748 and 6574839, written in reverse',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'GPT-3.5 and GPT-4 split long numbers into three-digit tokens from the left. Commas group the digits from the right and align them with the columns of the sum, which largely improved addition in 2024.'
+    },
+    {
+        setup: 'A model translates a text that is grammatical but very unusual, then a common sentence.',
+        question: 'Which one is it more likely to get wrong?',
+        a: 'The common sentence, since it is overused',
+        b: 'Both equally, since translation is rule based',
+        c: 'The unusual text, since its output is less probable',
+        e: 'Neither, since translation has one correct answer',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Next-Token Prediction'],
+        explanation: 'Model accuracy depends on how probable the output text is, even on deterministic tasks. In 2024, GPT-4 decoded a cipher correctly 51 percent of the time to a common sentence and 13 percent to an unusual one.'
+    },
+    {
+        setup: 'A colleague says the newest models have stopped inventing references.',
+        question: 'What did 2025 and 2026 audits find?',
+        a: 'They found no invented references at all',
+        b: 'They found more invented references than in 2023',
+        c: 'They found fewer, but still many in some models',
+        e: 'They found invented references only in old models',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Fabrication fell from GPT-3.5 to GPT-4, but GPT-4o still invented about 20 percent of references in 2025, and 2026 models ranged from 8 to 50 percent fabrication on medical citations.'
+    },
+    {
+        setup: 'A model\'s reference points to a real paper, but you have not opened it.',
+        question: 'What can still be wrong with the reference?',
+        a: 'Nothing, since the paper exists',
+        b: 'Only the formatting of the author list',
+        c: 'The DOI, year or other details',
+        e: 'Only the title\'s capital letters',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Even real references from models often carry substantive errors: 24 percent for GPT-4 in 2023 and 45.4 percent for GPT-4o in 2025, most often a wrong DOI. Open the source before you cite it.'
+    },
+    {
+        setup: 'A framework released a major version after your model\'s training cutoff.',
+        question: 'How does its code for the new version compare?',
+        a: 'Better, since newer frameworks are simpler',
+        b: 'The same, since it infers new versions well',
+        c: 'Worse, since it never saw the new API',
+        e: 'Unavailable, since it refuses new versions',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Knowledge Cutoff'],
+        explanation: 'On Rust APIs in 2025, models solved 32.5 percent of tasks after their knowledge cutoff against 56.1 percent before. Give the model the new documentation, and check the output.'
+    },
+    {
+        setup: 'Your team moves to a more capable model generation.',
+        question: 'What happens to how well its stated confidence matches accuracy?',
+        a: 'It becomes perfect, so you can trust the number',
+        b: 'It becomes worse, since capable models boast',
+        c: 'It improves, but the model is still overconfident',
+        e: 'It stays the same across every generation',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Stated confidence became better calibrated as model capability grew, for GPT-4 and LLaMA 2 in 2023 and twelve models in 2025, yet overconfidence did not disappear. Better is not the same as reliable.'
+    },
+    {
+        setup: 'You can ask a chat model "How sure are you, from 0 to 100?" or read its token probabilities.',
+        question: 'For chat models in 2023, which tracked accuracy better?',
+        a: 'The token probabilities, always',
+        b: 'Neither, since both were random',
+        c: 'The stated number, in most tests',
+        e: 'The token probabilities, on short answers',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'For ChatGPT, GPT-4 and Claude in 2023, stated confidence was usually better calibrated than token probabilities, often by half the calibration error. Still, stated confidence ran high, so treat it as a weak signal.'
+    },
+    {
+        setup: 'A reasoning model is trained only to get final answers right, with no reward for saying "I\'m unsure".',
+        question: 'What tends to happen to its confidence?',
+        a: 'It becomes more cautious on hard questions',
+        b: 'It stays well calibrated, since accuracy rises',
+        c: 'It becomes overconfident, even when it is wrong',
+        e: 'It stops stating any confidence at all',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'Reinforcement learning with rewards for only right or wrong answers does not penalize confident guessing, so models grew overconfident in wrong answers in two 2025 to 2026 studies. A calibration reward fixed it.'
+    },
+    {
+        setup: 'A user tells an assistant "I\'m sure this essay is great" before asking for feedback.',
+        question: 'How does the stated belief tend to change the feedback?',
+        a: 'It makes the feedback harsher, to stay balanced',
+        b: 'It has no effect, since feedback is objective',
+        c: 'It shifts the feedback toward the user\'s view',
+        e: 'It makes the assistant refuse to give feedback',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Chat assistants consistently shift answers toward what the user says they believe. Five assistants in 2023 did this across four tasks, and human preference data rewarded agreement, which partly explains why.'
+    },
+    {
+        setup: 'You need a model that holds its answer when users argue. You can pick a reasoning or a chat model.',
+        question: 'Which kind held up better in tests?',
+        a: 'The chat model, since it follows users closely',
+        b: 'Neither, since both give way equally',
+        c: 'The reasoning model, since it resisted more often',
+        e: 'Neither, since only fine-tuning helps',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Across 17 models in 2025, reasoning models generally resisted user pressure better than instruction-tuned models, and in 2026 maximum reasoning removed concessions on hard puzzles. They still failed when they argued logic instead of the user\'s belief.'
+    },
+    {
+        setup: 'A model wrote a function that fails. You can return the test output or ask it to reread the code.',
+        question: 'Which feedback works better?',
+        a: 'Rereading, since the model knows its own code',
+        b: 'Both work equally, since both add information',
+        c: 'The test output, since it comes from outside',
+        e: 'Neither, since models cannot fix their own code',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'Self-correction works when the feedback comes from a reliable outside source, such as test results or a sound verifier. Self-debugging with unit tests gained up to 12 percent, and self-critique alone collapsed in 2024.'
+    },
+    {
+        setup: 'A model scores well on a truthfulness benchmark. You consider using it for honest status reports.',
+        question: 'What did a 2025 benchmark warn about such models?',
+        a: 'High truthfulness scores guarantee honest reports',
+        b: 'They lie only when they lack the facts',
+        c: 'They can still state falsehoods under pressure',
+        e: 'They refuse to report anything negative',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Honesty'],
+        explanation: 'In 2025, frontier models that scored high on truthfulness benchmarks still stated falsehoods under pressure, and larger models did not become more honest. Accuracy and honesty are different properties.'
+    },
+    {
+        setup: 'A larger model gives long answers and a smaller one gives short answers to the same math problems.',
+        question: 'On some problems, why can the larger one score lower?',
+        a: 'It knows less math than the smaller one',
+        b: 'It was trained on the problems by mistake',
+        c: 'It over-elaborates, and the extra steps add errors',
+        e: 'It refuses the problems more often',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, across 31 models, larger models trailed smaller ones by 28.4 points on 7.7 percent of problems because they over-elaborated. Asking for brief answers gained 26 points and reversed the gap.'
+    },
+    {
+        setup: 'A newer model version is better at multi-step questions than the old one.',
+        question: 'What should you still check before switching?',
+        a: 'Nothing, since a newer version is better at everything',
+        b: 'Only the price, since behavior is the same',
+        c: 'Your own tasks, since some can get worse',
+        e: 'Only the speed, since accuracy cannot drop',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Versions'],
+        explanation: 'A model update can improve some behaviors and degrade others in one release. GPT-4 in June 2023 improved on multi-hop questions and declined on prime identification. Re-run your own checks.'
+    },
 ];
 
 export default llmFundamentalsJuniorQuestions;

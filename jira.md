@@ -16814,8 +16814,19 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-355 · Grow the How LLMs Work bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-354
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 39, zero empty cells, tier spread 1.00x. Lines hold 39 to 45. Aimed at
+claims still carrying one question. The append refused nothing. The hand read
+of every key against its stem caught one draft with the correct answer in `a`
+and a wrong one in `c` (junior, digit grouping), swapped before the apply.
+Five answers flagged for length, seven stems or setups over the friction
+budget and eight option-shape flags were fixed in the round file before the
+apply. Length, friction and parallelism 0 on the new questions. Entry diff
+**72 added, 0 changed, 0 removed**. None at the ceiling. 13 questions record a
+folklore distractor. Domain 445 and server 319 passing.
 **Discovered by:** planning E27 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-352 apply, less the

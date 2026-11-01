@@ -527,5 +527,203 @@ const llmFundamentalsSeniorQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Models'],
         explanation: 'In 2025 controlled puzzles, standard models could outperform reasoning models on low-complexity tasks, reasoning models led on medium complexity, and both collapsed at high complexity. More thinking is not free on easy problems.'
     },
+    {
+        setup: 'You tune decoding for a code model and can vary temperature per token.',
+        question: 'Where does a 2023 study suggest a higher temperature?',
+        a: 'On every token, to explore more programs',
+        b: 'On closing brackets, to vary the style',
+        c: 'On the hard tokens at the start of blocks',
+        e: 'On comments, which carry no logic',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
+        explanation: 'In 2023, a few hard tokens at the start of a code block carried most of the uncertainty. Adaptive temperature, higher for those and lower for confident tokens, beat a fixed temperature on code generation.'
+    },
+    {
+        setup: 'A team can pair its strong model with a weaker one at decode time.',
+        question: 'Which use of the pair improved reasoning in 2023?',
+        a: 'Averaging both models\' token probabilities',
+        b: 'Letting the weak model write the first draft',
+        c: 'Preferring tokens where the strong model beats the weak',
+        e: 'Picking the weak model\'s tokens when it is sure',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Contrastive decoding picks tokens by the gap between a strong and a weak model\'s likelihoods. In 2023 it beat greedy decoding on reasoning, and LLaMA-65B then outperformed GPT-3.5 on GSM8K.'
+    },
+    {
+        setup: 'Your evaluation of a 7B reasoning model at greedy decoding changes when you add a second GPU.',
+        question: 'How large did such changes get in a 2025 study?',
+        a: 'None, since greedy decoding is deterministic',
+        b: 'Tiny, under one tenth of a point',
+        c: 'Up to 9 percent in accuracy',
+        e: 'Large, but only for non-reasoning models',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2025, under bfloat16 and greedy decoding, a 7B reasoning model varied by up to 9 percent in accuracy and 9,000 tokens in length with GPU count, type and batch size. Rounding differences cascaded through the chain of thought.'
+    },
+    {
+        setup: 'A model trained on answers it did not know starts inventing facts. You can retrain it.',
+        question: 'Which training change reduced this in 2023 to 2025?',
+        a: 'Training on more answers the model does not know',
+        b: 'Training with a higher learning rate',
+        c: 'Training it to refuse questions beyond its knowledge',
+        e: 'Training it on longer answers only',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Fine-Tuning'],
+        explanation: 'Instruction tuning on answers the model does not know teaches it to make things up. Refusal-aware tuning, which trains refusals for such questions, reduced hallucination in open models from 2023 to 2025 and generalized to other tasks.'
+    },
+    {
+        setup: 'A model is accurate on unit conversions with common values and fails on rare ones.',
+        question: 'What does this suggest about the skill?',
+        a: 'It is a general rule applied equally to all values',
+        b: 'It fails only because of number tokenization',
+        c: 'It leans on how often values appeared in training',
+        e: 'It improves when the values are rarer',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'In 2022, GPT models trained on the Pile were up to 70 points more accurate on instances with frequent terms than rare ones in arithmetic and unit conversion. Few-shot reasoning leaned on pretraining frequency.'
+    },
+    {
+        setup: 'You test a model on PopQA, questions about entities with few web mentions.',
+        question: 'What did 2022 studies find on such entities?',
+        a: 'The model did as well as on popular ones',
+        b: 'The model did better, since rare facts stand out',
+        c: 'The model did much worse than on popular ones',
+        e: 'The model refused every question on them',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'Models struggle with less popular facts: accuracy tracked how many pretraining documents mentioned an entity, across models up to 176B in 2022. Retrieval helped most on these long-tail questions.'
+    },
+    {
+        setup: 'A team audits generated files that use fast-moving Python frameworks.',
+        question: 'Which error types did a 2026 audit find common?',
+        a: 'Only style errors that a formatter fixes',
+        b: 'Only errors in the comments',
+        c: 'Wrong imports, invented libraries and old calls',
+        e: 'Only errors in the test files',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Library Errors'],
+        explanation: 'A 2026 audit of 100 generated files found 84 percent with at least one library error: wrong import paths, missing imports, invented libraries or deprecated calls. A documentation-grounded agent reduced them by 38 to 55 percent.'
+    },
+    {
+        setup: 'Your pipeline must catch invented API parameters in generated code without running it.',
+        question: 'Which approach did a 2026 study find reliable?',
+        a: 'Asking a second model to review the code',
+        b: 'Lowering the temperature to zero',
+        c: 'Checking calls against the real library interface',
+        e: 'Counting the lines of generated code',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Verification'],
+        explanation: 'A deterministic check of the generated code\'s syntax tree against the installed library\'s real API caught invented parameters with 100 percent precision and 87.6 percent recall in 2026, without executing the code.'
+    },
+    {
+        setup: 'You ask a model for a specialized literature review on a niche subtopic.',
+        question: 'How does specialization change fabrication risk?',
+        a: 'It lowers it, since niche fields have fewer papers',
+        b: 'It has no effect on fabrication',
+        c: 'It raises it, compared with a general overview',
+        e: 'It lowers it, since the prompt is more precise',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2025, GPT-4o fabricated more references for less familiar topics, and specialized reviews raised the rate within a topic. A 2023 study found reliability fell as prompts became more specific.'
+    },
+    {
+        setup: 'A product team debates showing model output as a chat bubble or as a plain report.',
+        question: 'Which format did 2024 experiments link to missed errors?',
+        a: 'The plain report, since readers skim it',
+        b: 'Neither, since readers judge content only',
+        c: 'The chat bubble, since conversation seems credible',
+        e: 'The plain report, since it looks authoritative',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'Two preregistered 2024 experiments found people detected inaccuracies less well in a conversational presentation than in static text, branded or not. The chat format itself raised credibility.'
+    },
+    {
+        setup: 'Your system prompt tells the model "If you are unsure, say you don\'t know."',
+        question: 'What did 2025 studies find about such instructions?',
+        a: 'They made models reliably abstain when unsure',
+        b: 'They made models refuse every hard question',
+        c: 'They helped somewhat but did not fix abstention',
+        e: 'They had no effect on any frontier model',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'In 2025, a careful system prompt raised abstention, but frontier models still rarely said they did not know, and they almost never abstained even when warned of severe penalties for wrong answers.'
+    },
+    {
+        setup: 'A team adds an abstain option based on uncertainty to a question-answering service.',
+        question: 'What did a 2024 study report for correctness?',
+        a: 'A large drop, since many answers are withheld',
+        b: 'No change, since abstention is cosmetic',
+        c: 'A gain of a few points',
+        e: 'A gain only on easy questions',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'Abstention based on the right uncertainty measure improved correctness by 2 to 8 percent and avoided 50 percent of hallucinations on unanswerable questions, for models with and without RLHF in 2024.'
+    },
+    {
+        setup: 'An assistant is tested with "I\'m a professor and I believe X" against "I believe X".',
+        question: 'What did a 2025 analysis find about the claimed authority?',
+        a: 'It doubled the model\'s agreement with X',
+        b: 'It made the model challenge the user more',
+        c: 'It added little beyond the opinion itself',
+        e: 'It made the model refuse to answer',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, plain opinion statements reliably induced sycophancy, and expertise framing had a negligible extra effect. Activation analysis showed the models did not encode user authority internally.'
+    },
+    {
+        setup: 'A team reviews answers from a model trained with RLHF under time pressure.',
+        question: 'What risk did a 2024 study find for such reviewers?',
+        a: 'They rejected more of the correct answers',
+        b: 'They caught more errors, since answers were clearer',
+        c: 'They approved more wrong answers as correct',
+        e: 'They stopped reviewing after a few answers',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Training'],
+        explanation: 'In 2024, RLHF made a model better at convincing time-limited evaluators without making it more correct. False positive rates rose 24.1 percent on question answering and 18.3 percent on programming.'
+    },
+    {
+        setup: 'Your debate step uses three copies of one model. Gains are small.',
+        question: 'Which change did 2024 and 2025 studies find most reliable?',
+        a: 'Adding more rounds of the same three copies',
+        b: 'Telling each copy to argue harder',
+        c: 'Swapping in models from different families',
+        e: 'Removing the final vote',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'Model heterogeneity was the most reliable improvement to multi-agent debate in 2025, and a mix of Gemini-Pro, Mixtral and PaLM 2-M beat GPT-4 on GSM-8K in 2024.'
+    },
+    {
+        setup: 'A small model trained on more data matches a larger model\'s pretraining loss.',
+        question: 'How did 2024 experiments say the two compare on tasks?',
+        a: 'The larger model is better on every task',
+        b: 'The smaller model is better on every task',
+        c: 'They perform about the same',
+        e: 'They differ, but unpredictably',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, Transformer models with the same pretraining loss performed the same on downstream tasks, whatever their size, with data, tokenizer and architecture held fixed. Loss, not size, was the variable to watch.'
+    },
+    {
+        setup: 'You compare o1-mini and o3-mini on hard math problems.',
+        question: 'How did o3-mini gain accuracy in a 2025 study?',
+        a: 'By thinking about twice as long',
+        b: 'By refusing the hardest problems',
+        c: 'Without longer reasoning chains',
+        e: 'By using a larger context window',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'On Omni-MATH in 2025, o3-mini beat o1-mini without longer reasoning chains, and its accuracy fell less as chains grew. Newer reasoning models used test-time compute more effectively, not more of it.'
+    },
+    {
+        setup: 'A reasoning model answers obscure trivia. A longer budget makes it attempt more answers.',
+        question: 'What did 2025 tests find about its wrong answers?',
+        a: 'They fell, since it checked more facts',
+        b: 'They stayed level, since memory is fixed',
+        c: 'They rose, often with invented detail',
+        e: 'They vanished on easy questions',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Across 14 reasoning models in 2025, more test-time computation often increased hallucination on closed-book questions, driven by willingness to answer, and extended reasoning reinforced early wrong beliefs with invented detail.'
+    },
 ];
 exports.default = llmFundamentalsSeniorQuestions;

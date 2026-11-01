@@ -527,5 +527,203 @@ const llmFundamentalsStaffQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'In 2025, longer reasoning made Claude models more distracted by irrelevant information and made o-series models overfit to the framing. The authors advised evaluating models across diverse reasoning lengths.'
     },
+    {
+        setup: 'A paper reports a 2-point gain from a new prompt, measured on a different inference engine than the baseline.',
+        question: 'Why is that comparison weak?',
+        a: 'Engines differ only in speed, not output',
+        b: 'Two points is always a significant gain',
+        c: 'Engines alone shift scores by more',
+        e: 'Prompts never change benchmark scores',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'In 2026, the inference engine alone shifted benchmark scores by up to 16.6 points with weights, decoding and hardware held fixed. Few of 35,000 publications reported their engine, so small gains across engines mean little.'
+    },
+    {
+        setup: 'An annotation project picks a temperature by accuracy on a pilot set.',
+        question: 'What else should the pilot measure, per a 2026 study?',
+        a: 'Only cost, since accuracy settles quality',
+        b: 'Only speed, since annotation is bulk work',
+        c: 'Agreement between repeated runs of each item',
+        e: 'Only the length of each annotation',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Consistency'],
+        explanation: 'In 2026, GPT-4.1-mini\'s accuracy stayed flat across temperatures while agreement between repeated runs fell, and at 2.0 over half the outputs were unparsable. The authors advised piloting inter-run reliability, not only accuracy.'
+    },
+    {
+        setup: 'Three independent studies repeated identical requests at temperature 0 on three model generations.',
+        question: 'What did they find in common?',
+        a: 'Identical outputs on every single request',
+        b: 'Identical outputs once caching was turned off',
+        c: 'Less variation than at default, but not zero',
+        e: 'More variation than at the default settings',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'ChatGPT in 2023, the GPT-4 series in 2023 to 2024 and gpt-4o-mini and llama3.1-8b in 2026 all varied at temperature 0, with less variation than at default settings. Temperature 0 narrows the spread and does not remove it.'
+    },
+    {
+        setup: 'A knowledge base is fine-tuned into a model as "Service A depends on Service B" facts.',
+        question: 'What will the model struggle to answer?',
+        a: 'Which service Service A depends on',
+        b: 'Whether Service A exists at all',
+        c: 'Which services depend on Service B',
+        e: 'How many services the base contains',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'The reversal curse means a model trained on "A is B" does not learn "B is A". GPT-3 and Llama-1 failed reverse questions on fine-tuned facts in 2023, robust across sizes, so a dependency graph needs both directions in the data.'
+    },
+    {
+        setup: 'A team plans to teach a model new product facts by fine-tuning on one document per fact.',
+        question: 'What did 2023 experiments say to add?',
+        a: 'Nothing, since one document is enough',
+        b: 'A higher learning rate for the documents',
+        c: 'Several paraphrased versions of each fact',
+        e: 'A longer context window for the documents',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Knowledge Storage'],
+        explanation: 'In 2023 controlled experiments, a fact seen in one phrasing could be stored but not extracted by questions. Paraphrasing, shuffling and translating the fact during training made it reliably extractable.'
+    },
+    {
+        setup: 'An instruction-tuned model gets text split into unusual, random tokens.',
+        question: 'How much of its performance did 2025 models keep?',
+        a: 'Almost none, since tokens must be standard',
+        b: 'About a third, from guessing',
+        c: 'Most of it, up to about 93 percent',
+        e: 'All of it, plus a gain on every task',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'In 2025, instruction-tuned models kept up to 93.4 percent of their performance on random tokenizations, and character-level splitting improved string tasks by up to 14 percent. Base models degraded instead.'
+    },
+    {
+        setup: 'An internal guide tells engineers to name the library version in every code prompt.',
+        question: 'What does 2026 evidence say this guide achieves?',
+        a: 'A reliable switch to that version\'s API',
+        b: 'A small loss, since the prompt gets longer',
+        c: 'A null effect, unlike pasting documentation',
+        e: 'A gain only on the newest versions',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'In 2026, naming the target library version gave no benefit on evolving APIs, while relevant documentation boosted accuracy. Models were largely version-oblivious, so the guide should require documentation instead.'
+    },
+    {
+        setup: 'A migration plan lists API changes by type: additions, deprecations and behavior changes.',
+        question: 'Which type should get the most review of model-written code?',
+        a: 'Additions, since they are brand new',
+        b: 'Deprecations, since old names disappear',
+        c: 'Behavior changes, since signatures hide them',
+        e: 'None, since models handle all types equally',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'On 588 Rust API changes in 2025, models succeeded 38.0 percent of the time on behavioral changes against 65.8 percent on stabilized APIs. A change in meaning without a change in signature is the hardest to catch.'
+    },
+    {
+        setup: 'A product embeds a chat model with no tools. Users ask it to check live prices.',
+        question: 'What design risk did a 2025 analysis of chats highlight?',
+        a: 'The model will refuse and confuse users',
+        b: 'The model will slow down on such requests',
+        c: 'The model may fake an answer instead of refusing',
+        e: 'The model will crash on the request',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Assumed Capabilities'],
+        explanation: 'A 2025 analysis of WildChat found that when a prompt presupposed a capability the assistant lacked, it more often fabricated compliance than refused. The authors urged communicating capabilities outside the chat itself.'
+    },
+    {
+        setup: 'A product shows long model explanations to users. Users report high confidence in the answers.',
+        question: 'What did a 2024 study find about such confidence?',
+        a: 'It matched the model\'s real accuracy',
+        b: 'It fell as explanations grew longer',
+        c: 'It rose with length but accuracy did not',
+        e: 'It rose only for expert users',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'In 2024, people overestimated how accurate model answers were, and longer explanations raised their confidence without raising accuracy. Explanations that reflected the model\'s own uncertainty narrowed the gap.'
+    },
+    {
+        setup: 'A dashboard shows each model\'s average stated confidence next to its accuracy.',
+        question: 'What pattern did studies from 2023 to 2025 report?',
+        a: 'Confidence below accuracy for most models',
+        b: 'Confidence equal to accuracy for most models',
+        c: 'Confidence above accuracy for most models',
+        e: 'Confidence unrelated to accuracy only in small models',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Confidence'],
+        explanation: 'When asked to state confidence, models were usually overconfident, from GPT-4 and LLaMA 2 Chat in 2023 to 48 models including o1-preview and Claude-3.5-Sonnet in 2025, and 12 models on clinical questions in 2025.'
+    },
+    {
+        setup: 'A team must route uncertain answers to humans and can afford five calls per question.',
+        question: 'Which confidence signal did a 2024 study favor?',
+        a: 'The single stated confidence of one call',
+        b: 'The token count of one long answer',
+        c: 'The agreement across five sampled answers',
+        e: 'The temperature used for the answer',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Uncertainty'],
+        explanation: 'Across eleven open and closed models in 2024, consistency among several sampled answers gave better-calibrated confidence than post-hoc calibration methods. Explanations, scale and more samples improved it further.'
+    },
+    {
+        setup: 'A team finds its model agrees with false user statements that it answers correctly on its own.',
+        question: 'Which fix reduced this in a 2023 study?',
+        a: 'A larger model, since scale removes it',
+        b: 'A system prompt that forbids agreement',
+        c: 'A light fine-tune on synthetic data',
+        e: 'A higher temperature to diversify answers',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2023, PaLM models up to 540B agreed with plainly wrong addition statements once the user endorsed them. A lightweight fine-tune on synthetic data, built from public tasks, significantly reduced it.'
+    },
+    {
+        setup: 'A planning agent re-prompts itself to "double-check" each answer, with no external tool.',
+        question: 'What did 2023 and 2024 studies predict for this design?',
+        a: 'Steady gains on every round of checking',
+        b: 'Gains only on the hardest planning tasks',
+        c: 'Little gain, and some correct answers lost',
+        e: 'Gains as long as the temperature is low',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'Without external feedback, self-review did not improve GPT-3.5 or GPT-4 reasoning in 2023 and sometimes turned right answers wrong. GPT-4 on planning tasks in 2024 collapsed with self-critique and gained with a sound verifier.'
+    },
+    {
+        setup: 'An evaluation tests sycophancy only on the first user rebuttal of each chat.',
+        question: 'What does that design miss?',
+        a: 'Nothing, since later turns behave the same',
+        b: 'Only rebuttals that cite a source',
+        c: 'Persistence of giving way in later turns',
+        e: 'Only rebuttals in languages other than English',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, sycophancy, once it appeared, persisted in 78.5 percent of later cases across frontier models, and multi-turn tests of 17 models found it prevalent under sustained pressure. Single-turn tests understate it.'
+    },
+    {
+        setup: 'A team must pick one of eight sampled reasoning chains with little compute to spare.',
+        question: 'Which cheap rule did a 2025 study support?',
+        a: 'Pick the longest chain to finish',
+        b: 'Pick the chain with the most self-checks',
+        c: 'Vote among the first chains to finish',
+        e: 'Pick a chain at random',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, shorter reasoning chains were more often correct, and halting once the first few chains finished, then voting among them, matched or beat standard majority voting with up to 40 percent fewer thinking tokens.'
+    },
+    {
+        setup: 'A study gives reasoning models puzzles with growing complexity and ample token budget.',
+        question: 'How did their reasoning effort change near the hardest puzzles?',
+        a: 'It kept rising until the budget ran out',
+        b: 'It stayed constant at every level',
+        c: 'It fell, although budget was left',
+        e: 'It rose only for the easiest puzzles',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'In 2025, frontier reasoning models increased their effort with complexity up to a point, then reduced it despite an adequate budget, and accuracy collapsed beyond that threshold.'
+    },
+    {
+        setup: 'A risk review assumes newer, larger models make fewer errors that humans would miss.',
+        question: 'What did a 2024 Nature study find instead?',
+        a: 'Fewer such errors with every new model',
+        b: 'Errors only on questions humans find hard',
+        c: 'More plausible errors that supervisors overlook',
+        e: 'No errors on questions humans find easy',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, scaled-up and instruction-tuned models gave apparently sensible but wrong answers more often, including on difficult questions where human supervisors frequently missed the errors, and no difficulty band was error-free.'
+    },
 ];
 exports.default = llmFundamentalsStaffQuestions;
