@@ -8,30 +8,40 @@ description: Use when writing or revising a test in domain/tests, frontend/test,
 ## Overview
 
 A test with a branch in it asserts different things on different runs. Green
-then means "one of several things held", and red does not say which. The
-extreme case is already in this repo, at `server/tests/app.test.js:137`:
+then means "one of several things held", and red does not say which. A live
+case is at `server/tests/requeue.test.js:77`:
 
 ```js
-if (body.correctAnswer === false || body.correctAnswer === 'partial') {
-    expect(typeof body.questionReview.questionText).toBe('string');
-    // ...three more assertions
-}
+expect(queued.size).toBe(lastAnswer.correctAnswer === true ? 0 : 1);
 ```
 
-When the answer comes back correct, that test asserts nothing at all and passes.
-It has been green since it was written, and it is not testing anything on a run
-where the condition is false.
+The test answers with index 1 and does not know whether that answer is right.
+So it asserts 0 on one run and 1 on another, and neither run shows that the
+requeue works.
 
-**Confirmed baseline:** `scripts/validate-tests.mjs` reported **68 branches or
-loops inside test bodies across 7 of 16 test files** when this skill was
-written, plus 11 in test-file helpers. `work-style-questioner.test.ts` alone had
-26. Assume a test file has this until measured otherwise; it is the default
+The extreme case was `server/tests/app.test.js`, before the fix at lines 125 to
+141. Its four assertions sat behind
+`if (body.correctAnswer === false || …)`. On a run where the answer came back
+correct, the test asserted nothing and passed.
+
+**Confirmed baseline.** `scripts/validate-tests.mjs` on 2026-08-29 reported 68
+branches or loops inside test bodies across 7 of 16 test files, plus 11 in
+helpers. On 2026-11-01, across 80 files, it reported:
+
+| Finding | Count | Kind |
+|---|---|---|
+| Control flow inside a test body | 32 in 14 files | failure |
+| Control flow in a test-file helper | 27 in 10 files | warning |
+| One helper body copied into two spec files | 3 (`categoryOf` ×14, `UNREACHABLE` ×6, `HOST` ×2) | failure |
+| One helper name with different bodies | 8 | warning |
+| Weak assertion inside a test | 66 (domain 23, frontend 9, server 34, e2e 0) | warning |
+
+Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
-The same run reports **8 helpers defined in more than one spec file** — `HOST`
-in four, `SESSION` in three, `mountAndFlush`, `mockFetchSuccess`, `startQuiz`
-and `escapeForRegExp` in two each. Copies drift: a fix applied to one is
-silently absent from the other, and neither file admits the other exists.
+`HOST` is the clearest copy. `frontend/test/support/api.ts` exports it since
+QUIZ-054, and `claim-history.test.ts` and `delete-account.test.ts` still
+declare their own.
 
 **The distinction the count cannot make.** Control flow that *drives* the system
 is fine — answering 99 questions needs a loop. Control flow that *decides an
@@ -39,8 +49,11 @@ assertion* is not. The rule is therefore about `expect`, not about `for`:
 
 > Every `expect` in a test must run on every pass of that test.
 
-A loop that clicks is driving. A loop containing an `expect` whose subject
-changes per iteration is deciding. An `if` around an `expect` is always deciding.
+A loop that clicks is driving. A stub that holds one request open is driving:
+`if (call === 1) await answerHeld` at
+`frontend/test/features/gameplay/GamePlay.test.ts:266` decides no assertion. A
+loop with an `expect` whose subject changes per iteration is deciding. An `if`
+around an `expect` is always deciding.
 
 ## When to Use
 
@@ -80,17 +93,35 @@ This skill says what those tests may look like.
 ## Scope
 
 **In:** the shape of a test in `domain/tests`, `frontend/test`, `server/tests`
-and `e2e` — whether every assertion runs, and where control flow may live.
+and `e2e`. That is whether every assertion runs, where control flow may live,
+whether an assertion checks the value that the test knows, and where helpers
+and test doubles live.
 
 **Out:** what to test and how much. Coverage is a different argument, and a
 suite can be 100% covered and entirely vacuous, which is the failure this skill
 exists for.
 
-**Deferred:** naming, arrange/act/assert layout, fixture duplication, and the
-rest of test craft. Deferred deliberately on 2026-08-29: those are judgment with
-no measurable gate, and folding them in would turn a skill with a hard rule and
-a number into a style guide that gets skimmed. Add them once this one has been
-run and the 68 is coming down.
+**Admitted on 2026-11-01.** On 2026-08-29 this skill deferred naming,
+arrange/act/assert layout and fixture craft until the 68 came down. It came down
+to 32, so the craft topics were read against the two ledgers. Only what a
+ledger grades came in:
+
+- **Weak assertions**, as a counted warning. software_testing-97 (strong): the
+  number of assertions drives fault detection. software_testing-100
+  (moderate): written assertions observe less state than they can.
+- **Ambient state**, as a method for "fix the setup". software_testing-83
+  (strong) and -101 (moderate).
+- **Identifier names in full words.** code_quality-23 (strong),
+  software_testing-121 and -122 (moderate).
+
+**Still out:**
+
+- **Arrange/act/assert as a rule.** No graded claim supports it.
+  `CONTEXT.md` lists it as a quiz category, which is not evidence.
+- **A test title convention as an invariant.** No claim covers test titles.
+  "Test names" below is house style, with no gate.
+- **One assertion per test.** software_testing-97 says the reverse. Split a
+  test by behavior, never by assertion count.
 
 ## Invariants
 
@@ -100,7 +131,10 @@ Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
   without reaching an assertion is a test that passes when the system is broken.
 - **No `if`, `else`, `switch`, ternary or `||` fallback inside a test body.**
   Each one means the test does not know what it is asserting. `||` is included
-  because `expect(a || b)` hides which of the two held.
+  because `expect(a || b)` hides which of the two held. The validator also fails
+  an `if` in a stub inside a test body. That `if` drives, so do not delete it.
+  Move the stub to `support/` (for example `frontend/test/support/fetch-stubs.ts`),
+  where it becomes a warning.
 - **No `try/catch` to assert a throw.** Use `expect(() => …).toThrow()`. A
   `try/catch` that forgets to fail in the no-throw path passes silently.
 - **Loops may drive, never assert.** A `for` that clicks twenty-four times is
@@ -111,14 +145,30 @@ Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
   produces twelve named tests, each straight-line, each failing on its own.
 - **A driving loop is a named helper.** `playToGameOver(page, quiz)` reads as one
   step in the test. The same loop inline buries the assertions.
-- **No helper is defined in two spec files.** The second copy is the defect, not
-  the fifth. Two copies drift, and the file that has the stale one still passes.
+- **An e2e test does not branch on what is on screen.** `e2e/README.md`
+  "Conventions": `isVisible()` does not wait, so a probe races the re-render.
+  QUIZ-297 found the same inline heading compare in `double-click.spec.ts` and
+  `motion.spec.ts`, outside `waitForNextQuestion`, and both carried the same
+  flake. software_testing-14 and -15 (strong): async wait is a main cause of
+  flakiness in JavaScript. This is the second reason for a named driving helper:
+  the wait lives in one place.
+- **No helper body is copied into two spec files.** The validator compares
+  bodies, not names, so a rename does not clear a copy. The cost of a copy is
+  the change that reaches one copy and not the other (code_quality-48,
+  moderate). "Duplicated code must be removed" is folklore (code_quality-52),
+  so the rule is about copies that must change together, not about every shared
+  line. A name in two files with different bodies is a warning: read both, and
+  move them only if they must change together.
 - **Helpers live in `<test root>/support/`, not in a spec file.** A spec file
   holds tests. `e2e/support/quiz-catalog.ts` is the shape: named for its
   subject, importable, and impossible to copy by accident because importing is
   easier than retyping.
+- **Assert the exact value when the test knows it.** `toBeDefined()`,
+  `toBeTruthy()`, `toBeFalsy()`, `expect(typeof …)`, `length > 0` and chai
+  `ok`/`exist` pass for almost any value. The validator counts them as
+  warnings. Each one is correct only where "it exists" is the whole contract.
 
-## Fixing the four shapes
+## Fixing the shapes
 
 **Conditional assertion** — the vacuous pass.
 
@@ -132,7 +182,15 @@ expect(body.questionReview.answers).toHaveLength(4);
 ```
 
 If the condition genuinely varies, the test does not control its input. Fix the
-setup, not the assertion.
+setup, not the assertion. An assertion on a value that the test does not
+control is brittle by construction (software_testing-101). Look for the three
+ambient inputs (software_testing-83), and control the one that varies:
+
+| Input | Control it with |
+|---|---|
+| The clock | `vi.useFakeTimers().setSystemTime(…)`, and `vi.useRealTimers()` in `afterEach` |
+| A random draw | A questioner or bank built in the test, so the answer key is known. `server/tests/app.test.js:131` starts a `software-testing` session because every question in that bank has an explanation. |
+| The environment | Save and restore in `beforeEach`/`afterEach`, from one module in `support/` |
 
 **Loop containing expect** — one test pretending to be many.
 
@@ -162,12 +220,50 @@ try { parse(bad); expect.fail('should have thrown'); } catch (e) { /* ... */ }
 expect(() => parse(bad)).toThrow(/unparseable/);   // this instead
 ```
 
+**Weak assertion** — the test knows more than it checks.
+
+```js
+// Passes for any session with a numeric timestamp.
+expect(session).toBeDefined();
+expect(typeof session.createdAt).toBe('number');
+
+// session-store.js:21-35 says what create() stores.
+const created = store.create('abc', 'developer');
+expect(store.get('abc')).toBe(created);
+expect(created).toMatchObject({ questionerType: 'developer', winner: false, correctAnswer: null, reviews: [] });
+```
+
+If the value comes from the clock or a random draw, control that input first.
+Then the exact value is known.
+
+## Test names
+
+House style, not an invariant: no graded claim covers test titles.
+
+- **A title states the behavior that the test checks, and nothing more.**
+  `role-track.spec.ts` promises "each startable" and checks one start button. A
+  name that disagrees with its code raises cognitive load (code_quality-92,
+  moderate).
+- **No "should" and no "works correctly".** The models are
+  `frontend/test/features/role-track/RoleTrack.test.ts` and
+  `frontend/test/components/TagMasteryMap.test.ts`.
+- **Identifiers in a test are full words.** code_quality-23 (strong). A number
+  with a meaning gets a named constant that points at its source, as `SITTING`,
+  `FACTORS` and `WINDOWS` do in `domain/tests/work-style-questioner.test.ts`.
+- **Rename a file when you touch it, never in a sweep.** software_testing-24
+  (moderate): smell rules are widely judged too strict.
+
 ## Where helpers live
 
-```
-domain/tests/support/       frontend/test/support/
-server/tests/support/       e2e/support/
-```
+| Package | Test root | `support/` today | Language |
+|---|---|---|---|
+| domain | `domain/tests` | `games.ts`, `interleaving.ts`, `leadership.ts`, `sittings.ts`, `tiers.ts`, `work-style-bank.ts` | TS |
+| server | `server/tests` | `app.js`, `sittings.js` | JS |
+| frontend | `frontend/test` | `api.ts`, `fetch-stubs.ts`, `mounting.ts`, `quiz-game-over.ts`, `quiz-statistics.ts` | TS |
+| e2e | `e2e` | `candidate.ts`, `quiz-catalog.ts` | TS |
+
+Read the `support/` folder before you write a helper. `HOST` was copied after
+`api.ts` exported it.
 
 One module per subject, named for what it provides rather than for being a
 helper: `quiz-catalog.ts`, `candidate.ts`, `sittings.ts`, `mounting.ts`. A file
@@ -177,14 +273,21 @@ place to put something.
 **What moves.** Anything a spec file defines that is not a test: driving loops,
 answer strategies, mount wrappers, fetch mocks, shared constants like `HOST`.
 
+**Test doubles move first.** A double can carry its own mistakes
+(software_testing-36, moderate), and every copy carries them separately.
+`CONTEXT.md` defines Test Isolation as isolation from a dependency and from
+another test. Today `fakeAuth` has three bodies in three frontend specs, and
+six server specs declare `UNREACHABLE` and save `process.env.DATABASE_URL` by
+hand. Those are the next candidates for `support/`.
+
 **What stays.** A one-line arrangement used by a single test, where naming it
 would cost more than reading it. The test that says what it does in three lines
 does not need a helper.
 
-**The trigger is the second use, not the fifth.** `escapeForRegExp` is nine
-identical lines in two e2e specs; it should have moved the moment the second
-spec wanted it. Waiting for a third means the third is written by copying
-whichever copy was nearest.
+**The trigger is the second use, not the fifth.** `escapeForRegExp` was nine
+identical lines in two e2e specs. It had to move the moment the second spec
+wanted it. Waiting for a third means the third is written by copying whichever
+copy was nearest.
 
 **Moving a helper out is not hiding it.** The validator warns on control flow in
 helpers wherever they live — a support module gets read the same way, and a
@@ -192,12 +295,47 @@ conditional that decides an assertion is still a defect there. The reason to
 move is reuse and a spec file that reads as a list of behaviours, never to quiet
 the report.
 
+## Running one file
+
+| Package | Command, from the repo root |
+|---|---|
+| domain | `cd domain && npx vitest run tests/<file>` |
+| server | `cd server && npx vitest run tests/<file>` |
+| frontend | `cd frontend && npx vitest run --environment jsdom test/<file>` |
+| e2e | `npx playwright test e2e/<file>` |
+
+Do not use `npm test` in `domain` or `server` alone. That script is bare
+`vitest`, which watches and does not exit. The root scripts add `-- --run`.
+
+The server and e2e load `server/src/domain/dist`. After a change in
+`domain/src`, run the TypeScript build first, or those suites test the old code.
+
 ## Process
+
+Two paths. For a test that you write now, follow "Writing a new test". For an
+existing test file, follow steps 1 to 4.
+
+### Writing a new test
+
+1. Write the test in the shapes above.
+2. Run the validator on that file:
+   ```bash
+   node .claude/skills/writing-tests/scripts/validate-tests.mjs <file>
+   ```
+3. Fix every failure in your new test before the commit. Read every weak
+   assertion warning in it.
+4. Run the file with the command for its package.
+
+Do not stop between these steps. The Stop below is for an existing test. A new
+test has no guarantee yet to lose. Smells come in with the first commit and
+stay (software_testing-23, strong), and most flaky tests are flaky from the
+start (software_testing-16, moderate). So the commit that adds the test is the
+cheapest place to fix it.
+
+### 1. Measure an existing test file
 
 Work **one test file per invocation**. A sweep across seven files produces
 seven shallow rewrites and one enormous diff nobody reviews.
-
-### 1. Measure
 
 ```bash
 node .claude/skills/writing-tests/scripts/validate-tests.mjs <file>
@@ -210,6 +348,9 @@ moving into a helper; some are vacuous passes that have never tested anything.
 
 Driving or deciding. Deciding hits are defects and get fixed. Driving hits move
 into a named helper, and the helper gets no `expect` that varies by iteration.
+A regex cannot tell the two apart: heuristic smell detectors misclassify over
+70% of instances (software_testing-59, moderate). The classification is the
+work, not the count.
 
 ### 3. Stop
 
@@ -224,17 +365,14 @@ slowly.
 
 ### 4. Fix (only when asked)
 
-One file. Apply the shapes above. Then run the suite that owns it:
-
-```bash
-cd domain && npm test -- --run        # or: cd server && npm test
-cd frontend && npm test -- --run
-npm run e2e                            # from the root
-```
+One file. Apply the shapes above. Then run that file with the command for its
+package.
 
 A rewrite that makes a previously-vacuous test assert something may go red. That
 is the test finding a real defect, not a regression in your edit — read it before
-you "fix" it.
+you "fix" it. Then follow "Testing Tasks" in the root `CLAUDE.md`: if you do not
+know whether the test or the production code is wrong, say why it can be either,
+and ask the user.
 
 ## Common Mistakes
 
@@ -242,24 +380,30 @@ you "fix" it.
   keeping the body makes the test fail on the other path, which looks like the
   same bug and is not. Assert `x`, then assert the body.
 - **Moving a conditional into a helper to quiet the script.** The validator
-  warns rather than fails on helpers precisely because that is where this hides;
-  `e2e/lobby-smoke.spec.ts` currently has six such hits. A helper that decides an
-  assertion is the same defect one function further away.
+  warns rather than fails on helpers precisely because that is where this hides.
+  A helper that decides an assertion is the same defect one function further
+  away.
 - **Reading a loop over cases as a driving loop.** Nine `expect`s in a `for` is
   nine tests wearing one name. The failure message is the tell: if it cannot say
   which case broke, it should have been nine tests.
 - **Parameterising with a loop inside the test instead of around it.** Around it
   produces named tests that fail independently. Inside it produces one test that
   stops at the first failure and hides the rest.
-- **Treating the 68 as a cleanup task.** It is a list of places the suite may not
-  be testing what it claims. Work it one file at a time, when touching that file
-  anyway.
+- **Treating the counts as a cleanup task.** They are a list of places where the
+  suite may not test what it claims. Work them one file at a time, when you
+  touch that file anyway.
 - **Copying a helper into the second spec that needs it.** It is faster than
   extracting for exactly as long as it takes the two to diverge. `startQuiz` and
-  `escapeForRegExp` were copied between two e2e specs the day they were written.
+  `escapeForRegExp` were copied between two e2e specs the day they were written,
+  and `HOST` was copied after `support/api.ts` exported it.
+- **Renaming a helper to clear the report.** The validator compares bodies, so a
+  rename does nothing to a copy. QUIZ-054 renamed two `mountAndFlush` wrappers
+  that shared only a name. That was correct, because their bodies differed.
 - **Naming the module `helpers.ts`.** Everything qualifies, so everything lands
   there, and nobody can tell from an import what they are getting. Name it for
   the subject.
-- **Extracting a helper to quiet a warning.** The warning follows it into
-  `support/`. A conditional that decides an assertion is a defect at any
-  address; move helpers for reuse, fix them for correctness.
+- **Replacing a weak assertion with a guess.** An exact value that you did not
+  read from the production code or a fixture is a new defect. Name the source
+  line next to the constant: `const STARTING_MMR = 2000; // Player.mmr, domain/src/player.ts:6`.
+- **Splitting a test into one assertion each.** That lowers what the suite
+  detects (software_testing-97). Split by behavior.

@@ -1,7 +1,18 @@
 # Ideas for `writing-tests` and for test readability
 
-Date: 2026-11-01. Status: ideas only. No skill file or test file changed.
-The user picks the ideas. Each idea then gets its own diff.
+Date: 2026-11-01. Status: Part 1 applied on 2026-11-01 to
+`.claude/skills/writing-tests/`. Part 2 and the three examples are not applied.
+No test file changed.
+
+What changed from the ideas when applied:
+
+- The validator compares bodies only for functions and string constants. A
+  pure line count still failed the six `bank` lists, which read the same and
+  name different imports. The result is 3 copied helpers, not 21.
+- A name in two files with different bodies is now a warning (8 today).
+  QUIZ-054 renamed its `mountAndFlush` wrappers correctly: they shared only a
+  name, not a body. Idea 2 below misreads that.
+- Weak assertions are a counted warning: 66 today.
 
 Sources are the two graded ledgers, `docs/research/practice/software_testing.md`
 and `docs/research/practice/code_quality.md`, plus `CONTEXT.md`,
