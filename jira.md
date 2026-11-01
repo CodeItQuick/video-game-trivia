@@ -17845,7 +17845,19 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-377 · Map the Evaluating LLM Output ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **70 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+validator names each as a warning and passes. `validate-citation-wiring.mjs`
+passes, the dry run cites 40 of 40, and `citation-entry-diff.mjs --area
+llm_evaluation` reads 0 added, 9 changed, 0 removed against the commit before.
+Every one of the nine is a `boundary` or `sources` field of a claim that passes
+3 to 6 gave a second source (`-09`, `-10`, `-16`, `-21`, `-24`, `-26`, `-27`,
+`-35`, `-41`). No stem moved. The regenerated file ships in this diff, so the
+rounds diff clean against it. Domain 458 passing.
 **Depends on:** QUIZ-374, QUIZ-376
 **Discovered by:** planning E29 on 2026-11-01.
 

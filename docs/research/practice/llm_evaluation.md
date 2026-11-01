@@ -2,8 +2,8 @@
 
 - **Area:** `llm_evaluation`
 - **Banks:** `domain/src/llm_evaluation_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-313, for the Evaluating LLM Output
@@ -173,6 +173,7 @@ not the same bias in a 2026 judge, and `-06` and `-07` say exactly that.
 | 4 | 2026-11-01 | L3 | 3 | QUIZ-374 practitioner-belief pass aimed at the disconnect: 7 folklore rows (`-79`, `-83`, `-88`, `-94` to `-97`), each beside the finding that corrects it, and 13 keyable findings (`-78`, `-80` to `-82`, `-84` to `-87`, `-89` to `-93`: 3 strong, 10 moderate) |
 | 5 | 2026-11-01 | L3 | 3 | QUIZ-375 pass aimed at the thinnest lines, Benchmark Validity, Repeatability and Judge Validation: 11 keyable claims (`-98`, `-99`, `-101` to `-109`: 5 strong, 6 moderate), two folklore rows (`-100`, `-110`), and a second source on `-09`, `-35` and `-54` |
 | 6 | 2026-11-01 | L3 | 7 | QUIZ-376 pass, re-sliced from three queries to seven by QUIZ-375, aimed at Repeatability, Contamination, Benchmark Validity and Eval Sets: 18 keyable claims (`-111` to `-128`: 2 strong, 16 moderate), one folklore row (`-129`), and a source on `-26`, `-27` and `-50` |
+| 7 | 2026-11-01 | L4 | 0 | QUIZ-377 mapping pass: every question keys a `strong` or `moderate` claim, nothing rewritten, 70 uncovered keyable claims listed by line in `## Open gaps` |
 
 ### Queries already run
 
@@ -207,6 +208,19 @@ Verbatim, so a later pass can target what these did not reach.
 - `decontamination of training corpora effectiveness canary strings removing benchmark data before pretraining`
 
 ## Open gaps
+
+**Pass 7, the L4 mapping pass, ran no queries.** All forty questions already
+key a `strong` or `moderate` claim, and none keys folklore or a contested row,
+so nothing was rewritten and no index moved. `-20`, `-22` and `-42` keep their
+existing questions and key no new one, by the seam with `llm_fundamentals`. The
+rounds of E29 draw from the uncovered keyable claims below, by line:
+
+- **Judge Bias & Mitigation**, 9: `-64`, `-65`, `-66`, `-67`, `-68`, `-69`, `-82`, `-84`, `-85`
+- **Judge Validation**, 10: `-63`, `-70`, `-78`, `-81`, `-105`, `-106`, `-107`, `-108`, `-125`, `-126`
+- **Repeatability**, 12: `-49`, `-50`, `-51`, `-52`, `-53`, `-54`, `-80`, `-98`, `-99`, `-113`, `-114`, `-115`
+- **Benchmark Contamination**, 12: `-86`, `-87`, `-89`, `-90`, `-91`, `-92`, `-93`, `-116`, `-117`, `-118`, `-119`, `-120`
+- **Benchmark Validity**, 13: `-56`, `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-101`, `-102`, `-103`, `-104`, `-121`, `-122`
+- **Building Eval Sets**, 14: `-55`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-109`, `-111`, `-112`, `-123`, `-124`, `-127`, `-128`
 
 **The bank is drawn on six lines (QUIZ-371):** Judge Bias & Mitigation, Judge
 Validation, Repeatability, Benchmark Contamination, Benchmark Validity and

@@ -1616,7 +1616,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-26",
             "claim": "Benchmark contamination is widespread in popular models and grows over time",
             "grade": "strong",
-            "boundary": "1 to 45 percent contamination across six QA benchmarks for over 15 models, 2023. High contamination in Mistral, Llama, Yi and the top three Open LLM Leaderboard models, 2024. 8 to 18 percent of HumanEval found in RedPajama and StarCoder data",
+            "boundary": "1 to 45 percent contamination across six QA benchmarks for over 15 models, 2023. High contamination in Mistral, Llama, Yi and the top three Open LLM Leaderboard models, 2024. 8 to 18 percent of HumanEval found in RedPajama and StarCoder data. Test-set misuse across 31 LLMs on math benchmarks, 2024",
             "role": "key",
             "sources": [
                 {
@@ -1639,6 +1639,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
                     "authors": "Shuo Yang et al.",
                     "year": 2023
+                },
+                {
+                    "n": 186,
+                    "title": "Benchmarking Benchmark Leakage in Large Language Models",
+                    "url": "https://consensus.app/papers/details/947b1796048b51f8bd56cb76085da613/?utm_source=claude_desktop",
+                    "authors": "Rui-Jie Xu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2518,7 +2525,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-27",
             "claim": "Contamination does not inflate every benchmark equally: accuracy rose up to 14 percent on contaminated C-Eval and barely moved on contaminated MMLU",
             "grade": "moderate",
-            "boundary": "15 models, 2023. On a fresh GSM8K-style set, several families dropped up to 8 percent while frontier models showed minimal overfitting, 2024",
+            "boundary": "15 models, 2023. On a fresh GSM8K-style set, several families dropped up to 8 percent while frontier models showed minimal overfitting, 2024. BERT models in 2022 memorized some contaminated data without exploiting it",
             "role": "key",
             "sources": [
                 {
@@ -2534,6 +2541,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/abd244de0b8c575ca6bdcd40e88cce60/?utm_source=claude_desktop",
                     "authors": "Hugh Zhang et al.",
                     "year": 2024
+                },
+                {
+                    "n": 203,
+                    "title": "Data Contamination: From Memorization to Exploitation",
+                    "url": "https://consensus.app/papers/details/28322294e4ca50328f416aa758986d12/?utm_source=claude_desktop",
+                    "authors": "Inbal Magar et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -7099,7 +7113,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-35",
             "claim": "Small benchmark perturbations, such as a change of answer-choice order or answer-selection method, move a model up to 8 places on an MMLU leaderboard",
             "grade": "moderate",
-            "boundary": "2024 open models. Prompt wording sensitivity is owned by `prompting`, see the header",
+            "boundary": "2024 open models. Shuffling the answer contents lowered MMLU accuracy for every 2024 model tested, unequally. Prompt wording sensitivity is owned by `prompting`, see the header",
             "role": "key",
             "sources": [
                 {
@@ -7107,6 +7121,13 @@ exports.citationsByStem = {
                     "title": "When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards",
                     "url": "https://consensus.app/papers/details/4f0588216ffc5aa5b198666646912534/?utm_source=claude_desktop",
                     "authors": "Norah A. Alzahrani et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 170,
+                    "title": "Changing Answer Order Can Decrease MMLU Accuracy",
+                    "url": "https://consensus.app/papers/details/62c9b6ce8a325938936e79849cc3a704/?utm_source=claude_desktop",
+                    "authors": "Vipul Gupta et al.",
                     "year": 2024
                 }
             ]
@@ -7118,7 +7139,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-24",
             "claim": "A single-run pass rate overstates how often a model succeeds without retries, by up to 17.8 points, and the gap can reverse rankings between close models",
             "grade": "moderate",
-            "boundary": "16 models from five providers, 100 LeetCode-style problems, five runs each, 2026",
+            "boundary": "16 models from five providers, 100 LeetCode-style problems, five runs each, 2026. Single-trial accuracy masked volatility across 11 LLMs in 2025",
             "role": "key",
             "sources": [
                 {
@@ -7126,6 +7147,13 @@ exports.citationsByStem = {
                     "title": "Accuracy, Stability, and Repeated-Run Reliability of Large Language Models on Deterministic Programming Tasks",
                     "url": "https://consensus.app/papers/details/4faacde7ef985f4da84fbe09022e5687/?utm_source=claude_desktop",
                     "authors": "Yong-Xin Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 68,
+                    "title": "Consistency over accuracy: run-to-run stability of contemporary large language models on Turkish curriculum-aligned theoretical anatomy multiple-choice questions",
+                    "url": "https://consensus.app/papers/details/5a71bd59ed905e14b592f62048ab7700/?utm_source=claude_desktop",
+                    "authors": "Ömer Alperen Gürses et al.",
                     "year": 2026
                 }
             ]
@@ -85106,7 +85134,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-21",
             "claim": "Under settings configured to be deterministic, accuracy varied by up to 15 percent across ten runs, with a gap of up to 70 percent between the best and worst possible runs",
             "grade": "moderate",
-            "boundary": "Five 2024 models, eight tasks, zero-shot and few-shot",
+            "boundary": "Five 2024 models, eight tasks, zero-shot and few-shot. Six 2026 models gave considerably different data analyses over ten identical executions",
             "role": "key",
             "sources": [
                 {
@@ -85115,6 +85143,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7b6e3d3dd6b65968ab444fbac7331574/?utm_source=claude_desktop",
                     "authors": "B. Atil et al.",
                     "year": 2024
+                },
+                {
+                    "n": 70,
+                    "title": "Same Prompt, Different Outcomes: Evaluating the Reproducibility of Data Analysis by LLMs",
+                    "url": "https://consensus.app/papers/details/093e32b4007856568a4764e8468389fc/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Cui et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -88558,7 +88593,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-10",
             "claim": "LLM judges are lenient: they accept valid outputs at a high rate and reject invalid ones poorly, with a 96 percent true positive rate against a true negative rate under 25 percent on code feedback",
             "grade": "strong",
-            "boundary": "14 judges on 366 Python programs, 2025. Over-crediting without a reference, 2026. Leniency across 13 judges, 2024",
+            "boundary": "14 judges on 366 Python programs, 2025. Over-crediting without a reference, 2026. Leniency across 13 judges, 2024. ChatGPT-4 and DeepSeek-3 both over-scored incorrect dental answers, 2026",
             "role": "key",
             "sources": [
                 {
@@ -88581,6 +88616,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7533163f559958748e0ad6829022e50f/?utm_source=claude_desktop",
                     "authors": "Aman Singh Thakur et al.",
                     "year": 2024
+                },
+                {
+                    "n": 115,
+                    "title": "Calibration of AI large language models with human subject matter experts for grading of clinical short-answer responses in dental education",
+                    "url": "https://consensus.app/papers/details/fcc0fc1382085d96a0b847e835d639e5/?utm_source=claude_desktop",
+                    "authors": "Fatma E. A. Hassanein et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -91061,7 +91103,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-09",
             "claim": "Without a reference answer, a judge agrees with experts mainly on questions it can answer itself, and supplying an expert reference largely closes the gap",
             "grade": "moderate",
-            "boundary": "Finance questions with 1,200 expert-graded responses, 2025 models. Adding a reference flipped up to 85 percent of correct or incorrect verdicts in three languages, 2026",
+            "boundary": "Finance questions with 1,200 expert-graded responses, 2025 models. Adding a reference flipped up to 85 percent of correct or incorrect verdicts in three languages, 2026. A GPT-4 judge lost much of its value without a reference in the prompt, 2024",
             "role": "key",
             "sources": [
                 {
@@ -91077,6 +91119,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
                     "authors": "Chalamalasetti Kranti et al.",
                     "year": 2026
+                },
+                {
+                    "n": 165,
+                    "title": "How Reliable Are Automatic Evaluation Methods for Instruction-Tuned LLMs?",
+                    "url": "https://consensus.app/papers/details/0c8be223f482533a951d67331575d9a5/?utm_source=claude_desktop",
+                    "authors": "Ehsan Doostmohammadi et al.",
+                    "year": 2024
                 }
             ]
         },
@@ -91118,7 +91167,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-16",
             "claim": "Disagreement across repeated judge runs flags wrong grades, so routing only low-agreement items to humans keeps human-level accuracy with far less human work",
             "grade": "moderate",
-            "boundary": "20 runs per answer with gpt-4.1-nano, gpt-5-nano and gpt-oss-20b cut manual grading by 40 to 90 percent, 2026. Selective evaluation with confidence escalation guaranteed over 80 percent human agreement using Mistral-7B, 2024",
+            "boundary": "20 runs per answer with gpt-4.1-nano, gpt-5-nano and gpt-oss-20b cut manual grading by 40 to 90 percent, 2026. Selective evaluation with confidence escalation guaranteed over 80 percent human agreement using Mistral-7B, 2024. A judge that stated low confidence reached above 80 percent agreement on its high-certainty items, 2024",
             "role": "key",
             "sources": [
                 {
@@ -91133,6 +91182,13 @@ exports.citationsByStem = {
                     "title": "Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
                     "url": "https://consensus.app/papers/details/05cb97103b53588bb9a47fd9fe66d275/?utm_source=claude_desktop",
                     "authors": "Jaehun Jung et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 127,
+                    "title": "Can LLM be a Personalized Judge?",
+                    "url": "https://consensus.app/papers/details/d12e5a3578b05b26b4868dfc7f33d387/?utm_source=claude_desktop",
+                    "authors": "Yijiang River Dong et al.",
                     "year": 2024
                 }
             ]
@@ -102486,7 +102542,7 @@ exports.citationsByStem = {
             "claimId": "llm_evaluation-41",
             "claim": "Predicting a full benchmark score from a random subset plus a regression beats most careful subset-selection methods, and every method fails on a new model stronger than those it has seen",
             "grade": "moderate",
-            "boundary": "11 methods across 19 benchmarks, 2025",
+            "boundary": "11 methods across 19 benchmarks, 2025. Random reference instances did as well as advanced selection for OpenAI models up to January 2024, and every method did worse out of distribution",
             "role": "key",
             "sources": [
                 {
@@ -102495,6 +102551,13 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/69ee9ed2abdf56eb97000a69b7e6b759/?utm_source=claude_desktop",
                     "authors": "Guan-Hua Zhang et al.",
                     "year": 2025
+                },
+                {
+                    "n": 91,
+                    "title": "100 instances is all you need: predicting the success of a new LLM on unseen data by testing on a few instances",
+                    "url": "https://consensus.app/papers/details/3168932135f45a7ea13aeea824cc75d8/?utm_source=claude_desktop",
+                    "authors": "Lorenzo Pacchiardi et al.",
+                    "year": 2024
                 }
             ]
         }
