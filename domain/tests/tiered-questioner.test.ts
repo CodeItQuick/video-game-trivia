@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
@@ -6,6 +6,7 @@ import {
     OpenTieredQuestioner,
     climb,
     correctAnswerSlotCounts,
+    drawCategories,
     drawStems,
     fall,
     orderingTable,
@@ -13,6 +14,7 @@ import {
     tierQuestions,
     TIER_LABELS,
 } from './support/tiers.js';
+import { seededRandom } from './support/random.js';
 
 const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
     Array.from({ length: n }, (_, i) => ({
@@ -246,7 +248,7 @@ describe('TieredQuestioner', () => {
         );
         q.displayQuestionAndAnswers();
 
-        const citations = q.getCurrentQuestion()?.citations() ?? [];
+        const citations = q.getCurrentQuestion()!.citations();
         const key = citations.find(citation => citation.role === 'key');
         expect(key?.claimId).toBe('software_testing-17');
         expect(key?.grade).toBe('strong');
@@ -362,6 +364,8 @@ describe('TieredQuestioner asking a requeued question first', () => {
  * Junior-to-Staff result is only meaningful as a stall point.
  */
 describe('TieredQuestioner drawing every tier at random', () => {
+    afterEach(() => vi.restoreAllMocks());
+
     it('climbs by default, so the role test is unchanged', () => {
         const questioner = questionerWithNamedTiers();
 
@@ -387,13 +391,10 @@ describe('TieredQuestioner drawing every tier at random', () => {
         const questioner = questionerWithNamedTiers();
         questioner.drawEveryTierAtRandom();
 
-        const seen = new Set<string>();
-        // Forty draws over four stocked tiers of twenty. Seeing fewer than all
-        // four would need a run this long to miss one entirely.
-        for (let draw = 0; draw < 40; draw++) {
-            questioner.displayQuestionAndAnswers();
-            seen.add(questioner.getCurrentCategory());
-        }
+        // Forty seeded draws over four stocked tiers of twenty, so the run
+        // repeats and cannot miss a tier by chance.
+        vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
+        const seen = new Set(drawCategories(questioner, 40));
 
         expect([...seen].sort()).toEqual(['easy', 'extreme', 'hard', 'medium']);
     });
@@ -406,11 +407,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
     it('is what makes a hard question reachable without answering anything', () => {
         const climbing = questionerWithNamedTiers();
 
-        const seen = new Set<string>();
-        for (let draw = 0; draw < 15; draw++) {
-            climbing.displayQuestionAndAnswers();
-            seen.add(climbing.getCurrentCategory());
-        }
+        const seen = new Set(drawCategories(climbing, 15));
 
         expect([...seen]).toEqual(['easy']);
     });
@@ -423,11 +420,8 @@ describe('TieredQuestioner drawing every tier at random', () => {
 
         // The draw picks its own tier, so the stored one must not survive as
         // the reported category of the next question.
-        const categories = new Set<string>();
-        for (let draw = 0; draw < 40; draw++) {
-            questioner.displayQuestionAndAnswers();
-            categories.add(questioner.getCurrentCategory());
-        }
+        vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
+        const categories = new Set(drawCategories(questioner, 40));
         expect(categories.size).toBeGreaterThan(1);
     });
 

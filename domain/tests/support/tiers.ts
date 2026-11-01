@@ -62,6 +62,14 @@ export function drawStems(questioner: TieredQuestioner, count: number): string[]
     return Array.from({ length: count }, () => questioner.displayQuestionAndAnswers()[0]);
 }
 
+/** Draws `count` questions, returning the tier each one came from. */
+export function drawCategories(questioner: TieredQuestioner, count: number): string[] {
+    return Array.from({ length: count }, () => {
+        questioner.displayQuestionAndAnswers();
+        return questioner.getCurrentCategory();
+    });
+}
+
 /** Climbs by reporting `2` consecutive correct, `steps` times. */
 export function climb(questioner: TieredQuestioner, steps: number): string[] {
     return Array.from({ length: steps }, () => {
