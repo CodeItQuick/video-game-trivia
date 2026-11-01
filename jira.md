@@ -44,6 +44,18 @@
 | E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
 | E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 |
 | E25 | Vibe and Agentic Coding | Widen the AI-Assisted Developer track with a Vibe Coding branch and an Agent Specs & Planning branch, and take the agentic coding ledger to L3. Complete 2026-11-01 |
+| E26 | Prompting Bank Depth | Take the Prompting bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E27 | How LLMs Work Bank Depth | Take the How LLMs Work bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E28 | Context & Retrieval Bank Depth | Take the Context & Retrieval bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 
 ---
 
@@ -16110,6 +16122,2815 @@ positive arm. No study measured whether developers read an approval prompt.
 
 ---
 
+## E26 — Prompting Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/prompting_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules below apply to every epic from E26 to E37.
+
+Measured on 2026-11-01, before any change:
+
+| | Prompting today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **77**: 10 `strong`, 51 `moderate`, 13 `folklore` |
+| Keyable claims | **61** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+### Rules for E26 to E37
+
+- **Append, never insert, never delete.** QUIZ-226 and QUIZ-247 are open.
+  A ledger reference is a positional index, so a moved question silently
+  takes another question's evidence. Every ticket after the retag runs
+  `citation-entry-diff.mjs --area <area>`, and any changed entry stops it.
+- **QUIZ-296 is open.** `append-questions.mjs` writes no comma after a last
+  question that has none. Check each tier file parses after an append.
+- **Every stem is unique across all banks.** The stem check in
+  `append-questions.mjs` runs before each append.
+- **Every round hand-reads every option against its stem.** No script can
+  tell that the key is the true answer.
+- **Folklore buys no budget.** `folklore`, `contested` and `unsupported`
+  rows never key an answer. They serve as distractors only.
+- **Every claim names the model generation it was measured on**, under the
+  `prompting` bound in the evidence skill's Scope. A question asks about the
+  direction and the order of magnitude, not an exact rate.
+- **400 is fixed, and the ledger decides the category count**, as
+  `CONTEXT.md` says. A short line gets another research pass, then declared
+  facets, then a merge. It never gets a smaller bank.
+- **Authoring is sliced by round**, never by tier or by category, for the
+  reasons E20 records. Five rounds of 72, 18 a tier.
+- **Each research ticket reports its measured claims a query.** Below the
+  rate that the gate needs, the next research ticket is re-sliced. That
+  re-slice is authorised here.
+
+**The epics are independent.** No epic in E26 to E37 depends on another,
+so two can run at once if they touch different banks. Two epics that
+retag at the same time read each other's lines and can collide under ADR
+0003, so the category tickets run one at a time.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-332 · Group the Prompting bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E26 on 2026-11-01.
+
+Draw the category lines for `domain/src/prompting_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E26 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/prompting_questions/prompting-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'prompting'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area prompting --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-333 · Hold the Prompting tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-332
+**Discovered by:** planning E26 on 2026-11-01.
+
+`domain/tests/prompting-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-332 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-334 · Take the Prompting ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E26 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/prompting.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-335 · Harvest the folklore the Prompting distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E26 on 2026-11-01.
+
+13 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-336 · Evidence for the thinnest Prompting categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-332, QUIZ-334
+**Discovered by:** planning E26 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-337 · Take the remaining Prompting categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-336
+**Discovered by:** planning E26 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-338 · Map the Prompting ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-335, QUIZ-337
+**Discovered by:** planning E26 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area prompting` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-339 · Grow the Prompting bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-333, QUIZ-338
+**Discovered by:** planning E26 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-332 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-340 · Offer the Prompting topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-339
+**Discovered by:** planning E26 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/prompting/prompting-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'prompting'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-341 · Grow the Prompting bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-339
+**Discovered by:** planning E26 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-339 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-342 · Grow the Prompting bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-341
+**Discovered by:** planning E26 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-339 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-343 · Grow the Prompting bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-342
+**Discovered by:** planning E26 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-339 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-344 · Grow the Prompting bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-343
+**Discovered by:** planning E26 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E26 row
+in the epics table record the completion date. The E26 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E27 — How LLMs Work Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/llm_fundamentals_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | How LLMs Work today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **41**: 8 `strong`, 24 `moderate`, 8 `folklore` |
+| Keyable claims | **32** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-345 · Group the How LLMs Work bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E27 on 2026-11-01.
+
+Draw the category lines for `domain/src/llm_fundamentals_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E27 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/llm_fundamentals_questions/llm-fundamentals-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'llm-fundamentals'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area llm_fundamentals --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-346 · Hold the How LLMs Work tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-345
+**Discovered by:** planning E27 on 2026-11-01.
+
+`domain/tests/llm-fundamentals-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-345 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-347 · Take the How LLMs Work ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E27 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/llm_fundamentals.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-348 · Harvest the folklore the How LLMs Work distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E27 on 2026-11-01.
+
+8 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-349 · Evidence for the thinnest How LLMs Work categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-345, QUIZ-347
+**Discovered by:** planning E27 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-350 · Take the remaining How LLMs Work categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-349
+**Discovered by:** planning E27 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-351 · Map the How LLMs Work ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-348, QUIZ-350
+**Discovered by:** planning E27 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area llm_fundamentals` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-352 · Grow the How LLMs Work bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-346, QUIZ-351
+**Discovered by:** planning E27 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-345 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-353 · Offer the How LLMs Work topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-352
+**Discovered by:** planning E27 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/llm-fundamentals/llm-fundamentals-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'llm-fundamentals'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-354 · Grow the How LLMs Work bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-352
+**Discovered by:** planning E27 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-352 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-355 · Grow the How LLMs Work bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-354
+**Discovered by:** planning E27 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-352 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-356 · Grow the How LLMs Work bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-355
+**Discovered by:** planning E27 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-352 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-357 · Grow the How LLMs Work bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-356
+**Discovered by:** planning E27 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E27 row
+in the epics table record the completion date. The E27 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E28 — Context & Retrieval Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/context_retrieval_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Context & Retrieval today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **54**: 15 `strong`, 28 `moderate`, 9 `folklore` |
+| Keyable claims | **43** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-358 · Group the Context & Retrieval bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E28 on 2026-11-01.
+
+Draw the category lines for `domain/src/context_retrieval_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E28 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/context_retrieval_questions/context-retrieval-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'context-retrieval'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area context_retrieval --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-359 · Hold the Context & Retrieval tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-358
+**Discovered by:** planning E28 on 2026-11-01.
+
+`domain/tests/context-retrieval-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-358 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-360 · Take the Context & Retrieval ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E28 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/context_retrieval.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-361 · Harvest the folklore the Context & Retrieval distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E28 on 2026-11-01.
+
+9 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-362 · Evidence for the thinnest Context & Retrieval categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-358, QUIZ-360
+**Discovered by:** planning E28 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-363 · Take the remaining Context & Retrieval categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-362
+**Discovered by:** planning E28 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-364 · Map the Context & Retrieval ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-361, QUIZ-363
+**Discovered by:** planning E28 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area context_retrieval` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-365 · Grow the Context & Retrieval bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-359, QUIZ-364
+**Discovered by:** planning E28 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-358 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-366 · Offer the Context & Retrieval topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-365
+**Discovered by:** planning E28 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/context-retrieval/context-retrieval-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'context-retrieval'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-367 · Grow the Context & Retrieval bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-365
+**Discovered by:** planning E28 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-365 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-368 · Grow the Context & Retrieval bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-367
+**Discovered by:** planning E28 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-365 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-369 · Grow the Context & Retrieval bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-368
+**Discovered by:** planning E28 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-365 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-370 · Grow the Context & Retrieval bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-369
+**Discovered by:** planning E28 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E28 row
+in the epics table record the completion date. The E28 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E29 — Evaluating LLM Output Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/llm_evaluation_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Evaluating LLM Output today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **48**: 6 `strong`, 32 `moderate`, 7 `folklore` |
+| Keyable claims | **38** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-371 · Group the Evaluating LLM Output bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E29 on 2026-11-01.
+
+Draw the category lines for `domain/src/llm_evaluation_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E29 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/llm_evaluation_questions/llm-evaluation-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'llm-evaluation'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area llm_evaluation --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-372 · Hold the Evaluating LLM Output tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-371
+**Discovered by:** planning E29 on 2026-11-01.
+
+`domain/tests/llm-evaluation-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-371 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-373 · Take the Evaluating LLM Output ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E29 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/llm_evaluation.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-374 · Harvest the folklore the Evaluating LLM Output distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E29 on 2026-11-01.
+
+7 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-375 · Evidence for the thinnest Evaluating LLM Output categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-371, QUIZ-373
+**Discovered by:** planning E29 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-376 · Take the remaining Evaluating LLM Output categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-375
+**Discovered by:** planning E29 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-377 · Map the Evaluating LLM Output ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-374, QUIZ-376
+**Discovered by:** planning E29 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area llm_evaluation` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-378 · Grow the Evaluating LLM Output bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-372, QUIZ-377
+**Discovered by:** planning E29 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-371 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-379 · Offer the Evaluating LLM Output topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-378
+**Discovered by:** planning E29 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/llm-evaluation/llm-evaluation-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'llm-evaluation'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-380 · Grow the Evaluating LLM Output bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-378
+**Discovered by:** planning E29 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-378 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-381 · Grow the Evaluating LLM Output bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-380
+**Discovered by:** planning E29 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-378 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-382 · Grow the Evaluating LLM Output bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-381
+**Discovered by:** planning E29 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-378 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-383 · Grow the Evaluating LLM Output bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-382
+**Discovered by:** planning E29 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E29 row
+in the epics table record the completion date. The E29 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E30 — Building on LLM APIs Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/llm_apis_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Building on LLM APIs today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **49**: 7 `strong`, 35 `moderate`, 6 `folklore` |
+| Keyable claims | **42** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-384 · Group the Building on LLM APIs bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E30 on 2026-11-01.
+
+Draw the category lines for `domain/src/llm_apis_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E30 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/llm_apis_questions/llm-apis-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'llm-apis'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area llm_apis --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-385 · Hold the Building on LLM APIs tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-384
+**Discovered by:** planning E30 on 2026-11-01.
+
+`domain/tests/llm-apis-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-384 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-386 · Take the Building on LLM APIs ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E30 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/llm_apis.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-387 · Harvest the folklore the Building on LLM APIs distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E30 on 2026-11-01.
+
+6 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-388 · Evidence for the thinnest Building on LLM APIs categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-384, QUIZ-386
+**Discovered by:** planning E30 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-389 · Take the remaining Building on LLM APIs categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-388
+**Discovered by:** planning E30 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-390 · Map the Building on LLM APIs ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-387, QUIZ-389
+**Discovered by:** planning E30 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area llm_apis` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-391 · Grow the Building on LLM APIs bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-385, QUIZ-390
+**Discovered by:** planning E30 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-384 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-392 · Offer the Building on LLM APIs topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-391
+**Discovered by:** planning E30 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/llm-apis/llm-apis-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'llm-apis'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-393 · Grow the Building on LLM APIs bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-391
+**Discovered by:** planning E30 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-391 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-394 · Grow the Building on LLM APIs bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-393
+**Discovered by:** planning E30 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-391 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-395 · Grow the Building on LLM APIs bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-394
+**Discovered by:** planning E30 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-391 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-396 · Grow the Building on LLM APIs bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-395
+**Discovered by:** planning E30 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E30 row
+in the epics table record the completion date. The E30 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E31 — Reviewing AI-Generated Code Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/ai_code_review_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Reviewing AI-Generated Code today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **47**: 5 `strong`, 31 `moderate`, 9 `folklore` |
+| Keyable claims | **36** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-397 · Group the Reviewing AI-Generated Code bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E31 on 2026-11-01.
+
+Draw the category lines for `domain/src/ai_code_review_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E31 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/ai_code_review_questions/ai-code-review-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'ai-code-review'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area ai_code_review --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-398 · Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-397
+**Discovered by:** planning E31 on 2026-11-01.
+
+`domain/tests/ai-code-review-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-397 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-399 · Take the Reviewing AI-Generated Code ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E31 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/ai_code_review.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-400 · Harvest the folklore the Reviewing AI-Generated Code distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E31 on 2026-11-01.
+
+9 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-401 · Evidence for the thinnest Reviewing AI-Generated Code categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-397, QUIZ-399
+**Discovered by:** planning E31 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-402 · Take the remaining Reviewing AI-Generated Code categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-401
+**Discovered by:** planning E31 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-403 · Map the Reviewing AI-Generated Code ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-400, QUIZ-402
+**Discovered by:** planning E31 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area ai_code_review` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-404 · Grow the Reviewing AI-Generated Code bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-398, QUIZ-403
+**Discovered by:** planning E31 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-397 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-405 · Offer the Reviewing AI-Generated Code topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-404
+**Discovered by:** planning E31 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/ai-code-review/ai-code-review-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'ai-code-review'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-406 · Grow the Reviewing AI-Generated Code bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-404
+**Discovered by:** planning E31 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-404 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-407 · Grow the Reviewing AI-Generated Code bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-406
+**Discovered by:** planning E31 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-404 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-408 · Grow the Reviewing AI-Generated Code bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-407
+**Discovered by:** planning E31 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-404 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-409 · Grow the Reviewing AI-Generated Code bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-408
+**Discovered by:** planning E31 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E31 row
+in the epics table record the completion date. The E31 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E32 — AI-Assisted Workflow Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/ai_workflow_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | AI-Assisted Workflow today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **31**: 3 `strong`, 20 `moderate`, 5 `folklore` |
+| Keyable claims | **23** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-410 · Group the AI-Assisted Workflow bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E32 on 2026-11-01.
+
+Draw the category lines for `domain/src/ai_workflow_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E32 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/ai_workflow_questions/ai-workflow-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'ai-workflow'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area ai_workflow --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-411 · Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-410
+**Discovered by:** planning E32 on 2026-11-01.
+
+`domain/tests/ai-workflow-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-410 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-412 · Take the AI-Assisted Workflow ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E32 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/ai_workflow.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-413 · Harvest the folklore the AI-Assisted Workflow distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E32 on 2026-11-01.
+
+5 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-414 · Evidence for the thinnest AI-Assisted Workflow categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-410, QUIZ-412
+**Discovered by:** planning E32 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-415 · Take the remaining AI-Assisted Workflow categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-414
+**Discovered by:** planning E32 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-416 · Map the AI-Assisted Workflow ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-413, QUIZ-415
+**Discovered by:** planning E32 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area ai_workflow` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-417 · Grow the AI-Assisted Workflow bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-411, QUIZ-416
+**Discovered by:** planning E32 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-410 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-418 · Offer the AI-Assisted Workflow topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-417
+**Discovered by:** planning E32 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/ai-workflow/ai-workflow-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'ai-workflow'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-419 · Grow the AI-Assisted Workflow bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-417
+**Discovered by:** planning E32 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-417 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-420 · Grow the AI-Assisted Workflow bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-419
+**Discovered by:** planning E32 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-417 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-421 · Grow the AI-Assisted Workflow bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-420
+**Discovered by:** planning E32 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-417 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-422 · Grow the AI-Assisted Workflow bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-421
+**Discovered by:** planning E32 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E32 row
+in the epics table record the completion date. The E32 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E33 — Responsible AI Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/ai_governance_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Responsible AI today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **37**: 4 `strong`, 27 `moderate`, 6 `folklore` |
+| Keyable claims | **31** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-423 · Group the Responsible AI bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E33 on 2026-11-01.
+
+Draw the category lines for `domain/src/ai_governance_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E33 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/ai_governance_questions/ai-governance-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'ai-governance'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area ai_governance --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-424 · Hold the Responsible AI tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-423
+**Discovered by:** planning E33 on 2026-11-01.
+
+`domain/tests/ai-governance-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-423 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-425 · Take the Responsible AI ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E33 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/ai_governance.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-426 · Harvest the folklore the Responsible AI distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E33 on 2026-11-01.
+
+6 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-427 · Evidence for the thinnest Responsible AI categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-423, QUIZ-425
+**Discovered by:** planning E33 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-428 · Take the remaining Responsible AI categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-427
+**Discovered by:** planning E33 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-429 · Map the Responsible AI ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-426, QUIZ-428
+**Discovered by:** planning E33 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area ai_governance` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-430 · Grow the Responsible AI bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-424, QUIZ-429
+**Discovered by:** planning E33 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-423 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-431 · Offer the Responsible AI topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-430
+**Discovered by:** planning E33 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/ai-governance/ai-governance-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'ai-governance'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-432 · Grow the Responsible AI bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-430
+**Discovered by:** planning E33 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-430 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-433 · Grow the Responsible AI bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-432
+**Discovered by:** planning E33 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-430 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-434 · Grow the Responsible AI bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-433
+**Discovered by:** planning E33 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-430 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-435 · Grow the Responsible AI bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-434
+**Discovered by:** planning E33 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E33 row
+in the epics table record the completion date. The E33 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E34 — Agents & Tool Use Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/agentic_coding_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Agents & Tool Use today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L3** |
+| Claims | **73**: 4 `strong`, 53 `moderate`, 14 `folklore` |
+| Keyable claims | **57** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-436 · Group the Agents & Tool Use bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E34 on 2026-11-01.
+
+Draw the category lines for `domain/src/agentic_coding_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E34 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/agentic_coding_questions/agentic-coding-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'agentic-coding'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area agentic_coding --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-437 · Hold the Agents & Tool Use tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-436
+**Discovered by:** planning E34 on 2026-11-01.
+
+`domain/tests/agentic-coding-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-436 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-438 · Harvest the folklore the Agents & Tool Use distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E34 on 2026-11-01.
+
+14 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-439 · Evidence for the thinnest Agents & Tool Use categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-436
+**Discovered by:** planning E34 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-440 · Take the remaining Agents & Tool Use categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-439
+**Discovered by:** planning E34 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-441 · Map the Agents & Tool Use ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-438, QUIZ-440
+**Discovered by:** planning E34 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area agentic_coding` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-442 · Grow the Agents & Tool Use bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-437, QUIZ-441
+**Discovered by:** planning E34 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-436 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-443 · Offer the Agents & Tool Use topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-442
+**Discovered by:** planning E34 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/agentic-coding/agentic-coding-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'agentic-coding'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-444 · Grow the Agents & Tool Use bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-442
+**Discovered by:** planning E34 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-442 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-445 · Grow the Agents & Tool Use bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-444
+**Discovered by:** planning E34 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-442 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-446 · Grow the Agents & Tool Use bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-445
+**Discovered by:** planning E34 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-442 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-447 · Grow the Agents & Tool Use bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-446
+**Discovered by:** planning E34 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E34 row
+in the epics table record the completion date. The E34 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E35 — AI Security Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/ai_security_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | AI Security today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **51**: 11 `strong`, 28 `moderate`, 11 `folklore` |
+| Keyable claims | **39** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-448 · Group the AI Security bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E35 on 2026-11-01.
+
+Draw the category lines for `domain/src/ai_security_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E35 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/ai_security_questions/ai-security-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'ai-security'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area ai_security --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-449 · Hold the AI Security tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-448
+**Discovered by:** planning E35 on 2026-11-01.
+
+`domain/tests/ai-security-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-448 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-450 · Take the AI Security ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E35 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/ai_security.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-451 · Harvest the folklore the AI Security distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E35 on 2026-11-01.
+
+11 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-452 · Evidence for the thinnest AI Security categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-448, QUIZ-450
+**Discovered by:** planning E35 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-453 · Take the remaining AI Security categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-452
+**Discovered by:** planning E35 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-454 · Map the AI Security ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-451, QUIZ-453
+**Discovered by:** planning E35 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area ai_security` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-455 · Grow the AI Security bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-449, QUIZ-454
+**Discovered by:** planning E35 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-448 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-456 · Offer the AI Security topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-455
+**Discovered by:** planning E35 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/ai-security/ai-security-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'ai-security'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-457 · Grow the AI Security bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-455
+**Discovered by:** planning E35 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-455 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-458 · Grow the AI Security bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-457
+**Discovered by:** planning E35 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-455 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-459 · Grow the AI Security bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-458
+**Discovered by:** planning E35 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-455 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-460 · Grow the AI Security bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-459
+**Discovered by:** planning E35 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E35 row
+in the epics table record the completion date. The E35 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E36 — Vibe Coding Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/vibe_coding_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Vibe Coding today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **37**: 1 `strong`, 28 `moderate`, 7 `folklore` |
+| Keyable claims | **29** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-461 · Group the Vibe Coding bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E36 on 2026-11-01.
+
+Draw the category lines for `domain/src/vibe_coding_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E36 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/vibe_coding_questions/vibe-coding-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'vibe-coding'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area vibe_coding --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-462 · Hold the Vibe Coding tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-461
+**Discovered by:** planning E36 on 2026-11-01.
+
+`domain/tests/vibe-coding-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-461 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-463 · Take the Vibe Coding ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E36 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/vibe_coding.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-464 · Harvest the folklore the Vibe Coding distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E36 on 2026-11-01.
+
+7 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-465 · Evidence for the thinnest Vibe Coding categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-461, QUIZ-463
+**Discovered by:** planning E36 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-466 · Take the remaining Vibe Coding categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-465
+**Discovered by:** planning E36 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-467 · Map the Vibe Coding ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-464, QUIZ-466
+**Discovered by:** planning E36 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area vibe_coding` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-468 · Grow the Vibe Coding bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-462, QUIZ-467
+**Discovered by:** planning E36 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-461 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-469 · Offer the Vibe Coding topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-468
+**Discovered by:** planning E36 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/vibe-coding/vibe-coding-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'vibe-coding'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-470 · Grow the Vibe Coding bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-468
+**Discovered by:** planning E36 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-468 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-471 · Grow the Vibe Coding bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-470
+**Discovered by:** planning E36 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-468 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-472 · Grow the Vibe Coding bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-471
+**Discovered by:** planning E36 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-468 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-473 · Grow the Vibe Coding bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-472
+**Discovered by:** planning E36 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E36 row
+in the epics table record the completion date. The E36 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
+## E37 — Agent Specs & Planning Bank Depth
+
+Filed on 2026-11-01, when the user asked to build out the AI-Assisted
+Developer banks. This epic takes `domain/src/agent_specs_questions/` from 40 questions to 400 on
+the arc that E16 to E23 ran. E23 is the template, ticket for ticket.
+The rules in E26 apply here unchanged.
+
+Measured on 2026-11-01, before any change:
+
+| | Agent Specs & Planning today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger maturity | **L2** |
+| Claims | **48**: 4 `strong`, 34 `moderate`, 8 `folklore` |
+| Keyable claims | **38** |
+
+**The category lines are not drawn yet.** The first ticket draws them,
+because a line needs the three tests in `CONTEXT.md` and a read of every
+neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
+one, and E24 and E25 already drew the subject lines between them. The gate
+and the round grid follow from the category count, as
+`converting-a-bank-to-categories` sets them.
+
+**The tickets below are in dependency order.**
+
+---
+
+### QUIZ-474 · Group the Agent Specs & Planning bank into categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E37 on 2026-11-01.
+
+Draw the category lines for `domain/src/agent_specs_questions/`, declare them, retag all forty
+questions to two tags with the category first, and hold the picker off.
+QUIZ-282 is the template.
+
+**Acceptance Criteria:**
+- Every neighbouring `*-categories.ts` and every other AI ledger is read
+  first, and the E37 header records the boundary table and the vocabulary
+  table, with an entry rung, a top rung and a keyable count for each line
+- Each rejected line is recorded with the `CONTEXT.md` test that it failed
+- `domain/src/agent_specs_questions/agent-specs-categories.ts` declares the categories `as const`, a
+  derived type, and the rejected lines
+- The questioner exposes `readonly categories`
+- Every question carries exactly two tags, the category first
+- `'agent-specs'` is in `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- The `Shipped:` note carries the grid that `bank-grid.mjs` measures, the
+  claim budget per line, and the `answer-length-stats.mjs` flags per tier file
+- `generate-citations.mjs --area agent_specs --dry-run` reports 40 references,
+  unchanged from before the retag
+- `server/src/domain/dist` is rebuilt, and domain and server tests pass
+
+---
+
+### QUIZ-475 · Hold the Agent Specs & Planning tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-474
+**Discovered by:** planning E37 on 2026-11-01.
+
+`domain/tests/agent-specs-bank.test.ts`, modelled on
+`domain/tests/security-bank.test.ts`. Only the guards that already pass.
+
+**Acceptance Criteria:**
+- Two tags a question, a known category, the category in the first tag only
+- A per-category floor at the minimum that QUIZ-474 measured
+- The tiers within a tenth, with the tolerance a named constant
+- No no-empty-cell guard, which ships with round 1
+- Domain tests pass
+
+---
+
+### QUIZ-476 · Take the Agent Specs & Planning ledger to L3
+**Type:** Research | **Priority:** P1
+**Discovered by:** planning E37 on 2026-11-01.
+
+L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
+
+**Acceptance Criteria:**
+- Every `strong` and `moderate` row in `docs/research/practice/agent_specs.md` carries a Boundary
+- Every `contested` row is settled, or keeps its grade with the reason
+  logged
+- Every keyable claim that the boundary queries return is graded and added.
+  The exit is the boundaries, never a claim count
+- The research log records the pass and its verbatim queries
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-477 · Harvest the folklore the Agent Specs & Planning distractors need
+**Type:** Research | **Priority:** P2
+**Discovered by:** planning E37 on 2026-11-01.
+
+8 folklore rows serve forty questions today, and 400 questions need
+more wrong answers that practitioners actually believe. QUIZ-286 is the template.
+
+**Acceptance Criteria:**
+- A practitioner-belief pass, graded as the literature returns it and never
+  manufactured to fill a quota
+- Each new folklore row names the line that it serves
+- The ticket reports the folklore count per line
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-478 · Evidence for the thinnest Agent Specs & Planning categories
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-474, QUIZ-476
+**Discovered by:** planning E37 on 2026-11-01.
+
+Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
+
+**Acceptance Criteria:**
+- The lines furthest from the gate gain keyable claims
+- The ticket reports the measured claims a query, and re-slices the next
+  ticket if the rate is too low to reach the gate in one more
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-479 · Take the remaining Agent Specs & Planning categories to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-478
+**Discovered by:** planning E37 on 2026-11-01.
+
+QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs` reports every line at the gate
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-480 · Map the Agent Specs & Planning ledger to the bank at L4
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-477, QUIZ-479
+**Discovered by:** planning E37 on 2026-11-01.
+
+The mapping pass. QUIZ-289 is the template.
+
+**Acceptance Criteria:**
+- Every keyable claim is either referenced or listed as uncovered in
+  `## Open gaps`, which is what the rounds draw from
+- A question that keys a claim regraded below `moderate` is rewritten in
+  place, never moved
+- `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs` passes
+- `citation-entry-diff.mjs --area agent_specs` reads 0 changed and 0 removed
+
+---
+
+### QUIZ-481 · Grow the Agent Specs & Planning bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-475, QUIZ-480
+**Discovered by:** planning E37 on 2026-11-01.
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it takes every line past ten answerable questions so that
+the picker can open. QUIZ-290 is the template.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in
+  this diff
+- The floor is ratcheted to the new minimum
+- Any answer that QUIZ-474 flagged for length is levelled in place, with no
+  key touched
+- Every question is appended, none inserted, and the citation entry diff
+  reads 72 added, 0 changed, 0 removed
+- `answer-length-stats.mjs` is clean per tier file
+- Domain and server tests pass
+
+---
+
+### QUIZ-482 · Offer the Agent Specs & Planning topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-481
+**Discovered by:** planning E37 on 2026-11-01.
+
+QUIZ-291 is the template.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/agent-specs/agent-specs-quiz.definition.ts` gains
+  `topicsPickable: true`
+- `'agent-specs'` leaves `UNDER_CONVERSION`
+- `bank-grid.mjs` shows every category past ten and no empty cell
+- Frontend and server tests pass
+
+---
+
+### QUIZ-483 · Grow the Agent Specs & Planning bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-481
+**Discovered by:** planning E37 on 2026-11-01.
+
+About 72 appended, to about 184. The criteria of QUIZ-481 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-484 · Grow the Agent Specs & Planning bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-483
+**Discovered by:** planning E37 on 2026-11-01.
+
+About 72 appended, to about 256. The criteria of QUIZ-481 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-485 · Grow the Agent Specs & Planning bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-484
+**Discovered by:** planning E37 on 2026-11-01.
+
+About 72 appended, to about 328. The criteria of QUIZ-481 apply, less the
+guard, and the floor ratchets.
+
+---
+
+### QUIZ-486 · Grow the Agent Specs & Planning bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-485
+**Discovered by:** planning E37 on 2026-11-01.
+
+To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E37 row
+in the epics table record the completion date. The E37 header gains a
+completion paragraph with the final questions a claim and the line nearest
+its ceiling, which is where the next pass on this bank starts.
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic | Priority | Complete? |
@@ -16445,3 +19266,158 @@ positive arm. No study measured whether developers read an approval prompt.
 | QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding     | P2 | Yes       |
 | QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
 | QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | Yes       |
+| QUIZ-332 | Group the Prompting bank into categories                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-333 | Hold the Prompting tiers level and ratchet a per-category floor                                                               | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-334 | Take the Prompting ledger to L3                                                                                               | E26 Prompting Bank Depth        | P1 | No        |
+| QUIZ-335 | Harvest the folklore the Prompting distractors need                                                                           | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-336 | Evidence for the thinnest Prompting categories                                                                                | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-337 | Take the remaining Prompting categories to the gate                                                                           | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-338 | Map the Prompting ledger to the bank at L4                                                                                    | E26 Prompting Bank Depth        | P1 | No        |
+| QUIZ-339 | Grow the Prompting bank, round 1 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-340 | Offer the Prompting topics in the picker                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-341 | Grow the Prompting bank, round 2 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
+| QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth    | P1 | No        |
+| QUIZ-348 | Harvest the folklore the How LLMs Work distractors need                                                                       | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-349 | Evidence for the thinnest How LLMs Work categories                                                                            | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-350 | Take the remaining How LLMs Work categories to the gate                                                                       | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-351 | Map the How LLMs Work ledger to the bank at L4                                                                                | E27 How LLMs Work Bank Depth    | P1 | No        |
+| QUIZ-352 | Grow the How LLMs Work bank, round 1 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-353 | Offer the How LLMs Work topics in the picker                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-354 | Grow the How LLMs Work bank, round 2 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-355 | Grow the How LLMs Work bank, round 3 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-356 | Grow the How LLMs Work bank, round 4 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-357 | Grow the How LLMs Work bank, round 5 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
+| QUIZ-358 | Group the Context & Retrieval bank into categories                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-359 | Hold the Context & Retrieval tiers level and ratchet a per-category floor                                                     | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-360 | Take the Context & Retrieval ledger to L3                                                                                     | E28 Context & Retrieval Bank Depth | P1 | No        |
+| QUIZ-361 | Harvest the folklore the Context & Retrieval distractors need                                                                 | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-362 | Evidence for the thinnest Context & Retrieval categories                                                                      | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-363 | Take the remaining Context & Retrieval categories to the gate                                                                 | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-364 | Map the Context & Retrieval ledger to the bank at L4                                                                          | E28 Context & Retrieval Bank Depth | P1 | No        |
+| QUIZ-365 | Grow the Context & Retrieval bank, round 1 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-366 | Offer the Context & Retrieval topics in the picker                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-367 | Grow the Context & Retrieval bank, round 2 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth | P1 | No        |
+| QUIZ-374 | Harvest the folklore the Evaluating LLM Output distractors need                                                               | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-375 | Evidence for the thinnest Evaluating LLM Output categories                                                                    | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-376 | Take the remaining Evaluating LLM Output categories to the gate                                                               | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-377 | Map the Evaluating LLM Output ledger to the bank at L4                                                                        | E29 Evaluating LLM Output Bank Depth | P1 | No        |
+| QUIZ-378 | Grow the Evaluating LLM Output bank, round 1 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-379 | Offer the Evaluating LLM Output topics in the picker                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-380 | Grow the Evaluating LLM Output bank, round 2 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-381 | Grow the Evaluating LLM Output bank, round 3 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-382 | Grow the Evaluating LLM Output bank, round 4 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-383 | Grow the Evaluating LLM Output bank, round 5 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
+| QUIZ-384 | Group the Building on LLM APIs bank into categories                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-385 | Hold the Building on LLM APIs tiers level and ratchet a per-category floor                                                    | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-386 | Take the Building on LLM APIs ledger to L3                                                                                    | E30 Building on LLM APIs Bank Depth | P1 | No        |
+| QUIZ-387 | Harvest the folklore the Building on LLM APIs distractors need                                                                | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-388 | Evidence for the thinnest Building on LLM APIs categories                                                                     | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-389 | Take the remaining Building on LLM APIs categories to the gate                                                                | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-390 | Map the Building on LLM APIs ledger to the bank at L4                                                                         | E30 Building on LLM APIs Bank Depth | P1 | No        |
+| QUIZ-391 | Grow the Building on LLM APIs bank, round 1 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-392 | Offer the Building on LLM APIs topics in the picker                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-393 | Grow the Building on LLM APIs bank, round 2 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-394 | Grow the Building on LLM APIs bank, round 3 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-395 | Grow the Building on LLM APIs bank, round 4 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-396 | Grow the Building on LLM APIs bank, round 5 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | No        |
+| QUIZ-397 | Group the Reviewing AI-Generated Code bank into categories                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-398 | Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor                                             | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-399 | Take the Reviewing AI-Generated Code ledger to L3                                                                             | E31 Reviewing AI-Generated Code Bank Depth | P1 | No        |
+| QUIZ-400 | Harvest the folklore the Reviewing AI-Generated Code distractors need                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-401 | Evidence for the thinnest Reviewing AI-Generated Code categories                                                              | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-402 | Take the remaining Reviewing AI-Generated Code categories to the gate                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-403 | Map the Reviewing AI-Generated Code ledger to the bank at L4                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P1 | No        |
+| QUIZ-404 | Grow the Reviewing AI-Generated Code bank, round 1 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-405 | Offer the Reviewing AI-Generated Code topics in the picker                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-406 | Grow the Reviewing AI-Generated Code bank, round 2 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
+| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth | P1 | No        |
+| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth | P1 | No        |
+| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
+| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth   | P1 | No        |
+| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth   | P1 | No        |
+| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
+| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth | P1 | No        |
+| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
+| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth      | P1 | No        |
+| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth      | P1 | No        |
+| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
+| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth      | P1 | No        |
+| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth      | P1 | No        |
+| QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
+| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth | P1 | No        |
+| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth | P1 | No        |
+| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
