@@ -16424,4 +16424,4 @@ positive arm. No study measured whether developers read an approval prompt.
 | QUIZ-328 | Add the Vibe Coding branch to the AI-Assisted Developer track                                                                 | E25 Vibe and Agentic Coding     | P2 | No        |
 | QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding     | P2 | No        |
 | QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding     | P2 | No        |
-| QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | No        |
+| QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | Yes       |
