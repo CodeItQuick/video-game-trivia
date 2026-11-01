@@ -16633,8 +16633,21 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-349 · Evidence for the thinnest How LLMs Work categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-345, QUIZ-347
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 22 sources, **16 keyable
+claims and 2 folklore rows** (`-97` to `-114`). By the time it ran, QUIZ-348
+had lifted Confidence to 16, so the pass took the two lines still furthest
+from the gate: Tokens & Training went from 6 to 16 (the reversal curse, graded
+`strong`, pretraining frequency, also `strong`, and memorization) and Model
+Versions & Scale from 10 to 16 (test-time reasoning length, with overthinking
+graded `strong`). The test-time rows sit on the seam with `prompting`, which
+owns chain of thought as a prompt, and are graded here because they measure a
+reasoning model's own thinking budget. Keyable claims 95, gate 1 away in
+total. Rate 5.3 keyable a query, so no re-slice. Lines: Sampling 13, Tokens &
+Training 16, Hallucination 15, Confidence 16, Self-Correction & Sycophancy 15,
+Model Versions & Scale 16. No claim was sent to another ledger.
 **Discovered by:** planning E27 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.

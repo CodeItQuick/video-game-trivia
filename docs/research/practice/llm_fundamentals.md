@@ -3,7 +3,7 @@
 - **Area:** `llm_fundamentals`
 - **Banks:** `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-309, for the `llm-fundamentals`
@@ -134,6 +134,24 @@ moves, and a claim with no generation is unusable.
 | llm_fundamentals-94 | When several sampled answers disagree in meaning, the answer is likely a confabulation, and that disagreement flags it without task-specific training | moderate | Semantic entropy across datasets and tasks in 2024 in Nature, and conformal abstention built on sample consistency in 2024 | [102][103] | — |
 | llm_fundamentals-95 | Instruction tuning on answers that the model does not know teaches it to make things up, and tuning it to refuse those questions reduces hallucination | moderate | Open models in 2023 to 2025. Refusal learned this way generalized to other tasks | [104][105] | — |
 | llm_fundamentals-96 | Telling a model that wrong answers are heavily penalized makes it say "I don't know" when it is unsure | folklore | Searched for and contradicted: frontier models in 2025 almost never abstained despite such warnings, and a careful system prompt raised abstention without fixing it | [97][98] | — |
+| llm_fundamentals-97 | A model trained on "A is B" does not learn "B is A": GPT-4 named a celebrity's parent 79 percent of the time and the celebrity from the parent 33 percent | strong | GPT-3 and Llama-1 fine-tuned on invented facts and GPT-3.5 and GPT-4 on real ones in 2023, robust across sizes and families, with three 2023 to 2024 follow-ups reproducing it | [106][107][108][109] | — |
+| llm_fundamentals-98 | The reversal failure comes from the next-token training objective, and scale alone does not fix it, while training that predicts in both directions reduces it | moderate | Causal models from 2023 to 2024, including GLM and Llama fine-tunes and reverse-trained models. Bidirectional objectives helped; naive bidirectional attention did not always | [107][108][109] | — |
+| llm_fundamentals-99 | When both sides of a fact are in the prompt, a model can answer the reverse question that it fails from memory | moderate | GPT-3.5 and GPT-4 in 2023, and a 2024 study where multiple-choice questions carrying both entities removed the failure | [106][110] | — |
+| llm_fundamentals-100 | How well a model answers a factual question tracks how many pretraining documents mention it, so models do worst on long-tail facts | strong | Models up to 176B on several corpora in 2022, PopQA's 14,000 long-tail questions in 2022, Pile-trained GPT models in 2022, and OLMo-7B across languages in 2025. Correlational and causal evidence | [111][112][113][114] | — |
+| llm_fundamentals-101 | Scaling a model up mainly improves its recall of popular facts and barely improves the long tail | moderate | Models up to 176B in 2022, estimating that many orders of magnitude more scale would be needed, and a 2022 probe of long-tail entities | [111][112] | — |
+| llm_fundamentals-102 | Few-shot arithmetic is far more accurate on numbers that are frequent in pretraining data, by over 70 points in some cases | moderate | GPT models trained on the Pile, 2022, on arithmetic and unit conversion. One study, open models with known training data | [113] | — |
+| llm_fundamentals-103 | Models judge a conclusion as following from a premise when that conclusion appeared in their training data, whatever the premise says | moderate | LLaMA, GPT-3.5 and PaLM on inference tasks, 2023. A second bias followed word frequency in the corpus. One study | [115] | — |
+| llm_fundamentals-104 | Verbatim memorization of training text grows with model size, with how often an example was duplicated, and with how much of it the prompt supplies | moderate | GPT-Neo and other families in 2022, and the Pythia suite in 2023, where memorization was predictable from smaller runs | [116][117] | — |
+| llm_fundamentals-105 | Knowledge-heavy tasks such as factual question answering lean on memorization, while reasoning tasks show more generalization beyond the training data | moderate | Pythia models on the Pile, 2024, across four tasks. Only factual question answering grew more memorization-driven with size. One study | [118] | — |
+| llm_fundamentals-106 | A model can reliably recall any fact that appeared in its training data | folklore | Searched for and contradicted: recall tracks how often a fact appeared, long-tail facts stay weak at any practical scale, and a fact seen in one phrasing can be stored and still not be extractable | [111][119] | — |
+| llm_fundamentals-107 | A fact seen in only one phrasing during pretraining can be stored and still not be extractable by a question, while paraphrased and shuffled versions make it extractable | moderate | Controlled biography data on GPT-2-style models, 2023, with 0 percent extraction without augmentation regardless of later fine-tuning. One study, synthetic data | [119] | — |
+| llm_fundamentals-108 | Longer reasoning does not keep improving accuracy: gains shrink as the budget grows, and past a point accuracy falls as models abandon correct answers | strong | 2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models on math and puzzles, four independent studies | [120][121][122][123] | — |
+| llm_fundamentals-109 | For one question, shorter reasoning chains are more often correct than long ones, and accuracy drops as chains grow even at equal difficulty | moderate | Open reasoning models in 2025, up to 34.5 percent more accurate than the longest sampled chain, and o1-mini and o3-mini on Omni-MATH in 2025 | [123][124] | — |
+| llm_fundamentals-110 | A newer reasoning model can be more accurate without thinking longer: o3-mini beat o1-mini without longer chains | moderate | o1-mini and o3-mini variants on Omni-MATH, 2025. The drop in accuracy with chain length was smaller in the more capable models. One study | [124] | — |
+| llm_fundamentals-111 | On closed-book factual questions, more reasoning at answer time often raises hallucination, because the model attempts more answers | moderate | 14 reasoning models under several test-time scaling strategies in 2025. Extended reasoning also reinforced early wrong beliefs with invented detail. One study | [125] | — |
+| llm_fundamentals-112 | Reasoning models collapse to near-zero accuracy beyond a complexity threshold, and on easy tasks a standard model can beat them | moderate | Frontier reasoning models in controllable puzzles in 2025. Their reasoning effort fell near the collapse point despite budget to spare. One study | [126] | — |
+| llm_fundamentals-113 | Longer reasoning can make a model more distracted by irrelevant information, and each model family fails differently | moderate | Claude and OpenAI o-series reasoning models in 2025: Claude grew more distracted, o-series overfit to the problem framing. One study | [122] | — |
+| llm_fundamentals-114 | Letting a reasoning model think longer always improves its answer | folklore | Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions | [120][122][125][127] | — |
 
 ## Research log
 
@@ -143,6 +161,7 @@ moves, and a claim with no generation is unusable.
 | 2 | 2026-10-31 | L2 | 6 | 20 claims, 9 of them folklore, and every claim graded |
 | 3 | 2026-11-01 | L3 | 3 | Boundaries tightened on `-08`, `-22` and `-37`, and 21 keyable claims, `-42` to `-62`, from the moderators that the boundary queries returned |
 | 4 | 2026-11-01 | L3 | 5 | Folklore pass: 7 folklore rows, 1 contested, and 26 keyable claims, `-63` to `-96`, on scale, outdated APIs, user mental models and abstention |
+| 5 | 2026-11-01 | L3 | 3 | Aimed at Tokens & Training and Model Versions & Scale: 16 keyable claims and 2 folklore rows, `-97` to `-114`, on the reversal curse, pretraining frequency and test-time reasoning length |
 
 ### Queries already run
 
@@ -166,6 +185,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `common beliefs about language models contradicted by evidence larger models more truthful inverse scaling`
 - `users mental models of ChatGPT misconceptions believe it searches the web or retrieves stored answers`
 - `do language models know when they do not know abstention unanswerable questions hallucination refusal`
+- `reversal curse language models trained on A is B fail to infer B is A`
+- `pretraining term frequency predicts LLM accuracy long-tail knowledge memorization`
+- `reasoning models overthinking longer chains of thought reduce accuracy test-time compute scaling limits`
 
 ## Open gaps
 
@@ -186,6 +208,13 @@ mental-model query returned interview studies that document beliefs; they
 supply folklore rows only, never keyed claims. `-96` sits on the seam with
 `prompting`: the outcome measured is abstention, a property of the model, so it
 is graded here.
+
+**Pass 5 aimed at the two thinnest lines.** Tokens & Training gained the
+reversal curse, pretraining frequency and memorization (`-97` to `-107`), and
+Model Versions & Scale gained test-time reasoning length (`-108` to `-114`).
+The test-time rows sit on the seam with `prompting`, which owns chain of
+thought as a prompt. They are graded here because they measure a reasoning
+model's own thinking budget, not the wording of a prompt.
 
 **The category lines, from QUIZ-345.** Sampling & Reproducibility,
 Tokens & Training, Hallucination & Fabrication, Confidence & Calibration,
@@ -331,3 +360,25 @@ they are used.
 103. [Mitigating LLM Hallucinations via Conformal Abstention](https://consensus.app/papers/details/23ca3930334a5e7bbca3b08ddde8a4f6/?utm_source=claude_desktop) (Yasin Abbasi-Yadkori et al., 2024, 75 citations, ArXiv, DOI: 10.48550/arxiv.2405.01563)
 104. [R-Tuning: Instructing Large Language Models to Say 'I Don't Know'](https://consensus.app/papers/details/8cd2721601e65237b4c37fc2a20e18fd/?utm_source=claude_desktop) (Han-Ning Zhang et al., 2023, 145 citations, DOI: 10.18653/v1/2024.naacl-long.394)
 105. [Alleviating Hallucinations from Knowledge Misalignment in Large Language Models via Selective Abstention Learning](https://consensus.app/papers/details/70f5be91d3b057b6a98855bee42fbd97/?utm_source=claude_desktop) (Lei Huang et al., 2025, 21 citations, DOI: 10.18653/v1/2025.acl-long.1199)
+106. [The Reversal Curse: LLMs trained on "A is B" fail to learn "B is A"](https://consensus.app/papers/details/9f12c5386bb25ed4844ebf0ff8fc25ce/?utm_source=claude_desktop) (Lukas Berglund et al., 2023, 559 citations, ArXiv, DOI: 10.48550/arxiv.2309.12288)
+107. [An Analysis and Mitigation of the Reversal Curse](https://consensus.app/papers/details/cbfcaf6c94fc5377ac45a05e15d6dfc9/?utm_source=claude_desktop) (Ang Lv et al., 2023, 27 citations, DOI: 10.18653/v1/2024.emnlp-main.754)
+108. [The Factorization Curse: Which Tokens You Predict Underlie the Reversal Curse and More](https://consensus.app/papers/details/1159b7bf96cf50a1be3fe985019882db/?utm_source=claude_desktop) (Ouail Kitouni et al., 2024, 32 citations, ArXiv, DOI: 10.48550/arxiv.2406.05183)
+109. [Reverse Training to Nurse the Reversal Curse](https://consensus.app/papers/details/bfbd0fcfbbed5e12ae0453aa399589ad/?utm_source=claude_desktop) (Olga Golovneva et al., 2024, 62 citations, ArXiv, DOI: 10.48550/arxiv.2403.13799)
+110. [Delving into the Reversal Curse: How Far Can Large Language Models Generalize?](https://consensus.app/papers/details/1c73c2ae63fe53c4931b41e0d0bf9329/?utm_source=claude_desktop) (Zhengkai Lin et al., 2024, 12 citations, ArXiv, DOI: 10.48550/arxiv.2410.18808)
+111. [Large Language Models Struggle to Learn Long-Tail Knowledge](https://consensus.app/papers/details/688b9e0bf72c5146a0262a6f64915e06/?utm_source=claude_desktop) (Nikhil Kandpal et al., 2022, 776 citations, DOI: 10.48550/arxiv.2211.08411)
+112. [When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories](https://consensus.app/papers/details/8515f89cb4c55a8b859ce320cec4fe35/?utm_source=claude_desktop) (Alex Troy Mallen et al., 2022, 1596 citations, DOI: 10.18653/v1/2023.acl-long.546)
+113. [Impact of Pretraining Term Frequencies on Few-Shot Reasoning](https://consensus.app/papers/details/f8b4bd7c6fb851799f47e7287b1ec018/?utm_source=claude_desktop) (Yasaman Razeghi et al., 2022, 194 citations, ArXiv, DOI: 10.48550/arxiv.2202.07206)
+114. [Tracing Multilingual Factual Knowledge Acquisition in Pretraining](https://consensus.app/papers/details/b99028e3cd1655c6abbbc30640ade6d3/?utm_source=claude_desktop) (Yihong Liu et al., 2025, 12 citations, ArXiv, DOI: 10.48550/arxiv.2505.14824)
+115. [Sources of Hallucination by Large Language Models on Inference Tasks](https://consensus.app/papers/details/5ac783dac5885adeadb90a6edcf892a4/?utm_source=claude_desktop) (Nick McKenna et al., 2023, 293 citations, DOI: 10.48550/arxiv.2305.14552)
+116. [Quantifying Memorization Across Neural Language Models](https://consensus.app/papers/details/aa72a96a6ee559bb8208a56ff6490246/?utm_source=claude_desktop) (Nicholas Carlini et al., 2022, 1036 citations, ArXiv, DOI: 10.48550/arxiv.2202.07646)
+117. [Emergent and Predictable Memorization in Large Language Models](https://consensus.app/papers/details/98a5a7026dd5505a99000532e692c5a7/?utm_source=claude_desktop) (Stella Biderman et al., 2023, 205 citations, ArXiv, DOI: 10.48550/arxiv.2304.11158)
+118. [Generalization v.s. Memorization: Tracing Language Models' Capabilities Back to Pretraining Data](https://consensus.app/papers/details/80f8804ca73f56b095232fd82c02f62d/?utm_source=claude_desktop) (Antonis Antoniades et al., 2024, 115 citations, ArXiv, DOI: 10.48550/arxiv.2407.14985)
+119. [Physics of Language Models: Part 3.1, Knowledge Storage and Extraction](https://consensus.app/papers/details/5f793f1eb5385abbb646e47eaffcd904/?utm_source=claude_desktop) (Zeyuan Allen-Zhu et al., 2023, 324 citations, DOI: 10.48550/arxiv.2309.14316)
+120. [When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling](https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop) (Shuran Zhou et al., 2026, 21 citations, DOI: 10.48550/arxiv.2604.10739)
+121. [Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning](https://consensus.app/papers/details/1d0bad7464085c15b2b145ffead9ccac/?utm_source=claude_desktop) (Wenkai Yang et al., 2025, 144 citations, ArXiv, DOI: 10.48550/arxiv.2502.18080)
+122. [Inverse Scaling in Test-Time Compute](https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop) (Aryo Pradipta Gema et al., 2025, 62 citations, Trans. Mach. Learn. Res., DOI: 10.48550/arxiv.2507.14417)
+123. [Don't Overthink it. Preferring Shorter Thinking Chains for Improved LLM Reasoning](https://consensus.app/papers/details/f50b436b532f591898881bab303e64b9/?utm_source=claude_desktop) (Michael Hassid et al., 2025, 88 citations, ArXiv, DOI: 10.48550/arxiv.2505.17813)
+124. [The relationship between reasoning and performance in large language models: o3 (mini) thinks harder, not longer](https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop) (Marthe Ballon et al., 2025, 52 citations, Scientific Reports, DOI: 10.1038/s41598-026-50923-2)
+125. [Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet](https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop) (J. Zhao et al., 2025, 11 citations, ArXiv, DOI: 10.48550/arxiv.2509.06861)
+126. [The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity](https://consensus.app/papers/details/d816f0f098225e7d9127e087e9ccde99/?utm_source=claude_desktop) (P. Shojaee et al., 2025, 529 citations, ArXiv, DOI: 10.48550/arxiv.2506.06941)
+127. [Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models](https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop) (Soumya Suvra Ghosal et al., 2025, 45 citations, Advances in Neural Information Processing Systems 38, DOI: 10.52202/085713-5747)
