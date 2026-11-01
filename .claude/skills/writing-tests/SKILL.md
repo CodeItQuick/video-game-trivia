@@ -140,12 +140,12 @@ ledger grades came in:
 
 Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
 
-`scripts/fixtures/<rule>/fails` holds the smallest test that breaks each
-failure rule, and `passes` holds the same test, fixed. Read them for a
-worked example of a rule. The validator's own tests run with
+`scripts/validate-tests.e2e.test.mjs` has one `describe` for each failure
+rule. Its `fails` test holds the smallest test that breaks the rule, and its
+`passes` test holds the same test, fixed. Read it for a worked example of a
+rule. The validator's own tests run with
 `node --test ".claude/skills/writing-tests/scripts/*.test.mjs"` and must pass its own
-checks. The default run never reads the fixtures, because they are outside
-the four test roots.
+checks.
 
 - **Every `expect` runs on every pass.** The whole rule. A test that can complete
   without reaching an assertion is a test that passes when the system is broken.
