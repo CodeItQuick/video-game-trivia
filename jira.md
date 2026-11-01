@@ -1576,6 +1576,33 @@ fail on a valid draw.
 
 ---
 
+### QUIZ-499 · Eighteen test bodies fail the checks that the test validator added on 2026-11-01
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the five new failure checks in
+`.claude/skills/writing-tests/scripts/validate-tests.mjs` on 2026-11-01, and
+the fix that makes the validator read an e2e test body at all.
+
+The validator took the `{` of `async ({ page }) =>` as the test body, so it
+never checked an e2e test. With the body read, it reports:
+
+- 9 control-flow hits in e2e: `accessibility.spec.ts:127`, `contrast.spec.ts:29`,
+  `double-click.spec.ts:32` and six in `motion.spec.ts`. `motion.spec.ts:25`
+  is `if (leaving) expect(...)`, an assertion that can be skipped.
+- 4 fixed sleeps: `accessibility.spec.ts:47`, `:83` and `:140`
+  (`waitForTimeout`), and `double-click.spec.ts:70` (`setTimeout` in a route).
+- 5 `Date.now()` calls in `server/tests/session-store.test.js`, with no fake
+  timers.
+
+**The cost:** a sleep or an unread clock is a cause of flakiness
+(software_testing-14 and -83, strong), and a skipped assertion passes when the
+code is broken. QUIZ-490 and QUIZ-497 are flakes that already cost runs.
+
+**Acceptance Criteria:**
+- Each hit is classified as driving or deciding, as `writing-tests` step 2 says
+- Each file is fixed one at a time, with the commands in `writing-tests`
+- The validator reports 0 ambient-state and 0 fixed-sleep failures
+
+---
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21530,3 +21557,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
+| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
