@@ -43,6 +43,7 @@
 | E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
 | E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
 | E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 |
+| E25 | Vibe and Agentic Coding | Widen the AI-Assisted Developer track with a Vibe Coding branch and an Agent Specs & Planning branch, and take the agentic coding ledger to L3. Complete 2026-11-01 |
 
 ---
 
@@ -15920,6 +15921,195 @@ in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 t
 
 ---
 
+## E25 — Vibe and Agentic Coding
+
+Filed on 2026-11-01 from a planning question: what does a path for a developer
+who writes a plan and then lets the agent go involve? The user chose to widen
+the AI-Assisted Developer track over a third track.
+
+**Why two branches and one ledger pass, not a track.** Most agentic subjects
+already have an owner under ADR 0003. `agentic_coding` owns agent loops,
+guardrails, autonomy levels, verifier gaming (`-42`) and constraints enforced
+in the environment (`-39`). `ai_code_review` owns review, `ai_workflow` owns
+productivity, and `security` owns the vulnerability rate of generated code. Two
+subjects have no owner: code built without a read of the code, and what a
+developer writes before the hand-off. Each gets a branch. Harnesses, sandboxes,
+permissions and parallel agents stay in `agentic_coding`, which needs a further
+pass rather than a rival ledger.
+
+**The evidence argues with the premise.** `agentic_coding-50` grades "hand the
+agent the whole task in one go" as folklore, and `-47` says that staying in the
+loop resolves more issues. The new branches test when unattended hand-off holds
+and when it fails. They do not assume that it works.
+
+| Branch | Depends on |
+|---|---|
+| `vibe-coding` | `prompting` |
+| `agent-specs` | `agentic-coding` |
+
+The track goes from ten branches to twelve. Each branch is two tickets, a
+ledger to L2 and then a branch keyed to it, as in E24.
+
+---
+
+### QUIZ-327 · Open a Vibe Coding evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E25 on 2026-11-01.
+
+The ledger for the `vibe-coding` branch. It covers software built from prompts
+by a developer who does not read the generated code: who builds this way,
+prototype against production use, the measured quality and maintainability of
+the result, and the point at which a builder must start to read the code.
+
+**Value alone:** a graded answer to what is known about vibe coding, useful
+whether or not a question is ever written from it.
+
+**Overlap to settle first (ADR 0003).** `security` owns the vulnerability rate
+of generated code (`security-48`, `-68`, `-75`, `-135`). `ai_code_review` owns
+what a review of generated code catches. `ai_workflow` owns productivity and
+skill atrophy. Read those three ledgers and record the line before any claim is
+graded. This ledger owns the outcome of not reading the code at all.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `vibe_coding`,
+  with its bounds
+- `docs/research/practice/vibe_coding.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
+- The overlap line is written in the ledger header
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/vibe_coding.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-11-01, by a parallel agent. `docs/research/practice/vibe_coding.md` at
+Maturity L2 after two passes, 37 claims: 1 strong, 28 moderate, 1 contested, 7 folklore.
+The overlap line is in the header. `validate-ledger.mjs` passes. The evidence skill
+**Scope** names `vibe_coding` (`9d64ab0`).
+
+---
+
+### QUIZ-328 · Add the Vibe Coding branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-327, QUIZ-306
+**Discovered by:** planning E25 on 2026-11-01.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the Vibe
+Coding branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts` exist with
+  10 questions a tier, each keyed to a claim in the QUIZ-327 ledger
+- The quiz is wired per `adding-a-quiz`, and `vibe_coding` is enabled in
+  `scripts/generate-citations.mjs`
+- The track gains a `vibe-coding` branch labelled Vibe Coding depending on
+  `prompting`, and `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-11-01. `domain/src/vibe_coding_questions/` holds 40 questions keyed to
+29 claims, with all 7 folklore rows placed as distractors. The coordinator wired
+`vibe-coding` into the factory, the registry and the track, and enabled `vibe_coding`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 0 errors after `f8fefdf` removed 4 that predated E25. Playwright passes 46 and skips 1, a Likert journey that no branch starts, and both new branches reach their own results screens (`edbdcc6`).
+
+---
+
+### QUIZ-329 · Open an Agent Specs & Planning evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E25 on 2026-11-01.
+
+The ledger for the `agent-specs` branch. It covers what a developer writes
+before a hand-off to an agent: the specification, the plan, the breakdown into
+tasks, and acceptance criteria that the agent can check.
+
+**Value alone:** a graded answer to what a good hand-off contains, useful
+whether or not a question is ever written from it.
+
+**Overlap to settle first (ADR 0003).** `prompting` owns the wording and
+format of one prompt. `agentic_coding` owns checkpoints during a run (`-47`,
+`-50`) and context files (`-14`, `-16`, `-17`). Read both ledgers and record
+the line before any claim is graded. This ledger owns the document written
+before the run.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `agent_specs`,
+  with its bounds
+- `docs/research/practice/agent_specs.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/agent_specs_questions/{junior,mid,senior,staff}.ts`
+- The overlap line is written in the ledger header
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/agent_specs.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-11-01, by a parallel agent. `docs/research/practice/agent_specs.md` at
+Maturity L2 after two passes, 48 claims: 4 strong, 34 moderate, 2 contested, 8 folklore.
+Four claims name only a year, and `## Open gaps` records this. `validate-ledger.mjs`
+passes. The evidence skill **Scope** names `agent_specs` (`9d64ab0`).
+
+---
+
+### QUIZ-330 · Add the Agent Specs & Planning branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-329, QUIZ-324
+**Discovered by:** planning E25 on 2026-11-01.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the Agent
+Specs & Planning branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/agent_specs_questions/{junior,mid,senior,staff}.ts` exist with
+  10 questions a tier, each keyed to a claim in the QUIZ-329 ledger
+- The quiz is wired per `adding-a-quiz`, and `agent_specs` is enabled in
+  `scripts/generate-citations.mjs`
+- The track gains an `agent-specs` branch labelled Agent Specs & Planning
+  depending on `agentic-coding`, and `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-11-01. `domain/src/agent_specs_questions/` holds 40 questions keyed to
+all 38 keyable claims, with all 8 folklore rows placed as distractors. The coordinator
+wired `agent-specs` into the factory, the registry and the track, and enabled
+`agent_specs` in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 0 errors after `f8fefdf` removed 4 that predated E25. Playwright passes 46 and skips 1, a Likert journey that no branch starts, and both new branches reach their own results screens (`edbdcc6`).
+
+---
+
+### QUIZ-331 · Take the agentic coding ledger to L3 on harnesses and unattended runs
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E25 on 2026-11-01. The `## Open gaps` section of
+`docs/research/practice/agentic_coding.md` lists permission models, the
+checkpoint interval and agent memory as subjects that no query reached. An
+unattended run depends on each of them.
+
+**Value alone:** a graded answer to what lets an agent run without a human in
+the loop, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- One pass covers each subject: the verification harness (tests and CI as the
+  oracle), sandboxes, permission models and approval prompts, parallel agents
+  on one repository, the checkpoint interval, and memory across sessions
+- The pass does not re-query a subject that `## Open gaps` gives to
+  `prompting`, `ai_code_review` or `ai_security`
+- `-16` keeps `contested` or is settled, with the reason logged
+- Every new claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `Maturity:` reads L3, and `## Open gaps` is rewritten for L4
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/agentic_coding.md`
+- **One rung only.** No questions are authored in this ticket
+
+**Shipped:** 2026-11-01. `docs/research/practice/agentic_coding.md` at Maturity L3 after a
+third pass, 73 claims. The pass added 21 rows, `-53` to `-73`: 16 moderate, 4 folklore
+and 1 unsupported. `-16` stays contested, because its query returned no study with a
+positive arm. No study measured whether developers read an approval prompt.
+`validate-ledger.mjs` passes.
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic | Priority | Complete? |
@@ -16250,3 +16440,8 @@ in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 t
 | QUIZ-324 | Add the Agents & Tool Use branch to the AI-Assisted Developer track                                                           | E24 AI-Assisted Developer Track | P2 | Yes       |
 | QUIZ-325 | Open a AI Security evidence ledger at L2                                                                                      | E24 AI-Assisted Developer Track | P2 | Yes       |
 | QUIZ-326 | Add the AI Security branch to the AI-Assisted Developer track                                                                 | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-327 | Open a Vibe Coding evidence ledger at L2                                                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
+| QUIZ-328 | Add the Vibe Coding branch to the AI-Assisted Developer track                                                                 | E25 Vibe and Agentic Coding     | P2 | Yes       |
+| QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding     | P2 | Yes       |
+| QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
+| QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | Yes       |

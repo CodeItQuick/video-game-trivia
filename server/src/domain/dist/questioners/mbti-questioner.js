@@ -108,7 +108,7 @@ class MBTIQuestioner {
         questionPool.splice(randQuestionIdx, 1);
         return question;
     }
-    displayQuestionAndAnswers(randIdxOrdering = 0) {
+    displayQuestionAndAnswers() {
         // For MBTI, we don't randomize answers since the order matters (Likert scale)
         // Select next category ensuring equal distribution
         const category = this.selectNextCategory();
@@ -189,7 +189,7 @@ class MBTIQuestioner {
     getAnswerCount() {
         return 4;
     }
-    onAnswerResult(_consecutiveCorrect, _consecutiveWrong) {
+    onAnswerResult() {
         return { resetCorrect: false, resetWrong: false };
     }
     getPersonalityType() {

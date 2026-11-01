@@ -26,6 +26,8 @@ import { lLMApisQuizDefinition } from '../quizzes/llm-apis/llm-apis-quiz.definit
 import { aICodeReviewQuizDefinition } from '../quizzes/ai-code-review/ai-code-review-quiz.definition';
 import { aIGovernanceQuizDefinition } from '../quizzes/ai-governance/ai-governance-quiz.definition';
 import { agenticCodingQuizDefinition } from '../quizzes/agentic-coding/agentic-coding-quiz.definition';
+import { vibeCodingQuizDefinition } from '../quizzes/vibe-coding/vibe-coding-quiz.definition';
+import { agentSpecsQuizDefinition } from '../quizzes/agent-specs/agent-specs-quiz.definition';
 import { aISecurityQuizDefinition } from '../quizzes/ai-security/ai-security-quiz.definition';
 import { aiAssistedDeveloperQuizDefinition } from '../quizzes/ai-assisted-developer/ai-assisted-developer-quiz.definition';
 
@@ -105,6 +107,8 @@ export const quizRegistry: QuizDefinition[] = [
   aIGovernanceQuizDefinition,
   agenticCodingQuizDefinition,
   aISecurityQuizDefinition,
+  vibeCodingQuizDefinition,
+  agentSpecsQuizDefinition,
   aiAssistedDeveloperQuizDefinition,
 ];
 

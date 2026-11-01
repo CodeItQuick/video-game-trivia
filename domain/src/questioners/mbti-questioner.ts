@@ -121,7 +121,7 @@ export class MBTIQuestioner implements IQuestioner {
         return question;
     }
 
-    public displayQuestionAndAnswers(randIdxOrdering: number = 0):
+    public displayQuestionAndAnswers():
         [string, string, string, string, string, string, string] {
         // For MBTI, we don't randomize answers since the order matters (Likert scale)
 
@@ -220,10 +220,7 @@ export class MBTIQuestioner implements IQuestioner {
         return 4;
     }
 
-    public onAnswerResult(
-        _consecutiveCorrect: number,
-        _consecutiveWrong: number
-    ): { resetCorrect: boolean; resetWrong: boolean } {
+    public onAnswerResult(): { resetCorrect: boolean; resetWrong: boolean } {
         return { resetCorrect: false, resetWrong: false };
     }
 

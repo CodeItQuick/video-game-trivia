@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { workStyleBank } from '../src/work_style_questions/index.js';
 import {
-    WORK_STYLE_FACTORS,
     QUESTIONS_PER_FACTOR,
 } from '../src/work_style_questions/work-style-question.js';
 import {

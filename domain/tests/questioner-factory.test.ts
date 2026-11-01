@@ -27,6 +27,8 @@ import { LLMApisQuestioner } from '../src/questioners/llm-apis-questioner.js';
 import { AICodeReviewQuestioner } from '../src/questioners/ai-code-review-questioner.js';
 import { AIGovernanceQuestioner } from '../src/questioners/ai-governance-questioner.js';
 import { AgenticCodingQuestioner } from '../src/questioners/agentic-coding-questioner.js';
+import { VibeCodingQuestioner } from '../src/questioners/vibe-coding-questioner.js';
+import { AgentSpecsQuestioner } from '../src/questioners/agent-specs-questioner.js';
 import { AISecurityQuestioner } from '../src/questioners/ai-security-questioner.js';
 
 describe('QuestionerFactory', () => {
@@ -285,5 +287,25 @@ describe('the ai-security questioner, E24', () => {
 
     it('gives the bank a ten-question sitting', () => {
         expect(QuestionerFactory.create('ai-security').totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the vibe-coding questioner, E25', () => {
+    it('creates a VibeCodingQuestioner for vibe-coding type', () => {
+        expect(QuestionerFactory.create('vibe-coding')).toBeInstanceOf(VibeCodingQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        expect(QuestionerFactory.create('vibe-coding').totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the agent-specs questioner, E25', () => {
+    it('creates a AgentSpecsQuestioner for agent-specs type', () => {
+        expect(QuestionerFactory.create('agent-specs')).toBeInstanceOf(AgentSpecsQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        expect(QuestionerFactory.create('agent-specs').totalQuestionsNeeded).toBe(10);
     });
 });
