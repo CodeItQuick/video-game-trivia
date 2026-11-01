@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -7,8 +7,6 @@ const {
     PostgresResultsRepository,
     createResultsRepository
 } = require('../src/results-repository');
-
-const ORIGINAL_DATABASE_URL = process.env.DATABASE_URL;
 
 // Resolves to https://api.0.0.1/sql, which the driver rejects before it opens a
 // socket, so an unreachable database costs the suite no network wait.
@@ -30,10 +28,7 @@ function repositoryWithoutADatabase() {
     });
 }
 
-afterEach(() => {
-    process.env.DATABASE_URL = ORIGINAL_DATABASE_URL;
-    if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
-});
+afterEach(() => vi.unstubAllEnvs());
 
 describe('InMemoryResultsRepository', () => {
     it('reads back a saved sitting by its session id', async () => {
@@ -62,13 +57,13 @@ describe('InMemoryResultsRepository', () => {
 
 describe('createResultsRepository', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        delete process.env.DATABASE_URL;
+        vi.stubEnv('DATABASE_URL', undefined);
 
         expect(createResultsRepository()).toBeInstanceOf(InMemoryResultsRepository);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
-        process.env.DATABASE_URL = UNREACHABLE;
+        vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
         expect(createResultsRepository()).toBeInstanceOf(PostgresResultsRepository);
     });

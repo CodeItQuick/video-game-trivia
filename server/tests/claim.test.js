@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
 
@@ -24,6 +24,8 @@ beforeEach(async () => {
     guid = `guid-${nextPlayer}`;
     account = `auth0|account-${nextPlayer}`;
 });
+
+afterEach(() => vi.unstubAllEnvs());
 
 const answeredStore = () => require('../src/answered-questions').createAnsweredQuestions();
 const tierStore = () => require('../src/player-tier').createPlayerTier();
@@ -139,11 +141,6 @@ describe('moving a browser history onto an account', () => {
 });
 
 describe('the claim endpoint', () => {
-    afterEach(() => {
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
-    });
-
     it('refuses a caller with no token, because anyone could move any history', async () => {
         const response = await handler.fastify.inject({
             method: 'POST',
@@ -155,8 +152,8 @@ describe('the claim endpoint', () => {
     });
 
     it('refuses a caller whose token does not verify', async () => {
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = 'https://quiz.example.com/api';
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', 'https://quiz.example.com/api');
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -193,8 +190,8 @@ describe('wiping an account', () => {
     });
 
     it('refuses a token that does not verify', async () => {
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = 'https://quiz.example.com/api';
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', 'https://quiz.example.com/api');
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -203,8 +200,6 @@ describe('wiping an account', () => {
             headers: { authorization: 'Bearer not-a-jwt' },
         });
 
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
         expect(response.statusCode).toBe(401);
     });
 
