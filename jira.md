@@ -17932,8 +17932,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-385 · Hold the Building on LLM APIs tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-384
+
+**Shipped:** 2026-11-01. `domain/tests/llm-apis-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+3 and the tiers within a tenth. No-empty-cell is left for QUIZ-391. Domain 458
+passing.
 **Discovered by:** planning E30 on 2026-11-01.
 
 `domain/tests/llm-apis-bank.test.ts`, modelled on
