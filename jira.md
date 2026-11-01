@@ -16572,7 +16572,21 @@ QUIZ-352. Domain 444 passing.
 ---
 
 ### QUIZ-347 · Take the How LLMs Work ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Three queries, 25 sources, **21 new keyable
+rows** (`-42` to `-62`, two `strong`). Maturity reads L3 and
+`validate-ledger.mjs` passes. Every keyable row already carried its model
+generation in the Boundary column, so the queries went at the three rows whose
+regime decides the answer: `-08` now names the serving system as the cause,
+`-22` names the training recipe, and `-37` stays `contested` with the reason
+logged, since a 2026 study of 56 open models found that instruction tuning
+reverses the sign of scale for small models. `-55` and `-56` are recorded as a
+pair that a question must disambiguate. Keyable claims go from 32 to 53.
+Lines: Sampling 12, Tokens & Training 4 (plus 4 provisional), Hallucination 5,
+Confidence 11, Self-Correction & Sycophancy 15, Model Versions & Scale 2.
+**Measured rate: 7 keyable claims a query.**
+
 **Discovered by:** planning E27 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
