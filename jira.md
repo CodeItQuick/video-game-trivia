@@ -16178,12 +16178,124 @@ so two can run at once if they touch different banks. Two epics that
 retag at the same time read each other's lines and can collide under ADR
 0003, so the category tickets run one at a time.
 
+The tier order is junior, mid, senior, staff, which is the order
+`PromptingQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Retrieval augmentation and hallucination under retrieval | **context_retrieval** | QUIZ-487 retired `prompting-52` to `-55` and moved `-53` and `-54` there |
+| Where a long input loses accuracy | **context_retrieval** | that ledger's own header. `prompting-34` keeps irrelevant padding inside one prompt, and `-38` keeps compression of a prompt |
+| Tokens, hallucination and a reasoning model's own thinking budget | **llm_fundamentals** | that ledger's own header. `prompting-07` keeps asking a reasoning model for chain of thought |
+| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. `prompting-20` to `-28` stay here, graded once, and no round adds a question to them |
+| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here, graded once, and no round adds a question to them |
+| The agent loop, context files and human checkpoints | **agentic_coding** | that ledger's header, which cedes the decay with step count, `prompting-58` to `-70`, to this bank |
+| Eval design, judges and benchmark validity | **llm_evaluation** | that ledger's header. `prompting-71` and `-72` stay here: they measure what a prompt template does to a score, and `llm_evaluation` grades no prompt-template row |
+| One tool call and the schema that forces an output format | **llm_apis** | that ledger's header |
+| The document written before an agent run | **agent_specs** | that ledger's header. This bank keeps the wording of one prompt |
+
+**One seam is drawn by hand.** Eight questions already in the bank key the
+productivity and code-outcome rows (`junior.ts#6`, `#7`, `senior.ts#4`, `#9`,
+`#10`, `staff.ts#1`, `#4`, `#5`). They are never deleted. They are tagged
+provisionally into Technique Choice & Portability, which asks whether a
+technique is worth its cost, and no round adds a question to them.
+
+### The vocabulary
+
+Six lines, cut by which part of a prompt a developer changes: the reasoning it
+asks for, the format and wording it is written in, the instructions and
+examples it carries, the voice it speaks in, how it holds up over many turns,
+and which technique to pick and whether it travels to another model. Each line
+passes the three tests in `CONTEXT.md`. The counts are a hand read of the
+ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Chain of Thought & Faithfulness | does "think step by step" help a reasoning model? | how often a reasoning model admits the hint that changed its answer | **12**, -01 to -08, -47 to -50 |
+| Prompt Format & Wording | can new separators change accuracy? | scoring sets the direction of the measured sensitivity | **7**, -13, -14, -16, -19, -36, -71, -72 |
+| Instructions & Examples | does a longer prompt give a better answer? | compliance collapses as the rules in a system prompt grow | **6**, -17, -30, -34, -35, -37, -38 |
+| Personas & Tone | does "you are an expert" make the answer right? | irrelevant persona details cost almost 30 points | **5**, -39, -40, -41, -43, -44 |
+| Multi-Turn & Long Runs | the user explains the task over several messages | one off-path tool call makes the next one likelier | **10**, -58 to -61, -63 to -65, -67 to -69 |
+| Technique Choice & Portability | a prompt tuned on one model moves to another | prompting a frontier model against fine-tuning a small one | **7**, -09 to -12, -15, -29, -56, plus 11 provisional productivity and code-outcome rows |
+
+**Explanations & Faithfulness was merged** into Chain of Thought. Its rows
+measure whether the stated chain of thought is the real reason for an answer,
+which is one subject, and the merged line is 2.4 times its thinnest neighbour.
+
+**Retrieval & Grounding, Long Context, Developer Productivity, Agents & Tool
+Use and Benchmarks & Evaluation were rejected** under ADR 0003. Each is another
+ledger's subject, as the table above says.
+
+**Reasoning Models was rejected.** It names a product class, the second test.
+
+**System Prompts was rejected as a name.** It names one field of an API call,
+the second test.
+
+**Prompt Tricks That Fail was rejected.** It states a finding, the third test.
+
+**Few-Shot Prompting and Prompting or Fine-Tuning were rejected as lines.**
+Each is one facet of a line above.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20 (`--target 96`). The gate is
+**49 keyable claims away from 47**, not counting the provisional rows, and
+Personas & Tone, at 5, is the line that can sink the epic. Folklore buys no
+budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Technique Choice
+& Portability already holds thirteen questions, eight of them provisional, so
+it takes a little less of each round than the other five lines.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-332 · Group the Prompting bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `prompting-categories.ts` declares the six lines and
+the eleven rejected or merged ones, the questioner exposes them, and all forty
+questions carry the category first and a descriptive tag second. Six second
+tags were renamed rather than kept, where the old second tag repeated a
+category name (`Prompt Wording`, `Chain of Thought`). `'prompting'` is in
+`UNDER_CONVERSION`. Domain 452 and server 319 passing. The citation dry run
+reports 40 questions cited, and the entry diff reads 0 added, 0 changed,
+0 removed. `grade-the-claim-questioner.test.ts` timed out once at the 5-second
+default under load and passes alone with a longer timeout. It is not touched
+by this diff.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Chain of Thought & Faithfulness | 3 | 1 | 3 | **0** | 7 |
+| Prompt Format & Wording | 1 | 2 | 2 | 1 | 6 |
+| Instructions & Examples | **0** | 4 | **0** | **0** | 4 |
+| Personas & Tone | 2 | **0** | 1 | **0** | 3 |
+| Multi-Turn & Long Runs | 1 | 3 | **0** | 3 | 7 |
+| Technique Choice & Portability | 3 (2 provisional) | **0** | 4 (3 provisional) | 6 (3 provisional) | 13 |
+
+**Eight empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Chain of Thought & Faithfulness 7 claims,
+Technique Choice & Portability 13 (5 without the provisional rows), Prompt
+Format & Wording 6, Instructions & Examples 4, Personas & Tone 3, Multi-Turn &
+Long Runs 7. Short of the gate by 56 as the script counts referenced claims.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 1 (`#8`), senior 1 (`#9`),
+staff 1 (`#6`). `option-parallelism.mjs` flags `junior.ts#5` and
+`question-friction.mjs` flags none. Round 1 levels all four.
+
 **Discovered by:** planning E26 on 2026-11-01.
 
 Draw the category lines for `domain/src/prompting_questions/`, declare them, retag all forty
