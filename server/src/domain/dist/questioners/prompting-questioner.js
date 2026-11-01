@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../prompting_questions/junior.js"))
 const mid_js_1 = __importDefault(require("../prompting_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../prompting_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../prompting_questions/staff.js"));
+const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 class PromptingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = prompting_categories_js_1.PROMPTING_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Prompting (Junior Prompt Writer)',

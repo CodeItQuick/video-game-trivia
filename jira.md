@@ -16140,7 +16140,25 @@ Measured on 2026-11-01, before any change:
 | Claims | **77**: 10 `strong`, 51 `moderate`, 13 `folklore` |
 | Keyable claims | **61** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
+**E26 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 193 rows at L4, with
+166 keyable (155 outside the eleven provisional productivity and code-outcome
+rows) and 19 folklore, from 58 keyable and 13 folklore at the start, after four
+research passes and 18 queries. Every one of the 400 questions keys a `strong`
+or `moderate` claim, at **2.45 questions a claim** over the 163 claims keyed,
+and 112 of the 360 new questions record a folklore distractor. Thirteen
+tickets shipped in one day and no ticket was filed. QUIZ-296 fired once, on
+each tier file in round 1. The hand read of all 400 keys found no miskey and
+corrected three questions in place. No claim reached the ceiling of five; each
+carries two or three. Personas & Tone and Prompt Format & Wording carry 67
+questions over 23 claims each, and Multi-Turn & Long Runs 66 over 23. Those
+three lines are nearest the ceiling, so they are where the next pass on this
+bank starts, and it needs research first. The eight provisional questions stay
+in Technique Choice & Portability until the coordinator settles `-20` to `-28`
+against `ai_workflow` and `-26`, `-27` and `-73` to `-76` against
+`ai_code_review` and `code_quality`.
+
+**The category lines were not drawn when E26 was filed.** The first ticket drew them,
 because a line needs the three tests in `CONTEXT.md` and a read of every
 neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
 one, and E24 and E25 already drew the subject lines between them. The gate
@@ -16178,12 +16196,124 @@ so two can run at once if they touch different banks. Two epics that
 retag at the same time read each other's lines and can collide under ADR
 0003, so the category tickets run one at a time.
 
+The tier order is junior, mid, senior, staff, which is the order
+`PromptingQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Retrieval augmentation and hallucination under retrieval | **context_retrieval** | QUIZ-487 retired `prompting-52` to `-55` and moved `-53` and `-54` there |
+| Where a long input loses accuracy | **context_retrieval** | that ledger's own header. `prompting-34` keeps irrelevant padding inside one prompt, and `-38` keeps compression of a prompt |
+| Tokens, hallucination and a reasoning model's own thinking budget | **llm_fundamentals** | that ledger's own header. `prompting-07` keeps asking a reasoning model for chain of thought |
+| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. `prompting-20` to `-28` stay here, graded once, and no round adds a question to them |
+| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here, graded once, and no round adds a question to them |
+| The agent loop, context files and human checkpoints | **agentic_coding** | that ledger's header, which cedes the decay with step count, `prompting-58` to `-70`, to this bank |
+| Eval design, judges and benchmark validity | **llm_evaluation** | that ledger's header. `prompting-71` and `-72` stay here: they measure what a prompt template does to a score, and `llm_evaluation` grades no prompt-template row |
+| One tool call and the schema that forces an output format | **llm_apis** | that ledger's header |
+| The document written before an agent run | **agent_specs** | that ledger's header. This bank keeps the wording of one prompt |
+
+**One seam is drawn by hand.** Eight questions already in the bank key the
+productivity and code-outcome rows (`junior.ts#6`, `#7`, `senior.ts#4`, `#9`,
+`#10`, `staff.ts#1`, `#4`, `#5`). They are never deleted. They are tagged
+provisionally into Technique Choice & Portability, which asks whether a
+technique is worth its cost, and no round adds a question to them.
+
+### The vocabulary
+
+Six lines, cut by which part of a prompt a developer changes: the reasoning it
+asks for, the format and wording it is written in, the instructions and
+examples it carries, the voice it speaks in, how it holds up over many turns,
+and which technique to pick and whether it travels to another model. Each line
+passes the three tests in `CONTEXT.md`. The counts are a hand read of the
+ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Chain of Thought & Faithfulness | does "think step by step" help a reasoning model? | how often a reasoning model admits the hint that changed its answer | **12**, -01 to -08, -47 to -50 |
+| Prompt Format & Wording | can new separators change accuracy? | scoring sets the direction of the measured sensitivity | **7**, -13, -14, -16, -19, -36, -71, -72 |
+| Instructions & Examples | does a longer prompt give a better answer? | compliance collapses as the rules in a system prompt grow | **6**, -17, -30, -34, -35, -37, -38 |
+| Personas & Tone | does "you are an expert" make the answer right? | irrelevant persona details cost almost 30 points | **5**, -39, -40, -41, -43, -44 |
+| Multi-Turn & Long Runs | the user explains the task over several messages | one off-path tool call makes the next one likelier | **10**, -58 to -61, -63 to -65, -67 to -69 |
+| Technique Choice & Portability | a prompt tuned on one model moves to another | prompting a frontier model against fine-tuning a small one | **7**, -09 to -12, -15, -29, -56, plus 11 provisional productivity and code-outcome rows |
+
+**Explanations & Faithfulness was merged** into Chain of Thought. Its rows
+measure whether the stated chain of thought is the real reason for an answer,
+which is one subject, and the merged line is 2.4 times its thinnest neighbour.
+
+**Retrieval & Grounding, Long Context, Developer Productivity, Agents & Tool
+Use and Benchmarks & Evaluation were rejected** under ADR 0003. Each is another
+ledger's subject, as the table above says.
+
+**Reasoning Models was rejected.** It names a product class, the second test.
+
+**System Prompts was rejected as a name.** It names one field of an API call,
+the second test.
+
+**Prompt Tricks That Fail was rejected.** It states a finding, the third test.
+
+**Few-Shot Prompting and Prompting or Fine-Tuning were rejected as lines.**
+Each is one facet of a line above.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20 (`--target 96`). The gate is
+**49 keyable claims away from 47**, not counting the provisional rows, and
+Personas & Tone, at 5, is the line that can sink the epic. Folklore buys no
+budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Technique Choice
+& Portability already holds thirteen questions, eight of them provisional, so
+it takes a little less of each round than the other five lines.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-332 · Group the Prompting bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `prompting-categories.ts` declares the six lines and
+the eleven rejected or merged ones, the questioner exposes them, and all forty
+questions carry the category first and a descriptive tag second. Six second
+tags were renamed rather than kept, where the old second tag repeated a
+category name (`Prompt Wording`, `Chain of Thought`). `'prompting'` is in
+`UNDER_CONVERSION`. Domain 452 and server 319 passing. The citation dry run
+reports 40 questions cited, and the entry diff reads 0 added, 0 changed,
+0 removed. `grade-the-claim-questioner.test.ts` timed out once at the 5-second
+default under load and passes alone with a longer timeout. It is not touched
+by this diff.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Chain of Thought & Faithfulness | 3 | 1 | 3 | **0** | 7 |
+| Prompt Format & Wording | 1 | 2 | 2 | 1 | 6 |
+| Instructions & Examples | **0** | 4 | **0** | **0** | 4 |
+| Personas & Tone | 2 | **0** | 1 | **0** | 3 |
+| Multi-Turn & Long Runs | 1 | 3 | **0** | 3 | 7 |
+| Technique Choice & Portability | 3 (2 provisional) | **0** | 4 (3 provisional) | 6 (3 provisional) | 13 |
+
+**Eight empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Chain of Thought & Faithfulness 7 claims,
+Technique Choice & Portability 13 (5 without the provisional rows), Prompt
+Format & Wording 6, Instructions & Examples 4, Personas & Tone 3, Multi-Turn &
+Long Runs 7. Short of the gate by 56 as the script counts referenced claims.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 1 (`#8`), senior 1 (`#9`),
+staff 1 (`#6`). `option-parallelism.mjs` flags `junior.ts#5` and
+`question-friction.mjs` flags none. Round 1 levels all four.
+
 **Discovered by:** planning E26 on 2026-11-01.
 
 Draw the category lines for `domain/src/prompting_questions/`, declare them, retag all forty
@@ -16209,8 +16339,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-333 · Hold the Prompting tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-332
+
+**Shipped:** 2026-11-01. `domain/tests/prompting-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+3 and the tiers within a tenth. No-empty-cell is left for QUIZ-339. Domain 458
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 `domain/tests/prompting-bank.test.ts`, modelled on
@@ -16226,7 +16361,23 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-334 · Take the Prompting ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, one aimed at the boundary of
+each category, 51 sources, **42 new keyable rows and one `contested`**
+(`-78` to `-120`, two `strong`: few-shot order sensitivity and similar
+examples beating random ones, plus `-100`, consolidating a conversation into
+one prompt). Maturity reads L3 and `validate-ledger.mjs` passes. Every keyable
+row already named its model generation in the Boundary column. Of the three
+`contested` rows, `-18` and `-27` keep their grade with the reason unchanged,
+and `-45` keeps it with a 2024 replication on GPT-4o, Gemini 1.5 Pro and
+Claude 3 Opus that found no significant difference (`-118`), so the generation
+decides. `-103`, that multi-turn loss is larger for small models, is graded
+`contested` because a 2024 benchmark found it uncorrelated with capability. No
+earlier claim was contradicted. Lines by hand count: Chain of Thought &
+Faithfulness 19, Prompt Format & Wording 16, Instructions & Examples 12,
+Personas & Tone 17, Multi-Turn & Long Runs 17, Technique Choice & Portability
+8. **Measured rate: 7 keyable claims a query.**
 **Discovered by:** planning E26 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -16244,7 +16395,24 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-335 · Harvest the folklore the Prompting distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Six queries aimed at the disconnect, 40
+sources, **five folklore rows** (`-121` tipping, `-122` threats, `-123` that
+prompt tricks make a good prompter, `-124` that a visible reasoning trace lets
+a user spot wrong answers, `-125` that more examples are always better), each
+beside the finding that corrects it, and **32 keyable findings** banked on the
+way (`-126` to `-157`). Folklore goes from 12 to 17. **Folklore per line:**
+Chain of Thought & Faithfulness 3, Prompt Format & Wording 0, Instructions &
+Examples 2, Personas & Tone 4, Multi-Turn & Long Runs 3, Technique Choice &
+Portability 3, plus `-31` and `-76` on the provisional rows. Prompt Format &
+Wording has no folklore yet, and none was manufactured. One seam was drawn:
+`llm_fundamentals-26` grades user over-trust in explanations, so this ledger
+grades only what a reasoning trace does. Lines by hand count: Chain of Thought
+& Faithfulness 21, Prompt Format & Wording 20, Instructions & Examples 23,
+Personas & Tone 23, Multi-Turn & Long Runs 17, Technique Choice & Portability
+17. **Every line is at the gate of 16.** Measured rate: 5.3 keyable claims a
+query.
 **Discovered by:** planning E26 on 2026-11-01.
 
 13 folklore rows serve forty questions today, and 400 questions need
@@ -16260,8 +16428,23 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-336 · Evidence for the thinnest Prompting categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-332, QUIZ-334
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 23 sources, **19 keyable
+claims and 2 folklore rows** (`-158` to `-178`). By the time it ran, QUIZ-335
+had taken every line to the gate, so the pass took the two lines nearest it,
+Multi-Turn & Long Runs and Technique Choice & Portability, both at 17, and the
+format folklore gap. Multi-Turn & Long Runs went to 23 on instruction drift
+over turns, and Technique Choice & Portability to 22 on model upgrades, where
+item-level regression under an aggregate gain is graded `strong` on four
+studies. `-170`, that one format suits every model, gives Prompt Format &
+Wording its first folklore row. Two results were left to `llm_apis`, which owns
+the output format a schema forces: the cost of asking for JSON output, and
+where a schema description is placed. Rate 6.3 keyable a query, so no
+re-slice. Lines: Chain of Thought & Faithfulness 22, Prompt Format & Wording
+23, Instructions & Examples 27, Personas & Tone 23, Multi-Turn & Long Runs 23,
+Technique Choice & Portability 22. Folklore 19.
 **Discovered by:** planning E26 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -16276,8 +16459,25 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-337 · Take the remaining Prompting categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-336
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 20 sources, **15 keyable
+claims** (`-179` to `-193`). Every line was already past the gate, so the pass
+went at the two subjects whose rows the rounds will lean on hardest. Chain of
+Thought & Faithfulness went from 22 to 31 on chain-of-thought monitorability
+and on self-consistency, where adaptive stopping is graded `strong` on three
+methods and a 2025 study on Gemini 2.5 finds the 2022 gains of `-08` mostly
+gone. Technique Choice & Portability went from 22 to 28 on prompting against
+fine-tuning, which `-188` and `-189` show turns on the task. `-180` sits on
+the seam with `agentic_coding`, which owns how an agent games its verifier, so
+the row grades only what the trace reveals. **Keyable claims 155 outside the
+eleven provisional rows, every line at 23 or more by hand count.**
+`claim-budget.mjs` still reports referenced claims only, as QUIZ-350 recorded
+for E27, and QUIZ-338 makes it report the ledger. Rate 5 keyable a query.
+Folklore 19. Lines: Chain of Thought & Faithfulness 31, Prompt Format &
+Wording 23, Instructions & Examples 27, Personas & Tone 23, Multi-Turn & Long
+Runs 23, Technique Choice & Portability 28.
 **Discovered by:** planning E26 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -16290,8 +16490,18 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-338 · Map the Prompting ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-335, QUIZ-337
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **123 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+eleven provisional productivity and code-outcome rows are not listed, because
+no round adds to them. The validator names each uncovered claim as a warning
+and passes. `validate-citation-wiring.mjs` passes and the dry run cites 40 of
+40. The entry diff reads **0 added, 0 changed, 0 removed**: the one existing
+row that QUIZ-334 changed in place, `-45`, keys no question.
 **Discovered by:** planning E26 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -16307,8 +16517,42 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-339 · Grow the Prompting bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-333, QUIZ-338
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 16. Domain 459 and server 319 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Chain of Thought & Faithfulness | 5 | 5 | 5 | 4 | 19 |
+| Prompt Format & Wording | 5 | 4 | 4 | 5 | 18 |
+| Instructions & Examples | 4 | 5 | 4 | 4 | 17 |
+| Personas & Tone | 4 | 4 | 4 | 4 | 16 |
+| Multi-Turn & Long Runs | 4 | 4 | 5 | 5 | 18 |
+| Technique Choice & Portability | 6 | 6 | 6 | 6 | 24 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-340 can run. The 72 new questions key 71 distinct claims, all on
+the uncovered list, and none keys a provisional row. 24 of them record a
+folklore distractor.
+
+**The scripts ran the round.** The round was drafted in a compact format and
+checked against the friction, length and opening-shape rules before the
+append, which caught four stems over ten words and one option opening that
+read as a gerund. The append refused no stem. QUIZ-296 fired as filed: each
+tier file's tenth question ended without a comma and was fixed after the
+append. The four answers that QUIZ-332 flagged were levelled in place with no
+key moved: `junior.ts#5` c now reads "Only partly", `mid.ts#8` c "Decay
+steepened", `senior.ts#9` became four percentages, and `staff.ts#6` c
+"Reduced benefit". Length, friction and parallelism read **0 on all 112
+questions**, with no em or en dash. The hand read of every key against its
+claim found two distractor tags to drop, folklore rows that the options did
+not encode, and no miskey. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -16330,8 +16574,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-340 · Offer the Prompting topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-339
+
+**Shipped:** 2026-11-01. `prompting-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 16 or more and no empty cell.
+Server 319 and frontend 697 passing. No component work: the picker has been
+one component since QUIZ-162.
 **Discovered by:** planning E26 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -16346,8 +16596,21 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-341 · Grow the Prompting bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-339
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor
+ratcheted to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 34.
+Every keyable claim outside the provisional rows now carries at least one
+question except `-168` and `-193`, which round 3 takes. The append refused no
+stem, and QUIZ-296 did not fire this time because round 1 left each file
+ending in a comma. The pre-check caught four stems over ten words, sixteen
+answers off the length band and six option openings, all fixed in the round
+file before the apply. The hand read of every key against its claim found no
+miskey and dropped six folklore tags whose options did not encode the belief.
+Length, friction and parallelism 0 on all 184 questions. Entry diff **72
+added, 0 changed, 0 removed**. 24 questions record a folklore distractor.
+Domain 459 and server 319 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-339 apply, less the
@@ -16356,8 +16619,23 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-342 · Grow the Prompting bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-341
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor
+ratcheted to 42, zero empty cells, tier spread 1.00x. Lines hold 42 to 45.
+Aimed at claims still carrying one question, and `-168` and `-193` took their
+first. Every keyable claim outside the provisional rows now carries at least
+one question. The append refused no stem. The hand read of every key against
+its claim caught one question whose key leaned on the 2024 replication
+(`-118`) while it was tagged to the 2023 role-play claim (`-90`), and it was
+rewritten onto `-90` before the apply. Seven folklore distractor references
+were removed from the ledger after the apply because their options did not
+encode the belief, which leaves 24. The pre-check caught five stems over ten
+words, eighteen answers off the length band and three option shapes, all fixed
+before the apply. Length, friction and parallelism 0 on all 256 questions.
+Entry diff **72 added, 0 changed, 0 removed**. Domain 459 and server 319
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-339 apply, less the
@@ -16366,8 +16644,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-343 · Grow the Prompting bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-342
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor
+ratcheted to 54, zero empty cells, tier spread 1.00x. Lines hold 54 to 55. The
+cell counts varied from three this round so that every line ends at 66 or 67
+in round 5. The append refused no stem. Every key was hand-read against its
+claim and all were right. Five folklore tags were dropped before the apply
+because their options did not encode the belief, which leaves 18. The
+pre-check caught five stems over ten words, four answers off the length band
+and seven option shapes, all fixed in the round file. Length, friction and
+parallelism 0 on all 328 questions. Entry diff **72 added, 0 changed,
+0 removed**. Domain 459 and server 319 passing, and the domain linter reports
+0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-339 apply, less the
@@ -16376,8 +16666,39 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-344 · Grow the Prompting bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-343
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The append refused one stem already in the observability bank,
+reworded. Six folklore tags were dropped before the apply because their
+options did not encode the belief. The pre-check caught one stem over ten
+words, fifteen answers off the length band and seven option shapes, all fixed
+in the round file.
+
+**The hand read of all 400.** Every question was read beside the claim it keys,
+from a dump of stem, options and claim text, for three things: `c` true per the
+claim, no other option also true, and an explanation that agrees. **No miskey
+was found:** in all 400, `c` holds the answer the claim supports. Three
+questions were corrected in place, with no index moved. `senior.ts#100` keyed
+`-167` on an execution-time figure that is in the source but not in the row,
+so its stem and options were rewritten onto the regression-prone areas the row
+names. `mid.ts#67` carried a distractor, "Only at first", that a reader of
+`-179` could defend, so it became "Only when asked". `staff.ts#100` had a
+setup that repeated its own question, and it was rewritten. Earlier rounds
+caught one more in their own hand read, in round 3, before the apply.
+
+**The gates on all 400:** length 0 of 100 in each tier file, friction 0 of
+400, parallelism 0 of 400, and no em or en dash in any file, including the
+original forty. Entry diff **72 added, 0 changed, 0 removed**: the in-place
+rewrite of `senior.ts#100` lands in the same diff as its own append. The 400
+questions key 163 distinct claims, all `strong` or `moderate`: each of the 155
+claims outside the provisional rows carries two or three questions and none
+is at the ceiling of five. 112 of the 360 new questions record a folklore
+distractor. Domain 459, server 319 and frontend 697 passing, and the domain
+linter reports 0 errors. `NOW.md` and the E26 rows in the epics and summary
+tables are left to the coordinator.
 **Discovered by:** planning E26 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E26 row
