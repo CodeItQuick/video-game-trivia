@@ -18291,8 +18291,25 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-402 · Take the remaining Reviewing AI-Generated Code categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-401
+
+**Shipped:** 2026-11-01 as passes 6, 7 and 8, re-sliced by QUIZ-401 to nine
+queries. 35 sources, **27 keyable claims** (`-92` to `-118`). Human Review
+went from 10 to 16 (provenance labels, beginners, silent rejections), AI
+Reviewers from 10 to 18 (industrial precision, benchmark recall of 15 to 31
+percent, diff size), Pull Request Outcomes from 12 to 16 (reverts, follow-up
+fixes, merge conflicts), Verification & Tests from 13 to 16 (formal
+verification refuting a quarter of test-passing patches), Trust & Acceptance
+from 13 to 16 and Generated Code Defects from 14 to 16 (robustness, graded
+`strong`, and API misuse). Two rows were regraded to `contested` with the
+reason logged: `-42`, because a provenance label raised attention and search
+in two newer studies, and `-56`, because a survival study found agent code
+modified less often. A finding that agent adoption raises static-analysis
+warnings and complexity was left to `prompting-26`. **Keyable claims 98,
+every line at 16 or more by hand count**, so the gate holds. `claim-budget.mjs`
+still reports the referenced claims only, as QUIZ-288 recorded for E23.
+Folklore 13 after the regrade, contested 7. Rate 3 keyable a query.
 **Discovered by:** planning E31 on 2026-11-01.
 
 QUIZ-288 is the template.
