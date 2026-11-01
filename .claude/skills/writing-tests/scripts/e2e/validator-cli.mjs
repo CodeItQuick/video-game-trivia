@@ -51,6 +51,8 @@ const SECTIONS = [
     ['weak', 'Warnings — weak assertion inside a test'],
     ['environment', 'Warnings — process.env inside a test'],
     ['network', 'Warnings — real network call inside a test'],
+    ['held', 'Warnings — one-time read held in a variable, then asserted'],
+    ['logged', 'Warnings — console output inside a test'],
     ['shared', 'Warnings — state shared between tests'],
     ['longTest', 'Warnings — long test body'],
     ['copied', 'Failures — copied helper'],

@@ -9,7 +9,8 @@
 // two spec files, under any name. Also, inside a test body: ambient state, a
 // fixed sleep, no assertion, a comparison folded into a boolean, one test
 // body written twice, and a fake, spy or stub that no after-hook restores,
-// including one set up in a helper that the spec imports from a relative path.
+// including one set up in a helper that the spec imports from a relative path,
+// statically or with `await import()`.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
@@ -289,19 +290,23 @@ function exportedHelpers(clean) {
 
 /**
  * The helpers that the spec imports by name from a relative path, read one
- * level deep: a helper's own imports are not followed.
+ * level deep: a helper's own imports are not followed. A static
+ * `import { x } from '…'` and a `const { x } = await import('…')` count alike.
  */
+const IMPORT_FROM = /\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]|\{([^{}]*)\}\s*=\s*await\s+import\s*\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g;
+
 function importedHelpers(source, clean, readImport) {
     const helpers = [];
     // Read the raw source: blanking empties the path string.
-    for (const match of source.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    for (const match of source.matchAll(IMPORT_FROM)) {
         if (clean[match.index] === ' ') continue;
-        const module = readImport(match[2]);
+        const [bindings, specifier] = match[1] === undefined ? [match[3], match[4]] : [match[1], match[2]];
+        const module = readImport(specifier);
         if (module === null) continue;
         const exported = exportedHelpers(blankNoise(module));
-        for (const binding of match[1].split(',').map(text => text.trim()).filter(Boolean)) {
-            const [name, local = name] = binding.split(/\s+as\s+/);
-            if (exported.has(name)) helpers.push({ local, from: match[2], ...exported.get(name) });
+        for (const binding of bindings.split(',').map(text => text.trim()).filter(Boolean)) {
+            const [name, local = name] = binding.split(/\s+as\s+|\s*:\s*/);
+            if (exported.has(name)) helpers.push({ local, from: specifier, ...exported.get(name) });
         }
     }
     return helpers;
@@ -407,12 +412,15 @@ export function checkFile(path, source, readImport = () => null) {
 /** Playwright matchers that retry until they pass, so each must be awaited. */
 const WEB_FIRST = 'toBeVisible|toBeHidden|toBeEnabled|toBeDisabled|toBeChecked|toBeEditable|toBeEmpty|toBeFocused|toBeAttached|toBeInViewport|'
     + 'toHaveText|toContainText|toHaveURL|toHaveTitle|toHaveCount|toHaveValues?|toHaveAttribute|toHaveClass|toHaveCSS|toHaveId|'
-    + 'toHaveJSProperty|toHaveRole|toHaveAccessibleName|toHaveAccessibleDescription|toHaveScreenshot';
+    + 'toHaveJSProperty|toHaveRole|toHaveAccessibleName|toHaveAccessibleDescription|toHaveScreenshot|toPass|toBeOK';
 const ASYNC_CHAIN = /^\s*(?:\.\s*not\s*)?\.\s*(?:resolves|rejects)\b/;
 const WEB_FIRST_CHAIN = new RegExp(`^\\s*(?:\\.\\s*not\\s*)?\\.\\s*(?:${WEB_FIRST})\\s*\\(`);
 /** A one-time read: `expect(await locator.isVisible())` checks the page once and never retries. */
-const ONE_TIME_READ = /^\s*await\b[\s\S]*\.\s*(isVisible|isHidden|isEnabled|isDisabled|isChecked|isEditable|textContent|innerText|innerHTML|inputValue|getAttribute|count|title)\s*\(/;
-const PLAYWRIGHT = /['"]@playwright\/test['"]/;
+const READ_METHODS = 'isVisible|isHidden|isEnabled|isDisabled|isChecked|isEditable|textContent|innerText|innerHTML|inputValue|getAttribute|count|title|evaluate|allTextContents|boundingBox';
+const ONE_TIME_READ = new RegExp(`^\\s*await\\b[\\s\\S]*\\.\\s*(${READ_METHODS})\\s*\\(`);
+/** `const steps = await page.evaluate(` — a one-time read stored for a later `expect(steps…)`. */
+const HELD_READ = new RegExp(`\\b(?:const|let)\\s+(\\w+)\\s*=\\s*await\\b[^;]*?\\.\\s*(${READ_METHODS})\\s*\\(`, 'g');
+const PLAYWRIGHT =/['"]@playwright\/test['"]/;
 const FOCUSED = /\b(?:it|test|describe)(?:\s*\.\s*describe)?\s*\.\s*only\s*\(/g;
 const NETWORK_CALL = /\b(?:fetch|axios(?:\s*\.\s*\w+)?|https?\s*\.\s*(?:get|request))\s*\(\s*['"`]https?:\/\//g;
 const NETWORK_CONTROLLED = /stubGlobal\s*\(\s*['"]fetch|\b(?:vi|jest)\.mock\s*\(|\bmsw\b|\bnock\b/;
@@ -436,7 +444,7 @@ const assignmentTo = name => new RegExp(`(?<![.\\w$])${name}\\s*(?:[-+*/%]?=(?![
  * file being edited, printed only with `--info`.
  */
 function flakeAndReadingFindings(path, source, clean, tests) {
-    const found = { focused: [], unawaited: [], unretried: [], environment: [], network: [], shared: [], longTests: [], mockedOwn: [], reassigned: [] };
+    const found = { focused: [], unawaited: [], unretried: [], held: [], logged: [], environment: [], network: [], shared: [], longTests: [], mockedOwn: [], reassigned: [] };
     const at = index => `${path}:${lineOf(clean, index)}`;
     const playwright = PLAYWRIGHT.test(source);
     // A comment is blanked to spaces, so a call that starts on a space was in a comment.
@@ -461,6 +469,25 @@ function flakeAndReadingFindings(path, source, clean, tests) {
             if (async && !returned) found.unawaited.push(`${at(open)}: async assertion with no await, so the test can end before it runs`);
             const read = playwright && clean.slice(open + 1, close).match(ONE_TIME_READ);
             if (read) found.unretried.push(`${at(open)}: expect(await …${read[1]}()) reads the page once; use a web-first matcher, which retries`);
+        }
+
+        // The same read, held in a variable that a later expect checks.
+        // Not flagged: a read inside `expect(async () => …).toPass()`, which retries it, and a
+        // read after an awaited `expect`, which already waited for the page.
+        if (playwright) {
+            const retried = [...body.matchAll(/\bexpect\s*\(\s*async\b/g)].map(match => ({ start: match.index, end: closingParen(body, body.indexOf('(', match.index)) }));
+            for (const held of body.matchAll(HELD_READ)) {
+                const rest = body.slice(held.index + held[0].length);
+                if (!new RegExp(`\\bexpect\\s*\\(\\s*${held[1]}\\b`).test(rest)) continue;
+                if (retried.some(call => held.index > call.start && held.index < call.end)) continue;
+                if (/\bawait\s+expect\b/.test(body.slice(0, held.index))) continue;
+                found.held.push(`${at(span.start + held.index)}: ${held[1]} holds a one-time ${held[2]}() read, and expect(${held[1]}) checks it once; use expect.poll or a web-first matcher, which retries`);
+            }
+        }
+
+        // Probe output left in a test: the value is computed and logged, not asserted.
+        for (const match of body.matchAll(/\bconsole\s*\.\s*(?:log|debug|info)\s*\(/g)) {
+            found.logged.push(`${at(span.start + match.index)}: console output inside a test body; assert the value or delete the line`);
         }
 
         // Warnings: an input the test does not control, and a test too long to read.
@@ -735,6 +762,8 @@ export function main(argv) {
     report('Warnings — weak assertion inside a test', weak);
     report('Warnings — process.env inside a test', found('environment'));
     report('Warnings — real network call inside a test', found('network'));
+    report('Warnings — one-time read held in a variable, then asserted', found('held'));
+    report('Warnings — console output inside a test', found('logged'));
     report('Warnings — state shared between tests', found('shared'));
     report('Warnings — long test body', found('longTests'));
     report('Failures — copied helper', duplicates);
