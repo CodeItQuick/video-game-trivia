@@ -1555,6 +1555,27 @@ regression reads the same as this one.
 
 ---
 
+### QUIZ-498 · The Staff Developer MMR test caps the gain below the highest Staff question
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the Part 2 readability pass on `domain/tests/game.test.ts`, on 2026-11-01, when its MMR ranges were checked against the banks.
+
+The test "awards a Staff Developer question its higher MMR" (it was "should
+handle Staff Developer (extreme) difficulty questions with higher MMR values")
+asserts a gain of 350 to 385. `domain/src/dev_questions/staff_dev.ts` holds 167
+questions from 350 to 400 MMR, and one of them is worth 400. The draw is
+random, so about one run in 167 draws it and fails. **The cost:** a red domain
+suite that is not a product failure, the same cost as QUIZ-490.
+
+**Value alone:** the test asserts the range that the bank holds, and cannot
+fail on a valid draw.
+
+**Acceptance Criteria:**
+- The upper bound comes from the bank, for example a `STAFF_MMR` constant
+  beside `JUNIOR_MMR` and `MID_MMR` in `game.test.ts`, or the bank's own maximum
+- The 400-MMR question is checked as intended, or the test says why it is not
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21508,3 +21529,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
+| QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
