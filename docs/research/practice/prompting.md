@@ -3,7 +3,7 @@
 - **Area:** `prompting`
 - **Banks:** `domain/src/prompting_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-08-30 by QUIZ-084. QUIZ-305 took it to L2 on
@@ -198,6 +198,27 @@ Their three questions were rewritten in place to key `-01`, `-05` and `-14`.
 | prompting-155 | A change as small as a trailing space can flip a model's answer, and asking for XML output changed labels drastically | moderate | ChatGPT-era models on text classification in 2024 | [15] | — |
 | prompting-156 | Measurable linguistic features of a prompt predict how well it will perform before it is run, while lexical variety does not | moderate | 9,000 controlled prompt variants on five open models in 2026, explaining about 40 percent of the variance | [163] | — |
 | prompting-157 | Whether more examples help depends on the task: classification and summarization gain, while translation and reasoning show no clear trend | moderate | 12 long-context models in 2024 | [164] | — |
+| prompting-158 | A system-prompt instruction drifts within eight rounds of conversation | moderate | LLaMA2-chat-70B and GPT-3.5 in 2024, measured in self-chats between two instructed chatbots. The authors trace it to attention decaying over long exchanges | [165] | — |
+| prompting-159 | As a conversation grows, a model gradually forgets the user's corrective feedback and rolls back to its own earlier answer | moderate | Numerous 2024 models on question answering, translation and email writing. Prompts that recall and repeat the feedback helped | [166] | — |
+| prompting-160 | Constraint-following accuracy falls as a conversation grows: by more than 11 percent for one constraint and more than 40 percent for several at once | moderate | A 2026 benchmark built from constraints in real conversations, on current assistants. Constraints added or replaced mid-conversation cost more than 9 percent | [167] | — |
+| prompting-161 | Prohibitions in a system prompt decay over turns while requirements hold: compliance with "never do X" fell from 73 percent at turn 5 to 33 percent at turn 16 | moderate | 4,416 trials across 12 models from 8 providers in 2026, with Mistral Large 3 as the reported case. Re-injecting the constraints before the decay restored compliance | [168] | — |
+| prompting-162 | Over a very long chaotic conversation, models kept key facts and instructions better than expected, while they still often skipped parts of multi-part instructions | moderate | A GPT-4 variant and DeepSeek in 2025, over a 200-turn test. The boundary is retrieval of a stated fact against compliance with a detailed instruction | [169] | — |
+| prompting-163 | After a topic switch, the earlier topic keeps leaking into the next answer, and a prompt-level "reset" instruction is unreliable and often makes it worse | moderate | Five leading 2026 models. The carry-over is strongest in the first 100 to 200 tokens of an answer and shows mostly in style | [170] | — |
+| prompting-164 | A model upgrade that raises the aggregate score still breaks items that used to work: up to 8.3 percent of items reliably regressed on an upgrade that gained 7.3 points | strong | Four independent studies: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026 | [171][172][173][174] | — |
+| prompting-165 | Prompting techniques age differently by model family: structured prompting gave newer GPT models little or negative gain, while Qwen models kept benefiting from few-shot examples | moderate | A 2026 partial replication on GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation | [175] | — |
+| prompting-166 | Silent updates to a hosted model can make a working prompt worse, and a structured migration of the prompt can recover the lost reliability | moderate | A 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades | [176][177] | — |
+| prompting-167 | Upgrading a model brings its own regressions in generated code: GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo | moderate | CodeLlama, DeepSeek-Coder and GPT-4o update scenarios in 2025. Correctness, performance and error handling were the most regression-prone areas | [178] | — |
+| prompting-168 | Testing a prompt against the old and new model side by side finds about twice as many migration errors as checking outputs by hand | moderate | A 2024 user study of a regression-testing tool for model migration | [179] | — |
+| prompting-169 | Upgrading to a newer version of the same model can only improve the results of an existing prompt | folklore | Searched for and contradicted. A 2026 study names the assumption and finds no consistent gain from newer versions under fixed prompts, item-level regressions coexist with aggregate gains, and silent updates degraded working prompts. Serves Technique Choice & Portability | [174][172][176] | — |
+| prompting-170 | One prompt format, such as Markdown, works best for every model | folklore | Searched for and contradicted. A 2026 study found that neither pre-registered format ordering held across five models, a 2024 study found the best template varied by model, and 2025 and 2026 studies found Markdown or JSON helped one model and not another. Serves Prompt Format & Wording | [34][162][180][181] | — |
+| prompting-171 | How well the input is structured matters more to some models than others: well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved | moderate | GPT-4o and GPT-4.1 on contract question answering in 2025. Markdown input with a structure notice in the system prompt scored best on GPT-4.1 | [180] | — |
+| prompting-172 | Reformatting a coding task as JSON made GPT-4o's code a little more efficient and stable, while letting a model rewrite the prompt made results worse | moderate | GPT-4o on five variants of HumanEval in 2026, over 8,200 executions | [181] | — |
+| prompting-173 | Format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts | moderate | 22,140 evaluations on five OpenAI models in 2026. The GPT-4o family showed the effect, the GPT-4.1 family resisted it, and o3-mini sometimes gained from structured output | [182] | — |
+| prompting-174 | Stacking many instructions in one prompt makes compliance fall non-linearly, from about 96 percent to as low as 20 percent, because some instructions cannot be satisfied together | moderate | Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash with up to 20 stacked constraints in 2026. A one-call rewrite of the stacked prompt helped weaker models by up to 11 points | [183] | — |
+| prompting-175 | Reframing an instruction, by splitting a complex task into simpler ones or itemizing its steps, improved few-shot performance by 12.5 percent | moderate | GPT-3-series models across 12 tasks in 2021. Reframed instructions also cut the number of examples needed | [184] | — |
+| prompting-176 | A fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones | moderate | Several base and instruction-tuned models in 2023 | [185] | — |
+| prompting-177 | Reasoning models rarely follow instructions inside their reasoning: fewer than a quarter of traces complied with format, language or length instructions | moderate | GPT-OSS, Qwen3 and DeepSeek-R1 in 2025. Compliance fell further on harder tasks | [186] | — |
+| prompting-178 | A structured statement of intent helps most on ambiguous tasks and can hurt on clear ones | moderate | DeepSeek-V3, Qwen-Max and Kimi on 60 tasks in 2026, judged by an LLM. Gains were large in business analysis and reversed in travel planning | [187] | — |
 
 ## Research log
 
@@ -207,6 +228,7 @@ Their three questions were rewritten in place to key `-01`, `-05` and `-14`.
 | 2 | 2026-10-31 | L2 | 14 | 44 claims, 10 of them folklore; `-18` and `-27` re-sourced and kept `contested` |
 | 3 | 2026-11-01 | L3 | 6 | 43 claims, 42 keyable and 1 contested (`-78` to `-120`); `-45` keeps `contested` with a replication logged |
 | 4 | 2026-11-01 | L3 | 6 | 37 claims, 5 of them folklore (`-121` to `-125`), each beside the finding that corrects it (`-126` to `-157`) |
+| 5 | 2026-11-01 | L3 | 3 | 21 claims, 2 of them folklore (`-158` to `-178`), aimed at Multi-Turn & Long Runs, Technique Choice & Portability and the format folklore gap |
 
 ### Queries already run
 
@@ -238,6 +260,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `users overtrust LLM chain-of-thought explanations reasoning traces increase trust even when wrong`
 - `more in-context examples do not always improve performance diminishing returns or degradation with many demonstrations`
 - `automatic prompt optimization versus human-written prompts transfer across models evaluation`
+- `system prompt instruction adherence decays over many conversation turns instruction forgetting`
+- `prompt regression when upgrading to a new LLM version prompts must be re-tuned model update behavior change`
+- `structured prompt formatting XML tags JSON markdown belief improves instruction following empirical comparison`
 
 ## Open gaps
 
@@ -253,8 +278,7 @@ aimed at the disconnect between practice and evidence. Five rows came back
 keyable findings came back on the way. Folklore by line: Chain of Thought &
 Faithfulness 3, Prompt Format & Wording 0, Instructions & Examples 2, Personas
 & Tone 4, Multi-Turn & Long Runs 3, Technique Choice & Portability 3. Prompt
-Format & Wording has no folklore row yet, so its distractors stay invented
-until a query returns a documented belief about format.
+Format & Wording had no folklore row until pass 5 added `-170`.
 
 **One seam with `llm_fundamentals`.** That ledger grades, at
 `llm_fundamentals-26`, that people overestimate a model answer and that longer
@@ -467,3 +491,26 @@ failure.
 162. [Does Prompt Formatting Have Any Impact on LLM Performance?](https://consensus.app/papers/details/b89c18d943325614ab95df279c66a900/?utm_source=claude_desktop) (Jia He et al., 2024, 230 citations, ArXiv, DOI: 10.48550/arxiv.2411.10541)
 163. [Predicting LLM Performance from Prompt Linguistic Features: An Empirical Study in Requirements Engineering](https://consensus.app/papers/details/98cee9a4b7ac52c2a81ff1f44838e65b/?utm_source=claude_desktop) (Quim Motger et al., 2026, 1 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.27621)
 164. [On Many-Shot In-Context Learning for Long-Context Evaluation](https://consensus.app/papers/details/79cc2c565047547299f109015b9fcb66/?utm_source=claude_desktop) (Kai-Jian Zou et al., 2024, 12 citations, Unknown Journal, DOI: 10.18653/v1/2025.acl-long.1245)
+165. [Measuring and Controlling Instruction (In)Stability in Language Model Dialogs](https://consensus.app/papers/details/7f0d2d2184fd5ac5856585a73f2a5b04/?utm_source=claude_desktop) (Kenneth Li et al., 2024, 69 citations, Unknown Journal, DOI: 10.48550/arxiv.2402.10962)
+166. [RefuteBench: Evaluating Refuting Instruction-Following for Large Language Models](https://consensus.app/papers/details/07c138279e3b53e5b4904c4877d8226e/?utm_source=claude_desktop) (Jianhao Yan et al., 2024, 16 citations, Unknown Journal, DOI: 10.48550/arxiv.2402.13463)
+167. [SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following](https://consensus.app/papers/details/e7f8ffe0139252cd81fc9c7b5b70c65b/?utm_source=claude_desktop) (Beatriz Canaverde et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2605.06353)
+168. [Omission Constraints Decay While Commission Constraints Persist in Long-Context LLM Agents](https://consensus.app/papers/details/d42448e970c25f33838dda52cda5347b/?utm_source=claude_desktop) (Yeran Gamage, 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2604.20911)
+169. [Quantifying Laziness, Decoding Suboptimality, and Context Degradation in Large Language Models](https://consensus.app/papers/details/de9f5fb7bfd5549da609e69345566e87/?utm_source=claude_desktop) (Yi Ma et al., 2025, 1 citations, ArXiv, DOI: 10.48550/arxiv.2512.20662)
+170. [Quantifying Semantic Inertia in Large Language Models Under Rapid Topic Switching](https://consensus.app/papers/details/af86e81f727a546aa9f746af902edb87/?utm_source=claude_desktop) (Jun-Xin Wang et al., 2026, 0 citations, Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, DOI: 10.24963/ijcai.2026/88)
+171. [MUSCLE: A Model Update Strategy for Compatible LLM Evolution](https://consensus.app/papers/details/12d0be6faae756958d8fb0050a030f96/?utm_source=claude_desktop) (J. Echterhoff et al., 2024, 22 citations, Unknown Journal, DOI: 10.48550/arxiv.2407.09435)
+172. [What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations](https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop) (Xiaonan Xu et al., 2026, 3 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.17719)
+173. [No Universal Signal Predicts Sample-Level LLM Regression under Version Updates](https://consensus.app/papers/details/bbb6606d60c755c39e18cc2357741da6/?utm_source=claude_desktop) (Jiang-li Sheng et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.13607)
+174. [The Impact of Backbone Evolution on LLM-Based Relevance Assessments](https://consensus.app/papers/details/660337092d825655abfae5797015d4a0/?utm_source=claude_desktop) (Chu-Chun Yu et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2610.09820)
+175. [Aging of Prompt Engineering Techniques Across LLM Versions](https://consensus.app/papers/details/3c7e1f5e92a55212ab5b8dd0e8db6cf6/?utm_source=claude_desktop) (A. Rudyk et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.24641)
+176. [(Why) Is My Prompt Getting Worse? Rethinking Regression Testing for Evolving LLM APIs](https://consensus.app/papers/details/cd839e2b82a95cd9acd5b958863bf6cd/?utm_source=claude_desktop) (Wanqing Ma et al., 2023, 48 citations, 2024 IEEE/ACM 3rd International Conference on AI Engineering – Software Engineering for AI (CAIN), DOI: 10.1145/3644815.3644950)
+177. [Prompt Migration: Stabilizing GenAI Applications with Evolving Large Language Models](https://consensus.app/papers/details/9ea4c17603f4547aa923fc9a8a46f2d7/?utm_source=claude_desktop) (Shivani Tripathi et al., 2025, 2 citations, ArXiv, DOI: 10.48550/arxiv.2507.05573)
+178. [ReCatcher: Towards LLMs Regression Testing for Code Generation](https://consensus.app/papers/details/bc58cc57cc745ddc92ee18e3b5333205/?utm_source=claude_desktop) (Altaf Allah Abbassi et al., 2025, 1 citations, ArXiv, DOI: 10.48550/arxiv.2507.19390)
+179. [RETAIN: Interactive Tool for Regression Testing Guided LLM Migration](https://consensus.app/papers/details/98fdea3a22945f1ebcdeae7769a6880c/?utm_source=claude_desktop) (Tanay Dixit et al., 2024, 7 citations, ArXiv, DOI: 10.48550/arxiv.2409.03928)
+180. [The Hidden Structure - Improving Legal Document Understanding Through Explicit Text Formatting](https://consensus.app/papers/details/1799f8be26aa5532bbd12d436994b932/?utm_source=claude_desktop) (Christian Braun et al., 2025, 12 citations, ArXiv, DOI: 10.48550/arxiv.2505.12837)
+181. [PromptResponse: Optimizing Prompts for LLM Coding Tasks](https://consensus.app/papers/details/03b4e849fda75d5d85edc06d1ae2c436/?utm_source=claude_desktop) (Erik Thureck et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.21074)
+182. [Compound Prompt Constraints in LLM Code Generation: A Factorial Study of Format, Persona, and Urgency](https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop) (Shrenik Jadhav et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.03156)
+183. [Instruction Stacking Collapse: A Benchmark and the Capability-Dependent Value of Prompt Compilation](https://consensus.app/papers/details/6ac175e4c5c75465b9d5bf301dc1f780/?utm_source=claude_desktop) (Atul Anand et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.02639)
+184. [Reframing Instructional Prompts to GPTk’s Language](https://consensus.app/papers/details/8f4ee656c1125e43a2ddcd9a28b6737d/?utm_source=claude_desktop) (Swaroop Mishra et al., 2021, 286 citations, ArXiv, DOI: 10.18653/v1/2022.findings-acl.50)
+185. [Investigating the Effectiveness of Task-Agnostic Prefix Prompt for Instruction Following](https://consensus.app/papers/details/8d12fc78e9625322a76e36d6985fbfc5/?utm_source=claude_desktop) (Seonghyeon Ye et al., 2023, 51 citations, Unknown Journal, DOI: 10.1609/aaai.v38i17.29909)
+186. [ReasonIF: Large Reasoning Models Fail to Follow Instructions During Reasoning](https://consensus.app/papers/details/5a47e55718db5490a74976b6dcb78627/?utm_source=claude_desktop) (Yongchan Kwon et al., 2025, 17 citations, Unknown Journal, DOI: 10.48550/arxiv.2510.15211)
+187. [Evaluating 5W3H Structured Prompting for Intent Alignment in Human-AI Interaction](https://consensus.app/papers/details/f704f4757fab5f949c8252841aca8537/?utm_source=claude_desktop) (Peng Gang, 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2603.18976)

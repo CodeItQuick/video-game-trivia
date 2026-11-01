@@ -16410,8 +16410,23 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-336 · Evidence for the thinnest Prompting categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-332, QUIZ-334
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 23 sources, **19 keyable
+claims and 2 folklore rows** (`-158` to `-178`). By the time it ran, QUIZ-335
+had taken every line to the gate, so the pass took the two lines nearest it,
+Multi-Turn & Long Runs and Technique Choice & Portability, both at 17, and the
+format folklore gap. Multi-Turn & Long Runs went to 23 on instruction drift
+over turns, and Technique Choice & Portability to 22 on model upgrades, where
+item-level regression under an aggregate gain is graded `strong` on four
+studies. `-170`, that one format suits every model, gives Prompt Format &
+Wording its first folklore row. Two results were left to `llm_apis`, which owns
+the output format a schema forces: the cost of asking for JSON output, and
+where a schema description is placed. Rate 6.3 keyable a query, so no
+re-slice. Lines: Chain of Thought & Faithfulness 22, Prompt Format & Wording
+23, Instructions & Examples 27, Personas & Tone 23, Multi-Turn & Long Runs 23,
+Technique Choice & Portability 22. Folklore 19.
 **Discovered by:** planning E26 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
