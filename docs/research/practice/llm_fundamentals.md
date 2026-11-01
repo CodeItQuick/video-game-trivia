@@ -2,8 +2,8 @@
 
 - **Area:** `llm_fundamentals`
 - **Banks:** `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-309, for the `llm-fundamentals`
@@ -180,6 +180,7 @@ moves, and a claim with no generation is unusable.
 | 4 | 2026-11-01 | L3 | 5 | Folklore pass: 7 folklore rows, 1 contested, and 26 keyable claims, `-63` to `-96`, on scale, outdated APIs, user mental models and abstention |
 | 5 | 2026-11-01 | L3 | 3 | Aimed at Tokens & Training and Model Versions & Scale: 16 keyable claims and 2 folklore rows, `-97` to `-114`, on the reversal curse, pretraining frequency and test-time reasoning length |
 | 6 | 2026-11-01 | L3 | 3 | Aimed at Sampling, Hallucination and Self-Correction & Sycophancy: 15 keyable claims and 2 folklore rows, `-115` to `-131`, on decoding strategy, fabricated references and multi-model debate |
+| 7 | 2026-11-01 | L4 | 0 | Mapping pass: all 40 questions key a `strong` or `moderate` claim, none rests on folklore, and 78 keyable claims are listed as uncovered by line |
 
 ### Queries already run
 
@@ -211,6 +212,30 @@ Verbatim, so a later pass can target what these did not reach.
 - `multi-agent debate between language models improves factuality and reasoning versus self-refine`
 
 ## Open gaps
+
+**Pass 7 (L4) mapped the ledger to the bank.** All forty questions key a
+`strong` or `moderate` claim and no keyed answer rests on `folklore` or
+`contested`, so nothing was rewritten and no index moved. The keyable claims
+that no question keys yet are what the authoring rounds of E27 draw from, by
+line:
+
+- **Sampling & Reproducibility** (19 claims): `-57`, `-58`, `-59`, `-60`,
+  `-61`, `-62`, `-75`, `-115`, `-116`, `-117`, `-118`, `-119`, `-120`
+- **Tokens & Training** (16 claims, plus `-01` to `-04` provisional): `-70`,
+  `-95`, `-97`, `-98`, `-99`, `-100`, `-101`, `-102`, `-103`, `-104`, `-105`,
+  `-107`
+- **Hallucination & Fabrication** (20 claims): `-77`, `-78`, `-79`, `-80`,
+  `-81`, `-82`, `-83`, `-84`, `-86`, `-94`, `-121`, `-122`, `-123`, `-124`,
+  `-125`
+- **Confidence & Calibration** (16 claims): `-51`, `-52`, `-53`, `-54`, `-55`,
+  `-56`, `-74`, `-90`, `-91`, `-92`, `-93`
+- **Self-Correction & Sycophancy** (19 claims): `-42`, `-43`, `-44`, `-45`,
+  `-46`, `-47`, `-48`, `-49`, `-50`, `-127`, `-128`, `-129`, `-130`
+- **Model Versions & Scale** (16 claims): `-63`, `-65`, `-66`, `-67`, `-68`,
+  `-71`, `-72`, `-73`, `-108`, `-109`, `-110`, `-111`, `-112`, `-113`
+
+`-01` to `-05` are on the context_retrieval ledger's ground and stay keyed by
+the five questions already in the bank. No new question keys them.
 
 **Pass 3 (L3) bounded the ledger.** Every keyable row already named its
 generation in the Boundary column. The boundary queries went at the three rows

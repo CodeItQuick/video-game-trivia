@@ -5103,7 +5103,7 @@ exports.citationsByStem = {
             "claimId": "llm_fundamentals-22",
             "claim": "When asked to state their confidence, models are usually overconfident",
             "grade": "strong",
-            "boundary": "GPT-4 and LLaMA 2 Chat in 2023, 48 models including o1-preview, GPT-4o and Claude-3.5-Sonnet in 2025, and 12 models in clinical questions in 2025",
+            "boundary": "GPT-4 and LLaMA 2 Chat in 2023, 48 models including o1-preview, GPT-4o and Claude-3.5-Sonnet in 2025, and 12 models in clinical questions in 2025. Pass 3 found the training recipe moves it: preference tuning and binary-reward reinforcement learning raise it (`-51`, `-52`, `-56`), and extended reasoning at answer time lowers it (`-55`)",
             "role": "key",
             "sources": [
                 {
@@ -70665,7 +70665,7 @@ exports.citationsByStem = {
             "claimId": "llm_fundamentals-08",
             "claim": "Setting temperature to 0 reduces variation between runs but does not make output deterministic",
             "grade": "strong",
-            "boundary": "ChatGPT in 2023, the GPT-4 series in 2023 to 2024, and gpt-4o-mini and llama3.1-8b in 2026. Three independent studies on three model generations",
+            "boundary": "ChatGPT in 2023, the GPT-4 series in 2023 to 2024, and gpt-4o-mini and llama3.1-8b in 2026. Three independent studies on three model generations. Pass 3 found the cause on the serving side, see `-57`: batch size and kernel reduction order, not hidden sampling",
             "role": "key",
             "sources": [
                 {

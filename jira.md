@@ -16690,8 +16690,17 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-351 · Map the How LLMs Work ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-348, QUIZ-350
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **78 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+validator names each as a warning and passes. `validate-citation-wiring.mjs`
+passes and the dry run cites 40 of 40. The entry diff reads **0 added,
+2 changed, 0 removed**, and both changes are the `boundary` field of `-08` and
+`-22` that QUIZ-347 extended, with no stem moved, as QUIZ-290 recorded for E23.
 **Discovered by:** planning E27 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
