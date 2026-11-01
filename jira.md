@@ -16321,8 +16321,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-333 · Hold the Prompting tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-332
+
+**Shipped:** 2026-11-01. `domain/tests/prompting-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+3 and the tiers within a tenth. No-empty-cell is left for QUIZ-339. Domain 458
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 `domain/tests/prompting-bank.test.ts`, modelled on
