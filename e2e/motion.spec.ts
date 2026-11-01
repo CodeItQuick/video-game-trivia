@@ -52,18 +52,20 @@ test('the enter and leave durations stay inside the budget', async ({ page }) =>
 test('the answer options scale on press, and not under reduced motion', async ({ page }) => {
     await startBranch(page, branchId);
     const option = firstOption(page);
-    const rule = await option.evaluate(el => {
-        const props = getComputedStyle(el).transitionProperty;
-        return { props, scale: getComputedStyle(el).scale };
-    });
-    console.log('PRESS ' + JSON.stringify(rule));
-    expect(rule.props).toContain('scale');
+    // ButtonGroup.vue gives each option motion-safe:active:scale-[0.97].
+    const scaleOfOption = () => option.evaluate(el => getComputedStyle(el).scale);
+
+    // Release off the option, so the press does not answer the question.
+    await option.hover();
+    await page.mouse.down();
+    await expect.poll(scaleOfOption).toBe('0.97');
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    const reduced = await page.evaluate(() =>
-        [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
-            .some(r => r.cssText.includes('motion-safe') && r.cssText.includes('scale')));
-    console.log('MOTION_SAFE_GATED ' + reduced);
+    await option.hover();
+    await page.mouse.down();
+    await expect.poll(scaleOfOption).toBe('none');
 });
 
 test('the results screen enters in three staged chunks', async ({ page }) => {
