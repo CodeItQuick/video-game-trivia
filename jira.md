@@ -1638,7 +1638,7 @@ in the same file runs against the last stub, so its result depends on order.
 **Acceptance Criteria:**
 - Each shape is measured on the repo before it becomes a rule
 - Each shape that becomes a rule gets a failing and a passing case in
-  `validate-tests.e2e.test.mjs`
+  the family file in `.claude/skills/writing-tests/scripts/e2e/`
 
 ---
 

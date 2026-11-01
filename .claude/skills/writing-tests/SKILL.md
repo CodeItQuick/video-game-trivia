@@ -141,12 +141,13 @@ ledger grades came in:
 
 Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
 
-`scripts/validate-tests.e2e.test.mjs` is a taxonomy of test smells in seven
-families, from "an assertion that does not run on every pass" to "what the
-validator reads as a test". Each rule has several failing variants, each with
-its reason, and the fixes that pass. Read it for a worked example of a rule. The validator's own tests run with
-`node --test ".claude/skills/writing-tests/scripts/*.test.mjs"` and must pass its own
-checks.
+`scripts/e2e/` is a taxonomy of test smells, one file for each of seven
+families, from `1-assertion-does-not-run.test.mjs` to `7-what-is-a-test.test.mjs`.
+Each rule has several failing variants, each with its reason, and the fixes
+that pass. Read the family file for a worked example of a rule. The shared
+helpers are in `scripts/e2e/validator-cli.mjs`. The validator's own tests run
+with `node --test ".claude/skills/writing-tests/scripts/**/*.test.mjs"` and
+must pass its own checks.
 
 - **Every `expect` runs on every pass.** The whole rule. A test that can complete
   without reaching an assertion is a test that passes when the system is broken.
