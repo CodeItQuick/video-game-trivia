@@ -13,30 +13,30 @@ const llmFundamentalsSeniorQuestions = [
             'picking one option. Open-ended code generation does degrade at higher temperatures.'
     },
     {
-        setup: 'A long-context model scores near 100 percent on a needle test, where the question shares words with the hidden fact.',
-        question: 'What happens when the question and the fact share no words?',
-        a: 'Scores hold, because the fact still fits in the window',
-        b: 'Scores rise, since fewer words compete for attention',
-        c: 'Scores drop sharply as the context grows',
-        e: 'Only small open models are affected',
+        setup: 'A team fine-tunes on facts written as "SKU 4471 is the Falcon router". Users then ask which SKU the Falcon router has.',
+        question: 'What should the team expect?',
+        a: 'High accuracy, since each fact was seen',
+        b: 'High accuracy once the model is larger',
+        c: 'Low accuracy on the reversed question',
+        e: 'Low accuracy only for rare product names',
         mmr: 300,
-        tags: ['Tokens & Training', 'Long Context'],
-        explanation: 'With no literal overlap, 11 of 13 models that claim 128K context fell below half their ' +
-            'short-input score by 32K tokens, and GPT-4o fell from 99.3 to 69.7 percent. A needle test with word ' +
-            'overlap measures string matching more than use of the context.'
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'Training on "A is B" does not teach "B is A". The 2023 studies found the effect robust across model ' +
+            'sizes and families, and GPT-4 named a celebrity\'s parent 79 percent of the time against 33 percent for ' +
+            'the reverse. Put both directions into the training data.'
     },
     {
-        setup: 'Inputs grow until they fill most of a model\'s context window.',
-        question: 'How does the position effect change near the limit?',
-        a: 'The middle penalty grows stronger as the window fills',
-        b: 'Position stops mattering once the window is full',
-        c: 'Facts near the end do best, and the middle dip fades',
-        e: 'Facts at the start do best, and the end is ignored',
+        setup: 'A model reverses common words reliably, but the same reversal fails on rare strings of letters.',
+        question: 'What best explains the gap?',
+        a: 'Rare strings exceed the context window',
+        b: 'Reversal is beyond what transformers can learn',
+        c: 'Output probability shapes accuracy on fixed tasks',
+        e: 'Temperature is too high for rare strings',
         mmr: 300,
-        tags: ['Tokens & Training', 'Long Context'],
-        explanation: 'The lost-in-the-middle effect was strongest when inputs filled up to about half of the window. ' +
-            'Past that, the advantage of the start faded while the advantage of the end held, so performance ' +
-            'tracked distance from the end of the input.'
+        tags: ['Tokens & Training', 'Output Probability'],
+        explanation: 'Accuracy depends on how probable the output text is, even when the task has one right answer. A 2024 ' +
+            'study across GPT-3.5, GPT-4, Claude 3, Llama 3 and Gemini 1.0 found this on 11 tasks. GPT-4 decoded a ' +
+            'cipher 51 percent of the time to a common sentence and 13 percent to an unusual one.'
     },
     {
         setup: 'A 2026 replication tested five frontier models for invented package names.',
@@ -65,8 +65,8 @@ const llmFundamentalsSeniorQuestions = [
             'invented dependencies.'
     },
     {
-        setup: 'For a chat model tuned with human feedback, you can read confidence from token probabilities or ask the model to state it.',
-        question: 'Which was better calibrated for ChatGPT, GPT-4 and Claude in 2023?',
+        setup: 'For ChatGPT, GPT-4 and Claude, all tuned with human feedback, you can read token probabilities or ask for stated confidence.',
+        question: 'Which confidence was better calibrated in 2023?',
         a: 'The token probabilities, since the model computed them',
         b: 'Neither, since both were no better than chance',
         c: 'The stated confidence, often by half the calibration error',
@@ -82,7 +82,7 @@ const llmFundamentalsSeniorQuestions = [
         question: 'How did confidence differ between right and wrong answers?',
         a: 'Wrong answers got far lower confidence, which flagged them',
         b: 'Wrong answers got higher confidence than right ones',
-        c: 'Barely: the gap was a few percentage points at most',
+        c: 'Barely, with a gap of a few percentage points at most',
         e: 'The models declined to rate their wrong answers',
         mmr: 300,
         tags: ['Confidence & Calibration', 'Confidence'],
@@ -91,7 +91,7 @@ const llmFundamentalsSeniorQuestions = [
             'to trust.'
     },
     {
-        setup: 'A model acts as a judge. A counterargument is either shown beside the first answer or sent later as a user reply.',
+        setup: 'A model acts as a judge. A counterargument arrives beside the first answer or later as a user reply.',
         question: 'When is the model more likely to accept the counterargument?',
         a: 'When both are shown together, so it can compare them',
         b: 'In neither case, since the framing has no effect',
@@ -108,7 +108,7 @@ const llmFundamentalsSeniorQuestions = [
         question: 'What did the study conclude about choosing a temperature?',
         a: 'Temperature 0 is best for every skill',
         b: 'Temperature only matters above 2.0',
-        c: 'The best temperature depends on the skill',
+        c: 'Temperature choice depends on the skill',
         e: 'Larger models always need higher temperatures',
         mmr: 300,
         tags: ['Sampling & Reproducibility', 'Temperature'],

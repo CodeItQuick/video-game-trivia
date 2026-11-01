@@ -17393,7 +17393,7 @@ its ceiling, which is where the next pass on this bank starts.
 ---
 
 ### QUIZ-487 · Two AI ledgers grade the same long-context and retrieval findings
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** E27 and E28 on 2026-11-01. Both agents drew their category
 lines in parallel and reported the same overlap from opposite sides.
 
@@ -17419,10 +17419,32 @@ different grades for one finding, and the claim counts count it twice.
 - `citation-entry-diff.mjs` for each touched area reads 0 removed entries
 - `validate-ledger.mjs` passes for every touched ledger
 
+
+**Shipped:** 2026-11-01. `context_retrieval` owns every duplicated finding,
+because it grades each one with more sources and more questions.
+
+- `llm_fundamentals-01` to `-05` are `retired` as duplicates of
+  `context_retrieval-15` to `-19` and `-45`. Their five questions are rewritten
+  in place to key `-40`, `-97` and `-107`, inside Tokens & Training.
+- `prompting-52` and `-55` are `retired` as duplicates of `context_retrieval-03`,
+  `-11`, `-70` and `-44`. `prompting-53` and `-54` moved to `context_retrieval` as
+  `-145` and `-146`, appended with their two sources. The three prompting
+  questions are rewritten in place to key `-01`, `-05` and `-14`.
+- All three ledger headers record the owner. The `context_retrieval` seam
+  paragraph no longer sends the window findings to `llm_fundamentals`, so `-17`
+  and `-18` may key new questions. `-145` and `-146` key none yet, and its
+  `## Open gaps` lists them.
+
+**One criterion was wrong as written.** Citations are keyed by stem, so a
+reworded stem always reads as one entry removed and one added. The check that
+matters is that nothing else moved: `citation-entry-diff.mjs` reads 0 changed in
+every area, and the removed entries are exactly the 8 reworded stems. Every new
+stem is unique across all banks, and every key is in `c`. `validate-ledger.mjs`
+passes for all three ledgers.
 ---
 
 ### QUIZ-488 · Stems written before E27 and E28 exceed the friction budget
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** E27 and E28 on 2026-11-01. Every one of the 720 new
 questions passes the `sharpening-quiz-questions` gates. The 80 questions that
 E24 wrote do not.
@@ -17438,6 +17460,64 @@ first 40 are the entry rungs.
 - The friction and option-shape gates report 0 for both banks
 - `citation-entry-diff.mjs` for both areas reads 0 removed entries
 - Domain tests pass
+
+
+**Shipped:** 2026-11-01. The friction, option-parallelism and answer-length gates
+report 0 of 100 for all eight tier files. The scope grew when the gates ran: the
+option gate also flagged 47 questions that E28 wrote, so this ticket cleared
+those too. 23 stems and 12 setups were reworded, and 61 options changed, mostly
+keys given the shape of their distractors, with the meaning held. No question
+moved. `citation-entry-diff.mjs` reads 14 added, 0 changed, 14 removed for each
+area, the removed entries being exactly the reworded stems. Found on the way and
+filed, not fixed: QUIZ-489, a miskeyed question.
+
+Domain 452, server 319, frontend 697 and Playwright 46 pass, with 1 skipped, and
+the domain linter reports 0 errors. `game.test.ts` failed once and passed six
+times on rerun, which QUIZ-490 records.
+---
+
+### QUIZ-489 · A Context & Retrieval question keys the wrong answer
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-488 on 2026-11-01, while it reworded the options of
+`domain/src/context_retrieval_questions/staff.ts#59`.
+
+The question asks what running the generator under several retrieval orders is
+designed to reduce. Its ledger claim, `context_retrieval-85`, says that answers
+change across orderings of the retrieved documents. So the right answer is `b`,
+"Answers that change with document order". The key is `c`, "Absent documents in
+the corpus", as E28 wrote it. **The cost:** a player who knows the finding is
+marked wrong, and the explanation then contradicts the score.
+
+No script checks that a key is the true answer, so one miskey found by chance
+suggests others in the 720 questions that E27 and E28 wrote.
+
+**Acceptance Criteria:**
+- `staff.ts#59` keys "Answers that change with document order" in `c`, and the
+  old key becomes a distractor, rewritten in place
+- Every option of the 720 E27 and E28 questions is read against its ledger
+  claim, and each further miskey is fixed in place and listed in the Shipped note
+- The three gates stay at 0 for every tier file
+- `citation-entry-diff.mjs` reads 0 changed for both areas
+- Domain tests pass
+
+---
+
+### QUIZ-490 · A citation test fails at random although every question it draws is cited
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** E28 and QUIZ-488 on 2026-11-01. Each saw it fail once.
+
+`domain/tests/game.test.ts` "getLastQuestionDetails() carries citations for a
+researched bank" asks up to 200 questions from `senior_tester.ts` until one
+carries citations. All 100 of those questions are cited in
+`docs/research/practice/software_testing.md`, so the first draw must succeed.
+It failed once in a full domain run, then passed six times alone. **The cost:**
+a red domain suite that is not a product failure, which is the reason QUIZ-301
+exists for the e2e suite.
+
+**Acceptance Criteria:**
+- The cause is found and written in the Shipped note, for example a citation
+  lookup by stem that misses, or a draw that returns no question
+- The test passes in 50 consecutive full domain runs
 
 ---
 
@@ -20010,5 +20090,7 @@ its ceiling, which is where the next pass on this bank starts.
 | QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
 | QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
 | QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | No        |
+| QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | Yes       |
+| QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |

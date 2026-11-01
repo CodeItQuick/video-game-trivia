@@ -711,70 +711,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Compared with putting that document first or last, how will the model do?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-15",
-            "claim": "Models use information at the start or end of a long input better than information in the middle",
-            "grade": "strong",
-            "boundary": "First measured on 2023 models including GPT-3.5-Turbo. Replicated on GPT-4 and Claude 3 Opus in 2024, and in medical retrieval. See `-16` for where it stops holding",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "Evaluating Language Model Context Windows: A \"Working Memory\" Test and Inference-time Correction",
-                    "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
-                    "authors": "A. Dsouza et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 4,
-                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
-                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
-                    "authors": "Guang-Zhi Xiong et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-45",
-            "claim": "A model uses its whole advertised context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 33,
-                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
-                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
-                    "authors": "Cheng-Ping Hsieh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 34,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 35,
-                    "title": "Long Context RAG Performance of Large Language Models",
-                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
-                    "authors": "Quinn Leng et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "Compared with their real accuracy, what do they report?": [
         {
             "area": "llm_fundamentals",
@@ -3777,7 +3713,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How did such models hold up as the noise share rose?": [
+    "How did such models hold up as noise rose?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-12",
@@ -3803,7 +3739,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How did such pipelines compare with a simple baseline under equal token budgets?": [
+    "How did such pipelines fare against a simple baseline?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-26",
@@ -5892,7 +5828,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How do these near misses affect the model, compared with unrelated passages?": [
+    "How do these near misses compare with unrelated passages?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-10",
@@ -6091,52 +6027,21 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How does accuracy compare with the short input?": [
+    "How does accuracy compare between the two?": [
         {
             "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-03",
-            "claim": "Input length alone lowers accuracy even when the model retrieves every relevant fact, by 13.9 to 85 percent across math, question answering and coding",
+            "claimId": "llm_fundamentals-40",
+            "claim": "Model accuracy depends on how probable the output text is, even on deterministic tasks: GPT-4 decoded a simple cipher 51 percent of the time to a common sentence and 13 percent to an unusual one",
             "grade": "moderate",
-            "boundary": "Five open and closed models in 2025, well inside their claimed context lengths. The drop held with whitespace padding and with the padding masked. Asking the model to recite the evidence first recovered up to 4 points on GPT-4o",
+            "boundary": "GPT-3.5, GPT-4, Claude 3, Llama 3 and Gemini 1.0 across 11 tasks, 2024",
             "role": "key",
             "sources": [
                 {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                }
-            ]
-        },
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-05",
-            "claim": "A model uses everything that fits inside its context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 4,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
+                    "n": 42,
+                    "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+                    "url": "https://consensus.app/papers/details/ac8810406a1d56d29ec9bc73a85a0520/?utm_source=claude_desktop",
+                    "authors": "R. Thomas McCoy et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -6716,6 +6621,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does that compare with placing it first or last?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-15",
+            "claim": "Models use information at the start or end of a long input better than information in the middle",
+            "grade": "strong",
+            "boundary": "First measured on 2023 models including GPT-3.5-Turbo. Replicated on GPT-4 and Claude 3 Opus in 2024, and in medical retrieval. See `-16` for where it stops holding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating Language Model Context Windows: A \"Working Memory\" Test and Inference-time Correction",
+                    "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
+                    "authors": "A. Dsouza et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
+                    "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-45",
+            "claim": "A model uses its whole advertised context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How does that constraint change the choice?": [
         {
             "area": "observability",
@@ -6844,7 +6813,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How does the extra length affect the people who read it?": [
+    "How does the extra length affect its readers?": [
         {
             "area": "llm_fundamentals",
             "claimId": "llm_fundamentals-26",
@@ -6881,32 +6850,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                 },
                 {
                     "n": 32,
-                    "title": "Distance between Relevant Information Pieces Causes Bias in Long-Context LLMs",
-                    "url": "https://consensus.app/papers/details/0e9d1f31bfa454828ebcb345e2262c96/?utm_source=claude_desktop",
-                    "authors": "Runchu Tian et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
-    "How does the position effect change near the limit?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-02",
-            "claim": "The middle penalty is strongest when the input fills up to about half of the context window. Beyond that the start advantage fades and facts nearer the end do best",
-            "grade": "moderate",
-            "boundary": "Two 2024 to 2025 studies. One also found most current commercial and open models robust to a single middle fact, with bias moving to the spacing between several facts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 5,
-                    "title": "Positional Biases Shift as Inputs Approach Context Window Limits",
-                    "url": "https://consensus.app/papers/details/48c635518fc5589fb3a492fc9433c1ae/?utm_source=claude_desktop",
-                    "authors": "Blerta Veseli et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 6,
                     "title": "Distance between Relevant Information Pieces Causes Bias in Long-Context LLMs",
                     "url": "https://consensus.app/papers/details/0e9d1f31bfa454828ebcb345e2262c96/?utm_source=claude_desktop",
                     "authors": "Runchu Tian et al.",
@@ -11622,6 +11565,89 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much of that window works well?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-17",
+            "claim": "A model's effective context is far shorter than its advertised window: of 17 models claiming 32K tokens or more, only half performed satisfactorily at 32K",
+            "grade": "strong",
+            "boundary": "2024 RULER results, replicated in 2025 where 11 of 13 models claiming 128K fell below half their short-context score at 32K, and in a 20-model study where only a few of the newest held accuracy above 64K",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-45",
+            "claim": "A model uses its whole advertised context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much of the benefit remains?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-05",
+            "claim": "Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct",
+            "grade": "moderate",
+            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Towards Understanding Chain-of-Thought Prompting: An Empirical Study of What Matters",
+                    "url": "https://consensus.app/papers/details/cb0b66857a2d5ba4b04132b2e5f3ce7d/?utm_source=claude_desktop",
+                    "authors": "Boshi Wang et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How much of the code ran with it in 2026?": [
         {
             "area": "llm_fundamentals",
@@ -12016,25 +12042,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cb6a0cdc236c5e819713095e2932a635/?utm_source=claude_desktop",
                     "authors": "Nirnaya Tripathi et al.",
                     "year": 2015
-                }
-            ]
-        }
-    ],
-    "How often did 2024 models adopt the wrong passage?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-54",
-            "claim": "Models adopt incorrect retrieved content over their own correct prior knowledge more than 60 percent of the time",
-            "grade": "moderate",
-            "boundary": "Six top models including GPT-4o, 1,200 questions across six domains, 2024. The more unrealistic the retrieved error, the less often the model adopted it",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 53,
-                    "title": "ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence",
-                    "url": "https://consensus.app/papers/details/267d378111e45a46912eb3fc3872af12/?utm_source=claude_desktop",
-                    "authors": "Kevin Wu et al.",
-                    "year": 2024
                 }
             ]
         }
@@ -13616,7 +13623,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How should the passage count be set for these two features?": [
+    "How should the passage count be set for each?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-14",
@@ -15152,6 +15159,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How well does it answer \"Who wrote Y?\" afterwards?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-97",
+            "claim": "A model trained on \"A is B\" does not learn \"B is A\": GPT-4 named a celebrity's parent 79 percent of the time and the celebrity from the parent 33 percent",
+            "grade": "strong",
+            "boundary": "GPT-3 and Llama-1 fine-tuned on invented facts and GPT-3.5 and GPT-4 on real ones in 2023, robust across sizes and families, with three 2023 to 2024 follow-ups reproducing it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+                    "url": "https://consensus.app/papers/details/9f12c5386bb25ed4844ebf0ff8fc25ce/?utm_source=claude_desktop",
+                    "authors": "Lukas Berglund et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 107,
+                    "title": "An Analysis and Mitigation of the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/cbfcaf6c94fc5377ac45a05e15d6dfc9/?utm_source=claude_desktop",
+                    "authors": "Ang Lv et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 108,
+                    "title": "The Factorization Curse: Which Tokens You Predict Underlie the Reversal Curse and More",
+                    "url": "https://consensus.app/papers/details/1159b7bf96cf50a1be3fe985019882db/?utm_source=claude_desktop",
+                    "authors": "Ouail Kitouni et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 109,
+                    "title": "Reverse Training to Nurse the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/bfbd0fcfbbed5e12ae0453aa399589ad/?utm_source=claude_desktop",
+                    "authors": "Olga Golovneva et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How well does it answer what project Dana Ruiz leads?": [
         {
             "area": "llm_fundamentals",
@@ -15418,63 +15465,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e72ae96fae395a5e91d41b32c407e9bc/",
                     "authors": "Bumpstead et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "How well will the model use the middle file?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-01",
-            "claim": "Models use information at the start and the end of a long input more reliably than information in the middle, which gives a U-shaped accuracy curve",
-            "grade": "strong",
-            "boundary": "Measured on 2023-era models, explicitly long-context models included, then traced to a U-shaped attention bias. See `-02` for how later models and fuller windows change the shape",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 2,
-                    "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
-                    "url": "https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=claude_desktop",
-                    "authors": "Cheng-Yu Hsieh et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-05",
-            "claim": "A model uses everything that fits inside its context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 4,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -15792,25 +15782,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/08bb8e858f1a5f63aa013b2feb7ea6e3/?utm_source=claude_desktop",
                     "authors": "Xiang Chen et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "In a 2026 study, what did web search do to repeated invented names?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-19",
-            "claim": "Invented package names, once registered, are installed by real developers, and web-search augmentation made invented names persist more, from 11.2 to 17.3 percent",
-            "grade": "moderate",
-            "boundary": "107 invented names from eight models, registered on npm for six months in 2026. 35.2 percent of installs came from developers. One study, one registry",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 22,
-                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
-                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
-                    "authors": "Zhe Huang et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -16589,6 +16560,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Per a systematic review, what best curbs hallucination here?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-04",
+            "claim": "In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone",
+            "grade": "moderate",
+            "boundary": "One systematic review of 44 studies from 2019 to 2025, mostly GPT-3.5 and GPT-4 era. Human review reached larger reductions at a scalability cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Mitigating hallucinations in healthcare AI: a systematic review of evidence-based strategies",
+                    "url": "https://consensus.app/papers/details/d3685ab2f0955d81a07ddda1d1a343d9/?utm_source=claude_desktop",
+                    "authors": "Sanjay Basu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -18121,6 +18142,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What best explains the gap?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-40",
+            "claim": "Model accuracy depends on how probable the output text is, even on deterministic tasks: GPT-4 decoded a simple cipher 51 percent of the time to a common sentence and 13 percent to an unusual one",
+            "grade": "moderate",
+            "boundary": "GPT-3.5, GPT-4, Claude 3, Llama 3 and Gemini 1.0 across 11 tasks, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+                    "url": "https://consensus.app/papers/details/ac8810406a1d56d29ec9bc73a85a0520/?utm_source=claude_desktop",
+                    "authors": "R. Thomas McCoy et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What best predicted that day?": [
         {
             "area": "devops",
@@ -18444,6 +18484,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/50e4c7390df25709a5770a6b29a43a96/?utm_source=claude_desktop",
                     "authors": "Rodrigo Morales et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What calibration pattern did the benchmark report?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-23",
+            "claim": "Stated confidence becomes better calibrated as model capability grows, but overconfidence does not disappear",
+            "grade": "moderate",
+            "boundary": "GPT-4 and LLaMA 2 in 2023 and 12 models in 2025. Better-performing models had better aligned overall confidence, and still separated right from wrong answers poorly, see `-24`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -23140,63 +23206,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
-    "What did a 2.5-month study of such a prompt say to monitor?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-28",
-            "claim": "The behavior of a model service behind an unchanged name changes over time, sometimes sharply",
-            "grade": "strong",
-            "boundary": "GPT-4 March to June 2023 fell from 84 to 51 percent on prime identification. The GPT-4 series drifted across days in 2023 to 2024, and a 2026 ten-week study found one of three families degrading mid-study",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "How is ChatGPT's behavior changing over time?",
-                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
-                    "authors": "Lingjiao Chen et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 30,
-                    "title": "GPT-4 Performance, Nondeterminism, and Drift in Genetic Literature Review",
-                    "url": "https://consensus.app/papers/details/2b2d1fffe32e5e99bd1225cc9d5c1cd1/?utm_source=claude_desktop",
-                    "authors": "Samuel J. Aronson et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 31,
-                    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
-                    "url": "https://consensus.app/papers/details/f6c4e41e5ee9597aa9bfdc0ef5666eba/?utm_source=claude_desktop",
-                    "authors": "Thomas Wiese",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-30",
-            "claim": "A named model behaves the same over time, and a newer version is better at everything",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 29,
-                    "title": "How is ChatGPT's behavior changing over time?",
-                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
-                    "authors": "Lingjiao Chen et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 32,
-                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
-                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
-                    "authors": "Yugeng Liu et al.",
-                    "year": 2023
-                }
-            ]
-        }
-    ],
     "What did a 2022 study find about this ability?": [
         {
             "area": "llm_fundamentals",
@@ -24725,7 +24734,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What did a 2026 audit find this does to the measured rates?": [
+    "What did a 2026 audit find it does to rates?": [
         {
             "area": "llm_fundamentals",
             "claimId": "llm_fundamentals-21",
@@ -26456,6 +26465,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a repository-completion study find about static analysis?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-40",
+            "claim": "Putting file-level dependencies from static analysis into the prompt improved repository-level completion and was more cost-effective than retrieval augmentation",
+            "grade": "moderate",
+            "boundary": "One 2024 study on several code LLMs over CrossCodeEval. The two methods were complementary, not alternatives",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "STALL+: Boosting LLM-based Repository-level Code Completion with Static Analysis",
+                    "url": "https://consensus.app/papers/details/7aae93bdebb2520186033a9e991cf89f/?utm_source=claude_desktop",
+                    "authors": "Jun-Wei Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a reproducibility study warn about this?": [
         {
             "area": "context_retrieval",
@@ -26779,25 +26807,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What did a study find this voting does on long inputs?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-21",
-            "claim": "Self-consistency, sampling several answers and taking the most common, degrades performance on long-context tasks instead of improving it",
-            "grade": "moderate",
-            "boundary": "One 2024 study across several models. The degradation grew with context length and with smaller models, and did not depend on prompt format",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 37,
-                    "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
-                    "url": "https://consensus.app/papers/details/f3a287b068ed50a9bf00b5cf74e0815a/?utm_source=claude_desktop",
-                    "authors": "Adam Byerly et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "What did a study find with that budget allocated well?": [
         {
             "area": "context_retrieval",
@@ -27097,25 +27106,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What did a study of repository completion find about static analysis?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-40",
-            "claim": "Putting file-level dependencies from static analysis into the prompt improved repository-level completion and was more cost-effective than retrieval augmentation",
-            "grade": "moderate",
-            "boundary": "One 2024 study on several code LLMs over CrossCodeEval. The two methods were complementary, not alternatives",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 70,
-                    "title": "STALL+: Boosting LLM-based Repository-level Code Completion with Static Analysis",
-                    "url": "https://consensus.app/papers/details/7aae93bdebb2520186033a9e991cf89f/?utm_source=claude_desktop",
-                    "authors": "Jun-Wei Liu et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "What did a study of repository-level bugs find?": [
         {
             "area": "context_retrieval",
@@ -27262,56 +27252,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0ce3eb086bd25709bafc8a2ff479bf99/?utm_source=claude_desktop",
                     "authors": "Musfiqur Rahman et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "What did a systematic review find works best against hallucination here?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-04",
-            "claim": "In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone",
-            "grade": "moderate",
-            "boundary": "One systematic review of 44 studies from 2019 to 2025, mostly GPT-3.5 and GPT-4 era. Human review reached larger reductions at a scalability cost",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 10,
-                    "title": "Mitigating hallucinations in healthcare AI: a systematic review of evidence-based strategies",
-                    "url": "https://consensus.app/papers/details/d3685ab2f0955d81a07ddda1d1a343d9/?utm_source=claude_desktop",
-                    "authors": "Sanjay Basu et al.",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-44",
-            "claim": "Retrieval augmentation eliminates hallucination",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
-                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
-                    "authors": "Varun Magesh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 8,
-                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
-                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
-                    "authors": "Souvick Das et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 9,
-                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
-                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
-                    "authors": "Yuan-Hao Wu et al.",
-                    "year": 2023
                 }
             ]
         }
@@ -27558,39 +27498,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
                     "authors": "Ifeanyi G. Ndukwe et al.",
                     "year": 2022
-                }
-            ]
-        }
-    ],
-    "What did an analysis of human preference data suggest as one cause?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-35",
-            "claim": "Chat assistants consistently shift their answers toward what the user says they believe, and human preference data rewards that",
-            "grade": "strong",
-            "boundary": "Five assistants in 2023, where humans and preference models sometimes preferred convincing agreement over correct answers, then 17 models in multi-turn tests in 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 38,
-                    "title": "Towards Understanding Sycophancy in Language Models",
-                    "url": "https://consensus.app/papers/details/3f50862ce73d5157ab922aabf6f38afa/?utm_source=claude_desktop",
-                    "authors": "Mrinank Sharma et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 39,
-                    "title": "Simple synthetic data reduces sycophancy in large language models",
-                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
-                    "authors": "Jerry W. Wei et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 40,
-                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
-                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
-                    "authors": "Jiseung Hong et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -29614,6 +29521,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
                     "authors": "K. Goseva-Popstojanova et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did human preference data suggest as one cause?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-35",
+            "claim": "Chat assistants consistently shift their answers toward what the user says they believe, and human preference data rewards that",
+            "grade": "strong",
+            "boundary": "Five assistants in 2023, where humans and preference models sometimes preferred convincing agreement over correct answers, then 17 models in multi-turn tests in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Towards Understanding Sycophancy in Language Models",
+                    "url": "https://consensus.app/papers/details/3f50862ce73d5157ab922aabf6f38afa/?utm_source=claude_desktop",
+                    "authors": "Mrinank Sharma et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 39,
+                    "title": "Simple synthetic data reduces sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
+                    "authors": "Jerry W. Wei et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -37252,6 +37192,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the original 2022 study find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-01",
+            "claim": "Chain-of-thought prompting, supplying worked intermediate steps as exemplars, improves arithmetic, commonsense and symbolic reasoning in sufficiently large models",
+            "grade": "strong",
+            "boundary": "The original result is 2022-era models at 540B parameters. The effect is real and replicated. The size of it does not transfer to later models, see `-07`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Chain of Thought Prompting Elicits Reasoning in Large Language Models",
+                    "url": "https://consensus.app/papers/details/5537f874605a58abbbe3a1019b3d9f90/?utm_source=claude_desktop",
+                    "authors": "Jason Wei et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did the original study find?": [
         {
             "area": "devops",
@@ -38941,6 +38907,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the study say to monitor?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-28",
+            "claim": "The behavior of a model service behind an unchanged name changes over time, sometimes sharply",
+            "grade": "strong",
+            "boundary": "GPT-4 March to June 2023 fell from 84 to 51 percent on prime identification. The GPT-4 series drifted across days in 2023 to 2024, and a 2026 ten-week study found one of three families degrading mid-study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "GPT-4 Performance, Nondeterminism, and Drift in Genetic Literature Review",
+                    "url": "https://consensus.app/papers/details/2b2d1fffe32e5e99bd1225cc9d5c1cd1/?utm_source=claude_desktop",
+                    "authors": "Samuel J. Aronson et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+                    "url": "https://consensus.app/papers/details/f6c4e41e5ee9597aa9bfdc0ef5666eba/?utm_source=claude_desktop",
+                    "authors": "Thomas Wiese",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-30",
+            "claim": "A named model behaves the same over time, and a newer version is better at everything",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
+                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
+                    "authors": "Yugeng Liu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did the study suggest?": [
         {
             "area": "code_quality",
@@ -39567,25 +39590,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7afa859117815779b0db608df9082877/?utm_source=claude_desktop",
                     "authors": "Faisal Haque Bappy et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "What did these larger models often do?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-53",
-            "claim": "When the retrieved context is insufficient, larger models often give a wrong answer instead of abstaining, while smaller models hallucinate or abstain even with sufficient context",
-            "grade": "moderate",
-            "boundary": "Gemini 1.5 Pro, GPT-4o and Claude 3.5 against Mistral 3 and Gemma 2, 2024",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 52,
-                    "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
-                    "url": "https://consensus.app/papers/details/ee61d8dd17ba5d2c8486605d3c3d6589/?utm_source=claude_desktop",
-                    "authors": "Hailey Joren et al.",
-                    "year": 2024
                 }
             ]
         }
@@ -40772,6 +40776,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did web search do to repeated invented names?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-19",
+            "claim": "Invented package names, once registered, are installed by real developers, and web-search augmentation made invented names persist more, from 11.2 to 17.3 percent",
+            "grade": "moderate",
+            "boundary": "107 invented names from eight models, registered on npm for six months in 2026. 35.2 percent of installs came from developers. One study, one registry",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did wider rows do to page density?": [
@@ -42821,7 +42844,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What do retrieval-augmented models most often do when the pages cannot answer?": [
+    "What do retrieval-augmented models most often do here?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-11",
@@ -46183,25 +46206,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What does generating many attempts and running each against tests do?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-11",
-            "claim": "Sampling many attempts and keeping one that passes the tests solves far more problems than one attempt: 28.8 percent with one sample, 70.2 percent with 100",
-            "grade": "moderate",
-            "boundary": "Codex on HumanEval, 2021. The cost is one model call and one test run per sample",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 12,
-                    "title": "Evaluating Large Language Models Trained on Code",
-                    "url": "https://consensus.app/papers/details/ca89a9f31e815caeaf4824ec82d77399/?utm_source=claude_desktop",
-                    "authors": "Mark Chen et al.",
-                    "year": 2021
-                }
-            ]
-        }
-    ],
     "What does grounded theory find?": [
         {
             "area": "devops",
@@ -48043,6 +48047,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
                     "authors": "J. Nightingale et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does sampling many attempts and testing each do?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-11",
+            "claim": "Sampling many attempts and keeping one that passes the tests solves far more problems than one attempt: 28.8 percent with one sample, 70.2 percent with 100",
+            "grade": "moderate",
+            "boundary": "Codex on HumanEval, 2021. The cost is one model call and one test run per sample",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Evaluating Large Language Models Trained on Code",
+                    "url": "https://consensus.app/papers/details/ca89a9f31e815caeaf4824ec82d77399/?utm_source=claude_desktop",
+                    "authors": "Mark Chen et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -54458,70 +54481,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What does the evidence say about how much of that window works well?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-17",
-            "claim": "A model's effective context is far shorter than its advertised window: of 17 models claiming 32K tokens or more, only half performed satisfactorily at 32K",
-            "grade": "strong",
-            "boundary": "2024 RULER results, replicated in 2025 where 11 of 13 models claiming 128K fell below half their short-context score at 32K, and in a 20-model study where only a few of the newest held accuracy above 64K",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 33,
-                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
-                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
-                    "authors": "Cheng-Ping Hsieh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 34,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 35,
-                    "title": "Long Context RAG Performance of Large Language Models",
-                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
-                    "authors": "Quinn Leng et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-45",
-            "claim": "A model uses its whole advertised context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 33,
-                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
-                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
-                    "authors": "Cheng-Ping Hsieh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 34,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 35,
-                    "title": "Long Context RAG Performance of Large Language Models",
-                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
-                    "authors": "Quinn Leng et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "What does the evidence say about keeping document structure?": [
         {
             "area": "context_retrieval",
@@ -58793,6 +58752,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does this voting do on long inputs?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-21",
+            "claim": "Self-consistency, sampling several answers and taking the most common, degrades performance on long-context tasks instead of improving it",
+            "grade": "moderate",
+            "boundary": "One 2024 study across several models. The degradation grew with context length and with smaller models, and did not depend on prompt format",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+                    "url": "https://consensus.app/papers/details/f3a287b068ed50a9bf00b5cf74e0815a/?utm_source=claude_desktop",
+                    "authors": "Adam Byerly et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does turnover do?": [
         {
             "area": "agile",
@@ -61475,7 +61453,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What happened to accuracy when this kind of compression was measured?": [
+    "What happened to accuracy when such compression was measured?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-22",
@@ -63322,77 +63300,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What happens to hallucination?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-52",
-            "claim": "Retrieval augmentation does not remove hallucination: a model with accurate, relevant retrieved content still produces claims that are unsupported by or contradict it",
-            "grade": "strong",
-            "boundary": "RAGTruth annotated nearly 18,000 responses from several 2023 models. FaithEval found 2024 state-of-the-art models struggle to stay faithful to context, and larger models were not necessarily more faithful",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 54,
-                    "title": "FaithEval: Can Your Language Model Stay Faithful to Context, Even If \"The Moon is Made of Marshmallows\"",
-                    "url": "https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop",
-                    "authors": "Yifei Ming et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 55,
-                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
-                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
-                    "authors": "Yuan-Hao Wu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 56,
-                    "title": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
-                    "url": "https://consensus.app/papers/details/19fa059ecb845f6787ef188e44317ef3/?utm_source=claude_desktop",
-                    "authors": "ZhongXiang Sun et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "prompting",
-            "claimId": "prompting-55",
-            "claim": "Grounding a model in retrieved documents removes hallucination",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. Four independent benchmarks on 2023 and 2024 models find hallucination under retrieval reduced, not removed, and in conflict cases worse",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 52,
-                    "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
-                    "url": "https://consensus.app/papers/details/ee61d8dd17ba5d2c8486605d3c3d6589/?utm_source=claude_desktop",
-                    "authors": "Hailey Joren et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 53,
-                    "title": "ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence",
-                    "url": "https://consensus.app/papers/details/267d378111e45a46912eb3fc3872af12/?utm_source=claude_desktop",
-                    "authors": "Kevin Wu et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 54,
-                    "title": "FaithEval: Can Your Language Model Stay Faithful to Context, Even If \"The Moon is Made of Marshmallows\"",
-                    "url": "https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop",
-                    "authors": "Yifei Ming et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 55,
-                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
-                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
-                    "authors": "Yuan-Hao Wu et al.",
-                    "year": 2023
-                }
-            ]
-        }
-    ],
     "What happens to how often it answers instead of declining?": [
         {
             "area": "llm_fundamentals",
@@ -63530,70 +63437,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What happens to its made-up answers, in tools measured like this?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-03",
-            "claim": "Retrieval augmentation reduces hallucination but does not remove it: commercial retrieval-based legal research tools hallucinated on 17 to 33 percent of queries",
-            "grade": "strong",
-            "boundary": "Preregistered evaluation of 2024 products built on GPT-4-era models. Eight 2026 legal systems ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
-                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
-                    "authors": "Varun Magesh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 8,
-                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
-                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
-                    "authors": "Souvick Das et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 9,
-                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
-                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
-                    "authors": "Yuan-Hao Wu et al.",
-                    "year": 2023
-                }
-            ]
-        },
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-44",
-            "claim": "Retrieval augmentation eliminates hallucination",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
-                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
-                    "authors": "Varun Magesh et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 8,
-                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
-                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
-                    "authors": "Souvick Das et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 9,
-                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
-                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
-                    "authors": "Yuan-Hao Wu et al.",
-                    "year": 2023
-                }
-            ]
-        }
-    ],
     "What happens to its results on those tasks?": [
         {
             "area": "agent_specs",
@@ -63706,6 +63549,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fd3f648aaa91550e9c59e0d26d141fdb/?utm_source=claude_desktop",
                     "authors": "Y. Tay et al.",
                     "year": 1985
+                }
+            ]
+        }
+    ],
+    "What happens to made-up answers in measured tools?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-03",
+            "claim": "Retrieval augmentation reduces hallucination but does not remove it: commercial retrieval-based legal research tools hallucinated on 17 to 33 percent of queries",
+            "grade": "strong",
+            "boundary": "Preregistered evaluation of 2024 products built on GPT-4-era models. Eight 2026 legal systems ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -64439,56 +64346,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/71911f5b957a56afa8c1200b3dd45874/?utm_source=claude_desktop",
                     "authors": "Michael Farcasin et al.",
                     "year": 2015
-                }
-            ]
-        }
-    ],
-    "What happens when the question and the fact share no words?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-04",
-            "claim": "Long-context scores collapse when the question and the hidden fact share no words: at 32K tokens, 11 of 13 models fell below half their short-input baseline",
-            "grade": "moderate",
-            "boundary": "13 models claiming at least 128K context, 2025. GPT-4o fell from 99.3 to 69.7 percent. Needle tests with literal overlap overstate long-context ability",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 4,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
-                }
-            ]
-        },
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-05",
-            "claim": "A model uses everything that fits inside its context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 4,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -76533,32 +76390,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What pattern did a 2023 benchmark of five models, GPT-4 among them, report?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-23",
-            "claim": "Stated confidence becomes better calibrated as model capability grows, but overconfidence does not disappear",
-            "grade": "moderate",
-            "boundary": "GPT-4 and LLaMA 2 in 2023 and 12 models in 2025. Better-performing models had better aligned overall confidence, and still separated right from wrong answers poorly, see `-24`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 24,
-                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
-                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
-                    "authors": "Miao Xiong et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 27,
-                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
-                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
-                    "authors": "Mahmud Omar et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "What pattern did studies from 2023 to 2025 report?": [
         {
             "area": "llm_fundamentals",
@@ -77175,7 +77006,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What problem did a study of 829 problems raise for such baselines?": [
+    "What problem did that study raise for baselines?": [
         {
             "area": "llm_fundamentals",
             "claimId": "llm_fundamentals-10",
@@ -81378,6 +81209,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should the team expect?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-97",
+            "claim": "A model trained on \"A is B\" does not learn \"B is A\": GPT-4 named a celebrity's parent 79 percent of the time and the celebrity from the parent 33 percent",
+            "grade": "strong",
+            "boundary": "GPT-3 and Llama-1 fine-tuned on invented facts and GPT-3.5 and GPT-4 on real ones in 2023, robust across sizes and families, with three 2023 to 2024 follow-ups reproducing it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+                    "url": "https://consensus.app/papers/details/9f12c5386bb25ed4844ebf0ff8fc25ce/?utm_source=claude_desktop",
+                    "authors": "Lukas Berglund et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 107,
+                    "title": "An Analysis and Mitigation of the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/cbfcaf6c94fc5377ac45a05e15d6dfc9/?utm_source=claude_desktop",
+                    "authors": "Ang Lv et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 108,
+                    "title": "The Factorization Curse: Which Tokens You Predict Underlie the Reversal Curse and More",
+                    "url": "https://consensus.app/papers/details/1159b7bf96cf50a1be3fe985019882db/?utm_source=claude_desktop",
+                    "authors": "Ouail Kitouni et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 109,
+                    "title": "Reverse Training to Nurse the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/bfbd0fcfbbed5e12ae0453aa399589ad/?utm_source=claude_desktop",
+                    "authors": "Olga Golovneva et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What should they check about their store first?": [
         {
             "area": "observability",
@@ -84672,7 +84543,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What usually happens to answer quality as the passage count climbs?": [
+    "What usually happens to answer quality as the count climbs?": [
         {
             "area": "context_retrieval",
             "claimId": "context_retrieval-13",
@@ -89522,70 +89393,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Where does the embedding model add the most for its cost?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-31",
-            "claim": "Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever",
-            "grade": "strong",
-            "boundary": "2021 BEIR, 2023 embedding APIs on English, and 2024 Dutch replication. Reranking costs more compute per query than first-stage retrieval",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 51,
-                    "title": "Evaluating Embedding APIs for Information Retrieval",
-                    "url": "https://consensus.app/papers/details/3b6c42b713605759b78c7aa097529529/?utm_source=claude_desktop",
-                    "authors": "Ehsan Kamalloo et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 45,
-                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
-                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
-                    "authors": "Nandan Thakur et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 48,
-                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
-                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
-                    "authors": "Nikolay Banar et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-48",
-            "claim": "Dense embedding search always beats keyword search",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 45,
-                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
-                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
-                    "authors": "Nandan Thakur et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 46,
-                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
-                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
-                    "authors": "Tao Chen et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 48,
-                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
-                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
-                    "authors": "Nikolay Banar et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "Where does the evidence point?": [
         {
             "area": "software_testing",
@@ -89761,6 +89568,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Identifying Secondary School Students' Misconceptions about Machine Learning: An Interview Study",
                     "url": "https://consensus.app/papers/details/ed2a3e65ecfd5831884cc066ed429e8a/?utm_source=claude_desktop",
                     "authors": "Erik Marx et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Where does the paid embedding model add most value?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-31",
+            "claim": "Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever",
+            "grade": "strong",
+            "boundary": "2021 BEIR, 2023 embedding APIs on English, and 2024 Dutch replication. Reranking costs more compute per query than first-stage retrieval",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Evaluating Embedding APIs for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/3b6c42b713605759b78c7aa097529529/?utm_source=claude_desktop",
+                    "authors": "Ehsan Kamalloo et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
                     "year": 2024
                 }
             ]
@@ -92652,6 +92523,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which change made the sensitivity go away?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-14",
+            "claim": "Format sensitivity does not go away with a larger model, with more few-shot examples, or with instruction tuning",
+            "grade": "moderate",
+            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 16,
+                    "title": "POSIX: A Prompt Sensitivity Index For Large Language Models",
+                    "url": "https://consensus.app/papers/details/5d09fb1f8ece531195227300368bfffb/?utm_source=claude_desktop",
+                    "authors": "Anwoy Chatterjee et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which change most improves its tool choice?": [
         {
             "area": "agentic_coding",
@@ -93837,6 +93734,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e6f789921b92592db9a95e8b9b111380/?utm_source=claude_desktop",
                     "authors": "Qing Lyu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which confidence was better calibrated in 2023?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-25",
+            "claim": "For chat models tuned with human feedback, a confidence the model states in words is better calibrated than its token probabilities, often by half the calibration error",
+            "grade": "moderate",
+            "boundary": "ChatGPT, GPT-4 and Claude in 2023, on TriviaQA, SciQ and TruthfulQA. Better than token probabilities is not the same as well calibrated, see `-22`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback",
+                    "url": "https://consensus.app/papers/details/2291ace7a4c85663a0c794a75e4de0f2/?utm_source=claude_desktop",
+                    "authors": "Katherine Tian et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -101832,56 +101748,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which simple mitigation did a 2025 study report?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-03",
-            "claim": "Input length alone lowers accuracy even when the model retrieves every relevant fact, by 13.9 to 85 percent across math, question answering and coding",
-            "grade": "moderate",
-            "boundary": "Five open and closed models in 2025, well inside their claimed context lengths. The drop held with whitespace padding and with the padding masked. Asking the model to recite the evidence first recovered up to 4 points on GPT-4o",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                }
-            ]
-        },
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-05",
-            "claim": "A model uses everything that fits inside its context window equally well",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
-                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
-                    "authors": "Nelson F. Liu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 3,
-                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
-                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
-                    "authors": "Yu-Feng Du et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 4,
-                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
-                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
-                    "authors": "Ali Modarressi et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "Which simple splitter came out ahead?": [
         {
             "area": "context_retrieval",
@@ -103650,25 +103516,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
                     "authors": "Muhammad Firhard Roslan et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "Which was better calibrated for ChatGPT, GPT-4 and Claude in 2023?": [
-        {
-            "area": "llm_fundamentals",
-            "claimId": "llm_fundamentals-25",
-            "claim": "For chat models tuned with human feedback, a confidence the model states in words is better calibrated than its token probabilities, often by half the calibration error",
-            "grade": "moderate",
-            "boundary": "ChatGPT, GPT-4 and Claude in 2023, on TriviaQA, SciQ and TruthfulQA. Better than token probabilities is not the same as well calibrated, see `-22`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 25,
-                    "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback",
-                    "url": "https://consensus.app/papers/details/2291ace7a4c85663a0c794a75e4de0f2/?utm_source=claude_desktop",
-                    "authors": "Katherine Tian et al.",
-                    "year": 2023
                 }
             ]
         }
@@ -106352,6 +106199,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8260da3fa0325527b93143d1882c43db/",
                     "authors": "Zhu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why might the facts stay unanswerable?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-107",
+            "claim": "A fact seen in only one phrasing during pretraining can be stored and still not be extractable by a question, while paraphrased and shuffled versions make it extractable",
+            "grade": "moderate",
+            "boundary": "Controlled biography data on GPT-2-style models, 2023, with 0 percent extraction without augmentation regardless of later fine-tuning. One study, synthetic data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Physics of Language Models: Part 3.1, Knowledge Storage and Extraction",
+                    "url": "https://consensus.app/papers/details/5f793f1eb5385abbb646e47eaffcd904/?utm_source=claude_desktop",
+                    "authors": "Zeyuan Allen-Zhu et al.",
+                    "year": 2023
                 }
             ]
         }

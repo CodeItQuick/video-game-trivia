@@ -39,17 +39,17 @@ const juniorPromptingQuestions = [
             'changed accuracy only slightly. Recent models are broadly robust to tone in typical use.'
     },
     {
-        setup: 'You give the model retrieved company documents to answer from, a technique called retrieval augmentation.',
-        question: 'What happens to hallucination?',
-        a: 'Eliminated entirely',
-        b: 'Left unchanged',
-        c: 'Reduced, not removed',
-        e: 'It roughly doubles',
+        setup: 'You add worked examples that show each reasoning step before the answer, a technique called chain of thought.',
+        question: 'What did the original 2022 study find?',
+        a: 'No effect at any model size',
+        b: 'Gains in every model size',
+        c: 'Gains in large models only',
+        e: 'Losses in large models only',
         mmr: 100,
-        tags: ['Retrieval Augmentation', 'Hallucination'],
-        explanation: 'Retrieval reduces hallucination and does not remove it. A corpus of nearly 18,000 annotated ' +
-            'responses showed models still making claims unsupported by, or contradicting, accurate retrieved content. ' +
-            'In 2024 tests, larger models were not reliably more faithful to the context than smaller ones.'
+        tags: ['Chain of Thought', 'Reasoning'],
+        explanation: 'Chain-of-thought exemplars improved arithmetic, commonsense and symbolic reasoning, but only in ' +
+            'sufficiently large models, about 540B parameters in the 2022 work. The effect replicates. Its size does ' +
+            'not carry over to later models with built-in reasoning.'
     },
     {
         setup: 'You ask a model why it chose its answer, and it gives a clear, plausible reason.',

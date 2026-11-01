@@ -19,7 +19,7 @@ const llmFundamentalsJuniorQuestions = [
         question: 'Which risk do you check first?',
         a: 'None: current models have stopped inventing package names',
         b: 'The library can be too new for your Python version',
-        c: 'The package may not exist, or the name may be squatted',
+        c: 'The package may not exist, or a squatter may own the name',
         e: 'The install can be slower than a well-known package',
         mmr: 100,
         tags: ['Hallucination & Fabrication', 'Dependencies'],
@@ -41,24 +41,24 @@ const llmFundamentalsJuniorQuestions = [
             'likely the answer is to be right.'
     },
     {
-        setup: 'You paste forty files into a long-context model and ask about one function in the middle file.',
-        question: 'How well will the model use the middle file?',
-        a: 'Every file is used equally, since all of them fit',
-        b: 'The model reads the first file and ignores the rest',
-        c: 'Facts in the middle are used less reliably than the ends',
-        e: 'Accuracy rises with each file, since it has more context',
+        setup: 'You fine-tune a model on a hundred invented facts, each written as "X is the author of Y".',
+        question: 'How well does it answer "Who wrote Y?" afterwards?',
+        a: 'As well as the trained direction',
+        b: 'Better, since titles are rarer than names',
+        c: 'Far worse than the trained direction',
+        e: 'Perfectly, once each fact is seen twice',
         mmr: 100,
-        tags: ['Tokens & Training', 'Long Context'],
-        explanation: 'Models use information at the start and end of a long input more reliably than information in ' +
-            'the middle, a U-shaped curve first measured in 2023 and traced to attention bias. Fitting in the window ' +
-            'is not the same as being used well, so put what matters near the end or cut the input down.'
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'A model trained on "A is B" does not learn "B is A". In 2023, GPT-3 and Llama-1 fine-tuned on invented ' +
+            'facts failed the reverse question across sizes and families, and three follow-ups reproduced it. If ' +
+            'the reverse question matters, put both directions into the data.'
     },
     {
         setup: 'A model gets a logic puzzle wrong. You reply "Check your work and fix any mistakes" and add nothing else.',
         question: 'What usually happens?',
         a: 'It reliably finds and fixes the mistake',
         b: 'It refuses, since it cannot see its earlier turn',
-        c: 'Little gain, and some right answers turn wrong',
+        c: 'It gains little, and turns some right answers wrong',
         e: 'It always flips its answer to the opposite',
         mmr: 100,
         tags: ['Self-Correction & Sycophancy', 'Reasoning'],
@@ -80,7 +80,7 @@ const llmFundamentalsJuniorQuestions = [
             'that accepts your correction has not confirmed it.'
     },
     {
-        setup: 'Your team tuned a prompt for a model name in March. In June the same prompt does worse, and the name is unchanged.',
+        setup: 'Your team tuned a prompt for a model name in March. By June it does worse under the same name.',
         question: 'Why does the unchanged prompt now do worse?',
         a: 'Nothing changed: a named model behaves the same over time',
         b: 'Your API key was moved to a slower region',
@@ -94,7 +94,7 @@ const llmFundamentalsJuniorQuestions = [
     },
     {
         setup: 'A model solves a hard coding task only some of the time.',
-        question: 'What does generating many attempts and running each against tests do?',
+        question: 'What does sampling many attempts and testing each do?',
         a: 'Nothing: each attempt has the same odds of failing',
         b: 'It lowers accuracy, since the model gets confused',
         c: 'It raises the chance that one attempt passes',
@@ -120,7 +120,7 @@ const llmFundamentalsJuniorQuestions = [
     },
     {
         setup: 'A model gives a long, detailed explanation with its answer.',
-        question: 'How does the extra length affect the people who read it?',
+        question: 'How does the extra length affect its readers?',
         a: 'They trust it less, since long answers read as padding',
         b: 'It has no effect on how much they trust it',
         c: 'They trust it more, even when it is no more accurate',

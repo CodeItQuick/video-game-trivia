@@ -19,7 +19,7 @@ const llmFundamentalsMidQuestions = [
         question: 'How often did the runs disagree on behavior?',
         a: 'Almost never, since default settings repeat outputs',
         b: 'Only when the prompt itself was reworded',
-        c: 'Often: many tasks had no two runs with equal output',
+        c: 'Often, and many tasks had no two runs alike',
         e: 'Only on problems that the model failed every time',
         mmr: 200,
         tags: ['Sampling & Reproducibility', 'Reproducibility'],
@@ -41,17 +41,17 @@ const llmFundamentalsMidQuestions = [
             'addition. The gap shrank in larger models.'
     },
     {
-        setup: 'Retrieval finds exactly the right facts, and the prompt also holds 30,000 tokens of padding before the question.',
-        question: 'How does accuracy compare with the short input?',
-        a: 'It holds, because the right facts are all present',
-        b: 'It rises, because long inputs engage more reasoning',
-        c: 'It drops, even when the padding is only whitespace',
-        e: 'It drops only when the padding has distracting facts',
+        setup: 'You ask a model to decode a shift cipher. One answer decodes to a common sentence, the other to an unusual one.',
+        question: 'How does accuracy compare between the two?',
+        a: 'It is equal, since the cipher rule is fixed',
+        b: 'It is higher for the unusual sentence',
+        c: 'It is far higher for the common sentence',
+        e: 'It is equal once the model is large enough',
         mmr: 200,
-        tags: ['Tokens & Training', 'Long Context'],
-        explanation: 'Five 2025 models lost 13.9 to 85 percent of their accuracy as input grew, well inside their ' +
-            'claimed context lengths, even with perfect retrieval and whitespace padding. Length itself costs ' +
-            'accuracy, so a shorter prompt is a fix, not only a saving.'
+        tags: ['Tokens & Training', 'Output Probability'],
+        explanation: 'Accuracy follows how probable the output text is, even on a deterministic task. In 2024, GPT-4 decoded ' +
+            'a simple cipher 51 percent of the time when the answer was a common sentence and 13 percent when it was ' +
+            'unusual. Check outputs hardest where the right answer is unlikely text.'
     },
     {
         setup: 'A model writes a function, then revises it in a second pass.',

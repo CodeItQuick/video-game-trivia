@@ -80,17 +80,17 @@ const seniorPromptingQuestions = [
             'changed with it. Capability and transparency did not rise together.'
     },
     {
-        setup: 'Gemini 1.5 Pro, GPT-4o and Claude 3.5 get retrieved context that cannot answer the question.',
-        question: 'What did these larger models often do?',
-        a: 'Abstained politely',
-        b: 'Asked for more',
-        c: 'Answered wrongly anyway',
-        e: 'Searched again',
+        setup: 'Your chain-of-thought exemplars contain reasoning steps that are wrong, though relevant and in order.',
+        question: 'How much of the benefit remains?',
+        a: 'None of it',
+        b: 'About a third',
+        c: 'Most of it',
+        e: 'More than before',
         mmr: 300,
-        tags: ['Retrieval Augmentation', 'Abstention'],
-        explanation: 'With insufficient context, the larger models often gave an incorrect answer instead of abstaining. ' +
-            'Smaller models such as Mistral 3 and Gemma 2 hallucinated or abstained often even when the context was ' +
-            'sufficient. Measure whether your context can answer the question, not only whether it is relevant.'
+        tags: ['Chain of Thought', 'Exemplars'],
+        explanation: 'Chain of thought kept 80 to 90 percent of its benefit with invalid reasoning steps in one study across ' +
+            'several benchmarks. Relevance to the query and the right order mattered more than correct steps. The ' +
+            'exemplars set a format more than they teach a procedure.'
     },
     {
         setup: 'Across nine 2025 models, an expert persona also carries irrelevant details, such as a name and a hobby.',

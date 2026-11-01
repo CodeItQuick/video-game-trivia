@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const llmFundamentalsStaffQuestions = [
     {
-        setup: 'You compare stated confidence across models of different capability on the same tasks.',
-        question: 'What pattern did a 2023 benchmark of five models, GPT-4 among them, report?',
+        setup: 'A 2023 benchmark compared stated confidence across five models of different capability, GPT-4 among them.',
+        question: 'What calibration pattern did the benchmark report?',
         a: 'Calibration got worse as capability grew',
         b: 'Calibration was perfect above a size threshold',
         c: 'Calibration improved with capability, but overconfidence stayed',
@@ -15,8 +15,8 @@ const llmFundamentalsStaffQuestions = [
             'stronger model is better calibrated, not calibrated.'
     },
     {
-        setup: 'A clinical lab plans to put a fixed GPT-4 prompt into its workflow.',
-        question: 'What did a 2.5-month study of such a prompt say to monitor?',
+        setup: 'A clinical lab plans to put a fixed GPT-4 prompt into its workflow. A 2.5-month study tracked such a prompt.',
+        question: 'What did the study say to monitor?',
         a: 'Nothing after the first validation run',
         b: 'Only the latency of each call',
         c: 'Run-to-run and day-to-day variation in its metrics',
@@ -29,7 +29,7 @@ const llmFundamentalsStaffQuestions = [
     },
     {
         setup: 'A package-hallucination benchmark counts every Python import that it cannot find on PyPI as invented.',
-        question: 'What did a 2026 audit find this does to the measured rates?',
+        question: 'What did a 2026 audit find it does to rates?',
         a: 'It undercounts, since PyPI lists unpublished packages',
         b: 'It has no measurable effect on the rates',
         c: 'It inflates them by flagging standard-library modules',
@@ -42,7 +42,7 @@ const llmFundamentalsStaffQuestions = [
     },
     {
         setup: 'You explain to a product team why chat assistants agree with users who are wrong.',
-        question: 'What did an analysis of human preference data suggest as one cause?',
+        question: 'What did human preference data suggest as one cause?',
         a: 'Users rarely state opinions, so models must guess',
         b: 'Models cannot represent facts that the user disputes',
         c: 'Raters often prefer answers that match their own views',
@@ -67,8 +67,8 @@ const llmFundamentalsStaffQuestions = [
             'verifier, which is why tests and type checkers belong in the loop.'
     },
     {
-        setup: 'An assistant with web search recommends packages for an npm project.',
-        question: 'In a 2026 study, what did web search do to repeated invented names?',
+        setup: 'In a 2026 study, an assistant with web search recommends packages for an npm project.',
+        question: 'What did web search do to repeated invented names?',
         a: 'It removed them, since search confirms that packages exist',
         b: 'It had no measurable effect',
         c: 'It raised persistence from 11 to 17 percent',
@@ -80,17 +80,17 @@ const llmFundamentalsStaffQuestions = [
             'registry itself.'
     },
     {
-        setup: 'A long-input task fails even though the model retrieves every fact that it needs.',
-        question: 'Which simple mitigation did a 2025 study report?',
-        a: 'Repeating the full input twice',
-        b: 'Moving the question to the start of the input',
-        c: 'Having the model recite the evidence before solving',
-        e: 'Moving to a model with a larger context window',
+        setup: 'A team pretrains a small model on staff biographies, each written once, then fine-tunes it to answer questions about them.',
+        question: 'Why might the facts stay unanswerable?',
+        a: 'Fine-tuning erases what pretraining stored',
+        b: 'Small models cannot store biography facts',
+        c: 'One phrasing per fact blocks extraction',
+        e: 'Answering questions needs a retrieval index',
         mmr: 400,
-        tags: ['Tokens & Training', 'Long Context'],
-        explanation: 'Length itself cost accuracy, so the fix was to turn a long-context task into a short one: the ' +
-            'model recites the retrieved evidence, then solves. On GPT-4o that gained up to 4 points on an already ' +
-            'strong baseline. A larger window does not remove the cost of length.'
+        tags: ['Tokens & Training', 'Knowledge Extraction'],
+        explanation: 'In a 2023 study on GPT-2-style models with synthetic biographies, a fact seen in one phrasing was stored ' +
+            'but 0 percent extractable by questions, whatever the later fine-tuning. Paraphrased and shuffled ' +
+            'versions in pretraining made it extractable. It is one study on synthetic data.'
     },
     {
         setup: 'You rank models on medical questions by how confident they say they are.',
@@ -106,8 +106,8 @@ const llmFundamentalsStaffQuestions = [
             'sure they sound selects for the wrong ones.'
     },
     {
-        setup: 'Your team sets a code-generation baseline from a single ChatGPT run reported in a 2023 paper.',
-        question: 'What problem did a study of 829 problems raise for such baselines?',
+        setup: 'Your team sets a code-generation baseline from a single ChatGPT run reported in a 2023 paper. A later study reran 829 problems.',
+        question: 'What problem did that study raise for baselines?',
         a: 'None, provided the paper reported temperature 0',
         b: 'The benchmarks were too small to measure anything',
         c: 'Run-to-run variation makes one run misleading',

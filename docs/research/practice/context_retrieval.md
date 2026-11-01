@@ -25,9 +25,12 @@ tool loop, not how the context is retrieved.
 
 **Two seams, drawn by hand by QUIZ-358.** A claim about what a developer puts
 in the context, how much and where, stays here. A claim about the context
-window as a property of the model goes to `llm_fundamentals`, which grades the
-same window results as `llm_fundamentals-02` to `-05`. So `-17` and `-18` keep
-their two questions and key no new one. Retrieval as a mitigation for made-up
+window as a property of the model goes to `llm_fundamentals`. Where a long input
+loses accuracy is graded here: QUIZ-487 found `llm_fundamentals-01` to `-05`
+grading `-15` to `-19` and `-45` again, and retired them on 2026-11-01, because
+this ledger grades those findings with more sources and more questions. It also
+retired `prompting-52` to `-55` and moved `-53` and `-54` here as `-145` and
+`-146`. Retrieval as a mitigation for made-up
 answers stays here, and hallucination as a model property goes to
 `llm_fundamentals`. Multi-turn degradation stays with `prompting`, agent memory
 and context files with `agentic_coding`, poisoned knowledge bases with
@@ -187,6 +190,8 @@ say exactly that.
 | context_retrieval-142 | Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language | moderate | One 2026 study of 11,000 real queries over five systems including Search GPT, Perplexity and Google AI Overviews | [167] | `staff.ts#12:key`, `junior.ts#48:key`, `mid.ts#85:key` |
 | context_retrieval-143 | Citations in an AI answer show that the answer is supported by its sources | folklore | Searched for and contradicted. Two audits name the trustworthy appearance of cited answers as the risk and measure the gap. Serves Grounding in Sources. See `-137` | [159][161] | `junior.ts#12:distractor` |
 | context_retrieval-144 | When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect | moderate | One 2026 study of 252,000 trials over six LLMs with counterbalanced source order | [168] | `junior.ts#24:key`, `senior.ts#42:key`, `staff.ts#77:key`, `junior.ts#97:key` |
+| context_retrieval-145 | When the retrieved context is insufficient, larger models often give a wrong answer instead of abstaining, while smaller models hallucinate or abstain even with sufficient context | moderate | Gemini 1.5 Pro, GPT-4o and Claude 3.5 against Mistral 3 and Gemma 2, 2024. Moved from `prompting-53` by QUIZ-487 on 2026-11-01. Agrees with `-11` | [169] | — |
+| context_retrieval-146 | Models adopt incorrect retrieved content over their own correct prior knowledge more than 60 percent of the time | moderate | Six top models including GPT-4o, 1,200 questions across six domains, 2024. The more unrealistic the retrieved error, the less often the model adopted it. Moved from `prompting-54` by QUIZ-487 on 2026-11-01 | [170] | — |
 
 ## Research log
 
@@ -231,6 +236,11 @@ Verbatim, so a later pass can target what these did not reach.
 - `citation accuracy of generative search engines answers supported by cited sources`
 
 ## Open gaps
+
+**QUIZ-487 moved two rows in from `prompting` on 2026-11-01.** `-145` and
+`-146` are Grounding in Sources claims, and no question keys them yet. The
+next pass on this bank starts from them. `-17` and `-18` may now key new
+questions, because the seam with `llm_fundamentals` moved to this ledger.
 
 **Pass 3, the L3 pass, aimed its six queries at the boundaries.** It bounded
 every keyable row, kept `-53` contested with its reason, gave `-09` a second
@@ -480,3 +490,5 @@ any of them carries more than one keyed question.
 166. [AttributionBench: How Hard is Automatic Attribution Evaluation?](https://consensus.app/papers/details/b708c87d54e55d6b86a1c13f6cee5d2b/?utm_source=claude_desktop) (Yifei Li et al., 2024, 41 citations, Unknown Journal, DOI: 10.48550/arxiv.2402.15089)
 167. [Answer Bubbles: Information Exposure in AI-Mediated Search](https://consensus.app/papers/details/d9e4140b2ce95257be87142babf6134b/?utm_source=claude_desktop) (Michelle Huang et al., 2026, 11 citations, ArXiv, DOI: 10.48550/arxiv.2603.16138)
 168. [What Gets Cited: Competitive GEO in AI Answer Engines](https://consensus.app/papers/details/c5ed7ec84ad85ceca9ca059f8803908c/?utm_source=claude_desktop) (Rahul Vishwakarma et al., 2026, 4 citations, Proceedings of the 49th International ACM SIGIR Conference, DOI: 10.1145/3805712.3808445)
+169. [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems](https://consensus.app/papers/details/ee61d8dd17ba5d2c8486605d3c3d6589/?utm_source=claude_desktop) (Hailey Joren et al., 2024, 124 citations, ArXiv, DOI: 10.48550/arxiv.2411.06037)
+170. [ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence](https://consensus.app/papers/details/267d378111e45a46912eb3fc3872af12/?utm_source=claude_desktop) (Kevin Wu et al., 2024, 153 citations, Advances in Neural Information Processing Systems 37, DOI: 10.52202/079017-1053)
