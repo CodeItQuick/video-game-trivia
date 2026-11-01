@@ -18351,8 +18351,42 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-404 · Grow the Reviewing AI-Generated Code bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-398, QUIZ-403
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 40 to 112.** The no-empty-cell guard ships in this diff
+and the floor is ratcheted to 17. Domain 459 and server 319 passing, and the
+domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Generated Code Defects | 6 | 5 | 4 | 3 | 18 |
+| Verification & Tests | 6 | 4 | 5 | 5 | 20 |
+| Human Review | 6 | 5 | 5 | 4 | 20 |
+| Trust & Acceptance | 4 | 6 | 3 | 5 | 18 |
+| AI Reviewers | 3 | 5 | 7 | 4 | 19 |
+| Pull Request Outcomes | 3 | 3 | 4 | 7 | 17 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past ten,
+so QUIZ-405 can run. Every one of the 98 keyable claims now carries at least one
+question, `claim-usage.mjs` reports zero at the ceiling in every line, and 23
+new questions record a folklore or contested distractor. No new question keys
+`-22`, `-24` or `-33`, the rows that duplicate `ai_workflow`.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget, the length rule, the opening shape of `c`, the claim's line
+and the stem's uniqueness before the append, and caught 25 drafts, all fixed in
+the round file. The append refused nothing. QUIZ-296 fired as filed: each tier
+file's tenth question ended without a comma and was fixed after the append. The
+six answers that QUIZ-397 and the gates flagged on the original forty were
+levelled in place with no key and no stem touched: four length flags (junior
+`#1`, mid `#6` and `#10`, senior `#5`) and two negation openings (mid
+`#5`, now "About the same", and senior `#10`, now "Zero human reviews").
+Length, friction and parallelism read 0 on all 112 questions, and no file
+holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the

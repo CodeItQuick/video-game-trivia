@@ -140,6 +140,204 @@ const aiCodeReviewStaffQuestions = [
             'an AI or human provenance label had no supported effect. Automation bias rises with how hard an output is to ' +
             'verify. Guidelines that route extra scrutiny by provenance aim at the wrong variable, and complexity is the ' +
             'one that moves the error rate.'
-    }
+    },
+    {
+        setup: 'You plan to let an LLM optimize hot paths in a production Java service, validated by JMH benchmarks.',
+        question: 'How did LLM optimizations compare with human ones?',
+        a: 'Consistently better',
+        b: 'About equal',
+        c: 'Volatile, lagging',
+        e: 'Always failing',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Performance Work'],
+        explanation: 'On 65 real performance tasks in 2025, LLM solutions were volatile and lagged human developers on average, because the models struggled to find the hotspot. Merged agent performance fixes in 2026 often did not deliver. Benchmark every claimed speed-up.'
+    },
+    {
+        setup: 'You write a review checklist for generated code that should hold across model generations.',
+        question: 'What stays stable across generations, per bug taxonomies?',
+        a: 'Bug frequencies',
+        b: 'Bug locations',
+        c: 'Bug categories',
+        e: 'Bug owners',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Bug Taxonomy'],
+        explanation: 'Taxonomies across Codex-era 2022 models, nine 2023-24 models and six HumanEval models found recurring categories such as misread prompts, missed corner cases, hallucinated objects and incomplete generation. Their frequencies shift by generation. Build the checklist on categories.'
+    },
+    {
+        setup: 'Your defect tracker files every generated-code bug as a logic error.',
+        question: 'Which class does this miss?',
+        a: 'Typo errors',
+        b: 'Merge errors',
+        c: 'Invented APIs',
+        e: 'Build errors',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Hallucinated Code'],
+        explanation: 'Studies across 2023-25 models treat hallucination, inventing objects, APIs or facts that conflict with the project or library, as an error class of its own beside logic errors. A dedicated category lets you count it and check for it.'
+    },
+    {
+        setup: 'You deploy LLM-improved tests at scale. Each must build, pass reliably and add coverage before it ships.',
+        question: 'What share of generated tests cleared all three gates?',
+        a: 'Nearly all',
+        b: 'About 60 percent',
+        c: 'About a quarter',
+        e: 'None at all',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Test Gates'],
+        explanation: 'TestGen-LLM at Meta in 2024 found 75 percent of generated tests built, 57 percent passed reliably and 25 percent raised coverage, and engineers accepted 73 percent of what survived. Filters make generated tests trustworthy by discarding most of them.'
+    },
+    {
+        setup: 'Your vendor cites pass rates on a popular code benchmark with thin test suites.',
+        question: 'What did 80 times more tests do to them?',
+        a: 'Raised them',
+        b: 'Left them',
+        c: 'Cut them',
+        e: 'Randomized them',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Benchmark Adequacy'],
+        explanation: 'With 80 times more tests, pass rates of 26 models including GPT-4 fell by up to 28.9 percent in 2023 and the ranking changed. Other studies find low coverage and mutation scores in the same benchmarks. Thin suites overstate correctness.'
+    },
+    {
+        setup: 'Your pipeline asks an open model to find errors in C code it just wrote, before any test runs.',
+        question: 'How well did open models detect their own errors?',
+        a: 'Very well',
+        b: 'Better than tests',
+        c: 'Very poorly',
+        e: 'Like experts',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Self-Detection'],
+        explanation: 'General-purpose open models in 2024 performed very poorly at detecting errors in their own generated C code, yet fixed much of it once given failing tests or analyzer reports. Put the external check before the self-review.'
+    },
+    {
+        setup: 'Your team reviews LLM-generated assertions. Reviewers feel equally sure about every verdict.',
+        question: 'Where are reviewers least accurate?',
+        a: 'Correct assertions',
+        b: 'Short assertions',
+        c: 'Incorrect assertions',
+        e: 'Typed assertions',
+        mmr: 400,
+        tags: ['Human Review', 'Assertion Review'],
+        explanation: 'In a 2026 experiment with 86 programmers, accuracy was 74 percent on correct assertions and 49 percent on incorrect ones, with the same confidence. Wrong but plausible checks are exactly where review fails.'
+    },
+    {
+        setup: 'Leadership proposes AI-only review for all agent pull requests.',
+        question: 'Which feedback would disappear first?',
+        a: 'Style nits',
+        b: 'Typo fixes',
+        c: 'Knowledge transfer',
+        e: 'Lint warnings',
+        mmr: 400,
+        tags: ['Human Review', 'Human Feedback'],
+        explanation: 'Across 278,790 review conversations in 300 projects, human reviewers gave feedback on understanding, testing and knowledge transfer that AI agents did not, and exchanged 11.8 percent more rounds on AI-generated code in 2025-26. Removing humans removes that.'
+    },
+    {
+        setup: 'Your audit finds agent pull requests that duplicate existing helpers. Reviewers rated them warmly.',
+        question: 'How did reviewer sentiment compare with human pull requests?',
+        a: 'More negative',
+        b: 'More skeptical',
+        c: 'More positive',
+        e: 'More hostile',
+        mmr: 400,
+        tags: ['Human Review', 'Redundancy'],
+        explanation: 'A 2026 study of 2025 agent pull requests found more redundancy and missed reuse, yet more neutral or positive reviewer sentiment than toward human pull requests. Surface plausibility masks the debt. Add a reuse check to the review.'
+    },
+    {
+        setup: 'A vendor sells a filter that predicts whether a completion will be accepted, using only editor telemetry.',
+        question: 'What did such filters show about acceptance?',
+        a: 'Tracks correctness',
+        b: 'Tracks file size',
+        c: 'Tracks the developer',
+        e: 'Tracks language',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Acceptance Signals'],
+        explanation: 'Filters that never saw the code predicted acceptance well in 2025-26 deployments, and one nearly doubled acceptance from 18.4 to 34.2 percent. Acceptance tracks the developer\'s state and history as much as the code. It is not a quality metric.'
+    },
+    {
+        setup: 'Your tool adds a natural-language explanation to every AI suggestion to build trust.',
+        question: 'What did poor explanations do in 2026 studies?',
+        a: 'Raised accuracy',
+        b: 'Lowered confidence',
+        c: 'Raised confidence',
+        e: 'Removed errors',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Explanation Effects'],
+        explanation: 'Poor explanations raised confidence while lowering accuracy in a 2026 assertion study, and fully explained AI reviews earned the most trust without the most agreement. Reviews of automation bias agree. Explanations can make output feel checked.'
+    },
+    {
+        setup: 'You fund one tooling change to reduce both over- and under-reliance on AI code.',
+        question: 'Which change does the evidence support?',
+        a: 'Confidence scores',
+        b: 'Longer explanations',
+        c: 'Cheaper execution',
+        e: 'Provenance badges',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Validation Cost'],
+        explanation: 'Live runtime values and tests that clarify intent made AI code cheaper to validate by running it, and reduced misplaced reliance in 2023 studies with 17 and 15 programmers. Making execution cheap beat adding words.'
+    },
+    {
+        setup: 'You plan to judge your review bot by how many of its comments developers mark fixed.',
+        question: 'What limits that measure?',
+        a: 'Too precise',
+        b: 'Too slow',
+        c: 'Workflow pressure',
+        e: 'Too cheap',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Resolution Metrics'],
+        explanation: 'In 2,604 labelled bot comments at Beko in 2026, fixed or won\'t-fix labels reflected workflow pressure and priorities as much as comment quality, and LLM judges agreed with them only 0.44 to 0.62 of the time. Resolution rate is a noisy signal.'
+    },
+    {
+        setup: 'Your platform can show AI-suggested fixes to reviewers, or only to authors.',
+        question: 'What did a randomized trial at Meta find for reviewers?',
+        a: 'Faster reviews',
+        b: 'No change',
+        c: 'Slower reviews',
+        e: 'Fewer comments',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Fix Suggestions'],
+        explanation: 'In a 2025 Meta safety trial with fine-tuned Llama models, showing AI fixes to reviewers made reviews over 5 percent slower, and showing them only to authors removed the regression. Who sees the AI output decides its cost.'
+    },
+    {
+        setup: 'You replace some peer review with ChatGPT-4o reviews. Engineers describe how each kind of feedback feels.',
+        question: 'What rises with LLM feedback?',
+        a: 'Emotional strain',
+        b: 'Social friction',
+        c: 'Cognitive load',
+        e: 'Peer conflict',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Engagement'],
+        explanation: 'Interviews with 20 engineers in 2025 found LLM feedback less emotionally costly than peer feedback, but its excess detail raised cognitive load, and adoption depended on trust and context. Two studies from the same authors.'
+    },
+    {
+        setup: 'An enterprise mandates AI coding tools to double merged pull requests per engineer.',
+        question: 'What happened to review in that enterprise?',
+        a: 'Load halved',
+        b: 'Unchanged',
+        c: 'Load doubled',
+        e: 'Reverts tripled',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Review Capacity'],
+        explanation: 'Across 802 developers and 196,212 pull requests from 2024-26, throughput doubled, per-reviewer load roughly doubled and automated review overtook human review, while merge and revert rates held steady. One company, mixed model generations.'
+    },
+    {
+        setup: 'Some projects merge agent changes with little review. You estimate later maintenance cost.',
+        question: 'What went with a higher no-review rate?',
+        a: 'Lower burden',
+        b: 'No difference',
+        c: 'Higher burden',
+        e: 'Fewer agents',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Maintenance Burden'],
+        explanation: 'Across 182 repositories in 2026, each 10-point rise in the no-review rate went with about 6 percent more maintenance burden on agent code. Association only, but skipped review shows up later as corrective work.'
+    },
+    {
+        setup: 'A dashboard counts reviews on AI-generated pull requests as evidence of human oversight.',
+        question: 'Who mostly reviews those pull requests?',
+        a: 'Senior humans',
+        b: 'Two humans each',
+        c: 'AI agents',
+        e: 'Project owners',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Oversight Metrics'],
+        explanation: 'Analyses of the AIDev dataset of 2024-25 agents found most AI pull requests receiving no human review, with the reviews they get dominated by AI agents. One found 75.8 percent without a recorded human review. Review counts overstate oversight.'
+    },
 ];
 exports.default = aiCodeReviewStaffQuestions;
