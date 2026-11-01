@@ -55,6 +55,8 @@ const WEAK_ASSERTIONS = [
     { pattern: /\bexpect\(\s*typeof\b/g, name: 'expect(typeof …)' },
     { pattern: /\.length\)\s*\.toBeGreaterThan\(\s*0\s*\)/g, name: 'length > 0' },
     { pattern: /\.to\.(?:be\.)?(?:ok|exist)\b/g, name: 'chai ok/exist' },
+    { pattern: /\.not\.toBe(?:Null|Undefined)\(\)/g, name: 'not.toBeNull()/not.toBeUndefined()' },
+    { pattern: /(?<!\.length\)\s*)\.toBe(?:GreaterThan|LessThan)(?:OrEqual)?\(\s*0\s*\)/g, name: 'sign-only check against 0' },
 ];
 
 /**
@@ -259,6 +261,43 @@ function foldedComparisons(source, span) {
 }
 
 /**
+ * The first argument with each bracketed group emptied: `a.every(x => x.b)`
+ * becomes `a.every()`. A comma at depth zero ends it, so a trailing comma or a
+ * message argument is dropped.
+ */
+function withoutNested(argument) {
+    let depth = 0;
+    let out = '';
+    for (const char of argument) {
+        if ('([{'.includes(char)) { if (depth++ === 0) out += char; }
+        else if (')]}'.includes(char)) { if (--depth === 0) out += char; }
+        else if (depth === 0 && char === ',') break;
+        else if (depth === 0) out += char;
+    }
+    return out.trim();
+}
+
+const COLLAPSING_CALL = /^!?(?:[\w$.\s]|\(\)|\[\])*\.\s*(every|some|has|includes|startsWith|endsWith)\s*\(\)$|^(Array\s*\.\s*isArray)\s*\(\)$/;
+
+/**
+ * `expect(items.every(…)).toBe(true)`: the call collapses the value into a
+ * boolean before the matcher sees it, so a failure reports `false` and hides
+ * which element broke it (software_testing-100). A call over several lines
+ * counts. Returns the line and the name of each call.
+ */
+function collapsedBooleans(source, span) {
+    const found = [];
+    for (const match of source.slice(span.start, span.end).matchAll(/\bexpect\s*\(/g)) {
+        const open = span.start + match.index + match[0].length - 1;
+        const close = closingParen(source, open);
+        if (close === -1 || !BOOLEAN_MATCHER.test(source.slice(close + 1))) continue;
+        const call = withoutNested(source.slice(open + 1, close)).match(COLLAPSING_CALL);
+        if (call) found.push({ line: lineOf(source, open), name: call[1] ? `x.${call[1]}` : 'Array.isArray' });
+    }
+    return found;
+}
+
+/**
  * Whitespace reduced to what changes the meaning: a space between two words
  * stays one space, and a space next to punctuation goes. A string literal
  * keeps its punctuation and has its whitespace collapsed. Known ceiling: `a + +b`
@@ -346,6 +385,9 @@ export function checkFile(path, source, readImport = () => null) {
             for (const match of body.matchAll(pattern)) {
                 weak.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name}`);
             }
+        }
+        for (const { line, name } of collapsedBooleans(clean, span)) {
+            weak.push(`${path}:${line}: expect(${name}(…)) collapses to a boolean; compare the value with a matcher so a failure shows it`);
         }
         for (const { pattern, name, exempt } of AMBIENT) {
             if (controlled(exempt)) continue;

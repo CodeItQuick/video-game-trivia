@@ -119,6 +119,78 @@ describe('2. An assertion that checks too little', () => {
         `, passes(1));
     });
 
+    describe('a boolean collapsed by every, some, has or a similar call', () => {
+        const COLLAPSED = name => `spec.test.ts:2: expect(${name}(…)) collapses to a boolean; compare the value with a matcher so a failure shows it`;
+
+        check('warns on every with toBe(true), which hides the element that broke it', spec`
+            it('disables the buttons', () => {
+                expect(buttons.every(button => button.disabled)).toBe(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.every')] }));
+
+        check('warns on some with toBe(false)', spec`
+            it('never repeats an area', () => {
+                expect(areas.some((area, index) => area === areas[index - 1])).toBe(false);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.some')] }));
+
+        check('warns on has, includes, startsWith and endsWith', spec`
+            it('logs the sitting', () => {
+                expect(ids.has('abc')).toBe(true);
+                expect(text.includes('abc')).toBe(true);
+                expect(text.startsWith('abc')).toBe(true);
+                expect(text.endsWith('abc')).toBe(true);
+            });
+        `, passes(1, {
+            weak: ['has', 'includes', 'startsWith', 'endsWith'].map((name, index) =>
+                `spec.test.ts:${index + 2}: expect(x.${name}(…)) collapses to a boolean; compare the value with a matcher so a failure shows it`),
+        }));
+
+        check('warns on Array.isArray', spec`
+            it('returns the answers', () => {
+                expect(Array.isArray(body.answers)).toBe(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('Array.isArray')] }));
+
+        check('warns on a call that spans lines', spec`
+            it('disables the buttons', () => {
+                expect(
+                    buttons.every(button => button.disabled),
+                ).toBe(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.every')] }));
+
+        check('warns on a call after a chain', spec`
+            it('logs the sitting', () => {
+                expect(logged.map(entry => entry.text).some(text => text.startsWith('[sitting]'))).toBe(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.some')] }));
+
+        check('passes when the matcher names the value, so a failure shows it', spec`
+            it('disables the buttons', () => {
+                expect(buttons.filter(button => !button.disabled)).toEqual([]);
+            });
+        `, passes(1));
+
+        check('passes on toContain', spec`
+            it('logs the sitting', () => {
+                expect(text).toContain('abc');
+            });
+        `, passes(1));
+
+        check('passes when the call is inside a callback and the subject is a list', spec`
+            it('finds no short names', () => {
+                expect(names.filter(name => name.includes('a'))).toEqual([]);
+            });
+        `, passes(1));
+
+        check('passes when the matcher is not a boolean one', spec`
+            it('counts the matches', () => {
+                expect(answers.filter(answer => answer.has(1)).length).toBe(2);
+            });
+        `, passes(1));
+    });
+
     describe('a weak assertion', () => {
         check('warns on toBeDefined, which passes for any value', spec`
             it('stores a session', () => {
@@ -155,6 +227,55 @@ describe('2. An assertion that checks too little', () => {
                 expect(store.get('abc')).to.be.ok;
             });
         `, passes(1, { weak: ['spec.test.ts:2: chai ok/exist'] }));
+
+        check('warns on not.toBeNull, which passes for any value but null', spec`
+            it('stores a session', () => {
+                expect(store.get('abc')).not.toBeNull();
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: not.toBeNull()/not.toBeUndefined()'] }));
+
+        check('warns on not.toBeUndefined', spec`
+            it('stores a session', () => {
+                expect(store.get('abc')).not.toBeUndefined();
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: not.toBeNull()/not.toBeUndefined()'] }));
+
+        check('warns on toBeLessThan(0), where the test knows the exact value', spec`
+            it('loses rating on a wrong answer', () => {
+                expect(statistics.getNetMmr()).toBeLessThan(0);
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: sign-only check against 0'] }));
+
+        check('warns on toBeGreaterThan(0) on a value that is not a length', spec`
+            it('earns rating', () => {
+                expect(body.currentPlayerMMR).toBeGreaterThan(0);
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: sign-only check against 0'] }));
+
+        check('warns on the OrEqual forms against 0', spec`
+            it('keeps the progress in range', () => {
+                expect(progress).toBeGreaterThanOrEqual(0);
+                expect(progress).toBeLessThanOrEqual(0);
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: sign-only check against 0', 'spec.test.ts:3: sign-only check against 0'] }));
+
+        check('reports a length check once, as length > 0', spec`
+            it('lists the sessions', () => {
+                expect(store.list().length).toBeGreaterThan(0);
+            });
+        `, passes(1, { weak: ['spec.test.ts:2: length > 0'] }));
+
+        check('passes on a bound other than 0', spec`
+            it('earns the starting rating', () => {
+                expect(body.currentPlayerMMR).toBeGreaterThan(STARTING_MMR);
+            });
+        `, passes(1));
+
+        check('passes on exists(), where presence is the whole contract', spec`
+            it('renders the modal', () => {
+                expect(wrapper.find('#statistics-modal').exists()).toBe(true);
+            });
+        `, passes(1));
 
         check('passes when the test checks the exact value it knows', spec`
             it('stores a session', () => {
