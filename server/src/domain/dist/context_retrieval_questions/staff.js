@@ -729,5 +729,203 @@ const contextRetrievalStaffQuestions = [
         tags: ['Code & Repository Context', 'Example Quality'],
         explanation: 'A 2026 study across five private-library benchmarks found the best examples showed moderate complexity, semantic correctness and step-by-step execution patterns, and enhancing examples gave up to 22 percent accuracy gains.'
     },
+    {
+        setup: 'You want a meta-analysis to settle how much retrieval augmentation helps.',
+        question: 'Why did a 2025 systematic review not run one?',
+        a: 'Too few studies existed',
+        b: 'All studies agreed exactly',
+        c: 'The results were too heterogeneous',
+        e: 'Funding rules prevented it',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Meta-Analysis'],
+        explanation: 'A 2025 PRISMA review of 128 studies synthesized descriptively because designs and metrics were too heterogeneous for a meta-analysis, and evaluation remained overlap-heavy.'
+    },
+    {
+        setup: 'You choose one automatic metric to audit citation quality across your whole product.',
+        question: 'What did 2024 comparisons find about single metrics?',
+        a: 'One metric was best everywhere',
+        b: 'All metrics matched human judgment',
+        c: 'No single metric was consistently best',
+        e: 'Metrics only fail on short answers',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Single Metrics'],
+        explanation: '2024 comparisons of faithfulness metrics against human judgments, using correlation, classification and retrieval evaluation, found no single metric consistently best across evaluations.'
+    },
+    {
+        setup: 'A 2023 study ran OpenAI embeddings with HNSW in Lucene on MS MARCO.',
+        question: 'What practice did it argue against?',
+        a: 'Using existing search infrastructure',
+        b: 'Using HNSW indexes at all',
+        c: 'A dedicated vector store by default',
+        e: 'Using OpenAI embeddings for search',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Vector Stores'],
+        explanation: 'A 2023 study argued from a cost-benefit view that there is no compelling reason to add a dedicated vector store to a modern AI stack, because Lucene HNSW indexes served OpenAI embeddings adequately.'
+    },
+    {
+        setup: 'Your architecture review asks where vector index choice actually matters.',
+        question: 'Where did 2026 studies place its effect?',
+        a: 'On answer correctness above all',
+        b: 'On faithfulness of citations',
+        c: 'On latency and cost, not quality',
+        e: 'On the choice of embedding model',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Index Effects'],
+        explanation: '2026 studies found index selection had a negligible impact on quality metrics and that HNSW matched exact search, while index choice still mattered for latency, storage and cost.'
+    },
+    {
+        setup: 'Your system uses one retriever and one generator for factoid and multi-hop questions.',
+        question: 'Which spend gave larger gains in a 2026 study?',
+        a: 'More generation effort per answer',
+        b: 'Neither, since gains were identical',
+        c: 'A stronger retriever, generally',
+        e: 'Longer prompts with no retrieval',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Spending Choices'],
+        explanation: 'A 2026 study across three LLM families and four QA benchmarks found stronger retrieval generally yielded larger gains than increased generation effort, though both showed diminishing and non-monotonic returns.'
+    },
+    {
+        setup: 'You benchmark Stella and Snowflake embeddings across several chunk sizes.',
+        question: 'What did a 2025 study find about their chunk preferences?',
+        a: 'Both preferred the same size',
+        b: 'Neither was affected by chunk size',
+        c: 'Stella liked larger chunks, Snowflake smaller',
+        e: 'Both preferred chunks of one sentence',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Model Preferences'],
+        explanation: 'A 2025 multi-dataset study found Stella benefited from larger chunks while Snowflake did better with smaller ones, so embedding models differ in which chunk size suits them.'
+    },
+    {
+        setup: 'Your index uses propositions, and your users start asking multi-hop questions.',
+        question: 'What does a 2025 granularity study predict?',
+        a: 'Propositions will keep their full lead',
+        b: 'Accuracy will collapse to zero',
+        c: 'The proposition advantage will fade',
+        e: 'Recall will drop below passages',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Multi-Hop Shift'],
+        explanation: 'A 2025 study found proposition-level indexing helped single-hop questions, but on HotpotQA multi-hop questions passage-level retrieval was comparable or slightly better, since broader units help reasoning across evidence.'
+    },
+    {
+        setup: 'You weigh per-chunk LLM enrichment against contextual retrieval for a documentation corpus.',
+        question: 'How did their input token costs compare in one study?',
+        a: 'Enrichment cost far more tokens',
+        b: 'They cost exactly the same',
+        c: 'Contextual retrieval cost several times more',
+        e: 'Neither used any input tokens',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Token Costs'],
+        explanation: 'A 2026 study found per-chunk enrichment used about 1,000 input tokens per chunk, against 5,520 to 9,825 for contextual retrieval, and neither beat a free section-path prefix in the planned comparisons.'
+    },
+    {
+        setup: 'Your retriever\'s nDCG improved, but answers got worse after you added more passages.',
+        question: 'How did a 2026 study explain such results?',
+        a: 'Higher nDCG always means better answers',
+        b: 'The generator was misconfigured',
+        c: 'Redundancy and conflicts destabilize generation',
+        e: 'More passages always help answers',
+        mmr: 400,
+        tags: ['Context Selection', 'Worse With More'],
+        explanation: 'A 2026 study found retrieval relevance metrics correlate weakly with end-to-end QA quality and can turn negative under multi-passage injection, where redundancy and mild conflicts destabilize generation.'
+    },
+    {
+        setup: 'Chinese text needs fewer extra tokens than many languages, yet compression still hurts it.',
+        question: 'What did a 2026 audit find tracks the damage?',
+        a: 'The language\'s token premium',
+        b: 'The compressor\'s architecture',
+        c: 'The compressor\'s supervision data',
+        e: 'The target model\'s vendor',
+        mmr: 400,
+        tags: ['Context Selection', 'Supervision Data'],
+        explanation: 'A 2026 audit found the cross-lingual gap tracked the compressors\' supervision data, not architecture: English-trained compressors showed it, deterministic methods did not, and a multilingually trained one showed none.'
+    },
+    {
+        setup: 'Your evaluation uses a fictional QA set so the model cannot answer from memory.',
+        question: 'Why did a 2026 redundancy study use such a set?',
+        a: 'Fictional questions are easier to grade',
+        b: 'Real datasets are too small',
+        c: 'To rule out prior knowledge',
+        e: 'To test translation quality',
+        mmr: 400,
+        tags: ['Context Selection', 'Fictional QA'],
+        explanation: 'A 2026 study controlled for parametric knowledge with a fictional QA set, and found duplicates and paraphrases did not improve correctness while genre diversity did, by 17 to 47 percent.'
+    },
+    {
+        setup: 'Your team cites the 2023 lost-in-the-middle paper to justify a prompt layout for a 2026 model.',
+        question: 'What does the claim\'s boundary require you to check?',
+        a: 'Nothing, since the effect is universal',
+        b: 'Only the model\'s vendor name',
+        c: 'The model generation and fill level',
+        e: 'Only the number of documents',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Generation Check'],
+        explanation: 'Lost in the middle was first measured on 2023 models and replicated on GPT-4 and Claude 3 Opus in 2024, but a 2025 study found it strongest below half the window. Check the generation and the fill level before relying on it.'
+    },
+    {
+        setup: 'Content teams try to get their pages cited first by AI answer engines.',
+        question: 'Which levers proved most reproducible in 2026 studies?',
+        a: 'Bold text and bullet formatting',
+        b: 'Page length and word count',
+        c: 'Topical relevance and list position',
+        e: 'Brand names in the title',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Cited First'],
+        explanation: 'A 2026 study of 252,000 trials over six LLMs found topical relevance and list position the biggest drivers of being cited first, and formatting-only edits had little impact.'
+    },
+    {
+        setup: 'A testbed compares memory frameworks, a retrieval baseline and full-context forwarding.',
+        question: 'How did the retrieval baseline do on cost?',
+        a: 'Most expensive of all backends',
+        b: 'Same cost as full context',
+        c: 'Far cheaper at similar accuracy',
+        e: 'Cheaper only on edge networks',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Memory Backends'],
+        explanation: 'A 2026 testbed found a retrieval baseline matched the top accuracy cluster at 8.4 times lower total cost of ownership than a memory framework, and a 2026 cost model found long-context costs grow per call.'
+    },
+    {
+        setup: 'A 2026 method builds partial dependency graphs on demand instead of one global graph.',
+        question: 'What did it report against static-graph baselines?',
+        a: 'Slower and less accurate',
+        b: 'Identical speed and accuracy',
+        c: 'Better Pass@1 and much faster',
+        e: 'Faster but with lower Pass@1',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Partial Graphs'],
+        explanation: 'A 2026 study combined dependency-following retrieval with similarity retrieval and reported relative Pass@1 gains of 25.63 and 59.73 percent over RAG-based methods, while being 7.4 times faster than static-graph baselines.'
+    },
+    {
+        setup: 'A vendor adds elaborate scaffolding so its coding agent retrieves better context.',
+        question: 'What did a 2026 context benchmark find about scaffolding?',
+        a: 'It doubled context recall',
+        b: 'It removed all wasted exploration',
+        c: 'It gave only marginal retrieval gains',
+        e: 'It made agents favor precision',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Scaffolding'],
+        explanation: 'A 2026 benchmark of four frontier LLMs and five coding agents found sophisticated scaffolding yielded only marginal gains in context retrieval, and LLMs consistently favored recall over precision.'
+    },
+    {
+        setup: 'Your bug-fixing agent extracts precise repository context instead of whole surrounding files.',
+        question: 'How much did that raise repair in a 2024 study?',
+        a: 'It did not raise it at all',
+        b: 'By about 5 percent',
+        c: 'By up to 160 percent',
+        e: 'By exactly 1,000 percent',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Precise Repair Context'],
+        explanation: 'A 2024 study of 124 repository-level bugs found a simple repository-level context extraction method raised repair rates by up to 160 percent across three mainstream LLMs, from a GPT-3.5 baseline of 22.58 percent.'
+    },
+    {
+        setup: 'Your static analysis works well for Java but struggles with Python\'s dynamic features.',
+        question: 'What did a 2024 study find about integrating it?',
+        a: 'It works the same in every language',
+        b: 'It only helps Python',
+        c: 'The best strategy differed by language',
+        e: 'It hurt Java completion',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Dynamic Languages'],
+        explanation: 'A 2024 study found prompting-phase dependency integration best overall, but the best combination differed: decoding-phase for Java and post-processing for Python, because of limits in statically analyzing dynamic languages.'
+    },
 ];
 exports.default = contextRetrievalStaffQuestions;

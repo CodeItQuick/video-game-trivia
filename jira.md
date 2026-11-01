@@ -17052,8 +17052,21 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-369 · Grow the Context & Retrieval bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-368
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. Lines: Grounding 55, Search &
+Ranking 55, Chunking 54, Selection 54, Long Context 55, Code 55. Every keyable
+claim now carries two or more questions, and the most on any one is four
+(`-15`, `-40`). The append refused nothing. The pre-append check caught one
+stem at eleven words and two keys at plus 36 percent, fixed before the apply by
+lengthening the wrong answers, so `answer-length-stats.mjs` reads 0 of 82 per
+file. Friction 0 of 72 on the new questions. Entry diff **72 added, 0 changed,
+0 removed**. Domain 445 and server 319 passing. One full domain run failed
+`game.test.ts` "should handle Staff Developer (extreme) difficulty questions",
+which draws from the default developer bank, and three reruns passed, so it is
+flaky and not this bank.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-365 apply, less the

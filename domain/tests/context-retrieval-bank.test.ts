@@ -63,8 +63,8 @@ describe('the floor under each context & retrieval category', () => {
     // bought cannot be quietly spent later. QUIZ-359 filed it at 2, which was
     // the whole of Chunking & Document Preparation after the retag, and
     // QUIZ-365 raised it to 14 with round 1, QUIZ-367 to 27 with round 2,
-    // and QUIZ-368 to 41 with round 3.
-    const QUESTIONS_PER_CATEGORY = 41;
+    // QUIZ-368 to 41 with round 3, and QUIZ-369 to 54 with round 4.
+    const QUESTIONS_PER_CATEGORY = 54;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -729,5 +729,203 @@ const contextRetrievalMidQuestions = [
         tags: ['Code & Repository Context', 'Project APIs'],
         explanation: 'A 2025 study inferred internal API information without relying on imports and beat similar-code retrieval by 22.72 percent relative in exact match. Integrating it into other methods boosted code match by 47.80 percent on average.'
     },
+    {
+        setup: 'A 2026 study measures hallucination across eight legal retrieval systems.',
+        question: 'How widely did their hallucination rates range?',
+        a: 'All of them were at zero',
+        b: 'All of them above 90 percent',
+        c: 'From under 10 percent to nearly half',
+        e: 'All within one point of each other',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Legal Systems'],
+        explanation: 'Eight 2026 legal systems ranged from under 10 percent to nearly half in hallucination, after a 2024 evaluation found 17 to 33 percent in commercial tools. A corpus of about 18,000 retrieval-augmented responses still held unsupported claims.'
+    },
+    {
+        setup: 'Your retrieved set cannot answer the user\'s question at all.',
+        question: 'What do models usually do without extra safeguards?',
+        a: 'Decline politely and explain why',
+        b: 'Return the search results verbatim',
+        c: 'Produce an answer anyway',
+        e: 'Ask for a different data source',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Unanswerable Sets'],
+        explanation: 'Three studies on GPT-3.5-era and 2024 models found retrieval-augmented models often fail to notice an unanswerable or self-contradicting retrieved set and hallucinate an answer, and found imperfect retrieval common.'
+    },
+    {
+        setup: 'A team ships a retrieval system with a large offline test suite and declares it validated.',
+        question: 'What did a case-study report say about validation?',
+        a: 'Offline tests are sufficient before launch',
+        b: 'Validation is unnecessary for retrieval',
+        c: 'It is only feasible in operation',
+        e: 'It depends only on the model vendor',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Offline Validation'],
+        explanation: 'A 2024 experience report from three case studies concluded that validation of a retrieval system is feasible only during operation, and that its robustness evolves rather than being designed in up front.'
+    },
+    {
+        setup: 'Your queries ask for documents matching combinations of attributes, such as A and not B.',
+        question: 'Which representation handled such needs better?',
+        a: 'Single-vector embeddings of any size',
+        b: 'Keyword search with no ranking',
+        c: 'Multi-vector embedding models',
+        e: 'Character-level fingerprints',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Combined Conditions'],
+        explanation: '2025 and 2026 studies found single-vector models failed datasets built to need certain document combinations, with fine-tuning closing little of the gap, while multi-vector models consistently outperformed them.'
+    },
+    {
+        setup: 'Two vector search methods tie on recall at a fixed latency in a public benchmark.',
+        question: 'Why can they still differ in your application?',
+        a: 'Recall measures application quality exactly',
+        b: 'Latency is the only thing that differs',
+        c: 'Application metrics can rank them differently',
+        e: 'They cannot differ if recall ties',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Recall Ties'],
+        explanation: 'A 2025 benchmark of 13 methods found rankings by application-level metrics deviated substantially from recall-latency rankings, because distance metrics poorly reflect task relevance and data distributions differ.'
+    },
+    {
+        setup: 'A 2025 dataset, LIMIT, asks simple questions built to stress single-vector embeddings.',
+        question: 'How did state-of-the-art embedding models do on it?',
+        a: 'They solved it easily',
+        b: 'They failed only on long queries',
+        c: 'They failed despite the simple task',
+        e: 'They matched multi-vector models',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Stress Tests'],
+        explanation: 'A 2025 study showed the number of top-k document sets a query can return is limited by embedding dimension, and state-of-the-art models failed the simple LIMIT dataset built to reach that limit.'
+    },
+    {
+        setup: 'You test whether chunk headings help retrieval, against shuffled headings that look real.',
+        question: 'Why include the shuffled-heading condition?',
+        a: 'To make the corpus larger',
+        b: 'To speed up the experiment',
+        c: 'To separate content from added tokens',
+        e: 'To test a new embedding model',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Placebo Headings'],
+        explanation: 'A 2026 preregistered ablation added a semantically null placebo, real-looking but shuffled heading paths, because any text prepended to a chunk perturbs its embedding. Real headings beat the placebo, so content, not tokens, helped.'
+    },
+    {
+        setup: 'Two chunks from different annual reports read almost the same, apart from the company name.',
+        question: 'What helped retrieval separate such chunks in a 2026 study?',
+        a: 'Removing every company name entirely',
+        b: 'Using smaller embedding dimensions',
+        c: 'Prefixing chunks with their metadata',
+        e: 'Sorting the chunks by length',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Similar Filings'],
+        explanation: 'A 2026 study on regulatory filings found metadata prefixes and unified embeddings consistently beat plain text by increasing intra-document cohesion and widening the separation between relevant and irrelevant chunks.'
+    },
+    {
+        setup: 'A blog post recommends a large chunk overlap as a safe default.',
+        question: 'What did a 2026 industrial evaluation measure for overlap?',
+        a: 'Large gains in exact match',
+        b: 'Fewer hallucinations in every answer',
+        c: 'No measurable benefit, higher indexing cost',
+        e: 'Lower latency for every query',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Overlap Advice'],
+        explanation: 'A 2026 end-to-end study with SPLADE and Mistral-8B found overlap provided no measurable benefit and increased indexing cost, and sentence chunking was the most cost-effective method.'
+    },
+    {
+        setup: 'Your multi-turn chatbot re-sends the same retrieved chunks on every turn.',
+        question: 'Where did byte-exact deduplication save the most?',
+        a: 'Clean academic corpora',
+        b: 'Single-turn question answering',
+        c: 'Multi-turn conversational context',
+        e: 'Code repositories only',
+        mmr: 200,
+        tags: ['Context Selection', 'Conversation Duplicates'],
+        explanation: 'A 2026 study found byte-exact deduplication cut 0.16 percent on clean academic retrieval, 24.03 percent on enterprise patterns and 80.34 percent on multi-turn conversational context, with no measurable quality regression.'
+    },
+    {
+        setup: 'You compare older and 2025-era frontier models as noisy documents fill the retrieved set.',
+        question: 'How did the frontier models hold up?',
+        a: 'They collapsed at any noise',
+        b: 'They improved with more noise',
+        c: 'They lost accuracy, but little',
+        e: 'They ignored the noise completely',
+        mmr: 200,
+        tags: ['Context Selection', 'Frontier Robustness'],
+        explanation: 'Every model tested lost accuracy as the share of noisy retrieved documents rose, but 2025-era frontier models lost little: Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark.'
+    },
+    {
+        setup: 'Your prompt template puts the user\'s key document in the middle of twenty others.',
+        question: 'What simple change does lost-in-the-middle research suggest?',
+        a: 'Shrink it to a single sentence',
+        b: 'Repeat it in every position',
+        c: 'Move it near the start or end',
+        e: 'Put it in the exact middle',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Template Layout'],
+        explanation: 'Models use information at the start or end of a long input more reliably than in the middle, first on 2023 models and again on GPT-4 and Claude 3 Opus in 2024. Placement near either end is a cheap fix.'
+    },
+    {
+        setup: 'Your prompts use only a quarter of a long context window.',
+        question: 'Where is the lost-in-the-middle effect strongest?',
+        a: 'Only near the full window',
+        b: 'It vanishes below half the window',
+        c: 'When the input fills up to half',
+        e: 'Only in prompts under 1,000 tokens',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Quarter Full'],
+        explanation: 'A 2025 study found the lost-in-the-middle effect strongest when the input fills up to half the window, and most 2024 models handled a single middle fact well but were biased by the spacing between several facts.'
+    },
+    {
+        setup: 'You consider self-consistency, sampling several answers and voting, for long contract review.',
+        question: 'How does the effect change as contracts get longer?',
+        a: 'Voting helps more as length grows',
+        b: 'Length makes no difference to voting',
+        c: 'The harm from voting grows',
+        e: 'Voting removes the position bias',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Longer Contracts'],
+        explanation: 'A 2024 study found self-consistency degraded long-context performance, and the degradation grew with context length and with smaller models, independent of prompt format.'
+    },
+    {
+        setup: 'A long-context model and a retrieval pipeline both answer your Wikipedia-based questions.',
+        question: 'Where did the long-context advantage appear largest?',
+        a: 'On dialogue-based queries',
+        b: 'On every query type equally',
+        c: 'On Wikipedia-based questions',
+        e: 'On questions needing no context',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Question Types'],
+        explanation: '2024 comparisons found long context generally outperformed retrieval on question answering, especially on Wikipedia-based questions, while retrieval did better on dialogue-based queries and cost far less.'
+    },
+    {
+        setup: 'A benchmark measures exact match on repository completion with and without retrieved cross-file code.',
+        question: 'How large was the relative gain in one 2023 study?',
+        a: 'About 1 percent, within noise',
+        b: 'None, since retrieval hurt every case',
+        c: 'About 34 percent in exact match',
+        e: 'Over 300 percent in exact match',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Exact Match Gains'],
+        explanation: '2022 and 2023 code models including CodeGen and StarCoder gained substantially from retrieved cross-file context: over 10 percent on one benchmark and 33.94 percent relative exact match on another.'
+    },
+    {
+        setup: 'Your team plans to replace retrieval with a frontier model that reads the whole repository.',
+        question: 'What did repository benchmarks find about full context?',
+        a: 'It solves repository tasks reliably',
+        b: 'More of it always helps the model',
+        c: 'Models still struggled with it',
+        e: 'It removed all memorization effects',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Full Repository'],
+        explanation: '2025 and 2026 benchmarks found frontier and long-context models still struggled at repository level with full context: GPT-5 passed 37.57 percent of masked-file reconstructions, and longer contexts did not consistently help.'
+    },
+    {
+        setup: 'Your retrieval system supplies the documentation for a newly added API in a popular library.',
+        question: 'Without comprehensive docs, how much generated code ran?',
+        a: 'Nearly all of it',
+        b: 'None of it at all',
+        c: 'Under half of it',
+        e: 'Exactly three quarters',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'New APIs'],
+        explanation: 'A 2026 study of 270 API updates across 11 models found only 42.55 percent of generated code executable without comprehensive documentation, rising to 66.36 percent with structured documentation.'
+    },
 ];
 exports.default = contextRetrievalMidQuestions;

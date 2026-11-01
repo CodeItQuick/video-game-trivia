@@ -729,6 +729,204 @@ const contextRetrievalJuniorQuestions = [
         tags: ['Code & Repository Context', 'Documentation Content'],
         explanation: 'A 2026 study on four less-common Python libraries found example code contributed most to code generation, more than descriptive text and parameter lists, and a second 2026 study found example quality decided the gain.'
     },
+    {
+        setup: 'A teammate says retrieval is only worth it for models with small context windows.',
+        question: 'What did 2023 and 2024 studies on 70B models find?',
+        a: 'Retrieval stopped helping past 4K tokens',
+        b: 'Retrieval only helped at 128K tokens',
+        c: 'Retrieval helped at every window size tested',
+        e: 'Retrieval hurt at every window size',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Window Size Claims'],
+        explanation: 'Studies on Llama2-70B at 4K and 32K in 2023, and on Llama3-70B-based models at 32K and 128K in 2024, found retrieval improved results regardless of window size.'
+    },
+    {
+        setup: 'A study of ten LLMs answers pre-operative questions from 35 local and 23 international guidelines.',
+        question: 'Which setup came out most accurate?',
+        a: 'Human clinicians answering from memory',
+        b: 'Every model without retrieval',
+        c: 'GPT-4 with retrieval over the guidelines',
+        e: 'Llama2 with no guidelines at all',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Guideline Answers'],
+        explanation: 'The 2025 study generated 3,234 responses across ten LLMs and found GPT-4 with retrieval over international guidelines most accurate, 96.4 percent against 86.6 percent for human answers, in a narrow curated task.'
+    },
+    {
+        setup: 'You can buy a much larger model or add retrieval to a smaller one.',
+        question: 'What did 2022 and 2024 studies find retrieval allows?',
+        a: 'Nothing, since size always beats retrieval',
+        b: 'Only faster answers, not better ones',
+        c: 'A smaller model to match a larger one',
+        e: 'A larger model to skip its training',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Model Size Trade'],
+        explanation: 'In 2022 a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and in 2024 medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level.'
+    },
+    {
+        setup: 'Your search must work across English, Swahili and Thai documents with no labelled data.',
+        question: 'Which design tends to work best here?',
+        a: 'Dense retrieval alone',
+        b: 'Keyword retrieval alone',
+        c: 'Keyword and dense combined',
+        e: 'Exact string matching only',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Many Languages'],
+        explanation: 'Studies from 2021 to 2023 found combining keyword and dense retrieval outperformed either alone, most clearly out of domain and outside English.'
+    },
+    {
+        setup: 'You have a fast keyword search and a slower neural model that scores relevance.',
+        question: 'What is a budget-friendly way to combine them?',
+        a: 'Run the neural model on the whole corpus',
+        b: 'Use keyword search only for short queries',
+        c: 'Rerank the top keyword results neurally',
+        e: 'Average both scores over every document',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Fast and Slow'],
+        explanation: 'BEIR in 2021, 2023 embedding API studies and a 2024 Dutch replication found reranking the top BM25 results with a neural model effective and budget-friendly. Reranking costs more compute per query than first-stage retrieval.'
+    },
+    {
+        setup: 'Your team spent a month comparing three vector index structures.',
+        question: 'How much did index choice change answer quality?',
+        a: 'It decided most of the quality',
+        b: 'It doubled the accuracy',
+        c: 'It had a negligible effect',
+        e: 'It mattered only for retrieval in French',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Index Choice'],
+        explanation: 'A 2026 study with ANOVA across indexes, retrievers, rerankers and metrics found index structure had a negligible effect on quality, while retriever and similarity metric dominated. Index choice still matters for latency and cost.'
+    },
+    {
+        setup: 'Your splitter cuts at fixed character counts, ignoring paragraphs and headings.',
+        question: 'What do chunking studies suggest instead?',
+        a: 'Even smaller character windows',
+        b: 'Random split points',
+        c: 'Splitting that keeps document structure',
+        e: 'No splitting of any document',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Fixed Characters'],
+        explanation: 'Two 2026 studies found recursive or paragraph-group splitting that preserves structure beat naive fixed-length character splitting, in one case nearly doubling nDCG@5.'
+    },
+    {
+        setup: 'Semantic chunking is advertised as the modern default for every retrieval system.',
+        question: 'Is it worth the extra cost over fixed token windows?',
+        a: 'Yes, it wins in every study',
+        b: 'Yes, and it is also cheaper',
+        c: 'Not consistently, per several studies',
+        e: 'It is impossible to compare them',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Modern Defaults'],
+        explanation: 'Studies from 2024 to 2026 found the computational costs of semantic chunking not justified by consistent gains over fixed token windows of 512 to 1024 tokens.'
+    },
+    {
+        setup: 'Your PDFs are scanned images, and the text comes from an OCR step.',
+        question: 'How do OCR errors affect the final answers?',
+        a: 'They are fixed by the language model',
+        b: 'They only affect the citations',
+        c: 'They carry through and lower answer quality',
+        e: 'They improve retrieval by adding variety',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Scanned Documents'],
+        explanation: 'OHRBench found OCR semantic and formatting noise degraded retrieval-augmented answers in proportion to its degree, and no current OCR solution built a clean enough knowledge base.'
+    },
+    {
+        setup: 'Your retriever returns passages that mention the same product but not the answer.',
+        question: 'Why are these passages especially harmful?',
+        a: 'They are too short to read',
+        b: 'They contain no words from the question',
+        c: 'They look relevant and mislead the model',
+        e: 'They slow the retriever down',
+        mmr: 100,
+        tags: ['Context Selection', 'Misleading Passages'],
+        explanation: '2024 studies found passages that score high on similarity but lack the answer hurt accuracy more than unrelated passages, and semantically related distractors misled every model tested.'
+    },
+    {
+        setup: 'Your retrieved context is 20,000 tokens, and most of it is filler around a few key facts.',
+        question: 'Can trimming it to the key parts help answers?',
+        a: 'No, trimming always loses accuracy',
+        b: 'No, the model needs the filler',
+        c: 'Yes, it can raise accuracy too',
+        e: 'Only if the model is very large',
+        mmr: 100,
+        tags: ['Context Selection', 'Filler Text'],
+        explanation: 'LongLLMLingua on GPT-3.5-Turbo in 2023 improved accuracy by up to 21.4 percent with about four times fewer tokens, and in 2024 order-preserving retrieval beat full long context with far fewer tokens.'
+    },
+    {
+        setup: 'Your retrieval returns many near-copies of one paragraph from a mirrored website.',
+        question: 'When does adding a diversity step help most?',
+        a: 'When each question needs one fact',
+        b: 'When the candidate pool is clean',
+        c: 'When duplicates crowd out other evidence',
+        e: 'When the model is very large',
+        mmr: 100,
+        tags: ['Context Selection', 'Near Copies'],
+        explanation: 'A 2026 study found diversification helped multi-evidence questions when redundancy made nearest-neighbor retrieval select repeated passages, and harmed relevance and answers on clean pools.'
+    },
+    {
+        setup: 'Your manager asks whether long context or retrieval is the right default for every project.',
+        question: 'What does the research say about a single default?',
+        a: 'Long context, for every project',
+        b: 'Retrieval, for every project',
+        c: 'Neither wins in general',
+        e: 'They are identical in practice',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Default Choice'],
+        explanation: 'Comparisons from 2023 to 2025 found no general winner: model size, long-context ability, context length, task type and the retrieved chunks decided the better choice.'
+    },
+    {
+        setup: 'Your long-context assistant misses facts placed in the middle of its input.',
+        question: 'What inference-time fix improved accuracy in 2024 studies?',
+        a: 'Removing the system prompt',
+        b: 'Using a smaller context window',
+        c: 'Calibrating or reordering across runs',
+        e: 'Raising the temperature to one',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Middle Facts'],
+        explanation: '2024 studies on open models and on GPT-4 and Claude 3 Opus era models found calibrating attention, or permuting documents across runs and voting, improved long-context accuracy by up to 15 and 24 points, at extra compute.'
+    },
+    {
+        setup: 'You can spend more compute per question on retrieval and generation steps.',
+        question: 'How did quality scale when the compute was well spent?',
+        a: 'It fell after the first step',
+        b: 'It stayed flat at every budget',
+        c: 'It rose almost linearly',
+        e: 'It rose only for small models',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Compute Scaling'],
+        explanation: 'A 2024 study found that when inference compute was optimally allocated across retrieved documents and generation steps, retrieval performance grew nearly linearly, up to 58.9 percent over standard retrieval.'
+    },
+    {
+        setup: 'Your code retrieval splits files into one chunk per function.',
+        question: 'How did function chunks do in a controlled study?',
+        a: 'Best of every chunking method',
+        b: 'Identical to every other method',
+        c: 'Several points behind other chunking',
+        e: 'Better only for Java code',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Function Chunks'],
+        explanation: 'A 2026 controlled study of 864 settings found function-level chunking underperformed other chunking by 3.57 to 5.64 points, a result it called contrary to intuition. The amount of cross-file context mattered more.'
+    },
+    {
+        setup: 'You feed your code model the files that the current file imports, found by static analysis.',
+        question: 'How did this compare with retrieval for its cost?',
+        a: 'Far more expensive than retrieval',
+        b: 'Useless for repository-level completion',
+        c: 'More cost-effective than retrieval',
+        e: 'Identical to retrieval in every way',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Imported Files'],
+        explanation: 'A 2024 study on several code LLMs over CrossCodeEval found file-level dependencies from static analysis in the prompt improved completion and were more cost-effective than retrieval augmentation. The two were complementary.'
+    },
+    {
+        setup: 'You expect accurate documentation alone to make a model use a private library correctly.',
+        question: 'What did 2026 studies find even with oracle documentation?',
+        a: 'Errors disappeared entirely',
+        b: 'Errors rose sharply',
+        c: 'Recurring API misuse remained',
+        e: 'Only syntax errors remained',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Oracle Documentation'],
+        explanation: 'Two 2026 studies found that even with oracle documentation retrieval, LLMs made recurring errors: API misuse or hallucination, flawed API composition and wrong solution strategies.'
+    },
 ];
 
 export default contextRetrievalJuniorQuestions;

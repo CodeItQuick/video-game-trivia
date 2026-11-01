@@ -728,6 +728,204 @@ const contextRetrievalSeniorQuestions = [
         tags: ['Code & Repository Context', 'Noisy Sources'],
         explanation: 'A 2025 ICSE study found in-file code and API information helped while similar code often added noise, degrading results by up to 15 percent. Its method retrieves APIs by semantic description instead.'
     },
+    {
+        setup: 'A healthcare review compares retrieval, verification and human review for cutting hallucinations.',
+        question: 'What trade-off did it report for human review?',
+        a: 'Smaller reductions at lower cost',
+        b: 'No reduction at any cost',
+        c: 'Larger reductions at a scalability cost',
+        e: 'Reductions only for imaging tasks',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Human Review'],
+        explanation: 'A 2026 systematic review of 44 healthcare studies found retrieval cut hallucinations by 30 to 50 percent and retrieval with verification beat either alone, while human review reached larger reductions at a scalability cost.'
+    },
+    {
+        setup: 'You compare GPT-4 answering cancer questions with a curated source, with web search, and with no retrieval.',
+        question: 'Which order of hallucination rates did a study find?',
+        a: 'Web search lowest, curated highest',
+        b: 'All three about equal',
+        c: 'Curated lowest, then web, then none',
+        e: 'No retrieval lowest of the three',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Three Setups'],
+        explanation: 'A 2024 study with 62 cancer questions found GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search and about 40 percent with no retrieval.'
+    },
+    {
+        setup: 'You audit an answer engine that cites more sources per answer than its rivals.',
+        question: 'What happened to conflict risk as citations grew?',
+        a: 'It fell steadily to zero',
+        b: 'It did not change at all',
+        c: 'It increased with more sources',
+        e: 'It applied only to video sources',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'More Citations'],
+        explanation: 'A 2026 audit of Google AI summaries found 31.08 percent with citation inconsistencies, and conflict risk rose as more sources were cited and as citations appeared in more prominent positions.'
+    },
+    {
+        setup: 'Your legal retrieval assistant gives wrong answers, and you must decide what to fix first.',
+        question: 'Where did a legal benchmark attribute most outcomes?',
+        a: 'To answer wording and style',
+        b: 'To the user\'s legal knowledge',
+        c: 'To misses in the retrieval stage',
+        e: 'To the model\'s temperature',
+        mmr: 300,
+        tags: ['Search & Ranking', 'What To Fix First'],
+        explanation: 'A legal benchmark attributed 74.25 percent of outcomes to retrieval misses against 2.58 percent to answer realization, and 2025 and 2026 studies also found retriever choice and evidence selection the dominant failure points.'
+    },
+    {
+        setup: 'A citation-count rerank is laid over BM25 for research-agenda queries.',
+        question: 'How did it compare with the best cosine retriever?',
+        a: 'It lost by twenty points',
+        b: 'It tied exactly',
+        c: 'About nine points higher',
+        e: 'It failed on every query',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Citation Rerank'],
+        explanation: 'A 2026 audit found embeddings put only 15 to 21 percent of top-10 neighbors in the query\'s research agenda, and a simple citation-count rerank reached about 9 points above the best cosine retriever.'
+    },
+    {
+        setup: 'Your retrieval quality is uneven: some queries are easy and others are hard.',
+        question: 'What did per-query rerank decisions use as strong predictors?',
+        a: 'Nothing, since reranking always helps',
+        b: 'The time of day of the query',
+        c: 'Topic-based features of the query',
+        e: 'The number of past users',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Rerank Predictors'],
+        explanation: 'A 2026 study built a classifier that decides whether to rerank from local query uncertainty and global features, and found topic-based features strong predictors, cutting harmful reranks by about 25 percent.'
+    },
+    {
+        setup: 'Your questions need context spread across a long section of a report.',
+        question: 'Which chunk sizes did a multi-dataset study favor for that?',
+        a: 'Tiny chunks of 16 tokens',
+        b: 'Single sentences only',
+        c: 'About 512 to 1024 tokens',
+        e: 'Whole documents of any length',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Broad Context'],
+        explanation: 'A 2025 multi-dataset study found 64 to 128 tokens best for concise fact-based answers and 512 to 1024 tokens best when broader context is needed, and embedding models differed in which size suited them.'
+    },
+    {
+        setup: 'Across six domains and five embedding models, naive character chunking is the baseline.',
+        question: 'How did the best content-aware method compare on nDCG@5?',
+        a: 'Slightly below the baseline',
+        b: 'About the same as the baseline',
+        c: 'Nearly double the baseline',
+        e: 'Ten times the baseline',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Content-Aware Gains'],
+        explanation: 'A 2026 study of 36 methods found paragraph group chunking reached a mean nDCG@5 of about 0.459 against under 0.244 for fixed-size character chunking, with Precision@1 of about 24 percent against 2 to 3 percent.'
+    },
+    {
+        setup: 'Data quality frameworks built for static datasets are applied to a retrieval pipeline.',
+        question: 'What did a 2025 interview study conclude about them?',
+        a: 'They cover retrieval systems fully',
+        b: 'They apply only to the final answers',
+        c: 'They need new dimensions for retrieval',
+        e: 'They make evaluation unnecessary',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Quality Frameworks'],
+        explanation: 'A 2025 study of 16 practitioner interviews derived 15 data quality dimensions across four retrieval stages and concluded that traditional frameworks need new dimensions, concentrated in early steps.'
+    },
+    {
+        setup: 'Your failure analysis reads every wrong answer from a minimal retrieval pipeline.',
+        question: 'What share of failures came from chunk boundaries?',
+        a: 'None of the failures',
+        b: 'Nearly all of the failures',
+        c: 'About 18 percent of failures',
+        e: 'Exactly half of the failures',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Failure Analysis'],
+        explanation: 'A 2026 study with Llama-3.1-8B over 120 academic-regulation documents found 17.9 percent of failures caused by chunk-boundary fragmentation in a manual error analysis.'
+    },
+    {
+        setup: 'A clinical preprint gives GPT-4o-mini retrieved context that is mostly irrelevant.',
+        question: 'What happened to its unsupported claims?',
+        a: 'They fell to zero',
+        b: 'They stayed near 5 percent',
+        c: 'They rose about ninefold',
+        e: 'They fell by half',
+        mmr: 300,
+        tags: ['Context Selection', 'Irrelevant Context'],
+        explanation: 'A clinical preprint on GPT-4o-mini found unsupported claims rising from 5 to 43.6 percent with irrelevant retrieved context. Five QA benchmarks on 2023 models also found accuracy can fall below the no-retrieval baseline.'
+    },
+    {
+        setup: 'Your long-form answers draw on eight LLMs and up to thirty retrieved snippets.',
+        question: 'Where did long-form quality stop improving?',
+        a: 'After the first snippet',
+        b: 'Never, it kept improving',
+        c: 'After about fifteen snippets',
+        e: 'After about one hundred snippets',
+        mmr: 300,
+        tags: ['Context Selection', 'Long-Form Snippets'],
+        explanation: 'A 2025 study of long-form QA across eight LLMs found quality improved steadily up to 15 snippets and then stagnated or declined, while a 2024 study found 5 to 10 documents optimal for short QA.'
+    },
+    {
+        setup: 'An expert panel reviews the top-16 passages retrieved for GPT-4o on medical questions.',
+        question: 'What share of those passages did experts judge relevant?',
+        a: 'Nearly all of them',
+        b: 'About three quarters',
+        c: 'About a fifth of them',
+        e: 'None of them at all',
+        mmr: 300,
+        tags: ['Context Selection', 'Expert Review'],
+        explanation: 'A 2025 large-scale expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of top-16 passages relevant, and factuality fell by up to 6 percent. Retrieval and evidence selection were the key failure points.'
+    },
+    {
+        setup: 'Your retriever brings both relevant and distracting passages to the top ranks.',
+        question: 'Why did position bias matter little in such pipelines?',
+        a: 'It is the main problem to fix there',
+        b: 'Top ranks are always relevant',
+        c: 'Both kinds of passage are penalized alike',
+        e: 'Position bias only affects images',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Mixed Top Ranks'],
+        explanation: 'A 2025 study found retrieval pipelines systematically bring highly distracting passages to the top ranks, so position bias penalizes relevant and distracting passages in turn, and its real impact was marginal.'
+    },
+    {
+        setup: 'Your routing method uses the model\'s own self-reflection to choose retrieval or long context.',
+        question: 'What did a 2024 study report for this approach?',
+        a: 'Higher cost than full context',
+        b: 'Lower quality than retrieval alone',
+        c: 'Comparable quality at much lower cost',
+        e: 'Gains only on dialogue questions',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Self-Route'],
+        explanation: 'A 2024 study on Gemini-1.5 and GPT-4 proposed Self-Route, routing queries to retrieval or long context by model self-reflection, which significantly reduced cost while keeping performance comparable to long context.'
+    },
+    {
+        setup: 'A code model is trained to judge whether retrieval will improve its next completion.',
+        question: 'What did selective retrieval achieve in online serving?',
+        a: 'Slower serving and lower quality',
+        b: 'No change in speed or quality',
+        c: 'Up to 70 percent faster, same quality',
+        e: 'Faster serving but much lower quality',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Selective Retrieval'],
+        explanation: 'A 2024 study found a large share of retrieved contexts unhelpful or harmful, and selective retrieval brought up to 70 percent inference speedup in online serving without harming performance.'
+    },
+    {
+        setup: 'A Bash generation dataset tests whether models can use commands they never saw in training.',
+        question: 'What did retrieving the relevant manual pages do?',
+        a: 'Lowered exact match on every model',
+        b: 'Changed nothing measurable',
+        c: 'Raised exact match substantially',
+        e: 'Helped only for Python code',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Bash Manuals'],
+        explanation: 'DocPrompting in 2022 retrieved relevant documentation for natural-language-to-code and improved CodeT5 and GPT-Neo1.3B by up to 6.9 points absolute exact match on the tldr Bash dataset.'
+    },
+    {
+        setup: 'Your completion tool finds internal API information only through import statements.',
+        question: 'Why does that miss many needed APIs?',
+        a: 'Imports always list every API',
+        b: 'Internal APIs are never imported',
+        c: 'Imports often do not exist yet',
+        e: 'Import statements are too long',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Missing Imports'],
+        explanation: 'A 2025 study noted import statements usually do not exist when needed internal APIs have not yet been used in a file, and inferred internal API information without them, beating similar-code retrieval by 22.72 percent relative.'
+    },
 ];
 
 export default contextRetrievalSeniorQuestions;
