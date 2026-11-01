@@ -56,6 +56,7 @@
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E38 | Study Material | Give a player something to learn from before a sitting, generated from the ledgers that key the questions |
 
 ---
 
@@ -17477,7 +17478,7 @@ times on rerun, which QUIZ-490 records.
 ---
 
 ### QUIZ-489 · A Context & Retrieval question keys the wrong answer
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-488 on 2026-11-01, while it reworded the options of
 `domain/src/context_retrieval_questions/staff.ts#59`.
 
@@ -17500,6 +17501,26 @@ suggests others in the 720 questions that E27 and E28 wrote.
 - `citation-entry-diff.mjs` reads 0 changed for both areas
 - Domain tests pass
 
+
+**Shipped:** 2026-11-01. `staff.ts#59` now keys "Answers that change with
+document order" in `c`, and the old key is a distractor in `b`. Four agents then
+read all 720 questions against their ledger claims, 180 each, and found **no
+further miskey**. They listed 13 doubtful questions, and two were changed:
+
+- `context_retrieval` `junior.ts#97` keyed "The one listed first", but
+  `context_retrieval-144` and its source say only that list position is a major
+  driver. The question now asks how much position matters, and `c` states that.
+- `llm_fundamentals` `mid.ts#69` had a distractor that partly restated the key
+  claim. It now reads "A large gain, since rare terms need more capacity".
+
+Source [80] settled a third doubt, `context_retrieval` `senior.ts#86`: its
+abstract says that the two LLMs differed in accuracy, so "The choice of LLM" is
+a valid wrong answer. The other ten are weak distractors, or keys that rest on
+detail in the explanation that the claim row does not state. None of them is
+wrong. All three gates report 0 for all eight tier files.
+`citation-entry-diff.mjs` reads 0 changed for both areas, and the one removed
+entry is the reworded `junior.ts#97` stem. Domain 452, server 319, frontend 697
+and Playwright 46 pass, with 1 skipped. The domain linter reports 0 errors.
 ---
 
 ### QUIZ-490 · A citation test fails at random although every question it draws is cited
@@ -19600,6 +19621,76 @@ its ceiling, which is where the next pass on this bank starts.
 
 ---
 
+## E38 — Study Material
+
+Filed on 2026-11-01 from a planning question: how can the AI-Assisted Developer
+quizzes carry slides or learning material? The user chose generated study pages
+and a folklore page over hand-written links and slides.
+
+**The content already exists.** Every ledger in `docs/research/practice/` holds
+the claim, the grade, the boundary and the sources for each question it keys.
+`scripts/generate-citations.mjs` already turns the ledgers into
+`domain/src/generated/practice-citations.ts`, and `QuestionReview.vue` shows
+the evidence after each answer. A player sees it only after a wrong answer, and
+one question at a time.
+
+**The pages are generated, never written by a model.** QUIZ-489 found that no
+script checks that a key is true. Model-written prose adds a second layer that
+nothing checks. A page that only rearranges ledger rows is as true as the ledger.
+
+**An open risk.** A study page shows the keyed claims, so it makes the questions
+easier to memorize. This widens the consequence that E16 accepted for a
+practised learner. The user decides whether to accept it before QUIZ-491 ships.
+
+---
+
+### QUIZ-491 · Generate a study page for each category of a ledger-backed bank
+**Type:** Feature | **Priority:** P3
+**Discovered by:** a planning question on 2026-11-01 about learning material for
+the AI-Assisted Developer track.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can open a page for
+a Context & Retrieval or How LLMs Work category and read the claims that the
+category tests, each with its boundary and its sources, before a sitting.
+
+A claim gets its category from the questions it keys: the `Questions` column
+names the tier file and index, and that question carries the category tag. Banks
+that declare no categories yet get pages when their depth epic declares them.
+
+**Acceptance Criteria:**
+- A generator script builds the pages from the ledgers, like
+  `generate-citations.mjs`, and its output is a generated file that nobody edits
+- Each category that a `*-categories.ts` file declares for an AI bank has one
+  page, reachable from its branch on the track
+- A page lists each `strong` and `moderate` claim that keys a question in that
+  category, with its grade, its boundary and its source links
+- Claims that key no question are left out, and the generator prints their count
+  for each area
+- No page text comes from anywhere other than a ledger row or a category name
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+---
+
+### QUIZ-492 · Show the folklore an area's distractors encode
+**Type:** Feature | **Priority:** P3
+**Discovered by:** a planning question on 2026-11-01 about learning material for
+the AI-Assisted Developer track.
+
+**Value alone:** a player can read, for one area, the beliefs that sound right
+but that the evidence does not support, and why each fails. Only this app has
+that list, because the ledgers grade folklore to supply distractors.
+
+**Acceptance Criteria:**
+- Each AI area with at least one `folklore` row has one page, reachable from its
+  branch on the track
+- A page lists each `folklore` claim with its boundary, and names the
+  `strong` or `moderate` claim that contradicts it where the ledger records one
+- The page is generated from the ledger, and no text comes from anywhere else
+- An area with no `folklore` row shows no link
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic | Priority | Complete? |
@@ -20092,5 +20183,7 @@ its ceiling, which is where the next pass on this bank starts.
 | QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
 | QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | Yes       |
-| QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |
+| QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | No |
+| QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | No |

@@ -11210,6 +11210,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much does list position matter here?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-144",
+            "claim": "When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 252,000 trials over six LLMs with counterbalanced source order",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "What Gets Cited: Competitive GEO in AI Answer Engines",
+                    "url": "https://consensus.app/papers/details/c5ed7ec84ad85ceca9ca059f8803908c/?utm_source=claude_desktop",
+                    "authors": "Rahul Vishwakarma et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much does that agreement prove the answer?": [
         {
             "area": "llm_fundamentals",
@@ -96706,25 +96725,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
                     "authors": "Mirhosseini et al.",
                     "year": 2019
-                }
-            ]
-        }
-    ],
-    "Which is the model more likely to cite first?": [
-        {
-            "area": "context_retrieval",
-            "claimId": "context_retrieval-144",
-            "claim": "When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect",
-            "grade": "moderate",
-            "boundary": "One 2026 study of 252,000 trials over six LLMs with counterbalanced source order",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 168,
-                    "title": "What Gets Cited: Competitive GEO in AI Answer Engines",
-                    "url": "https://consensus.app/papers/details/c5ed7ec84ad85ceca9ca059f8803908c/?utm_source=claude_desktop",
-                    "authors": "Rahul Vishwakarma et al.",
-                    "year": 2026
                 }
             ]
         }

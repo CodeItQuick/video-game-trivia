@@ -775,7 +775,7 @@ const llmFundamentalsMidQuestions = [
         a: 'A tenfold gain on rare terms',
         b: 'A loss, since larger models forget rare terms',
         c: 'A small gain on rare terms, at most',
-        e: 'A gain only for common terms that it already knew',
+        e: 'A large gain, since rare terms need more capacity',
         mmr: 200,
         tags: ['Tokens & Training', 'Long-Tail Knowledge'],
         explanation: 'Scaling mainly improves recall of popular facts and barely improves the long tail, in 2022 studies on models up to 176B. One estimate put competitive long-tail accuracy many orders of magnitude away.'

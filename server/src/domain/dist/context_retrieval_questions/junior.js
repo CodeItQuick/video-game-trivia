@@ -1084,11 +1084,11 @@ const contextRetrievalJuniorQuestions = [
     },
     {
         setup: 'Two equally good sources sit first and fifth in the retrieved list.',
-        question: 'Which is the model more likely to cite first?',
-        a: 'The fifth, being more recent in the prompt',
-        b: 'Either one, at random',
-        c: 'The one listed first',
-        e: 'Neither, the model cites none',
+        question: 'How much does list position matter here?',
+        a: 'Content alone decides it',
+        b: 'Chance alone decides it',
+        c: 'Position strongly sways it',
+        e: 'Formatting alone decides it',
         mmr: 100,
         tags: ['Long Context & Placement', 'First or Fifth'],
         explanation: 'A 2026 study of 252,000 trials over six LLMs found list position, along with topical relevance, among the biggest drivers of which source a model cited first.'
