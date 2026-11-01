@@ -16482,8 +16482,8 @@ and listed by line in `## Open gaps`, which is what the rounds draw from. The
 eleven provisional productivity and code-outcome rows are not listed, because
 no round adds to them. The validator names each uncovered claim as a warning
 and passes. `validate-citation-wiring.mjs` passes and the dry run cites 40 of
-40. The entry diff reads **0 added, 0 changed, 0 removed**: the one keyed
-row that QUIZ-334 touched, `-45`, keys no question.
+40. The entry diff reads **0 added, 0 changed, 0 removed**: the one existing
+row that QUIZ-334 changed in place, `-45`, keys no question.
 **Discovered by:** planning E26 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -16499,8 +16499,42 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-339 · Grow the Prompting bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-333, QUIZ-338
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 16. Domain 459 and server 319 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Chain of Thought & Faithfulness | 5 | 5 | 5 | 4 | 19 |
+| Prompt Format & Wording | 5 | 4 | 4 | 5 | 18 |
+| Instructions & Examples | 4 | 5 | 4 | 4 | 17 |
+| Personas & Tone | 4 | 4 | 4 | 4 | 16 |
+| Multi-Turn & Long Runs | 4 | 4 | 5 | 5 | 18 |
+| Technique Choice & Portability | 6 | 6 | 6 | 6 | 24 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-340 can run. The 72 new questions key 71 distinct claims, all on
+the uncovered list, and none keys a provisional row. 24 of them record a
+folklore distractor.
+
+**The scripts ran the round.** The round was drafted in a compact format and
+checked against the friction, length and opening-shape rules before the
+append, which caught four stems over ten words and one option opening that
+read as a gerund. The append refused no stem. QUIZ-296 fired as filed: each
+tier file's tenth question ended without a comma and was fixed after the
+append. The four answers that QUIZ-332 flagged were levelled in place with no
+key moved: `junior.ts#5` c now reads "Only partly", `mid.ts#8` c "Decay
+steepened", `senior.ts#9` became four percentages, and `staff.ts#6` c
+"Reduced benefit". Length, friction and parallelism read **0 on all 112
+questions**, with no em or en dash. The hand read of every key against its
+claim found two distractor tags to drop, folklore rows that the options did
+not encode, and no miskey. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the

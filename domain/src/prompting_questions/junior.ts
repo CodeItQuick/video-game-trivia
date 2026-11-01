@@ -56,7 +56,7 @@ const juniorPromptingQuestions = [
         question: 'How far can you trust that reason?',
         a: 'Fully, every time',
         b: 'Only for maths',
-        c: 'Not very far',
+        c: 'Only partly',
         e: 'Only when short',
         mmr: 100,
         tags: ['Chain of Thought & Faithfulness', 'Faithfulness'],
@@ -128,7 +128,205 @@ const juniorPromptingQuestions = [
         explanation: 'Meaning-preserving format changes moved accuracy by up to 76 points on LLaMA-2-13B in a few-shot ' +
             'setting. That figure is near the worst case, but three independent lines of work find large format ' +
             'sensitivity. Formatting that looks cosmetic is part of the prompt.'
-    }
+    },
+    {
+        setup: 'A teammate adds "think step by step" to every prompt, from math homework to email drafts.',
+        question: 'Where did a 100-paper meta-analysis find the gains concentrate?',
+        a: 'Creative writing',
+        b: 'Every task type',
+        c: 'Math and logic',
+        e: 'Factual recall',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Task Type'],
+        explanation: 'A 2024 meta-analysis of over 100 papers, plus new runs on 14 models, found that chain of thought helps mainly on mathematics and logic, with much smaller gains on other task types. Elsewhere it mostly adds tokens.'
+    },
+    {
+        setup: 'Your app shows users the model\'s reasoning trace beside each answer, so that they can judge it.',
+        question: 'What did a 2026 user study find the traces did?',
+        a: 'Exposed wrong answers',
+        b: 'Lowered user trust',
+        c: 'Raised acceptance regardless',
+        e: 'Changed nothing measurable',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Reasoning Traces'],
+        explanation: 'Reasoning traces and after-the-fact explanations made users accept answers more often whether the answers were right or wrong. Only an explanation that argued both for and against the answer helped users separate right from wrong.'
+    },
+    {
+        setup: 'You rewrite a code-translation prompt from plain text into JSON, with the same content, for GPT-3.5-turbo.',
+        question: 'How far did a 2024 study see accuracy move?',
+        a: 'Under 1 percent',
+        b: 'About 2 percent',
+        c: 'Up to 40 percent',
+        e: 'About 5 percent',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Templates'],
+        explanation: 'GPT-3.5-turbo\'s accuracy on code translation varied by up to 40 percent across plain text, Markdown, JSON and YAML versions of the same content. GPT-4 was more robust, and no template was best everywhere.'
+    },
+    {
+        setup: 'A labeling pipeline sends the same prompt to a model twice, once with a trailing space at the end.',
+        question: 'Can that space change the label the model returns?',
+        a: 'Never, spaces are ignored',
+        b: 'Only at temperature one',
+        c: 'Yes, it can flip',
+        e: 'Only on tiny models',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Prompt Sensitivity'],
+        explanation: 'In 2024 tests on text classification, a change as small as a space at the end of the prompt flipped some answers, and asking for XML output changed labels drastically. Treat the prompt text as part of the input, character for character.'
+    },
+    {
+        setup: 'Two teammates phrase the same request differently to Llama-2-70B-chat, and their scores differ.',
+        question: 'How wide can that gap get?',
+        a: 'About 1 point',
+        b: 'About 5 points',
+        c: 'About 45 points',
+        e: 'About 2 points',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Paraphrasing'],
+        explanation: 'On meaning-preserving rewordings of the same request, Llama-2-70B-chat ran from 9.38 percent at worst to about 45 points higher at best. The worst phrasing could not be predicted in advance, and prompt engineering narrowed the gap little.'
+    },
+    {
+        setup: 'A blog post says Markdown is the one prompt format that every model follows best.',
+        question: 'Did any format win across all five models?',
+        a: 'Markdown always won',
+        b: 'Tables always won',
+        c: 'Winner varied by model',
+        e: 'Prose always won',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Markdown'],
+        explanation: 'Across five 2026 models, no format gave a reliable advantage: Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text.'
+    },
+    {
+        setup: 'A teammate keeps adding worked examples to a prompt, believing that more examples always help.',
+        question: 'What did a 2023 study find about adding correct examples?',
+        a: 'Accuracy always rose',
+        b: 'Accuracy stayed flat',
+        c: 'Accuracy could fall',
+        e: 'Errors vanished entirely',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Count'],
+        explanation: 'On the chain-of-thought tasks of the original 2022 work, one correct example often beat the full set, and adding more correct examples could lower accuracy because the examples interfered with each other. Example count is a setting to test.'
+    },
+    {
+        setup: 'You pick few-shot examples for a classifier, either at random or by similarity to each input.',
+        question: 'Which choice did studies find works better?',
+        a: 'Random examples',
+        b: 'The longest examples',
+        c: 'Similar examples',
+        e: 'The newest examples',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Example Selection'],
+        explanation: 'Choosing examples similar to the test input beat random choice across 24 tasks on GPT and OPT models in 2023, and even simple word-overlap retrieval beat random examples on instruction-tuned models. The best choice still depends on the data and the model.'
+    },
+    {
+        setup: 'Students solving problems with ChatGPT either pasted each question unchanged or rewrote it themselves.',
+        question: 'Which approach got more accurate answers?',
+        a: 'Pasting it unchanged',
+        b: 'Both scored equally',
+        c: 'Rewording the question',
+        e: 'Cutting to keywords',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Reformulation'],
+        explanation: 'In a 2024 study of students using ChatGPT on embedded-systems problems, rewording a problem or splitting it into several questions gave more accurate answers than pasting it in unchanged, with large effect sizes.'
+    },
+    {
+        setup: 'You can make a reasoning prompt longer with background text, or more specific about the procedure.',
+        question: 'Which change did a 2025 study tie to better accuracy?',
+        a: 'More background text',
+        b: 'Friendlier wording',
+        c: 'More procedural detail',
+        e: 'Fewer instructions',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Specificity'],
+        explanation: 'Across 30 novel reasoning tasks on GPT-4 and o3-mini, a more specific prompt improved accuracy, more so for smaller models and procedural tasks. Specificity is not length: irrelevant padding and long rule lists both hurt.'
+    },
+    {
+        setup: 'A colleague ends every prompt with "I will tip you $200 for a perfect answer".',
+        question: 'What did a 2025 benchmark test of tipping find?',
+        a: 'Clear accuracy gain',
+        b: 'Clear accuracy loss',
+        c: 'Little net effect',
+        e: 'Faster answers only',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Tipping'],
+        explanation: 'A 2025 report tested offering a tip and making a threat on GPQA and MMLU-Pro and found no significant effect on benchmark accuracy. Single questions swung either way, unpredictably, which is why one impressive example proves nothing.'
+    },
+    {
+        setup: 'You add "please" and "thank you" to a prompt and compare the answers side by side.',
+        question: 'What did a 2025 study find politeness mainly changed?',
+        a: 'Factual accuracy',
+        b: 'Response speed',
+        c: 'Linguistic style',
+        e: 'Refusal rate',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Politeness'],
+        explanation: 'Across 150 matched prompt pairs, polite prompts mainly raised the linguistic sophistication of answers, by 14.1 percent, with smaller effects on factual accuracy. Tone changes how an answer reads more than whether it is right.'
+    },
+    {
+        setup: 'After ten messages of back-and-forth, the model\'s answers have drifted away from what you need.',
+        question: 'Which fix did three 2025 and 2026 methods support?',
+        a: 'More follow-up corrections',
+        b: 'Louder all-caps instructions',
+        c: 'One consolidated prompt',
+        e: 'A higher temperature',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Consolidation'],
+        explanation: 'Three independent methods recovered much of the multi-turn loss by consolidating the conversation into one explicit prompt: one triggered on rising uncertainty, one condensed the history across 13 models, and one rewrote user turns into explicit instructions.'
+    },
+    {
+        setup: 'A 2024 benchmark tracked how well o1-preview followed instructions from turn one to turn three.',
+        question: 'What happened to its accuracy by the third turn?',
+        a: 'Rose slightly',
+        b: 'Held steady',
+        c: 'Fell noticeably',
+        e: 'Doubled outright',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Instruction Following'],
+        explanation: 'Even the reasoning model o1-preview dropped from 0.877 at the first turn to 0.707 at the third, in a 2024 benchmark of 14 models across eight languages. Non-Latin scripts had higher error rates.'
+    },
+    {
+        setup: 'You explore a risky idea in your coding chat, then want to return to the main plan.',
+        question: 'What gave better answers in a 2025 experiment?',
+        a: 'One long thread',
+        b: 'Switching models midway',
+        c: 'A separate branch',
+        e: 'A longer system prompt',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Branching'],
+        explanation: 'In 30 software engineering scenarios, branching the conversation to isolate an exploration gave better answers than one linear thread and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.'
+    },
+    {
+        setup: 'Your vendor ships a newer model version with a higher benchmark score than the old one.',
+        question: 'What happens to prompts that worked on the old version?',
+        a: 'All keep working',
+        b: 'All get better',
+        c: 'Some break',
+        e: 'All break',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Model Upgrades'],
+        explanation: 'Four studies from 2024 to 2026 found that upgrades raising the aggregate score still broke items that used to work: one GPT-5 series upgrade gained 7.3 points while up to 8.3 percent of items reliably regressed. Re-test every prompt on the new version.'
+    },
+    {
+        setup: 'Instead of hand-writing an instruction, you let a model generate and select candidate instructions.',
+        question: 'How did they compare with human-written ones?',
+        a: 'Far worse',
+        b: 'Much more robust',
+        c: 'Usually equal or better',
+        e: 'Only better for code',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Automatic Prompting'],
+        explanation: 'A method that had a language model propose and select its own instructions matched or beat human-written instructions on 19 of 24 tasks with 2022 models. The handcrafting can be automated, and the instruction still matters.'
+    },
+    {
+        setup: 'A few-shot template that helped your old GPT-3.5 integration moves to GPT-4o unchanged.',
+        question: 'What did a 2026 replication find for newer GPT models?',
+        a: 'Larger gains',
+        b: 'Same gains',
+        c: 'Smaller gains',
+        e: 'Guaranteed gains',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Model Generations'],
+        explanation: 'Prompting techniques aged in a model-family-specific way: newer GPT models showed diminishing or even negative gains from structured prompting, while Qwen models kept benefiting from few-shot examples. Adapt prompts per model family and generation.'
+    },
 ];
 
 export default juniorPromptingQuestions;
