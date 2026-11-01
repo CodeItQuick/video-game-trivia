@@ -45,8 +45,8 @@
 | E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 |
 | E25 | Vibe and Agentic Coding | Widen the AI-Assisted Developer track with a Vibe Coding branch and an Agent Specs & Planning branch, and take the agentic coding ledger to L3. Complete 2026-11-01 |
 | E26 | Prompting Bank Depth | Take the Prompting bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E27 | How LLMs Work Bank Depth | Take the How LLMs Work bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E28 | Context & Retrieval Bank Depth | Take the Context & Retrieval bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E27 | How LLMs Work Bank Depth | Take the How LLMs Work bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
+| E28 | Context & Retrieval Bank Depth | Take the Context & Retrieval bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -17392,6 +17392,55 @@ its ceiling, which is where the next pass on this bank starts.
 
 ---
 
+### QUIZ-487 · Two AI ledgers grade the same long-context and retrieval findings
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** E27 and E28 on 2026-11-01. Both agents drew their category
+lines in parallel and reported the same overlap from opposite sides.
+
+ADR 0003 says that two banks may not own one subject, but three ledgers now
+grade the same findings:
+
+- `llm_fundamentals-01` to `-05` grade the long-context findings that
+  `context_retrieval-15`, `-16`, `-18`, `-19`, `-45` and `-50` also grade.
+- `prompting-52` to `-55` grade retrieval and hallucination, although the
+  `context_retrieval` header says that prompting does not.
+
+Each epic drew a hand seam so that no question collides today. E27 tagged its
+five long-context questions provisionally into Tokens & Training and grew none.
+E28 keeps `-17` and `-18` at two questions each. **The cost:** a regrade in one
+ledger leaves the duplicate row in the other unchanged, so two banks can cite
+different grades for one finding, and the claim counts count it twice.
+
+**Acceptance Criteria:**
+- Each duplicated finding has one owning ledger, decided on which ledger grades
+  it at more depth, and recorded in both ledger headers
+- The other ledger keeps no keyable row for that finding. A question that keyed
+  the removed row is rekeyed or rewritten in place, never moved
+- `citation-entry-diff.mjs` for each touched area reads 0 removed entries
+- `validate-ledger.mjs` passes for every touched ledger
+
+---
+
+### QUIZ-488 · Stems written before E27 and E28 exceed the friction budget
+**Type:** Content | **Priority:** P3
+**Discovered by:** E27 and E28 on 2026-11-01. Every one of the 720 new
+questions passes the `sharpening-quiz-questions` gates. The 80 questions that
+E24 wrote do not.
+
+`llm_fundamentals` has 12 friction flags and 5 option-shape flags among its
+first 40 questions. `context_retrieval` has 14 stems over the friction budget.
+No depth ticket rewrites an old question, so both agents left them. **The
+cost:** a player meets the slowest questions in each bank first, because the
+first 40 are the entry rungs.
+
+**Acceptance Criteria:**
+- Every flagged stem and option is rewritten in place, and no question moves
+- The friction and option-shape gates report 0 for both banks
+- `citation-entry-diff.mjs` for both areas reads 0 removed entries
+- Domain tests pass
+
+---
+
 ## E29 — Evaluating LLM Output Bank Depth
 
 Filed on 2026-11-01, when the user asked to build out the AI-Assisted
@@ -19819,32 +19868,32 @@ its ceiling, which is where the next pass on this bank starts.
 | QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
 | QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
 | QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth        | P2 | No        |
-| QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth    | P1 | No        |
-| QUIZ-348 | Harvest the folklore the How LLMs Work distractors need                                                                       | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-349 | Evidence for the thinnest How LLMs Work categories                                                                            | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-350 | Take the remaining How LLMs Work categories to the gate                                                                       | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-351 | Map the How LLMs Work ledger to the bank at L4                                                                                | E27 How LLMs Work Bank Depth    | P1 | No        |
-| QUIZ-352 | Grow the How LLMs Work bank, round 1 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-353 | Offer the How LLMs Work topics in the picker                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-354 | Grow the How LLMs Work bank, round 2 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-355 | Grow the How LLMs Work bank, round 3 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-356 | Grow the How LLMs Work bank, round 4 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-357 | Grow the How LLMs Work bank, round 5 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | No        |
-| QUIZ-358 | Group the Context & Retrieval bank into categories                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-359 | Hold the Context & Retrieval tiers level and ratchet a per-category floor                                                     | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-360 | Take the Context & Retrieval ledger to L3                                                                                     | E28 Context & Retrieval Bank Depth | P1 | No        |
-| QUIZ-361 | Harvest the folklore the Context & Retrieval distractors need                                                                 | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-362 | Evidence for the thinnest Context & Retrieval categories                                                                      | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-363 | Take the remaining Context & Retrieval categories to the gate                                                                 | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-364 | Map the Context & Retrieval ledger to the bank at L4                                                                          | E28 Context & Retrieval Bank Depth | P1 | No        |
-| QUIZ-365 | Grow the Context & Retrieval bank, round 1 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-366 | Offer the Context & Retrieval topics in the picker                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-367 | Grow the Context & Retrieval bank, round 2 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
-| QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth    | P1 | Yes       |
+| QUIZ-348 | Harvest the folklore the How LLMs Work distractors need                                                                       | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-349 | Evidence for the thinnest How LLMs Work categories                                                                            | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-350 | Take the remaining How LLMs Work categories to the gate                                                                       | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-351 | Map the How LLMs Work ledger to the bank at L4                                                                                | E27 How LLMs Work Bank Depth    | P1 | Yes       |
+| QUIZ-352 | Grow the How LLMs Work bank, round 1 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-353 | Offer the How LLMs Work topics in the picker                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-354 | Grow the How LLMs Work bank, round 2 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-355 | Grow the How LLMs Work bank, round 3 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-356 | Grow the How LLMs Work bank, round 4 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-357 | Grow the How LLMs Work bank, round 5 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
+| QUIZ-358 | Group the Context & Retrieval bank into categories                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-359 | Hold the Context & Retrieval tiers level and ratchet a per-category floor                                                     | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-360 | Take the Context & Retrieval ledger to L3                                                                                     | E28 Context & Retrieval Bank Depth | P1 | Yes       |
+| QUIZ-361 | Harvest the folklore the Context & Retrieval distractors need                                                                 | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-362 | Evidence for the thinnest Context & Retrieval categories                                                                      | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-363 | Take the remaining Context & Retrieval categories to the gate                                                                 | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-364 | Map the Context & Retrieval ledger to the bank at L4                                                                          | E28 Context & Retrieval Bank Depth | P1 | Yes       |
+| QUIZ-365 | Grow the Context & Retrieval bank, round 1 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-366 | Offer the Context & Retrieval topics in the picker                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-367 | Grow the Context & Retrieval bank, round 2 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
+| QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | No        |
 | QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth | P2 | No        |
 | QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth | P1 | No        |
@@ -19961,3 +20010,5 @@ its ceiling, which is where the next pass on this bank starts.
 | QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
 | QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
 | QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
+| QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth | P2 | No        |
+| QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | No        |
