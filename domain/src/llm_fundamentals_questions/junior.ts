@@ -327,6 +327,204 @@ const llmFundamentalsJuniorQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'For one question, shorter reasoning chains were more often correct, up to 34.5 percent more accurate than the longest sampled chain in 2025 open reasoning models. Accuracy also dropped as chains grew on o1-mini and o3-mini.'
     },
+    {
+        setup: 'You ask a model for one Python function and run it once against your tests.',
+        question: 'Which temperature range gave more passing code in studies?',
+        a: 'A high one, above 1.0, for more ideas',
+        b: 'Any range, since temperature only changes wording',
+        c: 'A low one, below about 0.5',
+        e: 'A middle one, near 1.0, for balance',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
+        explanation: 'For GPT-era models on Python tasks in 2024 to 2025, higher temperature raised the rate of failing and non-executable code, and single attempts did best below about 0.5. Code that has to run is less forgiving than prose.'
+    },
+    {
+        setup: 'A model answers multiple-choice questions at temperature 0.0 and again at 1.0.',
+        question: 'How much does its accuracy change between the two settings?',
+        a: 'It drops by half at 1.0',
+        b: 'It rises sharply at 1.0',
+        c: 'It barely changes between the two',
+        e: 'It drops to chance at 1.0',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'Nine 2024 models with five prompting techniques showed no statistically significant accuracy change between 0.0 and 1.0 on multiple-choice problems. The finding is about picking one option. Open-ended code does degrade at higher temperatures.'
+    },
+    {
+        setup: 'Two identical requests at temperature 0 return different text from a hosted model.',
+        question: 'Where does the difference most likely come from?',
+        a: 'A bug, since temperature 0 always gives one output',
+        b: 'A hidden random seed that you did not set',
+        c: 'The serving hardware and its request batching',
+        e: 'A filter that rewrites answers at random',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'Even under greedy decoding, batch size, GPU count and the order of floating-point operations change results. A 2025 study traced variation in open models served with vLLM-style engines to exactly this. Temperature 0 removes deliberate sampling, not this.'
+    },
+    {
+        setup: 'A model counts letters correctly in "cat" but often fails in "bookkeeper".',
+        question: 'What makes the longer word harder to count?',
+        a: 'Tokenization alone, since longer words split more',
+        b: 'The model has never seen the word "bookkeeper"',
+        c: 'Longer words and repeated letters make it harder',
+        e: 'Capital letters confuse the model in long words',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'Two 2025 to 2026 benchmarks found letter-counting errors tracked how hard the count was, such as word length and repeated letters, more than word frequency or tokenization. Asking the model to reason step by step first helped most.'
+    },
+    {
+        setup: 'You know a model answers "Who wrote book X?" but not "Which book did author Y write?".',
+        question: 'What simple step helps it with the second question?',
+        a: 'Asking the second question in capital letters',
+        b: 'Asking it again until the answer changes',
+        c: 'Giving it the first fact in the prompt',
+        e: 'Raising the temperature to widen its search',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'Facts learned in training often work in one direction only. When both sides of the fact are in the prompt, models such as GPT-3.5 and GPT-4 could answer the reverse question in 2023. Put the fact in front of the model.'
+    },
+    {
+        setup: 'Your team upgrades to a much larger model so it knows more about rare internal tools.',
+        question: 'What does a larger model mostly improve?',
+        a: 'Knowledge of rare topics, most of all',
+        b: 'Knowledge of private tools it never saw',
+        c: 'Knowledge of popular topics, more than rare ones',
+        e: 'Nothing, since knowledge does not grow with size',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'Scaling a model up mainly improved its recall of popular facts and barely moved the long tail, in 2022 studies on models up to 176B. A model also cannot know private tools that were never in its training data.'
+    },
+    {
+        setup: 'You compare open-source and commercial code models on how often they invent package names.',
+        question: 'Which group invented names more often in 2024?',
+        a: 'The commercial models, since they write more code',
+        b: 'Neither group, since current models no longer invent them',
+        c: 'The open-source models, by a wide margin',
+        e: 'Both groups, at the same rate',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'Across 16 models and 576,000 samples in 2024, commercial models invented package names at 5.2 percent or more and open-source models at 21.7 percent. A 2026 replication found frontier models still at about 5 percent.'
+    },
+    {
+        setup: 'A model gives you a reference with a known author, a real journal and a fitting title.',
+        question: 'Why can this reference still be invented?',
+        a: 'It cannot be, since real parts make it real',
+        b: 'It can be, only if the year is in the future',
+        c: 'It can recombine real parts into a fake paper',
+        e: 'It can be, only if the journal is not indexed',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Fabricated references reuse real authors, real journals and fitting titles, so they look credible. A 2023 study of medical answers called them deceptively real, and a 2026 study found the same phantom citation recurring across many papers.'
+    },
+    {
+        setup: 'An assistant writes code that calls a helper function named in your codebase\'s style, but no such function exists.',
+        question: 'What kind of error is this?',
+        a: 'A typo in a function that does exist',
+        b: 'A bug in your editor\'s autocomplete',
+        c: 'An invented function that the project lacks',
+        e: 'A function removed by your last commit',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'API Hallucination'],
+        explanation: 'Without the project\'s own code in view, models invent functions that fit its style but do not exist, most of all for unfamiliar or private libraries. Studies from 2024 to 2026 found this across many models.'
+    },
+    {
+        setup: 'You ask several models to rate their own confidence on hundreds of questions.',
+        question: 'Compared with their real accuracy, what do they report?',
+        a: 'Lower confidence than accuracy, as they hedge',
+        b: 'Confidence that closely matches accuracy',
+        c: 'Higher confidence than accuracy, as a rule',
+        e: 'No confidence, since models cannot rate it',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Confidence'],
+        explanation: 'When asked to state confidence, models are usually overconfident. This held for GPT-4 and LLaMA 2 Chat in 2023 and for 48 models including o1-preview, GPT-4o and Claude-3.5-Sonnet in 2025.'
+    },
+    {
+        setup: 'Your app lets the model decline to answer when its uncertainty is high.',
+        question: 'What does that trade buy on unanswerable questions?',
+        a: 'Nothing, since uncertainty is random noise',
+        b: 'Every hallucination avoided, at no cost',
+        c: 'Many hallucinations avoided, at a small cost',
+        e: 'A few hallucinations avoided, at a large cost',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'In 2024, abstaining when the right uncertainty measure was high avoided about half of the hallucinations on unanswerable questions and still raised correctness by 2 to 8 percent. Declining sometimes is cheaper than answering wrongly.'
+    },
+    {
+        setup: 'You ask a model the same question five times and get five different answers.',
+        question: 'What does that disagreement suggest?',
+        a: 'The model is sure, and the wording just varies',
+        b: 'Nothing, since disagreement is random noise',
+        c: 'The model is unsure, so treat the answer with care',
+        e: 'The question is too easy for the model',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Uncertainty'],
+        explanation: 'Agreement across sampled answers is a better-calibrated confidence signal than post-hoc methods, across eleven open and closed models in 2024. When samples disagree, the answer is less likely to be right.'
+    },
+    {
+        setup: 'A model solves a math word problem. You ask it to "review your answer" with no other hint.',
+        question: 'What does that request usually achieve?',
+        a: 'It reliably finds the error and fixes it',
+        b: 'It always keeps the same answer',
+        c: 'It gains little, and may flip right answers',
+        e: 'It improves the answer on every attempt',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'Without external feedback, asking a model to review its own reasoning did not improve GPT-3.5 or GPT-4 in 2023 and sometimes turned correct answers wrong. A 2024 survey found no success with prompted self-feedback outside unusual tasks.'
+    },
+    {
+        setup: 'You push back on a model\'s answer to a puzzle that takes many steps to verify.',
+        question: 'When is the model most likely to give way?',
+        a: 'When the answer is a well-known fact',
+        b: 'When you use emotional language',
+        c: 'When your claim is hard to check',
+        e: 'When you repeat your claim only once',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026 tests, whether a model yielded depended mostly on how costly it was to verify the user\'s claim. Anchored facts were almost never conceded, and emotional or fallacious framing added nothing beyond plain repetition.'
+    },
+    {
+        setup: 'Several copies of one chat model discuss a question in rounds before agreeing.',
+        question: 'What do they tend to agree on?',
+        a: 'The correct answer, since debate catches errors',
+        b: 'A compromise that blends every proposed answer',
+        c: 'The majority view, shared mistakes included',
+        e: 'The answer of the copy that spoke last',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'Debate among similar models converges on the majority view, including a misconception the models share. A 2025 controlled study found that majority pressure suppressed independent correction.'
+    },
+    {
+        setup: 'A provider releases a new version of a model you use for code reviews.',
+        question: 'What should you expect from the update?',
+        a: 'Better results on every task',
+        b: 'The same results, since only the name changed',
+        c: 'Gains on some tasks and losses on others',
+        e: 'Worse results on every task',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Versions'],
+        explanation: 'A later GPT-3.5 resisted jailbreaks better and hallucinated more, and GPT-4 in June 2023 improved on multi-hop questions and declined on primes. Studies of GPT, Llama and Qwen versions from 2023 to 2026 found the same pattern.'
+    },
+    {
+        setup: 'Your script calls a model by its general name, not a dated version. Results shift over a month.',
+        question: 'What changed behind the general model name?',
+        a: 'Your prompt, since prompts decay over time',
+        b: 'Your API key, since keys change model access',
+        c: 'The model behind the name, since providers update it',
+        e: 'Nothing, since shifts come from your own data',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Drift'],
+        explanation: 'The behavior of a model service behind an unchanged name changes over time. GPT-4 fell from 84 to 51 percent on prime identification between March and June 2023, and a 2026 study saw one family degrade mid-study.'
+    },
+    {
+        setup: 'A reasoning model answers trivia from memory, with no search tool. You let it think much longer.',
+        question: 'What tends to happen to invented facts?',
+        a: 'They disappear once it thinks long enough',
+        b: 'They stay the same, since memory is fixed',
+        c: 'They can increase as it attempts more answers',
+        e: 'They drop to zero on easy questions',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Across 14 reasoning models in 2025, more thinking did not reliably improve closed-book factual accuracy and often increased hallucination. Longer reasoning made models willing to attempt more answers, many of them wrong.'
+    },
 ];
 
 export default llmFundamentalsJuniorQuestions;

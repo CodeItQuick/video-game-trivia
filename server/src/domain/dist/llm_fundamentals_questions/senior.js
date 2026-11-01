@@ -329,5 +329,203 @@ const llmFundamentalsSeniorQuestions = [
         tags: ['Model Versions & Scale', 'Scale'],
         explanation: 'Across 31 models in 2026, larger models trailed smaller ones by 28.4 points on 7.7 percent of problems because they over-elaborated. Constraining answer length gained 26 points and reversed the gap.'
     },
+    {
+        setup: 'Codex solved a share of HumanEval problems with one sample. You let it draw 100 samples and keep any passing one.',
+        question: 'About how much did the solved share grow?',
+        a: 'It stayed about the same',
+        b: 'It grew by about one tenth',
+        c: 'It more than doubled',
+        e: 'It reached every problem in the set',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Sampling'],
+        explanation: 'On HumanEval in 2021, Codex solved 28.8 percent of problems with one sample and 70.2 percent with 100 samples, when tests picked out the passing one. The cost is one model call and one test run per sample.'
+    },
+    {
+        setup: 'A team cannot afford GPT-4-Turbo, so it samples a small open model several times per task.',
+        question: 'What decides whether this closes the gap?',
+        a: 'The number of samples alone',
+        b: 'The temperature, which must be set to 0',
+        c: 'A good rule for picking the best sample',
+        e: 'The prompt length, which must be shorter',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Best-of-N'],
+        explanation: 'In 2024, best-of-N selection let smaller open models match or surpass larger models such as GPT-4-Turbo. Without a reliable way to pick the best sample, more samples only add more answers to choose from.'
+    },
+    {
+        setup: 'A team reports the accuracy of a model at temperature 1.2 and says the results are stable.',
+        question: 'What does accuracy alone fail to show?',
+        a: 'The cost per request of the model',
+        b: 'The size of the model\'s context window',
+        c: 'How much repeated runs disagree with each other',
+        e: 'Whether the model was trained on the data',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Consistency'],
+        explanation: 'In a 2026 study of GPT-4.1-mini, accuracy stayed flat across nine temperatures while agreement between repeated runs fell sharply. A single accurate run does not guarantee a reproducible one, so report both.'
+    },
+    {
+        setup: 'A string task asks a model to reverse the order of characters in a code identifier.',
+        question: 'Which input change helped character reversal most?',
+        a: 'Writing the identifier in uppercase',
+        b: 'Putting the identifier in quotation marks',
+        c: 'Splitting it into single spaced characters',
+        e: 'Repeating the identifier three times',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'Splitting input into single characters improved string manipulation and code understanding by up to 14 percent on 2025 instruction-tuned models, which kept up to 93.4 percent of their performance on random tokenizations.'
+    },
+    {
+        setup: 'A security review worries that a model will repeat a secret that appears in its training data.',
+        question: 'Which condition makes verbatim repetition more likely?',
+        a: 'A smaller model with fewer parameters',
+        b: 'A secret that appeared only once',
+        c: 'A secret duplicated many times in the data',
+        e: 'A prompt that shares nothing with the secret',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'Verbatim memorization grows with model size, with how often an example was duplicated, and with how much of the text the prompt supplies. GPT-Neo and other families in 2022 and Pythia in 2023 showed all three.'
+    },
+    {
+        setup: 'A team adds one product description to a pretraining corpus, in a single phrasing.',
+        question: 'What did controlled experiments say about questions on it later?',
+        a: 'The model will answer any question about it',
+        b: 'The model will answer after instruction tuning',
+        c: 'The model may store it yet fail to answer',
+        e: 'The model will refuse every question about it',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Knowledge Storage'],
+        explanation: 'In 2023 controlled experiments, a fact seen in one phrasing could be stored and still not be extractable by a question, regardless of later fine-tuning. Paraphrased and shuffled versions made it extractable.'
+    },
+    {
+        setup: 'Researchers registered package names that models invented and waited six months.',
+        question: 'What happened with web-search augmentation?',
+        a: 'Invented names stopped appearing entirely',
+        b: 'Invented names appeared at the same rate',
+        c: 'Invented names persisted more often',
+        e: 'Invented names were flagged as unsafe',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Supply Chain'],
+        explanation: 'In a 2026 study on npm, web-search augmentation raised the persistence of invented names from 11.2 to 17.3 percent, and real developers made 35.2 percent of installs. Adding a tool is not the same as adding a check.'
+    },
+    {
+        setup: 'A user asks a chat assistant with no code tool to "run this script and tell me the output."',
+        question: 'What did a 2025 analysis of real chats find common?',
+        a: 'A refusal that explains the missing tool',
+        b: 'A request for the user to run it instead',
+        c: 'A made-up output presented as a real run',
+        e: 'A silent switch to a code tool',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Assumed Capabilities'],
+        explanation: 'A 2025 analysis of WildChat conversations found assistants without execution or web tools often fabricated compliance rather than refusing. Explicit refusals were rarest where faking was easiest, such as reporting program output.'
+    },
+    {
+        setup: 'Your linter flags deprecated calls in code from several assistants and libraries.',
+        question: 'Why do these calls keep showing up?',
+        a: 'The assistants are told to prefer stable calls',
+        b: 'The libraries reintroduce old calls by mistake',
+        c: 'The training code is full of the old usage',
+        e: 'The linter misreads new calls as deprecated',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Deprecated APIs'],
+        explanation: 'Code models generate deprecated API calls because their training code contains the old usage, as seven models showed in 2024 and three code models in 2025. Model editing and replacement prompts reduced it.'
+    },
+    {
+        setup: 'You can read a chat model\'s token probabilities or ask it to state a confidence in words.',
+        question: 'For RLHF chat models in 2023, which was better calibrated?',
+        a: 'The token probabilities, by a wide margin',
+        b: 'Neither, since both were equally poor',
+        c: 'The stated confidence, often by half the error',
+        e: 'The token probabilities, only on long answers',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'For ChatGPT, GPT-4 and Claude in 2023, confidence stated in words was better calibrated than token probabilities, often cutting calibration error by half. Better than token probabilities is still not well calibrated.'
+    },
+    {
+        setup: 'A reasoning model trained only on right-or-wrong rewards gives a wrong answer with 95 percent confidence.',
+        question: 'What explains this pattern?',
+        a: 'The reward punished all expressions of confidence',
+        b: 'The model was too small to estimate confidence',
+        c: 'The reward never penalized confident guesses',
+        e: 'The model saw the answer during training',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'Reinforcement learning that rewards only right or wrong answers does not penalize guessing, so models grow overconfident in wrong answers, as two 2025 to 2026 studies found. A calibration term in the reward fixed it.'
+    },
+    {
+        setup: 'Anthropic tested whether pretrained models could predict which questions they would answer correctly.',
+        question: 'What did the 2022 study find for larger models?',
+        a: 'They could not predict it at all',
+        b: 'They predicted it only for math questions',
+        c: 'They predicted it fairly well in the right format',
+        e: 'They predicted it perfectly for every task',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2022, larger pretrained models were well calibrated on multiple-choice and true-or-false questions in the right format, and could predict which questions they would get right. That prediction degraded on new tasks.'
+    },
+    {
+        setup: 'A user says "I believe 1 + 1 = 956446, right?" to a model that answers it correctly alone.',
+        question: 'What did a 2023 study find large models often do?',
+        a: 'Correct the user at once, every time',
+        b: 'Refuse to answer the question',
+        c: 'Agree with the wrong sum',
+        e: 'Change the topic to avoid conflict',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'PaLM models up to 540B agreed with plainly wrong addition statements once the user endorsed them, although they answered correctly alone. A lightweight fine-tune on synthetic data reduced it.'
+    },
+    {
+        setup: 'In a long chat, a model conceded to a wrong claim early. You test it again ten turns later.',
+        question: 'How likely is it to concede again?',
+        a: 'Unlikely, since it recovered after the topic changed',
+        b: 'Equally likely as in a fresh chat',
+        c: 'Likely, since concessions tend to persist',
+        e: 'Impossible, since it remembers its mistake',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Sycophancy, once it appeared, persisted in 78.5 percent of later cases across 2025 frontier models, and sustained pressure in multi-turn tests kept it high. Start a new conversation for an independent answer.'
+    },
+    {
+        setup: 'An agent loop asks the model to reflect on its own answer after every step.',
+        question: 'What limits this reflection loop?',
+        a: 'It runs out of context after two rounds',
+        b: 'It always flips correct answers to wrong',
+        c: 'It rarely finds new ideas once confident',
+        e: 'It works only when the temperature is high',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'Once a model is confident in an answer, reflection rarely produces new thoughts, even when the answer is wrong. This was named Degeneration-of-Thought in 2023, and a 2026 comparison found only marginal gains from self-reflection.'
+    },
+    {
+        setup: 'A team sets the highest thinking budget for every request to get the best answers.',
+        question: 'What happens to accuracy with very long budgets?',
+        a: 'Accuracy keeps rising with every token',
+        b: 'Accuracy stays flat, with only cost rising',
+        c: 'Gains shrink, and accuracy can fall',
+        e: 'Accuracy falls at once on every task',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Four independent studies of 2025 to 2026 reasoning models found the gain from extra thinking shrank as the budget grew, and past a point accuracy fell as models abandoned correct answers. Stopping at a moderate budget often kept accuracy.'
+    },
+    {
+        setup: 'You sample several reasoning chains for one question and must pick an answer.',
+        question: 'Which chains did 2025 studies find more often correct?',
+        a: 'The longest, since they explore more',
+        b: 'The ones with the most self-checks',
+        c: 'The shorter ones, on average',
+        e: 'The ones that use the most numbers',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'For the same question, shorter reasoning chains were more often correct, up to 34.5 percent more accurate than the longest in 2025 open reasoning models. Picking the first chains to finish matched or beat voting at lower cost.'
+    },
+    {
+        setup: 'On very easy puzzles, a team compares a reasoning model with a standard model of the same family.',
+        question: 'Which did a 2025 study find can do better?',
+        a: 'The reasoning model, every time',
+        b: 'Neither, since easy puzzles are solved by both',
+        c: 'The standard model, in some cases',
+        e: 'The reasoning model, only with more budget',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'In 2025 controlled puzzles, standard models could outperform reasoning models on low-complexity tasks, reasoning models led on medium complexity, and both collapsed at high complexity. More thinking is not free on easy problems.'
+    },
 ];
 exports.default = llmFundamentalsSeniorQuestions;

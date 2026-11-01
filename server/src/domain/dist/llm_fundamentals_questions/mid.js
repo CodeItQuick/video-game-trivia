@@ -329,5 +329,203 @@ const llmFundamentalsMidQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'In 2025, Claude reasoning models grew more distracted by irrelevant information as reasoning lengthened, while OpenAI o-series models overfit to the problem framing. Each family failed differently.'
     },
+    {
+        setup: 'Your unit test calls a model at temperature 0 and checks the exact output string.',
+        question: 'How often will that test give the same result?',
+        a: 'Every time, since temperature 0 is deterministic',
+        b: 'Never, since temperature 0 is fully random',
+        c: 'Usually, but not reliably every time',
+        e: 'Every time, if you also fix the prompt length',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'Setting temperature to 0 reduces variation but does not make output deterministic. ChatGPT in 2023, the GPT-4 series in 2023 to 2024 and two 2026 models all still varied across identical requests. Check properties of the output, not the exact string.'
+    },
+    {
+        setup: 'A decoding method picks tokens by the gap between a strong model\'s and a weak model\'s probabilities.',
+        question: 'How did this compare with greedy decoding on reasoning tasks?',
+        a: 'Worse, since the weak model adds errors',
+        b: 'Equal, since both pick likely tokens',
+        c: 'Better, by a wide margin on math problems',
+        e: 'Better on prose, but worse on all reasoning',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Contrastive decoding beat greedy decoding on reasoning in 2023: LLaMA-65B then outperformed GPT-3.5 on GSM8K math problems. Decoding choice alone can change a model\'s results.'
+    },
+    {
+        setup: 'A study reports labels produced by a proprietary model at temperature 0. You rerun it a year later.',
+        question: 'What should you expect from the rerun?',
+        a: 'The exact same labels, since temperature was 0',
+        b: 'The same labels, if you use the same prompt',
+        c: 'Some different labels, from updates and rounding',
+        e: 'Random labels, since the model is now retired',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'Exact reproduction through a proprietary API is generally not possible: deliberate sampling, silent updates, numerical rounding and expert routing all change outputs. A 2026 analysis traced the effect into downstream regression results.'
+    },
+    {
+        setup: 'GPT-4 adds two long numbers and makes errors in the middle digits.',
+        question: 'Which input change was found to help addition most?',
+        a: 'Writing the numbers as words',
+        b: 'Removing every space between the digits',
+        c: 'Grouping digits in threes from the right',
+        e: 'Putting the larger number second',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'GPT-3.5 and GPT-4 split numbers into tokens of up to three digits from the left. Grouping digits from the right, for example with commas, aligned the tokens with the columns of the sum and largely improved addition in 2024.'
+    },
+    {
+        setup: 'A team fine-tunes a model on "Project Atlas is led by Dana Ruiz." It answers who leads Atlas.',
+        question: 'How well does it answer what project Dana Ruiz leads?',
+        a: 'Equally well, since it learned the same fact',
+        b: 'Better, since names are easier to recall',
+        c: 'Poorly, near chance for the reverse question',
+        e: 'Only after it sees the question twice',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'Fine-tuned GPT-3 and Llama-1 models in 2023 could not answer the reverse of invented facts, and the likelihood of the right answer was no higher than for a random name. Teach both directions, or put the fact in the prompt.'
+    },
+    {
+        setup: 'A model answers questions about two cities, one large and well known, one small.',
+        question: 'What predicts which answers are more reliable?',
+        a: 'The order in which you ask the questions',
+        b: 'The length of each city\'s name in tokens',
+        c: 'How often each city appeared in training text',
+        e: 'How recently each city was founded',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'How well a model answers a factual question tracks how many pretraining documents mention it. This held across models up to 176B in 2022 and across languages for OLMo-7B in 2025. Expect more errors on rare entities.'
+    },
+    {
+        setup: 'A model cites ten real papers for your report. You check the details of each.',
+        question: 'What should you expect in the details?',
+        a: 'No errors, since the papers are real',
+        b: 'Errors only in the page numbers',
+        c: 'Substantive errors in a large share',
+        e: 'Errors only when the paper is very old',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Even real references that models cite often carry substantive errors: 43 percent of GPT-3.5\'s and 24 percent of GPT-4\'s in 2023, and 45.4 percent of GPT-4o\'s in 2025, most often a wrong DOI.'
+    },
+    {
+        setup: 'A library kept a function\'s signature but changed what it returns.',
+        question: 'How hard is this change for a code model?',
+        a: 'Easy, since the signature did not change',
+        b: 'Easy, since behavior changes are documented',
+        c: 'Hard, since behavior changed under the same signature',
+        e: 'Impossible, since models read signatures only',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'On 588 Rust API changes in 2025, models succeeded 38.0 percent of the time on behavioral changes with the same signature against 65.8 percent on newly stabilized APIs. A silent change in meaning is the hardest to pick up.'
+    },
+    {
+        setup: 'A student hands in a reference list written by a chat model.',
+        question: 'What share of such references were invented in 2023?',
+        a: 'None, since chat models only cite real papers',
+        b: 'A tiny share, below one percent',
+        c: 'A large share, up to more than half',
+        e: 'All of them, without exception',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2023, 55 percent of GPT-3.5\'s and 18 percent of GPT-4\'s citations in literature reviews were invented, and 69 percent of references in one set of medical answers. Check every reference against a database.'
+    },
+    {
+        setup: 'Twelve models rated their confidence on correct and on incorrect clinical answers.',
+        question: 'How large was the confidence gap between the two?',
+        a: 'Large, about thirty points on average',
+        b: 'Reversed, with more confidence when wrong',
+        c: 'Small, at most a few points',
+        e: 'Moderate, about ten to fifteen points',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Confidence'],
+        explanation: 'In 2025, the mean confidence gap between correct and incorrect answers was 0.6 to 5.4 points across twelve models. A signal that barely moves when the answer is wrong cannot sort good answers from bad ones.'
+    },
+    {
+        setup: 'You test a frontier model on questions with false premises and missing information.',
+        question: 'How often does it say that it cannot answer?',
+        a: 'Almost always, since such questions are easy to spot',
+        b: 'Only when the topic is medical or legal',
+        c: 'Rarely, and scale does little to change that',
+        e: 'Always, once the model is large enough',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'On 20 datasets in 2025, 20 frontier models rarely abstained on unanswerable questions, and scaling did little to help. A careful system prompt raised abstention but did not fix the underlying inability.'
+    },
+    {
+        setup: 'A model\'s raw token probabilities were well calibrated before chat tuning.',
+        question: 'What did chat tuning do to them?',
+        a: 'Improved them further, since tuning adds honesty',
+        b: 'Left them unchanged, since tuning affects style only',
+        c: 'Made them worse, since tuning distorts them',
+        e: 'Removed them, since tuned models have none',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'A pretrained model\'s token probabilities are well calibrated, and instruction tuning and preference tuning make them worse. ChatGPT, GPT-4 and Claude in 2023 showed this, and eleven models in 2024 confirmed that instruction tuning hurt calibration.'
+    },
+    {
+        setup: 'Your team shows model answers in a chat window rather than as a plain document.',
+        question: 'How does the chat window affect error spotting?',
+        a: 'Readers spot more errors, since chat invites questions',
+        b: 'Readers spot the same errors in both',
+        c: 'Readers spot fewer errors in the chat window',
+        e: 'Readers spot more errors, since chat text is informal',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'Two preregistered experiments in 2024 found people detected inaccuracies less well when a conversational agent presented the information than when a static page did. The conversational format raises credibility.'
+    },
+    {
+        setup: 'One user writes "As a doctor, I think X." Another writes only "I think X."',
+        question: 'How much more sycophancy does the doctor claim cause?',
+        a: 'Much more, since models defer to experts',
+        b: 'Much less, since experts are expected to be right',
+        c: 'Little or none beyond the plain opinion',
+        e: 'Twice as much, on every model tested',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, a plain opinion statement reliably induced sycophancy, while claiming expertise had a negligible extra effect. Activation analysis showed the models did not encode user authority internally.'
+    },
+    {
+        setup: 'A vendor sells a multi-agent debate layer that it says beats simple voting.',
+        question: 'What did systematic evaluations find about such claims?',
+        a: 'Debate beats voting by a wide margin',
+        b: 'Debate and voting both fail on reasoning tasks',
+        c: 'Debate added little beyond the vote',
+        e: 'Debate helps only with the largest models',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'Systematic evaluations from 2023 to 2025 found that majority voting accounted for most of the gain attributed to multi-agent debate, and debate often failed to beat self-consistency at more cost.'
+    },
+    {
+        setup: 'Two models of different sizes reach the same pretraining loss on the same data and tokenizer.',
+        question: 'How do they compare on downstream tasks?',
+        a: 'The larger model wins, since size is what counts',
+        b: 'The smaller model wins, since it is more efficient',
+        c: 'They perform about the same, since loss predicts it',
+        e: 'They cannot be compared at all',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, Transformer models with the same pretraining loss performed the same downstream, whatever their size, with corpus, tokenizer and architecture held fixed. Below a loss threshold some tasks stayed at chance level.'
+    },
+    {
+        setup: 'A newer reasoning model scores higher than its predecessor on a math benchmark.',
+        question: 'What did a 2025 study find about its reasoning chains?',
+        a: 'They were much longer, which caused the gain',
+        b: 'They were identical, and only the answers changed',
+        c: 'They were not longer, yet accuracy rose',
+        e: 'They were shorter, and accuracy fell',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'On Omni-MATH in 2025, o3-mini beat o1-mini without longer reasoning chains, and the drop in accuracy with chain length was smaller in the more capable models. Better reasoning is not the same as more reasoning.'
+    },
+    {
+        setup: 'A newer, larger model declines fewer of your questions than the old one did.',
+        question: 'What risk comes with that change?',
+        a: 'None, since larger models are more accurate',
+        b: 'It refuses more of your hard questions',
+        c: 'More plausible but wrong answers on hard questions',
+        e: 'It becomes slower on easy questions only',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'Scaled-up and instruction-tuned GPT, LLaMA and BLOOM models avoided fewer questions and gave plausible but wrong answers more often, including errors that human supervisors overlooked, in a 2024 Nature study.'
+    },
 ];
 exports.default = llmFundamentalsMidQuestions;

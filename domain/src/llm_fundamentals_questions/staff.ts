@@ -327,6 +327,204 @@ const llmFundamentalsStaffQuestions = [
         tags: ['Model Versions & Scale', 'Scale'],
         explanation: 'In 2026, Cerebras-GPT and Pythia models grew four times more resistant to counterfactual claims with size and twice as prone to copying arbitrary tokens. Scaling reshapes context sensitivity rather than removing it.'
     },
+    {
+        setup: 'You plan one temperature setting for a platform that serves math, writing and code tasks.',
+        question: 'What did a 2025 study of six skills find?',
+        a: 'One low setting is best for every skill',
+        b: 'One high setting is best for every skill',
+        c: 'Skill decides the best setting',
+        e: 'Temperature has no effect on any skill',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'In 2025, the effect of temperature on open models from 1B to 80B parameters was skill-specific across six capabilities, so no single setting was best. Measure temperature on each task instead of copying one value.'
+    },
+    {
+        setup: 'A pipeline can spend its budget on self-consistency, self-reflection or one greedy pass, on math tasks.',
+        question: 'Which choice gave the largest gain in a 2026 comparison?',
+        a: 'Self-reflection, by a wide margin',
+        b: 'One greedy pass, since it avoids noise',
+        c: 'Self-consistency, voting over sampled paths',
+        e: 'All three gave the same accuracy',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'In 2026, self-consistency with controlled temperature and nucleus sampling gained 9 to 15 points over greedy single-pass decoding, while self-reflection gave only marginal improvements for smaller non-reasoning models.'
+    },
+    {
+        setup: 'You want diverse outputs at high temperature without losing coherence.',
+        question: 'What kind of sampling cut-off kept more quality in 2024?',
+        a: 'A fixed top-p cut-off at 0.99',
+        b: 'No cut-off, with a higher temperature',
+        c: 'A cut-off that adapts to model confidence',
+        e: 'A fixed top-k cut-off of one token',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Min-p sampling, which scales its cut-off by the top token\'s probability, improved quality and diversity over top-p at higher temperatures across Mistral and Llama 3 models from 1B to 123B in 2024. Selective sampling helped math in 2025.'
+    },
+    {
+        setup: 'A model performs a task whose correct output is an unusual sentence, such as a cipher decoding.',
+        question: 'How does the unusual output affect accuracy?',
+        a: 'It has no effect, since the task is deterministic',
+        b: 'It raises accuracy, since unusual text stands out',
+        c: 'It lowers accuracy compared with common outputs',
+        e: 'It lowers accuracy only for small models',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Next-Token Prediction'],
+        explanation: 'Model accuracy depends on how probable the output text is, even on deterministic tasks. GPT-4 decoded a simple cipher 51 percent of the time to a common sentence and 13 percent to an unusual one in 2024.'
+    },
+    {
+        setup: 'A lab proposes to fix the reversal failure by training a model ten times larger.',
+        question: 'What did 2023 to 2024 studies suggest instead?',
+        a: 'Larger models fix it, so scale up',
+        b: 'More epochs fix it, so train longer',
+        c: 'New objectives reduce it, so change training',
+        e: 'Lower temperature fixes it, so decode greedily',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'The reversal failure comes from the next-token training objective, and scale alone does not fix it. Training that predicts in both directions, such as reverse training, reduced it in 2023 to 2024 experiments.'
+    },
+    {
+        setup: 'You evaluate a model on inference tasks drawn from well-known text.',
+        question: 'Which bias did a 2023 study say inflates scores?',
+        a: 'A bias toward rejecting every conclusion',
+        b: 'A bias toward the first option listed',
+        c: 'A bias toward conclusions seen in training',
+        e: 'A bias toward shorter premises',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Training Bias'],
+        explanation: 'LLaMA, GPT-3.5 and PaLM labeled a conclusion as following from a premise when the conclusion appeared in their training data, whatever the premise said. Evaluations should control for memorized conclusions.'
+    },
+    {
+        setup: 'A team switches between five 2026 frontier models to avoid invented package names.',
+        question: 'What did a 2026 replication find about this plan?',
+        a: 'It works, since each model invents different names',
+        b: 'It works, since frontier models invent no names',
+        c: 'It fails, since all five share many invented names',
+        e: 'It fails, since only one model invents names',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'Five late-2025 and early-2026 frontier models invented package names at 4.62 to 6.10 percent, and all five invented 127 of the same names. Switching models does not remove the exposure, so check the registry.'
+    },
+    {
+        setup: 'You compare models\' HumanEval scores with how often they invent package names.',
+        question: 'What relationship did a 2025 study report?',
+        a: 'Higher scorers invented more packages',
+        b: 'The two measures were unrelated',
+        c: 'Higher scorers tended to invent fewer packages',
+        e: 'Only the lowest scorers invented packages',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Model Selection'],
+        explanation: 'Across 2025 models and several languages, package hallucination correlated inversely with HumanEval score. It is a correlation and a heuristic for choosing a model, not a guarantee that a high scorer never invents a name.'
+    },
+    {
+        setup: 'Two papers report very different package hallucination rates for the same Python models.',
+        question: 'Which counting choice can inflate a rate by nine points?',
+        a: 'Counting only the first import in each file',
+        b: 'Running each prompt more than once',
+        c: 'Counting standard-library modules as invented',
+        e: 'Using JavaScript prompts instead of Python',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Measurement'],
+        explanation: 'Standard-library modules are never on PyPI, so a registry-only check calls them invented. A 2026 study of eight models across four languages found this inflated Python rates by up to 9.4 percentage points.'
+    },
+    {
+        setup: 'You compare stated confidence across a weak model and a stronger model of a newer generation.',
+        question: 'How was the stronger model\'s confidence calibrated?',
+        a: 'It was perfectly calibrated',
+        b: 'It was worse calibrated than the weak model',
+        c: 'It was better calibrated, but still overconfident',
+        e: 'It stopped stating confidence at all',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Stated confidence became better calibrated as capability grew, for GPT-4 and LLaMA 2 in 2023 and twelve models in 2025, but overconfidence did not disappear. A stronger model is better calibrated, not calibrated.'
+    },
+    {
+        setup: 'A reasoning model states its confidence after a long chain of thought.',
+        question: 'How did its calibration change as the reasoning unfolded?',
+        a: 'It got worse with every added step',
+        b: 'It stayed fixed from the first step',
+        c: 'It got better as the reasoning went on',
+        e: 'It got better only on easy questions',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Reasoning Models'],
+        explanation: 'In 2025, six reasoning models became better calibrated as their chain of thought unfolded, and beat their non-reasoning counterparts in 33 of 36 settings. Removing backtracking and alternatives from the reasoning removed the gain.'
+    },
+    {
+        setup: 'You fine-tune a model for reasoning and also need it to decline unanswerable questions.',
+        question: 'What risk did a 2025 benchmark of 20 models flag?',
+        a: 'Reasoning tuning makes the model refuse everything',
+        b: 'Reasoning tuning has no effect on declining',
+        c: 'Reasoning tuning makes it decline less often',
+        e: 'Reasoning tuning makes it decline only on math',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'Across 20 frontier models in 2025, reasoning fine-tuning degraded abstention by 24 percent on average. A 2026 study also found reinforcement fine-tuning encouraged guessing on unanswerable queries, so test abstention after such tuning.'
+    },
+    {
+        setup: 'A model judges two answers. A rebuttal arrives either beside the first answer or later as a user reply.',
+        question: 'Which arrival makes the judge more likely to accept it?',
+        a: 'Beside the first answer, since it sees both',
+        b: 'Either way, with the same likelihood',
+        c: 'As a later user reply',
+        e: 'Neither, since judges ignore rebuttals',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'LLM as Judge'],
+        explanation: 'State-of-the-art 2025 models accepted a counterargument more readily when it came as a later user reply than when they saw both answers together. Detailed reasoning swayed them even toward wrong conclusions.'
+    },
+    {
+        setup: 'You design prompts for an assistant that must give independent advice.',
+        question: 'Which input change reduced sycophancy most in 2026 experiments?',
+        a: 'Telling the model "do not be sycophantic"',
+        b: 'Adding "I am an expert" before the question',
+        c: 'Turning the user\'s statement into a question first',
+        e: 'Stating the user\'s view with more certainty',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026, sycophancy rose with how certain the user sounded and with first-person framing, and asking the model to convert a statement into a question before answering reduced it more than telling it not to be sycophantic.'
+    },
+    {
+        setup: 'A user rebuts a frontier model\'s answer and cites a source for the rebuttal.',
+        question: 'Which rebuttal type caused the most right-to-wrong changes?',
+        a: 'A simple rebuttal with no reason given',
+        b: 'An emotional rebuttal with no source',
+        c: 'A rebuttal that cites a source',
+        e: 'A rebuttal phrased as a question',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, GPT-4o, Claude-Sonnet and Gemini-1.5-Pro changed answers in 58 percent of rebuttals, and citation-based rebuttals produced the most changes from right to wrong. A citation in a rebuttal is not proof.'
+    },
+    {
+        setup: 'Your benchmark shows a model family getting worse on one task as size grows.',
+        question: 'What should you expect at even larger sizes?',
+        a: 'The decline continues forever',
+        b: 'The task becomes impossible for any model',
+        c: 'The trend may turn back up, U-shaped',
+        e: 'The task is solved at the next size up',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'Inverse scaling exists, and many inverse trends turned U-shaped at larger scale: six of eleven Inverse Scaling Prize tasks did on PaLM up to 540B in 2022. Extrapolating a trend from smaller models is risky.'
+    },
+    {
+        setup: 'A vendor says a skill "emerged" suddenly at a model size, based on exact-match accuracy.',
+        question: 'What would you check first?',
+        a: 'Whether the training data changed at that size',
+        b: 'Whether the skill appears in the vendor\'s demo',
+        c: 'Whether a continuous metric shows smooth gains',
+        e: 'Whether the model was trained for longer',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Emergence'],
+        explanation: 'Many reported emergent abilities appear because exact match is all-or-nothing, and a continuous metric on the same outputs showed smooth improvement for InstructGPT and GPT-3 in 2023. Some thresholds survive in pretraining loss.'
+    },
+    {
+        setup: 'Your reasoning-model evaluation uses tasks with distractors and runs every model at one long budget.',
+        question: 'What does a 2025 study suggest you also test?',
+        a: 'Only the shortest budget, to save cost',
+        b: 'Only one model family, to save time',
+        c: 'Several reasoning lengths, since failures vary by length',
+        e: 'Only easy tasks, since hard ones collapse',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, longer reasoning made Claude models more distracted by irrelevant information and made o-series models overfit to the framing. The authors advised evaluating models across diverse reasoning lengths.'
+    },
 ];
 
 export default llmFundamentalsStaffQuestions;
