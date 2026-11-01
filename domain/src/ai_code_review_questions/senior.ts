@@ -534,6 +534,204 @@ const aiCodeReviewSeniorQuestions = [
         tags: ['Pull Request Outcomes', 'Overengineering'],
         explanation: 'In 500 reverting commits from five 2025 agents, unintended side effects (22.3 percent) and overengineering (22.1 percent) led, ahead of functional incorrectness (17.7 percent). Agents struggle with scope as much as correctness.'
     },
+    {
+        setup: 'Codex completed Java lines where a well-known one-line bug and its fix both exist in public code.',
+        question: 'Which did it produce more often?',
+        a: 'The fix',
+        b: 'Neither one',
+        c: 'The bug',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Reproduced Bugs'],
+        explanation: 'Codex and similar 2022 models produced known single-statement bugs verbatim about twice as often as the known correct statement. That shows a model can reproduce familiar wrong code, not a rate for current tools. Familiar is not the same as right.'
+    },
+    {
+        setup: 'Your CI only checks that generated programs compile and exit cleanly.',
+        question: 'What kind of failure does it miss most?',
+        a: 'Compile errors',
+        b: 'Crash errors',
+        c: 'Wrong answers',
+        e: 'Timeout errors',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Wrong Output'],
+        explanation: 'Of 4,066 ChatGPT (GPT-3.5) programs in 2023, 1,082 returned wrong output against 177 that failed to compile or crashed, and errors from six 2023-24 models spanned several lines. A clean exit hides most wrong generated code.'
+    },
+    {
+        setup: 'Generated code is less robust than human code in about a third of cases on a benchmark.',
+        question: 'What causes most of those robustness gaps?',
+        a: 'Wrong algorithms',
+        b: 'Slow loops',
+        c: 'Absent conditionals',
+        e: 'Bad names',
+        mmr: 300,
+        tags: ['Generated Code Defects', 'Missing Conditionals'],
+        explanation: 'In 2025, 35.2 percent of outputs from four code models were less robust than human code, and over 90 percent of the gaps were a missing conditional check, often on the first line. Exception handling was often incomplete or a catch-all.'
+    },
+    {
+        setup: 'Your team trusts any agent patch that passes the project\'s full test suite.',
+        question: 'What share would formal verification still refute?',
+        a: 'None',
+        b: 'One in fifty',
+        c: 'About a quarter',
+        e: 'Most of them',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Verified Patches'],
+        explanation: 'Formal verification refuted about a quarter of test-passing Claude Opus 4.8 patches on 500 real issues in 2026, and caught errors in 2025 generated GPU kernels that testing missed. A full suite is still a sample.'
+    },
+    {
+        setup: 'Generated test suites for a legacy Java service fail to compile in bulk.',
+        question: 'What did a 216,300-test study blame most?',
+        a: 'Old compilers',
+        b: 'Slow machines',
+        c: 'Invented references',
+        e: 'Missing licenses',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Hallucinated Dependencies'],
+        explanation: 'In 2026, class-level suites from GPT-3.5, GPT-4, Mistral and Mixtral failed to compile at up to 86 percent, mostly from invented symbols, API calls and dependencies, and passing suites still carried smells such as Assertion Roulette.'
+    },
+    {
+        setup: 'A dashboard shows high coverage from AI-generated tests across your services.',
+        question: 'What gap did studies find beside such coverage?',
+        a: 'Low runtime',
+        b: 'High flakiness',
+        c: 'Weak detection',
+        e: 'High cost',
+        mmr: 300,
+        tags: ['Verification & Tests', 'Coverage Gap'],
+        explanation: 'LLM-generated suites in 2024-26 reached about 80 percent coverage with mutation scores near 35 percent, and one at 100 percent coverage killed 4 percent of mutants. Coverage shows execution, not detection.'
+    },
+    {
+        setup: 'A team says every inline AI suggestion gets read before it is accepted or rejected.',
+        question: 'What did a 2025 eye-tracking study find?',
+        a: 'All were read',
+        b: 'Most were read',
+        c: 'Half never seen',
+        e: 'None were seen',
+        mmr: 300,
+        tags: ['Human Review', 'Unread Suggestions'],
+        explanation: 'About half of inline suggestions were never looked at in a 2025 eye-tracking study of 33 developers, and a 2022 Copilot study found less visual attention on model code than human code. Reading is assumed far more than it happens.'
+    },
+    {
+        setup: 'An agent pull request description says it updated three call sites. The diff touches one.',
+        question: 'What was the most common mismatch type in such cases?',
+        a: 'Wrong author',
+        b: 'Wrong branch',
+        c: 'Unimplemented claims',
+        e: 'Wrong title',
+        mmr: 300,
+        tags: ['Human Review', 'Claimed Changes'],
+        explanation: 'In 23,247 pull requests from 2025 agents, claims of unimplemented changes were 45.4 percent of the high-mismatch cases, and those pull requests were accepted 28.3 against 80.0 percent. Reviewers who check the diff catch it.'
+    },
+    {
+        setup: 'In a lab, some developers were told which code Copilot wrote before validating it.',
+        question: 'What changed for the informed group?',
+        a: 'Less effort',
+        b: 'Less searching',
+        c: 'More searching',
+        e: 'No difference',
+        mmr: 300,
+        tags: ['Human Review', 'Provenance Awareness'],
+        explanation: 'In a 2024 study with 28 participants, awareness of LLM provenance raised performance, search effort and workload, and uninformed developers often missed the origin. A 2026 study found a label raised fixation time without raising thoroughness.'
+    },
+    {
+        setup: 'You estimate how many viewed inline suggestions end up in the code.',
+        question: 'What did eye tracking measure for viewed suggestions?',
+        a: 'Most kept',
+        b: 'Half kept',
+        c: 'Most discarded',
+        e: 'All kept',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Suggestion Fate'],
+        explanation: 'Over 75 percent of suggestions that 33 developers looked at in 2025-26 went unused, and a 2023 survey of 410 developers found initial suggestions not accepted at a high rate. The everyday skill is a fast, correct rejection.'
+    },
+    {
+        setup: 'A proactive assistant can interrupt mid-edit or wait for a commit.',
+        question: 'What happened to mid-edit suggestions in a field study?',
+        a: 'Mostly accepted',
+        b: 'Mostly edited',
+        c: 'Mostly dismissed',
+        e: 'Mostly copied',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Proactive Timing'],
+        explanation: 'In a 2026 five-day field study, 62 percent of mid-task proactive suggestions were dismissed, while boundary moments such as post-commit drew 52 percent engagement, and well-timed suggestions took less time to interpret.'
+    },
+    {
+        setup: 'Reviewers get AI summaries of each function before looking for bugs.',
+        question: 'What did incorrect summaries do in a 2026 study?',
+        a: 'Helped detection',
+        b: 'Changed nothing',
+        c: 'Hurt detection',
+        e: 'Ended reviews',
+        mmr: 300,
+        tags: ['Trust & Acceptance', 'Misleading Summaries'],
+        explanation: 'In a 2026 controlled study with 47 participants, AI summaries helped with summarizing, but incorrect ones substantially degraded bug detection. A wrong summary steers the reviewer away from the bug it hides.'
+    },
+    {
+        setup: 'You give an AI reviewer the whole repository instead of just the diff, hoping for better reviews.',
+        question: 'What did a 2026 benchmark find?',
+        a: 'Much better',
+        b: 'Slightly better',
+        c: 'Worse reviews',
+        e: 'Identical reviews',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Context Overload'],
+        explanation: 'On 350 annotated pull requests in 2026, eight frontier models found 15 to 31 percent of human-flagged issues, and every model degraded as more context was added. A focused diff with a summary beat a larger prompt.'
+    },
+    {
+        setup: 'Engineers compare LLM review comments with comments from peers.',
+        question: 'What did engineers report about LLM comments?',
+        a: 'More stressful',
+        b: 'More personal',
+        c: 'More detailed',
+        e: 'More social',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Feedback Feel'],
+        explanation: 'Interviews with 20 engineers about ChatGPT-4o reviews in 2025 found LLM feedback less emotionally costly than peer feedback, but its excess detail raised cognitive load, and adoption depended on trust and context.'
+    },
+    {
+        setup: 'You configure an AI review action. It can post long rationales or short comments with code.',
+        question: 'Which configuration leads to more code changes?',
+        a: 'Long rationales',
+        b: 'Severity tags',
+        c: 'Short snippets',
+        e: 'Automatic triggers',
+        mmr: 300,
+        tags: ['AI Reviewers', 'Comment Design'],
+        explanation: 'Across 22,000 comments from 16 GitHub review actions, concise comments with code snippets, triggered manually, led to changes, and 54,791 agent comments in 2025 showed the inline code suggestion as the strongest predictor of resolution.'
+    },
+    {
+        setup: 'An agent pull request is large, and it force-pushes during review.',
+        question: 'What do these signals do to its merge odds?',
+        a: 'Raise them',
+        b: 'Leave them',
+        c: 'Lower them',
+        e: 'Double them',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Force Pushes'],
+        explanation: 'Logistic regression on 2025 AIDev agent pull requests found larger change sizes and coordination-disrupting actions such as force pushes associated with lower merge odds, and reviewer engagement with higher. Small and steady merges.'
+    },
+    {
+        setup: 'Your metric counts merged agent pull requests as fully agent-built.',
+        question: 'What did studies find about merged ones?',
+        a: 'Never touched',
+        b: 'Rarely touched',
+        c: 'Often revised',
+        e: 'Always rewritten',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Reviewer Commits'],
+        explanation: '45.1 percent of merged Claude Code pull requests in 2025 needed further changes, and 15.4 percent of merged agentic pull requests needed explicit reviewer feedback or commits. Credit for merged work is shared.'
+    },
+    {
+        setup: 'You compare agents by how often their changes are reverted.',
+        question: 'What did two studies conclude about revert rates?',
+        a: 'All identical',
+        b: 'All random',
+        c: 'Agent specific',
+        e: 'Always zero',
+        mmr: 300,
+        tags: ['Pull Request Outcomes', 'Vendor Choice'],
+        explanation: 'In 2025 data, reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and a second study put Codex below and Devin above the human revert rate. The two counted reverts differently.'
+    },
 ];
 
 export default aiCodeReviewSeniorQuestions;

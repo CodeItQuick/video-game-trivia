@@ -537,5 +537,203 @@ const aiCodeReviewStaffQuestions = [
         tags: ['Pull Request Outcomes', 'Contributor Mix'],
         explanation: 'Pull requests from less experienced developers in 2025 were larger, drew 4.52 times more review comments, were accepted 31 percent less often and stayed open 5.16 times longer. Cheap generation moves the cost onto reviewers.'
     },
+    {
+        setup: 'Your incident runbook assumes generated-code bugs are one-token slips with one-minute fixes.',
+        question: 'What does the evidence say about these bugs?',
+        a: 'Usually trivial',
+        b: 'Usually cosmetic',
+        c: 'Usually multi-line',
+        e: 'Usually absent',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Fix Budgets'],
+        explanation: 'Incorrect code from six 2023-24 models usually held non-trivial errors spread across several lines and locations, and generated code was shorter yet more complex than canonical solutions. Budget for real debugging time.'
+    },
+    {
+        setup: 'You report how much static-analysis debt AI-authored commits leave behind.',
+        question: 'Which finding fits that report?',
+        a: 'All fixed',
+        b: 'None introduced',
+        c: 'Some persist',
+        e: 'All critical',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Debt Accumulation'],
+        explanation: 'Over 15 percent of commits from five assistants in 2024-26 introduced at least one analyzer issue, mostly smells, and 22.7 percent of introduced issues survived to the latest revision. Analyzer findings are not confirmed failures, but they persist.'
+    },
+    {
+        setup: 'Agents will write code across service and class boundaries in your monorepo.',
+        question: 'Where should review effort concentrate?',
+        a: 'Pure functions',
+        b: 'Unit helpers',
+        c: 'Cross-class calls',
+        e: 'String constants',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Context Boundaries'],
+        explanation: 'Generated code fails far more often when a method depends on code outside its class, as four assistants showed on 100 real Java methods in 2024, and real-project bugs distribute differently from benchmark ones. Boundaries carry the risk.'
+    },
+    {
+        setup: 'Your agent loop uses the model\'s own critique to drive repairs.',
+        question: 'Which change would most improve repair?',
+        a: 'More self-critique',
+        b: 'Longer prompts',
+        c: 'Stronger critic',
+        e: 'Higher temperature',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Repair Feedback'],
+        explanation: 'Self-repair on GPT-4 in 2023 was bottlenecked by feedback: expert human feedback and feedback from a stronger model unlocked gains the model\'s own did not, and self-generated tests biased repair in 2025. Improve the critic.'
+    },
+    {
+        setup: 'Your pipeline can feed linter and analyzer output back to the generating model before review.',
+        question: 'What did ten rounds of such feedback achieve with GPT-4o?',
+        a: 'No gain',
+        b: 'Small gain',
+        c: 'Sharp drop',
+        e: 'More warnings',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Analyzer Loops'],
+        explanation: 'With GPT-4o in 2025, readability violations fell from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds. These are analyzer findings, but the loop is cheap and works.'
+    },
+    {
+        setup: 'After each behavior change, your agent regenerates the tests for the changed code.',
+        question: 'What did failing regenerated tests usually match?',
+        a: 'The new spec',
+        b: 'Random output',
+        c: 'The old program',
+        e: 'The test plan',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Regenerated Suites'],
+        explanation: 'Across eight models and 22,374 variants in 2026, over 99 percent of failing tests generated for changed code passed on the original program. Regenerated tests can lock in the old behavior. Review them against the intended change.'
+    },
+    {
+        setup: 'Your policy labels every AI-suggested revision, expecting reviewers to catch more errors.',
+        question: 'What did a controlled experiment find for acceptance?',
+        a: 'Large effect',
+        b: 'Small effect',
+        c: 'Negligible effect',
+        e: 'Reverse effect',
+        mmr: 400,
+        tags: ['Human Review', 'Labelling Policy'],
+        explanation: 'In a 2026 experiment with 385 participants and correctness held fixed, the provenance label had no supported effect on acceptance or on the effect of complexity. Labels may change attention, but not the acceptance decision.'
+    },
+    {
+        setup: 'The same reviewers have approved agent pull requests for months.',
+        question: 'What risk does long exposure create?',
+        a: 'Rising scrutiny',
+        b: 'Faster rejection',
+        c: 'Rising approval',
+        e: 'Fewer approvals',
+        mmr: 400,
+        tags: ['Human Review', 'Reviewer Rotation'],
+        explanation: 'Among 400 repeat reviewers of 2025 agent pull requests, approval rose from 30.1 to 36.8 percent and inline comments fell 22 percent over seven months while change size stayed flat. Rotate reviewers or audit their drift.'
+    },
+    {
+        setup: 'You set standards for how agents must describe their pull requests.',
+        question: 'Why does description style matter?',
+        a: 'Only aesthetics',
+        b: 'Only search',
+        c: 'Reviewer response',
+        e: 'Only archiving',
+        mmr: 400,
+        tags: ['Human Review', 'Description Standards'],
+        explanation: 'Description style across five 2025 agents was associated with reviewer engagement, response time and merge outcome, and descriptions claiming unimplemented changes were accepted far less. Require descriptions that match the diff.'
+    },
+    {
+        setup: 'Your IDE team wants to highlight uncertain parts of each completion.',
+        question: 'Which signal should drive the highlight?',
+        a: 'Token probability',
+        b: 'Token length',
+        c: 'Predicted edits',
+        e: 'Random choice',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Highlight Design'],
+        explanation: 'In a 2023 study with 30 programmers, highlighting tokens likely to be edited sped completion and targeted edits, while highlighting by generation probability gave no benefit. Model probability is not a map of its errors.'
+    },
+    {
+        setup: 'Your assistant can add explanatory comments to every generated function.',
+        question: 'What risk do such comments carry?',
+        a: 'Fewer reads',
+        b: 'Slower builds',
+        c: 'Higher adoption',
+        e: 'Lost history',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Comment Policy'],
+        explanation: 'In 2025, AI-written comments significantly raised how much of the generated code 173 programmers adopted, whatever their expertise. Comments persuade. They do not make the code correct, so review does not get lighter.'
+    },
+    {
+        setup: 'Your quarterly goal is to raise the acceptance rate of AI suggestions.',
+        question: 'What did Copilot data show when acceptance drove decisions?',
+        a: 'Better suggestions',
+        b: 'Same suggestions',
+        c: 'Worse suggestions',
+        e: 'Faster suggestions',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Success Metrics'],
+        explanation: 'In 2023 telemetry from 535 Copilot programmers, using acceptance as the reward led to suggestions of reduced quality, and integration of ChatGPT code tracked contextual fit rather than correctness. Acceptance is not a quality target.'
+    },
+    {
+        setup: 'You make your LLM reviewer explain each verdict and propose a fix.',
+        question: 'What did that do to misjudgments of correct code?',
+        a: 'Reduced them',
+        b: 'Removed them',
+        c: 'Raised them',
+        e: 'Hid them',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Detailed Prompts'],
+        explanation: 'In 2025, LLMs often misclassified correct code as not meeting requirements, and prompts requiring explanations and fixes raised the misjudgment rate. More instruction made the reviewer less reliable.'
+    },
+    {
+        setup: 'You roll out an LLM reviewer and track pull request closure time.',
+        question: 'What did one industrial rollout see?',
+        a: 'Halved time',
+        b: 'Same time',
+        c: 'Longer time',
+        e: 'No reviews',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Rollout Results'],
+        explanation: 'In 2024, developers resolved 73.8 percent of LLM comments, yet average closure time rose from 5 hours 52 minutes to 8 hours 20 minutes, varying by project. Whether AI review saves time is contested and depends on the setting.'
+    },
+    {
+        setup: 'Two in-house AI reviewers report strong precision and fewer human comments.',
+        question: 'How should you weigh those numbers?',
+        a: 'As independent',
+        b: 'As benchmarks',
+        c: 'As self-reports',
+        e: 'As audits',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Vendor Reports'],
+        explanation: 'BitsAI-CR at ByteDance reported about 75 percent precision in 2025 and RovoDev at Atlassian about a third fewer human comments in 2026, both reported by the teams that built them. Promising, and not independent evidence.'
+    },
+    {
+        setup: 'You design a pre-merge gate for agent pull requests.',
+        question: 'Which failure should the gate check first?',
+        a: 'Style breaks',
+        b: 'License headers',
+        c: 'Incomplete implementation',
+        e: 'Branch names',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Pre-Merge Gates'],
+        explanation: 'Rejected agent pull requests from 2025 agents failed mostly through incomplete implementation, specification mismatch and inadequate tests, in repetitive, predictable ways. Predictable failures are what gates catch well.'
+    },
+    {
+        setup: 'Maintainers often leave design feedback that agents must interpret.',
+        question: 'Where do agent pull requests most often stall?',
+        a: 'First commit',
+        b: 'CI setup',
+        c: 'Iterative refinement',
+        e: 'Branch creation',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Feedback Loops'],
+        explanation: 'In 33,707 AIDev pull requests, agents excelled at narrow automation, with 28.3 percent merged at once, but often abandoned pull requests when feedback was subjective. Agent-only reviewed pull requests were abandoned more often too.'
+    },
+    {
+        setup: 'You can only review a fifth of incoming agent pull requests closely.',
+        question: 'What can flag the expensive ones at creation?',
+        a: 'Agent brand',
+        b: 'Time of day',
+        c: 'Patch size',
+        e: 'Author name',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Intake Triage'],
+        explanation: 'A 2026 model using patch size and file types caught 69 percent of high-effort agent pull requests within a 20 percent review budget, AUC 0.96, and acceptance was predictable from description and metadata. Agent identity added little.'
+    },
 ];
 exports.default = aiCodeReviewStaffQuestions;

@@ -63,8 +63,9 @@ describe('the floor under each Reviewing AI-Generated Code category', () => {
     // Ratcheted by each step of E31 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-398 filed it at 5, which was
     // the whole of Pull Request Outcomes after the retag, and QUIZ-404
-    // raised it to 17 with round 1, and QUIZ-406 to 29 with round 2.
-    const QUESTIONS_PER_CATEGORY = 29;
+    // raised it to 17 with round 1, QUIZ-406 to 29 with round 2, and QUIZ-407
+    // to 41 with round 3.
+    const QUESTIONS_PER_CATEGORY = 41;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

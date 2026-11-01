@@ -537,5 +537,203 @@ const aiCodeReviewJuniorQuestions = [
         tags: ['Pull Request Outcomes', 'After the Merge'],
         explanation: 'Merged agent pull requests drew verified follow-up fixes at 1.62 times the odds of human ones in 2026, and other studies of 2025 agents found modestly higher corrective work. The gap is small but consistent: merge is not the finish line.'
     },
+    {
+        setup: 'A generated snippet calls a method that sounds right for the library. Your editor shows no documentation for it.',
+        question: 'What is the likeliest explanation?',
+        a: 'Hidden feature',
+        b: 'Editor bug',
+        c: 'Invented method',
+        e: 'Network delay',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Invented Methods'],
+        explanation: 'Studies across 2023-25 models treat hallucination as its own error class: the model invents objects, APIs or parameters that conflict with the real library. A 2025 study annotated 6,701 API misuses on StarCoder, Qwen2.5-Coder and Copilot. A plausible name is not evidence that the method exists.'
+    },
+    {
+        setup: 'You review a long generated script. It prints internal values in several places.',
+        question: 'Which defect does this match for LLM code?',
+        a: 'Deep inheritance',
+        b: 'Legacy patches',
+        c: 'Hardcoded debugging',
+        e: 'Global locks',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Leftover Debugging'],
+        explanation: 'Large comparisons of ChatGPT, DeepSeek-Coder and Qwen-Coder code against human code in 2024-26 found LLM code more prone to unused constructs and hardcoded debugging, while human code concentrated maintainability issues. Leftover prints are part of the generated profile.'
+    },
+    {
+        setup: 'You sample three generated solutions to one task, and all three pass the tests.',
+        question: 'Are they equally safe to deploy?',
+        a: 'Always yes',
+        b: 'Usually yes',
+        c: 'Not necessarily',
+        e: 'Never tested',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Passing Candidates'],
+        explanation: 'A 2026 study found correct solutions from the same model to the same task differing widely in runtime memory behavior, with the spread growing at higher temperatures. Passing the same tests does not make two programs behave alike in production.'
+    },
+    {
+        setup: 'An assistant writes code with a hidden bug, then writes the tests for it.',
+        question: 'What do the tests usually do with the bug?',
+        a: 'Catch it',
+        b: 'Skip it',
+        c: 'Agree with it',
+        e: 'Crash on it',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Faulty Code Tests'],
+        explanation: 'Tests a model writes from faulty code inherit the fault. In 2025-26 studies fault detection fell from 25 to 14 percent when tests followed faulty code, and bug detection fell 47 percent across 11 models. Code and tests then agree on the wrong behavior.'
+    },
+    {
+        setup: 'Your prompt says: check your code and fix any mistakes. You give no tests or errors.',
+        question: 'What does the research say this reliably achieves?',
+        a: 'Most fixes',
+        b: 'All fixes',
+        c: 'Nothing reliable',
+        e: 'Every crash',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Self-Correction'],
+        explanation: 'A critical 2024 survey found no evidence that models reliably correct themselves from prompted self-feedback, while self-repair from reliable external feedback such as test results works; 2025 models gained up to 30 points that way. Give the model a real signal.'
+    },
+    {
+        setup: 'A model passes 90 percent of a benchmark whose tasks each have only a few tests.',
+        question: 'What would many more tests likely show?',
+        a: 'Higher scores',
+        b: 'Equal scores',
+        c: 'Lower scores',
+        e: 'No change',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Thin Test Suites'],
+        explanation: 'With 80 times more tests, pass rates of 26 models including GPT-4 fell by up to 28.9 percent in 2023, and property tests later failed 18 to 23 percent of solutions on StarCoder and CodeLlama. Few tests let wrong code through.'
+    },
+    {
+        setup: 'Two wrong AI suggestions wait in review. One touches simple code, the other dense code.',
+        question: 'Which wrong suggestion is likelier to be accepted?',
+        a: 'The simple one',
+        b: 'Neither one',
+        c: 'The dense one',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Human Review', 'Complex Code'],
+        explanation: 'In a 2026 experiment with 385 participants, higher code complexity significantly raised acceptance of incorrect suggested revisions. A review of automation bias outside software ties it to how hard output is to verify. Hard code is where wrong suggestions slip through.'
+    },
+    {
+        setup: 'Your team asks whether human review still adds anything once an AI reviewer comments.',
+        question: 'What did humans add that AI agents did not?',
+        a: 'Style fixes',
+        b: 'Typo catches',
+        c: 'Shared understanding',
+        e: 'Lint rules',
+        mmr: 100,
+        tags: ['Human Review', 'Human Reviewers'],
+        explanation: 'Across 278,790 review conversations in 300 projects in 2025-26, human reviewers gave feedback on understanding, testing and knowledge transfer that agents did not, and exchanged 11.8 percent more rounds on AI-generated code.'
+    },
+    {
+        setup: 'AI-co-authored pull requests in an open-source project merge faster than human ones.',
+        question: 'What usually explains the speed?',
+        a: 'Better tests',
+        b: 'Smaller teams',
+        c: 'Less feedback',
+        e: 'Faster CI',
+        mmr: 100,
+        tags: ['Human Review', 'Quick Merges'],
+        explanation: 'A 2026 study found AI-co-authored pull requests merging faster with minimal feedback, and about 80 percent of those from contributors without prior ownership merging with no explicit review. Fast merges here mean thin review.'
+    },
+    {
+        setup: 'Your assistant adds a friendly explanation to every suggestion. You feel more sure of each one.',
+        question: 'How much did explanations help you judge correctly?',
+        a: 'Greatly',
+        b: 'Moderately',
+        c: 'Barely',
+        e: 'Completely',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Explanations'],
+        explanation: 'In a 2026 study of LLM-generated assertions, explanations gave no overall accuracy benefit, and poor ones raised confidence while lowering accuracy. Another 2026 study found full explanations earning the most trust without the most agreement. Feeling sure is not being right.'
+    },
+    {
+        setup: 'Two volunteers will check AI-flagged errors. One trusts AI tools, the other doubts them.',
+        question: 'Who is likelier to catch the AI\'s mistakes?',
+        a: 'The trusting one',
+        b: 'Neither one',
+        c: 'The doubting one',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Skeptical Reviewers'],
+        explanation: 'In a 2025 study of 2,784 participants on an annotation task, skeptics detected AI errors more reliably, and those favorable to automation over-relied on it. The task was not code. It suggests who should do the checking.'
+    },
+    {
+        setup: 'You ask an LLM to describe a function that contains a subtle off-by-one bug.',
+        question: 'What will its summary most likely describe?',
+        a: 'The bug',
+        b: 'The tests',
+        c: 'The intended behavior',
+        e: 'The commit log',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Intent Versus Behavior'],
+        explanation: 'A 2026 mutation study found GPT-4 summaries describing what code seemed meant to do and missing injected behavior changes on about half of real programs. GPT-5.2 did much better, at 85.3 percent. A summary is evidence about intent, not behavior.'
+    },
+    {
+        setup: 'An AI review lists five spots in your diff. A human reviewer reads it before starting.',
+        question: 'Where does the human tend to look next?',
+        a: 'The whole diff',
+        b: 'The test files',
+        c: 'The flagged spots',
+        e: 'The commit log',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Anchoring'],
+        explanation: 'In a 2024 controlled experiment with 29 professionals, reviewers who started from an LLM review focused on the flagged locations, found more low-severity issues and no more high-severity ones, and saved no time. The AI review steers attention.'
+    },
+    {
+        setup: 'An AI review agent proposes a code change. The author decides not to use it.',
+        question: 'What is the most common reason in large studies?',
+        a: 'Merge conflict',
+        b: 'Lost comment',
+        c: 'Incorrect suggestion',
+        e: 'Bad formatting',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Wrong Suggestions'],
+        explanation: 'Over half of unadopted AI agent suggestions in 278,790 conversations were incorrect or fixed another way in 2025-26, and incorrect suggestions were the leading reason agent comments stayed unresolved. Adopted ones added more complexity.'
+    },
+    {
+        setup: 'Your static analyzer reports 400 warnings, most of them false. A teammate proposes LLM triage.',
+        question: 'What did LLM triage do at Tencent?',
+        a: 'Missed most bugs',
+        b: 'Cost too much',
+        c: 'Removed false alarms',
+        e: 'Added new warnings',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Warning Triage'],
+        explanation: 'In 2026 at Tencent, hybrid LLM and static analysis eliminated 94 to 98 percent of false positives with high recall, at seconds and cents per alarm. A 2024 study reported 81 percent precision on 9,547 warnings. Triage is a good fit for LLMs.'
+    },
+    {
+        setup: 'You assume every AI-generated pull request on GitHub gets a human review before merge.',
+        question: 'What did analyses of the AIDev dataset find?',
+        a: 'Two reviews each',
+        b: 'One review each',
+        c: 'Mostly no review',
+        e: 'Three reviews each',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Review Coverage'],
+        explanation: 'Analyses of the AIDev dataset of 2024-25 agents found most AI-generated pull requests receiving no review, with reviews they got dominated by AI agents; one found 75.8 percent without a recorded human review. Human oversight is rarer than assumed.'
+    },
+    {
+        setup: 'An agent\'s merge rate is much higher in small hobby repositories than in popular ones.',
+        question: 'What does that difference mostly reflect?',
+        a: 'Agent skill',
+        b: 'Code length',
+        c: 'Repository standards',
+        e: 'Commit time',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Popular Repositories'],
+        explanation: 'Across 2.7 million agent pull requests in 2026, merge rates fell from 91.58 percent in repositories without stars to 60.05 percent in those with a thousand or more, inside every agent. A merge rate describes the repository as much as the agent.'
+    },
+    {
+        setup: 'A new developer uses a coding agent to open a large pull request.',
+        question: 'Compared with experienced developers\' pull requests, what happens?',
+        a: 'Merged sooner',
+        b: 'Reviewed less',
+        c: 'Accepted less',
+        e: 'Reverted never',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Novice Pull Requests'],
+        explanation: 'In 22,953 pull requests from 2025, those from less experienced developers drew 4.52 times more review comments, were accepted 31 percent less often and stayed open 5.16 times longer. The agent writes; the reviewer pays.'
+    },
 ];
 exports.default = aiCodeReviewJuniorQuestions;

@@ -536,5 +536,203 @@ const aiCodeReviewMidQuestions = [
         tags: ['Pull Request Outcomes', 'Agent Differences'],
         explanation: 'Reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones among 33,580 from 2025 agents, and another study put Codex below the human revert rate and Devin above it. Revert rates are agent-specific.'
     },
+    {
+        setup: 'A generated function solves a slightly different problem than the one you asked for.',
+        question: 'Which bug pattern from LLM taxonomies is this?',
+        a: 'Syntax error',
+        b: 'Type mismatch',
+        c: 'Misread prompt',
+        e: 'Merge conflict',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Misread Prompts'],
+        explanation: 'Taxonomies of bugs in code from Codex, CodeGen and PanGu-Coder in 2022, and from nine 2023-24 models, list misinterpreting the prompt among recurring patterns beside missed corner cases and hallucinated objects. Check the code against the request, not just the tests.'
+    },
+    {
+        setup: 'You ask an LLM to make a slow production endpoint faster.',
+        question: 'Where did LLMs struggle most in real performance tasks?',
+        a: 'Writing syntax',
+        b: 'Naming variables',
+        c: 'Finding hotspots',
+        e: 'Adding comments',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Hotspot Finding'],
+        explanation: 'On 65 real Java performance tasks in 2025, LLM solutions were volatile and lagged human developers, and the main limitation was pinpointing the hotspot. Merged agent performance fixes in 2026 often failed to deliver. Profile first, then ask.'
+    },
+    {
+        setup: 'GPT-5 reconstructed a missing file in real repositories with the full codebase in context.',
+        question: 'Roughly what share did it pass?',
+        a: 'About 90 percent',
+        b: 'About 70 percent',
+        c: 'About 38 percent',
+        e: 'About 5 percent',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Masked Files'],
+        explanation: 'GPT-5 passed 37.57 percent of masked-file reconstructions under strict tests in 2026, GPT-4 passed 20.73 percent of EvoCodeBench in 2024, and the best model passed 45.6 percent of class-level tasks. Repository work stays hard even for frontier models.'
+    },
+    {
+        setup: 'An open model wrote C code, then was asked to point out errors in that code.',
+        question: 'How well did it find them?',
+        a: 'Very well',
+        b: 'Fairly well',
+        c: 'Very poorly',
+        e: 'Perfectly',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Own Errors'],
+        explanation: 'General-purpose open models in 2024 performed very poorly at detecting errors and safety issues in their own C code, yet fixed much of it once handed failing tests or analyzer reports. Detection is the weak step, so supply it from outside.'
+    },
+    {
+        setup: 'An agent repairs code from test failures. Syntax and name errors vanish fast, one failure remains.',
+        question: 'Which error type is likely left?',
+        a: 'Syntax error',
+        b: 'Import error',
+        c: 'Assertion failure',
+        e: 'Name error',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Assertion Failures'],
+        explanation: 'Across seven 2025 models, iterative self-repair fixed assertion failures, the logic mistakes, only about 45 percent of the time, against much higher rates for syntax and name errors. What remains is the bug a human must read for.'
+    },
+    {
+        setup: 'Your generated tests let several planted bugs survive. You can tell the model which ones.',
+        question: 'What does that feedback tend to do?',
+        a: 'Nothing measurable',
+        b: 'Fewer bugs caught',
+        c: 'More bugs caught',
+        e: 'Slower builds',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Surviving Mutants'],
+        explanation: 'Feeding surviving mutants back to the model caught up to 28 percent more faulty snippets in 2023 and beat vanilla prompting in 2025, and Meta engineers accepted 73 percent of mutation-guided tests in 2025. Specific misses make specific tests.'
+    },
+    {
+        setup: 'An agent pull request reimplements a helper your repository already has. Reviewers approve it warmly.',
+        question: 'What does this pattern illustrate?',
+        a: 'Careful review',
+        b: 'Rare accident',
+        c: 'Plausibility bias',
+        e: 'Good reuse',
+        mmr: 200,
+        tags: ['Human Review', 'Missed Reuse'],
+        explanation: 'A 2026 study of 2025 agent pull requests found more redundancy and missed reuse, yet more neutral or positive reviewer sentiment than toward human ones. The authors read it as surface plausibility masking debt. Tidy code still needs a reuse check.'
+    },
+    {
+        setup: 'A junior developer is asked to approve generated Python they did not write.',
+        question: 'How well do beginners understand such code?',
+        a: 'Very well',
+        b: 'As seniors',
+        c: 'Often poorly',
+        e: 'Always perfectly',
+        mmr: 200,
+        tags: ['Human Review', 'Junior Reviewers'],
+        explanation: 'In 2025, 32 CS1 students understood generated implementations on 32.5 percent of 160 tasks, and a 2024 study of 120 beginners found the same struggles, with automation bias a named barrier. Pair beginners with tests, not just approval rights.'
+    },
+    {
+        setup: 'You want to learn why maintainers reject agent pull requests in your ecosystem.',
+        question: 'What will most rejected pull requests tell you directly?',
+        a: 'Clear reasons',
+        b: 'Long threads',
+        c: 'Very little',
+        e: 'Formal reviews',
+        mmr: 200,
+        tags: ['Human Review', 'Silent Closures'],
+        explanation: '84.2 percent of rejected agent pull requests from 2025 agents closed without inline feedback, and lack of meaningful reviewer engagement was itself a rejection pattern in 600 analyzed cases. You must infer most reasons yourself.'
+    },
+    {
+        setup: 'You log how long students look at each AI completion before accepting it.',
+        question: 'Which pattern went with better attention-check scores?',
+        a: 'Faster accepts',
+        b: 'More accepts',
+        c: 'Longer dwell',
+        e: 'Fewer edits',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Dwell Time'],
+        explanation: 'In a 2026 study, higher tab-accept rates went with worse attention-check performance, and longer dwell time went with better. It is an association. Slowing down at the accept key is a cheap habit.'
+    },
+    {
+        setup: 'Developers both over-trust and under-trust AI code. You can show runtime values as they type.',
+        question: 'What did live programming do to reliance?',
+        a: 'Raised overreliance',
+        b: 'Raised underreliance',
+        c: 'Reduced both',
+        e: 'Changed neither',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Live Values'],
+        explanation: 'In a 2023 study with 17 participants, live programming lowered the cost of validating AI programs by running them and reduced both over- and under-reliance; a test-driven workflow did the same for 15 programmers. Cheap execution calibrates trust.'
+    },
+    {
+        setup: 'You add explanations to AI answers, but reviewers still accept wrong ones.',
+        question: 'What must an explanation do to reduce overreliance?',
+        a: 'Sound confident',
+        b: 'Run longer',
+        c: 'Ease checking',
+        e: 'Use jargon',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Checking Cost'],
+        explanation: 'Five 2022 studies with 731 participants found overreliance fell only when checking the AI\'s answer became cheaper, and rose with task difficulty. An explanation that does not lower the cost of verification does not help.'
+    },
+    {
+        setup: 'Your AI reviewer reports ten bugs on a release branch. You must decide what to do.',
+        question: 'What share should you expect to be real?',
+        a: 'All of them',
+        b: 'Nine of them',
+        c: 'About half',
+        e: 'None of them',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Confirmation Rate'],
+        explanation: 'In 2026, about half of the bugs Copilot code review raised in two professional projects were confirmed, and a multi-model campaign discarded about 80 percent of proposed defects. Mainstream 2024 LLMs detected poorly whether an issue existed at all. Verify before acting.'
+    },
+    {
+        setup: 'You ask an LLM to judge generated code correct or not, without giving it the task description.',
+        question: 'What happens to its accuracy?',
+        a: 'It improves',
+        b: 'It holds',
+        c: 'It drops',
+        e: 'It doubles',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Missing Context'],
+        explanation: 'With problem descriptions, GPT-4o and Gemini 2.0 Flash classified correctness right 68.5 and 63.9 percent of the time in 2025, and both did worse without them. An LLM reviewer judges against the spec it is given.'
+    },
+    {
+        setup: 'You audit comments from 13 code review agents on agent pull requests.',
+        question: 'How many agents averaged above 60 percent signal?',
+        a: 'All thirteen',
+        b: 'Ten of them',
+        c: 'Just one',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Signal Ratio'],
+        explanation: 'On 2025 AIDev data, 12 of 13 code review agents had an average signal ratio below 60 percent, and agent-only reviewed pull requests merged at 45.2 against 68.37 percent with human review. Most review-agent output was noise.'
+    },
+    {
+        setup: 'Two projects merge agent changes. One reviews almost all of them, the other few.',
+        question: 'Which one carries more later maintenance on agent code?',
+        a: 'The reviewing one',
+        b: 'Neither one',
+        c: 'The non-reviewing one',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Review Rates'],
+        explanation: 'Across 182 repositories in 2026, each 10-point rise in the no-review rate went with about 6 percent more agent maintenance burden. The study shows association, not cause, but skipped review comes back as later fixes.'
+    },
+    {
+        setup: 'Five agents open pull requests against the same busy branch on one morning.',
+        question: 'Roughly how often did agent pull requests hit merge conflicts?',
+        a: 'About 2 percent',
+        b: 'About 10 percent',
+        c: 'About 28 percent',
+        e: 'About 80 percent',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Parallel Agents'],
+        explanation: 'Merge simulation of over 107,000 agent pull requests from 2025-26 found a 27.67 percent conflict rate. Agents branch from a snapshot and the target moves. Serialize or rebase agent work on busy branches.'
+    },
+    {
+        setup: 'An agent opens a pull request labelled as security hardening.',
+        question: 'How do such agent pull requests usually fare?',
+        a: 'Merged faster',
+        b: 'Merged equally',
+        c: 'Reviewed longer',
+        e: 'Merged unread',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Security Labels'],
+        explanation: 'Among 33,000 AIDev pull requests from 2025 agents, security-related ones merged less often and waited longer for review, and rejection tracked complexity and verbosity rather than the topic. Heightened scrutiny shows up as latency.'
+    },
 ];
 exports.default = aiCodeReviewMidQuestions;
