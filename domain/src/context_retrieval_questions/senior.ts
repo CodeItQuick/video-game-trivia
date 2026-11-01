@@ -133,7 +133,205 @@ const contextRetrievalSeniorQuestions = [
         explanation: 'Positional bias can be reduced without retraining. Shuffling the documents across several runs ' +
             'and choosing the most central answer improved accuracy by up to 24 percent, and calibrating attention ' +
             'for position improved retrieval results by up to 15 points. Both cost extra computation.'
-    }
+    },
+    {
+        setup: 'An audit checks Google AI summaries whose answers were wrong.',
+        question: 'How often was the right evidence in the cited sources?',
+        a: 'Never, wrong answers always cite wrong pages',
+        b: 'In about one in twenty wrong answers',
+        c: 'In more than half of the wrong answers',
+        e: 'Only when the summary cited one source',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Evidence Use'],
+        explanation: 'A 2026 audit of Google AI summaries on 14,175 queries found 32.31 percent incorrect, and 56.16 percent of those errors occurred even though the cited sources held supporting evidence. Retrieval found it, and generation did not use it.'
+    },
+    {
+        setup: 'You test models with retrieved context that is unanswerable, contradictory or counterfactual.',
+        question: 'How did larger models compare on staying faithful to it?',
+        a: 'Larger models were always more faithful',
+        b: 'Only larger models noticed the contradictions',
+        c: 'Larger models were not reliably more faithful',
+        e: 'Smaller models refused every such question',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Faithfulness'],
+        explanation: 'FaithEval, 4.9K problems over open and proprietary models of 2024, found even state-of-the-art models often fail to stay faithful to unanswerable, inconsistent or counterfactual context, and larger models were not necessarily more faithful.'
+    },
+    {
+        setup: 'An audit checks claims that Gemini 2.5 Pro made while citing videos as evidence.',
+        question: 'What did most unsupported claims look like?',
+        a: 'Direct contradictions of the cited video',
+        b: 'Quotes copied from the wrong video',
+        c: 'Precise details and overstatements not in the source',
+        e: 'Claims about events after the video date',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Unsupported Claims'],
+        explanation: 'A 2026 audit of 11,943 claim and video pairs found 3.7 to 18.7 percent unsupported, mostly invented specifics and overstatements rather than contradictions. Claims that departed from the source wording were more likely unsupported.'
+    },
+    {
+        setup: 'Your single-vector embedding search fails on queries that combine several conditions.',
+        question: 'What do 2025 and 2026 studies say about this?',
+        a: 'A larger model and more data will fix it',
+        b: 'Lowering the similarity threshold fixes it',
+        c: 'Multi-vector models do markedly better here',
+        e: 'Only reranking can return such sets',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Multi-Vector'],
+        explanation: 'Three 2025 and 2026 studies found state-of-the-art single-vector models fail on datasets built to need certain combinations of documents, and fine-tuning closed little of the gap. Multi-vector models were markedly stronger.'
+    },
+    {
+        setup: 'You pick a vector search method from a public benchmark ranked by recall and latency.',
+        question: 'What happened when methods were re-ranked by application metrics?',
+        a: 'The ranking stayed the same',
+        b: 'Latency became the only metric that mattered',
+        c: 'The order changed substantially',
+        e: 'All methods scored the same',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Benchmarks'],
+        explanation: 'A 2025 benchmark of 13 vector search methods over eight datasets re-ranked them by application metrics and found substantial deviations from recall-latency rankings. Losses came from the embedding, the metric and the data distribution.'
+    },
+    {
+        setup: 'A small local model rewrites each user question before retrieval, then answers from the results.',
+        question: 'How did this compare with plain retrieval in one study?',
+        a: 'It roughly doubled answer accuracy',
+        b: 'It removed the need for a retriever',
+        c: 'No better, with added latency and failures',
+        e: 'Better only for long questions',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Query Rewriting'],
+        explanation: 'A 2026 study of 12 quantized local generators found same-model query rewriting did not outperform standard retrieve-then-answer, while adding latency and failure exposure. One rewrite prompt was tested, so other rewriters can differ.'
+    },
+    {
+        setup: 'You compare LLM-guided chunking with simple paragraph splitting for search across a whole corpus.',
+        question: 'Which did a 2026 reproduction study favor there?',
+        a: 'LLM-guided chunking by a wide margin',
+        b: 'Neither, because chunking has no effect',
+        c: 'Simple structure-based splitting, matching or beating it',
+        e: 'Fixed character windows of 100 characters',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Chunking Method'],
+        explanation: 'A 2026 SIGIR reproduction found simple structure-based methods match or beat LLM-guided chunkers for corpus search, while an LLM-guided chunker did best for search inside one long document. The setting decides.'
+    },
+    {
+        setup: 'Your PDF pipeline answers text questions well but struggles on some others.',
+        question: 'Which questions showed the biggest gaps between pipelines?',
+        a: 'Short questions about single words',
+        b: 'Questions answered in the first paragraph',
+        c: 'Questions that depend on tables',
+        e: 'Questions phrased as yes or no',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Tables'],
+        explanation: 'A 2026 study over 1,706 pages found table-dependent questions drove the largest accuracy differences, with a 33-point gap between basic and hierarchical splitting. Structure-aware table chunking also won on course documents.'
+    },
+    {
+        setup: 'Your chunking is poor, so you upgrade to a much larger embedding model instead.',
+        question: 'What do multi-model chunking studies predict?',
+        a: 'The larger model fully hides the bad chunks',
+        b: 'Chunking stops mattering above a model size',
+        c: 'Scores rise, but poor chunking still costs you',
+        e: 'The larger model makes chunking worse',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Embedding Choice'],
+        explanation: 'Studies in 2025 and 2026 across five or more embedding models found larger models score higher but stay sensitive to poor segmentation. Better chunking and better embeddings give complementary gains.'
+    },
+    {
+        setup: 'You compare summarizing, filtering and rewording retrieved documents before generation.',
+        question: 'What decided accuracy across these representations?',
+        a: 'How short the final representation was',
+        b: 'Whether it was written as bullet points',
+        c: 'Whether the answer-bearing content survived intact',
+        e: 'How formal the rewritten wording was',
+        mmr: 300,
+        tags: ['Context Selection', 'Answer Retention'],
+        explanation: 'A 2026 comparison of fourteen representations across four generators found answer retention was the primary determinant. When the answer survived, wording, structure, length and query-dependence had limited effect.'
+    },
+    {
+        setup: 'Your compressor was trained on English. You apply it to Lithuanian and Chinese retrieved context.',
+        question: 'What did a cross-lingual audit find?',
+        a: 'It works equally well in every language',
+        b: 'It compresses non-English text less',
+        c: 'It strips useful content from non-English text',
+        e: 'It translates the context into English first',
+        mmr: 300,
+        tags: ['Context Selection', 'Compression Languages'],
+        explanation: 'A 2026 audit over ten languages and eleven target models found English-trained compressors stripped useful content from non-English contexts at keep rates where English survived. Chinese retained essentially nothing at one setting.'
+    },
+    {
+        setup: 'You add LLMLingua prompt compression to cut latency in a retrieval service.',
+        question: 'When did compression actually speed things up end to end?',
+        a: 'Always, on any prompt and any hardware',
+        b: 'Never, since compression adds no overhead',
+        c: 'Only when length, ratio and hardware matched',
+        e: 'Only on prompts under 100 tokens',
+        mmr: 300,
+        tags: ['Context Selection', 'Compression Speed'],
+        explanation: 'A 2026 study of 30,000 queries over several open LLMs and three GPU classes found up to 18 percent speed-up when prompt length, compression ratio and hardware matched. Outside that window, the compression step cancelled the gain.'
+    },
+    {
+        setup: 'In a production pipeline, you reorder retrieved passages so the best ones sit at the start and end.',
+        question: 'What did a study of real pipelines find?',
+        a: 'It fixes the main production problem',
+        b: 'It doubled accuracy on every benchmark',
+        c: 'No better than random shuffling',
+        e: 'It works only with one passage',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Reordering'],
+        explanation: 'A 2025 study found real retrievers also put distracting passages at the top ranks, so the position effect penalizes both kinds. Reordering to suit position bias did no better than random shuffling.'
+    },
+    {
+        setup: 'You can retrieve more documents and run more generation steps per question, at higher compute.',
+        question: 'What did a study find with that budget allocated well?',
+        a: 'Gains stopped after the first extra step',
+        b: 'Accuracy fell as compute grew',
+        c: 'Gains grew nearly linearly with compute',
+        e: 'Only the retriever\'s compute mattered',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Inference Scaling'],
+        explanation: 'A 2024 study on long-context models found that with an optimal allocation, retrieval performance grew nearly linearly with inference compute, up to 58.9 percent over standard retrieval.'
+    },
+    {
+        setup: 'You keep the right document in first place and shuffle the other four retrieved documents.',
+        question: 'What happens to the model\'s answers across orderings?',
+        a: 'They stay identical every time',
+        b: 'Only the answer length changes',
+        c: 'They still change substantially',
+        e: 'They improve with each new order',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Document Order'],
+        explanation: 'A 2026 study with top-5 retrieval on three QA datasets found answers varied substantially across permutations of the retrieved set, even with the gold document fixed in first place.'
+    },
+    {
+        setup: 'You give a model accurate API documentation for a private library it has never seen.',
+        question: 'What do studies find about its API usage?',
+        a: 'Accurate documentation removes all API errors',
+        b: 'The model ignores documentation entirely',
+        c: 'It still misuses the APIs fairly often',
+        e: 'It only fails on very old libraries',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Private Libraries'],
+        explanation: 'Two 2026 studies found that even with accurate documentation in context, models still misuse private-library APIs. Documentation tells a model what to call more than how to call it.'
+    },
+    {
+        setup: 'Your retrieved documentation describes an API that changed after the model\'s training.',
+        question: 'What did a study of 270 real API updates find?',
+        a: 'Models adopt the new API every time',
+        b: 'Models refuse to write the code',
+        c: 'Models often keep the outdated usage',
+        e: 'Only small models ever see the update',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'API Evolution'],
+        explanation: 'A 2026 study of 270 API updates across eight Python libraries and 11 models found only 42.55 percent of code executable without full documentation, and 66.36 percent with structured documentation. Models kept outdated patterns.'
+    },
+    {
+        setup: 'Your code generator produces calls that do not match your project\'s types and APIs.',
+        question: 'What fixed many of these errors in studies?',
+        a: 'Sampling more answers at random',
+        b: 'Shortening the prompt to the function alone',
+        c: 'Checking output against the repository statically',
+        e: 'Using a model with a longer context',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Static Analysis'],
+        explanation: 'A 2023 study let static analysis guide decoding, and a 1.1B model beat text-davinci-003 on compilation. A 2024 study fed compiler feedback back in and improved GPT-3.5-Turbo and Code Llama by over 80 percent.'
+    },
 ];
 
 export default contextRetrievalSeniorQuestions;

@@ -132,7 +132,205 @@ const contextRetrievalStaffQuestions = [
         explanation: 'Self-consistency helps on short tasks, but on long-context tasks one 2024 study found it ' +
             'degraded performance, because every sample shares the same positional bias and voting amplifies it. ' +
             'The damage grew with context length and with smaller models.'
-    }
+    },
+    {
+        setup: 'Your team plans to grade citation support automatically instead of with human raters.',
+        question: 'Where do automatic faithfulness metrics fall short?',
+        a: 'They cannot score any citation at all',
+        b: 'They only fail on non-English text',
+        c: 'Telling partial support from full or none',
+        e: 'They overrate citations from long sources',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Faithfulness Metrics'],
+        explanation: '2024 comparisons against human judgment found no single faithfulness metric best, and the best struggled to separate partial support from full or none. A 2026 study found RAGAs faithfulness of limited reliability.'
+    },
+    {
+        setup: 'You compare a model\'s answers with and without web search added.',
+        question: 'How did adding search change its language?',
+        a: 'It added more hedging and caveats',
+        b: 'It made no change to the wording',
+        c: 'It cut hedging while keeping confident language',
+        e: 'It made answers longer and more cautious',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Hedging'],
+        explanation: 'A 2026 study of 11,000 queries over five systems found adding search reduced hedging by up to 60 percent while preserving confident language. A grounded answer can sound more certain than its sources justify.'
+    },
+    {
+        setup: 'You plan to train a model to judge whether each claim is supported by its cited evidence.',
+        question: 'How hard did a 2024 benchmark find this task?',
+        a: 'Solved, at over 99 percent accuracy',
+        b: 'Easy for any general model zero-shot',
+        c: 'Hard, near 80 percent F1 when fine-tuned',
+        e: 'Impossible, at chance for every model',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Attribution'],
+        explanation: 'AttributionBench, compiled from existing attribution datasets, found a fine-tuned GPT-3.5 reached only about 80 percent macro-F1. Most errors came from missed nuance and from information the model did not see.'
+    },
+    {
+        setup: 'Two teams index the same embeddings with HNSW, inserting the vectors in different orders.',
+        question: 'What did a 2024 study find about their recall?',
+        a: 'Insertion order cannot change the recall',
+        b: 'Only the embedding dimension matters here',
+        c: 'Recall shifted by up to 12 points',
+        e: 'Recall always equals exact search',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Index Recall'],
+        explanation: 'A 2024 study using the default parameters of popular vector databases found HNSW recall against exact search tracks intrinsic dimensionality and insertion order, shifting by up to 12 points and reordering model rankings by up to three places.'
+    },
+    {
+        setup: 'Your team assumes any modern embedding model beats BM25 zero-shot on Dutch documents.',
+        question: 'What did a 2024 Dutch benchmark find?',
+        a: 'Every dense model beat BM25 easily',
+        b: 'No dense model came close to BM25',
+        c: 'Only the larger dense models beat it',
+        e: 'BM25 failed on every Dutch dataset',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Zero-Shot Embeddings'],
+        explanation: 'E5 in 2022 was the first unsupervised model to beat BM25 on BEIR, but in a 2024 Dutch benchmark only the larger dense models did. Smaller multilingual models still fell behind.'
+    },
+    {
+        setup: 'Your retrieval must serve eleven languages, with no training data in most of them.',
+        question: 'Which retrieval design did multilingual studies favor?',
+        a: 'Dense retrieval alone, tuned on English',
+        b: 'Keyword search alone, with stemming',
+        c: 'Keyword and dense retrieval combined',
+        e: 'Whichever model has the most parameters',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Multilingual'],
+        explanation: 'Studies from 2021 to 2023 found combining keyword and dense retrieval beat either alone, most clearly out of domain and outside English. One study measured 20.4 percent relative gain over the dense model.'
+    },
+    {
+        setup: 'A study prepends real heading paths to chunks, and tests shuffled headings as a placebo.',
+        question: 'What did the preregistered ablation conclude?',
+        a: 'Any prepended text helps equally',
+        b: 'Heading paths hurt retrieval quality',
+        c: 'Real headings helped, but only slightly',
+        e: 'Only two-stage hierarchical retrieval helped',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Headings'],
+        explanation: 'A 2026 preregistered ablation on Wikipedia and QASPER found structure-aligned chunks with real heading paths beat contextualized windows and the placebo, with small effects. Naive two-stage hierarchical retrieval hurt.'
+    },
+    {
+        setup: 'Your pipeline spends one LLM call per chunk to generate titles, keywords and summaries.',
+        question: 'What did a preregistered study find this bought?',
+        a: 'A large gain over any plain chunk',
+        b: 'Better results only for dense retrievers',
+        c: 'No measurable gain over a free section path',
+        e: 'Lower cost than contextual retrieval and BM25',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Enrichment'],
+        explanation: 'A 2026 study with a committed analysis plan found per-chunk LLM enrichment showed no planned-comparison gain over a free section-path prefix under hybrid and BM25 retrieval. Structural chunks themselves did help.'
+    },
+    {
+        setup: 'Your editors rewrite knowledge-base articles into the versions they believe will retrieve best.',
+        question: 'How well did people judge retrievability in one study?',
+        a: 'Engineers judged it far better than LLMs',
+        b: 'LLMs judged it nearly perfectly',
+        c: 'Neither people nor LLMs beat chance',
+        e: 'Both agreed with retrieval nine times in ten',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Retrievability'],
+        explanation: 'A 2026 study had five engineers and five LLMs pick which of two document versions would retrieve better. Majority decisions fell at or below chance, so retrievability has to be measured, not judged by reading.'
+    },
+    {
+        setup: 'You attach confidence scores and structured records to every retrieved passage before generation.',
+        question: 'What did a study of 24,000 responses find?',
+        a: 'Richer context always gave better answers',
+        b: 'Only frontier models used the scores',
+        c: 'Most of the enrichment reduced accuracy',
+        e: 'Every model ignored the confidence scores',
+        mmr: 400,
+        tags: ['Context Selection', 'Context Enrichment'],
+        explanation: 'A 2026 study over six benchmarks and four models found most enrichment reduced accuracy, and models told to use confidence scores complied yet answered worse. Aligned metadata let a smaller model beat a frontier one by 19 F1 points.'
+    },
+    {
+        setup: 'A team prunes from the retrieval corpus the facts that the model already answers correctly.',
+        question: 'What happened to quality and retrieval speed?',
+        a: 'Quality collapsed on the pruned questions',
+        b: 'Speed fell because the index grew',
+        c: 'Little quality loss and faster retrieval',
+        e: 'Quality rose by over twenty points',
+        mmr: 400,
+        tags: ['Context Selection', 'Corpus Pruning'],
+        explanation: 'A 2025 study pruned 30 percent of a Wikipedia corpus, sped retrieval by 27 percent and lost under 2 points. Redundant knowledge had hurt questions the model could answer alone.'
+    },
+    {
+        setup: 'You remove exact duplicate chunks before they reach the prompt, across two very different corpora.',
+        question: 'Where did deduplication save the most context?',
+        a: 'On clean academic benchmark corpora',
+        b: 'Equally on every kind of corpus',
+        c: 'On enterprise-style document patterns',
+        e: 'Nowhere, since duplicates never occur',
+        mmr: 400,
+        tags: ['Context Selection', 'Deduplication'],
+        explanation: 'A 2026 study found byte-exact deduplication cut 24.03 percent of context on enterprise patterns against 0.16 percent on BEIR, with no measurable quality loss across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1.'
+    },
+    {
+        setup: 'Your team reproduces a lost-in-the-middle result using only twenty test topics.',
+        question: 'What did a reproducibility study warn about this?',
+        a: 'Topic count has no effect on the result',
+        b: 'More topics always hide the effect',
+        c: 'Small topic sets can mask or exaggerate it',
+        e: 'Only proprietary models show the effect',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Test Design'],
+        explanation: 'A 2026 SIGIR reproducibility study found topic sampling a major source of variance: small topic sets can mask or exaggerate ordering effects. It also found idealized results did not always transfer to retriever-fed pipelines.'
+    },
+    {
+        setup: 'Your vendor says a 1M-token window makes your retrieval pipeline obsolete.',
+        question: 'What do 2023 to 2025 comparisons conclude?',
+        a: 'Long context now wins for every task',
+        b: 'Retrieval now wins for every task',
+        c: 'The better choice depends on model and task',
+        e: 'Both now perform identically everywhere',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Long Context or Retrieval'],
+        explanation: 'Comparisons from 2023 to 2025 found no general winner: model size, long-context ability, context length, task type and the retrieved chunks decided it. In 2024, retrieval with many chunks beat direct long context on the same 70B models.'
+    },
+    {
+        setup: 'Your model retrieves every relevant fact, and you pad the rest of the input with whitespace.',
+        question: 'What happened to accuracy as the padding grew?',
+        a: 'Nothing, since whitespace carries no meaning',
+        b: 'It rose, because the facts stood out',
+        c: 'It fell, though every fact was present',
+        e: 'It fell only for math problems',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Input Length'],
+        explanation: 'A 2025 study across five models including GPT-4o found input length alone degraded performance by 13.9 to 85 percent, even with perfect retrieval and whitespace padding, all within the claimed window.'
+    },
+    {
+        setup: 'Your IDE completion must stay under 200 ms while using cross-file context.',
+        question: 'What did a production deployment at Ant Group find?',
+        a: 'Cross-file context cannot fit that budget',
+        b: 'Only similar-code context raised acceptance',
+        c: 'Mixed context raised acceptance by 18 percent',
+        e: 'Acceptance fell once context was added',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Production Completion'],
+        explanation: 'A 2026 report at Ant Group, serving over 10,000 developers, combined dependency context from static analysis with similar-code context. It raised completion acceptance by 18 percent within a 200 ms budget and used a quarter of baseline tokens.'
+    },
+    {
+        setup: 'A team must choose between a far larger code model and a small one trained to use repository context.',
+        question: 'What did 2023 studies find about the small one?',
+        a: 'It always loses to the larger model',
+        b: 'It needs the larger model to rerank',
+        c: 'It can outperform the much larger model',
+        e: 'It only wins on documentation tasks',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Small Models'],
+        explanation: 'A 2023 study trained a model with repository context that beat the 73 times larger CodeGen-16B on single-line completion. Another 2023 study let a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation.'
+    },
+    {
+        setup: 'For project-specific completion, imports for the needed internal APIs often do not exist yet.',
+        question: 'Which retrieved context beat similar code snippets?',
+        a: 'The full text of the open file only',
+        b: 'Random functions from the same project',
+        c: 'Inferred internal API usage information',
+        e: 'Public documentation of the language',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Internal APIs'],
+        explanation: 'A 2025 study inferred internal API information without relying on import statements, and beat similar-code retrieval by 22.72 percent relative in exact match on CrossCodeEval and a new benchmark.'
+    },
 ];
 
 export default contextRetrievalStaffQuestions;

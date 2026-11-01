@@ -16937,8 +16937,36 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-365 · Grow the Context & Retrieval bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-359, QUIZ-364
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** Three a cell. The no-empty-cell guard ships in this diff and
+the floor is ratcheted to 14. Domain 445 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 6 | 4 | 3 | 8 | 21 |
+| Search & Ranking | 5 | 5 | 6 | 4 | 20 |
+| Chunking & Document Preparation | 4 | 4 | 3 | 3 | 14 |
+| Context Selection | 4 | 6 | 5 | 4 | 19 |
+| Long Context & Placement | 5 | 4 | 8 | 5 | 22 |
+| Code & Repository Context | 4 | 5 | 3 | 4 | 16 |
+
+**Zero empty cells of 24, floor 14, tier spread 1.00x.** Every line is past
+ten, so QUIZ-366 can run. 112 questions key 109 distinct claims, the most on
+any one claim is two, and 13 new questions carry a folklore distractor. No
+answer was flagged for length by QUIZ-358, so nothing was levelled.
+
+**The scripts ran the round.** The append refused nothing. A pre-append check
+of the batch caught one stem over ten words and one key at plus 40 percent,
+both fixed before the apply, so `answer-length-stats.mjs` reads 0 of 28 per
+tier file. Friction 0 of 72 on the new questions; the 14 flags are all stems
+written before E28. The citation entry diff reads **72 added, 0 changed, 0
+removed**. All four tier files again ended without a trailing comma, the
+QUIZ-296 defect, and a one-line script added it before the build.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
