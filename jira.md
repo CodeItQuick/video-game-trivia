@@ -1689,7 +1689,10 @@ was enabled. That is the reason that the folded-comparison check gives
 comparison operator, so it does not report this shape. A single-line grep
 finds 17 hits across 14 files, in all three unit-test packages: `.every`,
 `.some`, `.has`, `.includes` and `.startsWith` inside `expect(...)`, then
-`toBe(true|false)`. Multi-line calls are not counted.
+`toBe(true|false)`. Multi-line calls are not counted. The audit of ten test
+files on 2026-11-01 found the same collapse in `expect(Array.isArray(x)).toBe(true)`:
+5 hits, for example `server/tests/app.test.js:61` and
+`server/tests/belief-audit.test.js:37`.
 
 **The cost:** a red run gives no value to debug from, and the gate reports
 the test as clean.
@@ -1701,6 +1704,192 @@ the test as clean.
   `.claude/skills/writing-tests/scripts/e2e/02-assertion-checks-too-little.test.mjs`
 - `writing-tests` names the matcher to use instead, for example
   `expect(buttons.filter(b => !b.disabled)).toEqual([])`
+
+---
+
+### QUIZ-504 · The test validator reads a for-loop counter as a variable reassigned inside a test
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the audit of ten high-smell test files against
+`validate-tests.mjs` on 2026-11-01. Three of the ten agents reported it, and a
+probe spec confirmed it.
+
+The "variable reassigned inside a test" info fires on the counter of
+`for (let draw = 0; draw < 3; draw++)`. That counter is loop state, not test
+state, and the `for` already fails as control flow. 9 of the 12 repo-wide
+info hits are loop counters, for example
+`domain/tests/tiered-questioner.test.ts:393`, `domain/tests/statistics.test.ts:211`
+and `server/tests/role-test-crediting.test.js:215`. **The cost:** with 3 real
+hits in 12, a reader learns to skip the info, which defeats it.
+
+**Acceptance Criteria:**
+- A `let` declared in a `for (` header is not reported as reassigned
+- A failing and a passing case in
+  `.claude/skills/writing-tests/scripts/e2e/10-hard-to-read-or-change.test.mjs`
+- The repo-wide info count drops to the 3 real hits
+
+---
+
+### QUIZ-505 · The test validator does not scan hook callbacks, or helpers for ambient state
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01, from
+`server/tests/app.test.js` and `server/tests/auth.test.js`. A probe spec
+confirmed both halves.
+
+- **Hooks.** `checkFile()` scans test bodies and named helpers. An inline
+  `beforeEach` or `afterEach` callback is neither, so an `if` or a `for` in it
+  is never reported. The agent counted 6 hooks with control flow, for example
+  `server/tests/app.test.js:528` and `:536`, and
+  `server/tests/answered-questions.test.js:25`.
+- **Helpers.** A module-level helper is checked for control flow only. The
+  ambient-state and fixed-sleep checks run on test bodies, so
+  `const stamp = () => Date.now()` called from a test passes. There are 0
+  hits today, so this half only guards new code.
+
+**The cost:** a setup that branches decides what every test in the file runs
+against, and the gate reports it as clean.
+
+**Acceptance Criteria:**
+- Each half is measured on the repo before it becomes a rule
+- Control flow in a hook is a warning, as in a helper, unless a measurement
+  shows that a failure is better
+- Each rule gets a failing and a passing case in its family file in
+  `.claude/skills/writing-tests/scripts/e2e/`
+
+---
+
+### QUIZ-506 · Three weak-assertion shapes pass the test validator
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01, from
+`frontend/test/features/game-over/Statistics.test.ts`,
+`server/tests/app.test.js`, `domain/tests/statistics.test.ts` and
+`domain/tests/tiered-questioner.test.ts`.
+
+`WEAK_ASSERTIONS` lists six shapes. These three pass for almost any value and
+are not in it:
+
+- `expect(wrapper.find('#x').exists()).toBe(true|false)`: 59 hits, 13 of them
+  in `Statistics.test.ts`.
+- `.not.toBeNull()` and `.not.toBeUndefined()`: 6 hits, for example
+  `server/tests/app.test.js:139` and `domain/tests/game.test.ts:499`.
+- `toBeGreaterThan(0)` or `toBeLessThan(0)` on a value that is not a length: 12
+  hits. `domain/tests/statistics.test.ts:239` asserts `toBeLessThan(0)` where
+  the test knows the value is -500.
+
+**The cost:** the gate counts weak assertions so that a reader looks at each
+one. A shape outside the list is never looked at.
+
+**Acceptance Criteria:**
+- Each shape is measured and read for noise before it joins the list
+- Each shape that joins gets a warning case and a passing case in
+  `.claude/skills/writing-tests/scripts/e2e/02-assertion-checks-too-little.test.mjs`
+- `writing-tests` lists the new shapes beside the existing six
+
+---
+
+### QUIZ-507 · The leak check does not follow a helper loaded with await import()
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the audit of `server/tests/role-test-crediting.test.js` on
+2026-11-01. A probe spec confirmed it.
+
+QUIZ-501 made the leak check follow a spec's relative imports one level. The
+importer reads only a static `import { … } from '…'`. A helper loaded inside a
+test with `const { sitRoleTest } = await import('./support/sittings.js')` is
+not read, so a stub that it sets up and never restores is not seen. There are
+7 dynamic imports in the test folders, for example
+`frontend/test/auth-session.test.ts:104`, `server/tests/auth.test.js:204` and
+`server/tests/role-test-crediting.test.js:207`. None of the helpers leaks today.
+
+**The cost:** the support-helper rule from QUIZ-501 has a way around it that
+the repo already uses.
+
+**Acceptance Criteria:**
+- A relative `await import()` is followed like a static import
+- A failing and a passing case in
+  `.claude/skills/writing-tests/scripts/e2e/04-fake-left-in-place.test.mjs`
+- The repo-wide leak count is measured before and after
+
+---
+
+### QUIZ-508 · Two e2e shapes read the page once and escape the validator
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the audit of `e2e/motion.spec.ts` and
+`e2e/double-click.spec.ts` on 2026-11-01. A probe spec confirmed both.
+
+- **A read held in a variable.** The one-time-read check looks only inside
+  `expect(…)`. `const steps = await page.evaluate(…)` and then
+  `expect(steps).toHaveLength(3)` read the page once and race the render, as
+  `expect(await ….count())` does. The method list also omits `evaluate`,
+  `allTextContents` and `boundingBox`. The agent found at least 11 candidates,
+  for example `e2e/accessibility.spec.ts:66` and `e2e/motion.spec.ts:73`.
+- **A probe that is only logged.** `console.log('MOTION_SAFE_GATED ' + reduced)`
+  at `e2e/motion.spec.ts:66` computes a value and asserts nothing about it.
+  The test still asserts elsewhere, so "every test asserts" passes. There are 9
+  `console.log` lines in test bodies, all in `e2e/motion.spec.ts` and
+  `e2e/accessibility.spec.ts`.
+
+**The cost:** e2e reads that do not wait are the main cause of flakes here
+(software_testing-14, strong), and a logged probe looks like a check.
+
+**Acceptance Criteria:**
+- Each shape is measured on the repo before it becomes a rule
+- Each rule gets a failing and a passing case in
+  `.claude/skills/writing-tests/scripts/e2e/09-assertion-runs-too-early.test.mjs`
+  or the family file that fits
+- `toPass` joins the web-first matchers, so an unawaited one fails
+
+---
+
+### QUIZ-509 · Four tests pass without checking what their titles claim
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01. No
+validator rule can see these, and each was confirmed by reading the code.
+
+- `frontend/test/quiz-registry/resolves-its-own-views.test.ts:19-45`. The tests
+  "finds itself by its own questionerType" and "falls back to the developer
+  quiz" call a local copy of the registry lookup, not the lookup that the
+  views use. If a view changes its key or its fallback, both stay green.
+- `frontend/test/features/game-over/Statistics.test.ts:413-439`. Four tests
+  titled "applies performance-… class" assert only that the chip exists. They
+  pass for any percentage and any class.
+- `e2e/motion.spec.ts:62-66`. The reduced-motion half computes `reduced` and
+  only logs it, so the test asserts nothing about reduced motion.
+- `server/tests/app.test.js:99`.
+  `expect([true, false, 'partial']).toContain(body.correctAnswer)` passes for
+  every value that the endpoint can return.
+
+**The cost:** each test reads as coverage of a behavior that nothing checks.
+
+**Acceptance Criteria:**
+- Each test is fixed one file at a time, with the `writing-tests` process
+- Each test asserts the behavior in its title, or the title is changed to
+  what it asserts
+- A fix that turns a test red is read before the code or the test changes
+
+---
+
+### QUIZ-510 · Three suites depend on inputs that the code under test reads and the test does not control
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01. The
+validator scans only test text, so it cannot see an input that `src/` reads.
+
+- `domain/tests/tiered-questioner.test.ts:393` and `:427` draw 20 to 40 times
+  through `Math.random` at `domain/src/questioners/tiered-questioner.ts:130`,
+  `:138` and `:189`, with no spy or seed. The agent estimates that the test at
+  line 398 misses a tier about once in 10,000 runs.
+- `server/tests/session-store.test.js:47` and `:55` build a `SessionStore` with
+  no `ttl`. The constructor at `server/src/session-store.js:11` then reads
+  `process.env.SESSION_TTL_MS`, so a set variable changes what the tests mean.
+- `server/tests/role-test-crediting.test.js:88` asserts that exactly 10
+  branches are touched, after a server-side random draw that the file does
+  not seed.
+
+**The cost:** a rare red run that is not a product failure, the same cost as
+QUIZ-490 and QUIZ-498.
+
+**Acceptance Criteria:**
+- Each test controls the input: a spy on `Math.random` restored in
+  `afterEach`, an explicit `ttl`, or a seeded draw
+- Each file is fixed one at a time, and its suite passes
 
 ---
 
@@ -21663,3 +21852,10 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
 | QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
 | QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | No        |
+| QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | No        |
+| QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | No        |
+| QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | No        |
+| QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | No        |
+| QUIZ-510 | Three suites depend on inputs that the code under test reads and the test does not control                                    | E2 Tech Debt | P3 | No        |
