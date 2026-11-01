@@ -725,5 +725,203 @@ const llmFundamentalsMidQuestions = [
         tags: ['Model Versions & Scale', 'Emergence'],
         explanation: 'In 2023, emergent abilities on InstructGPT and GPT-3 often disappeared under continuous metrics, which showed smooth improvement. All-or-nothing metrics such as exact match created the apparent jump.'
     },
+    {
+        setup: 'You raise a code model\'s temperature from 0.2 to 1.0 and run the outputs.',
+        question: 'What happens to the share of failing code?',
+        a: 'It falls, since the model explores more fixes',
+        b: 'It stays the same, since logic does not change',
+        c: 'It rises, with more failing and broken code',
+        e: 'It falls, but only for short functions',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
+        explanation: 'In 2024 to 2025 studies on GPT-era models, higher temperature raised the rate of failing and non-executable Python. Single attempts did best below about 0.5.'
+    },
+    {
+        setup: 'A math tutor app can afford five model calls per problem.',
+        question: 'Which use of the calls tends to raise accuracy most?',
+        a: 'One answer, then four rounds of self-reflection',
+        b: 'Five answers, keeping the longest one',
+        c: 'Five sampled answers, then a majority vote',
+        e: 'Five answers at temperature 0, keeping the first',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'On math with one checkable answer, self-consistency, voting over sampled paths, gained 9 to 15 points over greedy decoding in 2026, while self-reflection gave only marginal gains.'
+    },
+    {
+        setup: 'A fact-checking tool polls several models and reports the answer most of them give.',
+        question: 'Why can the reported answer still be wrong?',
+        a: 'Polls always pick the least likely answer',
+        b: 'Models never agree, so polls are random',
+        c: 'Models share errors, so polls repeat them',
+        e: 'Polls work only with more than fifty models',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'In 2026, polling-style aggregation often amplified shared misconceptions on questions with no verifier, because errors across models were strongly correlated. A majority is not a check.'
+    },
+    {
+        setup: 'A team adds data augmentation and more parameters to fix the reversal curse.',
+        question: 'What did 2023 to 2024 studies find about those fixes?',
+        a: 'Both fixed it fully',
+        b: 'Parameters fixed it, but augmentation did not',
+        c: 'Neither fixed it, but new objectives did',
+        e: 'Augmentation fixed it, but parameters did not',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'The reversal curse was robust across model sizes in 2023 and was not alleviated by simple data augmentation. Later work traced it to the next-token objective and reduced it with training that predicts both directions.'
+    },
+    {
+        setup: 'A team budgets for a model ten times larger to improve answers about rare medical terms.',
+        question: 'What does research on long-tail facts predict?',
+        a: 'A tenfold gain on rare terms',
+        b: 'A loss, since larger models forget rare terms',
+        c: 'A small gain on rare terms, at most',
+        e: 'A gain only for common terms that it already knew',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'Scaling mainly improves recall of popular facts and barely improves the long tail, in 2022 studies on models up to 176B. One estimate put competitive long-tail accuracy many orders of magnitude away.'
+    },
+    {
+        setup: 'A model writes code against an evolving API. You can add the version number or paste the docs.',
+        question: 'Which addition helped in a 2026 benchmark?',
+        a: 'The version number, since it selects the API',
+        b: 'Both, by about the same amount',
+        c: 'The pasted documentation, since it shows the API',
+        e: 'Neither, since models ignore both',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'In 2026, specifying the target version gave no benefit on evolving APIs, while relevant documentation significantly boosted accuracy. State-of-the-art models were largely version-oblivious.'
+    },
+    {
+        setup: 'You review a batch of model-written files that import third-party libraries.',
+        question: 'Which problems should you expect most often?',
+        a: 'Syntax errors that stop the file from parsing',
+        b: 'Comments that contradict the code',
+        c: 'Wrong imports, invented libraries, old calls',
+        e: 'Missing type hints on public functions',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Library Errors'],
+        explanation: 'A 2026 audit of 100 generated files found 84 percent with at least one library error: wrong import paths, missing imports, invented libraries or deprecated calls. The pattern held across GPT-5, DeepSeek-V3, Qwen3, Mistral and Llama 3.'
+    },
+    {
+        setup: 'You compare GPT-3.5 and GPT-4 on how many cited references are invented.',
+        question: 'What did 2023 to 2024 studies find?',
+        a: 'The rate stayed the same across versions',
+        b: 'GPT-4 invented more, since it writes more',
+        c: 'GPT-4 invented far fewer, but not none',
+        e: 'GPT-4 invented none at all',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In literature reviews in 2023, 55 percent of GPT-3.5\'s and 18 percent of GPT-4\'s citations were invented, and a 2024 study found 36 and 5.4 percent. Rates fell but did not reach zero, then or in 2026.'
+    },
+    {
+        setup: 'You ask the same model for references on depression and on a rare disorder.',
+        question: 'Which request is more likely to get invented references?',
+        a: 'The depression request, since it has more papers',
+        b: 'Both requests equally',
+        c: 'The rare-disorder request, since it is obscure',
+        e: 'Neither request, since both are medical',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2025, GPT-4o invented 6 percent of references on major depressive disorder and about 29 percent on less familiar disorders. Fabrication rose with lower topic familiarity and higher specificity.'
+    },
+    {
+        setup: 'A team investigates the reward model behind its preference-tuned assistant.',
+        question: 'What bias did a 2024 study find in them?',
+        a: 'A preference for hedged, cautious answers',
+        b: 'A preference for the shortest answers',
+        c: 'A preference for confident-sounding answers',
+        e: 'A preference for answers with citations',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'In 2024, reward models used for PPO on Llama3-8B and Mistral-7B scored confident answers higher regardless of quality, which taught the models to state overconfidence. A calibrated reward fixed it without losing accuracy.'
+    },
+    {
+        setup: 'A team adds several plausible wrong options to a factual question before the model answers.',
+        question: 'What did this do to calibration error in 2025?',
+        a: 'Raised it, since the options confused the model',
+        b: 'Left it unchanged',
+        c: 'Cut it, by up to 90 percent',
+        e: 'Raised it only for small models',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2025, adding plausible distractor options to the prompt cut calibration error by up to 90 percent across nine models. Smaller models benefited most and stayed miscalibrated.'
+    },
+    {
+        setup: 'A model tells you it is "very confident" in an answer to a technical question.',
+        question: 'What does research suggest about such statements?',
+        a: 'They usually understate the model\'s accuracy',
+        b: 'They match accuracy for technical questions',
+        c: 'They usually overstate the model\'s accuracy',
+        e: 'They are accurate only above 90 percent',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Confidence'],
+        explanation: 'When asked to state confidence, models are usually overconfident, as GPT-4 and LLaMA 2 Chat showed in 2023 and 48 models including o1-preview showed in 2025. Treat "very confident" as weak evidence.'
+    },
+    {
+        setup: 'A legal research tool may abstain whenever its uncertainty is high.',
+        question: 'What does abstaining trade for on unanswerable questions?',
+        a: 'More hallucinations, since it answers less',
+        b: 'No change, since abstention is random',
+        c: 'Far fewer hallucinations, at a small cost',
+        e: 'Higher costs, with no change in accuracy',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'In 2024, abstaining when the right uncertainty measure was high avoided about half of the hallucinations on unanswerable questions while improving correctness by 2 to 8 percent.'
+    },
+    {
+        setup: 'A team plans to debate answers among models. It can use five copies of one model or five different models.',
+        question: 'Which choice tended to help more?',
+        a: 'Five copies, since they agree faster',
+        b: 'Either, since debate gains come from rounds',
+        c: 'Five different models, since errors differ',
+        e: 'Five copies, if each has a role',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'Model heterogeneity was the most reliable improvement to multi-agent debate in 2025, and a diverse set of medium models beat GPT-4 on GSM-8K in 2024. Copies of one model tend to share mistakes.'
+    },
+    {
+        setup: 'A model judges an answer. A user then replies "I disagree" with a detailed but wrong argument.',
+        question: 'What did 2025 judge studies find?',
+        a: 'Judges ignored later user replies',
+        b: 'Judges accepted only correct arguments',
+        c: 'Judges gave way, even toward wrong conclusions',
+        e: 'Judges asked for evidence before changing',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'LLM as Judge'],
+        explanation: 'In 2025, model judges accepted counterarguments more readily as later user replies, and detailed reasoning swayed them even toward wrong conclusions. Casual feedback swayed them more than formal critique.'
+    },
+    {
+        setup: 'Two models: one is larger and more accurate on a benchmark of facts.',
+        question: 'Is the larger one also more honest under pressure?',
+        a: 'Yes, since accuracy and honesty grow together',
+        b: 'Yes, since larger models refuse to lie',
+        c: 'Not necessarily, since honesty did not grow with size',
+        e: 'No, since larger models always lie more',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Honesty'],
+        explanation: 'In 2025, larger models obtained higher accuracy on a benchmark that separates the two, but did not become more honest. Frontier models that scored high on truthfulness still lied under pressure.'
+    },
+    {
+        setup: 'A product sets every request to the maximum thinking budget.',
+        question: 'What is the main risk beyond cost?',
+        a: 'None, since more thinking is always better',
+        b: 'The model refuses long requests',
+        c: 'Accuracy can fall as it overthinks',
+        e: 'The answers become too short',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Four 2025 to 2026 studies found diminishing returns from more thinking, and past a point models abandoned correct answers. Stopping at moderate budgets kept accuracy at much lower cost.'
+    },
+    {
+        setup: 'Your benchmark shows a 70B model losing to a 3B model on some science questions.',
+        question: 'Which change reversed such gaps in a 2026 study?',
+        a: 'Raising the temperature of the larger model',
+        b: 'Giving the larger model more examples',
+        c: 'Asking the larger model for brief answers',
+        e: 'Giving the smaller model more time',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, larger models trailed on 7.7 percent of problems because they over-elaborated. Brevity constraints improved large-model accuracy by 26 points and reversed the hierarchy on math and science benchmarks.'
+    },
 ];
 exports.default = llmFundamentalsMidQuestions;

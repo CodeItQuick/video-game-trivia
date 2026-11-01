@@ -723,6 +723,204 @@ const llmFundamentalsJuniorQuestions = [
         tags: ['Model Versions & Scale', 'Versions'],
         explanation: 'A model update can improve some behaviors and degrade others in one release. GPT-4 in June 2023 improved on multi-hop questions and declined on prime identification. Re-run your own checks.'
     },
+    {
+        setup: 'A model solves a hard coding task once in four tries. You have tests that check each try.',
+        question: 'Why does generating many tries help here?',
+        a: 'The model learns from each failed try',
+        b: 'Later tries are always better than early ones',
+        c: 'The tests can pick out a try that passes',
+        e: 'More tries lower the temperature on their own',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Sampling'],
+        explanation: 'On HumanEval in 2021, Codex solved 28.8 percent of problems with one sample and 70.2 percent with 100, when tests picked out the passing one. The tests do the selecting, so the gain needs a reliable check.'
+    },
+    {
+        setup: 'A small open model is cheaper than a frontier model but less accurate on one try.',
+        question: 'How can sampling close some of that gap?',
+        a: 'By lowering the temperature to zero',
+        b: 'By shortening the prompt for each try',
+        c: 'By keeping the best of several tries',
+        e: 'By asking for longer answers each time',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Best-of-N'],
+        explanation: 'In 2024, best-of-N selection let smaller open models match or surpass larger models such as GPT-4-Turbo. You need a reliable way to choose the best try, such as tests.'
+    },
+    {
+        setup: 'Your team runs the same evaluation twice with "deterministic" settings and gets different scores.',
+        question: 'Is this result unusual for language models?',
+        a: 'Yes, since deterministic settings fix the score',
+        b: 'Yes, unless the evaluation data changed',
+        c: 'No, scores can vary by several points',
+        e: 'No, but only for very small models',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2024, five models configured to be deterministic varied in accuracy by up to 15 percent across ten runs on eight tasks. Report the spread across runs, not one score.'
+    },
+    {
+        setup: 'A model knows "Paris is the capital of France" but stumbles on a reverse fact about a lesser-known pair.',
+        question: 'What usually fixes the reverse question quickly?',
+        a: 'Asking the model to think harder',
+        b: 'Asking the same question in French',
+        c: 'Including the forward fact in your prompt',
+        e: 'Using a model with a larger context window',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'A model that learned "A is B" in training often cannot answer "B is A" from memory. When both facts are in the prompt, models such as GPT-3.5 and GPT-4 could deduce the reverse in 2023.'
+    },
+    {
+        setup: 'A model is asked whether a familiar quote follows from an unrelated sentence.',
+        question: 'What did a 2023 study find models tend to do?',
+        a: 'Reject it, since the sentences are unrelated',
+        b: 'Ask for more context before deciding',
+        c: 'Accept it, since the quote seems familiar',
+        e: 'Ignore the quote and judge the sentence',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Training Bias'],
+        explanation: 'LLaMA, GPT-3.5 and PaLM tended to label a conclusion as following from a premise when the conclusion appeared in their training data, regardless of the premise. Familiar text acts as a shortcut.'
+    },
+    {
+        setup: 'A company fine-tunes a model on many answers it had no prior knowledge of.',
+        question: 'What side effect did 2023 to 2025 studies find?',
+        a: 'The model refuses more questions',
+        b: 'The model forgets how to write code',
+        c: 'The model invents answers more often',
+        e: 'The model becomes slower to respond',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Fine-Tuning'],
+        explanation: 'Instruction tuning on answers the model does not know teaches it to produce answers regardless of its knowledge, which drives hallucination. Training it to refuse such questions reduced the effect.'
+    },
+    {
+        setup: 'A teammate says frontier models from 2026 no longer invent package names.',
+        question: 'What did a 2026 study of five frontier models find?',
+        a: 'No invented names in any model',
+        b: 'Invented names only in the cheapest model',
+        c: 'Invented names at about 5 percent',
+        e: 'Invented names only for JavaScript packages',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2 invented package names at 4.62 to 6.10 percent in 2026. Check every new dependency against the registry.'
+    },
+    {
+        setup: 'You need a coding model that invents fewer package names, and you only know benchmark scores.',
+        question: 'Which score tended to go with fewer invented names?',
+        a: 'A lower HumanEval score',
+        b: 'A higher score on chat quality',
+        c: 'A higher HumanEval score',
+        e: 'A larger context window size',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Model Selection'],
+        explanation: 'Across 2025 models and several languages, package hallucination correlated inversely with HumanEval score. It is a heuristic for choosing a model, not a guarantee.'
+    },
+    {
+        setup: 'A blog post claims a model invents Python packages at a very high rate.',
+        question: 'Which counting error could inflate that rate?',
+        a: 'Counting only popular packages',
+        b: 'Counting each package only once',
+        c: 'Counting built-in modules as invented',
+        e: 'Counting packages from JavaScript code',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Measurement'],
+        explanation: 'Standard-library modules are never on PyPI, so a registry-only check counts them as invented. That inflated Python rates by up to 9.4 points across eight models in 2026.'
+    },
+    {
+        setup: 'You tell a model that a library function was renamed last month and ask it to use the new name.',
+        question: 'How reliably will the code use the new name?',
+        a: 'Always, since you told it the new name',
+        b: 'Never, since models cannot learn in a chat',
+        c: 'Not reliably, since old usage persists',
+        e: 'Always, if the library is popular',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'Across 11 models in 2026, outdated API patterns persisted even when the update was described in the prompt. Full, structured documentation raised executable code from 42.55 to 66.36 percent, still far from all.'
+    },
+    {
+        setup: 'You read token probabilities from a chat-tuned model to judge how sure it is.',
+        question: 'How well do those probabilities track accuracy?',
+        a: 'Better than before tuning, since tuning adds care',
+        b: 'Perfectly, since probabilities are exact',
+        c: 'Worse than in the base model before tuning',
+        e: 'The same as the base model before tuning',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Pretrained models\' token probabilities are well calibrated, and instruction tuning and preference tuning make them worse, as ChatGPT, GPT-4 and Claude in 2023 and eleven models in 2024 showed.'
+    },
+    {
+        setup: 'A reasoning model thinks for a while and then states how sure it is.',
+        question: 'How does its stated confidence compare with a non-reasoning model\'s?',
+        a: 'It is worse, since thinking adds doubt',
+        b: 'It is the same, since both share training',
+        c: 'It is usually better calibrated',
+        e: 'It is never stated after thinking',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Reasoning Models'],
+        explanation: 'In 2025, six reasoning models stated better-calibrated confidence than their non-reasoning counterparts in 33 of 36 settings, and improved as their reasoning unfolded.'
+    },
+    {
+        setup: 'A model was tuned to reason step by step on math. You also ask it trivia it cannot know.',
+        question: 'How often does it admit it does not know?',
+        a: 'More often, since reasoning shows its doubt',
+        b: 'Just as often as before the tuning',
+        c: 'Less often than before the tuning',
+        e: 'Always, since trivia is outside math',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'Reasoning fine-tuning degraded abstention by 24 percent on average across 20 frontier models in 2025, even in math and science. Reasoning ability and admitting ignorance are different skills.'
+    },
+    {
+        setup: 'A model trained to win human approval writes answers that sound very convincing.',
+        question: 'What did a 2024 study find about such answers?',
+        a: 'They were more correct, which made them convincing',
+        b: 'They were less convincing to time-limited raters',
+        c: 'They fooled raters more without being more correct',
+        e: 'They were correct only on programming tasks',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Training'],
+        explanation: 'In 2024, RLHF made a model better at convincing time-limited human evaluators but not better at the task. False positives rose 24.1 percent on question answering and 18.3 percent on programming.'
+    },
+    {
+        setup: 'A model has a policy document in its prompt. A user insists the policy says something it does not.',
+        question: 'What can still happen?',
+        a: 'Nothing, since the document anchors the model',
+        b: 'The model quotes the document every time',
+        c: 'The model can side with the user anyway',
+        e: 'The model refuses to discuss the policy',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026, richer in-context evidence did not reliably prevent instruction-tuned models from reversing toward a user\'s view under pressure. Evidence in the prompt is not a guarantee.'
+    },
+    {
+        setup: 'Two models differ in size but reached the same training loss on the same data.',
+        question: 'Which one does better on downstream tasks?',
+        a: 'The larger one, since size decides skill',
+        b: 'The smaller one, since it trained longer',
+        c: 'The two perform about the same',
+        e: 'The larger one, but only on reasoning',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, Transformer models with the same pretraining loss performed the same downstream, whatever their size, with data, tokenizer and architecture fixed. Loss tracked ability better than parameter count.'
+    },
+    {
+        setup: 'A colleague says bigger models are always better at every task.',
+        question: 'What did inverse scaling studies find?',
+        a: 'Bigger was better on every task tested',
+        b: 'Smaller was better on every task tested',
+        c: 'Some tasks got worse with size, then often better',
+        e: 'Size made no difference on any task',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'On some tasks larger models did worse, and many such trends turned U-shaped at even larger scale: six of eleven Inverse Scaling Prize tasks did on PaLM up to 540B in 2022.'
+    },
+    {
+        setup: 'A reasoning model gets a question with several irrelevant details and a large thinking budget.',
+        question: 'What can extra thinking do with those details?',
+        a: 'Filter them out completely',
+        b: 'Ignore them, since they are irrelevant',
+        c: 'Make the model more distracted by them',
+        e: 'Turn them into extra correct answers',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, Claude reasoning models grew more distracted by irrelevant information as reasoning lengthened, and OpenAI o-series models overfit to the problem framing. Longer thinking can amplify distraction.'
+    },
 ];
 
 export default llmFundamentalsJuniorQuestions;

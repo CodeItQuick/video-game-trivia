@@ -723,6 +723,204 @@ const llmFundamentalsStaffQuestions = [
         tags: ['Model Versions & Scale', 'Scale'],
         explanation: 'In 2024, scaled-up and instruction-tuned models gave apparently sensible but wrong answers more often, including on difficult questions where human supervisors frequently missed the errors, and no difficulty band was error-free.'
     },
+    {
+        setup: 'A benchmark report lists accuracy from sampling at temperature 0.8 for one model and greedy decoding for another.',
+        question: 'Why is the comparison unfair?',
+        a: 'Sampling is always more accurate than greedy',
+        b: 'Decoding never changes measured accuracy',
+        c: 'Sampling usually scores lower than greedy',
+        e: 'Sampling is required for fair comparison',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'In 2024, greedy decoding generally outperformed sampling methods for most tasks, across model sizes and alignment methods. Comparing models under different decoding mixes the model with the setting.'
+    },
+    {
+        setup: 'A creative-writing service needs high temperature but keeps producing incoherent text with top-p sampling.',
+        question: 'Which change did 2024 experiments support?',
+        a: 'Lowering top-p to keep only one token',
+        b: 'Raising top-p to include more tokens',
+        c: 'Using a confidence-scaled min-p cut-off',
+        e: 'Removing all cut-offs at high temperature',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Min-p sampling scales its cut-off by the top token\'s probability. In 2024 it improved quality and diversity over top-p at high temperature across Mistral and Llama 3 models, and human raters preferred it.'
+    },
+    {
+        setup: 'A team wants better math reasoning without retraining and can run a smaller model alongside.',
+        question: 'Which training-free method from 2023 fits?',
+        a: 'Distilling the large model into the small one',
+        b: 'Fine-tuning the small model on math',
+        c: 'Decoding contrastively against the small model',
+        e: 'Averaging the two models\' answers',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Contrastive decoding searches for tokens that maximize the gap between a strong and a weak model\'s likelihoods. In 2023 it improved reasoning over greedy decoding without training, and LLaMA-65B beat GPT-3.5 on GSM8K.'
+    },
+    {
+        setup: 'A code platform tunes one global temperature for all tokens.',
+        question: 'What did a 2023 study find a better design?',
+        a: 'A higher global temperature',
+        b: 'A lower global temperature',
+        c: 'Per-token temperature by difficulty',
+        e: 'Temperature set by file length',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
+        explanation: 'In 2023, adaptive temperature sampling used a higher temperature for hard tokens at the start of code blocks and a lower one for confident tokens, and it outperformed state-of-the-art fixed decoding.'
+    },
+    {
+        setup: 'A finance tool sends long numbers to a model without separators.',
+        question: 'Which formatting change did 2024 studies support?',
+        a: 'Removing all digits after the decimal point',
+        b: 'Writing every number in scientific notation',
+        c: 'Adding thousands separators to the numbers',
+        e: 'Writing every number in words',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'GPT-3.5 and GPT-4 tokenized numbers in three-digit chunks from the left. Thousands separators align the chunks from the right and largely improved addition in 2024, and right-aligned groups gave a 33 percent gain in 2025.'
+    },
+    {
+        setup: 'A team plans to switch tokenizers to fix letter-counting errors in its product.',
+        question: 'What does 2025 to 2026 evidence suggest instead?',
+        a: 'A new tokenizer will remove the errors',
+        b: 'More training on rare words will fix them',
+        c: 'Asking for step-by-step reasoning first',
+        e: 'Using longer words in every prompt',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'Letter-counting errors tracked task difficulty more than tokenization, which correlated only weakly, in 2025 to 2026 benchmarks. A direct test of popular conjectures found them invalid, and reasoning first was the most robust fix.'
+    },
+    {
+        setup: 'A team plans to test a model\'s memorization of private data by prompting with short fragments.',
+        question: 'Why can short prompts underestimate memorization?',
+        a: 'Short prompts trigger more memorization',
+        b: 'Memorization does not depend on prompts',
+        c: 'Longer context from the data draws out more',
+        e: 'Short prompts are filtered by the provider',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'Memorization grows with the number of tokens of context used to prompt the model, as well as with model size and duplication. A 2022 study found memorization more prevalent than previously believed.'
+    },
+    {
+        setup: 'A team picks a model for a niche domain where most terms appear rarely online.',
+        question: 'What should it expect from the model\'s own knowledge?',
+        a: 'Strong recall, since niche terms stand out',
+        b: 'The same recall as for common terms',
+        c: 'Weak recall, tied to how rarely terms appear',
+        e: 'No recall at all for any niche term',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'Accuracy on factual questions tracks how many pretraining documents mention the subject, in models up to 176B in 2022 and in OLMo-7B across languages in 2025. Niche domains sit in the long tail.'
+    },
+    {
+        setup: 'A team wants its code model to stop suggesting deprecated calls without retraining it.',
+        question: 'What did 2024 and 2025 studies try with success?',
+        a: 'Raising the temperature during every completion',
+        b: 'Shortening every prompt sent to the model',
+        c: 'Adding prompt fixes and targeted model edits',
+        e: 'Switching to a model with a larger context window',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Deprecated APIs'],
+        explanation: 'Seven models used deprecated APIs in 2024 because their training code did. Lightweight prompt and replacement fixes helped, and in 2025 targeted model editing updated deprecated API knowledge in three code models.'
+    },
+    {
+        setup: 'A team must choose between a second model and a static check to catch invented API calls.',
+        question: 'Which did a 2026 study find reliable for this error?',
+        a: 'The second model, since it knows more APIs',
+        b: 'Both, by exactly the same amount',
+        c: 'The static check against the real library',
+        e: 'Neither, since such errors are rare',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Verification'],
+        explanation: 'In 2026, a deterministic check of generated code against a knowledge base built from the installed library detected invented API calls with 100 percent precision and 87.6 percent recall, and fixed 77 percent automatically.'
+    },
+    {
+        setup: 'A team needs a hallucination detector for questions no human has labeled.',
+        question: 'Which 2024 method suits that need?',
+        a: 'A classifier trained on labeled hallucinations',
+        b: 'A filter on hedging words in the answer',
+        c: 'A measure of disagreement in sampled meanings',
+        e: 'A check of the answer\'s length',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Hallucination Detection'],
+        explanation: 'Semantic entropy needs no task-specific labeled data: it measures disagreement in meaning across sampled answers. A 2024 Nature study found it generalized across datasets and tasks.'
+    },
+    {
+        setup: 'A model was trained to predict whether it knows an answer. You test it on a new task.',
+        question: 'How did that prediction hold up in a 2022 study?',
+        a: 'It generalized perfectly to every task',
+        b: 'It failed on every new task',
+        c: 'It partly generalized, with weaker calibration',
+        e: 'It held only for math tasks',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2022, models predicted whether they knew an answer well, partially generalized across tasks, and struggled with calibration on new tasks. The prediction rose when relevant source material was in the context.'
+    },
+    {
+        setup: 'A compliance team requires the assistant to refuse when it lacks the facts. You add a penalty warning to the prompt.',
+        question: 'What did 2025 studies find such warnings achieve?',
+        a: 'Reliable refusals whenever facts are missing',
+        b: 'Refusals on every question, wrong or right',
+        c: 'Few refusals, as models still almost always answer',
+        e: 'Refusals only on medical questions',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'In 2025, frontier models almost never abstained despite explicit warnings of severe penalties, and 20 frontier models rarely abstained on unanswerable questions. Prompts did not override training that rewards any answer.'
+    },
+    {
+        setup: 'A team\'s agent uses one model to propose and the same model to reflect.',
+        question: 'What 2023 failure mode limits this design?',
+        a: 'The model forgets its first answer',
+        b: 'The model always agrees with the user',
+        c: 'A confident model stops generating new ideas',
+        e: 'The model reflects only on the final step',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'A 2023 study named Degeneration-of-Thought: once a model is confident, self-reflection cannot produce novel thoughts even when its stance is wrong. Multi-agent debate was proposed to break it.'
+    },
+    {
+        setup: 'A team reports that a debate system beats a single model by five points.',
+        question: 'Which baseline must it add before crediting the debate?',
+        a: 'A single model with a longer prompt',
+        b: 'A single model at a higher temperature',
+        c: 'A majority vote over the same samples',
+        e: 'A debate with more rounds',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'In 2025, majority voting alone accounted for most of the gains attributed to multi-agent debate, and debate often failed to beat self-consistency. A fair comparison includes voting at equal cost.'
+    },
+    {
+        setup: 'A clinical team validated a prompt on a hosted model in December and plans no further checks.',
+        question: 'What did 2023 to 2026 studies show such teams risk?',
+        a: 'Nothing, since validated prompts stay valid forever',
+        b: 'Only higher prices as time goes on',
+        c: 'Silent changes in the model behind the name',
+        e: 'Only slower responses at peak usage hours',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Drift'],
+        explanation: 'The behavior of a model service behind an unchanged name changed over time: GPT-4 drifted between March and June 2023 and across days in 2023 to 2024, and one of three families degraded mid-study in 2026.'
+    },
+    {
+        setup: 'A forecast says a dangerous skill will appear suddenly at the next model size.',
+        question: 'Which caution do 2023 metric analyses raise?',
+        a: 'Sudden jumps cannot be measured at all',
+        b: 'Sudden jumps are always real',
+        c: 'Some jumps reflect the metric, not the model',
+        e: 'Sudden jumps only happen in vision models',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Emergence'],
+        explanation: 'In 2023, apparent emergent abilities in InstructGPT and GPT-3 often vanished under continuous metrics. A 2024 loss study kept some real thresholds, so the claim of abruptness stays contested and the metric must be checked.'
+    },
+    {
+        setup: 'A team trains a reasoning model and must choose chain lengths for its training data.',
+        question: 'What did training on short chains do in 2025?',
+        a: 'It made the model worse at hard problems',
+        b: 'It made no difference to accuracy',
+        c: 'It led to better performance than long chains',
+        e: 'It made the model refuse long problems',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, fine-tuning on shorter reasoning chains led to better performance than training on long or random ones, and shorter chains within one question were up to 34.5 percent more accurate.'
+    },
 ];
 
 export default llmFundamentalsStaffQuestions;

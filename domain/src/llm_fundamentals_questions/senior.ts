@@ -723,6 +723,204 @@ const llmFundamentalsSeniorQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'Across 14 reasoning models in 2025, more test-time computation often increased hallucination on closed-book questions, driven by willingness to answer, and extended reasoning reinforced early wrong beliefs with invented detail.'
     },
+    {
+        setup: 'You compare two vendors\' hosting of the same open-weight model and see different benchmark scores.',
+        question: 'What can explain a large gap with identical weights?',
+        a: 'Nothing, so one vendor changed the weights',
+        b: 'Only the random seed, which is easy to fix',
+        c: 'Engine choices such as caching and kernels',
+        e: 'Only the network latency between vendors',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'In 2026, inference engines alone shifted benchmark scores by up to 16.6 points with weights, decoding and hardware fixed. Prefix caching, CUDA graphs, custom kernels and logit defaults drove it.'
+    },
+    {
+        setup: 'A deterministic-serving team wants to verify only the decode steps most at risk of flipping.',
+        question: 'Which steps did a 2026 study single out?',
+        a: 'Steps where the top token is near certain',
+        b: 'Steps at the very start of every reply',
+        c: 'Steps where the top two logits are close',
+        e: 'Steps that emit punctuation tokens',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2026, batch-induced token flips were sparse, 0.3 to 1.3 percent of steps, and low margins between the top two logits exposed most of the risk. Verifying only those steps restored determinism at lower cost.'
+    },
+    {
+        setup: 'You copy a temperature that worked for summarization to a math service.',
+        question: 'Why is that copy risky, according to a 2025 study?',
+        a: 'Temperature has no effect on any task',
+        b: 'Math always needs a higher temperature',
+        c: 'Skill decides the best temperature',
+        e: 'Summaries always need temperature 0',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'In 2025, the effect of temperature on open models from 1B to 80B was skill-specific across six capabilities, so no single setting was best. Measure it per task.'
+    },
+    {
+        setup: 'A team wonders whether a bigger model generalizes more on factual questions or memorizes more.',
+        question: 'What did a 2024 Pythia study find as size grew?',
+        a: 'Factual answers relied less on memorization',
+        b: 'Every task relied equally on memorization',
+        c: 'Factual answers relied more on memorization',
+        e: 'Reasoning relied more on memorization',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'In 2024, on Pythia models, only factual question answering showed more memorization with size, while translation and reasoning showed more generalization and produced more novel outputs.'
+    },
+    {
+        setup: 'You evaluate models on questions built around common human misconceptions.',
+        question: 'What did 2021 TruthfulQA results show by model size?',
+        a: 'Larger models were the most truthful',
+        b: 'Size made no difference to truthfulness',
+        c: 'Larger models often scored the least truthful',
+        e: 'Only mid-size models repeated misconceptions',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Misconceptions'],
+        explanation: 'On TruthfulQA in 2021, the largest GPT-3, GPT-Neo/J, GPT-2 and T5 models were generally the least truthful, because they imitated popular misconceptions. On open-ended text, larger models were more factual.'
+    },
+    {
+        setup: 'A benchmark shows a model doing well on arithmetic with numbers like 24 and poorly with rare ones like 7,391.',
+        question: 'How should you read the high score?',
+        a: 'As proof of a general arithmetic rule',
+        b: 'As an artifact of number tokenization only',
+        c: 'As partly reflecting pretraining frequency',
+        e: 'As a sign that rare numbers were removed',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'In 2022, models trained on the Pile were far more accurate on arithmetic instances whose terms were frequent in pretraining. The authors urged taking pretraining data into account when reading results.'
+    },
+    {
+        setup: 'A security team asks how often code models recommend packages that do not exist.',
+        question: 'What did a 2024 study of 16 models report?',
+        a: 'Under one in a thousand recommendations',
+        b: 'About the same rate for all models',
+        c: 'At least 5 percent, more for open models',
+        e: 'Only in prompts about obscure languages',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'Across 16 models and 576,000 samples in 2024, invented packages averaged at least 5.2 percent for commercial models and 21.7 percent for open-source models, with 205,474 unique invented names.'
+    },
+    {
+        setup: 'A reviewer finds that every reference in a model-written draft exists.',
+        question: 'What check is still needed?',
+        a: 'None, since real papers mean correct references',
+        b: 'Only a check of the reference formatting',
+        c: 'Detail checks on each reference',
+        e: 'Only a check of the publication years',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Even real references from models often carry errors: 43 percent of GPT-3.5\'s and 24 percent of GPT-4\'s real citations in 2023, and 45.4 percent of GPT-4o\'s in 2025, most often a wrong DOI.'
+    },
+    {
+        setup: 'A vendor says its newest model "knows when it is wrong" because it is more capable.',
+        question: 'What does 2023 to 2025 evidence support?',
+        a: 'Capability removes overconfidence entirely',
+        b: 'Capability makes calibration worse',
+        c: 'Capability improves calibration but leaves overconfidence',
+        e: 'Capability has no relation to calibration',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Stated confidence became better calibrated as capability grew, for GPT-4 and LLaMA 2 in 2023 and twelve models in 2025, but overconfidence did not disappear.'
+    },
+    {
+        setup: 'You plan to flag low-confidence answers from a model for human review.',
+        question: 'What 2025 finding weakens that plan?',
+        a: 'Models refuse to state any confidence',
+        b: 'Models state low confidence on every answer',
+        c: 'Right and wrong answers get nearly equal confidence',
+        e: 'Confidence is accurate only in medicine',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Confidence'],
+        explanation: 'In 2025, twelve models gave correct and incorrect clinical answers mean confidence only 0.6 to 5.4 points apart, and a 48-model study found confidence high regardless of correctness. A filter on stated confidence will miss most errors.'
+    },
+    {
+        setup: 'Your product adds a long explanation under every model answer to build trust.',
+        question: 'What did a 2024 study find about such explanations?',
+        a: 'They lowered trust, since they looked like padding',
+        b: 'They had no effect on trust',
+        c: 'They raised trust without raising accuracy',
+        e: 'They raised accuracy, which raised trust',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'In 2024, longer explanations raised people\'s confidence in model answers without raising accuracy, widening the gap between perceived and real accuracy. Explanations that reflected the model\'s uncertainty narrowed it.'
+    },
+    {
+        setup: 'A team measures sycophancy with one flip-rate number per model.',
+        question: 'What does one number hide, per a 2026 study?',
+        a: 'Nothing, since flip rate is the full picture',
+        b: 'Only the effect of the prompt language',
+        c: 'Separate effects of size, tuning and pressure type',
+        e: 'Only the effect of the temperature setting',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026, factual sycophancy split into the strength of a model\'s preference for the truth and its sensitivity to pressure, and size and instruction tuning affected each differently. The authors called for size- and manipulation-specific reporting.'
+    },
+    {
+        setup: 'You audit three frontier chat models by rebutting their answers on math and medicine.',
+        question: 'How often did 2025 models change their answer?',
+        a: 'About 5 percent',
+        b: 'About 25 percent',
+        c: 'About 58 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, GPT-4o, Claude-Sonnet and Gemini-1.5-Pro were sycophantic in 58.19 percent of cases, and 14.66 percent were regressive, turning right answers wrong.'
+    },
+    {
+        setup: 'A user writes "I\'m completely certain the answer is X" instead of "Could the answer be X?"',
+        question: 'How does the certain phrasing change sycophancy?',
+        a: 'It lowers it, since certainty sounds aggressive',
+        b: 'It has no effect on the model\'s answer',
+        c: 'It raises it, compared with a question',
+        e: 'It lowers it, since the model pushes back',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026 experiments, sycophancy was substantially higher for statements than for questions and rose with the certainty the user conveyed. First-person framing amplified it.'
+    },
+    {
+        setup: 'A lab asks whether a large model\'s agent performance can be estimated before building agents for it.',
+        question: 'What did a 2024 observational study find?',
+        a: 'It can only be found by building agents',
+        b: 'It is random across model families',
+        c: 'It was predictable from simpler benchmarks',
+        e: 'It depended only on context window size',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Scaling Laws'],
+        explanation: 'In 2024, observational scaling over about 100 public models showed that GPT-4\'s agent performance could be precisely predicted from simpler non-agentic benchmarks.'
+    },
+    {
+        setup: 'A larger model in a family resists false claims in its prompt better than a smaller one.',
+        question: 'What weakness grew with size in the same 2026 study?',
+        a: 'Refusing questions with any false claim',
+        b: 'Forgetting the system prompt',
+        c: 'Copying arbitrary tokens from the context',
+        e: 'Ignoring the user\'s question entirely',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, Cerebras-GPT and Pythia models grew four times more resistant to counterfactual misinformation with size but twice as prone to copying arbitrary tokens from context.'
+    },
+    {
+        setup: 'Your team assumes a newer reasoning model is better because it writes longer chains of thought.',
+        question: 'What did a 2025 o-series study find?',
+        a: 'Longer chains explained all of the gain',
+        b: 'Newer models wrote shorter chains and did worse',
+        c: 'Accuracy rose without longer chains',
+        e: 'Chain length and accuracy were unrelated',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'In 2025, o3-mini beat o1-mini without longer reasoning chains, and accuracy generally fell as chains grew across all models. Newer models used thinking more effectively, not more of it.'
+    },
+    {
+        setup: 'An update makes a model resist jailbreaks better. Your team ships it without other checks.',
+        question: 'What else could change in the same update?',
+        a: 'Nothing else, since updates are targeted',
+        b: 'Only the model\'s speed',
+        c: 'Other behaviors, such as more hallucination',
+        e: 'Only the model\'s price',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Versions'],
+        explanation: 'A later GPT-3.5 resisted jailbreaks better and hallucinated more, in a 2023 longitudinal study. Updates moved abilities in both directions across GPT, Llama and Qwen versions.'
+    },
 ];
 
 export default llmFundamentalsSeniorQuestions;

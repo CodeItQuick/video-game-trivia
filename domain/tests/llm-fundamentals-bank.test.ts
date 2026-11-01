@@ -64,8 +64,8 @@ describe('the floor under each How LLMs Work category', () => {
     // bought cannot be quietly spent later. QUIZ-346 filed it at 3, which was
     // the whole of Model Versions & Scale after the retag, and QUIZ-352
     // raised it to 15 with round 1, QUIZ-354 to 27 with round 2, and QUIZ-355
-    // to 39 with round 3.
-    const QUESTIONS_PER_CATEGORY = 39;
+    // to 39 with round 3, and QUIZ-356 to 52 with round 4.
+    const QUESTIONS_PER_CATEGORY = 52;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
