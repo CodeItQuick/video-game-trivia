@@ -2,8 +2,8 @@
 
 - **Area:** `prompting`
 - **Banks:** `domain/src/prompting_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-08-30 by QUIZ-084. QUIZ-305 took it to L2 on
@@ -245,6 +245,7 @@ Their three questions were rewritten in place to key `-01`, `-05` and `-14`.
 | 4 | 2026-11-01 | L3 | 6 | 37 claims, 5 of them folklore (`-121` to `-125`), each beside the finding that corrects it (`-126` to `-157`) |
 | 5 | 2026-11-01 | L3 | 3 | 21 claims, 2 of them folklore (`-158` to `-178`), aimed at Multi-Turn & Long Runs, Technique Choice & Portability and the format folklore gap |
 | 6 | 2026-11-01 | L3 | 3 | 15 claims (`-179` to `-193`), on faithfulness, self-consistency and prompting against fine-tuning |
+| 7 | 2026-11-01 | L4 | 0 | Mapping pass: all 40 questions key a `strong` or `moderate` claim, none rests on folklore, and 123 keyable claims are listed as uncovered by line |
 
 ### Queries already run
 
@@ -285,7 +286,38 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-**L3 is done, and L4 is a mapping pass.** QUIZ-334 ran six boundary queries on
+**Pass 7 (L4) mapped the ledger to the bank.** QUIZ-338 found all forty
+questions keying a `strong` or `moderate` claim, and no keyed answer resting
+on `folklore` or `contested`, so nothing was rewritten and no index moved.
+The keyable claims that no question keys yet are what the authoring rounds of
+E26 draw from, by line:
+
+- **Chain of Thought & Faithfulness** (31 claims): `-02`, `-03`, `-04`, `-06`,
+  `-50`, `-78`, `-79`, `-80`, `-81`, `-82`, `-83`, `-84`, `-151`, `-152`,
+  `-177`, `-179`, `-180`, `-181`, `-182`, `-183`, `-184`, `-185`, `-186`, `-187`
+- **Prompt Format & Wording** (23 claims): `-19`, `-107`, `-108`, `-109`,
+  `-110`, `-111`, `-112`, `-113`, `-114`, `-115`, `-153`, `-154`, `-155`,
+  `-156`, `-171`, `-172`, `-173`
+- **Instructions & Examples** (27 claims): `-37`, `-38`, `-93`, `-94`, `-95`,
+  `-96`, `-97`, `-98`, `-141`, `-142`, `-143`, `-144`, `-145`, `-146`, `-147`,
+  `-148`, `-149`, `-150`, `-157`, `-174`, `-175`, `-176`, `-178`
+- **Personas & Tone** (23 claims): `-41`, `-44`, `-85`, `-86`, `-87`, `-88`,
+  `-89`, `-90`, `-91`, `-92`, `-116`, `-117`, `-119`, `-120`, `-126`, `-127`,
+  `-128`, `-129`, `-130`, `-131`
+- **Multi-Turn & Long Runs** (23 claims): `-60`, `-63`, `-69`, `-99`, `-100`,
+  `-101`, `-102`, `-104`, `-105`, `-106`, `-158`, `-159`, `-160`, `-161`,
+  `-162`, `-163`
+- **Technique Choice & Portability** (28 claims): `-12`, `-56`, `-118`,
+  `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`,
+  `-164`, `-165`, `-166`, `-167`, `-168`, `-188`, `-189`, `-190`, `-191`,
+  `-192`, `-193`
+
+123 keyable claims are uncovered. The eleven provisional rows, `-20` to `-28`
+and `-73` to `-75`, are not listed: they keep the eight questions already in
+the bank and no round adds to them, because their subject belongs to
+`ai_workflow`, `ai_code_review` and `code_quality` under ADR 0003.
+
+**L3 is done.** QUIZ-334 ran six boundary queries on
 2026-11-01, one per category that E26 draws, and every keyable row carries a
 Boundary that names its model generation. 43 rows came back, `-78` to `-120`:
 42 keyable and one `contested`. The rate was 7 keyable claims a query. No
@@ -338,11 +370,6 @@ stale before a question written from it ships. Keep the ledger on effects that
 survive a model generation, and treat a finding attached to one version as
 evidence about that version only.
 
-**Uncovered keyable claims.** 22 `strong` or `moderate` claims key no question:
-`-01` to `-06`, `-12`, `-14`, `-19`, `-22`, `-25`, `-37`, `-38`, `-41`, `-44`,
-`-50`, `-56`, `-60`, `-63`, `-69` and `-75`. Each tier holds 10 questions, so
-these are the reserve for a later bank revision. They are not a coverage
-failure.
 
 ## Sources
 

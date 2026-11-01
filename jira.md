@@ -16472,8 +16472,18 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-338 · Map the Prompting ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-335, QUIZ-337
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **123 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+eleven provisional productivity and code-outcome rows are not listed, because
+no round adds to them. The validator names each uncovered claim as a warning
+and passes. `validate-citation-wiring.mjs` passes and the dry run cites 40 of
+40. The entry diff reads **0 added, 0 changed, 0 removed**: the one keyed
+row that QUIZ-334 touched, `-45`, keys no question.
 **Discovered by:** planning E26 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
