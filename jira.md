@@ -17927,8 +17927,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-379 · Offer the Evaluating LLM Output topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-378
+
+**Shipped:** 2026-11-01. `llm-evaluation-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting state
+on this branch. `bank-grid.mjs` shows every category at 16 or more and no empty
+cell. Server 319 and frontend 697 passing. No component work: the picker has
+been one component since QUIZ-162.
 **Discovered by:** planning E29 on 2026-11-01.
 
 QUIZ-291 is the template.
