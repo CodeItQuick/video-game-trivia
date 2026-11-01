@@ -16784,8 +16784,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-359 · Hold the Context & Retrieval tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-358
+
+**Shipped:** 2026-11-01. `domain/tests/context-retrieval-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty category,
+a floor of 2 and the tiers within a tenth, with `TOLERANCE` named for the
+draw. No-empty-cell is left for QUIZ-365. Domain 444 passing.
 **Discovered by:** planning E28 on 2026-11-01.
 
 `domain/tests/context-retrieval-bank.test.ts`, modelled on
