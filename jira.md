@@ -1909,6 +1909,24 @@ QUIZ-490 and QUIZ-498.
 
 ---
 
+### QUIZ-511 · The root ESLint config does not load, so only the domain is linted
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the lint step of QUIZ-509 on 2026-11-01.
+
+`npx eslint <file>` from the repo root fails with
+`Cannot find package '@eslint/eslintrc' imported from …/eslint.config.js`.
+The root `eslint.config.js` imports `FlatCompat` from that package, and no
+`package.json` installs it. Only `domain` has a `lint` script, so the frontend,
+the server and the e2e specs are never linted. **The cost:** the lint step that
+`CLAUDE.md` asks for after every task covers one package of four.
+
+**Acceptance Criteria:**
+- `npx eslint` runs from the root, or each package carries its own config
+- A `lint` script exists for each package, or one root script covers them
+- The first run's errors are filed or fixed, and its warnings are counted
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21875,3 +21893,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | No        |
 | QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
 | QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
