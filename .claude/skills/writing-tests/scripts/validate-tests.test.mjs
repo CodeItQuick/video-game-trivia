@@ -294,19 +294,17 @@ test('one helper name with two bodies is a warning, not a copy', () => {
     assert.deepEqual(sameNameHelpers(files), ['sit: different bodies in 2 spec files — a.test.js, b.test.js']);
 });
 
-/** Runs `main` on one file in a fresh folder, with the report silenced. */
-function exitCodeFor(source) {
+/**
+ * Runs `main` on a fresh folder that holds `files`, with the report silenced.
+ * The test context restores `console.log` and removes the folder afterwards.
+ */
+function exitCodeFor(context, files) {
     const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
-    const file = join(folder, 's.test.ts');
-    writeFileSync(file, source);
-    const log = console.log;
-    console.log = () => {};
-    try {
-        return main(['node', 'validate-tests.mjs', file]);
-    } finally {
-        console.log = log;
-        rmSync(folder, { recursive: true });
-    }
+    context.after(() => rmSync(folder, { recursive: true }));
+    context.mock.method(console, 'log', () => {});
+    Object.entries(files).forEach(([name, source]) => writeFileSync(join(folder, name), source));
+
+    return main(['node', 'validate-tests.mjs', folder]);
 }
 
 const FAILING_FILES = {
@@ -319,26 +317,17 @@ const FAILING_FILES = {
 };
 
 for (const [name, source] of Object.entries(FAILING_FILES)) {
-    test(`a file with ${name} fails the run`, () => {
-        assert.equal(exitCodeFor(source), 1);
+    test(`a file with ${name} fails the run`, context => {
+        assert.equal(exitCodeFor(context, { 's.test.ts': source }), 1);
     });
 }
 
-test('a file with a copied helper fails the run', () => {
+test('a helper copied into two spec files fails the run', context => {
     const helper = 'function startQuiz(page) {\n    return page.click("#start");\n}\n';
-    const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
-    writeFileSync(join(folder, 'a.test.ts'), helper);
-    writeFileSync(join(folder, 'b.test.ts'), helper);
-    const log = console.log;
-    console.log = () => {};
-    try {
-        assert.equal(main(['node', 'validate-tests.mjs', folder]), 1);
-    } finally {
-        console.log = log;
-        rmSync(folder, { recursive: true });
-    }
+
+    assert.equal(exitCodeFor(context, { 'a.test.ts': helper, 'b.test.ts': helper }), 1);
 });
 
-test('a clean file passes the run, weak assertions included', () => {
-    assert.equal(exitCodeFor(inTest('expect(session).toBeDefined();')), 0);
+test('a clean file passes the run, weak assertions included', context => {
+    assert.equal(exitCodeFor(context, { 's.test.ts': inTest('expect(session).toBeDefined();') }), 0);
 });
