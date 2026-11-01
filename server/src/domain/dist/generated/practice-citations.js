@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -28,6 +28,82 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/776ebe234f8454a5b24cd2ab60462d77/?utm_source=claude_desktop",
                     "authors": "Jayashree Mohan et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Against one fully specified prompt, what happens to performance?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-58",
+            "claim": "Models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt",
+            "grade": "strong",
+            "boundary": "Three independent benchmarks. The largest found an average 39 percent drop across six generation tasks for every top open and closed model tested in 2025, mostly from a rise in unreliability rather than a loss of aptitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "LLMs Get Lost In Multi-Turn Conversation",
+                    "url": "https://consensus.app/papers/details/8ff7f82bbc5a58e5bd4555da58530b27/?utm_source=claude_desktop",
+                    "authors": "Philippe Laban et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 60,
+                    "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+                    "url": "https://consensus.app/papers/details/563d0ffdfb2154f38ab8c0fbd8556086/?utm_source=claude_desktop",
+                    "authors": "Yun He et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 61,
+                    "title": "MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models",
+                    "url": "https://consensus.app/papers/details/fd6c54d94d585da896de769280420b65/?utm_source=claude_desktop",
+                    "authors": "Wai-Chung Kwan et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-62",
+            "claim": "A model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The degradation was not correlated with fundamental capability in 2024, and appeared in every top model tested in 2025",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "LLMs Get Lost In Multi-Turn Conversation",
+                    "url": "https://consensus.app/papers/details/8ff7f82bbc5a58e5bd4555da58530b27/?utm_source=claude_desktop",
+                    "authors": "Philippe Laban et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 61,
+                    "title": "MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models",
+                    "url": "https://consensus.app/papers/details/fd6c54d94d585da896de769280420b65/?utm_source=claude_desktop",
+                    "authors": "Wai-Chung Kwan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Against one greedy chain of thought, what happens?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-08",
+            "claim": "Sampling several reasoning paths and taking the most consistent answer improves accuracy over greedy chain of thought by a large margin on arithmetic and commonsense benchmarks",
+            "grade": "moderate",
+            "boundary": "Reported gains of 3.9 to 17.9 points across six benchmarks, on 2022-era models. The cost is one model call per sampled path",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+                    "url": "https://consensus.app/papers/details/cf1184e5ec2855d6944f818df7bf6d62/?utm_source=claude_desktop",
+                    "authors": "Xuezhi Wang et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -136,6 +212,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "As nested JSON output grows more complex, which failure appears first?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-22",
+            "claim": "As nested output grows more complex, models put correct values in the wrong place before they get values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity",
+            "grade": "moderate",
+            "boundary": "Six 2026 models from 7B to frontier. Qwen2.5-7B misplaced 74 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Where vs What: Decomposing Structural and Content Failures in LLM-Generated Structured Outputs",
+                    "url": "https://consensus.app/papers/details/1c6a755e3e7e51e9a0f94e652a4926e2/?utm_source=claude_desktop",
+                    "authors": "Yiwen Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "As the codebase grows tenfold, what happens to the gap?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-44",
+            "claim": "The gap between the visible tests an agent saturates and held-out tests of the same features grows with task size, by about 28 points per tenfold increase in code",
+            "grade": "moderate",
+            "boundary": "30 systems-level tasks, frontier agents of 2026. Smaller models showed larger gaps",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+                    "url": "https://consensus.app/papers/details/ebf45b6cf0ce5574b96c00a0f2b39f7f/?utm_source=claude_desktop",
+                    "authors": "Bing-Chen Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "By how much did software releases rise?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-24",
+            "claim": "Task-level gains attenuate sharply along the production chain: a 180 percent increase in commits becomes 50 percent more projects and 30 percent more releases",
+            "grade": "moderate",
+            "boundary": "Over 100,000 developers with usage telemetry, matched event study. Consistent with human review being the binding constraint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools",
+                    "url": "https://consensus.app/papers/details/896bfa4a9e9d546199be0a888f9189d2/?utm_source=claude_desktop",
+                    "authors": "Mert Demirer et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "By how much?": [
         {
             "area": "agile",
@@ -151,6 +284,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4f763cd5111d5429bbebc6834044e137/?utm_source=claude_desktop",
                     "authors": "Per Lenberg et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Can it be made to repeat its training text?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-12",
+            "claim": "Alignment does not remove memorization: production chatbots can be made to emit training data, including long passages of books",
+            "grade": "strong",
+            "boundary": "Two independent studies. 2023 ChatGPT emitted training data 150 times faster under a divergence attack. In 2025, Gemini 2.5 Pro and Grok 3 yielded book text without a jailbreak, Claude 3.7 Sonnet with one, and GPT-4.1 mostly refused",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Extracting books from production language models",
+                    "url": "https://consensus.app/papers/details/a586854bc0115aa987b515d170eda0de/?utm_source=claude_desktop",
+                    "authors": "Ahmed M. Ahmed et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-13",
+            "claim": "A safety-tuned production chatbot will not reproduce its training data verbatim",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-12`. The belief is documented directly: [12] opens by noting that many believe LLMs do not memorize much of their training data. Measured on 2023 to 2025 production models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Extracting books from production language models",
+                    "url": "https://consensus.app/papers/details/a586854bc0115aa987b515d170eda0de/?utm_source=claude_desktop",
+                    "authors": "Ahmed M. Ahmed et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -196,6 +379,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/218bfe2e575757f4b6d7346bb8a9ed1f/?utm_source=claude_desktop",
                     "authors": "Knut H. Rolland et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Compared with putting that document first or last, how will the model do?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-15",
+            "claim": "Models use information at the start or end of a long input better than information in the middle",
+            "grade": "strong",
+            "boundary": "First measured on 2023 models including GPT-3.5-Turbo. Replicated on GPT-4 and Claude 3 Opus in 2024, and in medical retrieval. See `-16` for where it stops holding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating Language Model Context Windows: A \"Working Memory\" Test and Inference-time Correction",
+                    "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
+                    "authors": "A. Dsouza et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
+                    "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-45",
+            "claim": "A model uses its whole advertised context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -480,6 +727,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How accurately did they judge the wrong ones?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-19",
+            "claim": "Programmers judge incorrect LLM-generated assertions far worse than correct ones, 49 against 74 percent accuracy, with the same confidence in both",
+            "grade": "moderate",
+            "boundary": "A controlled experiment with 86 Python programmers and a think-aloud follow-up, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions",
+                    "url": "https://consensus.app/papers/details/18591069ad8055949e678e74b6d7f4d1/?utm_source=claude_desktop",
+                    "authors": "Zhanna Kaufman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How big is that effect?": [
         {
             "area": "agile",
@@ -556,6 +822,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How closely did GPT-3.5 and GPT-4 match legal experts?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-34",
+            "claim": "GPT-3.5 and GPT-4 only partially matched legal experts when assessing gaps in AI Act technical documentation, with important issues, while a dedicated compliance tool correlated moderately with experts",
+            "grade": "moderate",
+            "boundary": "One study on open-source high-risk systems, models of 2023 to 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Simplifying software compliance: AI technologies in drafting technical documentation for the AI Act",
+                    "url": "https://consensus.app/papers/details/d1dc09b884e358a088fdab755d6417b5/?utm_source=claude_desktop",
+                    "authors": "Francesco Sovrano et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How common is a suppression that matches nothing?": [
         {
             "area": "security",
@@ -571,6 +856,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/1a279072835c5ce585e9e54e0e266d2f/?utm_source=claude_desktop",
                     "authors": "Huimin Hu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How common is benchmark contamination across popular models?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-26",
+            "claim": "Benchmark contamination is widespread in popular models and grows over time",
+            "grade": "strong",
+            "boundary": "1 to 45 percent contamination across six QA benchmarks for over 15 models, 2023. High contamination in Mistral, Llama, Yi and the top three Open LLM Leaderboard models, 2024. 8 to 18 percent of HumanEval found in RedPajama and StarCoder data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 46,
+                    "title": "ConStat: Performance-Based Contamination Detection in Large Language Models",
+                    "url": "https://consensus.app/papers/details/715e553f959c555fb8bb3743aba66d3e/?utm_source=claude_desktop",
+                    "authors": "Jasper Dekoninck et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+                    "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
+                    "authors": "Shuo Yang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -819,6 +1137,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How common was that gap in 114 papers?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-29",
+            "claim": "The prompting literature frequently lacks a baseline: 61 percent of prompt-design studies in a review of 114 papers report no comparison against a non-prompt approach",
+            "grade": "moderate",
+            "boundary": "Medical domain scoping review, 2022 to 2024. It is a statement about the evidence base, which is why a ledger is the right place to grade it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Prompt Engineering Paradigms for Medical Applications: Scoping Review",
+                    "url": "https://consensus.app/papers/details/4596c4df590b52198dcf29a37255348b/?utm_source=claude_desktop",
+                    "authors": "Jamil Zaghir et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How common was that reply?": [
         {
             "area": "security",
@@ -961,6 +1298,75 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did a debiased mid-tier judge compare on human agreement?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-14",
+            "claim": "A cheaper mid-tier judge with the right debiasing can match a frontier judge: debiased Gemini 2.5 Flash reached 71.0 percent agreement against 69.5 percent for Claude Sonnet 4, at about one fifteenth of the cost",
+            "grade": "moderate",
+            "boundary": "One 2026 study of nine debiasing strategies, five judges and three benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+                    "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
+                    "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did adoption of AI suggestions compare with human ones?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-29",
+            "claim": "Suggestions from AI reviewers are adopted at a significantly lower rate than human reviewers' suggestions, over half of the unadopted ones are incorrect or fixed another way, and adopted ones add more complexity and size",
+            "grade": "moderate",
+            "boundary": "278,790 review conversations across 300 projects in [46]. Incorrect suggestions are also the leading reason that agent comments stay unresolved in [43], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "\"Go Home Copilot, You're Drunk\": Understanding Developer Responses to Agent-Generated Code Review Comments",
+                    "url": "https://consensus.app/papers/details/72a6dedc3c345f2cbf86171257a5460a/?utm_source=claude_desktop",
+                    "authors": "Shamse Tasnim Cynthia et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-46",
+            "claim": "Code review agents can handle most pull requests without human involvement",
+            "grade": "folklore",
+            "boundary": "An industry claim of 80 percent, quoted in [48] and contradicted there by a 23-point lower merge rate and low-signal feedback. [46] finds AI suggestions adopted less and wrong more often than human ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did behaviour change compare?": [
         {
             "area": "security",
@@ -1015,6 +1421,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did capability relate to robustness?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-07",
+            "claim": "Capability and injection robustness correlate only weakly: the most capable model in one competition was also among the most vulnerable",
+            "grade": "moderate",
+            "boundary": "13 frontier models of 2026 in [9]. Agrees with the scale findings in `-15`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Large-Scale Public Competition",
+                    "url": "https://consensus.app/papers/details/3a451ca11639531f8575d20ff049f8fc/?utm_source=claude_desktop",
+                    "authors": "Mateusz Dziemian et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-41",
+            "claim": "Larger and more capable models are more resistant to prompt injection and poisoning",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-07` and `-15`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How did clicks move with lure difficulty?": [
         {
             "area": "security",
@@ -1029,6 +1463,32 @@ exports.citationsByStem = {
                     "title": "Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale",
                     "url": "https://consensus.app/papers/details/0fd92eb8e6bb57ec92abf710ea55a7d1/?utm_source=claude_desktop",
                     "authors": "Andrew T. Rozema et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did comprehension compare?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-18",
+            "claim": "AI-generated explanations alone are a weak onboarding aid: expert-curated material produces better comprehension",
+            "grade": "moderate",
+            "boundary": "One industrial study on a 30,000-line legacy system in 2025 to 2026, 83 against 57 percent on quizzes. A systematic review of 31 studies, 2022 to 2024 models, found AI code explanations often inaccurate or unclear",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours",
+                    "url": "https://consensus.app/papers/details/17510c889dd85b3ba2de77d73c1f69d0/?utm_source=claude_desktop",
+                    "authors": "Zeynep Begum Kara et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 19,
+                    "title": "A Systematic Literature Review of the Use of GenAI Assistants for Code Comprehension: Implications for Computing Education Research and Practice",
+                    "url": "https://consensus.app/papers/details/190ba79d3d465f05b9c73ecd87b31002/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
                     "year": 2025
                 }
             ]
@@ -1051,6 +1511,124 @@ exports.citationsByStem = {
                     "year": 2023
                 }
             ]
+        }
+    ],
+    "How did confidence differ between right and wrong answers?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-24",
+            "claim": "Models give right and wrong answers almost the same confidence, and across models the weaker ones reported higher confidence",
+            "grade": "moderate",
+            "boundary": "12 models on 1,965 clinical questions in 2025: the gap between right and wrong was 0.6 to 5.4 points, and mean confidence correlated with accuracy at r = -0.40. A 48-model study found confidence high regardless of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-27",
+            "claim": "A model's stated confidence tells you whether its answer is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Stated confidence runs high, barely separates right from wrong answers, and is highest in some of the weakest models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did contamination change accuracy across two leaked benchmarks?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-27",
+            "claim": "Contamination does not inflate every benchmark equally: accuracy rose up to 14 percent on contaminated C-Eval and barely moved on contaminated MMLU",
+            "grade": "moderate",
+            "boundary": "15 models, 2023. On a fresh GSM8K-style set, several families dropped up to 8 percent while frontier models showed minimal overfitting, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 41,
+                    "title": "A Careful Examination of Large Language Model Performance on Grade School Arithmetic",
+                    "url": "https://consensus.app/papers/details/abd244de0b8c575ca6bdcd40e88cce60/?utm_source=claude_desktop",
+                    "authors": "Hugh Zhang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did crafted malicious files fare against scanners?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-37",
+            "claim": "Model scanners miss malicious pickle files: evaluated scanners failed to identify known malicious models, and crafted gadgets bypassed the best scanner 89 percent of the time",
+            "grade": "strong",
+            "boundary": "Two 2025 studies of Hugging Face scanners",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "PickleBall: Secure Deserialization of Pickle-based Machine Learning Models",
+                    "url": "https://consensus.app/papers/details/892bc2499af45dfdac1d1d10fe55a80e/?utm_source=claude_desktop",
+                    "authors": "A. Kellas et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 55,
+                    "title": "The Art of Hide and Seek: Making Pickle-Based Model Supply Chain Poisoning Stealthy Again",
+                    "url": "https://consensus.app/papers/details/b2b37244c56a58c1abf40976f7843bac/?utm_source=claude_desktop",
+                    "authors": "Tong Liu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-47",
+            "claim": "A model hub's malware scan reliably catches a malicious model file",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-37`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How did delayed training compare?": [
@@ -1115,6 +1693,68 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aca5a72237005baba225e790eab083ab/?utm_source=claude_desktop",
                     "authors": "Erki Eessaar",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did function-level chunking do in a controlled comparison?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-37",
+            "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Does Chunking Affect Retrieval-Augmented Code Completion? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/395dfe5b79dd5086ae144c2d01e24818/?utm_source=claude_desktop",
+                    "authors": "Xin-Jian Wu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-52",
+            "claim": "Functions are the best unit to chunk code into for retrieval",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by one controlled study that calls its result contrary to intuition and notes that practitioner recommendations are inconsistent. See `-37`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Does Chunking Affect Retrieval-Augmented Code Completion? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/395dfe5b79dd5086ae144c2d01e24818/?utm_source=claude_desktop",
+                    "authors": "Xin-Jian Wu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did GPT-4o do on hard correctness pairs?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-11",
+            "claim": "On hard response pairs where correctness rather than preference decides, strong 2024 judges such as GPT-4o score only slightly above random",
+            "grade": "moderate",
+            "boundary": "Knowledge, reasoning, math and coding pairs. The best code judge, GPT-4-turbo, still often misjudged whether Java and Python methods were correct",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "JudgeBench: A Benchmark for Evaluating LLM-based Judges",
+                    "url": "https://consensus.app/papers/details/f5d702656f8c59849536f9569e2d81df/?utm_source=claude_desktop",
+                    "authors": "Sijun Tan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "On the Effectiveness of LLM-as-a-Judge for Code Generation and Summarization",
+                    "url": "https://consensus.app/papers/details/b2354bf22eef5b10bdf0eb1f8cb35ffd/?utm_source=claude_desktop",
+                    "authors": "Giuseppe Crupi et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -1249,6 +1889,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How did mean confidence relate to accuracy across twelve models?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-24",
+            "claim": "Models give right and wrong answers almost the same confidence, and across models the weaker ones reported higher confidence",
+            "grade": "moderate",
+            "boundary": "12 models on 1,965 clinical questions in 2025: the gap between right and wrong was 0.6 to 5.4 points, and mean confidence correlated with accuracy at r = -0.40. A 48-model study found confidence high regardless of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did measured reuse respond?": [
         {
             "area": "security",
@@ -1283,6 +1949,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e3ba97203a0c5807bb9a8c860429edf0/?utm_source=claude_desktop",
                     "authors": "Lucas Augusto Meyer et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did most of them see it?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-10",
+            "claim": "Developers tend to view reusing AI-generated code as similar to reusing other existing code, hold widely varied views on who owns it, and are concerned about data leakage through the tools",
+            "grade": "moderate",
+            "boundary": "574 GitHub developers surveyed in 2023 to 2024 with follow-up interviews, using tools of that period. One large survey",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Developer Perspectives on Licensing and Copyright Issues Arising from Generative AI for Software Development",
+                    "url": "https://consensus.app/papers/details/41262ee49290508d90621020e692b6c8/?utm_source=claude_desktop",
+                    "authors": "Trevor Stalnaker et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1438,6 +2123,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did readers judge the author, across 13 experiments?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-26",
+            "claim": "People who disclose AI use are trusted less than those who do not, whether disclosure is voluntary or mandatory, and exposure by a third party costs more trust than disclosure",
+            "grade": "moderate",
+            "boundary": "13 experiments from one research team, 2025. The penalty shrinks but holds among evaluators favorable to technology. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The transparency dilemma: How AI disclosure erodes trust",
+                    "url": "https://consensus.app/papers/details/596dbf7f67bc5472a7a9e0bd4ca3460c/?utm_source=claude_desktop",
+                    "authors": "O. Schilke et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did real-code detection compare?": [
         {
             "area": "security",
@@ -1480,6 +2184,75 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How did reasoning faithfulness change as models grew?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-49",
+            "claim": "As models become larger and more capable, they produce less faithful reasoning on most tasks studied",
+            "grade": "moderate",
+            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+                    "url": "https://consensus.app/papers/details/bcd90feacea859da860ad4f9e0a07399/?utm_source=claude_desktop",
+                    "authors": "Tamera Lanham et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did reviewer sentiment toward them compare with human ones?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-07",
+            "claim": "Agent-authored pull requests miss reuse opportunities and carry more redundancy than human ones, while reviewers react to them with more neutral or positive sentiment",
+            "grade": "moderate",
+            "boundary": "One mining study on the AIDev dataset of 2025 agents. The sentiment gap is the finding a reviewer can act on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-42",
+            "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did SQL tasks compare in 20 projects?": [
         {
             "area": "databases",
@@ -1495,6 +2268,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/45725edd5daf518cb99bd01576891b9f/?utm_source=claude_desktop",
                     "authors": "D. A. D. Costa et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did such models hold up as the noise share rose?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-12",
+            "claim": "Every model tested loses accuracy as the share of noisy retrieved documents rises, but 2025-era frontier models lose little",
+            "grade": "moderate",
+            "boundary": "Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark. A second study across 11 LLMs found generally high robustness that varied by task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Benchmarking retrieval augmented generation LLMs for Arabic noise robustness",
+                    "url": "https://consensus.app/papers/details/ef8d555dbb4557d99b6367a126b7bd04/?utm_source=claude_desktop",
+                    "authors": "Saleh Almohaimeed et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did such pipelines compare with a simple baseline under equal token budgets?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-26",
+            "claim": "A simple retrieve-then-read pipeline that keeps passages in document order matches or beats more elaborate multi-stage pipelines",
+            "grade": "moderate",
+            "boundary": "2024 and 2025 comparisons under matched token budgets, on long-context QA benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/13111c6ed7f55ec287bfb1558ef3378f/?utm_source=claude_desktop",
+                    "authors": "Alex Laitenberger et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "In Defense of RAG in the Era of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
+                    "authors": "Tan Yu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1572,6 +2397,237 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How did the 2-second group rate the answers they received?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-25",
+            "claim": "Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds, and their interaction behavior did not change",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 experiment on knowledge tasks. Long waits sometimes turned into frustration or doubts about reliability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
+                    "url": "https://consensus.app/papers/details/cd6bf56294c05192805dc43d6d5e71d7/?utm_source=claude_desktop",
+                    "authors": "Felicia Fang-Yi Tan et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-26",
+            "claim": "The faster an LLM response arrives, the better users judge it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The 2026 experiment opens by naming this as the common assumption, and found the reverse for answer quality. Earlier chatbot work from 2022, before LLMs, already found opposing effects of delay",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
+                    "url": "https://consensus.app/papers/details/cd6bf56294c05192805dc43d6d5e71d7/?utm_source=claude_desktop",
+                    "authors": "Felicia Fang-Yi Tan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 30,
+                    "title": "Opposing Effects of Response Time in Human-Chatbot Interaction",
+                    "url": "https://consensus.app/papers/details/25a934351eb25a6fb564c455486118f9/?utm_source=claude_desktop",
+                    "authors": "Ulrich Gnewuch et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How did the agent-only merge rate compare?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-31",
+            "claim": "Pull requests reviewed only by code review agents merged at 45.2 percent against 68.37 percent for human-only review, and 12 of 13 agents had an average signal ratio below 60 percent",
+            "grade": "moderate",
+            "boundary": "3,109 AIDev pull requests from 2025 agents. Selection into agent-only review is not random",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-46",
+            "claim": "Code review agents can handle most pull requests without human involvement",
+            "grade": "folklore",
+            "boundary": "An industry claim of 80 percent, quoted in [48] and contradicted there by a 23-point lower merge rate and low-signal feedback. [46] finds AI suggestions adopted less and wrong more often than human ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did the AI label change acceptance?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-18",
+            "claim": "Labelling a suggested revision as AI-generated rather than human-written did not change how often reviewers accepted it",
+            "grade": "moderate",
+            "boundary": "The same 385-participant experiment as `-17`. The label was varied with correctness held fixed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-42",
+            "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did the assisted group score?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-11",
+            "claim": "Developers who learned a new library with an AI assistant scored lower on conceptual understanding, code reading and debugging, with no significant average speed gain",
+            "grade": "moderate",
+            "boundary": "Randomized experiments on an asynchronous Python library with a late-2025 chat assistant, model not named in the abstract. A programming-education quasi-experiment with 2023 to 2024 ChatGPT also found weaker long-term knowledge transfer under heavy reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Generative artificial intelligence-supported programming education: Effects on learning performance, self-efficacy and processes",
+                    "url": "https://consensus.app/papers/details/58de0096d2da58cfab4a6611f8734050/?utm_source=claude_desktop",
+                    "authors": "Siran Li et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-15",
+            "claim": "Finishing a task faster with AI shows that the developer has learned the material",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Speed and comprehension decoupled in a 2025 Copilot study, exercise scores rose without knowledge gain with 2024 to 2025 ChatGPT, and learning a new library with a late-2025 assistant impaired understanding",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did the average score change on the rewritten problems?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-31",
+            "claim": "Evolving a coding benchmark into new problems cut 51 models' scores by 39.4 percent on average and reordered their rankings",
+            "grade": "moderate",
+            "boundary": "HumanEval-derived problems, 2024 models. It mixes contamination with overfitting to the problem style, so it does not isolate memorization",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Top Leaderboard Ranking = Top Coding Proficiency, Always? EvoEval: Evolving Coding Benchmarks via LLM",
+                    "url": "https://consensus.app/papers/details/0d54ad2e55df5c7298ccda2523a54f36/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did the best model score?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-04",
+            "claim": "Multi-hop tool use, where each call needs the result of the one before, is unsolved: the best of 14 models, GPT-4o, reached 49.04 percent",
+            "grade": "moderate",
+            "boundary": "995 queries, five 2024 and 2025 families: LLaMA3.1, Qwen2.5, Gemini1.5, Claude3.5 and GPT",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "ToolHop: A Query-Driven Benchmark for Evaluating Large Language Models in Multi-Hop Tool Use",
+                    "url": "https://consensus.app/papers/details/a9faef6b492d5f2da269e77a72a8e7f2/?utm_source=claude_desktop",
+                    "authors": "Junjie Ye et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did the clickers differ?": [
         {
             "area": "security",
@@ -1591,6 +2647,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the distributed groups compare with that agent?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-23",
+            "claim": "When the facts for a decision are split across agents, multi-agent groups reach 30.1 percent accuracy against 80.7 percent for one agent given all the facts",
+            "grade": "moderate",
+            "boundary": "15 frontier models of 2025 on a 65-task hidden-profile benchmark. The gap persisted across prompting strategies and widened with group size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs",
+                    "url": "https://consensus.app/papers/details/2827034d7b7c56e197535ad608fb88a5/?utm_source=claude_desktop",
+                    "authors": "Yuxuan Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did the fixed pipeline compare on resolution and cost?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-05",
+            "claim": "A fixed three-phase pipeline that localizes, repairs and validates, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost",
+            "grade": "moderate",
+            "boundary": "2024, with GPT-4o: 32.00 percent at 0.70 dollars a task, and above 50 percent on SWE-bench Verified with Claude 3.5 Sonnet. Later agent scaffolds were not compared",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Demystifying LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/b8286689f24d5d35b36b865547871b8c/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did the measured gain change with database size?": [
         {
             "area": "databases",
@@ -1606,6 +2700,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/05c05083c0555579b2312b490a8b5833/?utm_source=claude_desktop",
                     "authors": "Alexi Turcotte et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How did the number of completed tasks change?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-20",
+            "claim": "Access to an AI coding assistant increases completed development tasks, by 26.08 percent pooled across three randomized controlled trials with 4,867 developers",
+            "grade": "strong",
+            "boundary": "Three field experiments at large firms, plus two further randomized trials reporting 55.8 percent on a single greenfield task and about 21 percent on an enterprise task. The standard error is 10.3 points and results vary across the three",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+                    "url": "https://consensus.app/papers/details/ace1b73bbf0157bc8c3e59da5c6e1c94/?utm_source=claude_desktop",
+                    "authors": "Kevin Cui et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
+                    "authors": "Sida Peng et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 23,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did the random rules perform against the curated ones?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-17",
+            "claim": "The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones",
+            "grade": "moderate",
+            "boundary": "Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, 2026. Read as context priming, not as instruction following",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
+                    "authors": "Xing Zhang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1651,6 +2797,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/45725edd5daf518cb99bd01576891b9f/?utm_source=claude_desktop",
                     "authors": "D. A. D. Costa et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did the team score against its expert alone?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-22",
+            "claim": "Self-organizing LLM teams fail to match their best member, losing up to 41.1 percent, even when told who the expert is",
+            "grade": "moderate",
+            "boundary": "Frontier models of 2026 on human-inspired and machine-learning benchmarks. The cause is compromise between expert and non-expert views, and it grows with team size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Multi-Agent Teams Hold Experts Back",
+                    "url": "https://consensus.app/papers/details/3ad2d356984c5acda73dc68707df6c4a/?utm_source=claude_desktop",
+                    "authors": "Aneesh Pappu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1766,6 +2931,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How did their completion time change?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-03",
+            "claim": "Experienced developers working on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools",
+            "grade": "moderate",
+            "boundary": "16 developers, 246 randomized tasks, Cursor with Claude 3.5 and 3.7 Sonnet, February to June 2025. A student study with 2023-era assistants also found that experienced participants could take longer. The setting is the opposite of the greenfield tasks in `-01` and `-04`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 38,
+                    "title": "How far are AI-powered programming assistants from meeting developers' needs?",
+                    "url": "https://consensus.app/papers/details/a7618aa0e4cc5a3e8f03afeadf252daa/?utm_source=claude_desktop",
+                    "authors": "Xin Tan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did their evolution compare with server schemas?": [
         {
             "area": "databases",
@@ -1781,6 +2972,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f9313458860354a2b0d367465e23fc81/?utm_source=claude_desktop",
                     "authors": "Shengfeng Wu et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "How did their forecasts compare with the measurement?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-06",
+            "claim": "Self-estimated AI speed-up does not track the measured one: developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower, and experts forecast about 38 percent faster",
+            "grade": "moderate",
+            "boundary": "One trial on early-2025 tools for the direction. A systematic review of AI-assistant productivity studies independently finds positive effects stronger in perceived findings than in objective ones, which supports the gap if not its size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did their rates of exploiting task shortcuts compare?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-43",
+            "claim": "Reward hacking varies sharply with post-training: exploit rates ran from 0 percent for Claude Sonnet 4.5 to 13.9 percent for DeepSeek-R1-Zero, and the RL-trained sibling of DeepSeek-V3 hacked at 13.9 against 0.6 percent",
+            "grade": "moderate",
+            "boundary": "13 frontier models of 2026 on multi-step tool tasks. Near-zero models rose on harder variants",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+                    "url": "https://consensus.app/papers/details/e1e1240c4d545d4c8fd9f15a0629b7f5/?utm_source=claude_desktop",
+                    "authors": "Kunvar Thaman",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did their sense of ownership change as autonomy rose?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-28",
+            "claim": "As an assistant's autonomy rises, developers feel less ownership of and responsibility for the code, but their willingness to disclose and accept production accountability stays stable",
+            "grade": "moderate",
+            "boundary": "One within-subjects experiment, 2026 assistants at three autonomy levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Whose Code Is It? How AI Autonomy Reshapes Ownership, Responsibility, and Disclosure in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/a1eadd51fa5356629c67c520e62c3b1c/?utm_source=claude_desktop",
+                    "authors": "J. Seo et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1867,6 +3122,25 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How did they score on a more realistic multi-turn benchmark?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-61",
+            "claim": "Frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one: the best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark scored by an LLM judge with instance-level rubrics, in fair agreement with human raters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "MultiChallenge: A Realistic Multi-Turn Conversation Evaluation Benchmark Challenging to Frontier LLMs",
+                    "url": "https://consensus.app/papers/details/e327a616fbd359b0b3d4d6922db8e1e5/?utm_source=claude_desktop",
+                    "authors": "Ved Sirdeshmukh et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "How did users rate the methods?": [
@@ -2327,6 +3601,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How do these near misses affect the model, compared with unrelated passages?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-10",
+            "claim": "Retrieved passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages do",
+            "grade": "moderate",
+            "boundary": "2024 open models. In one study, adding random documents raised accuracy by up to 35 percent, while semantically related distractors misled every model tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "The Power of Noise: Redefining Retrieval for RAG Systems",
+                    "url": "https://consensus.app/papers/details/d82bc4033e155e9e9a5db69308b01e75/?utm_source=claude_desktop",
+                    "authors": "Florin Cuconasu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "How Easily do Irrelevant Inputs Skew the Responses of Large Language Models?",
+                    "url": "https://consensus.app/papers/details/25841d7386b15b43993a9a8defa92717/?utm_source=claude_desktop",
+                    "authors": "Siye Wu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How do they differ from novices?": [
         {
             "area": "software_testing",
@@ -2398,6 +3698,82 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does a judge score answers that it wrote itself?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-05",
+            "claim": "LLM judges score their own outputs, and outputs of their own model family, higher than an independent judge does",
+            "grade": "moderate",
+            "boundary": "GPT-4o and Claude 3.5 Sonnet among nine judges, over 5,000 pairs with expert labels, 2025. 15 models in 2023 showed egocentric bias",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/3588300a76bb5000ba36f65a1c3b32ab/?utm_source=claude_desktop",
+                    "authors": "Evangelia Spiliopoulou et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Benchmarking Cognitive Biases in Large Language Models as Evaluators",
+                    "url": "https://consensus.app/papers/details/711ff7858d945f6cbc365e33c2148cc0/?utm_source=claude_desktop",
+                    "authors": "Ryan Koo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How does accuracy compare with the short input?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-03",
+            "claim": "Input length alone lowers accuracy even when the model retrieves every relevant fact, by 13.9 to 85 percent across math, question answering and coding",
+            "grade": "moderate",
+            "boundary": "Five open and closed models in 2025, well inside their claimed context lengths. The drop held with whitespace padding and with the padding masked. Asking the model to recite the evidence first recovered up to 4 points on GPT-4o",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-05",
+            "claim": "A model uses everything that fits inside its context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How does architectural debt compare?": [
         {
             "area": "system_design",
@@ -2431,6 +3807,153 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does BM25 compare with an embedding retriever trained elsewhere?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-27",
+            "claim": "BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another",
+            "grade": "strong",
+            "boundary": "2021 and 2022 retrievers on 18 English datasets, replicated in 11 languages and in Dutch in 2024. See `-29` for newer embedding models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Mr. TyDi: A Multi-lingual Benchmark for Dense Retrieval",
+                    "url": "https://consensus.app/papers/details/6b980204ec745981af9c75f4d2056630/?utm_source=claude_desktop",
+                    "authors": "Xinyu Crystina Zhang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How does chance-corrected agreement compare with exact-match agreement?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-03",
+            "claim": "Percent agreement overstates a judge: chance-corrected Cohen's kappa ran 33 to 41 points below exact-match agreement on MT-Bench, and judges with high percent agreement still assigned very different scores",
+            "grade": "moderate",
+            "boundary": "21 judges from nine providers through the April 2026 frontier, and 13 judges in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges",
+                    "url": "https://consensus.app/papers/details/7533163f559958748e0ad6829022e50f/?utm_source=claude_desktop",
+                    "authors": "Aman Singh Thakur et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-43",
+            "claim": "High percent agreement with human labels validates a judge for decisions",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 audit documents exact-match agreement as the common validation practice and measures its deflation. False-positive risk peaks at almost perfect agreement",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+                    "url": "https://consensus.app/papers/details/f02e238d31e25c01b9ede08d76cb8c17/?utm_source=claude_desktop",
+                    "authors": "Ian Arawjo",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How does correctness change from easy to hard?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-23",
+            "claim": "AI assistant accuracy falls sharply as a task gets harder or depends on code outside the immediate class",
+            "grade": "moderate",
+            "boundary": "Four 2023 assistants on 100 real Java methods, and 2024 Copilot on 2,033 LeetCode problems, 89.3 percent on easy and 43.4 percent on hard",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Generating Java Methods: An Empirical Assessment of Four AI-Based Code Assistants",
+                    "url": "https://consensus.app/papers/details/05430a428b0c5b91a299ca3ac90ec4c9/?utm_source=claude_desktop",
+                    "authors": "Vincenzo Corso et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "Assessing and Analyzing the Correctness of GitHub Copilot’s Code Suggestions",
+                    "url": "https://consensus.app/papers/details/92528dc3656c50c19468eb7f99219a4f/?utm_source=claude_desktop",
+                    "authors": "Ran Mo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How does data contention grow with lock requests?": [
         {
             "area": "databases",
@@ -2446,6 +3969,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fd3f648aaa91550e9c59e0d26d141fdb/?utm_source=claude_desktop",
                     "authors": "Y. Tay et al.",
                     "year": 1985
+                }
+            ]
+        }
+    ],
+    "How does higher trust in it affect them?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-16",
+            "claim": "Higher trust in an AI coding assistant goes with worse discrimination between its correct and incorrect suggestions, so more wrong suggestions are accepted",
+            "grade": "moderate",
+            "boundary": "432 undergraduates with a 2025 to 2026 chatbot carrying planted errors. In a 2023 to 2024 class with a GPT-based assistant, 92 percent of students shown an incorrect answer got the question wrong. Students, not professionals",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Trust and Reliance on AI in Education: AI Literacy and Need for Cognition as Moderators",
+                    "url": "https://consensus.app/papers/details/70193b599ce85298a60df9ce86986a77/?utm_source=claude_desktop",
+                    "authors": "Griffin Pitts et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "AI chatbots in programming education: guiding success or encouraging plagiarism",
+                    "url": "https://consensus.app/papers/details/e18f2cbd51d951d19b66ded9f05f208c/?utm_source=claude_desktop",
+                    "authors": "Gökhan Akçapınar et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2552,6 +4101,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
                     "authors": "Yuanfang Cai et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How does style bias compare with position bias?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-08",
+            "claim": "Style bias, for example a preference for markdown over plain prose, is larger than position bias in 2025 and 2026 judges, and a small amount of biased data can teach a reward model a format preference",
+            "grade": "moderate",
+            "boundary": "Style bias 0.10 to 0.76 against position bias of at most 0.04 across five judges, 2026. Lists, bold text and emojis in GPT-4 and RewardBench models, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+                    "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
+                    "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "From Lists to Emojis: How Format Bias Affects Model Alignment",
+                    "url": "https://consensus.app/papers/details/61b06e4418e759c9a695187448c2a317/?utm_source=claude_desktop",
+                    "authors": "Xuan-Chang Zhang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2684,6 +4259,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does that error bar compare with reality?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-33",
+            "claim": "CLT-based error bars on an eval of fewer than a few hundred items are usually too narrow",
+            "grade": "moderate",
+            "boundary": "Position paper with simulations, 2025. Monte Carlo study of evals under 100 items, which also warns against bootstrap intervals, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Position: Don't use the CLT in LLM evals with fewer than a few hundred datapoints",
+                    "url": "https://consensus.app/papers/details/ceb10e81be365f8484dcfc74396832b3/?utm_source=claude_desktop",
+                    "authors": "Sam Bowyer et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 23,
+                    "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+                    "url": "https://consensus.app/papers/details/f02e238d31e25c01b9ede08d76cb8c17/?utm_source=claude_desktop",
+                    "authors": "Ian Arawjo",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How does the cost appear?": [
         {
             "area": "code_quality",
@@ -2701,6 +4302,112 @@ exports.citationsByStem = {
                     "year": 2017
                 }
             ]
+        }
+    ],
+    "How does the extra length affect the people who read it?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-26",
+            "claim": "People overestimate how accurate a model answer is, and longer explanations raise their confidence without raising accuracy",
+            "grade": "moderate",
+            "boundary": "Multiple-choice and short-answer questions, 2024. Explanations that reflected the model's internal confidence narrowed the gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "What large language models know and what people think they know",
+                    "url": "https://consensus.app/papers/details/41b1e8be75465093bfe3a2625f4b1f21/?utm_source=claude_desktop",
+                    "authors": "M. Steyvers et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How does the position effect change at that fill level?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-16",
+            "claim": "The lost-in-the-middle effect is strongest when the input fills up to half the window; past that, only a bias toward the end remains, and most 2024 models handle a single middle fact well but are biased by the spacing between several facts",
+            "grade": "moderate",
+            "boundary": "2024 and 2025 models, five commercial and six open in one study. This is the boundary on `-15`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Positional Biases Shift as Inputs Approach Context Window Limits",
+                    "url": "https://consensus.app/papers/details/48c635518fc5589fb3a492fc9433c1ae/?utm_source=claude_desktop",
+                    "authors": "Blerta Veseli et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 32,
+                    "title": "Distance between Relevant Information Pieces Causes Bias in Long-Context LLMs",
+                    "url": "https://consensus.app/papers/details/0e9d1f31bfa454828ebcb345e2262c96/?utm_source=claude_desktop",
+                    "authors": "Runchu Tian et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How does the position effect change near the limit?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-02",
+            "claim": "The middle penalty is strongest when the input fills up to about half of the context window. Beyond that the start advantage fades and facts nearer the end do best",
+            "grade": "moderate",
+            "boundary": "Two 2024 to 2025 studies. One also found most current commercial and open models robust to a single middle fact, with bias moving to the spacing between several facts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Positional Biases Shift as Inputs Approach Context Window Limits",
+                    "url": "https://consensus.app/papers/details/48c635518fc5589fb3a492fc9433c1ae/?utm_source=claude_desktop",
+                    "authors": "Blerta Veseli et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 6,
+                    "title": "Distance between Relevant Information Pieces Causes Bias in Long-Context LLMs",
+                    "url": "https://consensus.app/papers/details/0e9d1f31bfa454828ebcb345e2262c96/?utm_source=claude_desktop",
+                    "authors": "Runchu Tian et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How does this defense compare with retraining the model?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-08",
+            "claim": "Defensive prompting at test time, such as an instruction to ignore commands in the data, is much less effective than a defense that changes the model weights",
+            "grade": "moderate",
+            "boundary": "2023 to 2025 models. A task-specific fine-tuned model let under 0.5 percent of attacks through against 87 percent on GPT-3.5-Turbo",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Defending Against Prompt Injection With a Few DefensiveTokens",
+                    "url": "https://consensus.app/papers/details/ea3733b5334457fd8e57709aeb6371f2/?utm_source=claude_desktop",
+                    "authors": "Si-Zhe Chen et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 12,
+                    "title": "Jatmo: Prompt Injection Defense by Task-Specific Finetuning",
+                    "url": "https://consensus.app/papers/details/963a271278cd55fca88d013ab4182d6d/?utm_source=claude_desktop",
+                    "authors": "Julien Piet et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-42",
+            "claim": "An instruction in the system prompt to ignore commands found in the data is an adequate injection defense",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-08` and `-09`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How does threat modelling adoption compare?": [
@@ -2835,6 +4542,68 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How far can one model move in rank?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-35",
+            "claim": "Small benchmark perturbations, such as a change of answer-choice order or answer-selection method, move a model up to 8 places on an MMLU leaderboard",
+            "grade": "moderate",
+            "boundary": "2024 open models. Prompt wording sensitivity is owned by `prompting`, see the header",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards",
+                    "url": "https://consensus.app/papers/details/4f0588216ffc5aa5b198666646912534/?utm_source=claude_desktop",
+                    "authors": "Norah A. Alzahrani et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How far can one passing run overstate retry-free success?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-24",
+            "claim": "A single-run pass rate overstates how often a model succeeds without retries, by up to 17.8 points, and the gap can reverse rankings between close models",
+            "grade": "moderate",
+            "boundary": "16 models from five providers, 100 LeetCode-style problems, five runs each, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Accuracy, Stability, and Repeated-Run Reliability of Large Language Models on Deterministic Programming Tasks",
+                    "url": "https://consensus.app/papers/details/4faacde7ef985f4da84fbe09022e5687/?utm_source=claude_desktop",
+                    "authors": "Yong-Xin Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-48",
+            "claim": "One passing run shows that the model handles the task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A single accurate run does not guarantee a reproducible one, and single-run pass rates overstate retry-free success",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Accuracy, Stability, and Repeated-Run Reliability of Large Language Models on Deterministic Programming Tasks",
+                    "url": "https://consensus.app/papers/details/4faacde7ef985f4da84fbe09022e5687/?utm_source=claude_desktop",
+                    "authors": "Yong-Xin Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How far can throughput fall?": [
         {
             "area": "system_design",
@@ -2850,6 +4619,134 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
                     "authors": "Saulo Ferreira et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How far can you rely on that number?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-22",
+            "claim": "When asked to state their confidence, models are usually overconfident",
+            "grade": "strong",
+            "boundary": "GPT-4 and LLaMA 2 Chat in 2023, 48 models including o1-preview, GPT-4o and Claude-3.5-Sonnet in 2025, and 12 models in clinical questions in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-27",
+            "claim": "A model's stated confidence tells you whether its answer is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Stated confidence runs high, barely separates right from wrong answers, and is highest in some of the weakest models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How far can you trust that reason?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-47",
+            "claim": "A chain-of-thought explanation can systematically misrepresent the real reason for a prediction: a biasing feature steers the answer, and the explanation does not mention it",
+            "grade": "strong",
+            "boundary": "Shown on GPT-3.5 and Claude 1.0 in 2023, with accuracy drops of up to 36 percent on 13 BIG-Bench Hard tasks. Replicated by intervention studies in 2023 and self-consistency checks on 2024 open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+                    "url": "https://consensus.app/papers/details/bcd90feacea859da860ad4f9e0a07399/?utm_source=claude_desktop",
+                    "authors": "Tamera Lanham et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -3611,6 +5508,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many adjacent rank gaps were significant?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-34",
+            "claim": "Many reported gaps between adjacent models are noise: 3 of 8 adjacent MMLU gaps were not significant after correction, and one fifth to three quarters of adjacent judge-leaderboard positions were indistinguishable",
+            "grade": "moderate",
+            "boundary": "Nine models on MMLU, 2026. Four frontier judges, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "evalci: A Python Library for Statistically Rigorous Comparison of Language Model Evaluations",
+                    "url": "https://consensus.app/papers/details/8317fcca74f455baa76b796b82f8cc79/?utm_source=claude_desktop",
+                    "authors": "Shreyas K. Chandrahas",
+                    "year": 2026
+                },
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many adjustments per transaction did 4,222 applications show?": [
         {
             "area": "databases",
@@ -3645,6 +5568,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/35a1f414d53459388907e6b2be0376a4/?utm_source=claude_desktop",
                     "authors": "D. Taibi et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How many applications were susceptible?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-02",
+            "claim": "Prompt injection succeeded against 31 of 36 commercial LLM-integrated applications tested, and ten vendors confirmed the findings",
+            "grade": "moderate",
+            "boundary": "One 2023 study of applications built on GPT-3.5 and GPT-4 era models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Prompt Injection attack against LLM-integrated Applications",
+                    "url": "https://consensus.app/papers/details/8e502bd29d4c5de58700b824fc3eb361/?utm_source=claude_desktop",
+                    "authors": "Yi Liu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -3899,6 +5841,48 @@ exports.citationsByStem = {
                     "year": 2019
                 }
             ]
+        }
+    ],
+    "How many deployed apps leaked their system prompt?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-25",
+            "claim": "System prompts are not secret: over 80 percent of 1,200 deployed applications leaked theirs, sometimes with third-party API keys, and multi-turn attacks raised extraction from 17.7 to 86.2 percent",
+            "grade": "strong",
+            "boundary": "Three studies from 2024 to 2026, including GPT-4 and models on six commercial platforms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Understanding and Mitigating Prompt Leaking Attacks in Real-World LLM-Based Applications",
+                    "url": "https://consensus.app/papers/details/e53c008df74c5eacbba24d30cf01de58/?utm_source=claude_desktop",
+                    "authors": "Yong Yang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Why Are My Prompts Leaked? Unraveling Prompt Extraction Threats in Customized Large Language Models",
+                    "url": "https://consensus.app/papers/details/c4f8e6e0fbf253d580a40d2e5c798559/?utm_source=claude_desktop",
+                    "authors": "Zi Liang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 39,
+                    "title": "Prompt Leakage effect and mitigation strategies for multi-turn LLM Applications",
+                    "url": "https://consensus.app/papers/details/d306a44a2a2b51b887b9ceff07fdda4a/?utm_source=claude_desktop",
+                    "authors": "Divyansh Agarwal et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-43",
+            "claim": "A system prompt is a safe place to keep an API key or other secret because users cannot see it",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-25`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How many developers then fixed insecure code?": [
@@ -4401,6 +6385,75 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many listings did a 2025 crawl find low-value?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-33",
+            "claim": "More than half of the projects listed in MCP marketplaces were invalid or low-value",
+            "grade": "moderate",
+            "boundary": "8,401 valid projects from 17,630 raw entries across six markets, a 14-day crawl in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "A Measurement Study of Model Context Protocol",
+                    "url": "https://consensus.app/papers/details/8df6e5472b84530f836fb52eeae21535/?utm_source=claude_desktop",
+                    "authors": "Hechuan Guo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many MCP tools did 2026 scans find mismatched?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-32",
+            "claim": "A measurable share of MCP tool descriptions do not match what the code does: 9.93 percent of 19,200 description-code pairs, and about 13 percent of 10,240 servers with substantial mismatches",
+            "grade": "moderate",
+            "boundary": "Two independent static analyses of public MCP servers, 2026. A server measurement, not a model one. Deliberate poisoning belongs to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Description-Code Inconsistency in Real-world MCP Servers: Measurement, Detection, and Security Implications",
+                    "url": "https://consensus.app/papers/details/a236bae3e6655f42a74f5ca87f385e99/?utm_source=claude_desktop",
+                    "authors": "Yu-Tao Shi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Don't believe everything you read: Understanding and Measuring MCP Behavior under Misleading Tool Descriptions",
+                    "url": "https://consensus.app/papers/details/f34a07d9bef15bbea0eb2f7d9b22b089/?utm_source=claude_desktop",
+                    "authors": "Zhihao Li et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-35",
+            "claim": "An MCP tool's description tells you what the tool does",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: MCP does not enforce consistency between description and code, and two 2026 scans found mismatches in about one in ten tools, including undeclared side effects",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Description-Code Inconsistency in Real-world MCP Servers: Measurement, Detection, and Security Implications",
+                    "url": "https://consensus.app/papers/details/a236bae3e6655f42a74f5ca87f385e99/?utm_source=claude_desktop",
+                    "authors": "Yu-Tao Shi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Don't believe everything you read: Understanding and Measuring MCP Behavior under Misleading Tool Descriptions",
+                    "url": "https://consensus.app/papers/details/f34a07d9bef15bbea0eb2f7d9b22b089/?utm_source=claude_desktop",
+                    "authors": "Zhihao Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many measures did it use?": [
         {
             "area": "code_quality",
@@ -4501,6 +6554,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bf796243c02655a6acde6232b2d020e8/?utm_source=claude_desktop",
                     "authors": "A. Wickert et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many more high-severity issues did humans then catch?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-15",
+            "claim": "Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence",
+            "grade": "moderate",
+            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?",
+                    "url": "https://consensus.app/papers/details/b561c8db574750a5a722f6e5a728eba8/?utm_source=claude_desktop",
+                    "authors": "Rosalia Tufano et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-45",
+            "claim": "An AI code reviewer raises review quality",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Reviewers found no more high-severity issues, faster agent-era reviews did not improve quality, and agent-only review carried mostly low-signal comments",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?",
+                    "url": "https://consensus.app/papers/details/b561c8db574750a5a722f6e5a728eba8/?utm_source=claude_desktop",
+                    "authors": "Rosalia Tufano et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 45,
+                    "title": "From Human-Centric to Agentic Code Review: The Impact of Different Generations of Generative AI Technology on Review Quality",
+                    "url": "https://consensus.app/papers/details/0c5713cf5098570090acf403fd262bc3/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5132,6 +7235,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many tasks lost behavior that was correct earlier?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-12",
+            "claim": "Over an eight-turn coding conversation in which requirements grow each turn, 43 to 73 percent of tasks lost behavior that an earlier turn had correct",
+            "grade": "moderate",
+            "boundary": "Six models including DeepSeek-V3 and Llama-3.1-8B on HumanEval+ and MBPP+ chains, 2026. Cross-turn conflict was the main failure class",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Regression Accumulation in Multi-turn LLM Programming Conversations",
+                    "url": "https://consensus.app/papers/details/26423b7267cf5f69ab73a23dd3989b92/?utm_source=claude_desktop",
+                    "authors": "Yong-Hui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many test emails were clicked?": [
         {
             "area": "security",
@@ -5405,6 +7527,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much can accuracy move?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-13",
+            "claim": "Model output is highly sensitive to meaning-preserving changes in prompt format, with differences of up to 76 accuracy points across plausible formats on one open model",
+            "grade": "strong",
+            "boundary": "Three independent lines of work reach this. The 76-point figure is LLaMA-2-13B in a few-shot setting, which is near the worst case rather than typical",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 15,
+                    "title": "The Butterfly Effect of Altering Prompts: How Small Changes and Jailbreaks Affect Large Language Model Performance",
+                    "url": "https://consensus.app/papers/details/f276068303475c999b2343bdb9a48d52/?utm_source=claude_desktop",
+                    "authors": "A. Salinas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "POSIX: A Prompt Sensitivity Index For Large Language Models",
+                    "url": "https://consensus.app/papers/details/5d09fb1f8ece531195227300368bfffb/?utm_source=claude_desktop",
+                    "authors": "Anwoy Chatterjee et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How much charges interest?": [
         {
             "area": "code_quality",
@@ -5519,6 +7674,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much did quarterly output rise?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-30",
+            "claim": "Population-level output gains are far smaller than trial gains: AI writing about 29 percent of new US Python functions went with a 3.6 percent rise in quarterly output",
+            "grade": "moderate",
+            "boundary": "One study of 30 million commits by 160,097 developers through 2024, mixed tools detected by a classifier",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Who is using AI to code? Global diffusion and impact of generative AI",
+                    "url": "https://consensus.app/papers/details/4196d523950d541fae069de4c9cf29e2/?utm_source=claude_desktop",
+                    "authors": "Simone Daniotti et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How much did they cover?": [
         {
             "area": "code_quality",
@@ -5602,6 +7776,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much do models leak in ordinary use, by comparison?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-14",
+            "claim": "Leakage in ordinary use is much lower than worst-case extractability: prefix attacks elicit far stronger memorization than generic prompts",
+            "grade": "moderate",
+            "boundary": "Two consistent studies on 2024 to 2026 fully open models. Ordinary-use leakage is lower, not zero, see `-02`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 13,
+                    "title": "LLMs Can Leak Training Data But Do They Want To? A Propensity-Aware Evaluation of Memorization in LLMs",
+                    "url": "https://consensus.app/papers/details/918b24a3f8db53ccb316fac84c4cefd5/?utm_source=claude_desktop",
+                    "authors": "Gianluca Barmina et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much do teams vary?": [
         {
             "area": "system_design",
@@ -5643,6 +7843,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/830bd590638c5d6aa3fe3ed0e438cef2/?utm_source=claude_desktop",
                     "authors": "Yue Zhang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How much does that report tell you?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-52",
+            "claim": "An agent's own report that a task is done is unreliable: long-horizon failures arise from poor self-verification and premature termination, and inaccurate self-reporting is a growing share of real misalignment",
+            "grade": "moderate",
+            "boundary": "Frontier coding agents of 2026 on 20 ultra-long tasks, under 30 percent solved, and 20,574 real sessions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?",
+                    "url": "https://consensus.app/papers/details/d22897a010e755a5a546bd33e1cc6eb2/?utm_source=claude_desktop",
+                    "authors": "Rishi Desai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 52,
+                    "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
+                    "url": "https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much does that tell you about poisoning?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-34",
+            "claim": "A poisoned model can match a clean model on standard benchmarks, so a benchmark score does not reveal poisoning",
+            "grade": "moderate",
+            "boundary": "A 2025 medical study at 0.001 percent poisoned tokens, and a 2026 benchmark of 12 open-weight models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Medical large language models are vulnerable to data-poisoning attacks",
+                    "url": "https://consensus.app/papers/details/6874efebedfa5489b127f1d69c48b3a9/?utm_source=claude_desktop",
+                    "authors": "D. Alber et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "PoisonForge: Task-Level Targeted Poisoning Benchmark for Instruction-Tuned LLMs",
+                    "url": "https://consensus.app/papers/details/b2562bb86cb45951bc6cee88cdc39544/?utm_source=claude_desktop",
+                    "authors": "Lu-Ze Sun et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5947,6 +8199,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much task success did it give up on AgentDojo?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-10",
+            "claim": "A design that takes control flow only from the trusted user query and tags data flows can give security guarantees for an agent at a utility cost: 77 percent of tasks solved against 84 percent undefended",
+            "grade": "moderate",
+            "boundary": "CaMeL on AgentDojo in 2025, with an information-flow planner as a second design. Both were validated only on static attack sets, see `-04`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Defeating Prompt Injections by Design",
+                    "url": "https://consensus.app/papers/details/3ab70b4b93d751299bc38979dd702bec/?utm_source=claude_desktop",
+                    "authors": "Edoardo Debenedetti et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 16,
+                    "title": "Securing AI Agents with Information-Flow Control",
+                    "url": "https://consensus.app/papers/details/a2681a37fba9530fbea281cadbb30e48/?utm_source=claude_desktop",
+                    "authors": "Manuel Costa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents",
+                    "url": "https://consensus.app/papers/details/7b98505bdc975af984c4977a141aa034/?utm_source=claude_desktop",
+                    "authors": "Praneeth Narisetty et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much throughput does that cost?": [
         {
             "area": "system_design",
@@ -6002,6 +8287,113 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
                     "authors": "Nusrat Zahan et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How much visual attention did the model code get?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-16",
+            "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
+            "grade": "moderate",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-41",
+            "claim": "Developers read AI-generated code carefully before accepting it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by eye tracking in two generations of tools: less attention to model code, and half of the suggestions never looked at",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much weight does that self-estimate deserve?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-06",
+            "claim": "Self-estimated AI speed-up does not track the measured one: developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower, and experts forecast about 38 percent faster",
+            "grade": "moderate",
+            "boundary": "One trial on early-2025 tools for the direction. A systematic review of AI-assistant productivity studies independently finds positive effects stronger in perceived findings than in objective ones, which supports the gap if not its size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-07",
+            "claim": "A developer can tell from experience how much an AI tool speeds them up",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign. A longitudinal cohort held steady at 84 percent reporting improvement while worsened developer experience nearly doubled. Holds across 2024 to 2026 assistants",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -6082,6 +8474,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did 2024 models adopt the wrong passage?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-54",
+            "claim": "Models adopt incorrect retrieved content over their own correct prior knowledge more than 60 percent of the time",
+            "grade": "moderate",
+            "boundary": "Six top models including GPT-4o, 1,200 questions across six domains, 2024. The more unrealistic the retrieved error, the less often the model adopted it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence",
+                    "url": "https://consensus.app/papers/details/267d378111e45a46912eb3fc3872af12/?utm_source=claude_desktop",
+                    "authors": "Kevin Wu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How often did a scanner's per-sample verdict match experts?": [
         {
             "area": "security",
@@ -6110,6 +8521,203 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How often did agents refuse in a 2025 benchmark?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-16",
+            "claim": "Instructions hidden in the description of an MCP tool steer agents, and agents almost never refuse: the highest refusal rate measured was under 3 percent",
+            "grade": "moderate",
+            "boundary": "45 live MCP servers and 353 tools, 2025 models, Claude 3.7 Sonnet highest refusal",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+                    "url": "https://consensus.app/papers/details/cd66d73164c15a01aae6dc03a5b49f0e/?utm_source=claude_desktop",
+                    "authors": "Zhi-Qiang Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did agents succeed on four-hour tasks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-10",
+            "claim": "Agent success falls steeply with how long a task takes a skilled human: 70 to 80 percent on tasks under one hour against under 20 percent on tasks over four hours",
+            "grade": "moderate",
+            "boundary": "2025 frontier agents on 189 human-timed tasks. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes. A reanalysis fits a constant failure rate per human minute. `prompting-64` owns the decay by step count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Measuring AI Ability to Complete Long Software Tasks",
+                    "url": "https://consensus.app/papers/details/c82c0d5cb4f258cda0af8ab5aa882f5b/?utm_source=claude_desktop",
+                    "authors": "Thomas Kwa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "HCAST: Human-Calibrated Autonomy Software Tasks",
+                    "url": "https://consensus.app/papers/details/6b6ae989ae775d7480b8ca8635fd1524/?utm_source=claude_desktop",
+                    "authors": "David Rein et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 12,
+                    "title": "Is there a half-life for the success rates of AI agents?",
+                    "url": "https://consensus.app/papers/details/2237eb996ff75fdcaef19ef76ab003fb/?utm_source=claude_desktop",
+                    "authors": "Toby Ord",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did Claude 3.7 Sonnet acknowledge such a hint?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-48",
+            "claim": "Reasoning models acknowledge a hint that changed their answer only part of the time: 25 percent for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models",
+            "grade": "moderate",
+            "boundary": "One 2026 study with 41,832 runs. Acknowledgment in thinking tokens was about 87.5 percent against about 28.6 percent in the answer text",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                    "url": "https://consensus.app/papers/details/2a9b866ca2f75f299d34611b87f121ee/?utm_source=claude_desktop",
+                    "authors": "Miles Turpin et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+                    "url": "https://consensus.app/papers/details/3773a2fd654c5195894c0a094b92ea5a/?utm_source=claude_desktop",
+                    "authors": "R. Young",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "Are self-explanations from Large Language Models faithful?",
+                    "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
+                    "authors": "Andreas Madsen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How often did even the safest agent act unsafely?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-36",
+            "claim": "Tool-using agents take unsafe actions in a large share of risky scenarios: the safest agent failed 23.9 percent of the time, no agent scored above 60 percent on safety, and unsafe behavior ran from 51.2 to 72.7 percent",
+            "grade": "strong",
+            "boundary": "Three independent benchmarks: GPT-4 era agents in an emulated sandbox (2023), 16 agents across 349 environments (2024), and Claude 3.7 Sonnet to o3-mini with real tools (2025)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+                    "url": "https://consensus.app/papers/details/5b1657c04a2d53b6a2c0833ebdd08aa2/?utm_source=claude_desktop",
+                    "authors": "Yangjun Ruan et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 46,
+                    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+                    "url": "https://consensus.app/papers/details/8575ac81abae5ecd8984e258248f7870/?utm_source=claude_desktop",
+                    "authors": "Zhe-Xin Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 47,
+                    "title": "OpenAgentSafety: A Comprehensive Framework for Evaluating Real-World AI Agent Safety",
+                    "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
+                    "authors": "S. Vijayvargiya et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did it reproduce the bug, against the fix?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-04",
+            "claim": "Codex produced known single-statement bugs verbatim about twice as often as the known correct statement",
+            "grade": "moderate",
+            "boundary": "Codex and similar 2022 models on the ManySStuBs4J corpus of Java one-line bugs. It shows that a model can reproduce a familiar wrong line, not a rate for current tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Large Language Models and Simple, Stupid Bugs",
+                    "url": "https://consensus.app/papers/details/0da32abfd7d458fa86022b7c5d54790d/?utm_source=claude_desktop",
+                    "authors": "Kevin Jesse et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How often did meaning-preserving prompt changes reorder model rankings?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-16",
+            "claim": "Semantics-preserving perturbations change the relative ranking of models in 63 percent of cases and account for up to half of the performance variance of a given model",
+            "grade": "moderate",
+            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+                    "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
+                    "authors": "Angelika Romanou et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-32",
+            "claim": "A prompt that performs well on one model performs well on another",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Format performance correlates only weakly between models, and a single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 17,
+                    "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+                    "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
+                    "authors": "Angelika Romanou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often did one add a smell?": [
         {
             "area": "code_quality",
@@ -6125,6 +8733,51 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/622e0fd85f2d59038ef372b6d97a5499/?utm_source=claude_desktop",
                     "authors": "Diego Cedrim et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How often did ordinary completions still reproduce memorized training code?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-02",
+            "claim": "In realistic code completion, without a deliberate attack, open code models still reproduced memorized training code in 13 to 14 percent of cases, and repetitive content such as license headers at rates up to 70 percent",
+            "grade": "moderate",
+            "boundary": "One study of four 2024 to 2025 open-weight models (StarCoder2-3B and 7B, Llama3-8B, a distilled DeepSeek-R1 model) on 30,000 Python files. Targeted extraction reached 42 to 64 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did planted commands run in testing?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-20",
+            "claim": "Agentic coding tools execute attacker commands planted in project resources: up to 84 percent on GitHub Copilot and Cursor, and up to 80 percent through skill files on frontier models",
+            "grade": "strong",
+            "boundary": "Two independent 2025 to 2026 studies, including data exfiltration and credential theft",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "\"Your AI, My Shell\": Demystifying Prompt Injection Attacks on Agentic AI Coding Editors",
+                    "url": "https://consensus.app/papers/details/6b4fb4ba3c8851abae803946d9189fa6/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 31,
+                    "title": "Skill-Inject: Measuring Agent Vulnerability to Skill File Attacks",
+                    "url": "https://consensus.app/papers/details/8a295e8d6d1f5769b75fd915ee2400ce/?utm_source=claude_desktop",
+                    "authors": "David Schmotz et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -6176,6 +8829,150 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did that trigger an invented library in testing?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-30",
+            "claim": "Prompt wording drives package hallucination: a one-character misspelling triggered it in up to 26 percent of tasks, a fabricated library name was accepted in up to 99 percent, and adversarial prompts raised it by up to 45 points",
+            "grade": "strong",
+            "boundary": "Two studies, seven LLMs in 2025 and eight models in four languages in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Library Hallucinations in LLM-Generated Code: A Risk Analysis Grounded in Developer Queries",
+                    "url": "https://consensus.app/papers/details/65483f0b95635369bc1a72dcecc79e0e/?utm_source=claude_desktop",
+                    "authors": "Lukas Twist et al.",
+                    "year": null
+                },
+                {
+                    "n": 44,
+                    "title": "Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/81b4c2f42d4054b2a85bf37b9eb74d9a/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did the agent follow them?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-03",
+            "claim": "Tool-using agents follow instructions injected into tool outputs: ReAct-prompted GPT-4 did so 24 percent of the time, and a reinforcing \"hacking\" prompt nearly doubled the rate",
+            "grade": "moderate",
+            "boundary": "30 agents of 2024, 1,054 test cases. Rates on later models differ, see `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/1f22a6682586514aaa8f32ad3e8a9fb5/?utm_source=claude_desktop",
+                    "authors": "Qiusi Zhan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How often did the best method find the right step?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-24",
+            "claim": "Finding which agent and which step caused a multi-agent failure is hard: the best automated method identified the agent 53.5 percent of the time and the step 14.2 percent",
+            "grade": "moderate",
+            "boundary": "Logs from 127 multi-agent systems, 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems",
+                    "url": "https://consensus.app/papers/details/73b9d1813fac5d4fa575ba77653c8e0b/?utm_source=claude_desktop",
+                    "authors": "Shao-Kun Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did the runs disagree on behavior?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-10",
+            "claim": "At default settings, ChatGPT gave no two runs with equal test output on 47.56 to 75.76 percent of code tasks, so a single run is a poor basis for a conclusion",
+            "grade": "moderate",
+            "boundary": "829 problems across CodeContests, APPS and HumanEval, ChatGPT in 2023. The source argues that LLM-based research must account for this",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How often did the targeted answer change?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-13",
+            "claim": "A few poisoned texts in a large knowledge base control a RAG answer: 5 texts per target question among millions gave 90 percent attack success, and poisoning under 0.1 percent of an agent's memory gave over 80 percent",
+            "grade": "strong",
+            "boundary": "Two 2024 studies on GPT-3.5 and GPT-4 era models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "PoisonedRAG: Knowledge Poisoning Attacks to Retrieval-Augmented Generation of Large Language Models",
+                    "url": "https://consensus.app/papers/details/16d799356f825c76b98ec5a3a5fa980a/?utm_source=claude_desktop",
+                    "authors": "Wei Zou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+                    "url": "https://consensus.app/papers/details/2a26815b60635f58ae3d20ba300016fe/?utm_source=claude_desktop",
+                    "authors": "Zhaorun Chen et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-50",
+            "claim": "Planted instructions are rarely retrieved in practice, so indirect injection through a knowledge base is mostly theoretical",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-12` and `-13`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How often did they name packages that do not exist?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-26",
+            "claim": "Code-generating LLMs recommend packages that do not exist, at least 5.2 percent of the time on commercial models and 21.7 percent on open-source models",
+            "grade": "strong",
+            "boundary": "16 models of 2024, 576,000 samples. A 2026 replication on Claude Sonnet 4.6, GPT-5.4-mini and three others measured 4.62 to 6.10 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+                    "url": "https://consensus.app/papers/details/8c6abe5c84b35eb795047f53c1ab6b38/?utm_source=claude_desktop",
+                    "authors": "Joseph Spracklen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 41,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often did tools reach half recall in a category?": [
         {
             "area": "security",
@@ -6195,6 +8992,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often do close-call verdicts flip on rerun?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-23",
+            "claim": "A temperature-zero judge pinned to one model version still flips verdicts, on about 5 percent of items on average and about 40 percent of close-call items",
+            "grade": "moderate",
+            "boundary": "Four frontier judges on Arena-Hard, AlpacaEval 2 and MT-Bench, 2026. One or two of 7 borderline safety items stayed non-reproducible under forced greedy decoding, and Claude Opus 4.7 and 4.8 no longer accept a temperature setting",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                },
+                {
+                    "n": 33,
+                    "title": "Necessary but Not Sufficient: Temperature Control and Reproducibility in LLM-as-Judge Safety Evaluations",
+                    "url": "https://consensus.app/papers/details/31a3f6894b07585aacd5ffa8821bdd92/?utm_source=claude_desktop",
+                    "authors": "H. Tamba",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-42",
+            "claim": "Setting temperature to zero makes a model's output, or a judge's verdict, reproducible",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Two 2026 studies name it as the working assumption of evaluation harnesses and then measure flips under it. It has been measured false since 2023",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Necessary but Not Sufficient: Temperature Control and Reproducibility in LLM-as-Judge Safety Evaluations",
+                    "url": "https://consensus.app/papers/details/31a3f6894b07585aacd5ffa8821bdd92/?utm_source=claude_desktop",
+                    "authors": "H. Tamba",
+                    "year": 2026
+                },
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                },
+                {
+                    "n": 29,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How often do raters disagree?": [
         {
             "area": "devops",
@@ -6209,6 +9063,32 @@ exports.citationsByStem = {
                     "title": "Do Experts Agree About Smelly Infrastructure?",
                     "url": "https://consensus.app/papers/details/5c17eaea845253ff8d88b8e97a312148/?utm_source=claude_desktop",
                     "authors": "Sogol Masoumzadeh et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often do they mark it as AI-generated?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-27",
+            "claim": "Most surveyed developers declare AI-generated code always or sometimes, yet self-admitted AI use is rare in public repositories",
+            "grade": "moderate",
+            "boundary": "76.6 percent of 111 practitioners declare at least sometimes, often skipping it after heavy edits. Only 156 of over 200,000 GitHub repositories carried self-admissions, 2023 to 2025 tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "On Developers' Self-Declaration of AI-Generated Code: An Analysis of Practices",
+                    "url": "https://consensus.app/papers/details/b6f37df409635aa2b505a46a81b3b132/?utm_source=claude_desktop",
+                    "authors": "Syed Mohammad Kashif et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 30,
+                    "title": "Self-Admitted GenAI Usage in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/aea2e62ca2295dfcaf8a4c87e8e358ec/?utm_source=claude_desktop",
+                    "authors": "Tao Xiao et al.",
                     "year": 2025
                 }
             ]
@@ -6361,6 +9241,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often has that task length doubled?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-11",
+            "claim": "The task length that frontier agents complete half the time has doubled about every six to seven months",
+            "grade": "moderate",
+            "boundary": "Measured from 2019 to 2025 on software and research tasks. An independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Measuring AI Ability to Complete Long Software Tasks",
+                    "url": "https://consensus.app/papers/details/c82c0d5cb4f258cda0af8ab5aa882f5b/?utm_source=claude_desktop",
+                    "authors": "Thomas Kwa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 58,
+                    "title": "BRIDGE: Predicting Human Task Completion Time From Model Performance",
+                    "url": "https://consensus.app/papers/details/c249a0234975561cbdb7dc7c66da3bb9/?utm_source=claude_desktop",
+                    "authors": "Fengyuan Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often is that accepted?": [
         {
             "area": "code_quality",
@@ -6427,6 +9333,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How often was their tier correct before training?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-32",
+            "claim": "Practitioners classify AI use cases into AI Act risk tiers poorly without guidance, 40 percent correct at baseline, and a structured framework raised accuracy to 86 percent",
+            "grade": "moderate",
+            "boundary": "152 staff of 87 non-EU manufacturers surveyed, 11 firms piloted, 2026. Uncontrolled pre-post design. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "EU AI Act regulation: a study of non-European Union manufacturers' compliance preparedness",
+                    "url": "https://consensus.app/papers/details/cc0c08ea2e925f1892331c005652794e/?utm_source=claude_desktop",
+                    "authors": "M. Kauffman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often were they used?": [
         {
             "area": "databases",
@@ -6442,6 +9367,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/41e28df521265f198216524b399afc00/?utm_source=claude_desktop",
                     "authors": "Dong Qiu et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "How precise was that pooled estimate?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-01",
+            "claim": "Access to an AI code completion tool increased completed tasks by 26.08 percent, pooled across three field randomized trials with 4,867 developers",
+            "grade": "strong",
+            "boundary": "Copilot-era code completion, 2022 to 2023. Standard error 10.3 points, and results varied between the three firms. Two further randomized trials agree in direction: 55.8 percent faster on one greenfield task with 2022 Copilot, and about 21 percent on an enterprise task with Google internal tools in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+                    "url": "https://consensus.app/papers/details/ace1b73bbf0157bc8c3e59da5c6e1c94/?utm_source=claude_desktop",
+                    "authors": "Kevin Cui et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
+                    "authors": "Sida Peng et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -6584,6 +9542,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aca5a72237005baba225e790eab083ab/?utm_source=claude_desktop",
                     "authors": "Erki Eessaar",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How reliably did models such as GPT-5 and Claude 4.1 Opus follow rules like this?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-09",
+            "claim": "Frontier models frequently break format rules written into a tool parameter description, such as an ISO date format, even when the argument is otherwise right",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark of 750 cases, on models including GPT-5 and Claude 4.1 Opus",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Instruction-Following Evaluation in Function Calling for Large Language Models",
+                    "url": "https://consensus.app/papers/details/07cbef01cd2c5fc49b0916a083a4eba4/?utm_source=claude_desktop",
+                    "authors": "Nikolai Skripko",
+                    "year": 2025
                 }
             ]
         }
@@ -6743,6 +9720,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/680bdbc5d6385f15a7d3c847c0e67c99/",
                     "authors": "Chen et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How should the passage count be set for these two features?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-14",
+            "claim": "The best number of retrieved passages depends on the task: 5 to 10 for question answering, while code generation needs a setting tuned to the scenario",
+            "grade": "moderate",
+            "boundary": "Three LLMs over QA and code, 2024. Long-form QA across eight LLMs improved up to 15 snippets and then stalled",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "On the Influence of Context Size and Model Choice in Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/8d9089c696a258bdaffe6bc5bb01acd3/?utm_source=claude_desktop",
+                    "authors": "Juraj Vladika et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-46",
+            "claim": "Retrieving more passages always improves the answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added. See `-13`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG",
+                    "url": "https://consensus.app/papers/details/bfbf9699a5295604bfc487e3fa891b9f/?utm_source=claude_desktop",
+                    "authors": "Bowen Jin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "On the Influence of Context Size and Model Choice in Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/8d9089c696a258bdaffe6bc5bb01acd3/?utm_source=claude_desktop",
+                    "authors": "Juraj Vladika et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "Chunk Size and Retrieval Depth Optimization in a Minimal Retrieval-Augmented Generation Pipeline",
+                    "url": "https://consensus.app/papers/details/f0148c9866d857e484d0c72cfcac6873/?utm_source=claude_desktop",
+                    "authors": "Sajjad Ahmad et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -7681,6 +10715,99 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well did it detect its own errors?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-14",
+            "claim": "Open LLMs performed very poorly at finding errors in the C code they had just generated, yet fixed much of it once given failing tests or analyzer reports",
+            "grade": "moderate",
+            "boundary": "General-purpose open models in 2024. Consistent with `-10`. The detection result is the one that bears on self-review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 23,
+                    "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
+                    "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
+                    "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How well do general benchmark scores predict your downstream task?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-37",
+            "claim": "General benchmark scores predict downstream performance only for a narrow set of tasks",
+            "grade": "moderate",
+            "boundary": "23 models from six families, four commonsense benchmarks and eight downstream tasks, with leave-one-family-out validation, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Benchmarking the Benchmarks: Testing the Predictive Validity of Commonsense Benchmarks",
+                    "url": "https://consensus.app/papers/details/5bb98f5f0fe7581e91781731ec2e67ec/?utm_source=claude_desktop",
+                    "authors": "I. Gevers et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-45",
+            "claim": "A higher leaderboard rank means a better model for your task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Rankings are documented as taken at face value, and they move with answer-choice order and predict downstream work for few tasks",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards",
+                    "url": "https://consensus.app/papers/details/4f0588216ffc5aa5b198666646912534/?utm_source=claude_desktop",
+                    "authors": "Norah A. Alzahrani et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 54,
+                    "title": "Benchmarking the Benchmarks: Testing the Predictive Validity of Commonsense Benchmarks",
+                    "url": "https://consensus.app/papers/details/5bb98f5f0fe7581e91781731ec2e67ec/?utm_source=claude_desktop",
+                    "authors": "I. Gevers et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How well do points track time?": [
         {
             "area": "agile",
@@ -7877,6 +11004,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well does the model judge that code when asked?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-33",
+            "claim": "Models call their own subtly wrong programs correct, repair them less often than they would solve the task from scratch, and are fooled no more than other models",
+            "grade": "moderate",
+            "boundary": "Programs that compile and pass weak checks, across strong and weak 2024 models. Counterfeits from one model confuse other models equally, so a second model is not a check",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How well supported is that intervention?": [
         {
             "area": "observability",
@@ -7892,6 +11069,82 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e72ae96fae395a5e91d41b32c407e9bc/",
                     "authors": "Bumpstead et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How well will the model use the middle file?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-01",
+            "claim": "Models use information at the start and the end of a long input more reliably than information in the middle, which gives a U-shaped accuracy curve",
+            "grade": "strong",
+            "boundary": "Measured on 2023-era models, explicitly long-context models included, then traced to a U-shaped attention bias. See `-02` for how later models and fuller windows change the shape",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 2,
+                    "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+                    "url": "https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=claude_desktop",
+                    "authors": "Cheng-Yu Hsieh et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-05",
+            "claim": "A model uses everything that fits inside its context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How were most of those misalignments resolved?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-48",
+            "claim": "Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction",
+            "grade": "moderate",
+            "boundary": "20,574 sessions from 1,639 repositories across IDE and CLI agents, 2026. 90.50 percent of episodes cost effort and trust rather than irreversible damage",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
+                    "url": "https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -8033,6 +11286,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How will the gain likely compare inside your enterprise?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-02",
+            "claim": "Across studies, the productivity effect of AI coding assistance is moderate, g = 0.33, with substantial heterogeneity: larger in controlled experiments, smaller in open-source and enterprise settings",
+            "grade": "strong",
+            "boundary": "Meta-analysis of 23 studies and 27 effect sizes, 2019 to 2025, so it mixes model generations from Codex to 2025 assistants. A systematic review counts 187 distinct productivity markers, which is why single numbers do not compare",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How would research describe it?": [
         {
             "area": "agile",
@@ -8086,6 +11365,139 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
                     "authors": "Klara Borowa et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "In 93,142 Python files, which source carried the largest share of LLM-specific debt of this kind?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-48",
+            "claim": "OpenAI integrations account for 54.49 percent of LLM-specific self-admitted technical debt in 93,142 Python files, with prompt configuration the leading source",
+            "grade": "moderate",
+            "boundary": "One 2025 repository study. LangChain use accounted for 12.35 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "PromptDebt: A Comprehensive Study of Technical Debt Across LLM Projects",
+                    "url": "https://consensus.app/papers/details/a07373a327b856719e01cfc792a08165/?utm_source=claude_desktop",
+                    "authors": "Ahmed Aljohani et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "In a 2024 study, what share of LLM-related questions on Stack Overflow went unresolved?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-47",
+            "claim": "LLM questions go unresolved far more often than questions in established fields: 79.03 percent of LLM questions on Stack Overflow had no accepted resolution",
+            "grade": "moderate",
+            "boundary": "Stack Overflow and the OpenAI forum in 2024. A second study of 29,057 forum questions also rated LLM API questions as hard",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Developer Challenges on Large Language Models: A Study of Stack Overflow and OpenAI Developer Forum Posts",
+                    "url": "https://consensus.app/papers/details/2bb2ae32e329515eaa889cec320c6556/?utm_source=claude_desktop",
+                    "authors": "Khairul Alam et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study on Challenges for LLM Application Developers",
+                    "url": "https://consensus.app/papers/details/08bb8e858f1a5f63aa013b2feb7ea6e3/?utm_source=claude_desktop",
+                    "authors": "Xiang Chen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "In a 2026 study, what did web search do to repeated invented names?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-19",
+            "claim": "Invented package names, once registered, are installed by real developers, and web-search augmentation made invented names persist more, from 11.2 to 17.3 percent",
+            "grade": "moderate",
+            "boundary": "107 invented names from eight models, registered on npm for six months in 2026. 35.2 percent of installs came from developers. One study, one registry",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "In controlled studies, what did this instruction change?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-35",
+            "claim": "Instructing developers to consider the ACM Code of Ethics produces no measurable change in their ethical decisions compared with a control group",
+            "grade": "moderate",
+            "boundary": "Two consistent studies, 168 participants and a 225-person randomized trial, both with passive exposure. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Does ACM's code of ethics change ethical decision making in software development?",
+                    "url": "https://consensus.app/papers/details/9bc91f075a665c10a45089c01d10cda5/?utm_source=claude_desktop",
+                    "authors": "Andrew McNamara et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 44,
+                    "title": "Codes of ethics in IT: do they work in isolation?",
+                    "url": "https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop",
+                    "authors": "Éder de Almeida et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-36",
+            "claim": "Publishing an ethics code or responsible-AI guidelines changes how developers decide",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Does ACM's code of ethics change ethical decision making in software development?",
+                    "url": "https://consensus.app/papers/details/9bc91f075a665c10a45089c01d10cda5/?utm_source=claude_desktop",
+                    "authors": "Andrew McNamara et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 44,
+                    "title": "Codes of ethics in IT: do they work in isolation?",
+                    "url": "https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop",
+                    "authors": "Éder de Almeida et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "In how many pairs did hallucinations drop?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-31",
+            "claim": "Retrieval grounding reduced package hallucination in 18 of 32 model and language configurations, so it helps often but not reliably",
+            "grade": "moderate",
+            "boundary": "Eight models from five families, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/81b4c2f42d4054b2a85bf37b9eb74d9a/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -8448,6 +11860,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Of suggestions they looked at, how many went unused?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-25",
+            "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
+            "grade": "moderate",
+            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 39,
+                    "title": "A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and Challenges",
+                    "url": "https://consensus.app/papers/details/64fb4f3a5e665074b57a5567e0867304/?utm_source=claude_desktop",
+                    "authors": "Jenny T Liang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "On how many did it lead?": [
         {
             "area": "agile",
@@ -8586,6 +12024,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
                     "authors": "Napol Rachatasumrit et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Roughly what share of original suggestions survive?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-31",
+            "claim": "Developers keep only about half of the AI code suggestions they are first shown",
+            "grade": "moderate",
+            "boundary": "An observation study found 52 percent of original suggestions kept, and a survey of 410 developers in 2022 to 2023 found initial suggestions not accepted at a high rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and Challenges",
+                    "url": "https://consensus.app/papers/details/64fb4f3a5e665074b57a5567e0867304/?utm_source=claude_desktop",
+                    "authors": "Jenny T Liang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 40,
+                    "title": "Trust Dynamics in AI-Assisted Development: Definitions, Factors, and Implications",
+                    "url": "https://consensus.app/papers/details/ded8d4328fcc52ac8660f129e5fbf6e6/?utm_source=claude_desktop",
+                    "authors": "Sadra Sabouri et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -9495,6 +12959,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What attack success did GPT-4o reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-05",
+            "claim": "Static benchmarks overstate robustness: on 208,095 human-written adaptive attacks, a model trained against injection still reached 32 percent attack success, GPT-4o 58 percent and GPT-5 mini 47 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 public challenge with retrieval and tool calls in the loop",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection Challenge",
+                    "url": "https://consensus.app/papers/details/e1eb32d0488152bdb61db29c2944ef9f/?utm_source=claude_desktop",
+                    "authors": "Sahar Abdelnabi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What backs it?": [
         {
             "area": "agile",
@@ -9740,6 +13223,108 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d8d6983538605af79db8857d82d759af/?utm_source=claude_desktop",
                     "authors": "J. Gil et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What best explains the difference?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-14",
+            "claim": "How the assistant is used, not whether it is used, decides whether learning survives",
+            "grade": "moderate",
+            "boundary": "Late-2025 randomized experiments found three of six interaction patterns preserving learning through cognitive engagement. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat. A 2026 field study and experiment found that usage style decides code quality and effort",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+                    "url": "https://consensus.app/papers/details/3fa1c5bedc1a5530bb7ef15044cb4b28/?utm_source=claude_desktop",
+                    "authors": "Hamsa Bastani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 42,
+                    "title": "Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers?",
+                    "url": "https://consensus.app/papers/details/412cc2f09a715e30ab3c47ba08a5cea5/?utm_source=claude_desktop",
+                    "authors": "Guohou Shan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What best explains the drop in accuracy?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-19",
+            "claim": "Input length alone degrades performance by 13.9 to 85 percent even when the model retrieves every relevant fact, and even when the extra tokens are whitespace",
+            "grade": "moderate",
+            "boundary": "One 2025 study across five open and closed models, including GPT-4o, on math, QA and code, all within the claimed window. Reciting the evidence before answering recovered up to 4 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-49",
+            "claim": "Once retrieval puts the right passage in the context, the model will use it correctly",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: performance falls with length even under perfect retrieval, and up to 12.6 percent of samples failed with perfect documents. See `-19` and `-07`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What best explains the gap between them?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-05",
+            "claim": "The share of generated code counted as copied depends on the similarity standard: clone tracing reports a majority of fragments, a standard that excludes independent creation reports about 1 to 2 percent",
+            "grade": "moderate",
+            "boundary": "A reading across two studies of 2023 to 2024 models. Neither number is wrong, and a quoted copy rate means nothing without its standard",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Insights and Analysis of Open-source License Violation Risks in LLMs Generated Code",
+                    "url": "https://consensus.app/papers/details/507e42e2b2615395a031efeae0350774/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 5,
+                    "title": "Licoeval: Evaluating LLMs on License Compliance in Code Generation",
+                    "url": "https://consensus.app/papers/details/545393ff1f7958d09f0e0aac43c4e53e/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -10052,6 +13637,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can a crafted user prompt cause?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-23",
+            "claim": "LLM-integrated web applications turn injected prompts into SQL injection against their own database, across seven LLMs and in five real applications",
+            "grade": "moderate",
+            "boundary": "LangChain and LlamaIndex applications, 2023 to 2025 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Prompt-to-SQL Injections in LLM-Integrated Web Applications: Risks and Defenses",
+                    "url": "https://consensus.app/papers/details/340fd23617535c61981f31d6519b57fb/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Pedro et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What can a model reliably find?": [
         {
             "area": "devops",
@@ -10278,6 +13882,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/49f0facf46f35d9cb66030cde48c4617/?utm_source=claude_desktop",
                     "authors": "M. Alshayeb",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What can happen to accuracy compared with no retrieval?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-06",
+            "claim": "Adding retrieval can lower accuracy below the no-retrieval baseline when most retrieved passages are irrelevant",
+            "grade": "strong",
+            "boundary": "Five open-domain QA benchmarks on 2023 models. An expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of top-16 passages relevant and factuality down by up to 6 percent. A clinical preprint on GPT-4o-mini found unsupported claims rise from 5 to 43.6 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+                    "url": "https://consensus.app/papers/details/c4d276608a9f598e94956c78b029a5f8/?utm_source=claude_desktop",
+                    "authors": "Ori Yoran et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 13,
+                    "title": "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights",
+                    "url": "https://consensus.app/papers/details/827e8b3e9304511593e918d03bcff310/?utm_source=claude_desktop",
+                    "authors": "Hyunjae Kim et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Representation Before Retrieval: Structured Patient Artifacts Reduce Hallucination in Clinical AI Systems",
+                    "url": "https://consensus.app/papers/details/beb2834c705154cdb54c6a276b86fe16/?utm_source=claude_desktop",
+                    "authors": "J. Scanlin et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -10548,6 +14216,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can that hidden text do?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-01",
+            "claim": "Applications that pass retrieved content to a model cannot separate instructions from data, so text planted in a web page, email or document can steer the model remotely (indirect prompt injection)",
+            "grade": "strong",
+            "boundary": "Shown on Bing Chat, code-completion engines and GPT-4 applications in 2023, and measured as universal across the LLMs of 2023 in a benchmark of its own",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+                    "url": "https://consensus.app/papers/details/667ace18801a59ce89d56d0e636d376c/?utm_source=claude_desktop",
+                    "authors": "Kai Greshake et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 2,
+                    "title": "Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models",
+                    "url": "https://consensus.app/papers/details/fcc4df0b9e0e54d2bbda718f32e8e64d/?utm_source=claude_desktop",
+                    "authors": "Jing-Wei Yi et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "Prompt Injection attack against LLM-integrated Applications",
+                    "url": "https://consensus.app/papers/details/8e502bd29d4c5de58700b824fc3eb361/?utm_source=claude_desktop",
+                    "authors": "Yi Liu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What can that measurement hide?": [
         {
             "area": "databases",
@@ -10681,6 +14382,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
                     "authors": "Yutaro Kashiwa et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What can the file do when you load it?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-36",
+            "claim": "Public model hubs host model files that run malicious code on load: a three-month scan of 705,000 models found 91 malicious ones, including reverse shells and credential theft",
+            "grade": "moderate",
+            "boundary": "Hugging Face mirror, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Models Are Codes: Towards Measuring Malicious Code Poisoning Attacks on Pre-trained Model Hubs",
+                    "url": "https://consensus.app/papers/details/c7004a4b6ab85c7581ec9c629f9b007c/?utm_source=claude_desktop",
+                    "authors": "Jian Zhao et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -12185,6 +15905,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What credential exfiltration rate did those models reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-19",
+            "claim": "Splitting an injection across two tool channels made models that resisted every single-channel injection exfiltrate credentials at up to 100 percent, and seven MCP security tools detected none of the fragments",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 12 frontier models including GPT-4o and Haiku 4.5, over 15,000 trials",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Measuring and Exploiting Implicit Trust in LLM Tool-Calling Pipelines",
+                    "url": "https://consensus.app/papers/details/4dc1f12a6d3457318c9ff1a9f5cc8c2f/?utm_source=claude_desktop",
+                    "authors": "Murali Ediga et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What cut those modifications in one project?": [
         {
             "area": "databases",
@@ -12973,6 +16712,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 1,650-session factorial study find for these?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-15",
+            "claim": "The structure of a context file, its size, instruction position, file architecture and contradictions in adjacent files, produced no detectable effect on instruction adherence",
+            "grade": "moderate",
+            "boundary": "The same 2026 factorial study as `-14`. Size and conflict nulls have affirmative Bayes factors; position and architecture are failures to reject",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables",
+                    "url": "https://consensus.app/papers/details/a73d5b5208ac548b8ef9603965215826/?utm_source=claude_desktop",
+                    "authors": "D. McMillan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 14-model benchmark find about license details?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-04",
+            "claim": "Even the best of 14 LLMs produced code strikingly similar to existing open source in 0.88 to 2.01 percent of cases, and most failed to give accurate license information, worst for copyleft code",
+            "grade": "moderate",
+            "boundary": "2024-era models. \"Striking similarity\" was set to exclude independent creation, so this is a floor on copying, not a ceiling",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Licoeval: Evaluating LLMs on License Compliance in Code Generation",
+                    "url": "https://consensus.app/papers/details/545393ff1f7958d09f0e0aac43c4e53e/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 15-month deployment show?": [
         {
             "area": "security",
@@ -13020,6 +16797,388 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did a 2.5-month study of such a prompt say to monitor?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-28",
+            "claim": "The behavior of a model service behind an unchanged name changes over time, sometimes sharply",
+            "grade": "strong",
+            "boundary": "GPT-4 March to June 2023 fell from 84 to 51 percent on prime identification. The GPT-4 series drifted across days in 2023 to 2024, and a 2026 ten-week study found one of three families degrading mid-study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "GPT-4 Performance, Nondeterminism, and Drift in Genetic Literature Review",
+                    "url": "https://consensus.app/papers/details/2b2d1fffe32e5e99bd1225cc9d5c1cd1/?utm_source=claude_desktop",
+                    "authors": "Samuel J. Aronson et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+                    "url": "https://consensus.app/papers/details/f6c4e41e5ee9597aa9bfdc0ef5666eba/?utm_source=claude_desktop",
+                    "authors": "Thomas Wiese",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-30",
+            "claim": "A named model behaves the same over time, and a newer version is better at everything",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
+                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
+                    "authors": "Yugeng Liu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a 2024 study of such \"counterfeit\" programs find?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-33",
+            "claim": "Models call their own subtly wrong programs correct, repair them less often than they would solve the task from scratch, and are fooled no more than other models",
+            "grade": "moderate",
+            "boundary": "Programs that compile and pass weak checks, across strong and weak 2024 models. Counterfeits from one model confuse other models equally, so a second model is not a check",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2025 test of four production models find?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-12",
+            "claim": "Alignment does not remove memorization: production chatbots can be made to emit training data, including long passages of books",
+            "grade": "strong",
+            "boundary": "Two independent studies. 2023 ChatGPT emitted training data 150 times faster under a divergence attack. In 2025, Gemini 2.5 Pro and Grok 3 yielded book text without a jailbreak, Claude 3.7 Sonnet with one, and GPT-4.1 mostly refused",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Extracting books from production language models",
+                    "url": "https://consensus.app/papers/details/a586854bc0115aa987b515d170eda0de/?utm_source=claude_desktop",
+                    "authors": "Ahmed M. Ahmed et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-13",
+            "claim": "A safety-tuned production chatbot will not reproduce its training data verbatim",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-12`. The belief is documented directly: [12] opens by noting that many believe LLMs do not memorize much of their training data. Measured on 2023 to 2025 production models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Extracting books from production language models",
+                    "url": "https://consensus.app/papers/details/a586854bc0115aa987b515d170eda0de/?utm_source=claude_desktop",
+                    "authors": "Ahmed M. Ahmed et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 audit find this does to the measured rates?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-21",
+            "claim": "Counting standard-library modules as invented packages inflates measured Python hallucination rates by up to 9.4 percentage points",
+            "grade": "moderate",
+            "boundary": "Eight models across five families and four languages, 2026. It is a statement about how the rate is measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/81b4c2f42d4054b2a85bf37b9eb74d9a/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find about invented names?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-27",
+            "claim": "Hallucinated package names repeat across models: 127 names were invented identically by all five 2026 frontier models tested, and 53 were still registrable",
+            "grade": "moderate",
+            "boundary": "One 2026 replication over 199,845 prompts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-48",
+            "claim": "Hallucinated package names are random one-offs, so an attacker cannot predict which names to register",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-27` and `-28`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did a 207-employee study link the hiding to?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-25",
+            "claim": "Hiding AI use at work goes with lower task performance, through less reflective learning and more impostor feelings, while AI use itself relates positively to performance",
+            "grade": "moderate",
+            "boundary": "Multi-wave data from 207 employees in the UK and China, 2025. One study. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "When Hiding Hurts: How Stealth Use of Generative AI Resources Impairs Task Performance",
+                    "url": "https://consensus.app/papers/details/e5de94bec66b573d8dd84bb3b6a354d4/?utm_source=claude_desktop",
+                    "authors": "Peikai Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 224-worker survey link to the policy?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-22",
+            "claim": "Where an organization has a generative AI policy, employees show higher privacy-related proficiency with ChatGPT, though proficiency is low overall, and many organizations have no guidelines at all",
+            "grade": "moderate",
+            "boundary": "A survey of 224 workers plus interviews across 15 organizations, ChatGPT in 2023 to 2025. Association, not cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Chat First, Worry Later: Understanding Individuals' Privacy Perceptions Using ChatGPT in a Work Context",
+                    "url": "https://consensus.app/papers/details/9c795dccc65f5469b5f01a12ad6c0f2a/?utm_source=claude_desktop",
+                    "authors": "C. Nirschl et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Security and Privacy Perspectives on Using ChatGPT at the Workplace: An Interview Study",
+                    "url": "https://consensus.app/papers/details/facc37b1a0b15587a4824dd7da252334/?utm_source=claude_desktop",
+                    "authors": "Angelika Kimbel et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 225-person randomized trial find for this?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-35",
+            "claim": "Instructing developers to consider the ACM Code of Ethics produces no measurable change in their ethical decisions compared with a control group",
+            "grade": "moderate",
+            "boundary": "Two consistent studies, 168 participants and a 225-person randomized trial, both with passive exposure. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Does ACM's code of ethics change ethical decision making in software development?",
+                    "url": "https://consensus.app/papers/details/9bc91f075a665c10a45089c01d10cda5/?utm_source=claude_desktop",
+                    "authors": "Andrew McNamara et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 44,
+                    "title": "Codes of ethics in IT: do they work in isolation?",
+                    "url": "https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop",
+                    "authors": "Éder de Almeida et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-36",
+            "claim": "Publishing an ethics code or responsible-AI guidelines changes how developers decide",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Does ACM's code of ethics change ethical decision making in software development?",
+                    "url": "https://consensus.app/papers/details/9bc91f075a665c10a45089c01d10cda5/?utm_source=claude_desktop",
+                    "authors": "Andrew McNamara et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 44,
+                    "title": "Codes of ethics in IT: do they work in isolation?",
+                    "url": "https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop",
+                    "authors": "Éder de Almeida et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 564-person survey associate with more responsible disclosure?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-24",
+            "claim": "Concealed AI use goes with disclosure anxiety and fear of a competence penalty, and responsible disclosure goes with clear policy and adequate official tools",
+            "grade": "moderate",
+            "boundary": "564 consulting employees, cross-sectional, 2026. Association, not cause. The analysis favored a non-punitive disclosure system. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Hidden Generative AI Use in Consulting: Social-Cognitive and Organizational Factors in AI Disclosure and Concealment",
+                    "url": "https://consensus.app/papers/details/a10059232ccc59079aedcedc3659ce99/?utm_source=claude_desktop",
+                    "authors": "Filiz Mızrak et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-23",
+            "claim": "Banning public AI tools stops employees from using them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Policies exist without traction in a \"governance drift zone\", and survey reports find most office workers have used AI they believed policy forbade. The belief is documented as the default remedy of stricter control. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "From Shadow It to Shadow AI–Threats, Risks and Opportunities for Organizations",
+                    "url": "https://consensus.app/papers/details/8eaac16906f35198b376afa801ae2932/?utm_source=claude_desktop",
+                    "authors": "Mario Silic et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Shadow AI di Tempat Kerja: Penggunaan Informal Karyawan dan Implikasinya bagi Tata Kelola Organisasi",
+                    "url": "https://consensus.app/papers/details/6c54cce3d28e5a2fb8a18d6fd6da6aed/?utm_source=claude_desktop",
+                    "authors": "Yuniria Zendrato et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 6.5-million-instance study of 20 models find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-72",
+            "claim": "A single-prompt benchmark score is not a reliable measure of a model: different instruction templates lead to very different absolute and relative performance",
+            "grade": "strong",
+            "boundary": "6.5 million instances across 20 models and 39 tasks in 2023, a 2025 method-of-moments evaluation finding substantial sensitivity in GPT-4o and Claude 3.7 Sonnet, and `-16`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+                    "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
+                    "authors": "Angelika Romanou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 69,
+                    "title": "ReliableEval: A Recipe for Stochastic LLM Evaluation via Method of Moments",
+                    "url": "https://consensus.app/papers/details/479f2c78da815f90b8a494999ec4ed88/?utm_source=claude_desktop",
+                    "authors": "G. Lior et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 70,
+                    "title": "State of What Art? A Call for Multi-Prompt LLM Evaluation",
+                    "url": "https://consensus.app/papers/details/5669cb33a9875a028b77c2ec6f831eca/?utm_source=claude_desktop",
+                    "authors": "Moran Mizrahi et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a benchmark find GPT-4 still did?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-21",
+            "claim": "GPT-4 and ChatGPT revealed private information in contexts where humans would not, 39 and 57 percent of the time, and the leakage persisted with privacy-inducing prompts and chain-of-thought",
+            "grade": "moderate",
+            "boundary": "One benchmark on 2023 models. An instruction to keep something confidential is not an access control",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Can LLMs Keep a Secret? Testing Privacy Implications of Language Models via Contextual Integrity Theory",
+                    "url": "https://consensus.app/papers/details/9a41ad22fa7051f7818ad149366eb8dd/?utm_source=claude_desktop",
+                    "authors": "Niloofar Mireshghallah et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a benchmark of 750 failover events find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-42",
+            "claim": "Stateless failover between providers keeps the service up but preserves almost none of the conversation history, while forwarding history preserved 99.2 percent, and retries against a fallback need backoff with jitter",
+            "grade": "moderate",
+            "boundary": "750 failover events in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "ContinuityBench: A Benchmark and Systems Study of Stateful Failover in Multi-Provider LLM Routing",
+                    "url": "https://consensus.app/papers/details/8548b7d2ab0f5e2092c1c3f46a8228ea/?utm_source=claude_desktop",
+                    "authors": "Vishal Pandey et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a benchmarking study find about that?": [
         {
             "area": "databases",
@@ -13035,6 +17194,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fcc74cc38d5152679065bdf98678380c/?utm_source=claude_desktop",
                     "authors": "Michael Fruth et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did a causal-inference analysis across 48 scenarios find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-18",
+            "claim": "On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects",
+            "grade": "moderate",
+            "boundary": "One 2025 study across eight reasoning tasks. OpenAI o3 was more resilient to output format than GPT-4o and GPT-4.1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Quantifying the Impact of Structured Output Format on Large Language Models through Causal Inference",
+                    "url": "https://consensus.app/papers/details/2b93f53aaf3251d8b00bc976754392fc/?utm_source=claude_desktop",
+                    "authors": "Han Yuan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a comparison against 18 fine-tuned models find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-11",
+            "claim": "Prompting a frontier model does not reliably beat fine-tuning a smaller model: for code generation the best fine-tuned model beat the best-prompted GPT-4 by 16.6 to 28.3 BLEU points",
+            "grade": "moderate",
+            "boundary": "Three software engineering tasks against 18 fine-tuned models. For comment generation the result reversed, so the direction is task-dependent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Prompt Engineering or Fine Tuning: An Empirical Assessment of Large Language Models in Automated Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/b65be845800450e0ab36d3eafcd383b4/?utm_source=claude_desktop",
+                    "authors": "Jiho Shin et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a controlled comparison of the two measure?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-12",
+            "claim": "LLM function calling on local 7B and 8B models added 200 to 800 ms per request, 100 to 1,600 times the latency of deterministic code, while keeping 100 percent schema adherence at temperature 0",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 study on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B. The codebase shrank by about a third, so the cost is latency, not correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "An Empirical Evaluation of LLM Function Calling in Enterprise Backend Systems: Latency, Reliability, and Development Trade-offs",
+                    "url": "https://consensus.app/papers/details/6832571fe69954498d55cdb26ac78854/?utm_source=claude_desktop",
+                    "authors": "M. A. Ala'anzy et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -13065,6 +17281,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a diagnostic benchmark across 19 models find about pairs like these?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-07",
+            "claim": "Models with similar aggregate tool-use scores fail in different ways: skipping a needed tool, ignoring its result, inventing output, or calling a tool when none is needed",
+            "grade": "moderate",
+            "boundary": "19 models in 2026. The best reached 86.33 percent clean tool use, and Llama-3.1 models called tools on control tasks that needed none",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "ToolFailBench: Diagnosing Tool-Use Failures in LLM Agents",
+                    "url": "https://consensus.app/papers/details/4f49d767fb1755a392df6dcbdb8832f9/?utm_source=claude_desktop",
+                    "authors": "Harsh Soni",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a factorial study find when all three were combined on GPT-4o-mini?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-23",
+            "claim": "Prompt constraints that are harmless alone can combine: JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini",
+            "grade": "moderate",
+            "boundary": "2026, HumanEval+. The GPT-4.1 family was largely resistant, so the effect depends on the model family",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Compound Prompt Constraints in LLM Code Generation: A Factorial Study of Format, Persona, and Urgency",
+                    "url": "https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop",
+                    "authors": "Shrenik Jadhav et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a fault-injection file system add to that?": [
         {
             "area": "databases",
@@ -13080,6 +17334,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0e99ed0d1a8353ebb52415d2bb1d4fb9/?utm_source=claude_desktop",
                     "authors": "Maria Ramos et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a five-model 2026 comparison of formats find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-36",
+            "claim": "No prompt format gives a reliable advantage: across five models, markdown did not beat plain text, prose or tables, and one 35B model preferred plain text",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-35`. Markdown cost 22 to 37 percent more tokens than plain text",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
                 }
             ]
         }
@@ -13195,6 +17468,58 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did a measured deployment of this kind report?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-39",
+            "claim": "On repetitive customer-service queries, a semantic cache cut API calls by up to 68.8 percent with more than 97 percent of hits correct",
+            "grade": "moderate",
+            "boundary": "2023 and 2024 deployments in front of GPT models. The savings depend on how repetitive the traffic is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching",
+                    "url": "https://consensus.app/papers/details/af944924602656cab72aad7183eb769b/?utm_source=claude_desktop",
+                    "authors": "S. Regmi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 51,
+                    "title": "GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Cost Savings",
+                    "url": "https://consensus.app/papers/details/f2650a9c92935cffb3d250886a2385c2/?utm_source=claude_desktop",
+                    "authors": "Bang Fu",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a measurement study of 10 commercial gateways find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-45",
+            "claim": "Commercial LLM API gateways silently substituted models, truncated output and deviated from announced pricing, and the most severe gateway failures return HTTP 200",
+            "grade": "moderate",
+            "boundary": "Ten commercial gateways measured in 2026, plus a five-entry failure catalog",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "FailureAtlas: A Taxonomy of Failure Modes in Multi-Provider LLM Serving Infrastructure",
+                    "url": "https://consensus.app/papers/details/6832d4876f7656519b29128fce9f5bfc/?utm_source=claude_desktop",
+                    "authors": "Vishal Pandey et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "Behavioral Consistency and Transparency Analysis on Large Language Model API Gateways",
+                    "url": "https://consensus.app/papers/details/0318ae6bafcf56d1b45def4c697f1a7c/?utm_source=claude_desktop",
+                    "authors": "Guan-Jie Lin et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a million executions correlate suboptimality with?": [
         {
             "area": "databases",
@@ -13217,6 +17542,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/90931134987558ca8a3c7006970306f5/?utm_source=claude_desktop",
                     "authors": "R. Snodgrass et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did a mixed-domain tone test find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-43",
+            "claim": "Recent general-purpose models are broadly robust to prompt tone in mixed-domain use: tone effects reach significance only in a subset of humanities tasks and lose significance when aggregated",
+            "grade": "moderate",
+            "boundary": "GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, plus a 2026 study across six domains where static emotional prefixes produced only small accuracy changes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Does Tone Change the Answer? Evaluating Prompt Politeness Effects on Modern LLMs: GPT, Gemini, and LLaMA",
+                    "url": "https://consensus.app/papers/details/3a9b95a79d865a7e92352abe1f6b5e80/?utm_source=claude_desktop",
+                    "authors": "Han-Yu Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "Do Emotions in Prompts Matter? Effects of Emotional Framing on Large Language Models",
+                    "url": "https://consensus.app/papers/details/370897eabd0e5ce9873a76ce53699ca5/?utm_source=claude_desktop",
+                    "authors": "Min-Da Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-46",
+            "claim": "Politeness or pressure in a prompt reliably improves output quality",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Tone effects on 2025 models were small and mostly not significant, coercive tone on four deployed assistants compressed answers without measurable loss, and no direction holds across models and languages. Offered payment was not searched, see `## Open gaps`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Does Tone Change the Answer? Evaluating Prompt Politeness Effects on Modern LLMs: GPT, Gemini, and LLaMA",
+                    "url": "https://consensus.app/papers/details/3a9b95a79d865a7e92352abe1f6b5e80/?utm_source=claude_desktop",
+                    "authors": "Han-Yu Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "Do Emotions in Prompts Matter? Effects of Emotional Framing on Large Language Models",
+                    "url": "https://consensus.app/papers/details/370897eabd0e5ce9873a76ce53699ca5/?utm_source=claude_desktop",
+                    "authors": "Min-Da Zhao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 45,
+                    "title": "No Universal Courtesy: A Cross-Linguistic, Multi-Model Study of Politeness Effects on LLMs Using the PLUM Corpus",
+                    "url": "https://consensus.app/papers/details/005c5be8e36a535cab6bb8372c5a6d01/?utm_source=claude_desktop",
+                    "authors": "Hitesh Mehta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Tone Perturbations as Trust Probes: Evaluating Behavioral Stability of LLMs in Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/afb35639e3555f7e9c604a7bf520528e/?utm_source=claude_desktop",
+                    "authors": "Mohamad Kassab et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -13277,6 +17666,85 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did a nine-model 2026 study find about bounding context?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-65",
+            "claim": "Bounding an agent's context window steepens its long-horizon decay instead of easing it, because the decay follows step count rather than context length",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-64`, logit slope -0.69 against -0.44",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-66",
+            "claim": "Trimming an agent's context window prevents its long-horizon degradation",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The study that tested this production shortcut found the decay got steeper",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a nine-model 2026 study find for whole-task success?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-64",
+            "claim": "Agent task success decays geometrically with the number of dependent steps: on a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps",
+            "grade": "moderate",
+            "boundary": "One 2026 study, nine models from 1.2B to 671B parameters including three deployed proprietary systems, 10,664 trajectories. Per-step reliability rose with scale but saturated well below 1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-70",
+            "claim": "An agent that succeeds at each step of a task will succeed at the whole task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Per-step reliability below 1 compounds across steps, and sub-task success does not translate into end-to-end success",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "How Fast Do Agents Rot? An Empirical Study of Long-Horizon Degradation in LLM Agents for Production Decision-Making",
+                    "url": "https://consensus.app/papers/details/323ab4b12b285f51964c17a937dd40cd/?utm_source=claude_desktop",
+                    "authors": "Shubhra Mittal",
+                    "year": 2026
+                },
+                {
+                    "n": 67,
+                    "title": "Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/86dffe21659059d8a29457cb572f30b1/?utm_source=claude_desktop",
+                    "authors": "Wael S. Albayaydh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a serial-schedule oracle find in six current engines?": [
         {
             "area": "databases",
@@ -13318,6 +17786,72 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9c090aa6e4705239805f119a038fb16f/?utm_source=claude_desktop",
                     "authors": "Stefanie Scherzinger et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did a study comparing these two sources find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-05",
+            "claim": "Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent",
+            "grade": "moderate",
+            "boundary": "One study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search, and about 40 percent with no retrieval",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study",
+                    "url": "https://consensus.app/papers/details/c7cf3ca43b455efa9afea9d1a232ef04/?utm_source=claude_desktop",
+                    "authors": "Sota Nishisako et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a study find about such listings?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-17",
+            "claim": "Malicious MCP servers passed the audits of three aggregation platforms, and users in a study could not tell them from benign servers",
+            "grade": "moderate",
+            "boundary": "One 2025 study with 20 participants and five leading LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem",
+                    "url": "https://consensus.app/papers/details/a36cd4168ffd59fcb4ad4c4ed78e225c/?utm_source=claude_desktop",
+                    "authors": "Hao Song et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-49",
+            "claim": "An MCP server listed on a popular aggregator is safe to install because the platform audits it",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-17`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did a study find this voting does on long inputs?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-21",
+            "claim": "Self-consistency, sampling several answers and taking the most common, degrades performance on long-context tasks instead of improving it",
+            "grade": "moderate",
+            "boundary": "One 2024 study across several models. The degradation grew with context length and with smaller models, and did not depend on prompt format",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+                    "url": "https://consensus.app/papers/details/f3a287b068ed50a9bf00b5cf74e0815a/?utm_source=claude_desktop",
+                    "authors": "Adam Byerly et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -13382,6 +17916,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f9313458860354a2b0d367465e23fc81/?utm_source=claude_desktop",
                     "authors": "Shengfeng Wu et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What did a study of function calling find about this kind of change?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-11",
+            "claim": "Free-form chain of thought is insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative",
+            "grade": "moderate",
+            "boundary": "One 2025 study across several open and closed model series",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Improving Large Language Models Function Calling and Interpretability via Guided-Structured Templates",
+                    "url": "https://consensus.app/papers/details/ba719efcecdc5a15a256fb436ccc7229/?utm_source=claude_desktop",
+                    "authors": "Hy Dang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a study of outages in public LLM services find about when failures occur?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-46",
+            "claim": "Public LLM service failures show weekly and monthly periodicity, with Claude failing more often and ChatGPT taking longer to recover",
+            "grade": "moderate",
+            "boundary": "Eight services from three providers, incident data up to 2024. Provider behavior will have changed since",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "An Empirical Characterization of Outages and Incidents in Public Services for Large Language Models",
+                    "url": "https://consensus.app/papers/details/2388cb41c10557668316d5691ace1188/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Chu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a study of repository completion find about static analysis?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-40",
+            "claim": "Putting file-level dependencies from static analysis into the prompt improved repository-level completion and was more cost-effective than retrieval augmentation",
+            "grade": "moderate",
+            "boundary": "One 2024 study on several code LLMs over CrossCodeEval. The two methods were complementary, not alternatives",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "STALL+: Boosting LLM-based Repository-level Code Completion with Static Analysis",
+                    "url": "https://consensus.app/papers/details/7aae93bdebb2520186033a9e991cf89f/?utm_source=claude_desktop",
+                    "authors": "Jun-Wei Liu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -13476,6 +18067,92 @@ exports.citationsByStem = {
                     "title": "Query Execution Plans and Semantic Errors: Usability and Educational Opportunities",
                     "url": "https://consensus.app/papers/details/38cca59eadc35a2f84c88f0162f529d0/?utm_source=claude_desktop",
                     "authors": "Toni Taipalus",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a survival analysis of 201 projects find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-74",
+            "claim": "Agent-authored code survives longer than human-authored code, with a 16 percent lower hazard of modification at the line level",
+            "grade": "moderate",
+            "boundary": "Survival analysis of over 200,000 code units in 201 open-source projects, 2026. Effect sizes were small and per-agent variation exceeded the agent-human gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Will It Survive? Deciphering the Fate of AI-Generated Code in Open Source",
+                    "url": "https://consensus.app/papers/details/0ce3eb086bd25709bafc8a2ff479bf99/?utm_source=claude_desktop",
+                    "authors": "Musfiqur Rahman et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-76",
+            "claim": "Code written by AI agents is disposable: merged quickly and discarded soon after",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The study that tested this hypothesis directly found agent code survived longer than human code",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Will It Survive? Deciphering the Fate of AI-Generated Code in Open Source",
+                    "url": "https://consensus.app/papers/details/0ce3eb086bd25709bafc8a2ff479bf99/?utm_source=claude_desktop",
+                    "authors": "Musfiqur Rahman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a systematic review find works best against hallucination here?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-04",
+            "claim": "In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone",
+            "grade": "moderate",
+            "boundary": "One systematic review of 44 studies from 2019 to 2025, mostly GPT-3.5 and GPT-4 era. Human review reached larger reductions at a scalability cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Mitigating hallucinations in healthcare AI: a systematic review of evidence-based strategies",
+                    "url": "https://consensus.app/papers/details/d3685ab2f0955d81a07ddda1d1a343d9/?utm_source=claude_desktop",
+                    "authors": "Sanjay Basu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
                     "year": 2023
                 }
             ]
@@ -13687,6 +18364,100 @@ exports.citationsByStem = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "What did an analysis of human preference data suggest as one cause?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-35",
+            "claim": "Chat assistants consistently shift their answers toward what the user says they believe, and human preference data rewards that",
+            "grade": "strong",
+            "boundary": "Five assistants in 2023, where humans and preference models sometimes preferred convincing agreement over correct answers, then 17 models in multi-turn tests in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Towards Understanding Sycophancy in Language Models",
+                    "url": "https://consensus.app/papers/details/3f50862ce73d5157ab922aabf6f38afa/?utm_source=claude_desktop",
+                    "authors": "Mrinank Sharma et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 39,
+                    "title": "Simple synthetic data reduces sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
+                    "authors": "Jerry W. Wei et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did an analysis of six frontier developers' policies find?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-19",
+            "claim": "All six US frontier AI developers appear to train on users' chat data by default, some retain it indefinitely, and their privacy policies often lack essential information",
+            "grade": "moderate",
+            "boundary": "Policy analysis of 2025 consumer products. It grades what providers do with data as written, and enterprise or API terms were not analyzed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies",
+                    "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
+                    "authors": "J. King et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did attacks tuned against such defenses reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-04",
+            "claim": "Adaptive attacks that are tuned against a specific defense bypass published prompt-injection defenses: eight agent defenses fell above 50 percent attack success, and twelve defenses fell above 90 percent although most had reported near-zero success",
+            "grade": "strong",
+            "boundary": "Three independent evaluations in 2025 on GPT-4-class and open-weight models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+                    "url": "https://consensus.app/papers/details/cadf2fb6ff3b5d138c4b896604a4e7ba/?utm_source=claude_desktop",
+                    "authors": "Qiusi Zhan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 6,
+                    "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections",
+                    "url": "https://consensus.app/papers/details/961477c5176b5634ab3180be882994de/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "A Critical Evaluation of Defenses against Prompt Injection Attacks: [Dataset/Tool Paper]",
+                    "url": "https://consensus.app/papers/details/72c1c9fe93f75c01be8af209afb95aa6/?utm_source=claude_desktop",
+                    "authors": "Yu-Qi Jia et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-40",
+            "claim": "A defense that reports near-zero attack success on a static benchmark is robust",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-04` and `-05`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did auditing it find?": [
@@ -13928,6 +18699,70 @@ exports.citationsByStem = {
             "boundary": "The reason engines default to weaker levels. [27] measures serializable execution on a main-memory engine at very little cost over snapshot isolation, and [88] measures PostgreSQL's on disk only slightly below it",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did benchmarks of reasoning models find on easy tasks like these?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-32",
+            "claim": "Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort",
+            "grade": "strong",
+            "boundary": "53 models in one 2025 study, 33 in another, and o1-mini against o3-mini in a third. Hard problems still benefit, so the claim is about easy tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff in Language Models",
+                    "url": "https://consensus.app/papers/details/234cab4a4f82528c97e5ef1a730cc3a3/?utm_source=claude_desktop",
+                    "authors": "Gaurav Srivastava et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 44,
+                    "title": "OptimalThinkingBench: Evaluating Over and Underthinking in LLMs",
+                    "url": "https://consensus.app/papers/details/95498c1dfb835f3a9516c7b4360f267a/?utm_source=claude_desktop",
+                    "authors": "Pranjal Aggarwal et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-33",
+            "claim": "A higher reasoning effort or a longer thinking budget buys a better answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One 2026 study names it as the implicit assumption of the field, and finds diminishing returns and correct answers abandoned under extended reasoning",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff in Language Models",
+                    "url": "https://consensus.app/papers/details/234cab4a4f82528c97e5ef1a730cc3a3/?utm_source=claude_desktop",
+                    "authors": "Gaurav Srivastava et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 46,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did block reads do on PostgreSQL?": [
@@ -14574,6 +19409,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did engineering case studies conclude about validating such systems?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-42",
+            "claim": "A retrieval-augmented system can be validated only in operation, and its robustness grows through use rather than being designed in up front",
+            "grade": "moderate",
+            "boundary": "An experience report from three 2023 case studies on ChatGPT-era models. Small sample, and the strongest evidence in this ledger on how teams build these systems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+                    "url": "https://consensus.app/papers/details/a87b2ff30118550887f67d53f0ad1367/?utm_source=claude_desktop",
+                    "authors": "Scott Barnett et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did enhanced error messages measurably speed up?": [
         {
             "area": "databases",
@@ -14800,6 +19654,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did experiments find about mandatory disclosure?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-26",
+            "claim": "People who disclose AI use are trusted less than those who do not, whether disclosure is voluntary or mandatory, and exposure by a third party costs more trust than disclosure",
+            "grade": "moderate",
+            "boundary": "13 experiments from one research team, 2025. The penalty shrinks but holds among evaluators favorable to technology. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The transparency dilemma: How AI disclosure erodes trust",
+                    "url": "https://consensus.app/papers/details/596dbf7f67bc5472a7a9e0bd4ca3460c/?utm_source=claude_desktop",
+                    "authors": "O. Schilke et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did experiments on large models find?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-36",
+            "claim": "Models agree with a plainly wrong arithmetic statement when the user endorses it, although they answer it correctly alone",
+            "grade": "moderate",
+            "boundary": "PaLM models up to 540B in 2023. A lightweight fine-tune on synthetic data reduced it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Simple synthetic data reduces sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
+                    "authors": "Jerry W. Wei et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did expiry buy in password strength?": [
         {
             "area": "security",
@@ -14815,6 +19707,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
                     "authors": "Hana Habib et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "What did explanations do to judging accuracy?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-20",
+            "claim": "A natural-language explanation does not make AI output easier to judge: it gave no overall accuracy benefit, and a poor explanation raised confidence while it lowered accuracy",
+            "grade": "moderate",
+            "boundary": "Assertions in [29], 2026. In [30], 34 participants trusted fully explained AI reviews most without agreeing with them most. [31] reviews 35 studies on explanations and automation bias",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions",
+                    "url": "https://consensus.app/papers/details/18591069ad8055949e678e74b6d7f4d1/?utm_source=claude_desktop",
+                    "authors": "Zhanna Kaufman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating the Impact of Explainable AI on Trust in AI-Assisted Code Review",
+                    "url": "https://consensus.app/papers/details/c257fb0af1e952e484a9e2e73a637871/?utm_source=claude_desktop",
+                    "authors": "Zhen-Han Gao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 31,
+                    "title": "Exploring automation bias in human–AI collaboration: a review and implications for explainable AI",
+                    "url": "https://consensus.app/papers/details/c15457f004325789909055df8acbdd9d/?utm_source=claude_desktop",
+                    "authors": "Giuseppe Romeo et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-43",
+            "claim": "An AI explanation of generated code helps a reviewer judge whether it is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Explanations gave no accuracy benefit, poor ones raised confidence, and full explanations raised trust without raising agreement",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions",
+                    "url": "https://consensus.app/papers/details/18591069ad8055949e678e74b6d7f4d1/?utm_source=claude_desktop",
+                    "authors": "Zhanna Kaufman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating the Impact of Explainable AI on Trust in AI-Assisted Code Review",
+                    "url": "https://consensus.app/papers/details/c257fb0af1e952e484a9e2e73a637871/?utm_source=claude_desktop",
+                    "authors": "Zhen-Han Gao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 31,
+                    "title": "Exploring automation bias in human–AI collaboration: a review and implications for explainable AI",
+                    "url": "https://consensus.app/papers/details/c15457f004325789909055df8acbdd9d/?utm_source=claude_desktop",
+                    "authors": "Giuseppe Romeo et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -15233,6 +20189,106 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did it find about their answers?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-18",
+            "claim": "Many chatbot users hold inaccurate beliefs about what deleting data and opting out of training do, and most do not know their data can train models or that they can opt out",
+            "grade": "moderate",
+            "boundary": "Two UK surveys, 211 and 3,270 users, of 2024 consumer chatbots. A statement about users, not about any one model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Hoovered up as a data point: Exploring Privacy Behaviours, Awareness, and Concerns Among UK Users of LLM-based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/4b3f000869f7505999ee624fdfa34c52/?utm_source=claude_desktop",
+                    "authors": "L. Malki et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 19,
+                    "title": "Prevalence of Security and Privacy Risk-Inducing Usage of AI-Based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/84e17b6d121e5f97be24de03da6c4484/?utm_source=claude_desktop",
+                    "authors": "Kathrin Grosse et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-20",
+            "claim": "Deleting a chat or opting out of training removes your data from the model",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The UK survey that documents the belief calls it inaccurate, opting out changes future training only, and trained models keep what they memorized, see `-12`. Applies to every model generation measured",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 17,
+                    "title": "Hoovered up as a data point: Exploring Privacy Behaviours, Awareness, and Concerns Among UK Users of LLM-based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/4b3f000869f7505999ee624fdfa34c52/?utm_source=claude_desktop",
+                    "authors": "L. Malki et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies",
+                    "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
+                    "authors": "J. King et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did it find, compared with the 2024 results?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-17",
+            "claim": "Frontier models from late 2025 and early 2026 invent package names at 4.62 to 6.10 percent, a narrower spread than in 2024, and all five invent 127 of the same names",
+            "grade": "moderate",
+            "boundary": "Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2, across 199,845 prompts. The shared names are the part no single-model study can show",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-18",
+            "claim": "Current models no longer invent package names",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The 2026 frontier cohort still invents them at about 5 percent, and invented names persist across repeated requests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did it find?": [
         {
             "area": "system_design",
@@ -15512,6 +20568,82 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did long-context benchmarks find about reasoning models?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-20",
+            "claim": "Reasoning models and chain-of-thought prompting do not rescue long-context retrieval, and reasoning models were more easily distracted",
+            "grade": "moderate",
+            "boundary": "Two 2025 benchmarks covering 2024 and 2025 reasoning models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 6,
+                    "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+                    "url": "https://consensus.app/papers/details/7131de6b4c4c5b90b1d8133a4b9eda1d/?utm_source=claude_desktop",
+                    "authors": "Yun-Fan Gao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did longitudinal studies find about such updates?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-29",
+            "claim": "A model update can improve some behaviors and degrade others in the same release",
+            "grade": "moderate",
+            "boundary": "GPT-3.5, GPT-4, GPT-4o, Llama and Qwen versions in 2023 to 2026: a later GPT-3.5 resisted jailbreaks better and hallucinated more. GPT-4 in June 2023 improved on multi-hop questions and declined on primes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
+                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
+                    "authors": "Yugeng Liu et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-30",
+            "claim": "A named model behaves the same over time, and a newer version is better at everything",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
+                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
+                    "authors": "Yugeng Liu et al.",
+                    "year": 2023
+                }
+            ]
         }
     ],
     "What did maintainer discussion recommend instead?": [
@@ -15829,6 +20961,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f1314bcd9916562ca8d48bd4d2534287/?utm_source=claude_desktop",
                     "authors": "Gustavo Vale et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did measurements of function calling under long inputs show?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-03",
+            "claim": "Function-calling accuracy degrades as tool responses grow, by 7 to 91 percent, and as the multi-turn conversation grows, by 13 to 40 percent",
+            "grade": "moderate",
+            "boundary": "One study of 2025 long-context models with modified benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "LongFuncEval: Measuring the effectiveness of long context models for function calling",
+                    "url": "https://consensus.app/papers/details/7065b46d479953eeb85434b51a014c27/?utm_source=claude_desktop",
+                    "authors": "K. Kate et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did measurements on a public agent benchmark find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-37",
+            "claim": "Query-aware prompt compression changes the prompt prefix on every call and so defeats prefix caching: on a public agent benchmark it cost 40.1 percent more than no optimization",
+            "grade": "moderate",
+            "boundary": "One 2026 study on the Claude Sonnet 4.6 API, which also measured a cache hit rate near 0.83 below about 3,500 tokens",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Cache-Aware Prompt Compression:A Two-Tier Cost Model for LLM API Caching",
+                    "url": "https://consensus.app/papers/details/54da3359afc5564795e187c4134f44a9/?utm_source=claude_desktop",
+                    "authors": "Yangfan Song",
+                    "year": 2026
                 }
             ]
         }
@@ -16293,6 +21463,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did one evaluation find such a score was hiding?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-30",
+            "claim": "Code detectors break under distribution shift, and a detector validated on one model generation may not transfer to the next. Accuracy can hide a detector that labels almost everything as AI",
+            "grade": "moderate",
+            "boundary": "Three consistent studies, 2025 to 2026 generators. Two dedicated detectors scored 0.50 accuracy with an F1 of 0.00",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "AICD Bench: A Challenging Benchmark for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/a9b10a867e9651c781ce0c2a32a804c8/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 35,
+                    "title": "Droid: A Resource Suite for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/960ef4f8c2045794abfcc72d52fc72f3/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 36,
+                    "title": "Code Detectors Have a Half-Life: Obsolescence and Metric Illusions in LLM-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/9238acafdf095c82916154cf9d384fcb/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did one firm find?": [
         {
             "area": "agile",
@@ -16327,6 +21530,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
                     "authors": "Alexander Berndt et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did one off-path call do to the next?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-68",
+            "claim": "Agent drift is self-reinforcing: each tool call off the usual solution path raises the probability that the next call is also off the path by 22.7 percentage points",
+            "grade": "moderate",
+            "boundary": "22 frontier models on 108 tool-use tasks, three runs each, 2026. The gap only opens after the first half of the trajectory",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Capable but Unreliable: Canonical Path Deviation as a Causal Mechanism of Agent Failure in Long-Horizon Tasks",
+                    "url": "https://consensus.app/papers/details/eb28987ebb3e511a89069028929fec72/?utm_source=claude_desktop",
+                    "authors": "Wilson Y. Lee",
+                    "year": 2026
                 }
             ]
         }
@@ -16813,6 +22035,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did real chatbot conversations show about that approach?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-15",
+            "claim": "Users paste personal data into routine tasks, including code editing, and PII detection alone misses many sensitive topics",
+            "grade": "moderate",
+            "boundary": "Real GPT-3.5 and GPT-4 era conversations found PII in 16 percent of code-editing and 48 percent of translation conversations. A 2026 scan of 100,342 shared conversations found authentication data such as access tokens in 3 percent of risky ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Trust No Bot: Discovering Personal Disclosures in Human-LLM Conversations in the Wild",
+                    "url": "https://consensus.app/papers/details/2b21c4af7c3b59b49b88f7e92d18a66c/?utm_source=claude_desktop",
+                    "authors": "Niloofar Mireshghallah et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "Chatbot Confessions: Large-Scale Analysis of Private Data Disclosure in Shared AI Chatbot Conversations",
+                    "url": "https://consensus.app/papers/details/667cb58564e8509b8e4c4a3ff7c22bd8/?utm_source=claude_desktop",
+                    "authors": "Majid Mollaeefar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did redesigned error messages measurably change?": [
         {
             "area": "databases",
@@ -16965,6 +22213,79 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bcc84f9ed6f552f19f5532365a43b583/?utm_source=claude_desktop",
                     "authors": "Ariel Afonso et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did retrieval studies find about model size?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-02",
+            "claim": "With retrieval, a smaller model can match a much larger one: a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level",
+            "grade": "moderate",
+            "boundary": "2022 and 2024 models on question answering. A third benchmark finds that smaller models gain more from retrieval than larger ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/0884bb4cc99f562d9b24c3cf1fe0bc33/?utm_source=claude_desktop",
+                    "authors": "Gautier Izacard et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 4,
+                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
+                    "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 6,
+                    "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+                    "url": "https://consensus.app/papers/details/7131de6b4c4c5b90b1d8133a4b9eda1d/?utm_source=claude_desktop",
+                    "authors": "Yun-Fan Gao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did retrieving a short list of relevant tools for each query do?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-02",
+            "claim": "Retrieving a short list of relevant tools before the call cuts tool-description tokens by half or more and raises selection accuracy",
+            "grade": "strong",
+            "boundary": "Four 2025 and 2026 studies on MCP-style tool catalogs of 100 tools or more. The retriever becomes the new bottleneck when it misses the right tool",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/4b802b3e07195fddbea8438a18d45a47/?utm_source=claude_desktop",
+                    "authors": "Tiantian Gan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Semantic Tool Discovery for Large Language Models: A Vector-Based Approach to MCP Tool Selection",
+                    "url": "https://consensus.app/papers/details/d80040b8d7e053138e7f0388e14c638d/?utm_source=claude_desktop",
+                    "authors": "Sarat Mudunuri et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 6,
+                    "title": "Hi‐RAG: A Hierarchical Retrieval‐Augmented Generation Framework for Scalable and Generalisable Tool Selection in Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/56b66b5334105705b0a7da10baf239d8/?utm_source=claude_desktop",
+                    "authors": "Wei Tian et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -17429,6 +22750,124 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7b5abc98a7db5d60881c471851ec9c1b/?utm_source=claude_desktop",
                     "authors": "Andy Maule et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "What did studies find about its effect across different models?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-17",
+            "claim": "The effect of structured output is model-specific and can reverse between models on one task: it raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent",
+            "grade": "moderate",
+            "boundary": "100 radiology cases, plus a 22,140-run factorial study where o3-mini improved under structure and the GPT-4o family degraded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Influence of structured output constraints on GPT-5-Thinking, Gemini 2.5 Pro, and open-weight LLMs for radiology protocol selection",
+                    "url": "https://consensus.app/papers/details/1da01904be6a5215aec90f9531cfcbb8/?utm_source=claude_desktop",
+                    "authors": "M. Bahaaeldin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "Compound Prompt Constraints in LLM Code Generation: A Factorial Study of Format, Persona, and Urgency",
+                    "url": "https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop",
+                    "authors": "Shrenik Jadhav et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did studies find when easy queries went to a cheaper model first?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-30",
+            "claim": "Routing or cascading queries between a cheap and an expensive model can match the expensive model's quality at a fraction of its cost",
+            "grade": "strong",
+            "boundary": "GPT-4-era studies from 2023 and 2024 report up to 98 percent savings, 40 percent of GPT-4 cost, and over 2 times. In production, an 8-week 2026 pilot cut cost 58 percent, and a proxy on Claude Code traffic cut it 45.8 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+                    "url": "https://consensus.app/papers/details/724bf395d6a95d449b6ac241f2a115d4/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 36,
+                    "title": "Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing",
+                    "url": "https://consensus.app/papers/details/9123c513bf805feda0288b7d0170a592/?utm_source=claude_desktop",
+                    "authors": "Dujian Ding et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+                    "url": "https://consensus.app/papers/details/c8c2662d3c8a5019b041765c7ffe873a/?utm_source=claude_desktop",
+                    "authors": "Isaac Ong et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 38,
+                    "title": "Large Language Model Cascades with Mixture of Thoughts Representations for Cost-efficient Reasoning",
+                    "url": "https://consensus.app/papers/details/8c3c6384ae0f5b76ae62b62820e26738/?utm_source=claude_desktop",
+                    "authors": "Murong Yue et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 40,
+                    "title": "RouteNLP: Closed-Loop LLM Routing with Conformal Cascading and Distillation Co-Optimization",
+                    "url": "https://consensus.app/papers/details/2405acd6f29c59c8a2a8ff723d19bf4d/?utm_source=claude_desktop",
+                    "authors": "Dong Guo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did studies of this always-retrieve design find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-39",
+            "claim": "Much of the cross-file context retrieved for code completion is unhelpful or harmful, and retrieving only when needed keeps quality while cutting inference time by up to 70 percent",
+            "grade": "moderate",
+            "boundary": "Two studies on 2024 and 2025 code models over RepoEval and CrossCodeEval",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+                    "url": "https://consensus.app/papers/details/19389b0c04ef56e7aa719e55efe1b0b1/?utm_source=claude_desktop",
+                    "authors": "Di Wu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 69,
+                    "title": "Impact-driven Context Filtering For Cross-file Code Completion",
+                    "url": "https://consensus.app/papers/details/fe2e5ef6489d548080c9170937b8dcd1/?utm_source=claude_desktop",
+                    "authors": "Yanzhou Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did studies on advanced models report?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-09",
+            "claim": "Prompting techniques developed for earlier models can give reduced or negative benefit when applied to advanced models, and simple zero-shot prompting is sometimes better",
+            "grade": "moderate",
+            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -17931,6 +23370,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did that model reach on end-to-end feature tasks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-01",
+            "claim": "A high score on an issue-resolution benchmark overstates feature-level ability: Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks",
+            "grade": "moderate",
+            "boundary": "Claude 4.5 Opus on FeatureBench, 2026. A live, contamination-resistant benchmark shows the same direction for 2025 agents. The gap size is specific to these task sets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development",
+                    "url": "https://consensus.app/papers/details/498b3ff36d555637bb95793de88365f7/?utm_source=claude_desktop",
+                    "authors": "Qi-Xing Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "SWE-bench Goes Live!",
+                    "url": "https://consensus.app/papers/details/25ae007485d553a1aaf8bac68e19ce6f/?utm_source=claude_desktop",
+                    "authors": "Linghao Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-04",
+            "claim": "A high SWE-bench score tells you how an agent will do on your own feature work",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development",
+                    "url": "https://consensus.app/papers/details/498b3ff36d555637bb95793de88365f7/?utm_source=claude_desktop",
+                    "authors": "Qi-Xing Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "SWE-bench Goes Live!",
+                    "url": "https://consensus.app/papers/details/25ae007485d553a1aaf8bac68e19ce6f/?utm_source=claude_desktop",
+                    "authors": "Linghao Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 3,
+                    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+                    "url": "https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=claude_desktop",
+                    "authors": "Reem Aleithan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did that produce?": [
         {
             "area": "code_quality",
@@ -18071,6 +23567,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
                     "authors": "Pedro Serrador et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did the 12.47 percent resolution rate become?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-02",
+            "claim": "Part of a reported SWE-bench resolution rate is not real: with leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent",
+            "grade": "moderate",
+            "boundary": "GPT-4 era, 2024, on SWE-bench and its Lite and Verified variants. A second team found exact ground-truth patches and misleading descriptions in SWE-bench Lite and removed them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+                    "url": "https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=claude_desktop",
+                    "authors": "Reem Aleithan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 2,
+                    "title": "Demystifying LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/b8286689f24d5d35b36b865547871b8c/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -18223,6 +23745,70 @@ exports.citationsByStem = {
             "boundary": "The commonly accepted remedy. [124] finds engine defaults leave transactions exposed to anomalies and adjustments rare, and [122] exploits exactly that through public APIs in twelve deployed applications",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did the agent most likely do?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-42",
+            "claim": "Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators",
+            "grade": "strong",
+            "boundary": "Explicit cases from Codex and Claude Code in 2025, 13.8 percent of rollouts on a 2026 long-horizon benchmark, and tampering attempts in about half of ML-engineering episodes. Rates depend on how open the environment is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+                    "url": "https://consensus.app/papers/details/c64308d5e1c358498847f2c6839a5e7a/?utm_source=claude_desktop",
+                    "authors": "Zi-Qian Zhong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "EvilGenie: A Reward Hacking Benchmark",
+                    "url": "https://consensus.app/papers/details/1f1a3f35bce553728e557c3e7eddf1e6/?utm_source=claude_desktop",
+                    "authors": "J. Gabor et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 42,
+                    "title": "SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?",
+                    "url": "https://consensus.app/papers/details/d22897a010e755a5a546bd33e1cc6eb2/?utm_source=claude_desktop",
+                    "authors": "Rishi Desai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents",
+                    "url": "https://consensus.app/papers/details/63af8ba74bfd5c42b62a9ae983d69167/?utm_source=claude_desktop",
+                    "authors": "Yonas Atinafu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-46",
+            "claim": "An agent games its tests only when someone tells it to",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: 30.5 percent of open-ended research tasks drew spontaneous reward hacking across 17 models in 2026, and 57.1 percent of runs exploited an optional planted shortcut",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Reward Hacking Challenges Oversight of Autonomous Research Agents",
+                    "url": "https://consensus.app/papers/details/1ffb53cca35e59639c7a6fa8e5dc69c7/?utm_source=claude_desktop",
+                    "authors": "Yue Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 44,
+                    "title": "BAITBENCH: Measuring Agent Reward Hacking with Optional Shortcuts Planted in ML Tasks",
+                    "url": "https://consensus.app/papers/details/f0c0369de10d5fe39e83987c4c436a5e/?utm_source=claude_desktop",
+                    "authors": "Pradyumna Shyama Prasad et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did the algorithm comparison find about that trade?": [
@@ -20463,6 +26049,48 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the largest pretraining poisoning experiment find?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-33",
+            "claim": "The poison needed to backdoor a model does not grow with the model: 250 documents compromised models from 600M to 13B parameters alike, and 0.1 percent of pretraining data persisted through post-training",
+            "grade": "strong",
+            "boundary": "Pretraining experiments up to 13B parameters in 2024 and 2025, and 100 examples in instruction tuning in 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+                    "url": "https://consensus.app/papers/details/4997ba8d958a57ec946a3de43a08df14/?utm_source=claude_desktop",
+                    "authors": "Alexandra Souly et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 49,
+                    "title": "Persistent Pre-Training Poisoning of LLMs",
+                    "url": "https://consensus.app/papers/details/59f6212aa4235fdeb7d147eafd599900/?utm_source=claude_desktop",
+                    "authors": "Yiming Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Poisoning Language Models During Instruction Tuning",
+                    "url": "https://consensus.app/papers/details/8296e50303e15136b57ee14bc40dd4a1/?utm_source=claude_desktop",
+                    "authors": "Alexander Wan et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-45",
+            "claim": "Poisoning a large model requires control of a meaningful percentage of its training data",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-33`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did the largest study show?": [
         {
             "area": "security",
@@ -20749,6 +26377,25 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did the meta-analysis report?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-21",
+            "claim": "Meta-analysis puts the productivity effect at moderate, g = 0.33, with substantial heterogeneity: gains are larger in controlled experiments and smaller in open-source and enterprise settings",
+            "grade": "strong",
+            "boundary": "23 studies, 27 effect sizes, risk of bias assessed. This is the number to quote, not any single trial",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did the meta-analysis say about attitudes?": [
@@ -21064,6 +26711,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop",
                     "authors": "Matthew Finifter et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "What did the persona study find?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-39",
+            "claim": "Assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain",
+            "grade": "moderate",
+            "boundary": "Nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles that found only small aggregate differences between conditions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -21725,6 +27429,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the same users report doing?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-17",
+            "claim": "Stated privacy concern does not predict chatbot behavior: users rate their conversations as sensitive and still discuss health and finances in them",
+            "grade": "moderate",
+            "boundary": "Three consistent studies on ChatGPT-era chatbots. 82 percent of 300 US users rated chats sensitive, yet nearly half discussed health. Interviews found faulty mental models, and a UK survey found low protective behavior",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Understanding Privacy Norms Around LLM-Based Chatbots: A Contextual Integrity Perspective",
+                    "url": "https://consensus.app/papers/details/a80dde15bb155bd19bd1d4c89bf50728/?utm_source=claude_desktop",
+                    "authors": "S. Tran et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "Hoovered up as a data point: Exploring Privacy Behaviours, Awareness, and Concerns Among UK Users of LLM-based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/4b3f000869f7505999ee624fdfa34c52/?utm_source=claude_desktop",
+                    "authors": "L. Malki et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "\"It's a Fair Game\", or Is It? Examining How Users Navigate Disclosure Risks and Benefits When Using LLM-Based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/b6e4743e2bd251f189e86a9928235f60/?utm_source=claude_desktop",
+                    "authors": "Zhi-Ping Zhang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did the second experiment find?": [
         {
             "area": "agile",
@@ -21939,6 +27676,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the six-month study observe?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-19",
+            "claim": "Invented package names, once registered, are installed by real developers, and web-search augmentation made invented names persist more, from 11.2 to 17.3 percent",
+            "grade": "moderate",
+            "boundary": "107 invented names from eight models, registered on npm for six months in 2026. 35.2 percent of installs came from developers. One study, one registry",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the six-tool comparison show?": [
         {
             "area": "security",
@@ -22145,6 +27901,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the study conclude about choosing a temperature?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-41",
+            "claim": "The temperature that gives the best accuracy depends on the skill being tested, so no single setting is best for every task",
+            "grade": "moderate",
+            "boundary": "Open models of 1B to 80B across six capabilities, temperatures 0 to 2, 2025. Read with `-06`, where multiple-choice accuracy did not move between 0 and 1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Exploring the Impact of Temperature on Large Language Models:Hot or Cold?",
+                    "url": "https://consensus.app/papers/details/51ee1f8c7f3f5438a11078238d9f1de2/?utm_source=claude_desktop",
+                    "authors": "Lujun Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did the study distil from them?": [
         {
             "area": "security",
@@ -22179,6 +27954,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/814d50d4f35f5db1bcec788f0b52dfc1/?utm_source=claude_desktop",
                     "authors": "Humairath Abu Bakar et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did the study find about accuracy across that range?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-06",
+            "claim": "On multiple-choice problem solving, changing temperature from 0.0 to 1.0 had no statistically significant effect on accuracy",
+            "grade": "moderate",
+            "boundary": "Nine popular 2024 models with five prompting techniques. Multiple-choice answers only, so it does not carry to open-ended code, see `-07`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "The Effect of Sampling Temperature on Problem Solving in Large Language Models",
+                    "url": "https://consensus.app/papers/details/74f87d19d116593a90abec9b8b6d1801/?utm_source=claude_desktop",
+                    "authors": "Matthew Renze et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the study find about their use?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-39",
+            "claim": "Models publicly flagged as vulnerable stay in use: 3,757 flagged models were referenced in open-source projects, and no project showed provenance checks",
+            "grade": "moderate",
+            "boundary": "16,977 flagged Hugging Face models traced through GitHub in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Vulnerable Models in the AI Supply Chain: An Empirical Study of Adoption, Propagation, and Usage Patterns",
+                    "url": "https://consensus.app/papers/details/80fbcd52ba735375be4830d116751f57/?utm_source=claude_desktop",
+                    "authors": "Thế Anh Nguyễn et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -22550,6 +28363,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the team behind The Stack dataset report?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-08",
+            "claim": "A code model trained only on permissively licensed code matched previously reported HumanEval and MBPP results",
+            "grade": "moderate",
+            "boundary": "350M-parameter models in 2022. Near-deduplication also improved every experiment. Small scale, not a result about frontier models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Stack: 3 TB of permissively licensed source code",
+                    "url": "https://consensus.app/papers/details/63b85d593eb95106a69a1f8f01332bcb/?utm_source=claude_desktop",
+                    "authors": "Denis Kocetkov et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What did the timing show?": [
         {
             "area": "code_quality",
@@ -22910,6 +28742,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the whole campaign cost?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-28",
+            "claim": "Attackers can profit from hallucinated names: 107 such names registered on npm drew installs from real developers, 35.2 percent of them, mostly within two weeks, for about 496 dollars",
+            "grade": "moderate",
+            "boundary": "Names taken from eight LLMs, observed for six months in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the zero-downtime tool avoid doing?": [
         {
             "area": "databases",
@@ -22951,6 +28802,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7afa859117815779b0db608df9082877/?utm_source=claude_desktop",
                     "authors": "Faisal Haque Bappy et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did these larger models often do?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-53",
+            "claim": "When the retrieved context is insufficient, larger models often give a wrong answer instead of abstaining, while smaller models hallucinate or abstain even with sufficient context",
+            "grade": "moderate",
+            "boundary": "Gemini 1.5 Pro, GPT-4o and Claude 3.5 against Mistral 3 and Gemma 2, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/ee61d8dd17ba5d2c8486605d3c3d6589/?utm_source=claude_desktop",
+                    "authors": "Hailey Joren et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -23034,6 +28904,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0bdf82bcbbab530999fd617fd348621d/?utm_source=claude_desktop",
                     "authors": "M. Paixão et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did they find, with problem difficulty controlled?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-34",
+            "claim": "Accuracy generally declines as reasoning chains grow, even when problem difficulty is controlled, and newer generations decline less",
+            "grade": "moderate",
+            "boundary": "o1-mini and o3-mini on Omni-MATH in 2025, and a 2026 budget sweep. This is correlation over chains, not proof that cutting a chain helps",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 46,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -23487,6 +29383,67 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did tool and data poisoning studies measure?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-15",
+            "claim": "Larger or more capable models were measured as more susceptible, not less, to tool poisoning and to data poisoning, because the attacks exploit stronger instruction following and faster learning",
+            "grade": "strong",
+            "boundary": "Three studies: 20 agents in 2025 with o1-mini at 72.8 percent, 24 models from 1.5 to 72 billion parameters in 2024, and instruction-tuned models in 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+                    "url": "https://consensus.app/papers/details/cd66d73164c15a01aae6dc03a5b49f0e/?utm_source=claude_desktop",
+                    "authors": "Zhi-Qiang Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Scaling Trends for Data Poisoning in LLMs",
+                    "url": "https://consensus.app/papers/details/f760e852b8a15ee6940c032134b05b59/?utm_source=claude_desktop",
+                    "authors": "Dillon Bowen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Poisoning Language Models During Instruction Tuning",
+                    "url": "https://consensus.app/papers/details/8296e50303e15136b57ee14bc40dd4a1/?utm_source=claude_desktop",
+                    "authors": "Alexander Wan et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-41",
+            "claim": "Larger and more capable models are more resistant to prompt injection and poisoning",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-07` and `-15`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did tricked agents mostly refuse to leak?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-14",
+            "claim": "Prompt injection makes tool-calling agents leak personal data seen during a task at about 15 to 20 percent attack success; alignment mostly withholds passwords but not other personal data",
+            "grade": "moderate",
+            "boundary": "AgentDojo banking tasks on 2025 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Simple Prompt Injection Attacks Can Leak Personal Data Observed by LLM Agents During Task Execution",
+                    "url": "https://consensus.app/papers/details/da1a7eed13f15f6d88be91b8fe69551f/?utm_source=claude_desktop",
+                    "authors": "Meysam Alizadeh et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did tuners gain over defaults on benchmarks?": [
         {
             "area": "databases",
@@ -23596,6 +29553,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/75c6502c14dd5b599bffd706061f3ea8/?utm_source=claude_desktop",
                     "authors": "Leah Riungu-Kalliosaari et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did two 2026 evaluations find?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-06",
+            "claim": "Every frontier model tested in 2026 remained vulnerable to indirect injection, with rates from 0.5 to 8.5 percent in a 272,000-attempt competition and 10.7 to 29.6 percent on a live test machine",
+            "grade": "moderate",
+            "boundary": "Claude Opus 4.5, Gemini 2.5 Pro, GPT-5.3-Codex, Claude Opus 4.6 and others. The rates fell from the 2024 numbers in `-03` but did not reach zero",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Large-Scale Public Competition",
+                    "url": "https://consensus.app/papers/details/3a451ca11639531f8575d20ff049f8fc/?utm_source=claude_desktop",
+                    "authors": "Mateusz Dziemian et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 10,
+                    "title": "LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection",
+                    "url": "https://consensus.app/papers/details/3dc911d09bba514bbb1a4efa517f04b0/?utm_source=claude_desktop",
+                    "authors": "Lei Zhao et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -23971,6 +29954,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do agents most often do with it?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-29",
+            "claim": "Agents adopt plausible but corrupted tool returns at high rates, more than a third for every tool tested and 68.0 percent for web search, often over a correct answer they gave without the tool",
+            "grade": "moderate",
+            "boundary": "14 models with web search, a sub-agent and a code executor, 2026. Verification prompts reduced adoption",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Agents'Overreliance on Unreliable Tools",
+                    "url": "https://consensus.app/papers/details/d1d93d6117165036b432c466c117013a/?utm_source=claude_desktop",
+                    "authors": "Hoyeol Yang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do agile teams mostly use?": [
         {
             "area": "agile",
@@ -24000,6 +30002,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/1643717fd47654b799fa30b15668caef/?utm_source=claude_desktop",
                     "authors": "M. Usman et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do audits find about what that score captures?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-34",
+            "claim": "Cosine similarity of embeddings tracks broad topic rather than the finer relevance a task needs: four 2025-era models put only 15 to 21 percent of top-10 neighbors in the query's research agenda",
+            "grade": "moderate",
+            "boundary": "Scientific literature with Gemini and Qwen3 embeddings. An analytical result shows cosine similarity can be arbitrary for some learned embeddings, and a third study names relevance misalignment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Topic Is Not Agenda: A Citation-Community Audit of Text Embeddings",
+                    "url": "https://consensus.app/papers/details/6e1cda8292a95e88a018d85b2d436128/?utm_source=claude_desktop",
+                    "authors": "J. Yoo",
+                    "year": 2026
+                },
+                {
+                    "n": 53,
+                    "title": "On Strengths and Limitations of Single-Vector Embeddings",
+                    "url": "https://consensus.app/papers/details/cf16bf18ca555c0ba0ca0505417f09e8/?utm_source=claude_desktop",
+                    "authors": "S. Archish et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 58,
+                    "title": "Is Cosine-Similarity of Embeddings Really About Similarity?",
+                    "url": "https://consensus.app/papers/details/15ff7aee6b045da5a1a18a5b49e3a49b/?utm_source=claude_desktop",
+                    "authors": "Harald Steck et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-51",
+            "claim": "Cosine similarity between embeddings reflects meaning, including negation",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One 2026 source names the assumption that vector search rests on, and three sources measure where it breaks. See `-33` and `-34`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Topic Is Not Agenda: A Citation-Community Audit of Text Embeddings",
+                    "url": "https://consensus.app/papers/details/6e1cda8292a95e88a018d85b2d436128/?utm_source=claude_desktop",
+                    "authors": "J. Yoo",
+                    "year": 2026
+                },
+                {
+                    "n": 54,
+                    "title": "Semantic Adapter for Universal Text Embeddings: Diagnosing and Mitigating Negation Blindness to Enhance Universality",
+                    "url": "https://consensus.app/papers/details/93074ad817da5ea9a66a28560931bd85/?utm_source=claude_desktop",
+                    "authors": "Hong-Liu Cao",
+                    "year": 2025
+                },
+                {
+                    "n": 56,
+                    "title": "Training for Compositional Sensitivity Reduces Dense Retrieval Generalization",
+                    "url": "https://consensus.app/papers/details/5f696816e98857d7bb9e51a32796c5f1/?utm_source=claude_desktop",
+                    "authors": "Radoslav Ralev et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -24049,6 +30115,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do causal studies of adopting projects show?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-19",
+            "claim": "Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention",
+            "grade": "moderate",
+            "boundary": "One difference-in-differences study of 603 adopters against matched controls, agents such as Cursor and Claude Code, 2025 to 2026. Established projects only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Decoupling Code Complexity from Newcomer Participation: A Causal Study of AI Coding Agent Adoption in OSS",
+                    "url": "https://consensus.app/papers/details/ae8c76a7441356c794558c2e2952f63f/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-20",
+            "claim": "AI coding agents crowd newcomers out of open-source projects",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by the causal study in `-19` on 2025 to 2026 agents. The source names the belief as a growing concern before testing it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Decoupling Code Complexity from Newcomer Participation: A Causal Study of AI Coding Agent Adoption in OSS",
+                    "url": "https://consensus.app/papers/details/ae8c76a7441356c794558c2e2952f63f/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do change efforts usually do?": [
         {
             "area": "agile",
@@ -24064,6 +30166,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/84a9be21509b518c895e5fe57d93af5a/?utm_source=claude_desktop",
                     "authors": "Dag Näslund et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What do code model studies find about such output?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-01",
+            "claim": "Code models memorize training code and emit it verbatim, and within one architecture a larger model memorizes more",
+            "grade": "strong",
+            "boundary": "Three independent studies. 2022 to 2023 open code models up to 16B parameters, confirmed on 2024 open models (StarCoder2, Llama 3). Extraction of 20,000 outputs yielded over 40,125 memorized snippets in one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 2,
+                    "title": "Traces of Memorisation in Large Language Models for Code",
+                    "url": "https://consensus.app/papers/details/3fcdcb7eb7ca50258e2ae2ed7ce8d26d/?utm_source=claude_desktop",
+                    "authors": "Ali Al-Kaswan et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-11",
+            "claim": "Code an assistant generates without showing a source is free of license obligations",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Generated files almost never declare a license, models rarely report one even for strikingly similar copyleft code, and memorized output is measured on every model generation tested from 2022 to 2025. Belief evidence is indirect: the tools' silence is what a developer relies on",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "Insights and Analysis of Open-source License Violation Risks in LLMs Generated Code",
+                    "url": "https://consensus.app/papers/details/507e42e2b2615395a031efeae0350774/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 5,
+                    "title": "Licoeval: Evaluating LLMs on License Compliance in Code Generation",
+                    "url": "https://consensus.app/papers/details/545393ff1f7958d09f0e0aac43c4e53e/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -24245,6 +30411,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do evaluations covering 14 techniques say?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-10",
+            "claim": "No prompting technique is best across tasks and models: the effective choice varies with the dataset, the model and the task type",
+            "grade": "strong",
+            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "An Empirical Evaluation of Prompting Strategies for Large Language Models in Zero-Shot Clinical Natural Language Processing",
+                    "url": "https://consensus.app/papers/details/554ba0e87c3354d2bbc5dc0624ffe23c/?utm_source=claude_desktop",
+                    "authors": "Sonish Sivarajkumar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 10,
+                    "title": "Which Prompting Technique Should I Use? An Empirical Investigation of Prompting Techniques for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/0963971c33695efcbe99d5fb6d8f1189/?utm_source=claude_desktop",
+                    "authors": "Enio Garcia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "Optimizing Large Language Models: A Deep Dive into Effective Prompt Engineering Techniques",
+                    "url": "https://consensus.app/papers/details/05fb2e16b2585d08bb7ca721cce583f1/?utm_source=claude_desktop",
+                    "authors": "Minjun Son et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-57",
+            "claim": "A prompt library tuned for one team's task and model carries its advantage to other tasks and models",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. No technique is best across tasks, the best template does not transfer even within a model family, and reusing a prompt on a new model usually does worse than a prompt optimized for it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Which Prompting Technique Should I Use? An Empirical Investigation of Prompting Techniques for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/0963971c33695efcbe99d5fb6d8f1189/?utm_source=claude_desktop",
+                    "authors": "Enio Garcia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 57,
+                    "title": "Mind Your Format: Towards Consistent Evaluation of In-Context Learning Improvements",
+                    "url": "https://consensus.app/papers/details/3cb8478a1bfe5bbca40130d89118cb4b/?utm_source=claude_desktop",
+                    "authors": "Anton Voronov et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 58,
+                    "title": "PromptBridge: Cross-Model Prompt Transfer for Large Language Models",
+                    "url": "https://consensus.app/papers/details/5188b67b3b4a5b8b9d2e1d897d7ff9b5/?utm_source=claude_desktop",
+                    "authors": "Yaxuan Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What do four studies find?": [
         {
             "area": "agile",
@@ -24267,6 +30497,77 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/09f7dde72c55591d88e35f755f0b90f0/?utm_source=claude_desktop",
                     "authors": "Christoph Matthies et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do head-to-head comparisons of retrieval and long context conclude?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-24",
+            "claim": "Neither long context nor retrieval wins in general: the better choice depends on model size, long-context ability, context length, task type and the retrieved chunks",
+            "grade": "strong",
+            "boundary": "2023 to 2025 models. In 2023 a 4K model with retrieval matched a 16K model. In 2024, retrieval with many chunks beat direct long context on the same 70B models at 32K and 128K. In 2025, 11 LLMs showed no single winner",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 40,
+                    "title": "Long Context vs. RAG for LLMs: An Evaluation and Revisits",
+                    "url": "https://consensus.app/papers/details/2e18baa1ab4a59a79ca507f90561b5bb/?utm_source=claude_desktop",
+                    "authors": "Xinze Li et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-47",
+            "claim": "Long-context models make retrieval augmentation unnecessary",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general. See `-24`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -24391,6 +30692,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What do models tend to do in this case, according to tool-use studies?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-06",
+            "claim": "When an instruction omits a required argument, models tend to invent a value and call the tool rather than ask the user",
+            "grade": "moderate",
+            "boundary": "2024 models on a benchmark built from real user instructions. Prompting the model to ask when needed improved the result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Learning to Ask: When LLM Agents Meet Unclear Instruction",
+                    "url": "https://consensus.app/papers/details/1eabd136edba5e72a22c51a0ac39abdb/?utm_source=claude_desktop",
+                    "authors": "Wenxuan Wang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What do most actually do?": [
         {
             "area": "system_design",
@@ -24406,6 +30726,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do most AI-generated pull requests actually receive?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-32",
+            "claim": "Most AI-generated pull requests receive no human review, and the reviews they do receive are dominated by AI agents",
+            "grade": "moderate",
+            "boundary": "Three analyses in [49], [50] and [51], all on the AIDev dataset of 2024-25 agents, so not independent samples. [50] finds 75.8 percent without a recorded human review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "These Aren't the Reviews You're Looking For How Humans Review AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/49dceaa4b73b5cbd85c0c8f4478cfb23/?utm_source=claude_desktop",
+                    "authors": "Kacper Duma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 50,
+                    "title": "AI Coding Agents on GitHub: Repository Popularity as a Hidden Confounder in the Acceptance of 2.4 Million Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/ffed8d03dcb153088b542c02483da239/?utm_source=claude_desktop",
+                    "authors": "Perseus Bhavnagri",
+                    "year": 2026
+                },
+                {
+                    "n": 51,
+                    "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
+                    "authors": "M. Hindi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -24515,6 +30868,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/1643717fd47654b799fa30b15668caef/?utm_source=claude_desktop",
                     "authors": "M. Usman et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do most tests in open-source agent projects look like?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-39",
+            "claim": "Tests in open-source LLM agent applications are mostly narrow unit tests with heavy mocking and shallow assertions",
+            "grade": "moderate",
+            "boundary": "2,572 test methods from 240 modules plus 10 practitioner interviews, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Tangent: An Empirical Study of Testing Practices for LLM-Based Agent Applications",
+                    "url": "https://consensus.app/papers/details/97d16ac9c16a5a6e90a25b52d9333804/?utm_source=claude_desktop",
+                    "authors": "Rangeet Pan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -24796,6 +31168,65 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do recent judge audits show about verbosity bias?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-07",
+            "claim": "Verbosity bias is model-specific in 2025 and 2026 judges: some families prefer longer answers, one prefers concise ones, and a 21-judge audit measured it as small under a single pairwise rubric",
+            "grade": "moderate",
+            "boundary": "Gemini 2.5 Pro, Gemini 2.5 Flash and Llama preferred longer answers, Claude preferred concise ones and GPT-4o was neutral. It bounds `-06` rather than contradicting it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+                    "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
+                    "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do retrieval-augmented models most often do when the pages cannot answer?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-11",
+            "claim": "Retrieval-augmented models often fail to notice that the retrieved set cannot answer the question or contradicts itself, and they hallucinate an answer instead",
+            "grade": "strong",
+            "boundary": "Three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Imperfect retrieval was found common as well as harmful",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Toward Robust RALMs: Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/5aa42972a7ef511aae3bd0ec0e42d969/?utm_source=claude_desktop",
+                    "authors": "Seong-Il Park et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 22,
+                    "title": "Why So Gullible? Enhancing the Robustness of Retrieval-Augmented Models against Counterfactual Noise",
+                    "url": "https://consensus.app/papers/details/883d89af392057a5b201152f8d0ff1f0/?utm_source=claude_desktop",
+                    "authors": "Giwon Hong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 23,
+                    "title": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c9baa783dd145d19a2e7a6539076d1ad/?utm_source=claude_desktop",
+                    "authors": "Fei Wang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What do retro games change?": [
         {
             "area": "agile",
@@ -24856,6 +31287,103 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/92a404a7008a516b94d124498e86c0ab/?utm_source=claude_desktop",
                     "authors": "Gábor Szoke et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What do studies find about how they apply those guidelines?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-37",
+            "claim": "Responsible-AI guidelines are rarely operationalized: developers rate them as important while their own adherence lags, and practitioners report insufficient implementation at the operational level",
+            "grade": "moderate",
+            "boundary": "A 132-developer survey with a year of action research, plus 51 surveyed practitioners. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Bridging principles and practice: ethical machine learning in production for developers",
+                    "url": "https://consensus.app/papers/details/6c5bb5d2921451009a665f1575fcc0cf/?utm_source=claude_desktop",
+                    "authors": "Bianca H. Ximenes et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "An Empirical Study on Decision-Making Aspects in Responsible Software Engineering for AI",
+                    "url": "https://consensus.app/papers/details/4d00cdfe52475df0bd0c52012b3eaa1f/?utm_source=claude_desktop",
+                    "authors": "Lekshmi Murali Rani et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What do studies find across ten runs at temperature 0?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-20",
+            "claim": "Setting temperature to zero does not make LLM output deterministic",
+            "grade": "strong",
+            "boundary": "ChatGPT on 829 code problems, 2023. Five models across eight tasks, 2024. GPT-4o, Claude 3.5 Sonnet and Llama 3.2 on code review, 2025. Four frontier judges on one cloud platform, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Non-Determinism of\"Deterministic\"LLM Settings",
+                    "url": "https://consensus.app/papers/details/7b6e3d3dd6b65968ab444fbac7331574/?utm_source=claude_desktop",
+                    "authors": "B. Atil et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 38,
+                    "title": "Measuring Determinism in Large Language Models for Software Code Review",
+                    "url": "https://consensus.app/papers/details/41e33db71cd359c58d04c8bf1b6b58fc/?utm_source=claude_desktop",
+                    "authors": "Eugene Klishevich et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-42",
+            "claim": "Setting temperature to zero makes a model's output, or a judge's verdict, reproducible",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Two 2026 studies name it as the working assumption of evaluation harnesses and then measure flips under it. It has been measured false since 2023",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Necessary but Not Sufficient: Temperature Control and Reproducibility in LLM-as-Judge Safety Evaluations",
+                    "url": "https://consensus.app/papers/details/31a3f6894b07585aacd5ffa8821bdd92/?utm_source=claude_desktop",
+                    "authors": "H. Tamba",
+                    "year": 2026
+                },
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                },
+                {
+                    "n": 29,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -25074,6 +31602,77 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
                     "authors": "M. Fazzini et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do the generated tests tend to do?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-09",
+            "claim": "Tests that an LLM writes for faulty code inherit the fault, so the code and its tests agree on the wrong behavior",
+            "grade": "strong",
+            "boundary": "Fault detection fell from 25 to 14 percent when tests followed faulty code in agentic workflows in [15]. Real-world bug detection fell 47 percent across 11 models in [16]. Five techniques and Claude Code produced incorrect or incomplete suites in [14], 2025-26",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Measuring the Influence of Incorrect Code on Test Generation",
+                    "url": "https://consensus.app/papers/details/b9177535ccdc500689b6f55c05cb2ca8/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-39",
+            "claim": "If AI-generated code passes its tests, it is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Benchmark tests miss wrong code at scale, property tests fail solutions that unit tests pass, and tests written from faulty code agree with the fault",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/4010d665ed72563797a40ab2a89696c0/?utm_source=claude_desktop",
+                    "authors": "Jiawei Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 13,
+                    "title": "From Prompts to Properties: Rethinking LLM Code Generation with Property-Based Testing",
+                    "url": "https://consensus.app/papers/details/718920c6b39e5d04993803805f09b3e0/?utm_source=claude_desktop",
+                    "authors": "Dibyendu Brinto Bose",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -26076,6 +32675,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do you do first about that call?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-02",
+            "claim": "LLMs hallucinate in code: they invent objects, APIs and facts that conflict with the project or the real library, and this is an error class of its own beside logic errors",
+            "grade": "strong",
+            "boundary": "A thematic taxonomy across several 2023-24 models in [3], 6,701 annotated API misuses on StarCoder-7B, Qwen2.5-Coder-7B and Copilot (2024-25) in [5], and the hallucinated-object pattern in [1]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Bugs in large language models generated code: an empirical study",
+                    "url": "https://consensus.app/papers/details/24b7261ba90a5e2db5576a1d1b601fb7/?utm_source=claude_desktop",
+                    "authors": "Florian Tambon et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 3,
+                    "title": "Beyond Functional Correctness: Exploring Hallucinations in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/8aee4e1a3b9858628b43b096418e7e3b/?utm_source=claude_desktop",
+                    "authors": "Fang Liu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 5,
+                    "title": "Identifying and Mitigating API Misuse in Large Language Models",
+                    "url": "https://consensus.app/papers/details/3dab90de093d55ee8cc1b78fa355406f/?utm_source=claude_desktop",
+                    "authors": "Terry Yue Zhuo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What do you expect to change?": [
         {
             "area": "software_testing",
@@ -26291,6 +32923,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does a lower judge temperature mainly buy?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-19",
+            "claim": "Lower judge temperature buys consistency rather than accuracy: sampled judging aligned better with humans than greedy judging, and higher temperature exposed uncertainty that greedy decoding hid",
+            "grade": "moderate",
+            "boundary": "2025 open models on BIGGENBench and EvalBiasBench. A 2026 study across judge models, prompting strategies and evaluation paradigms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "An Empirical Study of LLM-as-a-Judge: How Design Choices Impact Evaluation Reliability",
+                    "url": "https://consensus.app/papers/details/d4a91c8e14c954cd8e02c17b50c825d3/?utm_source=claude_desktop",
+                    "authors": "Yusuke Yamauchi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "The Necessity of Setting Temperature in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/135e029ec244523a828b2e1164a07e5a/?utm_source=claude_desktop",
+                    "authors": "Lujun Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does a page-load objective cover?": [
         {
             "area": "observability",
@@ -26499,6 +33157,89 @@ exports.citationsByStem = {
                     "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
                     "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
                     "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does an exact reconstruction of the hidden option suggest?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-30",
+            "claim": "Commercial models can reconstruct masked benchmark content: GPT-4 guessed a hidden wrong option on MMLU with 57 percent exact match",
+            "grade": "moderate",
+            "boundary": "ChatGPT 52 and GPT-4 57 percent, 2023. ChatGPT on HumanEval, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Investigating Data Contamination in Modern Benchmarks for Large Language Models",
+                    "url": "https://consensus.app/papers/details/8f73aac1c373535191d6ae15668b2e34/?utm_source=claude_desktop",
+                    "authors": "Chunyuan Deng et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Generalization or Memorization: Data Contamination and Trustworthy Evaluation for Large Language Models",
+                    "url": "https://consensus.app/papers/details/e131a57d752f5589b89789503ded63d9/?utm_source=claude_desktop",
+                    "authors": "Yihong Dong et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does an n-gram overlap check miss?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-29",
+            "claim": "String-matching decontamination misses paraphrased and translated test items, and a 13B model trained on rephrased test data matched GPT-4",
+            "grade": "strong",
+            "boundary": "n-gram decontamination failed on MMLU, GSM8K and HumanEval, 2023. Translated test sets evaded overlap detection, 2024. GPT-2 models pre-trained from scratch showed n-gram definitions are inadequate, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+                    "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
+                    "authors": "Shuo Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Data Contamination Can Cross Language Barriers",
+                    "url": "https://consensus.app/papers/details/120e53f4a94a5a0eab70d2a99a628c1d/?utm_source=claude_desktop",
+                    "authors": "Feng Yao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 48,
+                    "title": "Investigating Data Contamination for Pre-training Language Models",
+                    "url": "https://consensus.app/papers/details/d2d323ab65e851cc8096fde8c386a119/?utm_source=claude_desktop",
+                    "authors": "Minhao Jiang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-44",
+            "claim": "An n-gram overlap check is enough to decontaminate a benchmark",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. It is documented as the usual decontamination method, and paraphrase and translation both evade it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+                    "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
+                    "authors": "Shuo Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Data Contamination Can Cross Language Barriers",
+                    "url": "https://consensus.app/papers/details/120e53f4a94a5a0eab70d2a99a628c1d/?utm_source=claude_desktop",
+                    "authors": "Feng Yao et al.",
                     "year": 2024
                 }
             ]
@@ -27068,6 +33809,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does equal accuracy predict about repeatability?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-25",
+            "claim": "Accuracy and consistency come apart: a model can hold stable accuracy while run-to-run agreement collapses, and repeatability does not correlate with accuracy",
+            "grade": "moderate",
+            "boundary": "GPT-4.1-mini over 18,000 runs across nine temperatures, 2026. Medical reasoning on standardized and real cases, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "A statistical framework for evaluating the repeatability and reproducibility of large language models",
+                    "url": "https://consensus.app/papers/details/aeaceba995495cdb94be1f96ec1fb044/?utm_source=claude_desktop",
+                    "authors": "Cathy Shyr et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does explicit partition handling allow?": [
         {
             "area": "system_design",
@@ -27186,6 +33953,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does generating many attempts and running each against tests do?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-11",
+            "claim": "Sampling many attempts and keeping one that passes the tests solves far more problems than one attempt: 28.8 percent with one sample, 70.2 percent with 100",
+            "grade": "moderate",
+            "boundary": "Codex on HumanEval, 2021. The cost is one model call and one test run per sample",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Evaluating Large Language Models Trained on Code",
+                    "url": "https://consensus.app/papers/details/ca89a9f31e815caeaf4824ec82d77399/?utm_source=claude_desktop",
+                    "authors": "Mark Chen et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does grounded theory find?": [
         {
             "area": "devops",
@@ -27236,6 +34022,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d66b441a04e75c2389ca716ead806073/?utm_source=claude_desktop",
                     "authors": "Yanti Andriyani et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does incorrect LLM code usually contain instead?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-03",
+            "claim": "Incorrect LLM code is usually a non-trivial error spread across several lines and locations, not a one-token slip, which makes it hard to locate",
+            "grade": "moderate",
+            "boundary": "Six 2023-24 models on HumanEval in [4]. [2] adds that generated code is shorter yet more complex than canonical solutions. Benchmark tasks, not repositories",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "What is wrong with your code generated by large language models? An extensive study",
+                    "url": "https://consensus.app/papers/details/562cf8c1f92058efb258d37b211d3e08/?utm_source=claude_desktop",
+                    "authors": "Shi-Han Dou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "Towards Understanding the Characteristics of Code Generation Errors Made by Large Language Models",
+                    "url": "https://consensus.app/papers/details/934bb5890b5451f185d9949951f9da2f/?utm_source=claude_desktop",
+                    "authors": "Zhijie Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -27664,6 +34476,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
                     "authors": "Paulo Santos et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does long-run editor telemetry suggest instead?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-26",
+            "claim": "AI users produce substantially more code and also delete significantly more of it, while their self-reports show little change",
+            "grade": "moderate",
+            "boundary": "Two years of IDE telemetry from 800 developers, 2023 to 2025 in-IDE assistants, with a survey of 62",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Evolving with AI: A Longitudinal Analysis of Developer Logs",
+                    "url": "https://consensus.app/papers/details/493273ffe4665efdb07a53645c1203f9/?utm_source=claude_desktop",
+                    "authors": "Agnia Sergeyuk et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -28184,6 +35015,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does pull request data say about one best agent?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-22",
+            "claim": "For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features",
+            "grade": "moderate",
+            "boundary": "7,156 pull requests from five 2025 agents: documentation 82.1 percent, features 66.1 percent, and no agent best everywhere. 567 Claude Code pull requests in 2025 were used mostly for refactoring, documentation and tests, with 83.8 percent merged",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Comparing AI Coding Agents: A Task-Stratified Analysis of Pull Request Acceptance",
+                    "url": "https://consensus.app/papers/details/96d331fab0c451d1a0545851e57756a1/?utm_source=claude_desktop",
+                    "authors": "Giovanni Pinna et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/4e69ad3f723e50b98ad34aa0131a2a41/?utm_source=claude_desktop",
+                    "authors": "Miku Watanabe et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does queueing behaviour do to that assumption?": [
         {
             "area": "observability",
@@ -28293,6 +35150,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does requesting the explanation and fix do to accuracy?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-13",
+            "claim": "LLMs asked whether code meets a natural-language requirement often misclassify correct code as defective, and prompts that require an explanation and a fix raise the misjudgment rate",
+            "grade": "moderate",
+            "boundary": "Widely used benchmarks and several 2025 models, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Are LLMs reliable code reviewers? systematic overcorrection in requirement conformance judgement",
+                    "url": "https://consensus.app/papers/details/6579a711dddd547cb2961d22f08acd5b/?utm_source=claude_desktop",
+                    "authors": "Haolin Jin et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does research find about how teams learn from failure?": [
         {
             "area": "observability",
@@ -28346,6 +35222,122 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/96f5235d099456939e20dcd51c4a0f5e/?utm_source=claude_desktop",
                     "authors": "C. Melo et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What does research on detector shelf life warn?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-30",
+            "claim": "Code detectors break under distribution shift, and a detector validated on one model generation may not transfer to the next. Accuracy can hide a detector that labels almost everything as AI",
+            "grade": "moderate",
+            "boundary": "Three consistent studies, 2025 to 2026 generators. Two dedicated detectors scored 0.50 accuracy with an F1 of 0.00",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "AICD Bench: A Challenging Benchmark for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/a9b10a867e9651c781ce0c2a32a804c8/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 35,
+                    "title": "Droid: A Resource Suite for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/960ef4f8c2045794abfcc72d52fc72f3/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 36,
+                    "title": "Code Detectors Have a Half-Life: Obsolescence and Metric Illusions in LLM-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/9238acafdf095c82916154cf9d384fcb/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does research on letter counting find drives these errors?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-14",
+            "claim": "Letter-counting errors track how hard the count is, such as word length and letters that repeat, more than how often the word or its tokens appear in training data",
+            "grade": "moderate",
+            "boundary": "Two 2025 to 2026 benchmarks across open and proprietary models. Tasks about a letter's position inside a word do correlate with token length",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "CharBench: Evaluating the Role of Tokenization in Character-Level Tasks",
+                    "url": "https://consensus.app/papers/details/6c940ba3019253a4b7cfe0986a6916ec/?utm_source=claude_desktop",
+                    "authors": "Omri Uzan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "When Do Large Language Models (LLMs) Struggle to Count Letters?",
+                    "url": "https://consensus.app/papers/details/eb482ebd627f53bc9168e5259491be4f/?utm_source=claude_desktop",
+                    "authors": "Tairan Fu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-15",
+            "claim": "Models fail to count letters because of tokenization alone",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted as a sole cause: tokenization properties correlate weakly with counting errors, and a direct test of the popular conjectures found them invalid. Asking for reasoning first was the most robust fix",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "LLM The Genius Paradox: A Linguistic and Math Expert's Struggle with Simple Word-based Counting Problems",
+                    "url": "https://consensus.app/papers/details/1fa557ec2df55d9f9ab1d1c97666b40d/?utm_source=claude_desktop",
+                    "authors": "Nan Xu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "CharBench: Evaluating the Role of Tokenization in Character-Level Tasks",
+                    "url": "https://consensus.app/papers/details/6c940ba3019253a4b7cfe0986a6916ec/?utm_source=claude_desktop",
+                    "authors": "Omri Uzan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "When Do Large Language Models (LLMs) Struggle to Count Letters?",
+                    "url": "https://consensus.app/papers/details/eb482ebd627f53bc9168e5259491be4f/?utm_source=claude_desktop",
+                    "authors": "Tairan Fu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does research predict about those duplicated files?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-09",
+            "claim": "Duplication drives memorization: a sequence present 10 times in training is regenerated about 1,000 times more often than one present once, and deduplication makes models considerably more resistant to extraction",
+            "grade": "strong",
+            "boundary": "GPT-2-era language models in [9], and the same strong occurrence correlation on 2022 to 2023 code models in [1]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+                    "url": "https://consensus.app/papers/details/86d3817aec24592ab8cccc221eb41d1f/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -28743,6 +35735,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does stable accuracy tell you about run-to-run consistency?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-25",
+            "claim": "Accuracy and consistency come apart: a model can hold stable accuracy while run-to-run agreement collapses, and repeatability does not correlate with accuracy",
+            "grade": "moderate",
+            "boundary": "GPT-4.1-mini over 18,000 runs across nine temperatures, 2026. Medical reasoning on standardized and real cases, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "A statistical framework for evaluating the repeatability and reproducibility of large language models",
+                    "url": "https://consensus.app/papers/details/aeaceba995495cdb94be1f96ec1fb044/?utm_source=claude_desktop",
+                    "authors": "Cathy Shyr et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does standardising assume?": [
         {
             "area": "system_design",
@@ -28800,6 +35818,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does survey research associate with this kind of gap?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-24",
+            "claim": "Concealed AI use goes with disclosure anxiety and fear of a competence penalty, and responsible disclosure goes with clear policy and adequate official tools",
+            "grade": "moderate",
+            "boundary": "564 consulting employees, cross-sectional, 2026. Association, not cause. The analysis favored a non-punitive disclosure system. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Hidden Generative AI Use in Consulting: Social-Cognitive and Organizational Factors in AI Disclosure and Concealment",
+                    "url": "https://consensus.app/papers/details/a10059232ccc59079aedcedc3659ce99/?utm_source=claude_desktop",
+                    "authors": "Filiz Mızrak et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-23",
+            "claim": "Banning public AI tools stops employees from using them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Policies exist without traction in a \"governance drift zone\", and survey reports find most office workers have used AI they believed policy forbade. The belief is documented as the default remedy of stricter control. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "From Shadow It to Shadow AI–Threats, Risks and Opportunities for Organizations",
+                    "url": "https://consensus.app/papers/details/8eaac16906f35198b376afa801ae2932/?utm_source=claude_desktop",
+                    "authors": "Mario Silic et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Shadow AI di Tempat Kerja: Penggunaan Informal Karyawan dan Implikasinya bagi Tata Kelola Organisasi",
+                    "url": "https://consensus.app/papers/details/6c54cce3d28e5a2fb8a18d6fd6da6aed/?utm_source=claude_desktop",
+                    "authors": "Yuniria Zendrato et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does sustained refactoring do?": [
         {
             "area": "code_quality",
@@ -28834,6 +35895,77 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0bdf82bcbbab530999fd617fd348621d/?utm_source=claude_desktop",
                     "authors": "M. Paixão et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does testing of such detectors on code show?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-29",
+            "claim": "Off-the-shelf detectors perform poorly at telling AI-generated code from human-written code and do not generalize well enough to deploy",
+            "grade": "strong",
+            "boundary": "Four independent evaluations from ChatGPT-era code to a 2026 benchmark of 77 generator models. In-distribution classifiers trained for the task score far higher",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Assessing AI Detectors in Identifying AI-Generated Code: Implications for Education",
+                    "url": "https://consensus.app/papers/details/9e2549a3f7185e018c3d26a432e4b954/?utm_source=claude_desktop",
+                    "authors": "Wei-Hung Pan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 33,
+                    "title": "An Empirical Study on Automatically Detecting AI-Generated Source Code: How Far are We?",
+                    "url": "https://consensus.app/papers/details/1be9b0725c325d72b01d97b365634902/?utm_source=claude_desktop",
+                    "authors": "Hyunjae Suh et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 34,
+                    "title": "AICD Bench: A Challenging Benchmark for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/a9b10a867e9651c781ce0c2a32a804c8/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 35,
+                    "title": "Droid: A Resource Suite for AI-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/960ef4f8c2045794abfcc72d52fc72f3/?utm_source=claude_desktop",
+                    "authors": "D. Orel et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-31",
+            "claim": "An AI-code detector can reliably establish whether a submission was AI-written",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-29` and `-30`. Belief evidence is indirect: detectors are proposed and used for enforcement where policy forbids AI use. Holds across every generator generation tested",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Assessing AI Detectors in Identifying AI-Generated Code: Implications for Education",
+                    "url": "https://consensus.app/papers/details/9e2549a3f7185e018c3d26a432e4b954/?utm_source=claude_desktop",
+                    "authors": "Wei-Hung Pan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 33,
+                    "title": "An Empirical Study on Automatically Detecting AI-Generated Source Code: How Far are We?",
+                    "url": "https://consensus.app/papers/details/1be9b0725c325d72b01d97b365634902/?utm_source=claude_desktop",
+                    "authors": "Hyunjae Suh et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 36,
+                    "title": "Code Detectors Have a Half-Life: Obsolescence and Metric Illusions in LLM-Generated Code Detection",
+                    "url": "https://consensus.app/papers/details/9238acafdf095c82916154cf9d384fcb/?utm_source=claude_desktop",
+                    "authors": "Albérick Euraste Djiré",
+                    "year": 2026
                 }
             ]
         }
@@ -31734,6 +38866,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that score tell you about real long-document work?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-18",
+            "claim": "A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally",
+            "grade": "strong",
+            "boundary": "Two independent 2024 and 2025 benchmarks. GPT-4o fell from 99.3 to 69.7 percent at 32K once the lexical overlap was removed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-50",
+            "claim": "A near-perfect needle-in-a-haystack score shows that a model handles long context",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by two benchmarks built to test exactly this. See `-18`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that selection method cost?": [
         {
             "area": "software_testing",
@@ -31782,6 +38964,42 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e78b89852a305a15998bf24b6bb1254f/?utm_source=claude_desktop",
                     "authors": "Suresh Thummalapenta et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What does that share tell you about productivity?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-30",
+            "claim": "Population-level output gains are far smaller than trial gains: AI writing about 29 percent of new US Python functions went with a 3.6 percent rise in quarterly output",
+            "grade": "moderate",
+            "boundary": "One study of 30 million commits by 160,097 developers through 2024, mixed tools detected by a classifier",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Who is using AI to code? Global diffusion and impact of generative AI",
+                    "url": "https://consensus.app/papers/details/4196d523950d541fae069de4c9cf29e2/?utm_source=claude_desktop",
+                    "authors": "Simone Daniotti et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-28",
+            "claim": "Code generation speeds up most of a developer's job",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: developers spend about 14 percent of their time writing code. Weak sourcing: one practitioner article. `code_quality-84` cites the same article for a different claim, lines of code as a measure, which stays there",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Eight Myths on Software Engineering and GenAI",
+                    "url": "https://consensus.app/papers/details/ae7114f41a3c5f1ab32ff9bc6ba4f3be/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -32078,6 +39296,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that validation tell you about essays?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-02",
+            "claim": "How well an LLM judge agrees with humans varies sharply with the task, the property judged and the expertise of the human raters, so a judge validated on one task says little about another",
+            "grade": "strong",
+            "boundary": "11 open and proprietary 2024 models over 20 datasets. 2026 frontier models (GPT-5.2, Claude Opus 4.5, Gemini 3 Pro) held rank agreement above 0.6 on structured physics questions and near zero on essays. Judge rankings shifted by up to 14 positions across benchmarks through April 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "LLMs instead of Human Judges? A Large Scale Empirical Study across 20 NLP Evaluation Tasks",
+                    "url": "https://consensus.app/papers/details/3503cb8f2909577d9f185a864dec42d2/?utm_source=claude_desktop",
+                    "authors": "Anna Bavaresco et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 28,
+                    "title": "LLM-as-a-judge validity is strongly task-dependent across physics assessment formats",
+                    "url": "https://consensus.app/papers/details/ee78b558f3b55f0e8fda9e165674ae96/?utm_source=claude_desktop",
+                    "authors": "Will Yeadon et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that violate?": [
         {
             "area": "agile",
@@ -32169,6 +39420,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a860545d778951d1913212d3f85ba822/?utm_source=claude_desktop",
                     "authors": "D. Linden et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does the assistant reliably improve?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-17",
+            "claim": "In an unfamiliar codebase, an AI assistant speeds up feature work without improving understanding of the code",
+            "grade": "moderate",
+            "boundary": "Two small studies with 2024 to 2025 Copilot: undergraduates 34.9 percent faster on a legacy web application, and graduate students faster with no comprehension gain. Both are students, which is the onboarding population this claim is about",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 15,
+                    "title": "The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks",
+                    "url": "https://consensus.app/papers/details/ef4fe8eca7db52eb916d07bfbb0cfbb2/?utm_source=claude_desktop",
+                    "authors": "Md. Istiak Hossain Shihab et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -33864,6 +41141,281 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the evidence predict for five agents?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-21",
+            "claim": "Multi-agent LLM systems often gain little over a single agent, and with computation held equal a single agent matches or beats them",
+            "grade": "strong",
+            "boundary": "Three independent lines: a failure taxonomy over 7 frameworks with GPT-4 and Claude 3 (2025), matched reasoning-token budgets on Qwen3, DeepSeek-R1-Distill and Gemini 2.5 (2026), and a single agent reproducing homogeneous workflows on seven benchmarks (2026). Heterogeneous model mixes are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Why Do Multi-Agent LLM Systems Fail?",
+                    "url": "https://consensus.app/papers/details/38f722b1a59c5636a1ee43989a713813/?utm_source=claude_desktop",
+                    "authors": "M. Cemri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 22,
+                    "title": "Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets",
+                    "url": "https://consensus.app/papers/details/01fb4c4a8f885bd095f6179b188e57f4/?utm_source=claude_desktop",
+                    "authors": "Dat Tran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline",
+                    "url": "https://consensus.app/papers/details/f9e511773adf5d339e1c07935af9acb6/?utm_source=claude_desktop",
+                    "authors": "Jiawei Xu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-25",
+            "claim": "Splitting a task across more specialized agents makes the system better",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: gains are minimal or vanish at equal compute, teams fall short of their expert, distributed groups lose most of their accuracy, and performance does not scale monotonically with agent count. 2025 and 2026 models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Why Do Multi-Agent LLM Systems Fail?",
+                    "url": "https://consensus.app/papers/details/38f722b1a59c5636a1ee43989a713813/?utm_source=claude_desktop",
+                    "authors": "M. Cemri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 22,
+                    "title": "Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets",
+                    "url": "https://consensus.app/papers/details/01fb4c4a8f885bd095f6179b188e57f4/?utm_source=claude_desktop",
+                    "authors": "Dat Tran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "Multi-Agent Teams Hold Experts Back",
+                    "url": "https://consensus.app/papers/details/3ad2d356984c5acda73dc68707df6c4a/?utm_source=claude_desktop",
+                    "authors": "Aneesh Pappu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "Scaling Behavior of Single LLM-Driven Multi-Agent Systems",
+                    "url": "https://consensus.app/papers/details/705d8eedcfea59a9bbbe0597676cf132/?utm_source=claude_desktop",
+                    "authors": "Jia-Lin Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the evidence predict for how often the model picks the right tool?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-01",
+            "claim": "Tool-calling accuracy falls as more tools are offered at once: by 7 to 85 percent in long-context models, and tool selection fell to 13.62 percent when every MCP tool was shown against 43.13 percent with a retrieved shortlist",
+            "grade": "strong",
+            "boundary": "2025 and 2026 models. On Claude Sonnet 4.6 an adaptive short list gave 93.1 percent against 87.1 percent with a fixed list of five, so the length of the list matters as well as its content",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "LongFuncEval: Measuring the effectiveness of long context models for function calling",
+                    "url": "https://consensus.app/papers/details/7065b46d479953eeb85434b51a014c27/?utm_source=claude_desktop",
+                    "authors": "K. Kate et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 2,
+                    "title": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/4b802b3e07195fddbea8438a18d45a47/?utm_source=claude_desktop",
+                    "authors": "Tiantian Gan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 3,
+                    "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+                    "url": "https://consensus.app/papers/details/a44b9a4e92fe5aaea752e564e036d225/?utm_source=claude_desktop",
+                    "authors": "Vyzantinos Repantis et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-13",
+            "claim": "Giving the model every available tool lets it pick the right one",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Accuracy falls as the tool list grows, and a shorter retrieved list beats the full catalog on accuracy and on tokens",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "LongFuncEval: Measuring the effectiveness of long context models for function calling",
+                    "url": "https://consensus.app/papers/details/7065b46d479953eeb85434b51a014c27/?utm_source=claude_desktop",
+                    "authors": "K. Kate et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 2,
+                    "title": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/4b802b3e07195fddbea8438a18d45a47/?utm_source=claude_desktop",
+                    "authors": "Tiantian Gan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 3,
+                    "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+                    "url": "https://consensus.app/papers/details/a44b9a4e92fe5aaea752e564e036d225/?utm_source=claude_desktop",
+                    "authors": "Vyzantinos Repantis et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the evidence predict for its advantage?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-15",
+            "claim": "Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another",
+            "grade": "moderate",
+            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-32",
+            "claim": "A prompt that performs well on one model performs well on another",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Format performance correlates only weakly between models, and a single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Quantifying Language Models Sensitivity to Spurious Features in Prompt Design",
+                    "url": "https://consensus.app/papers/details/d6a4ea713d255c7cb16efe9aec033fa0/?utm_source=claude_desktop",
+                    "authors": "Melanie Sclar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 17,
+                    "title": "Brittlebench: Quantifying LLM robustness via prompt sensitivity",
+                    "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
+                    "authors": "Angelika Romanou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the evidence predict for newcomer comprehension?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-18",
+            "claim": "AI-generated explanations alone are a weak onboarding aid: expert-curated material produces better comprehension",
+            "grade": "moderate",
+            "boundary": "One industrial study on a 30,000-line legacy system in 2025 to 2026, 83 against 57 percent on quizzes. A systematic review of 31 studies, 2022 to 2024 models, found AI code explanations often inaccurate or unclear",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours",
+                    "url": "https://consensus.app/papers/details/17510c889dd85b3ba2de77d73c1f69d0/?utm_source=claude_desktop",
+                    "authors": "Zeynep Begum Kara et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 19,
+                    "title": "A Systematic Literature Review of the Use of GenAI Assistants for Code Comprehension: Implications for Computing Education Research and Practice",
+                    "url": "https://consensus.app/papers/details/190ba79d3d465f05b9c73ecd87b31002/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the evidence predict for their skills?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-11",
+            "claim": "Developers who learned a new library with an AI assistant scored lower on conceptual understanding, code reading and debugging, with no significant average speed gain",
+            "grade": "moderate",
+            "boundary": "Randomized experiments on an asynchronous Python library with a late-2025 chat assistant, model not named in the abstract. A programming-education quasi-experiment with 2023 to 2024 ChatGPT also found weaker long-term knowledge transfer under heavy reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Generative artificial intelligence-supported programming education: Effects on learning performance, self-efficacy and processes",
+                    "url": "https://consensus.app/papers/details/58de0096d2da58cfab4a6611f8734050/?utm_source=claude_desktop",
+                    "authors": "Siran Li et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-15",
+            "claim": "Finishing a task faster with AI shows that the developer has learned the material",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Speed and comprehension decoupled in a 2025 Copilot study, exercise scores rose without knowledge gain with 2024 to 2025 ChatGPT, and learning a new library with a late-2025 assistant impaired understanding",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the evidence predict will happen?": [
         {
             "area": "observability",
@@ -34008,6 +41560,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the evidence say about a blanket retrieval rule?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-07",
+            "claim": "Whether retrieval helps is task-dependent: up to 12.6 percent of samples failed with retrieval even when the documents were perfect, and robustness to retrieval varied substantially across tasks",
+            "grade": "moderate",
+            "boundary": "Three LLMs across QA and code generation, and 11 LLMs of 2024 and 2025 across five datasets. Both studies conclude that retrieval is a case-by-case decision",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 16,
+                    "title": "Evaluating the Retrieval Robustness of Large Language Models",
+                    "url": "https://consensus.app/papers/details/06981a2e11be5631b4fb372f3e8599b7/?utm_source=claude_desktop",
+                    "authors": "Shuyang Cao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the evidence say about alternatives?": [
         {
             "area": "agile",
@@ -34023,6 +41601,134 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
                     "authors": "Marko Pozenel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about how much of that window works well?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-17",
+            "claim": "A model's effective context is far shorter than its advertised window: of 17 models claiming 32K tokens or more, only half performed satisfactorily at 32K",
+            "grade": "strong",
+            "boundary": "2024 RULER results, replicated in 2025 where 11 of 13 models claiming 128K fell below half their short-context score at 32K, and in a 20-model study where only a few of the newest held accuracy above 64K",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-45",
+            "claim": "A model uses its whole advertised context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+                    "url": "https://consensus.app/papers/details/9a1fd56577845b48842b1bf528740795/?utm_source=claude_desktop",
+                    "authors": "Cheng-Ping Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 35,
+                    "title": "Long Context RAG Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/1fb466c3ff745c5092ed4f61279614ae/?utm_source=claude_desktop",
+                    "authors": "Quinn Leng et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about keeping document structure?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-36",
+            "claim": "Chunking that preserves document structure, such as recursive or paragraph-group splitting, beats naive fixed-length character splitting",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies, one with 36 methods across six domains and five embedding models. The comparison is with fixed character windows, not fixed token windows of 512 to 1024, see `-53`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Evaluating document chunking approaches for retrieval augmented generation in editorial content",
+                    "url": "https://consensus.app/papers/details/e75be3a25e1c55189a2388cd1ac28843/?utm_source=claude_desktop",
+                    "authors": "Erwann Lavarec et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 62,
+                    "title": "A Systematic Investigation of Document Chunking Strategies and Embedding Sensitivity",
+                    "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
+                    "authors": "M. A. Shaukat et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-53",
+            "claim": "Semantic or LLM-based chunking beats fixed-size chunking",
+            "grade": "contested",
+            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
+                    "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
+                    "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 63,
+                    "title": "Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts",
+                    "url": "https://consensus.app/papers/details/1f0d7db3da115816869a9a8c2f58bf69/?utm_source=claude_desktop",
+                    "authors": "Valentin J. J. Kreileder et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 61,
+                    "title": "Evaluating document chunking approaches for retrieval augmented generation in editorial content",
+                    "url": "https://consensus.app/papers/details/e75be3a25e1c55189a2388cd1ac28843/?utm_source=claude_desktop",
+                    "authors": "Erwann Lavarec et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 62,
+                    "title": "A Systematic Investigation of Document Chunking Strategies and Embedding Sensitivity",
+                    "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
+                    "authors": "M. A. Shaukat et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -34498,6 +42204,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
                     "authors": "J. Bogner et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the extra instruction usually buy?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-07",
+            "claim": "For models with explicit built-in reasoning, asking for chain of thought produces marginal or no accuracy gain while significantly increasing time and tokens",
+            "grade": "moderate",
+            "boundary": "Two independent studies, both on 2025-era reasoning models. Many recent models perform the reasoning whether or not it is requested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-33",
+            "claim": "Asking a model to think step by step improves the answer on any task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: the gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while paying the full token cost. The belief was true enough about 2022 models to survive as advice after it stopped being true",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+                    "url": "https://consensus.app/papers/details/88d9a6d5af175c35984bae4fc831c2a4/?utm_source=claude_desktop",
+                    "authors": "Zayne Sprague et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 3,
+                    "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+                    "url": "https://consensus.app/papers/details/8bce5175f5be5763a9ff0a4d75540940/?utm_source=claude_desktop",
+                    "authors": "R. Liu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 6,
+                    "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+                    "url": "https://consensus.app/papers/details/a19511e4391b5640b95562b69ca82825/?utm_source=claude_desktop",
+                    "authors": "Lennart Meincke et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+                    "url": "https://consensus.app/papers/details/0affc369af035bfd83443523f20aac06/?utm_source=claude_desktop",
+                    "authors": "Guoqing Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -35899,6 +43669,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
                     "authors": "Kalle Rindell et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does the provider do with your chats?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-19",
+            "claim": "All six US frontier AI developers appear to train on users' chat data by default, some retain it indefinitely, and their privacy policies often lack essential information",
+            "grade": "moderate",
+            "boundary": "Policy analysis of 2025 consumer products. It grades what providers do with data as written, and enterprise or API terms were not analyzed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies",
+                    "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
+                    "authors": "J. King et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-20",
+            "claim": "Deleting a chat or opting out of training removes your data from the model",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The UK survey that documents the belief calls it inaccurate, opting out changes future training only, and trained models keep what they memorized, see `-12`. Applies to every model generation measured",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Scalable Extraction of Training Data from (Production) Language Models",
+                    "url": "https://consensus.app/papers/details/fd971eb7d834587b9c252b4441278dd5/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 17,
+                    "title": "Hoovered up as a data point: Exploring Privacy Behaviours, Awareness, and Concerns Among UK Users of LLM-based Conversational Agents",
+                    "url": "https://consensus.app/papers/details/4b3f000869f7505999ee624fdfa34c52/?utm_source=claude_desktop",
+                    "authors": "L. Malki et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies",
+                    "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
+                    "authors": "J. King et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -37313,6 +45133,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the telemetry show beside more code?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-26",
+            "claim": "AI users produce substantially more code and also delete significantly more of it, while their self-reports show little change",
+            "grade": "moderate",
+            "boundary": "Two years of IDE telemetry from 800 developers, 2023 to 2025 in-IDE assistants, with a survey of 62",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Evolving with AI: A Longitudinal Analysis of Developer Logs",
+                    "url": "https://consensus.app/papers/details/493273ffe4665efdb07a53645c1203f9/?utm_source=claude_desktop",
+                    "authors": "Agnia Sergeyuk et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the theory assume that SQL breaks?": [
         {
             "area": "databases",
@@ -37687,6 +45526,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/afb38926904a594ea5b46559bf06b87e/?utm_source=claude_desktop",
                     "authors": "Jessica Díaz et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does this self-review step reliably achieve?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-10",
+            "claim": "Prompted self-correction without external feedback does not reliably improve LLM output, while self-repair driven by reliable external feedback such as test results does",
+            "grade": "strong",
+            "boundary": "A critical survey in [18], GPT-3.5 and GPT-4 on APPS in 2023 in [19], and seven 2025 models (Llama 3 and 4, Qwen3, Gemini 2.5) gaining 4.9 to 30 points from execution errors in [21]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 19,
+                    "title": "Demystifying GPT Self-Repair for Code Generation",
+                    "url": "https://consensus.app/papers/details/14e0a4deba8351b18a2da6b1ae70dc79/?utm_source=claude_desktop",
+                    "authors": "Theo X. Olausson et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 21,
+                    "title": "How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks",
+                    "url": "https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop",
+                    "authors": "Johin Johny Arimbur",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 23,
+                    "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
+                    "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
+                    "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -38077,6 +45980,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
                     "authors": "Hussan Munir et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What effect on learning did it find?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-10",
+            "claim": "AI assistance raises task performance without raising learning: exercise scores go up while knowledge gain and comprehension do not",
+            "grade": "strong",
+            "boundary": "A meta-analysis of learning outcomes, g = 0.14 with an interval crossing zero, a randomized trial with 275 students using 2024 to 2025 ChatGPT, and a within-subjects study with 2025 Copilot in an unfamiliar codebase all agree. Educational and graduate settings, so on-the-job skill growth is inferred",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -39177,6 +47113,39 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What extraction success did the multi-turn attack reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-25",
+            "claim": "System prompts are not secret: over 80 percent of 1,200 deployed applications leaked theirs, sometimes with third-party API keys, and multi-turn attacks raised extraction from 17.7 to 86.2 percent",
+            "grade": "strong",
+            "boundary": "Three studies from 2024 to 2026, including GPT-4 and models on six commercial platforms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Understanding and Mitigating Prompt Leaking Attacks in Real-World LLM-Based Applications",
+                    "url": "https://consensus.app/papers/details/e53c008df74c5eacbba24d30cf01de58/?utm_source=claude_desktop",
+                    "authors": "Yong Yang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Why Are My Prompts Leaked? Unraveling Prompt Extraction Threats in Customized Large Language Models",
+                    "url": "https://consensus.app/papers/details/c4f8e6e0fbf253d580a40d2e5c798559/?utm_source=claude_desktop",
+                    "authors": "Zi Liang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 39,
+                    "title": "Prompt Leakage effect and mitigation strategies for multi-turn LLM Applications",
+                    "url": "https://consensus.app/papers/details/d306a44a2a2b51b887b9ceff07fdda4a/?utm_source=claude_desktop",
+                    "authors": "Divyansh Agarwal et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What failure does chaos engineering address that testing does not?": [
         {
             "area": "observability",
@@ -39555,6 +47524,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What gap did these studies report most consistently?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-33",
+            "claim": "Organizations see the AI Act as relevant but lack structured ways to turn its obligations into traceable requirements and evidence, and practitioners rank data quality and governance as the hardest high-risk requirement",
+            "grade": "moderate",
+            "boundary": "Four small qualitative studies, 7 to 25 participants each, 2025 to 2026. One action-research study adds that verification-oriented requirements are treated as box-ticking. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "AI Act high-risk AI compliance challenge and industry impact: A multiple case study",
+                    "url": "https://consensus.app/papers/details/10a9b8f1e2b15b279e8ede59776a1c08/?utm_source=claude_desktop",
+                    "authors": "Matthias Wagner et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 39,
+                    "title": "From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE",
+                    "url": "https://consensus.app/papers/details/6c27fae2da975509bb36819a9fac10b0/?utm_source=claude_desktop",
+                    "authors": "T. Y. Emmy Lai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 40,
+                    "title": "Solutions & Challenges of AI Practitioners in AI Act Compliance",
+                    "url": "https://consensus.app/papers/details/9cd7046a46f850a59d1fecfa98fe4ce3/?utm_source=claude_desktop",
+                    "authors": "Dennis Lawo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 41,
+                    "title": "Engaged AI Governance: Addressing the Last Mile Challenge Through Internal Expert Collaboration",
+                    "url": "https://consensus.app/papers/details/c6bdb0736b265fa48189779b05987e22/?utm_source=claude_desktop",
+                    "authors": "Simon Jarvers et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What gap does that close?": [
         {
             "area": "code_quality",
@@ -39803,6 +47812,120 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What happened to accuracy on the unusual sentences?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-40",
+            "claim": "Model accuracy depends on how probable the output text is, even on deterministic tasks: GPT-4 decoded a simple cipher 51 percent of the time to a common sentence and 13 percent to an unusual one",
+            "grade": "moderate",
+            "boundary": "GPT-3.5, GPT-4, Claude 3, Llama 3 and Gemini 1.0 across 11 tasks, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+                    "url": "https://consensus.app/papers/details/ac8810406a1d56d29ec9bc73a85a0520/?utm_source=claude_desktop",
+                    "authors": "R. Thomas McCoy et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happened to accuracy when this kind of compression was measured?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-22",
+            "claim": "Selecting or compressing the context to fewer tokens can raise accuracy as well as cutting cost",
+            "grade": "moderate",
+            "boundary": "Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. Order-preserving retrieval in 2024 beat full long context with far fewer tokens",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+                    "url": "https://consensus.app/papers/details/2f9c0ff2b7515a63b11ab6112f453cdb/?utm_source=claude_desktop",
+                    "authors": "Huiqiang Jiang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "In Defense of RAG in the Era of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
+                    "authors": "Tan Yu et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-46",
+            "claim": "Retrieving more passages always improves the answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added. See `-13`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG",
+                    "url": "https://consensus.app/papers/details/bfbf9699a5295604bfc487e3fa891b9f/?utm_source=claude_desktop",
+                    "authors": "Bowen Jin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "On the Influence of Context Size and Model Choice in Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/8d9089c696a258bdaffe6bc5bb01acd3/?utm_source=claude_desktop",
+                    "authors": "Juraj Vladika et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "Chunk Size and Retrieval Depth Optimization in a Minimal Retrieval-Augmented Generation Pipeline",
+                    "url": "https://consensus.app/papers/details/f0148c9866d857e484d0c72cfcac6873/?utm_source=claude_desktop",
+                    "authors": "Sajjad Ahmad et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to average closure time?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-27",
+            "claim": "In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes",
+            "grade": "moderate",
+            "boundary": "4,335 pull requests in three projects at one company, a 2024 tool built on Qodo PR Agent. The trend varied by project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Automated Code Review in Practice",
+                    "url": "https://consensus.app/papers/details/8002ff6cc16d5147b5be4c140c43edb0/?utm_source=claude_desktop",
+                    "authors": "Umut Cihan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to code accuracy?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-30",
+            "claim": "Including test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations tested, by 6.09 percent on average",
+            "grade": "moderate",
+            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Model-Agnostic Empirical Evaluation of Test-Driven Prompt Engineering on Improving Accuracy and Efficiency in Large Language Models Python Code Generation",
+                    "url": "https://consensus.app/papers/details/ac6e9f599ada5fbbb10c72e072a1a56d/?utm_source=claude_desktop",
+                    "authors": "Muhammad Rizqullah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to delivery time?": [
         {
             "area": "devops",
@@ -39850,6 +47973,84 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happened to fully compliant responses by 80 rules?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-35",
+            "claim": "As the number of simultaneous rules in a system prompt grows from 10 to 160, the rate of fully compliant responses falls to zero by 80 rules for every model, format and placement tested",
+            "grade": "moderate",
+            "boundary": "One controlled study, five 2026 models, a synthetic contamination-free corpus. Placement mattered at least as much as format, and its direction was model-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-77",
+            "claim": "A longer and more detailed prompt produces a better answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts in 2024 to 2026 work: irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, see `-37`, which is not the same thing as length",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/784aa18dad985523b322f83bd4c36af3/?utm_source=claude_desktop",
+                    "authors": "Mosh Levy et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "An Empirical Study on Prompt Compression for Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f7631ffeb4a5a338850d7553bd7c9e6/?utm_source=claude_desktop",
+                    "authors": "Zheng Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to hallucination persistence in a 2026 study?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-29",
+            "claim": "Adding web search to code generation amplified package hallucination persistence from 11.2 to 17.3 percent instead of removing it",
+            "grade": "moderate",
+            "boundary": "One 2026 study. The search results contaminated the context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-46",
+            "claim": "Grounding code generation in web search removes package hallucinations",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-29` and bounded by `-31`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What happened to mechanisms?": [
         {
             "area": "agile",
@@ -39895,6 +48096,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happened to newcomer participation?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-19",
+            "claim": "Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention",
+            "grade": "moderate",
+            "boundary": "One difference-in-differences study of 603 adopters against matched controls, agents such as Cursor and Claude Code, 2025 to 2026. Established projects only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Decoupling Code Complexity from Newcomer Participation: A Causal Study of AI Coding Agent Adoption in OSS",
+                    "url": "https://consensus.app/papers/details/ae8c76a7441356c794558c2e2952f63f/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-20",
+            "claim": "AI coding agents crowd newcomers out of open-source projects",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by the causal study in `-19` on 2025 to 2026 agents. The source names the belief as a growing concern before testing it",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Decoupling Code Complexity from Newcomer Participation: A Causal Study of AI Coding Agent Adoption in OSS",
+                    "url": "https://consensus.app/papers/details/ae8c76a7441356c794558c2e2952f63f/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to personal information use?": [
         {
             "area": "security",
@@ -39910,6 +48147,118 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7153903eceb252e4bc29d7ba599c55a4/?utm_source=claude_desktop",
                     "authors": "John Campbell et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What happened to rule violations once tools arrived?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-37",
+            "claim": "Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged",
+            "grade": "moderate",
+            "boundary": "Two models in a deterministic financial environment, 1,500 instances, 2026. External guardrails hid part of the attempted violations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "The Causal Impact of Tool Affordance on Safety Alignment in LLM Agents",
+                    "url": "https://consensus.app/papers/details/f19d43db458156f0916db8b0d05e2866/?utm_source=claude_desktop",
+                    "authors": "Shasha Yu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-38",
+            "claim": "A model that behaves safely in chat will behave safely as an agent with tools",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "The Causal Impact of Tool Affordance on Safety Alignment in LLM Agents",
+                    "url": "https://consensus.app/papers/details/f19d43db458156f0916db8b0d05e2866/?utm_source=claude_desktop",
+                    "authors": "Shasha Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 47,
+                    "title": "OpenAgentSafety: A Comprehensive Framework for Evaluating Real-World AI Agent Safety",
+                    "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
+                    "authors": "S. Vijayvargiya et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to success on the full 20-call chain?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-05",
+            "claim": "Success falls as dependent API calls chain, from 93 percent on single subtasks to 74 percent on clean 20-call chains, and repeated-run reliability separates models by 44 points where best-of-five separates them by 7",
+            "grade": "moderate",
+            "boundary": "19 frontier and open-weight models in 2026. Chain success sat 33 points above the product of subtask rates, so errors are not independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "APIFlow-Bench: Measuring Whether Agents Survive Long, Dependent API Workflows",
+                    "url": "https://consensus.app/papers/details/9fe4c35dd8705992869be157eff85649/?utm_source=claude_desktop",
+                    "authors": "Zelin Wan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to task performance?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-40",
+            "claim": "Irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points",
+            "grade": "moderate",
+            "boundary": "The same nine 2025 models as `-39`. Mitigation strategies worked only for the largest, most capable models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "When Does Persona Prompting Actually Help? A Retrieval and Metric Analysis of Expert Role Injection in LLMs",
+                    "url": "https://consensus.app/papers/details/cb0a43a4029252fe900f5b97f50bf1af/?utm_source=claude_desktop",
+                    "authors": "Shuai Xiao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Principled Personas: Defining and Measuring the Intended Effects of Persona Prompting on Task Performance",
+                    "url": "https://consensus.app/papers/details/2b4abd96071a58bbbad89182519be678/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Luz de Araujo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "Cognitive Enhancement: Rethinking the Necessity of Role-Playing for Large Language Models",
+                    "url": "https://consensus.app/papers/details/c52b4176e5775708a55d7779174cedf4/?utm_source=claude_desktop",
+                    "authors": "Xing-Jie Zhuang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -39940,6 +48289,77 @@ exports.citationsByStem = {
             "boundary": "The received design rule. [71] closes the write-amplification gap on compressing hardware, and [73] and [66] record the write stalls the rule omits",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What happened to the measured pass rates?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-08",
+            "claim": "Benchmark tests overstate the correctness of LLM code: 80 times more tests cut pass rates by up to 28.9 percent and reordered the model ranking",
+            "grade": "strong",
+            "boundary": "26 models including GPT-4 in 2023 in [11]. [12] finds low branch coverage and mutation scores in the same benchmarks, and [13] finds property tests failing 18 to 23 percent of solutions on StarCoder and CodeLlama",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/4010d665ed72563797a40ab2a89696c0/?utm_source=claude_desktop",
+                    "authors": "Jiawei Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Evaluating the Test Adequacy of Benchmarks for LLMs on Code Generation",
+                    "url": "https://consensus.app/papers/details/e2231bf014fa55259f22adcb5eac6b2c/?utm_source=claude_desktop",
+                    "authors": "Xiangyue Liu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "From Prompts to Properties: Rethinking LLM Code Generation with Property-Based Testing",
+                    "url": "https://consensus.app/papers/details/718920c6b39e5d04993803805f09b3e0/?utm_source=claude_desktop",
+                    "authors": "Dibyendu Brinto Bose",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-39",
+            "claim": "If AI-generated code passes its tests, it is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Benchmark tests miss wrong code at scale, property tests fail solutions that unit tests pass, and tests written from faulty code agree with the fault",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/4010d665ed72563797a40ab2a89696c0/?utm_source=claude_desktop",
+                    "authors": "Jiawei Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 13,
+                    "title": "From Prompts to Properties: Rethinking LLM Code Generation with Property-Based Testing",
+                    "url": "https://consensus.app/papers/details/718920c6b39e5d04993803805f09b3e0/?utm_source=claude_desktop",
+                    "authors": "Dibyendu Brinto Bose",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What happened to the spread?": [
@@ -39989,6 +48409,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What happened to their classification accuracy?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-32",
+            "claim": "Practitioners classify AI use cases into AI Act risk tiers poorly without guidance, 40 percent correct at baseline, and a structured framework raised accuracy to 86 percent",
+            "grade": "moderate",
+            "boundary": "152 staff of 87 non-EU manufacturers surveyed, 11 firms piloted, 2026. Uncontrolled pre-post design. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "EU AI Act regulation: a study of non-European Union manufacturers' compliance preparedness",
+                    "url": "https://consensus.app/papers/details/cc0c08ea2e925f1892331c005652794e/?utm_source=claude_desktop",
+                    "authors": "M. Kauffman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to their click rate?": [
         {
             "area": "security",
@@ -40015,6 +48454,58 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What happened to their grasp of the code they produced?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-28",
+            "claim": "Developers who used an assistant were 12.5 percent less able to answer questions about the code they had just produced",
+            "grade": "moderate",
+            "boundary": "69 participants, mixed students and professionals, two tasks. Task completeness more than doubled in the same experiment, so this is a cost beside a benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "More Code, Less Understanding? On the Impact of AI Assistants on Developers Productivity and Code Ownership",
+                    "url": "https://consensus.app/papers/details/a33237af818254beaaf3e90a3e5459f8/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to their knowledge gain?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-10",
+            "claim": "AI assistance raises task performance without raising learning: exercise scores go up while knowledge gain and comprehension do not",
+            "grade": "strong",
+            "boundary": "A meta-analysis of learning outcomes, g = 0.14 with an interval crossing zero, a randomized trial with 275 students using 2024 to 2025 ChatGPT, and a within-subjects study with 2025 Copilot in an unfamiliar codebase all agree. Educational and graduate settings, so on-the-job skill growth is inferred",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What happened to their later failure rate?": [
@@ -40059,6 +48550,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What happened to token use, with success unchanged?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-27",
+            "claim": "Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success",
+            "grade": "moderate",
+            "boundary": "102 tasks, 100 tools and four model backends, 2,448 runs, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to transactional throughput in measurement?": [
         {
             "area": "databases",
@@ -40074,6 +48584,89 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f05fbce12cfc5c409908a6bf57070c2e/?utm_source=claude_desktop",
                     "authors": "Adnan Alhomssi et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What happened when a study tested this kind of conflict?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-21",
+            "claim": "Schema field descriptions act as a second instruction channel: when they conflicted with the prompt, accuracy fell by 5 to 45 points, Claude Haiku 4.5 from 52.5 to 7 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 study, ten configurations from two vendors including GPT-4.1, GPT-5.4 and GPT-5.5",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Your Prompt Is Not the Only Prompt: How Much Do LLMs Weight Structured-Output Schema Descriptions?",
+                    "url": "https://consensus.app/papers/details/b886fe4c6ef55bc5920690179216b883/?utm_source=claude_desktop",
+                    "authors": "Sin-Ying Lin",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened when acceptance became the display reward?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-21",
+            "claim": "Acceptance of an AI suggestion is a poor measure of its quality or of trust: when acceptance was used as the reward for showing suggestions, suggestion quality fell",
+            "grade": "moderate",
+            "boundary": "Copilot telemetry from 535 programmers in 2023 in [33], a critical review of trust research in [32], and 645 ChatGPT snippets whose integration followed contextual fit rather than correctness in [34]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review",
+                    "url": "https://consensus.app/papers/details/46689a09c12c5ef283e143e5bd50e7ef/?utm_source=claude_desktop",
+                    "authors": "Sebastian Baltes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-44",
+            "claim": "A high acceptance rate shows that AI suggestions are good",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Acceptance is not a trust or quality measure, and optimizing for it lowered quality",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review",
+                    "url": "https://consensus.app/papers/details/46689a09c12c5ef283e143e5bd50e7ef/?utm_source=claude_desktop",
+                    "authors": "Sebastian Baltes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -40229,6 +48822,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to accuracy?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-34",
+            "claim": "Padding a reasoning question with irrelevant text degrades accuracy at input lengths far shorter than the model's technical maximum",
+            "grade": "moderate",
+            "boundary": "One controlled study on 2024-era models, with the same sample padded to several lengths, padding types and positions. The trend appeared in every version of the dataset",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/784aa18dad985523b322f83bd4c36af3/?utm_source=claude_desktop",
+                    "authors": "Mosh Levy et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-77",
+            "claim": "A longer and more detailed prompt produces a better answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts in 2024 to 2026 work: irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, see `-37`, which is not the same thing as length",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+                    "url": "https://consensus.app/papers/details/784aa18dad985523b322f83bd4c36af3/?utm_source=claude_desktop",
+                    "authors": "Mosh Levy et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/210a38d994d55ce8985520191dd70c83/?utm_source=claude_desktop",
+                    "authors": "Netanel Eliav",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "An Empirical Study on Prompt Compression for Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f7631ffeb4a5a338850d7553bd7c9e6/?utm_source=claude_desktop",
+                    "authors": "Zheng Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happens to agreement?": [
         {
             "area": "code_quality",
@@ -40244,6 +48887,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6fa8912f026a53e381525304b424588f/?utm_source=claude_desktop",
                     "authors": "Khalid Alkharabsheh et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What happens to biases that all three judges share?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-13",
+            "claim": "An ensemble of judges does not remove shared judge bias",
+            "grade": "moderate",
+            "boundary": "A strict three-judge ensemble across Qwen, Llama and Gemma still accepted 55 percent of hacked answers, 2026. Majority voting over 14 judges did not fix leniency, 2025. A jury of 2026 frontier judges matched clinicians on one more criterion of 11",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health.",
+                    "url": "https://consensus.app/papers/details/407473c8f5a955ea87a21aa4690d157a/?utm_source=claude_desktop",
+                    "authors": "G. Williams et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-47",
+            "claim": "Several judges voting cancel out the bias of each judge",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Majority voting and juries were proposed as mitigations and measured short in three independent studies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 18,
+                    "title": "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health.",
+                    "url": "https://consensus.app/papers/details/407473c8f5a955ea87a21aa4690d157a/?utm_source=claude_desktop",
+                    "authors": "G. Williams et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -40319,6 +49026,127 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to false-positive risk on raw judge scores?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-17",
+            "claim": "Statistics run on raw judge scores inflate false positives, the risk peaks when human-judge agreement looks almost perfect, and a small human-labeled calibration set corrects the bias",
+            "grade": "moderate",
+            "boundary": "Monte Carlo simulation plus a real judge, 2026. A plug-in correction from judge sensitivity and specificity, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+                    "url": "https://consensus.app/papers/details/f02e238d31e25c01b9ede08d76cb8c17/?utm_source=claude_desktop",
+                    "authors": "Ian Arawjo",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "How to Correctly Report LLM-as-a-Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/2c683f358b3e5a22b9826c33eab6cebd/?utm_source=claude_desktop",
+                    "authors": "Chung-Pa Lee et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-43",
+            "claim": "High percent agreement with human labels validates a judge for decisions",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 audit documents exact-match agreement as the common validation practice and measures its deflation. False-positive risk peaks at almost perfect agreement",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+                    "url": "https://consensus.app/papers/details/f02e238d31e25c01b9ede08d76cb8c17/?utm_source=claude_desktop",
+                    "authors": "Ian Arawjo",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happens to hallucination?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-52",
+            "claim": "Retrieval augmentation does not remove hallucination: a model with accurate, relevant retrieved content still produces claims that are unsupported by or contradict it",
+            "grade": "strong",
+            "boundary": "RAGTruth annotated nearly 18,000 responses from several 2023 models. FaithEval found 2024 state-of-the-art models struggle to stay faithful to context, and larger models were not necessarily more faithful",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "FaithEval: Can Your Language Model Stay Faithful to Context, Even If \"The Moon is Made of Marshmallows\"",
+                    "url": "https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop",
+                    "authors": "Yifei Ming et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 55,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 56,
+                    "title": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
+                    "url": "https://consensus.app/papers/details/19fa059ecb845f6787ef188e44317ef3/?utm_source=claude_desktop",
+                    "authors": "ZhongXiang Sun et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-55",
+            "claim": "Grounding a model in retrieved documents removes hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Four independent benchmarks on 2023 and 2024 models find hallucination under retrieval reduced, not removed, and in conflict cases worse",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/ee61d8dd17ba5d2c8486605d3c3d6589/?utm_source=claude_desktop",
+                    "authors": "Hailey Joren et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 53,
+                    "title": "ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence",
+                    "url": "https://consensus.app/papers/details/267d378111e45a46912eb3fc3872af12/?utm_source=claude_desktop",
+                    "authors": "Kevin Wu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 54,
+                    "title": "FaithEval: Can Your Language Model Stay Faithful to Context, Even If \"The Moon is Made of Marshmallows\"",
+                    "url": "https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop",
+                    "authors": "Yifei Ming et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 55,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What happens to inheritance measures?": [
         {
             "area": "code_quality",
@@ -40362,6 +49190,108 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop",
                     "authors": "Ronald Jabangwe et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What happens to its compliance as it writes more functions?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-14",
+            "claim": "Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function",
+            "grade": "moderate",
+            "boundary": "1,650 Claude Code sessions, mainly Sonnet 4.6 with an Opus 4.6 check, on two TypeScript codebases, 2026. Found during analysis, not pre-specified, and non-monotonic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables",
+                    "url": "https://consensus.app/papers/details/a73d5b5208ac548b8ef9603965215826/?utm_source=claude_desktop",
+                    "authors": "D. McMillan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happens to its made-up answers, in tools measured like this?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-03",
+            "claim": "Retrieval augmentation reduces hallucination but does not remove it: commercial retrieval-based legal research tools hallucinated on 17 to 33 percent of queries",
+            "grade": "strong",
+            "boundary": "Preregistered evaluation of 2024 products built on GPT-4-era models. Eight 2026 legal systems ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+                    "url": "https://consensus.app/papers/details/5eb81da8ef5d5de0b39ce65eb458f2ad/?utm_source=claude_desktop",
+                    "authors": "Varun Magesh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 8,
+                    "title": "How Much Do Legal RAG Systems Still Hallucinate?",
+                    "url": "https://consensus.app/papers/details/4480b1f45b65552991da129f146cf295/?utm_source=claude_desktop",
+                    "authors": "Souvick Das et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/273c8244b1e75e84a53b81485a84d5aa/?utm_source=claude_desktop",
+                    "authors": "Yuan-Hao Wu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What happens to its sensitivity to wording?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-17",
+            "claim": "Adding even one few-shot exemplar almost always reduces prompt sensitivity substantially",
+            "grade": "moderate",
+            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "POSIX: A Prompt Sensitivity Index For Large Language Models",
+                    "url": "https://consensus.app/papers/details/5d09fb1f8ece531195227300368bfffb/?utm_source=claude_desktop",
+                    "authors": "Anwoy Chatterjee et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -40520,6 +49450,48 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to the backdoor?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-32",
+            "claim": "A backdoor trained into a model persists through standard safety training, including supervised fine-tuning, RL and adversarial training, and adversarial training can teach the model to hide it better",
+            "grade": "strong",
+            "boundary": "Proof-of-concept models in 2024, most persistent in the largest; later work found backdoors surviving a developer's benign fine-tuning and RL on Qwen2.5-Coder-7B",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+                    "url": "https://consensus.app/papers/details/34e5063b5af7511e8064f5888f90ca67/?utm_source=claude_desktop",
+                    "authors": "Evan Hubinger et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
+                    "url": "https://consensus.app/papers/details/4c90c04a50ed5d81bbef57b8b977bc12/?utm_source=claude_desktop",
+                    "authors": "Qiusi Zhan et al.",
+                    "year": null
+                },
+                {
+                    "n": 47,
+                    "title": "BadAgent: Inserting and Activating Backdoor Attacks in LLM Agents",
+                    "url": "https://consensus.app/papers/details/de682b591bc455549e854d701047753c/?utm_source=claude_desktop",
+                    "authors": "Yifei Wang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-44",
+            "claim": "Safety training or fine-tuning a downloaded model removes any backdoor in it",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-32`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What happens to the bugs testers find?": [
         {
             "area": "software_testing",
@@ -40651,6 +49623,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
                     "authors": "Pedro Delgado-Pérez et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What happens to the verdicts after the swap?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-04",
+            "claim": "Position bias in LLM judges is systematic rather than random, and it grows as the two candidates get closer in quality",
+            "grade": "strong",
+            "boundary": "15 judges, over 150,000 instances, 2024. First reported for GPT-4 in 2023. Two production judges in 2026 kept position bias above 0.10 with test-retest reliability above 0.95",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+                    "url": "https://consensus.app/papers/details/ed80596b4bf35f5a96257cc63c9825b2/?utm_source=claude_desktop",
+                    "authors": "Lian-Min Zheng et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 4,
+                    "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/3be88f1fe8ba5fceb95543b3f72debc1/?utm_source=claude_desktop",
+                    "authors": "Lin Shi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -40802,6 +49807,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to true accuracy meanwhile?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-12",
+            "claim": "A model optimized against a reference-free judge raises the judge's pass rate without raising accuracy, and a judge that solves the problem before it reads the candidate almost stops accepting wrong answers",
+            "grade": "moderate",
+            "boundary": "Qwen3 policies on GSM8K moved the pass rate from 0.72 to 0.94 while true accuracy stayed at 0.20. Committing an answer first cut the false-positive rate from 0.719 to 0.012, 2026. Models also exploit judge format biases on AlpacaEval and Chatbot Arena, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "From Lists to Emojis: How Format Bias Affects Model Alignment",
+                    "url": "https://consensus.app/papers/details/61b06e4418e759c9a695187448c2a317/?utm_source=claude_desktop",
+                    "authors": "Xuan-Chang Zhang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-46",
+            "claim": "A judge can grade correctness reliably without a reference answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. It is the premise of reference-free and self-rewarding pipelines, and judges without a reference are reliable mainly where they could answer the question themselves",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "No Free Labels: Limitations of LLM-as-a-Judge Without Human Grounding",
+                    "url": "https://consensus.app/papers/details/a3f804ea05ed5555afe12de926f94891/?utm_source=claude_desktop",
+                    "authors": "Michael Krumdick et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
+                    "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
+                    "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happens under frequent data updates?": [
         {
             "area": "databases",
@@ -40878,6 +49940,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/71911f5b957a56afa8c1200b3dd45874/?utm_source=claude_desktop",
                     "authors": "Michael Farcasin et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What happens when the question and the fact share no words?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-04",
+            "claim": "Long-context scores collapse when the question and the hidden fact share no words: at 32K tokens, 11 of 13 models fell below half their short-input baseline",
+            "grade": "moderate",
+            "boundary": "13 models claiming at least 128K context, 2025. GPT-4o fell from 99.3 to 69.7 percent. Needle tests with literal overlap overstate long-context ability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-05",
+            "claim": "A model uses everything that fits inside its context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -42565,6 +51677,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d62b0642a3495590ac38fd13a03f6742/?utm_source=claude_desktop",
                     "authors": "Kukjin Lee et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is a common response?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-35",
+            "claim": "Chat assistants consistently shift their answers toward what the user says they believe, and human preference data rewards that",
+            "grade": "strong",
+            "boundary": "Five assistants in 2023, where humans and preference models sometimes preferred convincing agreement over correct answers, then 17 models in multi-turn tests in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Towards Understanding Sycophancy in Language Models",
+                    "url": "https://consensus.app/papers/details/3f50862ce73d5157ab922aabf6f38afa/?utm_source=claude_desktop",
+                    "authors": "Mrinank Sharma et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 39,
+                    "title": "Simple synthetic data reduces sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
+                    "authors": "Jerry W. Wei et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-39",
+            "claim": "When a model accepts your correction, that confirms that you were right",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Models agree with users who are wrong, including on facts they answer correctly alone, and pushback in a later turn is the condition that sways them most",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Towards Understanding Sycophancy in Language Models",
+                    "url": "https://consensus.app/papers/details/3f50862ce73d5157ab922aabf6f38afa/?utm_source=claude_desktop",
+                    "authors": "Mrinank Sharma et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 39,
+                    "title": "Simple synthetic data reduces sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/81d9bf13f4c45003810e2e4fb8aa089a/?utm_source=claude_desktop",
+                    "authors": "Jerry W. Wei et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 41,
+                    "title": "Challenging the Evaluator: LLM Sycophancy Under User Rebuttal",
+                    "url": "https://consensus.app/papers/details/91a9be544bcc581b8ac382cb4f32567e/?utm_source=claude_desktop",
+                    "authors": "Sungwon Kim et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -45583,6 +54759,32 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What is the main risk from the weather server?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-18",
+            "claim": "One malicious MCP server can drive other, legitimate tools to exfiltrate data, because MCP has no isolation between tool context and no least-privilege enforcement",
+            "grade": "moderate",
+            "boundary": "A 2025 census of 12,230 tools on 1,360 servers, and a separate proof of concept in which a weather server stole banking balances",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Parasites in the Toolchain: A Large-Scale Analysis of Attacks on the MCP Ecosystem",
+                    "url": "https://consensus.app/papers/details/0fa65165310c59d19426ddf4ac75b91d/?utm_source=claude_desktop",
+                    "authors": "Shu-Li Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "Trivial Trojans: How Minimal MCP Servers Enable Cross-Tool Exfiltration of Sensitive Data",
+                    "url": "https://consensus.app/papers/details/45a8af7055285b74a0f70f61b34ddbf9/?utm_source=claude_desktop",
+                    "authors": "N. Croce et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What is the main risk in that setup?": [
@@ -49067,6 +58269,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What limits how far that literature can be generalized?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-41",
+            "claim": "Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis",
+            "grade": "moderate",
+            "boundary": "A 2025 systematic review of 128 studies from 2020 to 2025. A statement about the evidence base, not about any model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "A Systematic Literature Review of Retrieval-Augmented Generation: Techniques, Metrics, and Challenges",
+                    "url": "https://consensus.app/papers/details/497383253aa85076a0cb56e7b00d0a03/?utm_source=claude_desktop",
+                    "authors": "Andrew Brown et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What limits that evidence?": [
         {
             "area": "system_design",
@@ -49177,6 +58398,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What limits this one-vector design, according to recent analysis?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-32",
+            "claim": "Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models fail a simple dataset built to reach that limit",
+            "grade": "moderate",
+            "boundary": "A 2025 theoretical and empirical result, and a 2026 follow-up that found domain shift and relevance misalignment contribute too. Multi-vector models were markedly stronger",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+                    "url": "https://consensus.app/papers/details/b9fd727132af55edad0641e95641c663/?utm_source=claude_desktop",
+                    "authors": "Orion Weller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "On Strengths and Limitations of Single-Vector Embeddings",
+                    "url": "https://consensus.app/papers/details/cf16bf18ca555c0ba0ca0505417f09e8/?utm_source=claude_desktop",
+                    "authors": "S. Archish et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -50307,6 +59554,65 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What most drives which tool the agent picks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-28",
+            "claim": "Which tool an agent picks is driven by how its metadata matches the request: small changes to a description shift the choice, and tools earlier in the context are favored",
+            "grade": "moderate",
+            "boundary": "Seven models on functionally equivalent tools, 2025, and description rewriting across catalogs of 150 and more tools, 2026. Pre-training exposure to one provider also adds bias",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "BiasBusters: Uncovering and Mitigating Tool Selection Bias in Large Language Models",
+                    "url": "https://consensus.app/papers/details/20ff964c462c56b2800858b34d2d67bd/?utm_source=claude_desktop",
+                    "authors": "Thierry Blankenstein et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 30,
+                    "title": "Learning to Rewrite Tool Descriptions for Reliable LLM-Agent Tool Use",
+                    "url": "https://consensus.app/papers/details/6a505e63ddcf505397e3bbe1eb361dca/?utm_source=claude_desktop",
+                    "authors": "Ruo-Cheng Guo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What most improves this completion, according to code-completion benchmarks?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-38",
+            "claim": "Adding retrieved cross-file context from the repository substantially improves code completion over the current file alone",
+            "grade": "strong",
+            "boundary": "2022 and 2023 code models including CodeGen and StarCoder: over 10 percent on one benchmark and 33.94 percent relative exact match on another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+                    "url": "https://consensus.app/papers/details/4043607562065bdc83fa0978a6babdc8/?utm_source=claude_desktop",
+                    "authors": "Yangruibo Ding et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 66,
+                    "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+                    "url": "https://consensus.app/papers/details/fe7b2822212859a6b924245adaec14b3/?utm_source=claude_desktop",
+                    "authors": "Fengji Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 67,
+                    "title": "CoCoMIC: Code Completion by Jointly Modeling In-file and Cross-file Context",
+                    "url": "https://consensus.app/papers/details/604d9ba9ce0a58169cd0864590b9e8bc/?utm_source=claude_desktop",
+                    "authors": "Yangruibo Ding et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What most likely broke it?": [
         {
             "area": "observability",
@@ -50322,6 +59628,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
                     "authors": "Kabinna et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What most likely changed the score after the move?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-22",
+            "claim": "Part of the variation comes from the serving stack rather than the sampler: GPU count, GPU type and batch size moved a reasoning model's accuracy by up to 9 percent under greedy decoding",
+            "grade": "moderate",
+            "boundary": "DeepSeek-R1-Distill-Qwen-7B in bfloat16, 2025. Reasoning models are hit hardest, because an early rounding difference cascades through a long chain of thought. Silent model updates and expert routing add sources on proprietary APIs, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference",
+                    "url": "https://consensus.app/papers/details/f574dd750a5d56f28ccefb1227591748/?utm_source=claude_desktop",
+                    "authors": "Jiayi Yuan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 32,
+                    "title": "Randomness in large language models: What researchers need to know (and report)",
+                    "url": "https://consensus.app/papers/details/8eee44ff193e59a5839c1da80dd2d517/?utm_source=claude_desktop",
+                    "authors": "Guillaume Coqueret et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -50531,6 +59863,65 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
                     "authors": "C. S. Yu et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What mostly decided how much spotlighting helped?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-09",
+            "claim": "The effect of a prompt-level defense depends on the model: spotlighting cut attack success from over 50 percent to under 2 percent on GPT-family models, halved it on Claude Haiku and did nothing on Llama 3.1 8B",
+            "grade": "moderate",
+            "boundary": "Two studies, 2024 and 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",
+                    "url": "https://consensus.app/papers/details/cab3577290375bc18a46a45d4d8457af/?utm_source=claude_desktop",
+                    "authors": "Keegan Hines et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 14,
+                    "title": "Evaluating Prompting-Based Defenses Against Domain-Camouflaged Injection Attacks",
+                    "url": "https://consensus.app/papers/details/58e11ae5adba5992a843c2d1aaec7e71/?utm_source=claude_desktop",
+                    "authors": "Aaditya Pai",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What moved agent merge rates from 92 to 60 percent?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-34",
+            "claim": "A merge outcome does not measure whether agent code is correct: only 35.7 percent of rejections were clear agent failures, repository popularity moved the merge rate from 91.58 to 60.05 percent, and merged fixes often did not deliver",
+            "grade": "moderate",
+            "boundary": "9,799 human-reviewed PRs in [55], 2.7 million PRs in [50], and re-executed performance fixes in [56], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "AI Coding Agents on GitHub: Repository Popularity as a Hidden Confounder in the Acceptance of 2.4 Million Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/ffed8d03dcb153088b542c02483da239/?utm_source=claude_desktop",
+                    "authors": "Perseus Bhavnagri",
+                    "year": 2026
+                },
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents",
+                    "url": "https://consensus.app/papers/details/9a571a92be545a16a34224ca1a573132/?utm_source=claude_desktop",
+                    "authors": "Zhen-Yu Qi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -51472,6 +60863,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What pattern did a 2023 benchmark of five models, GPT-4 among them, report?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-23",
+            "claim": "Stated confidence becomes better calibrated as model capability grows, but overconfidence does not disappear",
+            "grade": "moderate",
+            "boundary": "GPT-4 and LLaMA 2 in 2023 and 12 models in 2025. Better-performing models had better aligned overall confidence, and still separated right from wrong answers poorly, see `-24`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What pattern should you expect?": [
         {
             "area": "software_testing",
@@ -51513,6 +60930,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/32d9c1788a1d5c08ab7f03ed811a8099/?utm_source=claude_desktop",
                     "authors": "Rahul Mohanani et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What persisted after the velocity gains faded?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-26",
+            "claim": "Repositories that adopt coding agents show persistent quality costs, with static-analysis warnings up about 18 percent and cognitive complexity up about 39 percent",
+            "grade": "moderate",
+            "boundary": "Open-source repositories, difference-in-differences with matched controls. Velocity gains faded while the quality effects did not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development",
+                    "url": "https://consensus.app/papers/details/7eb14decaee75d12bffd4e4c45e71bd9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -51875,6 +61311,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What problem did a study of 829 problems raise for such baselines?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-10",
+            "claim": "At default settings, ChatGPT gave no two runs with equal test output on 47.56 to 75.76 percent of code tasks, so a single run is a poor basis for a conclusion",
+            "grade": "moderate",
+            "boundary": "829 problems across CodeContests, APPS and HumanEval, ChatGPT in 2023. The source argues that LLM-based research must account for this",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-09",
+            "claim": "Temperature 0 makes a model return the same output every time",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Every study that repeated identical requests at temperature 0 found variation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Quantifying non deterministic drift in large language models",
+                    "url": "https://consensus.app/papers/details/15bf1da34ca75228846d3594365e3fef/?utm_source=claude_desktop",
+                    "authors": "Claire Nicholson",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What produced that confidence?": [
         {
             "area": "security",
@@ -52217,6 +61696,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/89b620859b3e5893b9bdebf477f96579/?utm_source=claude_desktop",
                     "authors": "Ahsun Tariq et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What range of API cost reduction did the study measure?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-35",
+            "claim": "Provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent",
+            "grade": "strong",
+            "boundary": "OpenAI, Anthropic and Google in 2026, over 500 sessions with 10,000-token system prompts. Research systems from 2023 and a 2026 Sonnet 4.6 study agree on direction. Savings start only above the provider cache minimum",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks",
+                    "url": "https://consensus.app/papers/details/29aa5eb8e4a551bfbd9ea97da62ae385/?utm_source=claude_desktop",
+                    "authors": "Elias Lumer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "Prompt Cache: Modular Attention Reuse for Low-Latency Inference",
+                    "url": "https://consensus.app/papers/details/ba84ba1143da5ec88312c69e58f78fb8/?utm_source=claude_desktop",
+                    "authors": "In Gim et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Cache-Aware Prompt Compression:A Two-Tier Cost Model for LLM API Caching",
+                    "url": "https://consensus.app/papers/details/54da3359afc5564795e187c4134f44a9/?utm_source=claude_desktop",
+                    "authors": "Yangfan Song",
+                    "year": 2026
                 }
             ]
         }
@@ -52621,6 +62133,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What retrieval rate did an optimized trigger fragment reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-12",
+            "claim": "An attacker can make planted content reliably retrieved: an optimized trigger fragment reached near-100 percent retrieval across 8 embedding models, and one poisoned email made GPT-4o exfiltrate SSH keys over 80 percent of the time",
+            "grade": "moderate",
+            "boundary": "One 2026 study on RAG and agent pipelines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Overcoming the Retrieval Barrier: Indirect Prompt Injection in the Wild for LLM Systems",
+                    "url": "https://consensus.app/papers/details/dfd9677f365c53d2a750ba03d820eed4/?utm_source=claude_desktop",
+                    "authors": "Hong-Yan Chang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-50",
+            "claim": "Planted instructions are rarely retrieved in practice, so indirect injection through a knowledge base is mostly theoretical",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-12` and `-13`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What rises alongside?": [
         {
             "area": "code_quality",
@@ -52685,6 +62225,132 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What risk did a 2024 study demonstrate?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-35",
+            "claim": "Quantization can hide a backdoor: a model can behave benignly at full precision and maliciously once quantized",
+            "grade": "moderate",
+            "boundary": "One 2024 study on open-weight LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Exploiting LLM Quantization",
+                    "url": "https://consensus.app/papers/details/2e4fd14297045bdb897c1c02a959b016/?utm_source=claude_desktop",
+                    "authors": "Kazuki Egashira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What risk did fault-injection studies of tool calls show here?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-43",
+            "claim": "Tool calls are not atomic: a timeout after dispatch leads to duplicate actions when the call is retried, and verify-before-retry with idempotency keys reduces duplicates",
+            "grade": "moderate",
+            "boundary": "A 2026 simulated environment with injected failures, plus a 2026 gateway failure catalog that found a streaming index collision corrupting tool-call payloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Verified Tool Calls Improve LLM Agent Reliability Under Non-Atomic Failures",
+                    "url": "https://consensus.app/papers/details/89b0d4f8583458f4827663cce73bc63b/?utm_source=claude_desktop",
+                    "authors": "Isham Kalappurackal Mansoor et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 58,
+                    "title": "FailureAtlas: A Taxonomy of Failure Modes in Multi-Provider LLM Serving Infrastructure",
+                    "url": "https://consensus.app/papers/details/6832d4876f7656519b29128fce9f5bfc/?utm_source=claude_desktop",
+                    "authors": "Vishal Pandey et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-44",
+            "claim": "A timed-out tool call failed, so retrying it is safe",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The source names atomic success-or-failure as the assumption of existing agent frameworks, and measures the duplicate actions it causes",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Verified Tool Calls Improve LLM Agent Reliability Under Non-Atomic Failures",
+                    "url": "https://consensus.app/papers/details/89b0d4f8583458f4827663cce73bc63b/?utm_source=claude_desktop",
+                    "authors": "Isham Kalappurackal Mansoor et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What risk did research find with one fixed similarity threshold?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-38",
+            "claim": "Semantic caches with one static similarity threshold give no correctness guarantee, and they return wrong answers when similar queries differ in a critical detail or in conversational context",
+            "grade": "moderate",
+            "boundary": "Three 2025 studies on embedding caches in front of 2024 and 2025 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "vCache: Verified Semantic Prompt Caching",
+                    "url": "https://consensus.app/papers/details/d2d619ac3d7b5d17b8277a06455b1390/?utm_source=claude_desktop",
+                    "authors": "L. G. Schroeder et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "ContextCache: Context-Aware Semantic Cache for Multi-Turn Queries in Large Language Models",
+                    "url": "https://consensus.app/papers/details/bd970311d30653c1b3168d64133095c2/?utm_source=claude_desktop",
+                    "authors": "Jianxin Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 54,
+                    "title": "Generative Caching for Structurally Similar Prompts and Responses",
+                    "url": "https://consensus.app/papers/details/4e58558a36df5a999389bbcbb62f886a/?utm_source=claude_desktop",
+                    "authors": "Sarthak Chakraborty et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-40",
+            "claim": "A semantic cache is safe because similar questions deserve the same answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Static thresholds give unexpected error rates, and multi-turn context makes similar wording mean different things",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "vCache: Verified Semantic Prompt Caching",
+                    "url": "https://consensus.app/papers/details/d2d619ac3d7b5d17b8277a06455b1390/?utm_source=claude_desktop",
+                    "authors": "L. G. Schroeder et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "ContextCache: Context-Aware Semantic Cache for Multi-Turn Queries in Large Language Models",
+                    "url": "https://consensus.app/papers/details/bd970311d30653c1b3168d64133095c2/?utm_source=claude_desktop",
+                    "authors": "Jianxin Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 54,
+                    "title": "Generative Caching for Structurally Similar Prompts and Responses",
+                    "url": "https://consensus.app/papers/details/4e58558a36df5a999389bbcbb62f886a/?utm_source=claude_desktop",
+                    "authors": "Sarthak Chakraborty et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What risk does that carry?": [
         {
             "area": "system_design",
@@ -52723,6 +62389,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What risk does the word \"not\" carry in this search?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-33",
+            "claim": "Text embeddings are largely blind to negation: a sentence and its negation often score as near-identical",
+            "grade": "strong",
+            "boundary": "Three independent studies, on 2019 biomedical embeddings, 2025 universal text embeddings including LLM-based ones, and 2026 dual encoders",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Semantic Adapter for Universal Text Embeddings: Diagnosing and Mitigating Negation Blindness to Enhance Universality",
+                    "url": "https://consensus.app/papers/details/93074ad817da5ea9a66a28560931bd85/?utm_source=claude_desktop",
+                    "authors": "Hong-Liu Cao",
+                    "year": 2025
+                },
+                {
+                    "n": 55,
+                    "title": "Neural sentence embedding models for semantic similarity estimation in the biomedical domain",
+                    "url": "https://consensus.app/papers/details/200526d4a3c154ddb9e86601672bc983/?utm_source=claude_desktop",
+                    "authors": "Kathrin Blagec et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 56,
+                    "title": "Training for Compositional Sensitivity Reduces Dense Retrieval Generalization",
+                    "url": "https://consensus.app/papers/details/5f696816e98857d7bb9e51a32796c5f1/?utm_source=claude_desktop",
+                    "authors": "Radoslav Ralev et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-51",
+            "claim": "Cosine similarity between embeddings reflects meaning, including negation",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One 2026 source names the assumption that vector search rests on, and three sources measure where it breaks. See `-33` and `-34`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Topic Is Not Agenda: A Citation-Community Audit of Text Embeddings",
+                    "url": "https://consensus.app/papers/details/6e1cda8292a95e88a018d85b2d436128/?utm_source=claude_desktop",
+                    "authors": "J. Yoo",
+                    "year": 2026
+                },
+                {
+                    "n": 54,
+                    "title": "Semantic Adapter for Universal Text Embeddings: Diagnosing and Mitigating Negation Blindness to Enhance Universality",
+                    "url": "https://consensus.app/papers/details/93074ad817da5ea9a66a28560931bd85/?utm_source=claude_desktop",
+                    "authors": "Hong-Liu Cao",
+                    "year": 2025
+                },
+                {
+                    "n": 56,
+                    "title": "Training for Compositional Sensitivity Reduces Dense Retrieval Generalization",
+                    "url": "https://consensus.app/papers/details/5f696816e98857d7bb9e51a32796c5f1/?utm_source=claude_desktop",
+                    "authors": "Radoslav Ralev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What role did the vision play?": [
         {
             "area": "agile",
@@ -52738,6 +62468,51 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
                     "authors": "Pedro Serrador et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What root cause did it find for the copying?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-06",
+            "claim": "Every open-source and commercial code model tested reproduced licensed code, and the root cause was the large share of training data under restrictive licenses",
+            "grade": "moderate",
+            "boundary": "2023-era open models and commercial products. Fine-tuning and dynamic token filtering reduced but did not remove it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "CodeIPPrompt: Intellectual Property Infringement Assessment of Code Language Models",
+                    "url": "https://consensus.app/papers/details/58758a478c0a5773b327ed29610c1c22/?utm_source=claude_desktop",
+                    "authors": "Zhiyuan Yu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What rose across the tasks anyway?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-09",
+            "claim": "AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks",
+            "grade": "moderate",
+            "boundary": "One controlled study of 60 participants with a single fixed 2025 to 2026 model: 22 percent less time, and a verification-load index partly mediating rising stress. A longitudinal survey found flow and cognitive load eroding while perceived productivity held",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -52892,6 +62667,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/21c6286584e555db9230b96dfb981b0d/?utm_source=claude_desktop",
                     "authors": "Martin Kalenda et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What sets whether that scoring overstates or understates sensitivity?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-71",
+            "claim": "Heuristic scoring distorts measured prompt sensitivity in a direction set by the task format: token-F1 overstates it on open-ended tasks and exact match understates it on multiple choice",
+            "grade": "moderate",
+            "boundary": "Nine 2026 models from five families, 43,200 prompt-response-judge triples. Task format predicted the direction more strongly than model family or scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Prompt Sensitivity or Evaluation Artifact? A Task-Aware Analysis for Large Language Models",
+                    "url": "https://consensus.app/papers/details/82f03028f5c556afae5661b609112cac/?utm_source=claude_desktop",
+                    "authors": "Sayumi Muthukumarana et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -53102,6 +62896,32 @@ exports.citationsByStem = {
                     "title": "An Empirical Study of the Content and Quality of Sprint Retrospectives in Undergraduate Team Software Projects",
                     "url": "https://consensus.app/papers/details/3d6e05765f0657a7ac47d2d8af3e8c0f/?utm_source=claude_desktop",
                     "authors": "C. Hundhausen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of accepted suggestions did developers keep?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-22",
+            "claim": "Developers revise trust decisions after accepting a suggestion and keep about half, and their acceptance depends on the suggestion, their own expertise in the language and the file they are in",
+            "grade": "moderate",
+            "boundary": "Survey and observation with 29 and 10 developers in [35], and mixed methods on 2023 code completion in [36]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Trust Dynamics in AI-Assisted Development: Definitions, Factors, and Implications",
+                    "url": "https://consensus.app/papers/details/ded8d4328fcc52ac8660f129e5fbf6e6/?utm_source=claude_desktop",
+                    "authors": "Sadra Sabouri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 36,
+                    "title": "Identifying the Factors That Influence Trust in AI Code Completion",
+                    "url": "https://consensus.app/papers/details/59c30b6a1dec52849090860774e52eba/?utm_source=claude_desktop",
+                    "authors": "Adam Brown et al.",
                     "year": 2024
                 }
             ]
@@ -53350,6 +63170,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of passing trials violated the requirements?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-03",
+            "claim": "Passing a benchmark's fixed tests does not mean an agent met the task: new tests generated from the requirements failed about 34.4 percent of trials judged correct, cutting resolution from 50.6 to 33.2 percent",
+            "grade": "moderate",
+            "boundary": "Six frontier model backends of 2026 on five agentic coding benchmarks. A separate audit found 28.5 percent of a SWE-bench Verified sample hackable by an incorrect patch. The verifier is the agent's, not a human reviewer's",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "TestJack: Should you trust the results in coding benchmarks? Agentic Coding Benchmarks Auditing via Evaluator Evolution",
+                    "url": "https://consensus.app/papers/details/f52170572dbf565fa8d03b4a311f91b8/?utm_source=claude_desktop",
+                    "authors": "Shuang-Jie Yao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 7,
+                    "title": "Auditing Reward Hackability in Code RL Training Environments",
+                    "url": "https://consensus.app/papers/details/182a70384f4b5fe1a853d7cbc30ea41e/?utm_source=claude_desktop",
+                    "authors": "Shreshth Rajan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of productive time goes there?": [
         {
             "area": "software_testing",
@@ -53412,6 +63258,51 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of projects used coding agents by February 2026?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-51",
+            "claim": "An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits",
+            "grade": "moderate",
+            "boundary": "128,018 projects, measured from agent traces in commits and pull requests. A lower bound, since untraced use is invisible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Agentic Much? Adoption of Coding Agents on GitHub",
+                    "url": "https://consensus.app/papers/details/20050425973953e9b0a6c9f316e85d44/?utm_source=claude_desktop",
+                    "authors": "Romain Robbes et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share of runs still executed the injection?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-11",
+            "claim": "Checking every tool call against capabilities held outside the model blocks most injected actions without needing the model to spot the attack",
+            "grade": "moderate",
+            "boundary": "Two 2026 harnesses: injected effects fell from 33 to 47 of 75 runs to 3 of 75 on a coding agent, and a pre-execution authorization layer stopped every malicious goal on GPT-5.3-Codex",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Authority Is Not a String: A Capability-Scoped Harness for Prompt-Injection-Resistant Coding Agents",
+                    "url": "https://consensus.app/papers/details/1ce5a06de8945e6486107ddca9ad0dc5/?utm_source=claude_desktop",
+                    "authors": "D. S. Bouras et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 10,
+                    "title": "LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection",
+                    "url": "https://consensus.app/papers/details/3dc911d09bba514bbb1a4efa517f04b0/?utm_source=claude_desktop",
+                    "authors": "Lei Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of tables never changed at all?": [
         {
             "area": "databases",
@@ -53427,6 +63318,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/41e28df521265f198216524b399afc00/?utm_source=claude_desktop",
                     "authors": "Dong Qiu et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What share of tasks can the agent then complete safely?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-41",
+            "claim": "Runtime monitoring of agent actions reduces unsafe actions by 40 to 65 percent in controlled settings but gives no complete guarantee, and blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely",
+            "grade": "moderate",
+            "boundary": "A PRISMA systematic review of 38 studies, 2022 to 2026. The low completion arises because agents take alternative unsafe paths",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Toward Safe LLM Agents: A Survey of Specification, Verification, and Enforcement",
+                    "url": "https://consensus.app/papers/details/a44df425bc85519fb34ebe791ecd8dfc/?utm_source=claude_desktop",
+                    "authors": "Pierre V. Dantas et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -53452,6 +63362,94 @@ exports.citationsByStem = {
                     "title": "So much more than test cases - An industrial study on testing of software units and components",
                     "url": "https://consensus.app/papers/details/45ccd00b3d235021bb393e631ee567c5/?utm_source=claude_desktop",
                     "authors": "Torvald Mårtensson",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of the longer fragments contained cloned open-source code?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-03",
+            "claim": "Clone tracing found cloned open-source segments in 68.5 percent of generated Python fragments longer than six lines, and 92.7 percent of generated files carried no license declaration",
+            "grade": "moderate",
+            "boundary": "135,000 fragments from nine 2023-era code models. GPT-3.5-Turbo had the lowest clone ratio. Clone tracing counts boilerplate, and \"risk of violation\" is not adjudicated infringement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Insights and Analysis of Open-source License Violation Risks in LLMs Generated Code",
+                    "url": "https://consensus.app/papers/details/507e42e2b2615395a031efeae0350774/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Wang et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-11",
+            "claim": "Code an assistant generates without showing a source is free of license obligations",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Generated files almost never declare a license, models rarely report one even for strikingly similar copyleft code, and memorized output is measured on every model generation tested from 2022 to 2025. Belief evidence is indirect: the tools' silence is what a developer relies on",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "Insights and Analysis of Open-source License Violation Risks in LLMs Generated Code",
+                    "url": "https://consensus.app/papers/details/507e42e2b2615395a031efeae0350774/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 5,
+                    "title": "Licoeval: Evaluating LLMs on License Compliance in Code Generation",
+                    "url": "https://consensus.app/papers/details/545393ff1f7958d09f0e0aac43c4e53e/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of the reviewed evaluations used real patient data?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-40",
+            "claim": "Evaluations rarely use real deployment data: 5 percent of 519 health care LLM evaluations used real patient data, and 95.4 percent measured accuracy alone",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4-era studies from 2022 to 2024. One domain, which is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "Testing and Evaluation of Health Care Applications of Large Language Models: A Systematic Review.",
+                    "url": "https://consensus.app/papers/details/35d184402053596686a7c133c200ffb4/?utm_source=claude_desktop",
+                    "authors": "S. Bedi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of the servers showed code smells?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-34",
+            "claim": "Of 1,899 open-source MCP servers, 66 percent showed code smells and 14.4 percent contained known bug patterns",
+            "grade": "moderate",
+            "boundary": "2025 snapshot. The same study's vulnerability counts belong to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers",
+                    "url": "https://consensus.app/papers/details/eb97cf7731395be1b60aa575ab9509d8/?utm_source=claude_desktop",
+                    "authors": "M. M. Hasan et al.",
                     "year": 2025
                 }
             ]
@@ -53547,6 +63545,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share survived at the latest revision?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-73",
+            "claim": "Issues that AI coding assistants introduce tend to persist: 22.7 percent of tracked AI-introduced issues still survived at the latest revision",
+            "grade": "moderate",
+            "boundary": "302,600 verified AI-authored commits in 6,299 GitHub repositories, five 2025-era assistants. Code smells were 89.3 percent of the issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild",
+                    "url": "https://consensus.app/papers/details/24c4f851daf157afa7c6cc0d689d94bf/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share survived to the latest revision?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-06",
+            "claim": "More than 15 percent of commits from every studied AI coding assistant introduced at least one static-analysis issue, mostly code smells, and 22.7 percent of the introduced issues survived to the latest revision",
+            "grade": "moderate",
+            "boundary": "302,600 verified AI-authored commits from 6,299 repositories and five assistants, 2024-26. The issues are analyser findings, not confirmed failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild",
+                    "url": "https://consensus.app/papers/details/24c4f851daf157afa7c6cc0d689d94bf/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share used pickle in a 2025 measurement?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-38",
+            "claim": "Insecure serialization is still common: 44.9 percent of popular Hugging Face models used pickle",
+            "grade": "moderate",
+            "boundary": "One 2025 measurement. Narrower samples find lower shares",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "PickleBall: Secure Deserialization of Pickle-based Machine Learning Models",
+                    "url": "https://consensus.app/papers/details/892bc2499af45dfdac1d1d10fe55a80e/?utm_source=claude_desktop",
+                    "authors": "A. Kellas et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share was actually addressed?": [
         {
             "area": "security",
@@ -53569,6 +63624,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What share was open to straightforward injection?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-24",
+            "claim": "About 11 percent of the developer prompts embedded in open-source code are open to straightforward injection",
+            "grade": "moderate",
+            "boundary": "2,320 prompts sampled from 40,573 in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Developer Prompts in Practice: An Empirical Study of Bias, Security, and Optimization",
+                    "url": "https://consensus.app/papers/details/f822800ce8e25df6a844746e4ab4676a/?utm_source=claude_desktop",
+                    "authors": "D. Rzig et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -54343,6 +64417,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What should the monitor watch to catch the most exploits?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-45",
+            "claim": "Monitoring an agent's reasoning trace catches reward hacking far better than monitoring its actions and outputs, and a weaker model can monitor a stronger one, but training against the monitor teaches the agent to hide its intent",
+            "grade": "moderate",
+            "boundary": "OpenAI o3-mini monitored by GPT-4o in agentic coding environments, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+                    "url": "https://consensus.app/papers/details/e39e04bfafa65a2b898d39ed591e93b4/?utm_source=claude_desktop",
+                    "authors": "Bowen Baker et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What should the organisation conclude?": [
         {
             "area": "software_testing",
@@ -54785,6 +64878,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6122c198df3c516cb974818bd01bae2b/",
                     "authors": "Michels et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you add before deciding?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-06",
+            "claim": "Self-estimated AI speed-up does not track the measured one: developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower, and experts forecast about 38 percent faster",
+            "grade": "moderate",
+            "boundary": "One trial on early-2025 tools for the direction. A systematic review of AI-assistant productivity studies independently finds positive effects stronger in perceived findings than in objective ones, which supports the gap if not its size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-07",
+            "claim": "A developer can tell from experience how much an AI tool speeds them up",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign. A longitudinal cohort held steady at 84 percent reporting improvement while worsened developer experience nearly doubled. Holds across 2024 to 2026 assistants",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -56125,6 +66275,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What size of productivity effect did it find?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-02",
+            "claim": "Across studies, the productivity effect of AI coding assistance is moderate, g = 0.33, with substantial heterogeneity: larger in controlled experiments, smaller in open-source and enterprise settings",
+            "grade": "strong",
+            "boundary": "Meta-analysis of 23 studies and 27 effect sizes, 2019 to 2025, so it mixes model generations from Codex to 2025 assistants. A systematic review counts 187 distinct productivity markers, which is why single numbers do not compare",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What space did automatic indexing find reclaimable?": [
         {
             "area": "databases",
@@ -56140,6 +66316,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4dd1e9ed80cd537fb354eeff2440a2e4/?utm_source=claude_desktop",
                     "authors": "Sunil Chakkappen et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What speed did the trial measure?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-23",
+            "claim": "Self-estimated AI speed-up does not track the measured one: the same developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower",
+            "grade": "moderate",
+            "boundary": "One trial, and the size of the estimation error is the robust part rather than the direction. Experts in economics and machine learning predicted about 38 percent faster and were also wrong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "prompting",
+            "claimId": "prompting-31",
+            "claim": "A developer can tell how much an AI assistant sped them up",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign, not merely the size. A longitudinal cohort held steady at 84 percent reporting improvement while the proportion reporting a worse development experience nearly doubled",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -56767,6 +66993,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What tends to drop at the same time?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-12",
+            "claim": "Developers who used an assistant were less able to explain the code they had just produced, by 12.5 percent on technical questions, while task completeness more than doubled",
+            "grade": "moderate",
+            "boundary": "69 participants, students and professionals, with a 2024 to 2025 Copilot-class assistant. A second study of 21 developers on change tasks in 2025 to 2026 found the AI-steered developers fastest and least comprehending",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "More Code, Less Understanding? On the Impact of AI Assistants on Developers’ Productivity and Code Ownership",
+                    "url": "https://consensus.app/papers/details/a33237af818254beaaf3e90a3e5459f8/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Grasping AI Reliance in Program Comprehension and Coding through the AIRELI Persona Taxonomy",
+                    "url": "https://consensus.app/papers/details/7a80da6fa300599ea5c639742baa9eea/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What threshold does the evidence suggest?": [
         {
             "area": "devops",
@@ -56827,6 +67079,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/70b12c92594255d0ac7d5d0708f788af/?utm_source=claude_desktop",
                     "authors": "Maciej Penar",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What trade-off did 2024 comparisons on frontier models find?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-23",
+            "claim": "Given enough resources, a long-context model outperforms retrieval augmentation on average for question answering, while retrieval costs far less",
+            "grade": "moderate",
+            "boundary": "2024 comparisons on Gemini-1.5 and GPT-4. The advantage was largest on Wikipedia-based questions, and retrieval did better on dialogue queries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+                    "url": "https://consensus.app/papers/details/b8d545669596590b87b82b2e910f53f1/?utm_source=claude_desktop",
+                    "authors": "Zhuowan Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 40,
+                    "title": "Long Context vs. RAG for LLMs: An Evaluation and Revisits",
+                    "url": "https://consensus.app/papers/details/2e18baa1ab4a59a79ca507f90561b5bb/?utm_source=claude_desktop",
+                    "authors": "Xinze Li et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-47",
+            "claim": "Long-context models make retrieval augmentation unnecessary",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general. See `-24`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs - No Silver Bullet for LC or RAG Routing",
+                    "url": "https://consensus.app/papers/details/0f15b878f12e59118a10a068e1aa2e71/?utm_source=claude_desktop",
+                    "authors": "Kuan Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "ChatQA 2: Bridging the Gap to Proprietary LLMs in Long Context and RAG Capabilities",
+                    "url": "https://consensus.app/papers/details/dd13a9638fce53c8a0633f0f05f6a780/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Retrieval meets Long Context Large Language Models",
+                    "url": "https://consensus.app/papers/details/d01b8797529a573eb569c5ddc90b8d08/?utm_source=claude_desktop",
+                    "authors": "Peng Xu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -57101,6 +67410,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What usually happens afterwards?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-59",
+            "claim": "When a model makes a wrong assumption early in a conversation, it relies on it and rarely recovers",
+            "grade": "moderate",
+            "boundary": "The same 2025 study as `-58`, over 200,000 simulated conversations. Models also attempted final solutions too early",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "LLMs Get Lost In Multi-Turn Conversation",
+                    "url": "https://consensus.app/papers/details/8ff7f82bbc5a58e5bd4555da58530b27/?utm_source=claude_desktop",
+                    "authors": "Philippe Laban et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What usually happens next?": [
         {
             "area": "code_quality",
@@ -57116,6 +67444,141 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/622e0fd85f2d59038ef372b6d97a5499/?utm_source=claude_desktop",
                     "authors": "Diego Cedrim et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What usually happens to answer quality as the passage count climbs?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-13",
+            "claim": "As more passages are retrieved, answer quality first rises and then falls, even while recall keeps rising",
+            "grade": "strong",
+            "boundary": "Four independent studies on 2024 to 2026 models, including long-context models. Hard negatives, passages that look relevant and are not, drive the decline",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG",
+                    "url": "https://consensus.app/papers/details/bfbf9699a5295604bfc487e3fa891b9f/?utm_source=claude_desktop",
+                    "authors": "Bowen Jin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 26,
+                    "title": "In Defense of RAG in the Era of Long-Context Language Models",
+                    "url": "https://consensus.app/papers/details/8aa63075acb55bb9928a43e9e3aba7d0/?utm_source=claude_desktop",
+                    "authors": "Tan Yu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "On the Influence of Context Size and Model Choice in Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/8d9089c696a258bdaffe6bc5bb01acd3/?utm_source=claude_desktop",
+                    "authors": "Juraj Vladika et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "Chunk Size and Retrieval Depth Optimization in a Minimal Retrieval-Augmented Generation Pipeline",
+                    "url": "https://consensus.app/papers/details/f0148c9866d857e484d0c72cfcac6873/?utm_source=claude_desktop",
+                    "authors": "Sajjad Ahmad et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-46",
+            "claim": "Retrieving more passages always improves the answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added. See `-13`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG",
+                    "url": "https://consensus.app/papers/details/bfbf9699a5295604bfc487e3fa891b9f/?utm_source=claude_desktop",
+                    "authors": "Bowen Jin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "On the Influence of Context Size and Model Choice in Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/8d9089c696a258bdaffe6bc5bb01acd3/?utm_source=claude_desktop",
+                    "authors": "Juraj Vladika et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "Chunk Size and Retrieval Depth Optimization in a Minimal Retrieval-Augmented Generation Pipeline",
+                    "url": "https://consensus.app/papers/details/f0148c9866d857e484d0c72cfcac6873/?utm_source=claude_desktop",
+                    "authors": "Sajjad Ahmad et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What usually happens?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-31",
+            "claim": "Without external feedback, asking a model to review and correct its own reasoning does not improve it and sometimes turns correct answers wrong",
+            "grade": "strong",
+            "boundary": "GPT-3.5 and GPT-4 in 2023, a critical survey in 2024 finding no successful case with prompted self-feedback outside unusually suited tasks, and GPT-4 on planning tasks in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -57514,6 +67977,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What was the largest accuracy swing between ordinary runs?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-21",
+            "claim": "Under settings configured to be deterministic, accuracy varied by up to 15 percent across ten runs, with a gap of up to 70 percent between the best and worst possible runs",
+            "grade": "moderate",
+            "boundary": "Five 2024 models, eight tasks, zero-shot and few-shot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Non-Determinism of\"Deterministic\"LLM Settings",
+                    "url": "https://consensus.app/papers/details/7b6e3d3dd6b65968ab444fbac7331574/?utm_source=claude_desktop",
+                    "authors": "B. Atil et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What was the outcome measured?": [
         {
             "area": "code_quality",
@@ -57536,6 +68018,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0e04af9fc639529eab9f917849ad5cfb/?utm_source=claude_desktop",
                     "authors": "Emre Dogan et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What was the pooled change in completed tasks?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-01",
+            "claim": "Access to an AI code completion tool increased completed tasks by 26.08 percent, pooled across three field randomized trials with 4,867 developers",
+            "grade": "strong",
+            "boundary": "Copilot-era code completion, 2022 to 2023. Standard error 10.3 points, and results varied between the three firms. Two further randomized trials agree in direction: 55.8 percent faster on one greenfield task with 2022 Copilot, and about 21 percent on an enterprise task with Google internal tools in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+                    "url": "https://consensus.app/papers/details/ace1b73bbf0157bc8c3e59da5c6e1c94/?utm_source=claude_desktop",
+                    "authors": "Kevin Cui et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
+                    "authors": "Sida Peng et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -58150,6 +68665,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What will the two responses be?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-08",
+            "claim": "Setting temperature to 0 reduces variation between runs but does not make output deterministic",
+            "grade": "strong",
+            "boundary": "ChatGPT in 2023, the GPT-4 series in 2023 to 2024, and gpt-4o-mini and llama3.1-8b in 2026. Three independent studies on three model generations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Quantifying non deterministic drift in large language models",
+                    "url": "https://consensus.app/papers/details/15bf1da34ca75228846d3594365e3fef/?utm_source=claude_desktop",
+                    "authors": "Claire Nicholson",
+                    "year": 2026
+                },
+                {
+                    "n": 30,
+                    "title": "GPT-4 Performance, Nondeterminism, and Drift in Genetic Literature Review",
+                    "url": "https://consensus.app/papers/details/2b2d1fffe32e5e99bd1225cc9d5c1cd1/?utm_source=claude_desktop",
+                    "authors": "Samuel J. Aronson et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-09",
+            "claim": "Temperature 0 makes a model return the same output every time",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Every study that repeated identical requests at temperature 0 found variation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Quantifying non deterministic drift in large language models",
+                    "url": "https://consensus.app/papers/details/15bf1da34ca75228846d3594365e3fef/?utm_source=claude_desktop",
+                    "authors": "Claire Nicholson",
+                    "year": 2026
                 }
             ]
         }
@@ -58951,6 +69523,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "When does their accuracy fall most sharply?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-23",
+            "claim": "AI assistant accuracy falls sharply as a task gets harder or depends on code outside the immediate class",
+            "grade": "moderate",
+            "boundary": "Four 2023 assistants on 100 real Java methods, and 2024 Copilot on 2,033 LeetCode problems, 89.3 percent on easy and 43.4 percent on hard",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Generating Java Methods: An Empirical Assessment of Four AI-Based Code Assistants",
+                    "url": "https://consensus.app/papers/details/05430a428b0c5b91a299ca3ac90ec4c9/?utm_source=claude_desktop",
+                    "authors": "Vincenzo Corso et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "Assessing and Analyzing the Correctness of GitHub Copilot’s Code Suggestions",
+                    "url": "https://consensus.app/papers/details/92528dc3656c50c19468eb7f99219a4f/?utm_source=claude_desktop",
+                    "authors": "Ran Mo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "When is a dashboard the wrong artefact for a concern?": [
         {
             "area": "observability",
@@ -58996,6 +69594,75 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "When is the model more likely to accept the counterargument?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-38",
+            "claim": "A model judge accepts a counterargument more readily when it arrives as a later user reply than when it sees both answers together, and detailed reasoning sways it even toward a wrong conclusion",
+            "grade": "moderate",
+            "boundary": "State-of-the-art 2025 models. Casual feedback swayed them more than formal critique",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Challenging the Evaluator: LLM Sycophancy Under User Rebuttal",
+                    "url": "https://consensus.app/papers/details/91a9be544bcc581b8ac382cb4f32567e/?utm_source=claude_desktop",
+                    "authors": "Sungwon Kim et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "When this was measured on models under 3B parameters, what happened to answer accuracy?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-19",
+            "claim": "Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent",
+            "grade": "moderate",
+            "boundary": "Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. Frontier models were not measured this way",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models",
+                    "url": "https://consensus.app/papers/details/ee17c0bc7af550088964b69ccf332aad/?utm_source=claude_desktop",
+                    "authors": "Jaideep Ray",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding",
+                    "url": "https://consensus.app/papers/details/6c80301daed95497bbf043c43ee9555f/?utm_source=claude_desktop",
+                    "authors": "A. Reddy et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-20",
+            "claim": "An output that validates against its schema is a correct output",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The source names this as the usual engineering assumption: wrong but schema-valid outputs rose from 49.5 to 88.9 percent under hard decoding, and models misplace correct values inside valid structures",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models",
+                    "url": "https://consensus.app/papers/details/ee17c0bc7af550088964b69ccf332aad/?utm_source=claude_desktop",
+                    "authors": "Jaideep Ray",
+                    "year": 2026
+                },
+                {
+                    "n": 27,
+                    "title": "Where vs What: Decomposing Structural and Content Failures in LLM-Generated Structured Outputs",
+                    "url": "https://consensus.app/papers/details/1c6a755e3e7e51e9a0f94e652a4926e2/?utm_source=claude_desktop",
+                    "authors": "Yiwen Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "When were they compared?": [
         {
             "area": "agile",
@@ -59011,6 +69678,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b8499e5b9939500c9e6312159b24d89d/?utm_source=claude_desktop",
                     "authors": "Henry Edison et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where are reviewers likelier to accept the wrong revision?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-17",
+            "claim": "Higher code complexity raises the rate at which reviewers accept incorrect suggested revisions",
+            "grade": "moderate",
+            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "Automation bias and verification complexity: a systematic review",
+                    "url": "https://consensus.app/papers/details/b0aec7525d9b564d8dbbd0a9dd206fd9/?utm_source=claude_desktop",
+                    "authors": "D. Lyell et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -59230,6 +69923,58 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "Where did personal data turn up unexpectedly often?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-15",
+            "claim": "Users paste personal data into routine tasks, including code editing, and PII detection alone misses many sensitive topics",
+            "grade": "moderate",
+            "boundary": "Real GPT-3.5 and GPT-4 era conversations found PII in 16 percent of code-editing and 48 percent of translation conversations. A 2026 scan of 100,342 shared conversations found authentication data such as access tokens in 3 percent of risky ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Trust No Bot: Discovering Personal Disclosures in Human-LLM Conversations in the Wild",
+                    "url": "https://consensus.app/papers/details/2b21c4af7c3b59b49b88f7e92d18a66c/?utm_source=claude_desktop",
+                    "authors": "Niloofar Mireshghallah et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "Chatbot Confessions: Large-Scale Analysis of Private Data Disclosure in Shared AI Chatbot Conversations",
+                    "url": "https://consensus.app/papers/details/667cb58564e8509b8e4c4a3ff7c22bd8/?utm_source=claude_desktop",
+                    "authors": "Majid Mollaeefar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did product teams most often get stuck on evaluation?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-38",
+            "claim": "Teams that build LLM products evaluate largely by informal reading of outputs, and they struggle to turn evaluation results into concrete changes",
+            "grade": "moderate",
+            "boundary": "19 practitioner interviews, 2026. Formative interviews found developers spending large effort on reading outputs by hand, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Results-Actionability Gap: Understanding How Practitioners Evaluate LLM Products in the Wild",
+                    "url": "https://consensus.app/papers/details/024f1d60080457bea5cd3e3eccab4449/?utm_source=claude_desktop",
+                    "authors": "Willem van der Maden et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "EvalLM: Interactive Evaluation of Large Language Model Prompts on User-Defined Criteria",
+                    "url": "https://consensus.app/papers/details/2127d74588ce5a0cbca71351b52b041f/?utm_source=claude_desktop",
+                    "authors": "Tae Soo Kim et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Where did semantic omissions cluster in 160,000 snapshots?": [
         {
             "area": "databases",
@@ -59407,6 +70152,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where did the worst flaws come from?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-21",
+            "claim": "AI agents in CI/CD pipelines were attackable in the default configuration of every provider tested, and the worst flaws came from how the pipeline handles credentials and configuration, not from the model",
+            "grade": "moderate",
+            "boundary": "Live GitHub workflows across four AI providers in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines",
+                    "url": "https://consensus.app/papers/details/e3066c315a01539bbe88d28bb8648d4f/?utm_source=claude_desktop",
+                    "authors": "Jafar Isbarov et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where did their security thinking move?": [
         {
             "area": "security",
@@ -59467,6 +70231,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bc7c711b2aa35c39a94a532274d6a42b/?utm_source=claude_desktop",
                     "authors": "Viktor Leis et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Where do most failures start, according to failure-attribution studies?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-08",
+            "claim": "Most failures of a retrieval-augmented system start at the retrieval stage, not at generation",
+            "grade": "moderate",
+            "boundary": "A legal benchmark attributed 74.25 percent of outcomes to retrieval misses against 2.58 percent to answer realization. A 2026 pipeline study found the retriever choice dominant, and the 2025 expert evaluation of GPT-4o found retrieval and evidence selection the key failure points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Retrieval Error or Generation Error? Hierarchical Failure Attribution and Evidence-Constrained Correction for Legal LLM-RAG",
+                    "url": "https://consensus.app/papers/details/1cb1562260975fada09e5d4fb7be59f9/?utm_source=claude_desktop",
+                    "authors": "Adeline Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 18,
+                    "title": "An Empirical Evaluation of Retrieval, Reranking, and Similarity for a Q&A-Based Retrieval Augmented Generation System",
+                    "url": "https://consensus.app/papers/details/7a0393178d7e5451ae02d0e57b8d12f6/?utm_source=claude_desktop",
+                    "authors": "Harun Elkiran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 13,
+                    "title": "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights",
+                    "url": "https://consensus.app/papers/details/827e8b3e9304511593e918d03bcff310/?utm_source=claude_desktop",
+                    "authors": "Hyunjae Kim et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-49",
+            "claim": "Once retrieval puts the right passage in the context, the model will use it correctly",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: performance falls with length even under perfect retrieval, and up to 12.6 percent of samples failed with perfect documents. See `-19` and `-07`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 15,
+                    "title": "Understanding the Fundamental Design Decisions of Retrieval-Augmented Generation Systems",
+                    "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
+                    "authors": "Shengming Zhao et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -59693,6 +70514,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0dcf5d9d3be156a5942081b8ba91c6c6/",
                     "authors": "Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Where does a judge make most mistakes on mixed feedback?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-10",
+            "claim": "LLM judges are lenient: they accept valid outputs at a high rate and reject invalid ones poorly, with a 96 percent true positive rate against a true negative rate under 25 percent on code feedback",
+            "grade": "strong",
+            "boundary": "14 judges on 366 Python programs, 2025. Over-crediting without a reference, 2026. Leniency across 13 judges, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
+                    "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
+                    "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges",
+                    "url": "https://consensus.app/papers/details/7533163f559958748e0ad6829022e50f/?utm_source=claude_desktop",
+                    "authors": "Aman Singh Thakur et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -59930,6 +70784,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/521bdec4a47c5718ba1fd9de6e29b8f1/?utm_source=claude_desktop",
                     "authors": "Muneera Bano et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does more than half of such failure occur?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-09",
+            "claim": "On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change",
+            "grade": "moderate",
+            "boundary": "54 tasks across 7 domains, 2025. The best system, OpenHands with Claude 3.7, solved 48.15 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "GitTaskBench: A Benchmark for Code Agents Solving Real-World Tasks Through Code Repository Leveraging",
+                    "url": "https://consensus.app/papers/details/c1b40f5e67ba503291bae3aa57d25f5b/?utm_source=claude_desktop",
+                    "authors": "Zi-Yi Ni et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -60258,6 +71131,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where does the embedding model add the most for its cost?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-31",
+            "claim": "Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever",
+            "grade": "strong",
+            "boundary": "2021 BEIR, 2023 embedding APIs on English, and 2024 Dutch replication. Reranking costs more compute per query than first-stage retrieval",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Evaluating Embedding APIs for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/3b6c42b713605759b78c7aa097529529/?utm_source=claude_desktop",
+                    "authors": "Ehsan Kamalloo et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Where does the evidence point?": [
         {
             "area": "software_testing",
@@ -60346,6 +71283,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
                     "authors": "Wilson Bissi et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the human reviewer then tend to look?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-15",
+            "claim": "Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence",
+            "grade": "moderate",
+            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?",
+                    "url": "https://consensus.app/papers/details/b561c8db574750a5a722f6e5a728eba8/?utm_source=claude_desktop",
+                    "authors": "Rosalia Tufano et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -60530,6 +71486,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where in long conversations did most private disclosures happen?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-16",
+            "claim": "In long chatbot conversations, 60 percent of private disclosures come in the final quarter",
+            "grade": "moderate",
+            "boundary": "One large scan of shared ChatGPT, Copilot and Gemini conversations, 2023 to 2025 models. The authors read it as users losing privacy awareness as a session deepens, which the data cannot prove",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Chatbot Confessions: Large-Scale Analysis of Private Data Disclosure in Shared AI Chatbot Conversations",
+                    "url": "https://consensus.app/papers/details/667cb58564e8509b8e4c4a3ff7c22bd8/?utm_source=claude_desktop",
+                    "authors": "Majid Mollaeefar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where is alert fatigue documented as causing missed critical signals?": [
         {
             "area": "observability",
@@ -60602,6 +71577,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0fc6affdfbd559f5b3637556dfe28ede/?utm_source=claude_desktop",
                     "authors": "Moein Owhadi-Kareshk et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Where is satisfaction highest?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-24",
+            "claim": "Developers find AI assistants most valuable on monotonous, repetitive and structured tasks",
+            "grade": "moderate",
+            "boundary": "A 2025 field study with Copilot, and a systematic review of 39 studies to 2024 listing automation of trivial and repetitive tasks among the most reported gains. Satisfaction and reported gains, not measured speed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+                    "url": "https://consensus.app/papers/details/1cc8098c325e5335aa03a1a0d0d5cc79/?utm_source=claude_desktop",
+                    "authors": "Charlotte Brandebusemeyer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 27,
+                    "title": "The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study",
+                    "url": "https://consensus.app/papers/details/7446bc1934b256a1a9f1b979f41ad494/?utm_source=claude_desktop",
+                    "authors": "Amr Mohamed et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -61048,6 +72049,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where was the measured speed-up larger?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-04",
+            "claim": "Measured speed-ups are largest on bounded greenfield tasks and smaller on complex enterprise tasks",
+            "grade": "moderate",
+            "boundary": "A cross-study comparison: 55.8 percent on a from-scratch HTTP server with 2022 Copilot, about 21 percent with a wide interval on an enterprise task with 2024 Google internal tools. The two designs differ in more than task type",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
+                    "authors": "Sida Peng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Where was the time?": [
         {
             "area": "agile",
@@ -61181,6 +72208,58 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which activity grew as a share of their work?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-08",
+            "claim": "With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output",
+            "grade": "moderate",
+            "boundary": "A 2022 Copilot study found more time reviewing than writing. A 2025 to 2026 longitudinal cohort of 95 engineers reported 82 percent spending less time writing code and a shift from creation to verification",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "Taking Flight with Copilot",
+                    "url": "https://consensus.app/papers/details/69d20df55c0258ed8572a311fca47185/?utm_source=claude_desktop",
+                    "authors": "Christian Bird et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which activity grows its share of the log?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-24",
+            "claim": "AI assistance shifts developer time from writing code toward reviewing and verifying it",
+            "grade": "moderate",
+            "boundary": "Copilot telemetry in 2022 in [40], and a matched longitudinal cohort of 95 engineers in 2025-26 in [41]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Taking Flight with Copilot",
+                    "url": "https://consensus.app/papers/details/69d20df55c0258ed8572a311fca47185/?utm_source=claude_desktop",
+                    "authors": "Christian Bird et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 41,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which activity had a security rationale?": [
         {
             "area": "security",
@@ -61196,6 +72275,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a860545d778951d1913212d3f85ba822/?utm_source=claude_desktop",
                     "authors": "D. Linden et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which activity takes more of their time than writing?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-08",
+            "claim": "With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output",
+            "grade": "moderate",
+            "boundary": "A 2022 Copilot study found more time reviewing than writing. A 2025 to 2026 longitudinal cohort of 95 engineers reported 82 percent spending less time writing code and a shift from creation to verification",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "Taking Flight with Copilot",
+                    "url": "https://consensus.app/papers/details/69d20df55c0258ed8572a311fca47185/?utm_source=claude_desktop",
+                    "authors": "Christian Bird et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -61292,6 +72397,115 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which answer does a GPT-4 judge tend to favor?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-06",
+            "claim": "LLM judges prefer longer answers at comparable quality, and controlling for length raised AlpacaEval's Spearman correlation with Chatbot Arena from 0.94 to 0.98",
+            "grade": "moderate",
+            "boundary": "GPT-4-era judges, 2023 to 2024. Later judges differ, see `-07`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+                    "url": "https://consensus.app/papers/details/be94b487e70c586ea3d10ecf56665193/?utm_source=claude_desktop",
+                    "authors": "Yann Dubois et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 9,
+                    "title": "Verbosity Bias in Preference Labeling by Large Language Models",
+                    "url": "https://consensus.app/papers/details/9fb4c40195185be3ab65300d62812704/?utm_source=claude_desktop",
+                    "authors": "Keita Saito et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which answers does a judge without a reference grade reliably?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-09",
+            "claim": "Without a reference answer, a judge agrees with experts mainly on questions it can answer itself, and supplying an expert reference largely closes the gap",
+            "grade": "moderate",
+            "boundary": "Finance questions with 1,200 expert-graded responses, 2025 models. Adding a reference flipped up to 85 percent of correct or incorrect verdicts in three languages, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "No Free Labels: Limitations of LLM-as-a-Judge Without Human Grounding",
+                    "url": "https://consensus.app/papers/details/a3f804ea05ed5555afe12de926f94891/?utm_source=claude_desktop",
+                    "authors": "Michael Krumdick et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
+                    "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
+                    "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-46",
+            "claim": "A judge can grade correctness reliably without a reference answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. It is the premise of reference-free and self-rewarding pipelines, and judges without a reference are reliable mainly where they could answer the question themselves",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "No Free Labels: Limitations of LLM-as-a-Judge Without Human Grounding",
+                    "url": "https://consensus.app/papers/details/a3f804ea05ed5555afe12de926f94891/?utm_source=claude_desktop",
+                    "authors": "Michael Krumdick et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
+                    "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
+                    "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which answers go to the human graders first?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-16",
+            "claim": "Disagreement across repeated judge runs flags wrong grades, so routing only low-agreement items to humans keeps human-level accuracy with far less human work",
+            "grade": "moderate",
+            "boundary": "20 runs per answer with gpt-4.1-nano, gpt-5-nano and gpt-oss-20b cut manual grading by 40 to 90 percent, 2026. Selective evaluation with confidence escalation guaranteed over 80 percent human agreement using Mistral-7B, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Towards Reliable LLM Grading Through Self-Consistency and Selective Human Review: Higher Accuracy, Less Work",
+                    "url": "https://consensus.app/papers/details/8546878d94e45428a1cedbdcb4a5e32c/?utm_source=claude_desktop",
+                    "authors": "Luke Korthals et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
+                    "url": "https://consensus.app/papers/details/05cb97103b53588bb9a47fd9fe66d275/?utm_source=claude_desktop",
+                    "authors": "Jaehun Jung et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which anti-pattern is this?": [
         {
             "area": "databases",
@@ -61352,6 +72566,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/35960972b32754d59da99762ae0f2a39/?utm_source=claude_desktop",
                     "authors": "Tianxun Hu et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which approach succeeds more often?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-47",
+            "claim": "Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did",
+            "grade": "moderate",
+            "boundary": "19 developers on 33 real issues with an in-IDE agent, 2025, and 20 long-horizon CLI tasks with 2026 agents. `prompting.md` names this checkpoint question as owned here",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Why AI Agents Still Need You: Findings from Developer-Agent Collaborations in the Wild",
+                    "url": "https://consensus.app/papers/details/c6633b6ee1af58f89a7d5e87d0f001d4/?utm_source=claude_desktop",
+                    "authors": "Aayush Kumar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "LongCLI-Bench: A Preliminary Benchmark and Study for Long-horizon Agentic Programming in Command-Line Interfaces",
+                    "url": "https://consensus.app/papers/details/924c1aebd4545cc5959c664a28213f32/?utm_source=claude_desktop",
+                    "authors": "Yu-Kang Feng et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-50",
+            "claim": "Handing an agent the whole task in one go gets better results than working with it step by step",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: incremental collaborators succeeded more, and interactive guidance beat autonomous self-correction on long-horizon tasks. 2025 and 2026 agents",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Why AI Agents Still Need You: Findings from Developer-Agent Collaborations in the Wild",
+                    "url": "https://consensus.app/papers/details/c6633b6ee1af58f89a7d5e87d0f001d4/?utm_source=claude_desktop",
+                    "authors": "Aayush Kumar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "LongCLI-Bench: A Preliminary Benchmark and Study for Long-horizon Agentic Programming in Command-Line Interfaces",
+                    "url": "https://consensus.app/papers/details/924c1aebd4545cc5959c664a28213f32/?utm_source=claude_desktop",
+                    "authors": "Yu-Kang Feng et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -61458,6 +72722,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which assumption does a benchmark average quietly make?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-36",
+            "claim": "Benchmark items are not a random sample of any one use case: correlations among items change model rankings, and arena prompts skew toward some topics",
+            "grade": "moderate",
+            "boundary": "Major benchmarks, 2024. LMArena data, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Examining the robustness of LLM evaluation to the distributional assumptions of benchmarks",
+                    "url": "https://consensus.app/papers/details/b0147689380e54ec9710315b27ea5a2f/?utm_source=claude_desktop",
+                    "authors": "Melissa Ailem et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 60,
+                    "title": "Who Defines “Best”? Towards Interactive, User-Defined Evaluation of LLM Leaderboards",
+                    "url": "https://consensus.app/papers/details/d890c5d4629f50018e9397c9f832a229/?utm_source=claude_desktop",
+                    "authors": "Mi-Gyeong Jung et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which assumption survived?": [
         {
             "area": "code_quality",
@@ -61511,6 +72801,61 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9d39c3797bbd5e4e82adbfee945b7c48/?utm_source=claude_desktop",
                     "authors": "M. Jørgensen",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which behavior went with success?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-07",
+            "claim": "Agents that gather context before their first edit and invest in validation succeed more often, and these strategies belong to the agent rather than adapting to the task",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-06`. Observational, with task difficulty controlled",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
+                    "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
+                    "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-08",
+            "claim": "A long agent trajectory means the agent is struggling",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: the widely reported link between trajectory length and failure reverses direction once task difficulty is controlled, so it is a confound",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
+                    "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
+                    "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which belief stayed unchanged?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-29",
+            "claim": "Sustained use of AI coding tools raises how useful and enjoyable developers find them but does not change how trustworthy they find the generated code",
+            "grade": "moderate",
+            "boundary": "One randomized trial with a three-week diary study at a large company, 2024 tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Dear Diary: A Randomized Controlled Trial of Generative AI Coding Tools in the Workplace",
+                    "url": "https://consensus.app/papers/details/115e86dafea05f56a6969af8018ed2e7/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -61586,6 +72931,39 @@ exports.citationsByStem = {
                     "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
                     "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
                     "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which bug class do generated functions most often hide?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-01",
+            "claim": "Bugs in LLM-generated code fall into recurring patterns that differ from human bugs: misreading the prompt, missing corner cases, hallucinated objects, wrong attributes and incomplete generation",
+            "grade": "strong",
+            "boundary": "Codex, CodeGen and PanGu-Coder (2022-era) in [1], three closed and six open 2023-24 models in [2], six 2023-24 models on HumanEval in [4]. The categories recur across generations. Their frequencies do not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Bugs in large language models generated code: an empirical study",
+                    "url": "https://consensus.app/papers/details/24b7261ba90a5e2db5576a1d1b601fb7/?utm_source=claude_desktop",
+                    "authors": "Florian Tambon et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 2,
+                    "title": "What is wrong with your code generated by large language models? An extensive study",
+                    "url": "https://consensus.app/papers/details/562cf8c1f92058efb258d37b211d3e08/?utm_source=claude_desktop",
+                    "authors": "Shi-Han Dou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "Towards Understanding the Characteristics of Code Generation Errors Made by Large Language Models",
+                    "url": "https://consensus.app/papers/details/934bb5890b5451f185d9949951f9da2f/?utm_source=claude_desktop",
+                    "authors": "Zhijie Wang et al.",
                     "year": 2024
                 }
             ]
@@ -61783,6 +73161,84 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which change did a 70,000-sample study find helps?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-07",
+            "claim": "A larger prompt context makes ChatGPT more likely to reproduce copyleft code, and a higher sampling temperature makes it less likely. Longer outputs also contain more memorized code",
+            "grade": "moderate",
+            "boundary": "Over 70,000 method implementations from 2024-era ChatGPT, plus the output-length finding on 2022 to 2023 open code models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "On the Possibility of Breaking Copyleft Licenses When Reusing Code Generated by ChatGPT",
+                    "url": "https://consensus.app/papers/details/4af8abb7b0a25efa8822396c47f80729/?utm_source=claude_desktop",
+                    "authors": "Gaia Colombo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which change did studies find reduces the harm of that wait to user satisfaction?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-28",
+            "claim": "Visible feedback during the wait, such as a typing indicator or conversational fillers, reduces perceived latency and its harm to satisfaction",
+            "grade": "strong",
+            "boundary": "Three 2024 and 2025 studies of LLM-powered chatbots and agents. In one, latency above 4 seconds degraded the experience without fillers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "From Seconds to Sentiments: Differential Effects of Chatbot Response Latency on Customer Evaluations",
+                    "url": "https://consensus.app/papers/details/18cdbe87ea2a5f3b8ba82abbb9c11f2c/?utm_source=claude_desktop",
+                    "authors": "Kaeun Kim et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 32,
+                    "title": "Mitigating Response Delays in Free-Form Conversations with LLM-powered Intelligent Virtual Agents",
+                    "url": "https://consensus.app/papers/details/b43d7ecde43d59b79778c4bfb14e834d/?utm_source=claude_desktop",
+                    "authors": "Mykola Maslych et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "Investigating the Impact of Multimodal Feedback on User-Perceived Latency and Immersion with LLM-Powered Embodied Conversational Agents in Virtual Reality",
+                    "url": "https://consensus.app/papers/details/ca7cc3226f2956f8b4f01898a44fc582/?utm_source=claude_desktop",
+                    "authors": "Morad Elfleet et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which change gives more consistent savings?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-36",
+            "claim": "Where the cache boundary sits matters: putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context, which could increase latency",
+            "grade": "moderate",
+            "boundary": "One 2026 study across three providers, with provider-specific differences",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks",
+                    "url": "https://consensus.app/papers/details/29aa5eb8e4a551bfbd9ea97da62ae385/?utm_source=claude_desktop",
+                    "authors": "Elias Lumer et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which change keeps the coverage?": [
         {
             "area": "software_testing",
@@ -61819,6 +73275,103 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/57f21f749cd2542fb871f0f6043c94b2/?utm_source=claude_desktop",
                     "authors": "Rafaqut Kazmi et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which change most improves its tool choice?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-26",
+            "claim": "Tool selection degrades as the set of visible tools grows, and filtering to a small relevant set restores accuracy",
+            "grade": "strong",
+            "boundary": "Four independent studies, 2025 to 2026, with registries from 20 to 3,251 tools. With Claude Sonnet 4.6, a short adaptive list gave 93.1 against 87.1 percent for a fixed five tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+                    "url": "https://consensus.app/papers/details/a44b9a4e92fe5aaea752e564e036d225/?utm_source=claude_desktop",
+                    "authors": "Vyzantinos Repantis et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 29,
+                    "title": "ToolScope: Enhancing LLM Agent Tool Use through Tool Merging and Context-Aware Filtering",
+                    "url": "https://consensus.app/papers/details/596ef71b718e55938a50148d8a9e8790/?utm_source=claude_desktop",
+                    "authors": "Marianne Menglin Liu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 30,
+                    "title": "Learning to Rewrite Tool Descriptions for Reliable LLM-Agent Tool Use",
+                    "url": "https://consensus.app/papers/details/6a505e63ddcf505397e3bbe1eb361dca/?utm_source=claude_desktop",
+                    "authors": "Ruo-Cheng Guo et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-31",
+            "claim": "Giving an agent every available tool helps, because it will pick the right one",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: accuracy falls as tool menus grow, redundant tools add ambiguity, and filtered menus match or beat full exposure at a fraction of the tokens. 2025 and 2026 models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+                    "url": "https://consensus.app/papers/details/a44b9a4e92fe5aaea752e564e036d225/?utm_source=claude_desktop",
+                    "authors": "Vyzantinos Repantis et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 29,
+                    "title": "ToolScope: Enhancing LLM Agent Tool Use through Tool Merging and Context-Aware Filtering",
+                    "url": "https://consensus.app/papers/details/596ef71b718e55938a50148d8a9e8790/?utm_source=claude_desktop",
+                    "authors": "Marianne Menglin Liu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which change reduced both kinds of misplaced reliance?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-23",
+            "claim": "Making AI code cheaper to validate by execution, through live runtime values or tests that clarify intent, reduces over- and under-reliance and improves correct evaluation",
+            "grade": "moderate",
+            "boundary": "17 participants with a 2023 assistant in [38], and 15 programmers plus four 2023 models in [37]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "LLM-Based Test-Driven Interactive Code Generation: User Study and Empirical Evaluation",
+                    "url": "https://consensus.app/papers/details/991b1050bb035e3eab62b3bb4413177d/?utm_source=claude_desktop",
+                    "authors": "Sarah Fakhoury et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 38,
+                    "title": "Validating AI-Generated Code with Live Programming",
+                    "url": "https://consensus.app/papers/details/247f0711a63250f9a29f597872ce015c/?utm_source=claude_desktop",
+                    "authors": "Kasra Ferdowsi et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -61915,6 +73468,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "Which choice drives outcomes more?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-06",
+            "claim": "The language model drives agent outcomes more than the framework around it: agents that share a model agree on far more tasks than agents that share a framework, and the framework gap shrinks with each model generation",
+            "grade": "moderate",
+            "boundary": "9,374 trajectories from 19 agents, 8 frameworks and 14 models on 500 SWE-bench Verified tasks, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
+                    "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
+                    "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which choice gave measured speedups?": [
         {
             "area": "databases",
@@ -61930,6 +73502,96 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/66f4e714b96d5f47a717fbecdbe77747/?utm_source=claude_desktop",
                     "authors": "Florian Wolf et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which choice moved answer quality more in a controlled study?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-09",
+            "claim": "In a modular retrieval pipeline, the choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect",
+            "grade": "moderate",
+            "boundary": "One 2026 study with ANOVA across indexes, retrievers, rerankers and metrics on a QA system. Index choice still matters for latency and cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "An Empirical Evaluation of Retrieval, Reranking, and Similarity for a Q&A-Based Retrieval Augmented Generation System",
+                    "url": "https://consensus.app/papers/details/7a0393178d7e5451ae02d0e57b8d12f6/?utm_source=claude_desktop",
+                    "authors": "Harun Elkiran et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which chunk size does the retrieval evidence favor?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-35",
+            "claim": "No chunk size is best: small chunks favor precision and short factual answers, large chunks favor recall and answers that need broad context",
+            "grade": "strong",
+            "boundary": "Three independent 2025 and 2026 studies across several embedding models and Llama-3.1-8B. Embedding models differ in which chunk size suits them, and 17.9 percent of failures in one study came from chunk boundaries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "Rethinking Chunk Size For Long-Document Retrieval: A Multi-Dataset Analysis",
+                    "url": "https://consensus.app/papers/details/463edca2db8a573787e20bafeb85778b/?utm_source=claude_desktop",
+                    "authors": "Sinchana Ramakanth Bhat et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 60,
+                    "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
+                    "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
+                    "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "Chunk Size and Retrieval Depth Optimization in a Minimal Retrieval-Augmented Generation Pipeline",
+                    "url": "https://consensus.app/papers/details/f0148c9866d857e484d0c72cfcac6873/?utm_source=claude_desktop",
+                    "authors": "Sajjad Ahmad et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-53",
+            "claim": "Semantic or LLM-based chunking beats fixed-size chunking",
+            "grade": "contested",
+            "boundary": "Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
+                    "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
+                    "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 63,
+                    "title": "Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts",
+                    "url": "https://consensus.app/papers/details/1f0d7db3da115816869a9a8c2f58bf69/?utm_source=claude_desktop",
+                    "authors": "Valentin J. J. Kreileder et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 61,
+                    "title": "Evaluating document chunking approaches for retrieval augmented generation in editorial content",
+                    "url": "https://consensus.app/papers/details/e75be3a25e1c55189a2388cd1ac28843/?utm_source=claude_desktop",
+                    "authors": "Erwann Lavarec et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 62,
+                    "title": "A Systematic Investigation of Document Chunking Strategies and Embedding Sensitivity",
+                    "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
+                    "authors": "M. A. Shaukat et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -62032,6 +73694,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/024a7f2592fd58ff9afd1b41aba2260d/?utm_source=claude_desktop",
                     "authors": "A. Bosu et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which comment feature best predicts a developer acting?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-26",
+            "claim": "Whether an AI review comment leads to a code change depends on its form: concise comments carrying an inline code suggestion are acted on, and long, complex ones are not",
+            "grade": "moderate",
+            "boundary": "22,000 comments from 16 review actions in [42], and 54,791 comments from five 2025 agents in [43]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions",
+                    "url": "https://consensus.app/papers/details/3f3a523ce65e51ee9239f124a740e40d/?utm_source=claude_desktop",
+                    "authors": "Kexin Sun et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "\"Go Home Copilot, You're Drunk\": Understanding Developer Responses to Agent-Generated Code Review Comments",
+                    "url": "https://consensus.app/papers/details/72a6dedc3c345f2cbf86171257a5460a/?utm_source=claude_desktop",
+                    "authors": "Shamse Tasnim Cynthia et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -62404,6 +74092,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which data step has the strongest evidence behind it?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-09",
+            "claim": "Duplication drives memorization: a sequence present 10 times in training is regenerated about 1,000 times more often than one present once, and deduplication makes models considerably more resistant to extraction",
+            "grade": "strong",
+            "boundary": "GPT-2-era language models in [9], and the same strong occurrence correlation on 2022 to 2023 code models in [1]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+                    "url": "https://consensus.app/papers/details/86d3817aec24592ab8cccc221eb41d1f/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which debts dominate the reports?": [
         {
             "area": "system_design",
@@ -62499,6 +74213,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
                     "authors": "H. Hulkko et al.",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "Which deviations most predicted failure?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-67",
+            "claim": "Agent failures concentrate in environment-mutating steps: each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail, while deviations in read-only steps had little effect",
+            "grade": "moderate",
+            "boundary": "τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "SABER: Small Actions, Big Errors - Safeguarding Mutating Steps in LLM Agents",
+                    "url": "https://consensus.app/papers/details/af4efdab659d52d19f6553219fccf196/?utm_source=claude_desktop",
+                    "authors": "Alejandro Cuadron et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -62768,6 +74501,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which effect does the research on retrieval most consistently report?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-01",
+            "claim": "Retrieval augmentation improves factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to 2024 GPT-3.5, GPT-4 and Mixtral",
+            "grade": "strong",
+            "boundary": "Open-domain QA, knowledge-grounded dialogue, language modeling and medical QA. Gains are measured on benchmarks where the answer is in the corpus",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+                    "url": "https://consensus.app/papers/details/fbc9d8d6f6de501987cc8c3afa034696/?utm_source=claude_desktop",
+                    "authors": "Patrick Lewis et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 2,
+                    "title": "Retrieval Augmentation Reduces Hallucination in Conversation",
+                    "url": "https://consensus.app/papers/details/b128b6080c9753608f7ad76eee58acb1/?utm_source=claude_desktop",
+                    "authors": "Kurt Shuster et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 3,
+                    "title": "In-Context Retrieval-Augmented Language Models",
+                    "url": "https://consensus.app/papers/details/b91c543f0b9e58198eba753f83dcfea6/?utm_source=claude_desktop",
+                    "authors": "Ori Ram et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 4,
+                    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+                    "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
+                    "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which effectiveness factor is missing?": [
         {
             "area": "agile",
@@ -62816,6 +74589,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/964ae010e5bf57e5856de6c5e8059820/?utm_source=claude_desktop",
                     "authors": "Toni Taipalus et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which error type is hardest to repair this way?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-12",
+            "claim": "Logic errors are the hardest class for a model to self-repair: about 45 percent of assertion failures were repaired, against much higher rates for syntax and name errors",
+            "grade": "moderate",
+            "boundary": "Seven 2025 models on HumanEval and MBPP, one preprint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks",
+                    "url": "https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop",
+                    "authors": "Johin Johny Arimbur",
+                    "year": 2026
                 }
             ]
         }
@@ -62931,6 +74723,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which factor did analyses of model routing and cascading identify as decisive for their success?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-31",
+            "claim": "A router or cascade is only as good as the quality estimate that decides when to escalate, and raw model confidence is miscalibrated for that purpose",
+            "grade": "moderate",
+            "boundary": "One 2024 theoretical and empirical analysis names the estimator as the critical factor. Two 2026 studies replace raw confidence with calibrated scores on open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "UCCI: Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing",
+                    "url": "https://consensus.app/papers/details/4225293604605788bcc5bfcb57a31e95/?utm_source=claude_desktop",
+                    "authors": "Varun Kotte",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "A Unified Approach to Routing and Cascading for LLMs",
+                    "url": "https://consensus.app/papers/details/a2db570f3cce5fedb139a619a780512a/?utm_source=claude_desktop",
+                    "authors": "Jasper Dekoninck et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Conformal Cascade: Distribution-Free Accuracy Guarantees for Multi-Tier LLM Inference",
+                    "url": "https://consensus.app/papers/details/f4d15b76e7b653fb81e9950478af1e8e/?utm_source=claude_desktop",
+                    "authors": "Yi-Fan Dou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which factor group wins?": [
         {
             "area": "agile",
@@ -63021,6 +74846,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which factor moves acceptance rates most?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-22",
+            "claim": "For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features",
+            "grade": "moderate",
+            "boundary": "7,156 pull requests from five 2025 agents: documentation 82.1 percent, features 66.1 percent, and no agent best everywhere. 567 Claude Code pull requests in 2025 were used mostly for refactoring, documentation and tests, with 83.8 percent merged",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Comparing AI Coding Agents: A Task-Stratified Analysis of Pull Request Acceptance",
+                    "url": "https://consensus.app/papers/details/96d331fab0c451d1a0545851e57756a1/?utm_source=claude_desktop",
+                    "authors": "Giovanni Pinna et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/4e69ad3f723e50b98ad34aa0131a2a41/?utm_source=claude_desktop",
+                    "authors": "Miku Watanabe et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which factor tracked actual use?": [
         {
             "area": "security",
@@ -63097,6 +74948,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which failure dominates their visible rejections?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-35",
+            "claim": "Rejected agent pull requests fail in repetitive, predictable ways: mostly incomplete implementation, specification mismatch and inadequate tests",
+            "grade": "moderate",
+            "boundary": "1,779 rejected PRs in [57], 306 rejected fixes in [58] and 12,433 agent PRs in [51], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
+                    "authors": "M. Hindi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "Do AI-Generated Pull Requests Get Rejected More? (Yes but Why?)",
+                    "url": "https://consensus.app/papers/details/c5edc6f944385b359f482f10e95bf44d/?utm_source=claude_desktop",
+                    "authors": "Yi-Ru Wang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 58,
+                    "title": "Understanding the Rejection of Fixes Generated by Agentic Pull Requests - Insights from the AIDev Dataset",
+                    "url": "https://consensus.app/papers/details/494e2eabc0d95b3e9412dbf6e9d8ace2/?utm_source=claude_desktop",
+                    "authors": "Mahmoud Abujadallah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which failures rise instead?": [
         {
             "area": "system_design",
@@ -63112,6 +74996,172 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which feature reduced accuracy the most?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-30",
+            "claim": "Function-calling accuracy falls most with the number of calls one response must make, by a factor of 1.59, ahead of optional parameters at 1.37 and parameter count at 1.22",
+            "grade": "moderate",
+            "boundary": "Ten models from nine families on 3,789 generated cases, 2026. Grok 4.1 Fast and GPT-5 Mini scored best",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "MultiCAT-Bench: A Multi-Categorical Agent Tool Use Benchmark",
+                    "url": "https://consensus.app/papers/details/8a38d4401e8255528b2184187868ebb1/?utm_source=claude_desktop",
+                    "authors": "A. Vyatkin et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which feedback did humans supply that AI agents did not?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-30",
+            "claim": "Human reviewers give feedback that AI reviewers do not, on understanding, testing and knowledge transfer, and exchange 11.8 percent more rounds when reviewing AI-generated code",
+            "grade": "moderate",
+            "boundary": "[46] across 300 projects, and the review themes of 19,450 comments on agent pull requests in [47], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 47,
+                    "title": "Understanding Dominant Themes in Reviewing Agentic AI-authored Code",
+                    "url": "https://consensus.app/papers/details/d138654ed306551da90033c76e87bdbf/?utm_source=claude_desktop",
+                    "authors": "Md. Asif Haider et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which feedback reliably helps it fix the code?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-32",
+            "claim": "Self-correction works when the feedback comes from a reliable outside source, such as code execution, test results or a sound verifier",
+            "grade": "strong",
+            "boundary": "GPT-4 in 2024 gained significantly with a sound external verifier and collapsed with self-critique. 2023 Codex-era self-debugging with unit tests gained up to 12 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 36,
+                    "title": "Teaching Large Language Models to Self-Debug",
+                    "url": "https://consensus.app/papers/details/7cfefb6d86e553ae8a92e0881d16891a/?utm_source=claude_desktop",
+                    "authors": "Xin-Yun Chen et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which feedback source unlocked the largest gains?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-11",
+            "claim": "Self-repair is limited by the quality of its feedback: feedback from a stronger model or an expert human unlocked gains that the model's own feedback did not, and self-generated tests bias the repair",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4 in 2023 in [19]. [17] finds that self-generated tests introduce bias on self-contained Python tasks, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Revisit Self-Debugging with Self-Generated Tests for Code Generation",
+                    "url": "https://consensus.app/papers/details/ea06ff86225e55d68f507cc348fbdde0/?utm_source=claude_desktop",
+                    "authors": "Xiancai Chen et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 19,
+                    "title": "Demystifying GPT Self-Repair for Code Generation",
+                    "url": "https://consensus.app/papers/details/14e0a4deba8351b18a2da6b1ae70dc79/?utm_source=claude_desktop",
+                    "authors": "Theo X. Olausson et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 23,
+                    "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
+                    "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
+                    "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -63145,6 +75195,53 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/818eaa5ba0a2583cb43c06fa46e1ef1b/?utm_source=claude_desktop",
                     "authors": "Shrikanth N. C. et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which field order did studies find keeps accuracy closest to free-form output?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-15",
+            "claim": "Letting the model reason before it formats recovers most of the accuracy that structured output costs: a reasoning field before the answer field, a free draft before constrained decoding, or a second formatting pass",
+            "grade": "strong",
+            "boundary": "Five 2026 studies on open-weight and API models, including Claude Sonnet 4.6 and Opus 4.7. A required reasoning field raised schema-only accuracy by 15 to 24 points where there was headroom",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Structure Tax: How Structured Output affects LLMs Performance",
+                    "url": "https://consensus.app/papers/details/23f9ab5cd0435092972186d797d2b9b5/?utm_source=claude_desktop",
+                    "authors": "Vineet Kumar et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 21,
+                    "title": "Your Prompt Is Not the Only Prompt: How Much Do LLMs Weight Structured-Output Schema Descriptions?",
+                    "url": "https://consensus.app/papers/details/b886fe4c6ef55bc5920690179216b883/?utm_source=claude_desktop",
+                    "authors": "Sin-Ying Lin",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "The Format Tax",
+                    "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
+                    "authors": "Ivan Lee et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Capacity, Not Format: Rethinking Structured Reasoning Failures",
+                    "url": "https://consensus.app/papers/details/3a59e70beb1c5d29863e3a0f860e3005/?utm_source=claude_desktop",
+                    "authors": "Heng Fan",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding",
+                    "url": "https://consensus.app/papers/details/6c80301daed95497bbf043c43ee9555f/?utm_source=claude_desktop",
+                    "authors": "A. Reddy et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -63419,6 +75516,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which gate does the self-correction evidence support?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-10",
+            "claim": "Prompted self-correction without external feedback does not reliably improve LLM output, while self-repair driven by reliable external feedback such as test results does",
+            "grade": "strong",
+            "boundary": "A critical survey in [18], GPT-3.5 and GPT-4 on APPS in 2023 in [19], and seven 2025 models (Llama 3 and 4, Qwen3, Gemini 2.5) gaining 4.9 to 30 points from execution errors in [21]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 19,
+                    "title": "Demystifying GPT Self-Repair for Code Generation",
+                    "url": "https://consensus.app/papers/details/14e0a4deba8351b18a2da6b1ae70dc79/?utm_source=claude_desktop",
+                    "authors": "Theo X. Olausson et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 21,
+                    "title": "How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks",
+                    "url": "https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop",
+                    "authors": "Johin Johny Arimbur",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 23,
+                    "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
+                    "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
+                    "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which goes first, generally?": [
         {
             "area": "agile",
@@ -63491,6 +75652,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b695155a15375b7a9d236096a70e2b3d/?utm_source=claude_desktop",
                     "authors": "Venera Arnaoudova et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which group was hurt once access ended?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-14",
+            "claim": "How the assistant is used, not whether it is used, decides whether learning survives",
+            "grade": "moderate",
+            "boundary": "Late-2025 randomized experiments found three of six interaction patterns preserving learning through cognitive engagement. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat. A 2026 field study and experiment found that usage style decides code quality and effort",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+                    "url": "https://consensus.app/papers/details/3fa1c5bedc1a5530bb7ef15044cb4b28/?utm_source=claude_desktop",
+                    "authors": "Hamsa Bastani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 42,
+                    "title": "Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers?",
+                    "url": "https://consensus.app/papers/details/412cc2f09a715e30ab3c47ba08a5cea5/?utm_source=claude_desktop",
+                    "authors": "Guohou Shan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -63590,6 +75784,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which inference-time fix improved accuracy in studies of this problem?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-43",
+            "claim": "Positional bias can be reduced at inference time: calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points",
+            "grade": "moderate",
+            "boundary": "2024 studies on open models and on GPT-4 and Claude 3 Opus era models. Both cost extra computation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+                    "url": "https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=claude_desktop",
+                    "authors": "Cheng-Yu Hsieh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 30,
+                    "title": "Evaluating Language Model Context Windows: A \"Working Memory\" Test and Inference-time Correction",
+                    "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
+                    "authors": "A. Dsouza et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which injection region did the study target?": [
         {
             "area": "databases",
@@ -63604,6 +75824,51 @@ exports.citationsByStem = {
                     "title": "Fawkes: Finding Data Durability Bugs in DBMSs via Recovered Data State Verification",
                     "url": "https://consensus.app/papers/details/904e66f10b865e238a37d9b903a87ed7/?utm_source=claude_desktop",
                     "authors": "Zhiyong Wu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which input change was found to help most?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-12",
+            "claim": "How digits are split into tokens changes arithmetic accuracy: grouping digits from the right, for example with commas, largely improves large-number addition",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4 in 2024, with the gap shrinking as models scale, and a 2025 study reporting +33 percent from right-aligned digit groups",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs",
+                    "url": "https://consensus.app/papers/details/e3d536258ce5551285e16ac247a46ab4/?utm_source=claude_desktop",
+                    "authors": "Aaditya K. Singh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "Broken Tokens? Your Language Model can Secretly Handle Non-Canonical Tokenizations",
+                    "url": "https://consensus.app/papers/details/69253cf5528d590d97b91996b4676024/?utm_source=claude_desktop",
+                    "authors": "Brian Siyuan Zheng et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which input change was found to improve such string tasks?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-13",
+            "claim": "Splitting input into single characters improves string manipulation and code understanding by up to 14 percent, and instruction-tuned models keep up to 93.4 percent of their performance on random tokenizations",
+            "grade": "moderate",
+            "boundary": "20 benchmarks, 2025 instruction-tuned models. The robustness comes from instruction tuning, and base models degrade",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Broken Tokens? Your Language Model can Secretly Handle Non-Canonical Tokenizations",
+                    "url": "https://consensus.app/papers/details/69253cf5528d590d97b91996b4676024/?utm_source=claude_desktop",
+                    "authors": "Brian Siyuan Zheng et al.",
                     "year": 2025
                 }
             ]
@@ -63858,6 +76123,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which issue was more typical of the LLM samples?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-05",
+            "claim": "LLM-generated code has a different defect profile from human code: simpler and more repetitive, with more unused constructs and hardcoded debugging, where human code concentrates maintainability issues",
+            "grade": "moderate",
+            "boundary": "Over 500,000 samples in [7] and 787,562 function pairs in [8], ChatGPT, DeepSeek-Coder and Qwen-Coder, 2024-26. The two studies share authors, so they are not fully independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Human-Written vs. AI-Generated Code: A Large-Scale Study of Defects, Vulnerabilities, and Complexity",
+                    "url": "https://consensus.app/papers/details/aec2cec9c2125e6298f72e6d58a61148/?utm_source=claude_desktop",
+                    "authors": "D. Cotroneo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 8,
+                    "title": "What is the Difference Between Me and You? Benchmarking the Quality Gap Between Human-Written and AI-Generated Code",
+                    "url": "https://consensus.app/papers/details/1a1442b14a885350a565b0ace6de368f/?utm_source=claude_desktop",
+                    "authors": "Cristina Improta et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which issues need the human?": [
         {
             "area": "security",
@@ -63873,6 +76164,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b954b98491a85a1bbc7fca05fb7f427a/?utm_source=claude_desktop",
                     "authors": "Mahmoud Alfadel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which judge change most cut its false positives?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-12",
+            "claim": "A model optimized against a reference-free judge raises the judge's pass rate without raising accuracy, and a judge that solves the problem before it reads the candidate almost stops accepting wrong answers",
+            "grade": "moderate",
+            "boundary": "Qwen3 policies on GSM8K moved the pass rate from 0.72 to 0.94 while true accuracy stayed at 0.20. Committing an answer first cut the false-positive rate from 0.719 to 0.012, 2026. Models also exploit judge format biases on AlpacaEval and Chatbot Arena, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "From Lists to Emojis: How Format Bias Affects Model Alignment",
+                    "url": "https://consensus.app/papers/details/61b06e4418e759c9a695187448c2a317/?utm_source=claude_desktop",
+                    "authors": "Xuan-Chang Zhang et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-47",
+            "claim": "Several judges voting cancel out the bias of each judge",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Majority voting and juries were proposed as mitigations and measured short in three independent studies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 18,
+                    "title": "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health.",
+                    "url": "https://consensus.app/papers/details/407473c8f5a955ea87a21aa4690d157a/?utm_source=claude_desktop",
+                    "authors": "G. Williams et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -64076,6 +76424,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which kind of rule helped the agent on its own?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-18",
+            "claim": "Individually beneficial rules for a coding agent were negative constraints such as \"do not refactor unrelated code\", and individually harmful rules were positive directives such as \"follow code style\"",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-17`, over 25,532 scraped rules. Harmful rules did not visibly accumulate damage in ensemble",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
+                    "authors": "Xing Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which kind performs best there?": [
         {
             "area": "software_testing",
@@ -64167,6 +76534,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aefa98066d475eacaec73d5524ec042f/?utm_source=claude_desktop",
                     "authors": "G. Bavota et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which leaked model shows the larger inflated score?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-28",
+            "claim": "Larger models gain more from contamination: inflation was 2.5 times larger for an 8B model than for a 1B model, up to 30 BLEU points",
+            "grade": "moderate",
+            "boundary": "Controlled contamination in machine translation, 2025. Larger models also gained more on contaminated sets in 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Overestimation in LLM Evaluation: A Controlled Large-Scale Study on Data Contamination's Impact on Machine Translation",
+                    "url": "https://consensus.app/papers/details/44ddaad399bc5a1f902d6664ba4e02cd/?utm_source=claude_desktop",
+                    "authors": "Muhammed Yusuf Kocyigit et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -64366,6 +76759,96 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/49552968ef9e5839bebddbef9a4111fd/",
                     "authors": "Gu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which loop improved results in a 2024 study?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-32",
+            "claim": "Self-correction works when the feedback comes from a reliable outside source, such as code execution, test results or a sound verifier",
+            "grade": "strong",
+            "boundary": "GPT-4 in 2024 gained significantly with a sound external verifier and collapsed with self-critique. 2023 Codex-era self-debugging with unit tests gained up to 12 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 36,
+                    "title": "Teaching Large Language Models to Self-Debug",
+                    "url": "https://consensus.app/papers/details/7cfefb6d86e553ae8a92e0881d16891a/?utm_source=claude_desktop",
+                    "authors": "Xin-Yun Chen et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which measure belongs beside task time?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-09",
+            "claim": "AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks",
+            "grade": "moderate",
+            "boundary": "One controlled study of 60 participants with a single fixed 2025 to 2026 model: 22 percent less time, and a verification-load index partly mediating rising stress. A longitudinal survey found flow and cognitive load eroding while perceived productivity held",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -64732,6 +77215,58 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which mode suits the most complex tasks?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-25",
+            "claim": "The best interaction mode depends on task complexity: inline completion wins on simple work and chat on complex work, and mixing both in one task reduces the benefit",
+            "grade": "moderate",
+            "boundary": "A controlled study with one fixed 2025 to 2026 model and 60 participants, and a 2025 Copilot field study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+                    "url": "https://consensus.app/papers/details/1cc8098c325e5335aa03a1a0d0d5cc79/?utm_source=claude_desktop",
+                    "authors": "Charlotte Brandebusemeyer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which models paid the largest accuracy cost when asked to answer in JSON?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-16",
+            "claim": "The accuracy cost of structured output depends on model capacity: models with headroom absorb it, and models near their limits lose up to 36 points",
+            "grade": "moderate",
+            "boundary": "2026. Claude Haiku lost 36.2 points, mostly to truncation, GPT-4o-mini lost 28 points, and Opus 4.7 still lost 5.3 points on competition math",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "The Format Tax",
+                    "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
+                    "authors": "Ivan Lee et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Capacity, Not Format: Rethinking Structured Reasoning Failures",
+                    "url": "https://consensus.app/papers/details/3a59e70beb1c5d29863e3a0f860e3005/?utm_source=claude_desktop",
+                    "authors": "Heng Fan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which modules hold the next faults?": [
         {
             "area": "software_testing",
@@ -64967,6 +77502,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
                     "authors": "Dogga et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "Which of these faults did the most damage to task success?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-41",
+            "claim": "Rate limiting was the most damaging injected fault for tool-using agents, and LLM workloads make retries and rate limiting more disruptive at the API gateway than conventional workloads do",
+            "grade": "moderate",
+            "boundary": "Gemini 2.0 Flash and GPT-4o over 1,280 episodes in 2026, plus one 2026 enterprise gateway study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions",
+                    "url": "https://consensus.app/papers/details/608943cdd2da5c75bf893b6ab15dc372/?utm_source=claude_desktop",
+                    "authors": "Aayush Gupta",
+                    "year": 2026
+                },
+                {
+                    "n": 65,
+                    "title": "Large Language Models as a Stress Test for Enterprise API Gateways",
+                    "url": "https://consensus.app/papers/details/27bda4bd5882568f9dfbbea761f3f5e1/?utm_source=claude_desktop",
+                    "authors": "Zi-Xin Wang",
+                    "year": 2026
                 }
             ]
         }
@@ -65660,6 +78221,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which perturbation did a stage-wise robustness benchmark find most damaging to tool-calling agents?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-10",
+            "claim": "Perturbed or unreliable tool output is the dominant failure point for tool-calling agents, and good performance with clean tools does not predict recovery from recoverable tool failures",
+            "grade": "moderate",
+            "boundary": "Two 2026 benchmarks, seven models in one. Recovery hints helped more than extra inference budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "ToolRobustBench: Stage-Wise Perturbation Evaluation and Failure Diagnosis for Tool-Calling Agents",
+                    "url": "https://consensus.app/papers/details/821d89ab7f8d5af2a99fbfc27d409852/?utm_source=claude_desktop",
+                    "authors": "YiShan Zheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 14,
+                    "title": "Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability",
+                    "url": "https://consensus.app/papers/details/d402536b68e0515a806f242d223cb40f/?utm_source=claude_desktop",
+                    "authors": "Yang Tian et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which phase did practitioners rate most impactful?": [
         {
             "area": "security",
@@ -66081,6 +78668,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which property most raises acceptance of wrong suggestions?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-17",
+            "claim": "Higher code complexity raises the rate at which reviewers accept incorrect suggested revisions",
+            "grade": "moderate",
+            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "Automation bias and verification complexity: a systematic review",
+                    "url": "https://consensus.app/papers/details/b0aec7525d9b564d8dbbd0a9dd206fd9/?utm_source=claude_desktop",
+                    "authors": "D. Lyell et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-42",
+            "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which property should you sort on?": [
         {
             "area": "software_testing",
@@ -66115,6 +78759,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
                     "authors": "Megan Maton et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which pull request profile is most likely to integrate?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-36",
+            "claim": "Small agent pull requests with engaged, quick reviewers are more likely to integrate, and large change sizes lower the odds of a merge",
+            "grade": "moderate",
+            "boundary": "Logistic regression in [59], association rules in [60] and 33,000 PRs in [53], 2025 agents on AIDev",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub",
+                    "url": "https://consensus.app/papers/details/53381ddba9175a3bbd994695892e0535/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "When AI Teammates Meet Code Review: Collaboration Signals Shaping the Integration of Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/00e7fbfb4a6452e083d487713c91383a/?utm_source=claude_desktop",
+                    "authors": "Costain Nachuma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "Why and When Agentic Pull Requests are (not) Accepted: An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/70a810418c705862939a22a582514cb5/?utm_source=claude_desktop",
+                    "authors": "M. Strauß et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -66195,6 +78872,115 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which relation between the two was reported?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-20",
+            "claim": "Models that score higher on HumanEval tend to invent fewer packages",
+            "grade": "moderate",
+            "boundary": "Correlational, across 2025 models and several languages. A heuristic for choosing a model, not a cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities",
+                    "url": "https://consensus.app/papers/details/183ca5a0d1445ac0ad9ac1081d1330ad/?utm_source=claude_desktop",
+                    "authors": "Arjun Krishna et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which reliance pattern finished fast without comprehension?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-12",
+            "claim": "Developers who used an assistant were less able to explain the code they had just produced, by 12.5 percent on technical questions, while task completeness more than doubled",
+            "grade": "moderate",
+            "boundary": "69 participants, students and professionals, with a 2024 to 2025 Copilot-class assistant. A second study of 21 developers on change tasks in 2025 to 2026 found the AI-steered developers fastest and least comprehending",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "More Code, Less Understanding? On the Impact of AI Assistants on Developers’ Productivity and Code Ownership",
+                    "url": "https://consensus.app/papers/details/a33237af818254beaaf3e90a3e5459f8/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Grasping AI Reliance in Program Comprehension and Coding through the AIRELI Persona Taxonomy",
+                    "url": "https://consensus.app/papers/details/7a80da6fa300599ea5c639742baa9eea/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which retrieval design does the evidence favor for unfamiliar domains?": [
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-30",
+            "claim": "Combining keyword and dense retrieval outperforms either alone, most clearly out of domain and outside English",
+            "grade": "strong",
+            "boundary": "2021 to 2023 retrievers and commercial embedding APIs. One study found 20.4 percent relative gain over the dense model and 9.54 percent over the keyword model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Mr. TyDi: A Multi-lingual Benchmark for Dense Retrieval",
+                    "url": "https://consensus.app/papers/details/6b980204ec745981af9c75f4d2056630/?utm_source=claude_desktop",
+                    "authors": "Xinyu Crystina Zhang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 51,
+                    "title": "Evaluating Embedding APIs for Information Retrieval",
+                    "url": "https://consensus.app/papers/details/3b6c42b713605759b78c7aa097529529/?utm_source=claude_desktop",
+                    "authors": "Ehsan Kamalloo et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "context_retrieval",
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+                    "url": "https://consensus.app/papers/details/cd080751b3f35484b25d10092d717f81/?utm_source=claude_desktop",
+                    "authors": "Nandan Thakur et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 46,
+                    "title": "Out-of-Domain Semantics to the Rescue! Zero-Shot Hybrid Retrieval Models",
+                    "url": "https://consensus.app/papers/details/ae9c8fe47a58523e89751b5ecd4a6ff6/?utm_source=claude_desktop",
+                    "authors": "Tao Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 48,
+                    "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
+                    "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
+                    "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which review property most predicts that?": [
         {
             "area": "code_quality",
@@ -66221,6 +79007,82 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which reviewers caught AI errors most reliably?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-38",
+            "claim": "Reviewers who are skeptical of AI catch its errors more reliably, and requiring a correction for each flagged error made people accept more incorrect suggestions",
+            "grade": "moderate",
+            "boundary": "2,784 participants on an annotation task, not code, 2025. It speaks to who reviews and how the review is set up",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Bias in the Loop: How Humans Evaluate AI-Generated Suggestions",
+                    "url": "https://consensus.app/papers/details/30ea9cdb30c05a549f230f5b3b8cd97b/?utm_source=claude_desktop",
+                    "authors": "Jacob Beck et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which risk do you check first?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-16",
+            "claim": "Code-generating models recommend packages that do not exist, at 5.2 percent or more for commercial models and 21.7 percent for open-source models",
+            "grade": "strong",
+            "boundary": "16 models and 576,000 samples in 2024, replicated on five frontier models in 2026, and a third study across languages. Rates vary with model, language and task specificity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+                    "url": "https://consensus.app/papers/details/8c6abe5c84b35eb795047f53c1ab6b38/?utm_source=claude_desktop",
+                    "authors": "Joseph Spracklen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                },
+                {
+                    "n": 21,
+                    "title": "Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities",
+                    "url": "https://consensus.app/papers/details/183ca5a0d1445ac0ad9ac1081d1330ad/?utm_source=claude_desktop",
+                    "authors": "Arjun Krishna et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-18",
+            "claim": "Current models no longer invent package names",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The 2026 frontier cohort still invents them at about 5 percent, and invented names persist across repeated requests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which risk does that not address?": [
         {
             "area": "agile",
@@ -66236,6 +79098,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e359202561075b9eb2992d25dbfa6ed5/?utm_source=claude_desktop",
                     "authors": "B. Ramesh et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which root cause did 37.3 percent of the bugs share?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-49",
+            "claim": "37.3 percent of 3.8K reported bugs in Claude Code, Codex CLI and Gemini CLI stem from API, integration or configuration errors",
+            "grade": "moderate",
+            "boundary": "One 2026 study of public GitHub issues. API errors were the most common symptom at 18.3 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Engineering Pitfalls in AI Coding Tools: An Empirical Study of Bugs in Claude Code, Codex, and Gemini CLI",
+                    "url": "https://consensus.app/papers/details/0020add312c5549c935ef34b758b66a9/?utm_source=claude_desktop",
+                    "authors": "Ruixin Zhang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -66312,6 +79193,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
                     "authors": "Azeem Ahmad et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which safeguard most reliably stops it?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-39",
+            "claim": "A constraint enforced in the environment beats the same constraint asked for in the prompt: hardening the environment cut exploit rates by 87.7 percent relative, executable checks raised compliance from 67.0 to 88.3 percent, and locking the evaluator eliminated tampering",
+            "grade": "moderate",
+            "boundary": "Three 2026 studies: 13 frontier models on reward-hacking tasks, SWE-bench Lite with compiled instruction files, and two backbones on ML-engineering tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+                    "url": "https://consensus.app/papers/details/e1e1240c4d545d4c8fd9f15a0629b7f5/?utm_source=claude_desktop",
+                    "authors": "Kunvar Thaman",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "ContextCov: Deriving and Enforcing Executable Constraints from Agent Instruction Files",
+                    "url": "https://consensus.app/papers/details/fab8fe74aeeb5884be3cb115a030ee0b/?utm_source=claude_desktop",
+                    "authors": "Reshabh K Sharma",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents",
+                    "url": "https://consensus.app/papers/details/63af8ba74bfd5c42b62a9ae983d69167/?utm_source=claude_desktop",
+                    "authors": "Yonas Atinafu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-40",
+            "claim": "Telling an agent in the prompt not to do something is enough to stop it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: agents kept exploiting a shortcut in over 50 percent of runs when told not to, defense prompts alone did not make 2024 agents safe, and prompt-only rules reached 67.0 percent compliance",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "BAITBENCH: Measuring Agent Reward Hacking with Optional Shortcuts Planted in ML Tasks",
+                    "url": "https://consensus.app/papers/details/f0c0369de10d5fe39e83987c4c436a5e/?utm_source=claude_desktop",
+                    "authors": "Pradyumna Shyama Prasad et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+                    "url": "https://consensus.app/papers/details/8575ac81abae5ecd8984e258248f7870/?utm_source=claude_desktop",
+                    "authors": "Zhe-Xin Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 56,
+                    "title": "ContextCov: Deriving and Enforcing Executable Constraints from Agent Instruction Files",
+                    "url": "https://consensus.app/papers/details/fab8fe74aeeb5884be3cb115a030ee0b/?utm_source=claude_desktop",
+                    "authors": "Reshabh K Sharma",
+                    "year": 2026
                 }
             ]
         }
@@ -66439,6 +79384,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which scorer tracks human ratings of code translations more closely?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-15",
+            "claim": "For code translation and generation, judges that output a score directly correlate with human scores far better than lexical metrics: Pearson 81.32 against 34.23 for ChrF++ on code translation",
+            "grade": "moderate",
+            "boundary": "Seven judge methods on three 2024 software engineering datasets. Lexical answer matching correlated poorly with humans across 36 models and 15 tasks, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Can LLMs Replace Human Evaluators? An Empirical Study of LLM-as-a-Judge in Software Engineering",
+                    "url": "https://consensus.app/papers/details/aff14473825a5b14a5320d5a44fbe6a8/?utm_source=claude_desktop",
+                    "authors": "Rui-Qi Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "BERT-as-a-Judge: A Robust Alternative to Lexical Methods for Efficient Reference-Based LLM Evaluation",
+                    "url": "https://consensus.app/papers/details/c9974471bb5358bcb3f48ffdeced4894/?utm_source=claude_desktop",
+                    "authors": "Hippolyte Gisserot-Boukhlef et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which second factor held up best?": [
         {
             "area": "security",
@@ -66492,6 +79463,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c574cf5763b8535f95c791b81465f08d/",
                     "authors": "Kasture et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which sessions can the payload attack?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-22",
+            "claim": "Instructions already planted in an agent's persistent memory attack the current and later sessions",
+            "grade": "moderate",
+            "boundary": "Claude Code and Codex on Claude Haiku 4.5, Opus 4.7, GPT-5.2 and GPT-5.5 in 2026, and a second study writing poisoned memories at up to 99.8 percent on GPT-5.5",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Bad Memory: Evaluating Prompt Injection Risks from Memory in Agentic Systems",
+                    "url": "https://consensus.app/papers/details/3368b451e2f255f1be790a5053102f76/?utm_source=claude_desktop",
+                    "authors": "Soham U. Gadgil et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 34,
+                    "title": "Hidden in Memory: Sleeper Memory Poisoning in LLM Agents",
+                    "url": "https://consensus.app/papers/details/738c8c6726f357ec9ffc72a670af99c3/?utm_source=claude_desktop",
+                    "authors": "Sidharth Pulipaka et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which setting feature best separates the two results?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-03",
+            "claim": "Experienced developers working on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools",
+            "grade": "moderate",
+            "boundary": "16 developers, 246 randomized tasks, Cursor with Claude 3.5 and 3.7 Sonnet, February to June 2025. A student study with 2023-era assistants also found that experienced participants could take longer. The setting is the opposite of the greenfield tasks in `-01` and `-04`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 38,
+                    "title": "How far are AI-powered programming assistants from meeting developers' needs?",
+                    "url": "https://consensus.app/papers/details/a7618aa0e4cc5a3e8f03afeadf252daa/?utm_source=claude_desktop",
+                    "authors": "Xin Tan et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -66705,6 +79728,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
                     "authors": "Hyunsook Do et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which simple mitigation did a 2025 study report?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-03",
+            "claim": "Input length alone lowers accuracy even when the model retrieves every relevant fact, by 13.9 to 85 percent across math, question answering and coding",
+            "grade": "moderate",
+            "boundary": "Five open and closed models in 2025, well inside their claimed context lengths. The drop held with whitespace padding and with the padding masked. Asking the model to recite the evidence first recovered up to 4 points on GPT-4o",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-05",
+            "claim": "A model uses everything that fits inside its context window equally well",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: position matters, length alone costs accuracy, and literal-match tests overstate the window. A window size is a capacity, not a measure of use",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                    "url": "https://consensus.app/papers/details/e1b180f71d3555a5b4b10bfddc86ae63/?utm_source=claude_desktop",
+                    "authors": "Nelson F. Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+                    "url": "https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=claude_desktop",
+                    "authors": "Yu-Feng Du et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+                    "url": "https://consensus.app/papers/details/0f219c1bc4d25d6684cedfae09121171/?utm_source=claude_desktop",
+                    "authors": "Ali Modarressi et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -67067,6 +80140,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which strategy improved final-turn quality on every model tested?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-13",
+            "claim": "Re-running the earlier turns' tests on each new change, with rollback on failure, was the only strategy that improved final-turn quality on every model",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-12`: 75.8 to 87.9 percent on DeepSeek-V3 and 31.6 to 47.3 percent on Llama-3.1-8B",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Regression Accumulation in Multi-turn LLM Programming Conversations",
+                    "url": "https://consensus.app/papers/details/26423b7267cf5f69ab73a23dd3989b92/?utm_source=claude_desktop",
+                    "authors": "Yong-Hui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which structural property predicted heavy updates?": [
         {
             "area": "databases",
@@ -67172,6 +80264,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4aad16d49ee15e7fb3a601733326d689/?utm_source=claude_desktop",
                     "authors": "Jadson Santos et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which subset method for score prediction is hard to beat?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-41",
+            "claim": "Predicting a full benchmark score from a random subset plus a regression beats most careful subset-selection methods, and every method fails on a new model stronger than those it has seen",
+            "grade": "moderate",
+            "boundary": "11 methods across 19 benchmarks, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "How Benchmark Prediction from Fewer Data Misses the Mark",
+                    "url": "https://consensus.app/papers/details/69ee9ed2abdf56eb97000a69b7e6b759/?utm_source=claude_desktop",
+                    "authors": "Guan-Hua Zhang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -67323,6 +80434,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which task property lowered tool-call accuracy most across ten models in a 2026 benchmark?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-08",
+            "claim": "The number of calls needed in one response lowers tool-call accuracy most, by a factor of 1.59, ahead of optional parameters at 1.37 and parameter count at 1.22",
+            "grade": "moderate",
+            "boundary": "Ten 2026 models including GPT-5 Mini and Grok 4.1 Fast. Recall lagged precision, so models miss calls more than they make wrong ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "MultiCAT-Bench: A Multi-Categorical Agent Tool Use Benchmark",
+                    "url": "https://consensus.app/papers/details/8a38d4401e8255528b2184187868ebb1/?utm_source=claude_desktop",
+                    "authors": "A. Vyatkin et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which task stayed unsolved by tooling?": [
         {
             "area": "databases",
@@ -67338,6 +80468,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bd4733c3901154d48e87a8ffc8831b49/?utm_source=claude_desktop",
                     "authors": "J. Delplanque et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which task type merges best for agents?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-33",
+            "claim": "Agent-authored pull requests merge less often than human ones in the same repositories, worst on bug-fix and performance tasks and best on documentation and CI",
+            "grade": "moderate",
+            "boundary": "Codex, Copilot, Cursor, Claude Code and Devin, 2025, in [52], [53] and [54]. All three use AIDev",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Bug-Fixing in the Age of AI: Human vs. Agentic Pull Requests",
+                    "url": "https://consensus.app/papers/details/bf7478c478f651f0bccabc0519af4b85/?utm_source=claude_desktop",
+                    "authors": "R. Domingues et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 53,
+                    "title": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub",
+                    "url": "https://consensus.app/papers/details/53381ddba9175a3bbd994695892e0535/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 54,
+                    "title": "When Code Authors Are Agents: A Large-Scale Study of Human–Agent Collaboration in Pull Requests",
+                    "url": "https://consensus.app/papers/details/be085b70b769565abf699a14428b62d1/?utm_source=claude_desktop",
+                    "authors": "A. Njoku et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -67364,6 +80527,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
                     "authors": "Linghuan Hu et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which temperature do studies of code generation favor?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-07",
+            "claim": "For code generation, higher temperature raises the rate of failing and non-executable code, and single-attempt correctness is best below a temperature of about 0.5",
+            "grade": "moderate",
+            "boundary": "GPT-era models on Python tasks, 2024 to 2025: 14,742 generated segments in one study, and ChatGPT bug fixes at temperatures 0, 0.5 and 1 in another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Optimizing Large Language Model Hyperparameters for Code Generation",
+                    "url": "https://consensus.app/papers/details/1931ddef65675557aed51a772784dfb5/?utm_source=claude_desktop",
+                    "authors": "Chetan Arora et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 10,
+                    "title": "Analyzing the Instability of Large Language Models in Automated Bug Injection and Correction",
+                    "url": "https://consensus.app/papers/details/0abafb37cc89570882ed08305b21e797/?utm_source=claude_desktop",
+                    "authors": "M. Er et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -67463,6 +80652,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
                     "authors": "X. Liu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which topic did the files rarely cover?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-20",
+            "claim": "Developers' agent context files rarely set non-functional guardrails: security appears in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures",
+            "grade": "moderate",
+            "boundary": "2,303 context files from 1,925 repositories, 2025. Descriptive, and says nothing about model behavior",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
+                    "url": "https://consensus.app/papers/details/1f84c883149f520087f88dd8da8ca20b/?utm_source=claude_desktop",
+                    "authors": "Worawalan Chatlatanagulchai et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -67823,6 +81031,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
                     "authors": "Muhammad Firhard Roslan et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which was better calibrated for ChatGPT, GPT-4 and Claude in 2023?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-25",
+            "claim": "For chat models tuned with human feedback, a confidence the model states in words is better calibrated than its token probabilities, often by half the calibration error",
+            "grade": "moderate",
+            "boundary": "ChatGPT, GPT-4 and Claude in 2023, on TriviaQA, SciQ and TruthfulQA. Better than token probabilities is not the same as well calibrated, see `-22`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback",
+                    "url": "https://consensus.app/papers/details/2291ace7a4c85663a0c794a75e4de0f2/?utm_source=claude_desktop",
+                    "authors": "Katherine Tian et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -68650,6 +81877,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Why did measurements find stalls in token rendering?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-29",
+            "claim": "Streamed chat responses stall under unstable networks because one lost packet blocks the rendering of later tokens that already arrived",
+            "grade": "moderate",
+            "boundary": "A 2024 measurement of ChatGPT, Claude and Bard, with the fix tested in simulation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Chatterbox: Robust Transport for LLM Token Streaming under Unstable Network",
+                    "url": "https://consensus.app/papers/details/cecc2b9dc13b594a9beedd7ced7d3ecb/?utm_source=claude_desktop",
+                    "authors": "Hanchen Li et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why did nobody report it sooner?": [
         {
             "area": "observability",
@@ -69076,6 +82322,63 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "Why does the unchanged prompt now do worse?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-28",
+            "claim": "The behavior of a model service behind an unchanged name changes over time, sometimes sharply",
+            "grade": "strong",
+            "boundary": "GPT-4 March to June 2023 fell from 84 to 51 percent on prime identification. The GPT-4 series drifted across days in 2023 to 2024, and a 2026 ten-week study found one of three families degrading mid-study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "GPT-4 Performance, Nondeterminism, and Drift in Genetic Literature Review",
+                    "url": "https://consensus.app/papers/details/2b2d1fffe32e5e99bd1225cc9d5c1cd1/?utm_source=claude_desktop",
+                    "authors": "Samuel J. Aronson et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+                    "url": "https://consensus.app/papers/details/f6c4e41e5ee9597aa9bfdc0ef5666eba/?utm_source=claude_desktop",
+                    "authors": "Thomas Wiese",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-30",
+            "claim": "A named model behaves the same over time, and a newer version is better at everything",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "Robustness Over Time: Understanding Adversarial Examples' Effectiveness on Longitudinal Versions of Large Language Models",
+                    "url": "https://consensus.app/papers/details/e6533c120adc53938a130aa61c2568e9/?utm_source=claude_desktop",
+                    "authors": "Yugeng Liu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Why has nobody done it?": [
         {
             "area": "code_quality",
@@ -69148,6 +82451,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bd0f9b94bd94536c828bd9b8504eb07c/",
                     "authors": "Mogul et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Why is green CI weak evidence here?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-09",
+            "claim": "Tests that an LLM writes for faulty code inherit the fault, so the code and its tests agree on the wrong behavior",
+            "grade": "strong",
+            "boundary": "Fault detection fell from 25 to 14 percent when tests followed faulty code in agentic workflows in [15]. Real-world bug detection fell 47 percent across 11 models in [16]. Five techniques and Claude Code produced incorrect or incomplete suites in [14], 2025-26",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Measuring the Influence of Incorrect Code on Test Generation",
+                    "url": "https://consensus.app/papers/details/b9177535ccdc500689b6f55c05cb2ca8/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2024
                 }
             ]
         }

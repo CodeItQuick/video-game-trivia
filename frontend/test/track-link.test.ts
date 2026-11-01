@@ -3,29 +3,29 @@ import { LINKABLE_TRACK_IDS, trackFromLocation } from '../src/track-link';
 
 /**
  * QUIZ-129. The whole app is one URL, so this param is the only thing that can
- * carry a link to a track. An id it does not recognise must fall back to the
- * lobby rather than render an empty page.
+ * carry a link to a track. QUIZ-308: an id it does not recognise is reported
+ * as unknown, so the page can say the link is broken.
  */
 describe('trackFromLocation', () => {
   it('reads the track a link names', () => {
-    expect(trackFromLocation('?track=backend-developer')).toBe('backend-developer');
+    expect(trackFromLocation('?track=backend-developer')).toEqual({ kind: 'track', id: 'backend-developer' });
   });
 
   it('reads it alongside other params', () => {
-    expect(trackFromLocation('?utm_source=slack&track=backend-developer')).toBe('backend-developer');
+    expect(trackFromLocation('?utm_source=slack&track=backend-developer')).toEqual({ kind: 'track', id: 'backend-developer' });
   });
 
-  it('answers null when no track is named', () => {
-    expect(trackFromLocation('')).toBeNull();
-    expect(trackFromLocation('?other=1')).toBeNull();
+  it('answers none when no track is named', () => {
+    expect(trackFromLocation('')).toEqual({ kind: 'none' });
+    expect(trackFromLocation('?other=1')).toEqual({ kind: 'none' });
   });
 
-  it('answers null for a track that is not linkable, so the lobby is the fallback', () => {
-    expect(trackFromLocation('?track=astronaut')).toBeNull();
+  it('answers unknown for a track that is not linkable', () => {
+    expect(trackFromLocation('?track=astronaut')).toEqual({ kind: 'unknown' });
   });
 
-  it('answers null for an empty track param rather than requesting an empty id', () => {
-    expect(trackFromLocation('?track=')).toBeNull();
+  it('answers none for an empty track param rather than requesting an empty id', () => {
+    expect(trackFromLocation('?track=')).toEqual({ kind: 'none' });
   });
 
   it('names at least the backend developer track as linkable', () => {

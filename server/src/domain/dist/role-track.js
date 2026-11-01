@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.roleTracks = exports.backendDeveloperTrack = void 0;
+exports.roleTracks = exports.aiAssistedDeveloperTrack = exports.backendDeveloperTrack = void 0;
 exports.trackById = trackById;
 exports.isBuilt = isBuilt;
 exports.trackProblems = trackProblems;
@@ -27,7 +27,27 @@ exports.backendDeveloperTrack = {
         branch('observability', 'Observability', 'observability', ['devops']),
     ],
 };
-exports.roleTracks = [exports.backendDeveloperTrack];
+/**
+ * The second role, E24. Each branch carries a null type until its bank is
+ * wired, so the graph is drawn whole from the start.
+ */
+exports.aiAssistedDeveloperTrack = {
+    id: 'ai-assisted-developer',
+    label: 'AI-Assisted Developer',
+    branches: [
+        branch('prompting', 'Prompting', 'prompting'),
+        branch('llm-fundamentals', 'How LLMs Work', 'llm-fundamentals'),
+        branch('context-retrieval', 'Context & Retrieval', 'context-retrieval', ['llm-fundamentals']),
+        branch('llm-evaluation', 'Evaluating LLM Output', 'llm-evaluation', ['llm-fundamentals']),
+        branch('llm-apis', 'Building on LLM APIs', 'llm-apis', ['llm-fundamentals']),
+        branch('ai-code-review', 'Reviewing AI-Generated Code', 'ai-code-review', ['prompting']),
+        branch('ai-workflow', 'AI-Assisted Workflow', 'ai-workflow', ['prompting']),
+        branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
+        branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
+        branch('ai-security', 'AI Security', 'ai-security', ['agentic-coding']),
+    ],
+};
+exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloperTrack];
 /** The track with this id, or undefined. Callers answer 404 on undefined. */
 function trackById(id) {
     return exports.roleTracks.find(track => track.id === id);

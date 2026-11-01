@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import type { Quiz } from './quiz-catalog';
+import { trackBranches, type Quiz } from './quiz-catalog';
 
 /**
  * Driving a candidate through a sitting: the steps every spec needs, none of
@@ -13,12 +13,12 @@ import type { Quiz } from './quiz-catalog';
 /**
  * The track, from a cold start. QUIZ-297.
  *
- * The one place that knows how the app is entered. Since QUIZ-298 the track
- * is the page `/` renders, so entering it is the `goto` and nothing else.
+ * The one place that knows how the app is entered. `/` opens only the
+ * first track, so a track is entered by its link.
  */
-export async function openTrack(page: Page) {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
+export async function openTrack(page: Page, trackId = 'backend-developer') {
+    await page.goto(`/?track=${trackId}`);
+    await expect(page.locator('#start-role-test')).toBeVisible();
 }
 
 /**
@@ -33,7 +33,7 @@ export async function openTrack(page: Page) {
  * hint and gates nothing, which `CONTEXT.md` holds as an invariant.
  */
 export async function startBranch(page: Page, branchId: string) {
-    await openTrack(page);
+    await openTrack(page, trackBranches.find(branch => branch.branchId === branchId)?.trackId);
 
     const start = page.locator(`#start-branch-${branchId}`);
     await expect(start).toBeVisible();

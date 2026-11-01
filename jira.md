@@ -42,6 +42,7 @@
 | E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
 | E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
 | E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 |
+| E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 |
 
 ---
 
@@ -15290,6 +15291,635 @@ nearest its ceiling, which is where the next pass on this bank starts.
 
 ---
 
+## E24 — AI-Assisted Developer Track
+
+Filed on 2026-10-31 from a planning question: what does a new path for AI
+prompting involve? QUIZ-084 opened the ledger at L1. Nothing after it was
+filed. The user chose a second role track over a branch on the Backend
+Developer track.
+
+**Widened the same day.** The user asked for a track as full as the Backend
+Developer track, with its own quiz types, and chose ten branches:
+
+| Branch | Depends on |
+|---|---|
+| `prompting` | — |
+| `llm-fundamentals` | — |
+| `context-retrieval` | `llm-fundamentals` |
+| `llm-evaluation` | `llm-fundamentals` |
+| `llm-apis` | `llm-fundamentals` |
+| `ai-code-review` | `prompting` |
+| `ai-workflow` | `prompting` |
+| `ai-governance` | `prompting` |
+| `agentic-coding` | `llm-apis`, `context-retrieval` |
+| `ai-security` | `agentic-coding` |
+
+Each branch is two tickets: a ledger to L2, then a branch on the track keyed to
+it. The ledger is usable alone as a graded answer, as QUIZ-084 was. A branch
+ticket depends on the branch tickets of its prerequisites, because
+`trackProblems` rejects a dependency that is not a branch of the track.
+
+**Two banks may not own one subject (ADR 0003).** The security ledger already
+grades AI-generated code claims (`security-48`, `-68`, `-75`, `-135`), and
+the code quality ledger grades claims on the impact of AI-assisted coding. The
+ledger tickets for `ai-code-review`, `ai-workflow` and `ai-security` settle
+those lines before any claim is graded.
+
+A bank, a questioner and a track entry are one ticket here, not three. A bank
+that no track names is unreachable, so the layer split in "How tickets are
+split" applies.
+
+---
+
+### QUIZ-305 · Take the prompting ledger to L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E24 on 2026-10-31. `prompting.md` says that no
+question may come from an L1 grade, and every grade there rests on one query.
+
+**Value alone:** a graded answer to six beliefs that practitioners hold about
+prompting, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- The pass aims at practitioner belief, one query for each of the six
+  candidates in `## Open gaps` of `docs/research/practice/prompting.md`
+- One further query covers multi-turn and agentic use
+- Every new claim names the model generation it was measured on
+- `-18` and `-27` rest on more than two studies, or keep `contested` with
+  the reason logged
+- `Maturity:` reads L2, and `## Open gaps` is rewritten for L3
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
+- **One rung only.** No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/prompting.md` at
+Maturity L2 after two passes, 77 claims: 10 strong, 51 moderate, 3 contested, 13 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `prompting` (`8cd8cd3`).
+
+---
+
+### QUIZ-306 · Open an AI-Assisted Developer track with a prompting branch
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-305
+**Discovered by:** planning E24 on 2026-10-31.
+
+**Value alone:** a player who opens `?track=ai-assisted-developer` sits a
+prompting quiz keyed to evidence, inside a track that rates it. The track id is
+an assumption made at filing and is open to change.
+
+Today `roleTracks` in `domain/src/role-track.ts` holds one track, and
+`LINKABLE_TRACKS` in `frontend/src/track-link.ts` is a second list of the
+same ids. `/api/track` in `server/src/app.js` already returns 404 for an id
+that `trackById` does not know.
+
+**Acceptance Criteria:**
+- `domain/src/prompting_questions/{junior,mid,senior,staff}.ts` exist, the
+  path that the ledger `Banks:` line names, with 10 questions a tier
+- Every question is keyed to a claim graded at L2, per
+  `keying-a-bank-to-its-ledger`
+- The quiz is wired per `adding-a-quiz`: `questioner-factory.ts`,
+  `quiz-registry.ts` and `frontend/src/quizzes/prompting/`
+- A second `RoleTrack` in `roleTracks` holds the `prompting` branch alone.
+  Later E24 tickets add the other nine. `trackProblems` returns an empty list
+- `LINKABLE_TRACKS` names the new track
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `aiAssistedDeveloperTrack` in `domain/src/role-track.ts`
+draws all ten branches and is in `roleTracks`. `LINKABLE_TRACKS` names it. The
+factory builds a role test per track, and `RoleTrack.vue` starts the role test of
+the track it shows. `prompting_questions/` holds 40 questions keyed to the L2
+ledger. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-307 · Let a player choose a track at `/`
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-306
+**Discovered by:** planning E24 on 2026-10-31. NOW.md names a second track as
+the moment that `/` needs a chooser.
+
+`DEFAULT_TRACK` in `frontend/src/track-link.ts` opens the Backend Developer
+track while there is only one. With two tracks, a player who opens `/` cannot
+find the second track without its link.
+
+**Value alone:** both tracks are reachable from the page that the app opens on.
+
+**Acceptance Criteria:**
+- `/` with no `?track=` shows one entry for each track in `roleTracks`
+- Choosing an entry opens that track, and its link carries `?track=`
+- `/?track=<known id>` opens that track directly, as today
+- Tests, build and linter pass in `frontend/`, and the Playwright suite passes
+
+**Shipped:** 2026-10-31. The chooser shipped dormant with QUIZ-308 and shows now
+that `LINKABLE_TRACKS` holds two tracks. Each entry is a plain `?track=` link,
+so the URL carries the choice. `e2e/support/candidate.ts` enters a track by its
+link. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-308 · An unknown `?track=` id shows not found instead of the default track
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-306
+**Discovered by:** planning E24 on 2026-10-31. NOW.md names a second track as
+the moment that an unknown id must stop falling back.
+
+`trackFromLocation` in `frontend/src/track-link.ts` returns null for an id
+that is not in `LINKABLE_TRACK_IDS`, so a mistyped link opens the Backend
+Developer track. With one track that was harmless. With two, a player who
+mistypes the AI-Assisted Developer link sits the wrong track and is not told.
+
+**Value alone:** a broken track link says that it is broken.
+
+**Acceptance Criteria:**
+- `?track=<unknown id>` shows a not-found screen with a link to `/`
+- No `?track=` at all still opens the app as it does today
+- A test covers the unknown id, and one covers the missing parameter
+- Tests, build and linter pass in `frontend/`
+
+**Shipped:** 2026-10-31. `trackFromLocation` in `frontend/src/track-link.ts` returns
+`none`, `unknown` or a track, and `GamePage.vue` opens `#track-not-found` with a
+link to `/` for `unknown`. The QUIZ-307 chooser shipped in the same change and
+stays dormant until a second track exists. Frontend 697 tests pass, the build
+passes, and `e2e/role-track.spec.ts` passes 15. `frontend/` has no linter.
+
+---
+
+
+### QUIZ-309 · Open a How LLMs Work evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `llm-fundamentals` branch. It covers tokens, context windows, sampling and temperature, hallucination, and how a model generation changes a finding.
+
+**Value alone:** a graded answer to what is known about how llms work,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `llm_fundamentals`, with
+  its bounds
+- `docs/research/practice/llm_fundamentals.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/llm_fundamentals.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/llm_fundamentals.md` at
+Maturity L2 after two passes, 41 claims: 8 strong, 24 moderate, 1 contested, 8 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `llm_fundamentals` (`8cd8cd3`).
+
+---
+
+### QUIZ-310 · Add the How LLMs Work branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-309, QUIZ-306
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+How LLMs Work branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-309 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `llm-fundamentals` branch labelled How LLMs Work, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/llm_fundamentals_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`llm-fundamentals` into the factory, the registry and the track, and enabled `llm_fundamentals`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-311 · Open a Context & Retrieval evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `context-retrieval` branch. It covers retrieval augmentation, embeddings, what to put in a context window, and how long contexts degrade.
+
+**Value alone:** a graded answer to what is known about context & retrieval,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `context_retrieval`, with
+  its bounds
+- `docs/research/practice/context_retrieval.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/context_retrieval.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/context_retrieval.md` at
+Maturity L2 after two passes, 54 claims: 15 strong, 28 moderate, 1 contested, 1 unsupported, 9 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `context_retrieval` (`8cd8cd3`).
+
+---
+
+### QUIZ-312 · Add the Context & Retrieval branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-311, QUIZ-310
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Context & Retrieval branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-311 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `context-retrieval` branch labelled Context & Retrieval depending on `llm-fundamentals`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/context_retrieval_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`context-retrieval` into the factory, the registry and the track, and enabled `context_retrieval`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-313 · Open a Evaluating LLM Output evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `llm-evaluation` branch. It covers eval sets, a model used as a judge, testing nondeterministic output, and benchmark contamination.
+
+**Value alone:** a graded answer to what is known about evaluating llm output,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `llm_evaluation`, with
+  its bounds
+- `docs/research/practice/llm_evaluation.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/llm_evaluation_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/llm_evaluation.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/llm_evaluation.md` at
+Maturity L2 after two passes, 48 claims: 6 strong, 32 moderate, 3 contested, 7 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `llm_evaluation` (`8cd8cd3`).
+
+---
+
+### QUIZ-314 · Add the Evaluating LLM Output branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-313, QUIZ-310
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Evaluating LLM Output branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/llm_evaluation_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-313 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `llm-evaluation` branch labelled Evaluating LLM Output depending on `llm-fundamentals`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/llm_evaluation_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`llm-evaluation` into the factory, the registry and the track, and enabled `llm_evaluation`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-315 · Open a Building on LLM APIs evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `llm-apis` branch. It covers tool calls, structured output, streaming, cost, caching and rate limits.
+
+**Value alone:** a graded answer to what is known about building on llm apis,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `llm_apis`, with
+  its bounds
+- `docs/research/practice/llm_apis.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/llm_apis.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/llm_apis.md` at
+Maturity L2 after two passes, 49 claims: 7 strong, 35 moderate, 1 contested, 6 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `llm_apis` (`8cd8cd3`).
+
+---
+
+### QUIZ-316 · Add the Building on LLM APIs branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-315, QUIZ-310
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Building on LLM APIs branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-315 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `llm-apis` branch labelled Building on LLM APIs depending on `llm-fundamentals`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/llm_apis_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`llm-apis` into the factory, the registry and the track, and enabled `llm_apis`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-317 · Open a Reviewing AI-Generated Code evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `ai-code-review` branch. It covers defects in generated code, review effort, trust in suggestions, and what review misses.
+
+**Value alone:** a graded answer to what is known about reviewing ai-generated code,
+useful whether or not a question is ever written from it.
+
+**Overlap to settle first.** The security ledger grades `security-48`, `-68`, `-75` and `-135` on AI-generated code. Read `domain/src/security_questions/security-categories.ts` and settle which ledger owns each claim before grading (ADR 0003).
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `ai_code_review`, with
+  its bounds
+- `docs/research/practice/ai_code_review.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/ai_code_review.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/ai_code_review.md` at
+Maturity L2 after two passes, 47 claims: 5 strong, 31 moderate, 2 contested, 9 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `ai_code_review` (`8cd8cd3`).
+
+---
+
+### QUIZ-318 · Add the Reviewing AI-Generated Code branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-317, QUIZ-306, 
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Reviewing AI-Generated Code branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-317 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `ai-code-review` branch labelled Reviewing AI-Generated Code depending on `prompting`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/ai_code_review_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`ai-code-review` into the factory, the registry and the track, and enabled `ai_code_review`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-319 · Open a AI-Assisted Workflow evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `ai-workflow` branch. It covers measured productivity, which tasks gain and which lose, onboarding, and skill atrophy.
+
+**Value alone:** a graded answer to what is known about ai-assisted workflow,
+useful whether or not a question is ever written from it.
+
+**Overlap to settle first.** The code quality ledger grades claims on the impact of AI-assisted coding. Read `domain/src/code_quality_questions/code-quality-categories.ts` and settle the line before grading (ADR 0003).
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `ai_workflow`, with
+  its bounds
+- `docs/research/practice/ai_workflow.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/ai_workflow.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/ai_workflow.md` at
+Maturity L2 after two passes, 31 claims: 3 strong, 20 moderate, 3 contested, 5 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `ai_workflow` (`8cd8cd3`).
+
+---
+
+### QUIZ-320 · Add the AI-Assisted Workflow branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-319, QUIZ-306, 
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+AI-Assisted Workflow branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-319 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `ai-workflow` branch labelled AI-Assisted Workflow depending on `prompting`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/ai_workflow_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`ai-workflow` into the factory, the registry and the track, and enabled `ai_workflow`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-321 · Open a Responsible AI evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `ai-governance` branch. It covers licensing of generated code, privacy of prompts and data, and the EU AI Act.
+
+**Value alone:** a graded answer to what is known about responsible ai,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `ai_governance`, with
+  its bounds
+- `docs/research/practice/ai_governance.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/ai_governance_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/ai_governance.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/ai_governance.md` at
+Maturity L2 after two passes, 37 claims: 4 strong, 27 moderate, 6 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `ai_governance` (`8cd8cd3`).
+
+---
+
+### QUIZ-322 · Add the Responsible AI branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-321, QUIZ-306, 
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Responsible AI branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/ai_governance_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-321 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `ai-governance` branch labelled Responsible AI depending on `prompting`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/ai_governance_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`ai-governance` into the factory, the registry and the track, and enabled `ai_governance`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-323 · Open a Agents & Tool Use evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `agentic-coding` branch. It covers agent loops, tool use, the Model Context Protocol, autonomy levels and guardrails, and multi-turn degradation.
+
+**Value alone:** a graded answer to what is known about agents & tool use,
+useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `agentic_coding`, with
+  its bounds
+- `docs/research/practice/agentic_coding.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/agentic_coding.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/agentic_coding.md` at
+Maturity L2 after two passes, 52 claims: 4 strong, 37 moderate, 1 contested, 10 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `agentic_coding` (`8cd8cd3`).
+
+---
+
+### QUIZ-324 · Add the Agents & Tool Use branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-323, QUIZ-316, QUIZ-312
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+Agents & Tool Use branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-323 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `agentic-coding` branch labelled Agents & Tool Use depending on `llm-apis` and `context-retrieval`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/agentic_coding_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`agentic-coding` into the factory, the registry and the track, and enabled `agentic_coding`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
+### QUIZ-325 · Open a AI Security evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** widening E24 on 2026-10-31.
+
+The ledger for the `ai-security` branch. It covers prompt injection, data exfiltration through tools, and poisoned models or packages.
+
+**Value alone:** a graded answer to what is known about ai security,
+useful whether or not a question is ever written from it.
+
+**Overlap to settle first.** The security bank owns the security of code a developer writes. This branch owns attacks on a system that runs a model. Read `domain/src/security_questions/security-categories.ts` and record the line (ADR 0003).
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `ai_security`, with
+  its bounds
+- `docs/research/practice/ai_security.md` exists at Maturity L2, following
+  `references/ledger-template.md`, with `Banks:` naming
+  `domain/src/ai_security_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- Every claim names the model generation it was measured on
+- No citation appears that did not come back from a tool call
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/ai_security.md`
+- No questions are authored in this ticket
+
+**Shipped:** 2026-10-31, by a parallel session. `docs/research/practice/ai_security.md` at
+Maturity L2 after two passes, 51 claims: 11 strong, 28 moderate, 1 contested, 11 folklore.
+`validate-ledger.mjs` passes. The evidence skill **Scope** names `ai_security` (`8cd8cd3`).
+
+---
+
+### QUIZ-326 · Add the AI Security branch to the AI-Assisted Developer track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-325, QUIZ-324
+**Discovered by:** widening E24 on 2026-10-31.
+
+**Value alone:** a player on `?track=ai-assisted-developer` can sit the
+AI Security branch, rated like every other branch.
+
+**Acceptance Criteria:**
+- `domain/src/ai_security_questions/{junior,mid,senior,staff}.ts` exist with 10
+  questions a tier, each keyed to a claim in the QUIZ-325 ledger
+- The quiz is wired per `adding-a-quiz`
+- The track gains a `ai-security` branch labelled AI Security depending on `agentic-coding`, and
+  `trackProblems` returns an empty list
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/dist` is rebuilt from `domain/`
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+**Shipped:** 2026-10-31. `domain/src/ai_security_questions/` holds 40 questions keyed to
+the ledger, authored by the same session as the ledger. The coordinator wired
+`ai-security` into the factory, the registry and the track, and enabled `ai_security`
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 434 tests, server 319, frontend 697 and Playwright 43 pass (`3836617`).
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic | Priority | Complete? |
@@ -15598,3 +16228,25 @@ nearest its ceiling, which is where the next pass on this bank starts.
 | QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | Yes       |
 | QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | Yes       |
 | QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt | P3 | No        |
+| QUIZ-305 | Take the prompting ledger to L2                                                                                               | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-306 | Open an AI-Assisted Developer track with a prompting branch                                                                   | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-307 | Let a player choose a track at `/`                                                                                            | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-308 | An unknown `?track=` id shows not found instead of the default track                                                          | E24 AI-Assisted Developer Track | P3 | Yes       |
+| QUIZ-309 | Open a How LLMs Work evidence ledger at L2                                                                                    | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-310 | Add the How LLMs Work branch to the AI-Assisted Developer track                                                               | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-311 | Open a Context & Retrieval evidence ledger at L2                                                                              | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-312 | Add the Context & Retrieval branch to the AI-Assisted Developer track                                                         | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-313 | Open a Evaluating LLM Output evidence ledger at L2                                                                            | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-314 | Add the Evaluating LLM Output branch to the AI-Assisted Developer track                                                       | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-315 | Open a Building on LLM APIs evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-316 | Add the Building on LLM APIs branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-317 | Open a Reviewing AI-Generated Code evidence ledger at L2                                                                      | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-318 | Add the Reviewing AI-Generated Code branch to the AI-Assisted Developer track                                                 | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-319 | Open a AI-Assisted Workflow evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-320 | Add the AI-Assisted Workflow branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-321 | Open a Responsible AI evidence ledger at L2                                                                                   | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-322 | Add the Responsible AI branch to the AI-Assisted Developer track                                                              | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-323 | Open a Agents & Tool Use evidence ledger at L2                                                                                | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-324 | Add the Agents & Tool Use branch to the AI-Assisted Developer track                                                           | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-325 | Open a AI Security evidence ledger at L2                                                                                      | E24 AI-Assisted Developer Track | P2 | Yes       |
+| QUIZ-326 | Add the AI Security branch to the AI-Assisted Developer track                                                                 | E24 AI-Assisted Developer Track | P2 | Yes       |

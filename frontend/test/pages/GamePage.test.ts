@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
 
@@ -51,7 +51,11 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 
 // ---------------------------------------------------------------------------
 
-const mountMain = () => mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+/** GamePage reads `?track=` once, when it mounts. No param opens the first track. */
+const mountMain = (search = '?track=backend-developer') => {
+  window.history.replaceState(null, '', `/${search}`);
+  return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+};
 
 /** The track is the only way into a sitting since QUIZ-298. */
 const startSitting = async (
@@ -89,9 +93,9 @@ describe('GamePage - initial state', () => {
     expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
   });
 
-  it('opens the default track when the URL names none', () => {
-    const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('backend-developer');
+  it('opens the track the URL names', () => {
+    const wrapper = mountMain('?track=ai-assisted-developer');
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('ai-assisted-developer');
   });
 });
 
@@ -220,19 +224,50 @@ describe('GamePage - restart returns to the track', () => {
 });
 
 // ---------------------------------------------------------------------------
+// QUIZ-307 and QUIZ-308. What the URL asks for decides the first screen.
+// ---------------------------------------------------------------------------
+
+describe('GamePage - the track link', () => {
+  afterEach(() => {
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('shows not found for a track id nothing serves, and no track', () => {
+    const wrapper = mountMain('?track=astronaut');
+
+    expect(wrapper.find('#track-not-found').exists()).toBe(true);
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
+  });
+
+  it('links from not found back to the start', () => {
+    const wrapper = mountMain('?track=astronaut');
+
+    expect(wrapper.find('#track-not-found a').attributes('href')).toBe('/');
+  });
+
+  it('opens the first track when the URL names none', () => {
+    const wrapper = mountMain('');
+
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('backend-developer');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Navbar
 // ---------------------------------------------------------------------------
 
 describe('GamePage - navbar', () => {
-  it('passes role-track as activeItem on first render', () => {
-    const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'Navbar' }).props('activeItem')).toBe('role-track');
+  it('marks the open track as the active item', () => {
+    const wrapper = mountMain('?track=ai-assisted-developer');
+    expect(wrapper.findComponent({ name: 'Navbar' }).props('activeItem')).toBe('ai-assisted-developer');
   });
 
-  it('names the track it opens on, so the one item is not a mystery', () => {
+  it('names every track and nothing else', () => {
     const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'Navbar' }).props('items'))
-      .toEqual([{ id: 'role-track', label: 'Backend Developer' }]);
+    expect(wrapper.findComponent({ name: 'Navbar' }).props('items')).toEqual([
+      { id: 'backend-developer', label: 'Backend Developer' },
+      { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
+    ]);
   });
 
   it('returns to the track from a sitting when the navbar item is clicked', async () => {
@@ -240,7 +275,7 @@ describe('GamePage - navbar', () => {
     await startSitting(wrapper);
     expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
 
-    await wrapper.findComponent({ name: 'Navbar' }).vm.$emit('itemClick', 'role-track');
+    await wrapper.findComponent({ name: 'Navbar' }).vm.$emit('itemClick', 'backend-developer');
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(true);

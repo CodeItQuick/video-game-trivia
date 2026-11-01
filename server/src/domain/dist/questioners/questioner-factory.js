@@ -18,6 +18,16 @@ const databases_questioner_js_1 = require("./databases-questioner.js");
 const api_design_questioner_js_1 = require("./api-design-questioner.js");
 const concurrency_questioner_js_1 = require("./concurrency-questioner.js");
 const observability_questioner_js_1 = require("./observability-questioner.js");
+const llm_fundamentals_questioner_js_1 = require("./llm-fundamentals-questioner.js");
+const ai_workflow_questioner_js_1 = require("./ai-workflow-questioner.js");
+const prompting_questioner_js_1 = require("./prompting-questioner.js");
+const context_retrieval_questioner_js_1 = require("./context-retrieval-questioner.js");
+const llm_evaluation_questioner_js_1 = require("./llm-evaluation-questioner.js");
+const llm_apis_questioner_js_1 = require("./llm-apis-questioner.js");
+const ai_code_review_questioner_js_1 = require("./ai-code-review-questioner.js");
+const ai_governance_questioner_js_1 = require("./ai-governance-questioner.js");
+const agentic_coding_questioner_js_1 = require("./agentic-coding-questioner.js");
+const ai_security_questioner_js_1 = require("./ai-security-questioner.js");
 // QUIZ-132. This and `role-track.js` import each other: the track names the
 // types the factory dispatches, and the factory builds a sitting out of the
 // track's branches. Both uses sit inside function bodies, so neither runs while
@@ -46,16 +56,33 @@ const QUESTIONERS = {
     'api-design': () => new api_design_questioner_js_1.ApiDesignQuestioner(),
     'concurrency': () => new concurrency_questioner_js_1.ConcurrencyQuestioner(),
     'observability': () => new observability_questioner_js_1.ObservabilityQuestioner(),
-    // QUIZ-132. Ten questions across the whole role, built from the branches
-    // that have a bank. A branch added without one is skipped rather than
-    // dispatched to the developer fallback.
-    'backend-developer': () => new role_track_questioner_js_1.RoleTrackQuestioner(role_track_js_1.backendDeveloperTrack.branches
+    'llm-fundamentals': () => new llm_fundamentals_questioner_js_1.LLMFundamentalsQuestioner(),
+    'ai-workflow': () => new ai_workflow_questioner_js_1.AIWorkflowQuestioner(),
+    'prompting': () => new prompting_questioner_js_1.PromptingQuestioner(),
+    'context-retrieval': () => new context_retrieval_questioner_js_1.ContextRetrievalQuestioner(),
+    'llm-evaluation': () => new llm_evaluation_questioner_js_1.LLMEvaluationQuestioner(),
+    'llm-apis': () => new llm_apis_questioner_js_1.LLMApisQuestioner(),
+    'ai-code-review': () => new ai_code_review_questioner_js_1.AICodeReviewQuestioner(),
+    'ai-governance': () => new ai_governance_questioner_js_1.AIGovernanceQuestioner(),
+    'agentic-coding': () => new agentic_coding_questioner_js_1.AgenticCodingQuestioner(),
+    'ai-security': () => new ai_security_questioner_js_1.AISecurityQuestioner(),
+    // QUIZ-132. A role test is keyed by its track id.
+    'backend-developer': () => roleTest(role_track_js_1.backendDeveloperTrack),
+    'ai-assisted-developer': () => roleTest(role_track_js_1.aiAssistedDeveloperTrack),
+};
+/**
+ * Ten questions across the whole role, built from the branches that have a
+ * bank. A branch added without one is skipped rather than dispatched to the
+ * developer fallback.
+ */
+function roleTest(track) {
+    return new role_track_questioner_js_1.RoleTrackQuestioner(track.branches
         .filter(role_track_js_1.isBuilt)
         .map(branch => ({
         questionerType: branch.questionerType,
         questioner: QuestionerFactory.create(branch.questionerType),
-    }))),
-};
+    })));
+}
 /**
  * Every type the factory answers with something other than the fallback.
  *

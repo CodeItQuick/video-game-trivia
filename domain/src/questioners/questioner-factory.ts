@@ -16,12 +16,22 @@ import { DatabasesQuestioner } from './databases-questioner.js';
 import { ApiDesignQuestioner } from './api-design-questioner.js';
 import { ConcurrencyQuestioner } from './concurrency-questioner.js';
 import { ObservabilityQuestioner } from './observability-questioner.js';
+import { LLMFundamentalsQuestioner } from './llm-fundamentals-questioner.js';
+import { AIWorkflowQuestioner } from './ai-workflow-questioner.js';
+import { PromptingQuestioner } from './prompting-questioner.js';
+import { ContextRetrievalQuestioner } from './context-retrieval-questioner.js';
+import { LLMEvaluationQuestioner } from './llm-evaluation-questioner.js';
+import { LLMApisQuestioner } from './llm-apis-questioner.js';
+import { AICodeReviewQuestioner } from './ai-code-review-questioner.js';
+import { AIGovernanceQuestioner } from './ai-governance-questioner.js';
+import { AgenticCodingQuestioner } from './agentic-coding-questioner.js';
+import { AISecurityQuestioner } from './ai-security-questioner.js';
 // QUIZ-132. This and `role-track.js` import each other: the track names the
 // types the factory dispatches, and the factory builds a sitting out of the
 // track's branches. Both uses sit inside function bodies, so neither runs while
 // the modules are still loading.
 import { RoleTrackQuestioner } from './role-track-questioner.js';
-import { backendDeveloperTrack, isBuilt } from '../role-track.js';
+import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
 export type QuestionerType = string;
 
@@ -47,18 +57,36 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'api-design': () => new ApiDesignQuestioner(),
     'concurrency': () => new ConcurrencyQuestioner(),
     'observability': () => new ObservabilityQuestioner(),
-    // QUIZ-132. Ten questions across the whole role, built from the branches
-    // that have a bank. A branch added without one is skipped rather than
-    // dispatched to the developer fallback.
-    'backend-developer': () => new RoleTrackQuestioner(
-        backendDeveloperTrack.branches
+    'llm-fundamentals': () => new LLMFundamentalsQuestioner(),
+    'ai-workflow': () => new AIWorkflowQuestioner(),
+    'prompting': () => new PromptingQuestioner(),
+    'context-retrieval': () => new ContextRetrievalQuestioner(),
+    'llm-evaluation': () => new LLMEvaluationQuestioner(),
+    'llm-apis': () => new LLMApisQuestioner(),
+    'ai-code-review': () => new AICodeReviewQuestioner(),
+    'ai-governance': () => new AIGovernanceQuestioner(),
+    'agentic-coding': () => new AgenticCodingQuestioner(),
+    'ai-security': () => new AISecurityQuestioner(),
+    // QUIZ-132. A role test is keyed by its track id.
+    'backend-developer': () => roleTest(backendDeveloperTrack),
+    'ai-assisted-developer': () => roleTest(aiAssistedDeveloperTrack),
+};
+
+/**
+ * Ten questions across the whole role, built from the branches that have a
+ * bank. A branch added without one is skipped rather than dispatched to the
+ * developer fallback.
+ */
+function roleTest(track: RoleTrack): IQuestioner {
+    return new RoleTrackQuestioner(
+        track.branches
             .filter(isBuilt)
             .map(branch => ({
                 questionerType: branch.questionerType!,
                 questioner: QuestionerFactory.create(branch.questionerType!),
             })),
-    ),
-};
+    );
+}
 
 /**
  * Every type the factory answers with something other than the fallback.
