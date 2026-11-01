@@ -17784,7 +17784,23 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-375 · Evidence for the thinnest Evaluating LLM Output categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 28 new sources, **11 keyable
+claims** (`-98`, `-99`, `-101` to `-109`: 5 `strong`, 6 `moderate`) and two
+folklore rows, `-100` and `-110`. After passes 3 and 4 the thinnest lines were
+Benchmark Validity and Repeatability at 11 and Contamination and Eval Sets at
+12. The pass took Benchmark Validity to 15 (label errors and label noise),
+Repeatability to 13 (silent model changes and regression after an upgrade) and
+Judge Validation to 17 (lexical metrics, weak judges). `-09`, `-35` and `-54`
+gained a source. No claim went to another ledger: the tool-calling benchmark
+audit that came back belongs to agent evaluation and was left ungraded. Keyable
+91. **Measured rate: 3.7 keyable claims a query.** Eleven claims short of the
+gate remain (Repeatability 3, Contamination 4, Benchmark Validity 1, Eval Sets
+3), which three queries at this rate would only just reach, so **QUIZ-376 is
+re-sliced to five queries**, as the E26 rules authorise. Lines: Judge Bias 17,
+Judge Validation 17, Repeatability 13, Contamination 12, Benchmark Validity 15,
+Eval Sets 13.
 **Depends on:** QUIZ-371, QUIZ-373
 **Discovered by:** planning E29 on 2026-11-01.
 
