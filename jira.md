@@ -16441,8 +16441,25 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-337 · Take the remaining Prompting categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-336
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 20 sources, **15 keyable
+claims** (`-179` to `-193`). Every line was already past the gate, so the pass
+went at the two subjects whose rows the rounds will lean on hardest. Chain of
+Thought & Faithfulness went from 22 to 31 on chain-of-thought monitorability
+and on self-consistency, where adaptive stopping is graded `strong` on three
+methods and a 2025 study on Gemini 2.5 finds the 2022 gains of `-08` mostly
+gone. Technique Choice & Portability went from 22 to 28 on prompting against
+fine-tuning, which `-188` and `-189` show turns on the task. `-180` sits on
+the seam with `agentic_coding`, which owns how an agent games its verifier, so
+the row grades only what the trace reveals. **Keyable claims 155 outside the
+eleven provisional rows, every line at 23 or more by hand count.**
+`claim-budget.mjs` still reports referenced claims only, as QUIZ-350 recorded
+for E27, and QUIZ-338 makes it report the ledger. Rate 5 keyable a query.
+Folklore 19. Lines: Chain of Thought & Faithfulness 31, Prompt Format &
+Wording 23, Instructions & Examples 27, Personas & Tone 23, Multi-Turn & Long
+Runs 23, Technique Choice & Portability 28.
 **Discovered by:** planning E26 on 2026-11-01.
 
 QUIZ-288 is the template.

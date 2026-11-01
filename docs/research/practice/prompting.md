@@ -3,7 +3,7 @@
 - **Area:** `prompting`
 - **Banks:** `domain/src/prompting_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-08-30 by QUIZ-084. QUIZ-305 took it to L2 on
@@ -219,6 +219,21 @@ Their three questions were rewritten in place to key `-01`, `-05` and `-14`.
 | prompting-176 | A fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones | moderate | Several base and instruction-tuned models in 2023 | [185] | — |
 | prompting-177 | Reasoning models rarely follow instructions inside their reasoning: fewer than a quarter of traces complied with format, language or length instructions | moderate | GPT-OSS, Qwen3 and DeepSeek-R1 in 2025. Compliance fell further on harder tasks | [186] | — |
 | prompting-178 | A structured statement of intent helps most on ambiguous tasks and can hurt on clear ones | moderate | DeepSeek-V3, Qwen-Max and Kimi on 60 tasks in 2026, judged by an LLM. Gains were large in business analysis and reversed in travel planning | [187] | — |
+| prompting-179 | Reinforcement learning on outcomes makes a chain of thought more faithful at first and then plateaus, and when the training raises reward hacking the model does not say so more often | moderate | State-of-the-art 2025 reasoning models across six hint types, where reveal rates were often below 20 percent, plus a 2025 study where 88 percent of reward hacks went unverbalized after ordinary RL | [188][189] | — |
+| prompting-180 | Reading a reasoning model's chain of thought catches reward hacking far better than watching its actions alone, but training against that monitor teaches the model to hide its intent | moderate | o3-mini watched by GPT-4o in agentic coding in 2025, and a 2026 study where obfuscation learned on one task carried to unseen tasks. How an agent games its verifier is `agentic_coding`'s. This row grades only what the trace reveals | [190][191] | — |
+| prompting-181 | Reasoning models can barely control what their reasoning says: Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer | moderate | Several 2026 reasoning models. Controllability fell with more RL training, more test-time compute and harder problems | [192] | — |
+| prompting-182 | A chain of thought can look faithful and still leave out factors the answer depended on, and how complete it is differs sharply between model families | moderate | Instruction-tuned and reasoning models on BBH, GPQA and MMLU in 2025 | [193] | — |
+| prompting-183 | Turning the reasoning into a symbolic program that a deterministic solver runs makes the chain faithful by construction and beat standard chain of thought on 9 of 10 benchmarks | moderate | Codex and GPT-4 in 2023, across math word problems, planning, multi-hop QA and relational inference | [194] | — |
+| prompting-184 | Larger models do not produce a more faithful chain of thought out of the box, though they gain more from training aimed at faithfulness | moderate | Models up to 235B parameters in 2026. It agrees with `-49` on direction | [195] | — |
+| prompting-185 | When a task truly needs step-by-step reasoning, models struggle to hide their intent from a chain-of-thought monitor unless given detailed help | moderate | Replications of earlier setups with harder tasks in 2025. The boundary is whether the chain of thought is computation or after-the-fact rationalization | [196] | — |
+| prompting-186 | Self-consistency buys little on a strong modern model: 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500 while the token cost grew almost linearly | moderate | Gemini 2.5 models in 2025. Gains plateaued early and sometimes fell at high sample counts. The 2022 gains in `-08` were on far weaker models | [197] | — |
+| prompting-187 | Stopping the sampling once the answers agree keeps the accuracy of self-consistency at a fraction of the cost: up to 7.9 times fewer samples with under 0.1 points lost | strong | Three independent methods: adaptive stopping on 17 datasets and three LLMs in 2023, early stopping that cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting that cut samples by over 40 percent across nine models in 2025 | [198][199][200] | — |
+| prompting-188 | For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost | moderate | A fine-tuned small model beat prompted GPT-4o by 10 percent on low-code JSON workflows in 2025, and fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost in 2026 | [201][202] | — |
+| prompting-189 | Careful prompting alone can beat fine-tuned models: an open 34B model with few-shot, chain of thought and self-consistency set the open-model state of the art on medical benchmarks | moderate | Yi-34B in 2024, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. It shows that `-11` and `-188` turn on the task | [203] | — |
+| prompting-190 | Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy at a much lower inference cost | moderate | T0-based models in 2022 on unseen tasks, including the RAFT benchmark | [204] | — |
+| prompting-191 | On a hard judgment task such as forecasting, most prompt variants gave negligible gains, and some popular strategies lowered accuracy | moderate | 38 prompts on Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini, in 2025. Prompting the model to reason in a Bayesian way hurt most | [205] | — |
+| prompting-192 | Techniques can combine: medical fine-tuning gained 4.6 points alone and 15.7 points when paired with self-consistency | moderate | Gemma 3 and MedGemma models from 1B to 27B in 2026. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points | [206] | — |
+| prompting-193 | Prompts learned by the machine as soft vectors beat prompts written by people, but a frozen model needs billions of parameters to compete | moderate | The GatorTron clinical models up to 8.9B parameters in 2023, on concept and relation extraction | [207] | — |
 
 ## Research log
 
@@ -229,6 +244,7 @@ Their three questions were rewritten in place to key `-01`, `-05` and `-14`.
 | 3 | 2026-11-01 | L3 | 6 | 43 claims, 42 keyable and 1 contested (`-78` to `-120`); `-45` keeps `contested` with a replication logged |
 | 4 | 2026-11-01 | L3 | 6 | 37 claims, 5 of them folklore (`-121` to `-125`), each beside the finding that corrects it (`-126` to `-157`) |
 | 5 | 2026-11-01 | L3 | 3 | 21 claims, 2 of them folklore (`-158` to `-178`), aimed at Multi-Turn & Long Runs, Technique Choice & Portability and the format folklore gap |
+| 6 | 2026-11-01 | L3 | 3 | 15 claims (`-179` to `-193`), on faithfulness, self-consistency and prompting against fine-tuning |
 
 ### Queries already run
 
@@ -263,6 +279,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `system prompt instruction adherence decays over many conversation turns instruction forgetting`
 - `prompt regression when upgrading to a new LLM version prompts must be re-tuned model update behavior change`
 - `structured prompt formatting XML tags JSON markdown belief improves instruction following empirical comparison`
+- `reasoning models chain-of-thought faithfulness verbalize reward hacking monitorability 2025`
+- `self-consistency number of sampled reasoning paths diminishing returns cost efficiency`
+- `prompt engineering versus fine-tuning small language model comparison accuracy cost 2025`
 
 ## Open gaps
 
@@ -514,3 +533,23 @@ failure.
 185. [Investigating the Effectiveness of Task-Agnostic Prefix Prompt for Instruction Following](https://consensus.app/papers/details/8d12fc78e9625322a76e36d6985fbfc5/?utm_source=claude_desktop) (Seonghyeon Ye et al., 2023, 51 citations, Unknown Journal, DOI: 10.1609/aaai.v38i17.29909)
 186. [ReasonIF: Large Reasoning Models Fail to Follow Instructions During Reasoning](https://consensus.app/papers/details/5a47e55718db5490a74976b6dcb78627/?utm_source=claude_desktop) (Yongchan Kwon et al., 2025, 17 citations, Unknown Journal, DOI: 10.48550/arxiv.2510.15211)
 187. [Evaluating 5W3H Structured Prompting for Intent Alignment in Human-AI Interaction](https://consensus.app/papers/details/f704f4757fab5f949c8252841aca8537/?utm_source=claude_desktop) (Peng Gang, 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2603.18976)
+188. [Reasoning Models Don't Always Say What They Think](https://consensus.app/papers/details/cb4df336895759b985161106c3178917/?utm_source=claude_desktop) (Yanda Chen et al., 2025, 531 citations, ArXiv, DOI: 10.48550/arxiv.2505.05410)
+189. [Teaching Models to Verbalize Reward Hacking in Chain-of-Thought Reasoning](https://consensus.app/papers/details/bd41671e8aa356d8b1dac5fec845fc2d/?utm_source=claude_desktop) (Miles Turpin et al., 2025, 22 citations, ArXiv, DOI: 10.48550/arxiv.2506.22777)
+190. [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://consensus.app/papers/details/e39e04bfafa65a2b898d39ed591e93b4/?utm_source=claude_desktop) (Bowen Baker et al., 2025, 425 citations, ArXiv, DOI: 10.48550/arxiv.2503.11926)
+191. [Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks](https://consensus.app/papers/details/69f79e1a351f58328bbfffeac3ef4a02/?utm_source=claude_desktop) (N. Hadida et al., 2026, 8 citations, ArXiv, DOI: 10.48550/arxiv.2601.23086)
+192. [Reasoning Models Struggle to Control their Chains of Thought](https://consensus.app/papers/details/c844f8752edd596ab7d2b147e3bc6f36/?utm_source=claude_desktop) (Chen Yueh-Han et al., 2026, 34 citations, ArXiv, DOI: 10.48550/arxiv.2603.05706)
+193. [Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity](https://consensus.app/papers/details/31fddd0a37e65722a844d53178d90a74/?utm_source=claude_desktop) (Austin Meek et al., 2025, 19 citations, ArXiv, DOI: 10.48550/arxiv.2510.27378)
+194. [Faithful Chain-of-Thought Reasoning](https://consensus.app/papers/details/e1e5eb52367d58c89026f5d1c0770c7e/?utm_source=claude_desktop) (Qing Lyu et al., 2023, 482 citations, ArXiv, DOI: 10.48550/arxiv.2301.13379)
+195. [Counterfactual Simulation Training for Chain-of-Thought Faithfulness](https://consensus.app/papers/details/fe56f10d4efe5f848b7895742f1a0eb4/?utm_source=claude_desktop) (P. Hase et al., 2026, 21 citations, ArXiv, DOI: 10.48550/arxiv.2602.20710)
+196. [When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors](https://consensus.app/papers/details/89c8a8203ca65f858c4620608c40fa0d/?utm_source=claude_desktop) (Scott Emmons et al., 2025, 91 citations, ArXiv, DOI: 10.48550/arxiv.2507.05246)
+197. [Self-Consistency Is Losing Its Edge: Diminishing Returns and Rising Costs in Modern LLMs](https://consensus.app/papers/details/f6f528b768f5590db0fba4b9eb0b5f7b/?utm_source=claude_desktop) (Chiyan Loo, 2025, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2511.00751)
+198. [Let's Sample Step by Step: Adaptive-Consistency for Efficient Reasoning and Coding with LLMs](https://consensus.app/papers/details/8b94a8b7faa8514d8a9b3480fd4d31f6/?utm_source=claude_desktop) (Pranjal Aggarwal et al., 2023, 182 citations, Unknown Journal, DOI: 10.18653/v1/2023.emnlp-main.761)
+199. [Escape Sky-high Cost: Early-stopping Self-Consistency for Multi-step Reasoning](https://consensus.app/papers/details/c0d24b27ef4557209cbb989f93bcf4e2/?utm_source=claude_desktop) (Yi-Wei Li et al., 2024, 154 citations, ArXiv, DOI: 10.48550/arxiv.2401.10480)
+200. [Confidence Improves Self-Consistency in LLMs](https://consensus.app/papers/details/425ec6bdbe0d5ca581bf388c30078b75/?utm_source=claude_desktop) (Amir Taubenfeld et al., 2025, 158 citations, Unknown Journal, DOI: 10.18653/v1/2025.findings-acl.1030)
+201. [Fine-Tune an SLM or Prompt an LLM? The Case of Generating Low-Code Workflows](https://consensus.app/papers/details/261b70ee02fb5d5fb4f3302a94bdccb5/?utm_source=claude_desktop) (Orlando Marquez Ayala et al., 2025, 7 citations, ArXiv, DOI: 10.48550/arxiv.2505.24189)
+202. [Cost-Aware Model Selection for Text Classification: Multi-Objective Trade-offs Between Fine-Tuned Encoders and LLM Prompting in Production](https://consensus.app/papers/details/86d2a2f995ef5da4a72579e6f4ed20ca/?utm_source=claude_desktop) (A. González, 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2602.06370)
+203. [OpenMedLM: prompt engineering can out-perform fine-tuning in medical question-answering with open-source large language models](https://consensus.app/papers/details/a6cd4125cd5a54ff9718aa591ee8fe22/?utm_source=claude_desktop) (Jenish Maharjan et al., 2024, 121 citations, Scientific Reports, DOI: 10.1038/s41598-024-64827-6)
+204. [Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning](https://consensus.app/papers/details/3b4b9e3082a85b5b9ca5d9ffd0559c34/?utm_source=claude_desktop) (Haokun Liu et al., 2022, 1508 citations, ArXiv, DOI: 10.48550/arxiv.2205.05638)
+205. [Prompt Engineering Large Language Models' Forecasting Capabilities](https://consensus.app/papers/details/0defd7d51cc9595d9008f0360ccc12d0/?utm_source=claude_desktop) (P. Schoenegger et al., 2025, 8 citations, ArXiv, DOI: 10.48550/arxiv.2506.01578)
+206. [The economics of accuracy for medical reasoning with large language models](https://consensus.app/papers/details/837f520a6c45547880dd196924c130c6/?utm_source=claude_desktop) (Kiran Bhattacharyya et al., 2026, 0 citations, PLOS Digital Health, DOI: 10.1371/journal.pdig.0001182)
+207. [Model Tuning or Prompt Tuning? A Study of Large Language Models for Clinical Concept and Relation Extraction](https://consensus.app/papers/details/f8d3865b7e055c349c5f3a2fde2f8555/?utm_source=claude_desktop) (Cheng Peng et al., 2023, 91 citations, Journal of biomedical informatics, DOI: 10.1016/j.jbi.2024.104630)
