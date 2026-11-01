@@ -339,5 +339,203 @@ const aiCodeReviewJuniorQuestions = [
         tags: ['Pull Request Outcomes', 'Merge Conflicts'],
         explanation: 'Deterministic merge simulation of agent pull requests from 2025-26 found a conflict rate of 27.67 percent. Agents work from a snapshot of the branch, and the branch moves on. Plan for conflicts when many agent changes are open at once.'
     },
+    {
+        setup: 'A generated Java line looks exactly like code you have seen many times before.',
+        question: 'What did a Codex study suggest about such familiar lines?',
+        a: 'Always correct',
+        b: 'Never generated',
+        c: 'Possibly buggy',
+        e: 'Rarely compiled',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Familiar Lines'],
+        explanation: 'Codex and similar 2022 models produced known single-statement Java bugs verbatim about twice as often as the known fix. A model learns from public code, bugs included. Familiar code earns the same scrutiny as strange code. The figure belongs to one model generation; the lesson transfers.'
+    },
+    {
+        setup: 'A teammate merges a generated file reader. It works until a file is missing.',
+        question: 'Which weakness does this most likely show?',
+        a: 'Slow loops',
+        b: 'Bad naming',
+        c: 'Absent guards',
+        e: 'Extra logging',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Error Handling'],
+        explanation: 'Across 2023-26 code models, missing conditional checks caused over 90 percent of the robustness gaps in generated code, and exception handling was often incomplete or a catch-all. A file that is not there is exactly the input a happy-path demo never tries.'
+    },
+    {
+        setup: 'You ask an assistant for a hard dynamic-programming solution and an easy string helper.',
+        question: 'Which one needs the closer review?',
+        a: 'The string helper',
+        b: 'Both equally',
+        c: 'The hard solution',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Hard Problems'],
+        explanation: 'Correctness of generated code falls steeply with difficulty: Copilot\'s suggestions were accepted on 89.3 percent of easy LeetCode problems against 43.4 percent of hard ones in 2024-25, and ChatGPT and five completion tools showed the same pattern. Spend review time where the task is hard.'
+    },
+    {
+        setup: 'A generated test class fails to build. The errors name helper classes your project never had.',
+        question: 'What most likely caused these build errors?',
+        a: 'Stale cache',
+        b: 'Wrong compiler',
+        c: 'Invented symbols',
+        e: 'Network outage',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Invented Symbols'],
+        explanation: 'A 2026 study of 216,300 tests from GPT-3.5 to Mixtral found compile failures up to 86 percent at class level, mostly from symbols, APIs and dependencies the model made up. ChatGPT tests in 2024 also failed often on incorrect assertions. The model writes the project it imagines.'
+    },
+    {
+        setup: 'Every test passes on an agent\'s patch. A colleague wants one more check before merging.',
+        question: 'What did formal verification find in such patches?',
+        a: 'Nothing new',
+        b: 'Only style issues',
+        c: 'Real counterexamples',
+        e: 'Only slow code',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Proof Gap'],
+        explanation: 'In 2026, formal verification refuted about a quarter of test-passing Claude Opus 4.8 patches on 500 real issues, and verification of 2025 GPU kernels caught errors that testing missed. Tests check the cases someone thought of; a counterexample is a case nobody did.'
+    },
+    {
+        setup: 'Your tool generates new unit tests for an existing class. You can keep all of them, or filter them.',
+        question: 'What did Meta keep after filtering?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'None at all',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Test Filters'],
+        explanation: 'TestGen-LLM at Meta in 2024 found 75 percent of generated tests built, 57 percent passed reliably and only 25 percent raised coverage. Engineers accepted 73 percent of what survived the filters. Most generated tests add nothing until something checks them.'
+    },
+    {
+        setup: 'You believe you read Copilot\'s code as closely as a colleague\'s code.',
+        question: 'What did eye tracking find about model-written code?',
+        a: 'Read more closely',
+        b: 'Read the same',
+        c: 'Read less closely',
+        e: 'Read twice over',
+        mmr: 100,
+        tags: ['Human Review', 'Visual Attention'],
+        explanation: 'Eye tracking on Copilot users in 2022 found less visual attention on model-generated code than on human code, and a 2025 study found about half of inline suggestions never looked at. The careful reading people believe they do is not what their eyes do.'
+    },
+    {
+        setup: 'An agent\'s pull request says it added input validation. You are about to approve it.',
+        question: 'What should you verify before approving?',
+        a: 'The commit time',
+        b: 'The agent\'s name',
+        c: 'The diff itself',
+        e: 'The branch name',
+        mmr: 100,
+        tags: ['Human Review', 'Description Claims'],
+        explanation: 'In 23,247 pull requests from 2025 agents, the most common mismatch between description and code was a description claiming changes that were not implemented, and such pull requests were accepted far less often. The description is a claim about the diff, so read the diff.'
+    },
+    {
+        setup: 'A reviewer has approved agent pull requests for six months. The changes have not become easier.',
+        question: 'What tends to happen to their inline comments?',
+        a: 'They increase',
+        b: 'They stay steady',
+        c: 'They decrease',
+        e: 'They disappear',
+        mmr: 100,
+        tags: ['Human Review', 'Approval Drift'],
+        explanation: 'Among 400 repeat reviewers of 2025 agent pull requests, approval rose from 30.1 to 36.8 percent and inline comment volume fell by 22 percent over seven months, while pull request size stayed flat. The authors read it as habituation under workload. Watch your own drift.'
+    },
+    {
+        setup: 'You glance at an inline suggestion and decide in a second whether to keep it.',
+        question: 'What do developers do with most suggestions they view?',
+        a: 'Accept them',
+        b: 'Edit them',
+        c: 'Discard them',
+        e: 'Report them',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Discarded Suggestions'],
+        explanation: 'Eye tracking on 33 developers in 2025-26 found over 75 percent of the suggestions they looked at went unused, and a 2023 survey of 410 developers found initial suggestions not accepted at a high rate. Discarding is the normal outcome, and fast judgment is the skill.'
+    },
+    {
+        setup: 'You review code with an AI summary beside it. The summary is subtly wrong.',
+        question: 'What happens to your chance of spotting the bug?',
+        a: 'It rises',
+        b: 'It stays',
+        c: 'It falls',
+        e: 'It doubles',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Summary Errors'],
+        explanation: 'A 2026 controlled study with 47 participants found incorrect AI summaries substantially degraded bug detection, even though correct ones helped summarizing. The summary steers where you look. Read the code before the summary when hunting bugs.'
+    },
+    {
+        setup: 'Your assistant pops up suggestions in the middle of every edit. You dismiss most of them.',
+        question: 'When were suggestions engaged with most in a field study?',
+        a: 'Mid-edit',
+        b: 'Mid-sentence',
+        c: 'Post-commit',
+        e: 'Pre-lunch',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Interruptions'],
+        explanation: 'A 2026 field study of 229 proactive suggestions found 52 percent engagement at workflow boundaries such as post-commit, while 62 percent of mid-task suggestions were dismissed. Timing shapes attention, and attention shapes review.'
+    },
+    {
+        setup: 'Your AI review bot can post short comments with a code fix, or long explanations.',
+        question: 'Which kind do developers act on more?',
+        a: 'Long essays',
+        b: 'Severity tags',
+        c: 'Short fixes',
+        e: 'Emoji votes',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Actionable Comments'],
+        explanation: 'Across 22,000 comments from 16 review actions and 54,791 comments from five 2025 agents, concise comments carrying an inline code suggestion were acted on, and long, complex ones were not. The form of the comment decides whether it does anything.'
+    },
+    {
+        setup: 'A team trials an LLM that drafts review comments on every patch. You track how many reviewers keep.',
+        question: 'Roughly what share of drafted comments were accepted?',
+        a: 'About 80 percent',
+        b: 'About 50 percent',
+        c: 'About 8 percent',
+        e: 'About 95 percent',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Accepted Comments'],
+        explanation: 'At Mozilla and Ubisoft in 2024, reviewers accepted 8.1 and 7.2 percent of LLM-drafted comments, with refactoring comments accepted far more than functional ones. Accepted comments were as likely as human ones to lead to a revision. Most drafts are noise.'
+    },
+    {
+        setup: 'A review bot posts twenty comments on one agent pull request.',
+        question: 'What tends to come with that many bot comments?',
+        a: 'Faster merging',
+        b: 'Higher relevance',
+        c: 'Longer resolution',
+        e: 'Fewer bugs',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Bot Noise'],
+        explanation: 'In 7,416 bot comments on 4,532 AIDev pull requests in 2026, higher bot comment volume went with longer resolution and lower average relevance. More comments dilute the ones that matter.'
+    },
+    {
+        setup: 'You can ask an agent for one large pull request or several small ones.',
+        question: 'Which shape merges more often?',
+        a: 'One large one',
+        b: 'No difference',
+        c: 'Several small ones',
+        e: 'Neither shape',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Change Size'],
+        explanation: 'Studies of 2025 agent pull requests on AIDev found small pull requests with engaged, quick reviewers more likely to integrate, and larger change sizes lowering the odds of a merge. Size is one of the few things you control.'
+    },
+    {
+        setup: 'A maintainer asks an agent\'s pull request for a different approach. The agent gets no further guidance.',
+        question: 'What often happens to such pull requests?',
+        a: 'Merged at once',
+        b: 'Fully rewritten',
+        c: 'Left abandoned',
+        e: 'Auto-approved',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Iteration'],
+        explanation: 'In 33,707 AIDev pull requests, 28.3 percent merged at once, while many stalled and were abandoned when feedback was subjective. Agent-only reviewed pull requests were also abandoned more often. Agents drop out where judgment is needed.'
+    },
+    {
+        setup: 'Your repository merges agent and human pull requests at the same rate. You compare what happens next.',
+        question: 'Which ones need verified fixes more often afterward?',
+        a: 'Human ones',
+        b: 'Neither kind',
+        c: 'Agent ones',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'After the Merge'],
+        explanation: 'Merged agent pull requests drew verified follow-up fixes at 1.62 times the odds of human ones in 2026, and other studies of 2025 agents found modestly higher corrective work. The gap is small but consistent: merge is not the finish line.'
+    },
 ];
 exports.default = aiCodeReviewJuniorQuestions;

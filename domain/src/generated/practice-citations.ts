@@ -2286,6 +2286,99 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did adoption of AI suggestions compare?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-29",
+            "claim": "Suggestions from AI reviewers are adopted at a significantly lower rate than human reviewers' suggestions, over half of the unadopted ones are incorrect or fixed another way, and adopted ones add more complexity and size",
+            "grade": "moderate",
+            "boundary": "278,790 review conversations across 300 projects in [46]. Incorrect suggestions are also the leading reason that agent comments stay unresolved in [43], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "\"Go Home Copilot, You're Drunk\": Understanding Developer Responses to Agent-Generated Code Review Comments",
+                    "url": "https://consensus.app/papers/details/72a6dedc3c345f2cbf86171257a5460a/?utm_source=claude_desktop",
+                    "authors": "Shamse Tasnim Cynthia et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-46",
+            "claim": "Code review agents can handle most pull requests without human involvement",
+            "grade": "folklore",
+            "boundary": "An industry claim of 80 percent, quoted in [48] and contradicted there by a 23-point lower merge rate and low-signal feedback. [46] finds AI suggestions adopted less and wrong more often than human ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did agent-only review compare on merge rate?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-31",
+            "claim": "Pull requests reviewed only by code review agents merged at 45.2 percent against 68.37 percent for human-only review, and 12 of 13 agents had an average signal ratio below 60 percent",
+            "grade": "moderate",
+            "boundary": "3,109 AIDev pull requests from 2025 agents. Selection into agent-only review is not random L3: outside AIDev, one enterprise in [81] saw merge and revert rates hold steady as automated review overtook human review, and [82] finds that agent review and merge trends flip under equally defensible analysis choices.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-46",
+            "claim": "Code review agents can handle most pull requests without human involvement",
+            "grade": "folklore",
+            "boundary": "An industry claim of 80 percent, quoted in [48] and contradicted there by a 23-point lower merge rate and low-signal feedback. [46] finds AI suggestions adopted less and wrong more often than human ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Human-AI Synergy in Agentic Code Review",
+                    "url": "https://consensus.app/papers/details/72bec0f3dd0d5b31ad37bbebb81739ee/?utm_source=claude_desktop",
+                    "authors": "Su-Zhen Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did answer quality compare with exact search?": [
         {
             "area": "context_retrieval",
@@ -2574,6 +2667,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did confidence track accuracy in a 2026 experiment?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-19",
+            "claim": "Programmers judge incorrect LLM-generated assertions far worse than correct ones, 49 against 74 percent accuracy, with the same confidence in both",
+            "grade": "moderate",
+            "boundary": "A controlled experiment with 86 Python programmers and a think-aloud follow-up, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions",
+                    "url": "https://consensus.app/papers/details/18591069ad8055949e678e74b6d7f4d1/?utm_source=claude_desktop",
+                    "authors": "Zhanna Kaufman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did contamination change accuracy across two leaked benchmarks?": [
         {
             "area": "llm_evaluation",
@@ -2820,6 +2932,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "How Does Chunking Affect Retrieval-Augmented Code Completion? A Controlled Empirical Study",
                     "url": "https://consensus.app/papers/details/395dfe5b79dd5086ae144c2d01e24818/?utm_source=claude_desktop",
                     "authors": "Xin-Jian Wu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did generated code fare against expert solutions?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-88",
+            "claim": "Generated code that passes its tests often runs far slower than an expert solution: GPT-4 code averaged 3.12 times the canonical execution time, and the most efficient model reached about 62 percent of expert efficiency",
+            "grade": "strong",
+            "boundary": "42 models in 2024 in [115], 30 models against expert reference solutions in 2024 in [117], and multi-language models up to Qwen3 in 2025 in [116]. Competitive problems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "EffiBench: Benchmarking the Efficiency of Automatically Generated Code",
+                    "url": "https://consensus.app/papers/details/57a583dd020850f0b9ff439822767012/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 116,
+                    "title": "EffiBench-X: A Multi-Language Benchmark for Measuring Efficiency of LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/0bf8c3a151a05e07b1caf0c2179e2d84/?utm_source=claude_desktop",
+                    "authors": "Yuhao Qing et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 117,
+                    "title": "How Efficient is LLM-Generated Code? A Rigorous & High-Standard Benchmark",
+                    "url": "https://consensus.app/papers/details/787e2e61ae055c53a5152d8487d09bfb/?utm_source=claude_desktop",
+                    "authors": "Rui-Zhong Qiu et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-89",
+            "claim": "LLM-generated code is less efficient than human-written code",
+            "grade": "contested",
+            "boundary": "Slower than expert canonical solutions in [115] and [116], yet faster on average than typical human submissions in [118] and [119]. The human baseline decides. Serves Generated Code Defects",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "EffiBench: Benchmarking the Efficiency of Automatically Generated Code",
+                    "url": "https://consensus.app/papers/details/57a583dd020850f0b9ff439822767012/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 116,
+                    "title": "EffiBench-X: A Multi-Language Benchmark for Measuring Efficiency of LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/0bf8c3a151a05e07b1caf0c2179e2d84/?utm_source=claude_desktop",
+                    "authors": "Yuhao Qing et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 118,
+                    "title": "A Performance Study of LLM-Generated Code on Leetcode",
+                    "url": "https://consensus.app/papers/details/3d2ea3d930005267bdc2c5d52e1dd5e3/?utm_source=claude_desktop",
+                    "authors": "Tristan Coignion et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 119,
+                    "title": "Runtime and Memory Performance of Human-Written and LLM-Generated Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/b41503bcdfc55c70947abffc9e8c67f2/?utm_source=claude_desktop",
+                    "authors": "M. Krishna et al.",
                     "year": 2026
                 }
             ]
@@ -3455,6 +3638,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did one model do on real bug-fix diffs?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-115",
+            "claim": "AI review quality collapses as the diff grows, and synthetic bugs overstate it: F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150, and the best model scored 0.847 on injected bugs against 0.066 on real ones",
+            "grade": "moderate",
+            "boundary": "Five 2026 models including Claude Sonnet 4.6 and GPT-5.4 mini on 150 samples, one study confirmed on a third-party benchmark. Recall on performance bugs was near zero",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Bigger Isn't Always Better: A Comparative Evaluation of LLMs for Automated Code Review",
+                    "url": "https://consensus.app/papers/details/75c0e4bb336656eb8cb56ac84f8891e8/?utm_source=claude_desktop",
+                    "authors": "Shivam Kumar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did payouts relate to valid reports?": [
         {
             "area": "security",
@@ -3781,6 +3983,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did reviews of agent pull requests differ in tone?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-116",
+            "claim": "Reviews of agent pull requests are more analytic and less social than reviews of human ones, and draw proportionally more bot comments",
+            "grade": "moderate",
+            "boundary": "40,214 pull requests across 2,807 repositories, five 2025 agents, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "When Code Authors Are Agents: A Large-Scale Study of Human–Agent Collaboration in Pull Requests",
+                    "url": "https://consensus.app/papers/details/be085b70b769565abf699a14428b62d1/?utm_source=claude_desktop",
+                    "authors": "A. Njoku et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did reviews of agent pull requests differ?": [
         {
             "area": "ai_code_review",
@@ -3801,6 +4022,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "How did security-related agent pull requests fare?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-53",
+            "claim": "Agent pull requests that touch security merge less often and wait longer for review than other agent pull requests, and their rejection tracks complexity and verbosity rather than the security topic",
+            "grade": "moderate",
+            "boundary": "1,293 confirmed security-related pull requests of 33,000 in AIDev, 2025 agents, one study. The outcome is the review and the merge, not a vulnerability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/7a96f667b78051bd9623ffc5013f17a6/?utm_source=claude_desktop",
+                    "authors": "Mohammed Latif Siddiq et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did similar pull requests fare on GitHub?": [
         {
             "area": "ai_code_review",
             "claimId": "ai_code_review-53",
@@ -5941,6 +6181,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/497383253aa85076a0cb56e7b00d0a03/?utm_source=claude_desktop",
                     "authors": "Andrew Brown et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How do most wrong generated programs fail?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-63",
+            "claim": "Most incorrect generated programs run and return a wrong answer rather than failing to build: of 4,066 ChatGPT programs, 1,082 gave wrong output and 177 failed to compile or crashed",
+            "grade": "moderate",
+            "boundary": "ChatGPT (GPT-3.5) in 2023 on 2,033 tasks in Java and Python in [86]. [4] finds the errors of six 2023-24 models non-trivial and spread over several lines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Towards Understanding the Characteristics of Code Generation Errors Made by Large Language Models",
+                    "url": "https://consensus.app/papers/details/934bb5890b5451f185d9949951f9da2f/?utm_source=claude_desktop",
+                    "authors": "Zhijie Wang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 86,
+                    "title": "Refining ChatGPT-Generated Code: Characterizing and Mitigating Code Quality Issues",
+                    "url": "https://consensus.app/papers/details/355494740f485f46b9a4f1724fb1273e/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -8173,6 +8439,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How large did revert rates vary across agents?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-99",
+            "claim": "How often agent changes are reverted depends on the agent: reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and one study put Codex below the human revert rate and Devin above it",
+            "grade": "moderate",
+            "boundary": "33,580 AIDev pull requests in [132] and 37,623 provenance-labelled pull requests in [133], 2025 agents. The two studies count reverts differently",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "When AI Code Doesn’t Stick: An Empirical Study on Reverted Changes Introduced by AI Coding Agents",
+                    "url": "https://consensus.app/papers/details/ec1903459026515eb40370d85ec929fe/?utm_source=claude_desktop",
+                    "authors": "Issam Oukhay et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 133,
+                    "title": "Not All Agents Are Equal: Code Quality and Post-Merge Maintenance Across Five Autonomous Coding Agents in the Wild",
+                    "url": "https://consensus.app/papers/details/1f4d21ffe9f45d0ea1f56b2bd246aceb/?utm_source=claude_desktop",
+                    "authors": "Obada Kraishan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How large did such changes get in a 2025 study?": [
         {
             "area": "llm_fundamentals",
@@ -9902,6 +10194,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e47022a71a2f5e63910dea80d703a3d4/?utm_source=claude_desktop",
                     "authors": "K. Beek et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many merged ones went in without any changes?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-52",
+            "claim": "A merged agent pull request often still needed human work: 45.1 percent of merged Claude Code pull requests required further changes, and 15.4 percent of merged agentic pull requests needed explicit reviewer feedback or commits",
+            "grade": "moderate",
+            "boundary": "567 Claude Code pull requests in 157 projects in 2025 in [73], and 9,799 human-reviewed agentic pull requests from 2025 agents in [55]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 73,
+                    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/4e69ad3f723e50b98ad34aa0131a2a41/?utm_source=claude_desktop",
+                    "authors": "Miku Watanabe et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-47",
+            "claim": "A merged AI-generated pull request shows that its code is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Merge tracks the repository's history with the agent, not the content of the fix, and integration follows contextual fit and maintainer trust",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents",
+                    "url": "https://consensus.app/papers/details/9a571a92be545a16a34224ca1a573132/?utm_source=claude_desktop",
+                    "authors": "Zhen-Yu Qi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -12226,6 +12575,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much should the score guide your choice?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-73",
+            "claim": "When the code under test may already be buggy, the coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug",
+            "grade": "moderate",
+            "boundary": "A replication across many 2025-26 models in [104]. In a regression setting with bug-free code the same metrics stayed useful for comparing models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)",
+                    "url": "https://consensus.app/papers/details/18aedbf185445f629061444f2855c0d3/?utm_source=claude_desktop",
+                    "authors": "Jun-Da Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much such code ran without full docs?": [
         {
             "area": "llm_fundamentals",
@@ -12788,6 +13156,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
                     "authors": "S. Vijayvargiya et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did GPT-4 summaries miss an injected behavior change?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-76",
+            "claim": "LLM summaries of code describe what the code seems meant to do rather than what it does: GPT-4 summaries missed injected behavior changes on about half of real programs, and accuracy fell with complexity",
+            "grade": "moderate",
+            "boundary": "624 mutation and summary evaluations in 2026. GPT-4 reached 49.3 percent on real programs and 17.3 percent on multi-threaded ones, and GPT-5.2 reached 85.3 percent. The gap narrows with the generation and does not close",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Using Mutation-Analysis to Examine an LLM's Ability to Summarize Code",
+                    "url": "https://consensus.app/papers/details/8f5bffd05f4958c8aa5915cde803d98c/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -15292,6 +15679,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How well can developers tell which is which?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-92",
+            "claim": "Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review",
+            "grade": "moderate",
+            "boundary": "Eye tracking on 28 participants validating Copilot code in 2024 in [122], where awareness also raised performance and search, and a Wizard-of-Oz review study in 2026 in [123], where thoroughness did not change but fixation time rose",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How well cited is it?": [
         {
             "area": "code_quality",
@@ -15314,6 +15727,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0e04af9fc639529eab9f917849ad5cfb/?utm_source=claude_desktop",
                     "authors": "Emre Dogan et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How well did beginners judge generated code in studies?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-93",
+            "claim": "Beginning programmers judge LLM-generated code poorly: CS1 students understood the generated implementation on only 32.5 percent of tasks, and automation bias was one of the named barriers",
+            "grade": "moderate",
+            "boundary": "32 CS1 students on 160 tasks in 2025 in [124], and 120 beginners evaluating code from a 2023 model in [125]. Students, not professional reviewers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "\"I Would Have Written My Code Differently\": Beginners Struggle to Understand LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
+                    "authors": "Yangtian Zi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
+                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
+                    "authors": "S. Nguyen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -17387,6 +17826,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Roughly what share of drafted comments were accepted?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-95",
+            "claim": "Generated review comments about refactoring are accepted far more often than comments about functionality, about 18 against 5 percent, and few generated comments are accepted overall",
+            "grade": "moderate",
+            "boundary": "RevMate at Mozilla and Ubisoft on 587 patch reviews in 2024, one study. 8.1 and 7.2 percent accepted overall, and accepted ones were as likely as human comments to lead to a revision",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Impact of LLM-based Review Comment Generation in Practice: A Mixed Open-/Closed-source User Study",
+                    "url": "https://consensus.app/papers/details/484ccf7e6e6450998813fc2d9c56704d/?utm_source=claude_desktop",
+                    "authors": "Doriane Olewicki et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Roughly what share of original suggestions survive?": [
         {
             "area": "ai_workflow",
@@ -17409,6 +17867,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ded8d4328fcc52ac8660f129e5fbf6e6/?utm_source=claude_desktop",
                     "authors": "Sadra Sabouri et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Roughly what share survived to the latest revision?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-06",
+            "claim": "More than 15 percent of commits from every studied AI coding assistant introduced at least one static-analysis issue, mostly code smells, and 22.7 percent of the introduced issues survived to the latest revision",
+            "grade": "moderate",
+            "boundary": "302,600 verified AI-authored commits from 6,299 repositories and five assistants, 2024-26. The issues are analyser findings, not confirmed failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild",
+                    "url": "https://consensus.app/papers/details/24c4f851daf157afa7c6cc0d689d94bf/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -20001,6 +20478,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can such a suite's mutation score look like?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-67",
+            "claim": "LLM-generated unit tests reach high coverage with much lower mutation scores: about 80 percent coverage against about 35 percent mutation score, and one suite at 100 percent coverage killed 4 percent of mutants",
+            "grade": "moderate",
+            "boundary": "Several 2024-26 models in [95], [96] and [97]. The gap narrows with mutation feedback. `software_testing-50` grades the same gap for pre-LLM generators",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Mutation-Guided Unit Test Generation With a Large Language Model",
+                    "url": "https://consensus.app/papers/details/1294c8851429553fa813ae4994584a5f/?utm_source=claude_desktop",
+                    "authors": "Guan-Cheng Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 96,
+                    "title": "Beyond Coverage: Automatic Test Suite Augmentation for Enhanced Effectiveness using Large Language Models",
+                    "url": "https://consensus.app/papers/details/d7e0e78332165c81ab894f666de58c18/?utm_source=claude_desktop",
+                    "authors": "Ze-Yu Lu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 97,
+                    "title": "GEM: A Framework for Strengthening LLM-Generated Unit Tests Using Mutation Feedback",
+                    "url": "https://consensus.app/papers/details/ad306410f72e52458dcff5c7aad26749/?utm_source=claude_desktop",
+                    "authors": "Arda Celik et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-68",
+            "claim": "High coverage from AI-generated tests shows that the code is well tested",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The studies name coverage as the metric the field over-weights, then measure suites with high coverage and low mutation scores. Serves Verification & Tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Mutation-Guided Unit Test Generation With a Large Language Model",
+                    "url": "https://consensus.app/papers/details/1294c8851429553fa813ae4994584a5f/?utm_source=claude_desktop",
+                    "authors": "Guan-Cheng Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 96,
+                    "title": "Beyond Coverage: Automatic Test Suite Augmentation for Enhanced Effectiveness using Large Language Models",
+                    "url": "https://consensus.app/papers/details/d7e0e78332165c81ab894f666de58c18/?utm_source=claude_desktop",
+                    "authors": "Ze-Yu Lu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 97,
+                    "title": "GEM: A Framework for Strengthening LLM-Generated Unit Tests Using Mutation Feedback",
+                    "url": "https://consensus.app/papers/details/ad306410f72e52458dcff5c7aad26749/?utm_source=claude_desktop",
+                    "authors": "Arda Celik et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What can that cost you?": [
         {
             "area": "software_testing",
@@ -22283,6 +22824,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
                     "authors": "Jonathan L. Krein et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What decides whether the reviewer model helps?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-48",
+            "claim": "A second model reviewing generated code helps only in some pairings: a reviewer from another model family was not significantly better than the same model in a fresh session, and a weaker reviewer lowered a stronger model's pass rate",
+            "grade": "moderate",
+            "boundary": "900 review sessions with three 2026 reviewer models from two developers in [65], and Claude and Codex on 116 LiveCodeBench tasks in 2026 in [66]. Reviewer capability and model family are not separated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "When Does a Second Model Help? Cross-Model Review in LLM Verification",
+                    "url": "https://consensus.app/papers/details/7c2dd50cbbd6513d89512cd18764b555/?utm_source=claude_desktop",
+                    "authors": "Taeui Song",
+                    "year": 2026
+                },
+                {
+                    "n": 66,
+                    "title": "Cross-Model LLM Code Review: Should you use Claude to review Codex or vice versa?",
+                    "url": "https://consensus.app/papers/details/60f6c7745deb5ff4a46c63097b49b332/?utm_source=claude_desktop",
+                    "authors": "Zuo-Dong Xiang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-77",
+            "claim": "A second model from a different family catches what the first model missed",
+            "grade": "contested",
+            "boundary": "A different-family reviewer was not significantly better than a fresh same-model session in [65], though the two found partly different errors. Claude raised Codex drafts and Codex lowered Claude drafts in [66]. The reviewer's strength decides, as `-48` grades. Serves AI Reviewers",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "When Does a Second Model Help? Cross-Model Review in LLM Verification",
+                    "url": "https://consensus.app/papers/details/7c2dd50cbbd6513d89512cd18764b555/?utm_source=claude_desktop",
+                    "authors": "Taeui Song",
+                    "year": 2026
+                },
+                {
+                    "n": 66,
+                    "title": "Cross-Model LLM Code Review: Should you use Claude to review Codex or vice versa?",
+                    "url": "https://consensus.app/papers/details/60f6c7745deb5ff4a46c63097b49b332/?utm_source=claude_desktop",
+                    "authors": "Zuo-Dong Xiang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -26031,6 +26622,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2026 study find behind that speed?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-59",
+            "claim": "AI-co-authored pull requests merge faster and with less feedback than human ones, and about 80 percent of those from contributors with no prior ownership merge without explicit review",
+            "grade": "moderate",
+            "boundary": "AIDev extended with code ownership in [80], consistent with [49], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "These Aren't the Reviews You're Looking For How Humans Review AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/49dceaa4b73b5cbd85c0c8f4478cfb23/?utm_source=claude_desktop",
+                    "authors": "Kacper Duma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 80,
+                    "title": "On Autopilot? An Empirical Study of Human–AI Teaming and Review Practices in Open Source",
+                    "url": "https://consensus.app/papers/details/45f84a8e467a549e887719284fba374d/?utm_source=claude_desktop",
+                    "authors": "Haoyu Gao et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-78",
+            "claim": "A tidy, plausible AI-generated change needs less review",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Agent pull requests carried more redundancy while reviewers reacted more positively, and repeat reviewers approved more and commented less while the pull requests did not get easier. Serves Human Review",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 79,
+                    "title": "Habituation at the Gate: Rising Approval and Declining Scrutiny in Human Review of AI Agent Code",
+                    "url": "https://consensus.app/papers/details/78f883481e46588492f7719b59914ff4/?utm_source=claude_desktop",
+                    "authors": "Hao-Ran Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 80,
+                    "title": "On Autopilot? An Empirical Study of Human–AI Teaming and Review Practices in Open Source",
+                    "url": "https://consensus.app/papers/details/45f84a8e467a549e887719284fba374d/?utm_source=claude_desktop",
+                    "authors": "Haoyu Gao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find behind the gap?": [
         {
             "area": "llm_fundamentals",
@@ -26197,6 +26845,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2026 study link description style to?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-117",
+            "claim": "How an agent writes its pull request description is associated with how reviewers engage, how fast they respond and whether the pull request merges",
+            "grade": "moderate",
+            "boundary": "AIDev pull requests from five 2025 agents in [157], and the description-to-diff inconsistency study in [126]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/2e0f5c13aa0a52f389a7d329c85e0a2e/?utm_source=claude_desktop",
+                    "authors": "Jing-Zhi Gong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 157,
+                    "title": "How AI Coding Agents Communicate: A Study of Pull Request Characteristics and Human Review Responses",
+                    "url": "https://consensus.app/papers/details/811ca00aeb735ffb92674ce93355fcad/?utm_source=claude_desktop",
+                    "authors": "Kanetaka Watanabe et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study of five frontier models find?": [
         {
             "area": "llm_fundamentals",
@@ -26331,6 +27005,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop",
                     "authors": "Éder de Almeida et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 385-person experiment find for acceptance?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-18",
+            "claim": "Labelling a suggested revision as AI-generated rather than human-written did not change how often reviewers accepted it",
+            "grade": "moderate",
+            "boundary": "The same 385-participant experiment as `-17`. The label was varied with correctness held fixed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-42",
+            "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
+            "grade": "contested",
+            "boundary": "Regraded from folklore in pass 6. The provenance label had no effect on acceptance in [27], reviewers were more positive toward agent pull requests in [10], and model code drew less visual attention in [25]. Yet awareness raised search and performance in [122], and the label raised fixation time without raising thoroughness in [123]. The outcome measured decides. Serves Human Review",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "More Code, Less Reuse: Investigation on Code Quality and Reviewer Sentiment towards AI-generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/78689d2069d658c084912ec2dc0024ec/?utm_source=claude_desktop",
+                    "authors": "Hao Huang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
+                    "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -26580,6 +27318,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2b93f53aaf3251d8b00bc976754392fc/?utm_source=claude_desktop",
                     "authors": "Han Yuan et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a Codex study suggest about such familiar lines?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-04",
+            "claim": "Codex produced known single-statement bugs verbatim about twice as often as the known correct statement",
+            "grade": "moderate",
+            "boundary": "Codex and similar 2022 models on the ManySStuBs4J corpus of Java one-line bugs. It shows that a model can reproduce a familiar wrong line, not a rate for current tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Large Language Models and Simple, Stupid Bugs",
+                    "url": "https://consensus.app/papers/details/0da32abfd7d458fa86022b7c5d54790d/?utm_source=claude_desktop",
+                    "authors": "Kevin Jesse et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -26959,6 +27716,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0318ae6bafcf56d1b45def4c697f1a7c/?utm_source=claude_desktop",
                     "authors": "Guan-Jie Lin et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a Meta trial find for review time?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-61",
+            "claim": "Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial, and showing them only to authors removed the slowdown",
+            "grade": "moderate",
+            "boundary": "One randomized trial at Meta in 2025 with fine-tuned Llama models. Who sees the AI output decides its cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "AI-Assisted Fixes to Code Review Comments at Scale",
+                    "url": "https://consensus.app/papers/details/96d70531cafe57b88a5eea9384dc1741/?utm_source=claude_desktop",
+                    "authors": "C. Maddila et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -29188,6 +29964,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did comments change in a 173-person experiment?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-83",
+            "claim": "AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise",
+            "grade": "moderate",
+            "boundary": "173 programmers on function-level JavaScript tasks in 2025, with adoption measured by code similarity, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Do Comments and Expertise Still Matter? An Experiment on Programmers' Adoption of AI-Generated JavaScript Code",
+                    "url": "https://consensus.app/papers/details/6739648fd79a5907bfa6e860a19c1b99/?utm_source=claude_desktop",
+                    "authors": "Changwen Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did comparing eight advisors show?": [
         {
             "area": "databases",
@@ -30189,6 +30984,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did eye tracking find about model-written code?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-16",
+            "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
+            "grade": "moderate",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-41",
+            "claim": "Developers read AI-generated code carefully before accepting it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by eye tracking in two generations of tools: less attention to model code, and half of the suggestions never looked at",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "How Readable is Model-generated Code? Examining Readability and Visual Inspection of GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/e134a5c9e1c65269bbc1569b4c6c42e1/?utm_source=claude_desktop",
+                    "authors": "Naser S. Al Madi",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did fault analysis find?": [
         {
             "area": "devops",
@@ -30289,6 +31134,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1bb07ecb21ae5bfb9b2a69c7ed2859e6/?utm_source=claude_desktop",
                     "authors": "Charlie Jacomme et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did formal verification find in such patches?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-104",
+            "claim": "Verification beyond tests finds errors in generated code that its tests passed: formal verification refuted about a quarter of test-passing agent patches on real issues, and caught subtle errors in generated GPU kernels that testing missed",
+            "grade": "moderate",
+            "boundary": "Claude Opus 4.8 on 500 SWE-bench Verified issues in 2026 in [139], and LLM-generated CUDA kernels in 2025 in [140]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "SWE-Proof: Can Language Models Resolve Real-World Issues with Machine-Checked Proofs?",
+                    "url": "https://consensus.app/papers/details/e3ee911f6169512083d3e7481f52858b/?utm_source=claude_desktop",
+                    "authors": "George Ma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 140,
+                    "title": "ProofWright: Towards Agentic Formal Verification of CUDA",
+                    "url": "https://consensus.app/papers/details/ad2f52e0e03e5a8492baba77ba8c8689/?utm_source=claude_desktop",
+                    "authors": "Bodhisatwa Chatterjee et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-39",
+            "claim": "If AI-generated code passes its tests, it is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Benchmark tests miss wrong code at scale, property tests fail solutions that unit tests pass, and tests written from faulty code agree with the fault",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/4010d665ed72563797a40ab2a89696c0/?utm_source=claude_desktop",
+                    "authors": "Jiawei Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 13,
+                    "title": "From Prompts to Properties: Rethinking LLM Code Generation with Property-Based Testing",
+                    "url": "https://consensus.app/papers/details/718920c6b39e5d04993803805f09b3e0/?utm_source=claude_desktop",
+                    "authors": "Dibyendu Brinto Bose",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -31859,6 +32768,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did Meta keep after filtering?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-106",
+            "claim": "Gating generated tests on build, repeatable pass and added coverage leaves a minority worth keeping: 75 percent built, 57 percent passed reliably and 25 percent raised coverage, and engineers accepted 73 percent of what survived",
+            "grade": "moderate",
+            "boundary": "TestGen-LLM on Instagram and Facebook code at Meta in 2024, one industrial deployment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Automated Unit Test Improvement using Large Language Models at Meta",
+                    "url": "https://consensus.app/papers/details/642393a697ad5c70bd64ebaa5062520c/?utm_source=claude_desktop",
+                    "authors": "N. Alshahwan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did Microsoft find?": [
         {
             "area": "agile",
@@ -33257,6 +34185,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did rejection taxonomies find most often?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-35",
+            "claim": "Rejected agent pull requests fail in repetitive, predictable ways: mostly incomplete implementation, specification mismatch and inadequate tests",
+            "grade": "moderate",
+            "boundary": "1,779 rejected PRs in [57], 306 rejected fixes in [58] and 12,433 agent PRs in [51], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
+                    "authors": "M. Hindi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "Do AI-Generated Pull Requests Get Rejected More? (Yes but Why?)",
+                    "url": "https://consensus.app/papers/details/c5edc6f944385b359f482f10e95bf44d/?utm_source=claude_desktop",
+                    "authors": "Yi-Ru Wang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 58,
+                    "title": "Understanding the Rejection of Fixes Generated by Agentic Pull Requests - Insights from the AIDev Dataset",
+                    "url": "https://consensus.app/papers/details/494e2eabc0d95b3e9412dbf6e9d8ace2/?utm_source=claude_desktop",
+                    "authors": "Mahmoud Abujadallah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did removing them do to throughput?": [
         {
             "area": "databases",
@@ -33825,6 +34786,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fe2e5ef6489d548080c9170937b8dcd1/?utm_source=claude_desktop",
                     "authors": "Yanzhou Li et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did self-written specifications add to resolution?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-105",
+            "claim": "A specification is only as useful as its author: a correct formal specification lifted resolution from 85 to 95 percent, while an agent that wrote its own gained nothing and only 56 percent of its specifications passed audit",
+            "grade": "moderate",
+            "boundary": "Claude Opus 4.8 on 500 real issues in 2026, one study. The usual failure was a specification that constrained only part of the behavior",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "SWE-Proof: Can Language Models Resolve Real-World Issues with Machine-Checked Proofs?",
+                    "url": "https://consensus.app/papers/details/e3ee911f6169512083d3e7481f52858b/?utm_source=claude_desktop",
+                    "authors": "George Ma et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -34419,6 +35399,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did such debugging do to reliance in 2024?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-85",
+            "claim": "Showing people an AI's weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it",
+            "grade": "moderate",
+            "boundary": "234 participants on a non-code prediction task in 2024, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "To Err Is AI! Debugging as an Intervention to Facilitate Appropriate Reliance on AI Systems",
+                    "url": "https://consensus.app/papers/details/de1bb8d91e5d527797ad2c3382d3f9f2/?utm_source=claude_desktop",
+                    "authors": "Gaole He et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did such filters show about acceptance?": [
         {
             "area": "ai_code_review",
@@ -34545,6 +35544,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/19b050ca24fd589cb4a2cdff4fc7bede/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did surveyed reviewers want each one to carry?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-51",
+            "claim": "Reviewers judge an AI-authored change by whether a human stays accountable for it, through bounded scope, a stated rationale, validation beyond CI and an owner after merge, and LLM review removes the reciprocity of peer accountability",
+            "grade": "moderate",
+            "boundary": "16 interviews and focus groups in 2025 in [69], and a survey of 239 practitioners in 2026 in [72]. Self-report, not observed behavior",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Accountability in Code Review: The Role of Intrinsic Drivers and the Impact of LLMs",
+                    "url": "https://consensus.app/papers/details/7df668b1743f56cc8daf231fe4341430/?utm_source=claude_desktop",
+                    "authors": "Adam Alami et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 72,
+                    "title": "Who Pays the Review Cost? Triage, Fairness, and Accountability in AI-authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/88245d83dc2f526ba000c7a7a8797804/?utm_source=claude_desktop",
+                    "authors": "Md Shamimur Rahman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -34711,6 +35736,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/41e28df521265f198216524b399afc00/?utm_source=claude_desktop",
                     "authors": "Dong Qiu et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What did ten such rounds do to readability violations?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-66",
+            "claim": "Feeding static-analysis findings back to the model sharply cuts the analyzer warnings in its code: GPT-4o readability violations fell from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds",
+            "grade": "moderate",
+            "boundary": "GPT-4o on PythonSecurityEval in 2025 in [90], and open models fixing much of their C code from analyzer reports in 2024 in [20]. Analyzer findings, not confirmed failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 90,
+                    "title": "Static Analysis as a Feedback Loop: Enhancing LLM-Generated Code Beyond Correctness",
+                    "url": "https://consensus.app/papers/details/ef7b1566317c530883bf58872d1df269/?utm_source=claude_desktop",
+                    "authors": "Scott Blyth et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -43271,6 +44322,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/59d26f3358295ee8aba0ddc214a2e57a/?utm_source=claude_desktop",
                     "authors": "Nasif Imtiaz et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do developers do with most suggestions they view?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-25",
+            "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
+            "grade": "moderate",
+            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "An Eye for AI: Eye-Tracking the Micro-Interruptions of GenAI Code Suggestions",
+                    "url": "https://consensus.app/papers/details/84966fe3e6945b1fb415fd77648e48a7/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 39,
+                    "title": "A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and Challenges",
+                    "url": "https://consensus.app/papers/details/64fb4f3a5e665074b57a5567e0867304/?utm_source=claude_desktop",
+                    "authors": "Jenny T Liang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -53298,6 +54375,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that tell you about acceptance rates?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-107",
+            "claim": "Whether a developer accepts a completion is predictable from their behavior and history before the code exists: a filter that never saw the code nearly doubled acceptance, from 18.4 to 34.2 percent",
+            "grade": "moderate",
+            "boundary": "Four months of naturalistic use in [142], 66,329 industrial interactions in [143] and a two-month deployment in [144], 2025-26 completion models. Consistent with `-21`, acceptance tracks the developer as much as the code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Pre-Filtering Code Suggestions using Developer Behavioral Telemetry to Optimize LLM-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/af7dbf06f6505ae698c8ee774435ac3c/?utm_source=claude_desktop",
+                    "authors": "Mohammad Nour Al Awad et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 143,
+                    "title": "Predicting Developer Acceptance of AI-Generated Code Suggestions",
+                    "url": "https://consensus.app/papers/details/221f988de4195adfbae0d5e448c632c2/?utm_source=claude_desktop",
+                    "authors": "Jing Jiang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 144,
+                    "title": "Optimizing LLM Code Suggestions: Feedback-Driven Timing with Lightweight State Bounds",
+                    "url": "https://consensus.app/papers/details/7b309e76853c5001ada3613d74d6b861/?utm_source=claude_desktop",
+                    "authors": "Mohammad Nour Al Awad et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-44",
+            "claim": "A high acceptance rate shows that AI suggestions are good",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Acceptance is not a trust or quality measure, and optimizing for it lowered quality",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review",
+                    "url": "https://consensus.app/papers/details/46689a09c12c5ef283e143e5bd50e7ef/?utm_source=claude_desktop",
+                    "authors": "Sebastian Baltes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that tell you about the process?": [
         {
             "area": "observability",
@@ -55712,6 +56853,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence predict for user satisfaction?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-81",
+            "claim": "Making people commit to their own judgment before they see the AI answer reduces overreliance more than an explanation does, and people rate those designs least favorably",
+            "grade": "moderate",
+            "boundary": "Non-code decision tasks, 199 participants in 2021 in [105] and two studies of 264 and 210 participants in 2025 in [106]. It speaks to how a review is set up, not to code specifically",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "To Trust or to Think",
+                    "url": "https://consensus.app/papers/details/67a3fad12a305f21bfd17cbe33933b0a/?utm_source=claude_desktop",
+                    "authors": "Maja Malaya et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 106,
+                    "title": "Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations",
+                    "url": "https://consensus.app/papers/details/57acb4f311c95d2f854e97eeb32bc5a0/?utm_source=claude_desktop",
+                    "authors": "S. de Jong et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the evidence predict will happen?": [
         {
             "area": "observability",
@@ -55961,6 +57128,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/20442b68c32e5882b3da49b5b163185e/?utm_source=claude_desktop",
                     "authors": "M. A. Shaukat et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about such methods?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-64",
+            "claim": "Generated code fails far more often when the task depends on code outside the single class or function, and bugs on real projects are distributed differently from bugs on benchmarks",
+            "grade": "moderate",
+            "boundary": "Copilot, Tabnine, ChatGPT and Bard on 100 real Java methods in 2024 in [89], and a real-world benchmark for nine 2023-24 models in [2]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "What is wrong with your code generated by large language models? An extensive study",
+                    "url": "https://consensus.app/papers/details/562cf8c1f92058efb258d37b211d3e08/?utm_source=claude_desktop",
+                    "authors": "Shi-Han Dou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 89,
+                    "title": "Generating Java Methods: An Empirical Assessment of Four AI-Based Code Assistants",
+                    "url": "https://consensus.app/papers/details/05430a428b0c5b91a299ca3ac90ec4c9/?utm_source=claude_desktop",
+                    "authors": "Vincenzo Corso et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -60699,6 +61892,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else commonly gets agent changes reverted?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-100",
+            "claim": "Agent changes are reverted mostly for unintended side effects and overengineering rather than for plain functional errors: 22.3, 22.1 and 17.7 percent of 500 reverting commits",
+            "grade": "moderate",
+            "boundary": "500 manually analyzed reverting commits from five 2025 agents, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "When AI Code Doesn’t Stick: An Empirical Study on Reverted Changes Introduced by AI Coding Agents",
+                    "url": "https://consensus.app/papers/details/ec1903459026515eb40370d85ec929fe/?utm_source=claude_desktop",
+                    "authors": "Issam Oukhay et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What else could change in the same update?": [
         {
             "area": "llm_fundamentals",
@@ -61354,6 +62566,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/338fc6bd282255c8be4234bb001b26cc/?utm_source=claude_desktop",
                     "authors": "Nadja Damij et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What error did LLMs often make here?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-13",
+            "claim": "LLMs asked whether code meets a natural-language requirement often misclassify correct code as defective, and prompts that require an explanation and a fix raise the misjudgment rate",
+            "grade": "moderate",
+            "boundary": "Widely used benchmarks and several 2025 models, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Are LLMs reliable code reviewers? systematic overcorrection in requirement conformance judgement",
+                    "url": "https://consensus.app/papers/details/6579a711dddd547cb2961d22f08acd5b/?utm_source=claude_desktop",
+                    "authors": "Haolin Jin et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -62063,6 +63294,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/56c33e60d1f353298e80685634970bf8/",
                     "authors": "Sillito et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What feedback do most closures give you?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-118",
+            "claim": "Most rejected agent pull requests are closed without any inline reviewer feedback, 84.2 percent in one study, and missing reviewer engagement is itself a named rejection pattern",
+            "grade": "moderate",
+            "boundary": "12,433 AIDev pull requests in [51] and 600 analyzed rejections in [53], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
+                    "authors": "M. Hindi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 53,
+                    "title": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub",
+                    "url": "https://consensus.app/papers/details/53381ddba9175a3bbd994695892e0535/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-80",
+            "claim": "Maintainers reject agent pull requests because an AI wrote them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Rejections follow incomplete implementation, inadequate tests and workflow constraints, and surveyed reviewers said AI authorship was not a categorical rejection signal. Serves Pull Request Outcomes",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "Do AI-Generated Pull Requests Get Rejected More? (Yes but Why?)",
+                    "url": "https://consensus.app/papers/details/c5edc6f944385b359f482f10e95bf44d/?utm_source=claude_desktop",
+                    "authors": "Yi-Ru Wang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 72,
+                    "title": "Who Pays the Review Cost? Triage, Fairness, and Accountability in AI-authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/88245d83dc2f526ba000c7a7a8797804/?utm_source=claude_desktop",
+                    "authors": "Md Shamimur Rahman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -62792,6 +64080,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What happened on real functions free of leakage?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-70",
+            "claim": "On real-world functions whose tests have not leaked into training data, LLM-generated tests are far weaker than on common benchmarks: about 41 percent accurate with a 40 percent mutation score across 12 models",
+            "grade": "moderate",
+            "boundary": "12 models in 2025 on 3,909 Python functions, against 91.79 percent accuracy on TestEval. One benchmark study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Benchmarking LLMs for Unit Test Generation from Real-World Functions",
+                    "url": "https://consensus.app/papers/details/35889c705c4d57d0a8e727c6f155ff68/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happened to accuracy as the padding grew?": [
         {
             "area": "context_retrieval",
@@ -63016,6 +64323,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/194bc619d6a05d379725abbf560f4abc/?utm_source=claude_desktop",
                     "authors": "Sofia M. Bennani et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to average closure time in that deployment?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-27",
+            "claim": "In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes",
+            "grade": "moderate",
+            "boundary": "4,335 pull requests in three projects at one company, a 2024 tool built on Qodo PR Agent. The trend varied by project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Automated Code Review in Practice",
+                    "url": "https://consensus.app/papers/details/8002ff6cc16d5147b5be4c140c43edb0/?utm_source=claude_desktop",
+                    "authors": "Umut Cihan et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -63332,6 +64658,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to maintainers' review load in a 2026 study?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-57",
+            "claim": "AI-assisted pull requests from less experienced developers are larger, draw 4.52 times more review comments, are accepted 31 percent less often and stay open 5.16 times longer than those from experienced developers",
+            "grade": "moderate",
+            "boundary": "22,953 pull requests from 1,719 AIDev contributors, 2025 agents, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "Novice Developers Produce Larger Review Overhead for Project Maintainers while Vibe Coding",
+                    "url": "https://consensus.app/papers/details/8a50e905c9d9570e892aff0f0866d4aa/?utm_source=claude_desktop",
+                    "authors": "Syed Ammar Asdaque et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to mechanisms?": [
         {
             "area": "agile",
@@ -63489,6 +64834,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to revert rates there?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-60",
+            "claim": "Under an enterprise mandate, AI adoption doubled merged pull requests per engineer, roughly doubled each reviewer's load and moved most review to automation, while merge and revert rates held steady",
+            "grade": "moderate",
+            "boundary": "802 developers and 196,212 pull requests at one company, 2024-26, mixed model generations, staggered difference-in-differences, one study. The one agent pull request result outside open source",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate",
+                    "url": "https://consensus.app/papers/details/7142827966565cd3a51286f62c24a992/?utm_source=claude_desktop",
+                    "authors": "Hao He et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to review in that enterprise?": [
         {
             "area": "ai_code_review",
@@ -63592,6 +64956,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4dc423c77b7958babaff16ec25d3e489/?utm_source=claude_desktop",
                     "authors": "Jason Wei et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What happened to suggestion quality in Copilot data?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-21",
+            "claim": "Acceptance of an AI suggestion is a poor measure of its quality or of trust: when acceptance was used as the reward for showing suggestions, suggestion quality fell",
+            "grade": "moderate",
+            "boundary": "Copilot telemetry from 535 programmers in 2023 in [33], a critical review of trust research in [32], and 645 ChatGPT snippets whose integration followed contextual fit rather than correctness in [34]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review",
+                    "url": "https://consensus.app/papers/details/46689a09c12c5ef283e143e5bd50e7ef/?utm_source=claude_desktop",
+                    "authors": "Sebastian Baltes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-44",
+            "claim": "A high acceptance rate shows that AI suggestions are good",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Acceptance is not a trust or quality measure, and optimizing for it lowered quality",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review",
+                    "url": "https://consensus.app/papers/details/46689a09c12c5ef283e143e5bd50e7ef/?utm_source=claude_desktop",
+                    "authors": "Sebastian Baltes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -65690,6 +67118,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
                     "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
                     "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happens to your chance of spotting the bug?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-109",
+            "claim": "An incorrect AI summary of code substantially worsens a developer's bug detection, even though correct summaries help with summarizing",
+            "grade": "moderate",
+            "boundary": "A controlled study with 47 participants on GitHub code in 2026, one study. Consistent with `-76` and `-20`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Sweat the Details: Exercise Breaks and AI Assistance in Code Summarization",
+                    "url": "https://consensus.app/papers/details/2b98b5e1db2c5decbf734fe374909279/?utm_source=claude_desktop",
+                    "authors": "Amy Wei et al.",
                     "year": 2026
                 }
             ]
@@ -76428,6 +77875,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most likely caused these build errors?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-71",
+            "claim": "LLM-generated test suites often fail to compile because the model invents symbols, APIs and dependencies, at up to 86 percent of class-level suites, and suites that pass still carry wrong assertions and test smells",
+            "grade": "moderate",
+            "boundary": "GPT-3.5, GPT-4, Mistral 7B and Mixtral 8x7B on 216,300 tests in [100], and ChatGPT in 2024, where most execution failures came from incorrect assertions, in [101]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Prompt engineering in LLMs for automated unit test generation: A large-scale study",
+                    "url": "https://consensus.app/papers/details/a6f9757d6cec5181a3cbcae56d0354c8/?utm_source=claude_desktop",
+                    "authors": "Wendkûuni C. Ouédraogo et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "Evaluating and Improving ChatGPT for Unit Test Generation",
+                    "url": "https://consensus.app/papers/details/5224ccc30a2458b3966b88f519330d29/?utm_source=claude_desktop",
+                    "authors": "Zhi-Qiang Yuan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What most likely changed the score after the move?": [
         {
             "area": "llm_evaluation",
@@ -77611,6 +79084,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What often happens to such pull requests?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-55",
+            "claim": "Agent pull requests are often abandoned during review iteration: 28.3 percent merge at once, while many stall when the feedback is subjective, and agent-only reviewed pull requests are abandoned more often",
+            "grade": "moderate",
+            "boundary": "AIDev, 2025 agents, in [75] and [48]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests",
+                    "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
+                    "authors": "Kowshik Chowdhury et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "Early-Stage Prediction of Review Effort in AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/e84d5d4756d85f26be578d807e5f971e/?utm_source=claude_desktop",
+                    "authors": "Dao Sy Duy Minh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What order did assessed firms actually follow?": [
         {
             "area": "security",
@@ -78176,6 +79675,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d60a0eb943995249a402e60ee7d5986a/?utm_source=claude_desktop",
                     "authors": "Jimmy Lin",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What precision did one such reviewer report?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-96",
+            "claim": "Industrial AI reviewers that filter their own comments for precision reached about 75 percent precision, changed code after 38.7 percent of comments, and cut human-written comments by about a third",
+            "grade": "moderate",
+            "boundary": "BitsAI-CR at ByteDance in 2025 in [128] and RovoDev at Atlassian over one year in 2026 in [129], both reported by the teams that built them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "BitsAI-CR: Automated Code Review via LLM in Practice",
+                    "url": "https://consensus.app/papers/details/6ef7a06c86135970aec41b0d13a3a82c/?utm_source=claude_desktop",
+                    "authors": "Tao Sun et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 129,
+                    "title": "RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian",
+                    "url": "https://consensus.app/papers/details/32cc8723c55c5556b696be21e0057d94/?utm_source=claude_desktop",
+                    "authors": "Kla Tantithamthavorn et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -79885,6 +81410,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What risk did a 2026 study expose?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-69",
+            "claim": "Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program",
+            "grade": "moderate",
+            "boundary": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Evaluating LLM-Based Test Generation Under Software Evolution",
+                    "url": "https://consensus.app/papers/details/b6171aa6d1f159f7959a7804672d1a6b/?utm_source=claude_desktop",
+                    "authors": "Sabaat Haroon et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-39",
+            "claim": "If AI-generated code passes its tests, it is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Benchmark tests miss wrong code at scale, property tests fail solutions that unit tests pass, and tests written from faulty code agree with the fault",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/4010d665ed72563797a40ab2a89696c0/?utm_source=claude_desktop",
+                    "authors": "Jiawei Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 13,
+                    "title": "From Prompts to Properties: Rethinking LLM Code Generation with Property-Based Testing",
+                    "url": "https://consensus.app/papers/details/718920c6b39e5d04993803805f09b3e0/?utm_source=claude_desktop",
+                    "authors": "Dibyendu Brinto Bose",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Correct According to Whom? Auditing What LLM-Generated Tests Actually Check",
+                    "url": "https://consensus.app/papers/details/da1d9ace89bc57f4b151aa90f2dee731/?utm_source=claude_desktop",
+                    "authors": "Sarah Dagger",
+                    "year": 2026
+                },
+                {
+                    "n": 15,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What risk did fault-injection studies of tool calls show here?": [
         {
             "area": "llm_apis",
@@ -81176,6 +82758,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Agentic Much? Adoption of Coding Agents on GitHub",
                     "url": "https://consensus.app/papers/details/20050425973953e9b0a6c9f316e85d44/?utm_source=claude_desktop",
                     "authors": "Romain Robbes et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share of rejections were clear agent failures?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-34",
+            "claim": "A merge outcome does not measure whether agent code is correct: only 35.7 percent of rejections were clear agent failures, repository popularity moved the merge rate from 91.58 to 60.05 percent, and merged fixes often did not deliver",
+            "grade": "moderate",
+            "boundary": "9,799 human-reviewed PRs in [55], 2.7 million PRs in [50], and re-executed performance fixes in [56], 2025 agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "AI Coding Agents on GitHub: Repository Popularity as a Hidden Confounder in the Acceptance of 2.4 Million Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/ffed8d03dcb153088b542c02483da239/?utm_source=claude_desktop",
+                    "authors": "Perseus Bhavnagri",
+                    "year": 2026
+                },
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents",
+                    "url": "https://consensus.app/papers/details/9a571a92be545a16a34224ca1a573132/?utm_source=claude_desktop",
+                    "authors": "Zhen-Yu Qi et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-47",
+            "claim": "A merged AI-generated pull request shows that its code is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Merge tracks the repository's history with the agent, not the content of the fix, and integration follows contextual fit and maintainer trust",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "PatchTrack: A comprehensive analysis of ChatGPT’s influence on pull request outcomes",
+                    "url": "https://consensus.app/papers/details/3707ff3439af551eadb753de1afa66ac/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 55,
+                    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/166b021eb3d55864a6e40907d2f90dcd/?utm_source=claude_desktop",
+                    "authors": "Sien Reeve Ordonez Peralta et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents",
+                    "url": "https://consensus.app/papers/details/9a571a92be545a16a34224ca1a573132/?utm_source=claude_desktop",
+                    "authors": "Zhen-Yu Qi et al.",
                     "year": 2026
                 }
             ]
@@ -84117,6 +85763,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you expect on repository-level tasks?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-86",
+            "claim": "On repository-level tasks, even frontier models solve a minority: GPT-4 passed 20.73 percent of EvoCodeBench, GPT-5 passed 37.57 percent of masked-file reconstructions with full context, and the best model passed 45.6 percent of class-level tasks",
+            "grade": "strong",
+            "boundary": "Ten 2024 models in [112], eight 2026 models in [113], and five frontier models on tasks from code contributed after January 2025 in [111]. Real repositories, not competition problems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "ClassEval-Pro: A Cross-Domain Benchmark for Class-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/512c9ee7731e5c8189717fa3e21d427a/?utm_source=claude_desktop",
+                    "authors": "Ye-Heng Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 112,
+                    "title": "EvoCodeBench: An Evolving Code Generation Benchmark Aligned with Real-World Code Repositories",
+                    "url": "https://consensus.app/papers/details/a264cb15d5385431b8676b51e6a84425/?utm_source=claude_desktop",
+                    "authors": "Jia Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 113,
+                    "title": "ReCUBE: Evaluating Repository-Level Context Utilization in Code Generation",
+                    "url": "https://consensus.app/papers/details/2b50d7dfeb7d5dd493e51b4f1a5617bc/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What should you expect the differences to be?": [
         {
             "area": "observability",
@@ -84758,6 +86437,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
                     "authors": "Alexander Berndt et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should you verify before approving?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-94",
+            "claim": "Agent pull request descriptions sometimes claim changes the diff does not contain, and such pull requests are accepted far less often: 28.3 against 80.0 percent, and 3.5 times slower to merge",
+            "grade": "moderate",
+            "boundary": "23,247 agentic pull requests from five 2025 agents, one study. 1.7 percent showed high inconsistency, and unimplemented claims were 45.4 percent of those",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/2e0f5c13aa0a52f389a7d329c85e0a2e/?utm_source=claude_desktop",
+                    "authors": "Jing-Zhi Gong et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -85676,6 +87374,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What tends to come with that many bot comments?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-113",
+            "claim": "The more comments a review bot leaves on an agent pull request, the longer the pull request takes to resolve and the lower the average relevance of the comments",
+            "grade": "moderate",
+            "boundary": "7,416 reviewer-bot comments on 4,532 AIDev pull requests in 2026, one study, association only. Comment quality itself showed no link to the outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "On the Footprints of Reviewer Bots' Feedback on Agentic Pull Requests in OSS GitHub Repositories",
+                    "url": "https://consensus.app/papers/details/98c3e26884be58219b55fe7a114fc449/?utm_source=claude_desktop",
+                    "authors": "Syeda Kaneez Fatima et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What tends to differ?": [
         {
             "area": "agile",
@@ -85826,6 +87543,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/62b7ec28b3a0528c86632fe083c6b805/?utm_source=claude_desktop",
                     "authors": "M. Nguyen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What tends to happen to their inline comments?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-58",
+            "claim": "Repeat reviewers approve agent pull requests more often and leave fewer inline comments as they gain experience with them, while the pull requests do not get smaller",
+            "grade": "moderate",
+            "boundary": "400 reviewers and 11,429 reviews over seven months in AIDev, 2025 agents, one within-reviewer preprint. Approval rose from 30.1 to 36.8 percent while human pull request approval fell",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Habituation at the Gate: Rising Approval and Declining Scrutiny in Human Review of AI Agent Code",
+                    "url": "https://consensus.app/papers/details/78f883481e46588492f7719b59914ff4/?utm_source=claude_desktop",
+                    "authors": "Hao-Ran Yu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-79",
+            "claim": "Reviewers calibrate their trust in agent pull requests as their experience with them grows",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Rising approval, fewer inline comments and longer queue times fit habituation under workload better than calibration. Serves Human Review",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Habituation at the Gate: Rising Approval and Declining Scrutiny in Human Review of AI Agent Code",
+                    "url": "https://consensus.app/papers/details/78f883481e46588492f7719b59914ff4/?utm_source=claude_desktop",
+                    "authors": "Hao-Ran Yu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -89081,6 +90834,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When were suggestions engaged with most in a field study?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-84",
+            "claim": "When a suggestion arrives decides whether it is used: proactive suggestions at workflow boundaries drew 52 percent engagement, mid-task ones were dismissed 62 percent of the time, and hiding suggestions likely to be rejected saves verification time",
+            "grade": "moderate",
+            "boundary": "229 proactive interventions for 15 developers in a production IDE in 2026 in [109], and Copilot telemetry from 535 programmers in 2023 in [33]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/8228feabbfe75a21b2b6e96314041b33/?utm_source=claude_desktop",
+                    "authors": "Hussein Mozannar et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 109,
+                    "title": "Developer Interaction Patterns with Proactive AI: A Five-Day Field Study",
+                    "url": "https://consensus.app/papers/details/0daf70b227b5501fadd79da0ab13bd9d/?utm_source=claude_desktop",
+                    "authors": "Nadine Kuo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "When were they compared?": [
         {
             "area": "agile",
@@ -90151,6 +91930,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1f0d7db3da115816869a9a8c2f58bf69/?utm_source=claude_desktop",
                     "authors": "Valentin J. J. Kreileder et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where do errors in LLM code usually sit?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-03",
+            "claim": "Incorrect LLM code is usually a non-trivial error spread across several lines and locations, not a one-token slip, which makes it hard to locate",
+            "grade": "moderate",
+            "boundary": "Six 2023-24 models on HumanEval in [4]. [2] adds that generated code is shorter yet more complex than canonical solutions. Benchmark tasks, not repositories",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "What is wrong with your code generated by large language models? An extensive study",
+                    "url": "https://consensus.app/papers/details/562cf8c1f92058efb258d37b211d3e08/?utm_source=claude_desktop",
+                    "authors": "Shi-Han Dou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "Towards Understanding the Characteristics of Code Generation Errors Made by Large Language Models",
+                    "url": "https://consensus.app/papers/details/934bb5890b5451f185d9949951f9da2f/?utm_source=claude_desktop",
+                    "authors": "Zhijie Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -94572,6 +96377,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which change has industrial evidence behind it?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-72",
+            "claim": "Feeding surviving mutants back to the model makes its generated tests catch more faults: up to 28 percent more faulty snippets were detected, and engineers at Meta accepted 73 percent of mutation-guided tests",
+            "grade": "moderate",
+            "boundary": "Codex-era and 2025 models in [102] and [95], and an industrial deployment on 10,795 Kotlin classes in 2025 in [103]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Mutation-Guided Unit Test Generation With a Large Language Model",
+                    "url": "https://consensus.app/papers/details/1294c8851429553fa813ae4994584a5f/?utm_source=claude_desktop",
+                    "authors": "Guan-Cheng Wang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 102,
+                    "title": "Effective Test Generation Using Pre-trained Large Language Models and Mutation Testing",
+                    "url": "https://consensus.app/papers/details/1b503a28fcfc5f448ba8fe96e8543460/?utm_source=claude_desktop",
+                    "authors": "Arghavan Moradi Dakhel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 103,
+                    "title": "Mutation-Guided LLM-based Test Generation at Meta",
+                    "url": "https://consensus.app/papers/details/56fb7d542b9c58cb83ba3a12c69261d0/?utm_source=claude_desktop",
+                    "authors": "Mark Harman et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which change keeps the coverage?": [
         {
             "area": "software_testing",
@@ -96211,6 +98049,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which defect class should you still check?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-112",
+            "claim": "API misuse is common in generated code: 62 percent of GPT-4 answers to real Stack Overflow questions on 18 Java APIs misused the API, in ways that leak resources or crash",
+            "grade": "moderate",
+            "boundary": "GPT-4 and other 2023 models on 1,208 questions in [152], and 6,701 annotated misuses on three 2024-25 models in [5]. Distinct from an invented API, which `-02` grades",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Identifying and Mitigating API Misuse in Large Language Models",
+                    "url": "https://consensus.app/papers/details/3dab90de093d55ee8cc1b78fa355406f/?utm_source=claude_desktop",
+                    "authors": "Terry Yue Zhuo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 152,
+                    "title": "Can LLM Replace Stack Overflow? A Study on Robustness and Reliability of Large Language Model Code Generation",
+                    "url": "https://consensus.app/papers/details/9c947284aba75239847ddb540bd43f55/?utm_source=claude_desktop",
+                    "authors": "Li Zhong et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which describes reality better?": [
         {
             "area": "system_design",
@@ -96918,6 +98782,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which errors stay hardest to repair?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-12",
+            "claim": "Logic errors are the hardest class for a model to self-repair: about 45 percent of assertion failures were repaired, against much higher rates for syntax and name errors",
+            "grade": "moderate",
+            "boundary": "Seven 2025 models on HumanEval and MBPP, one preprint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks",
+                    "url": "https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop",
+                    "authors": "Johin Johny Arimbur",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which estimate did a 2024 study of eleven models favor?": [
         {
             "area": "llm_fundamentals",
@@ -97337,6 +99220,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which failures should the guidance target first?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-87",
+            "claim": "Class- and repository-level generation fails mostly through logic errors and dependency errors such as undefined variables and missing members: 56.2 and 38.0 percent of 500 annotated class-level failures",
+            "grade": "moderate",
+            "boundary": "Five frontier models in 2026 in [111], and CodeGPT, CodeT5 and CodeLlama on 671 repositories in 2024 in [114]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "ClassEval-Pro: A Cross-Domain Benchmark for Class-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/512c9ee7731e5c8189717fa3e21d427a/?utm_source=claude_desktop",
+                    "authors": "Ye-Heng Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 114,
+                    "title": "Teaching Code LLMs to Use Autocompletion Tools in Repository-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/8423baea01f75fbc80ec340dacf4246b/?utm_source=claude_desktop",
+                    "authors": "Chong Wang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which family of models handled such queries better?": [
         {
             "area": "context_retrieval",
@@ -97504,6 +99413,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "Which feedback source unlocked the largest gains?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-11",
+            "claim": "Self-repair is limited by the quality of its feedback: feedback from a stronger model or an expert human unlocked gains that the model's own feedback did not, and self-generated tests bias the repair",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4 in 2023 in [19]. [17] finds that self-generated tests introduce bias on self-contained Python tasks, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Revisit Self-Debugging with Self-Generated Tests for Code Generation",
+                    "url": "https://consensus.app/papers/details/ea06ff86225e55d68f507cc348fbdde0/?utm_source=claude_desktop",
+                    "authors": "Xiancai Chen et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 19,
+                    "title": "Demystifying GPT Self-Repair for Code Generation",
+                    "url": "https://consensus.app/papers/details/14e0a4deba8351b18a2da6b1ae70dc79/?utm_source=claude_desktop",
+                    "authors": "Theo X. Olausson et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+                    "url": "https://consensus.app/papers/details/0b4b3d8d456a561dba463d2c33d1cb35/?utm_source=claude_desktop",
+                    "authors": "Ryo Kamoi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 20,
+                    "title": "Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis",
+                    "url": "https://consensus.app/papers/details/6ea70c4e7dd45c8583fe86efd7000f6e/?utm_source=claude_desktop",
+                    "authors": "Greta Dolcetti et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 23,
+                    "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
+                    "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
+                    "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which feedback unlocked gains its own feedback did not?": [
         {
             "area": "ai_code_review",
             "claimId": "ai_code_review-11",
@@ -98567,6 +100533,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which highlights sped up programmers in 2023?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-74",
+            "claim": "Highlighting the tokens a programmer is likely to edit speeds the review of a code completion, while highlighting the tokens the model was least sure of gives no benefit",
+            "grade": "moderate",
+            "boundary": "A mixed-methods study with 30 programmers on a 2023 completion model, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Generation Probabilities Are Not Enough: Uncertainty Highlighting in AI Code Completions",
+                    "url": "https://consensus.app/papers/details/6bd6efeeb73c5ea18e0aec1236b77a51/?utm_source=claude_desktop",
+                    "authors": "Helena Vasconcelos et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which hurt the model's accuracy more?": [
         {
             "area": "context_retrieval",
@@ -99079,6 +101064,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which issue does it underweight for LLM code?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-05",
+            "claim": "LLM-generated code has a different defect profile from human code: simpler and more repetitive, with more unused constructs and hardcoded debugging, where human code concentrates maintainability issues",
+            "grade": "moderate",
+            "boundary": "Over 500,000 samples in [7] and 787,562 function pairs in [8], ChatGPT, DeepSeek-Coder and Qwen-Coder, 2024-26. The two studies share authors, so they are not fully independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Human-Written vs. AI-Generated Code: A Large-Scale Study of Defects, Vulnerabilities, and Complexity",
+                    "url": "https://consensus.app/papers/details/aec2cec9c2125e6298f72e6d58a61148/?utm_source=claude_desktop",
+                    "authors": "D. Cotroneo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 8,
+                    "title": "What is the Difference Between Me and You? Benchmarking the Quality Gap Between Human-Written and AI-Generated Code",
+                    "url": "https://consensus.app/papers/details/1a1442b14a885350a565b0ace6de368f/?utm_source=claude_desktop",
+                    "authors": "Cristina Improta et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which issue was more typical of the LLM samples?": [
         {
             "area": "ai_code_review",
@@ -99215,6 +101226,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c779b4a3f0e4521b8e417840643d8386/?utm_source=claude_desktop",
                     "authors": "E. Oliveira et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which kind do developers act on more?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-26",
+            "claim": "Whether an AI review comment leads to a code change depends on its form: concise comments carrying an inline code suggestion are acted on, and long, complex ones are not",
+            "grade": "moderate",
+            "boundary": "22,000 comments from 16 review actions in [42], and 54,791 comments from five 2025 agents in [43]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions",
+                    "url": "https://consensus.app/papers/details/3f3a523ce65e51ee9239f124a740e40d/?utm_source=claude_desktop",
+                    "authors": "Kexin Sun et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "\"Go Home Copilot, You're Drunk\": Understanding Developer Responses to Agent-Generated Code Review Comments",
+                    "url": "https://consensus.app/papers/details/72a6dedc3c345f2cbf86171257a5460a/?utm_source=claude_desktop",
+                    "authors": "Shamse Tasnim Cynthia et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -101211,6 +103248,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which one needs the closer review?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-62",
+            "claim": "The correctness of generated code falls steeply with task difficulty: Copilot's suggestions were accepted on 89.3 percent of easy LeetCode problems against 43.4 percent of hard ones",
+            "grade": "strong",
+            "boundary": "Copilot on 2,033 LeetCode problems in four languages in 2024-25 in [87], ChatGPT (GPT-3.5) on 4,066 programs in 2023 in [86], and five completion tools on 65,325 suggestions in 2026 in [88]. Competitive problems, not repository tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Refining ChatGPT-Generated Code: Characterizing and Mitigating Code Quality Issues",
+                    "url": "https://consensus.app/papers/details/355494740f485f46b9a4f1724fb1273e/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 87,
+                    "title": "Assessing and Analyzing the Correctness of GitHub Copilot’s Code Suggestions",
+                    "url": "https://consensus.app/papers/details/92528dc3656c50c19468eb7f99219a4f/?utm_source=claude_desktop",
+                    "authors": "Ran Mo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 88,
+                    "title": "A Multi-Dimensional Quality Evaluation of Code Generated by LLM-Based Tools across Multiple Programming Languages",
+                    "url": "https://consensus.app/papers/details/3f15bf39ff0957eab5bf3de6be76c792/?utm_source=claude_desktop",
+                    "authors": "Rui-Meng Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which one recovered single-agent accuracy?": [
         {
             "area": "agent_specs",
@@ -101484,6 +103554,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
                     "authors": "J. Bogner et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which ones need verified fixes more often afterward?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-101",
+            "claim": "Merged agent code needs corrective fixes more often than human code: verified follow-up fixes at 1.62 times the odds, and modestly higher corrective modification rates",
+            "grade": "moderate",
+            "boundary": "6,774 merged agent pull requests in [134], 182 repositories in [135] and over 200,000 code units in [136], 2025 agents. [136] finds agent code modified less overall, so the effect is in corrective work, and small",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "Who Finishes the Job? A Study of Follow-Up Fixes and Commit Authorship on AI Coding Agent Pull Requests",
+                    "url": "https://consensus.app/papers/details/aec66124752d55c69f356cfd678d5807/?utm_source=claude_desktop",
+                    "authors": "Wannita Takerngsaksiri et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Do These Violent Delights Have Violent Ends? Measuring the Post-Merge Fate of Agentic Code",
+                    "url": "https://consensus.app/papers/details/1cb432be23e352fa8522f59fa1a1774a/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 136,
+                    "title": "Will It Survive? Deciphering the Fate of AI-Generated Code in Open Source",
+                    "url": "https://consensus.app/papers/details/0ce3eb086bd25709bafc8a2ff479bf99/?utm_source=claude_desktop",
+                    "authors": "Musfiqur Rahman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -102473,6 +104576,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop",
                     "authors": "J. Börstler et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which property made explanations reduce overreliance?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-82",
+            "claim": "Overreliance on an AI answer falls when checking the answer becomes cheaper, and rises as the task gets harder, so an explanation helps only when it cuts the cost of verification",
+            "grade": "moderate",
+            "boundary": "Five maze-task studies with 731 participants in 2022, a simulated AI, one paper. Consistent with `-23` on code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Explanations Can Reduce Overreliance on AI Systems During Decision-Making",
+                    "url": "https://consensus.app/papers/details/5759c2c93f8e59a3a6f1313c1b768659/?utm_source=claude_desktop",
+                    "authors": "Helena Vasconcelos et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -103844,6 +105966,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which shape merges more often?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-36",
+            "claim": "Small agent pull requests with engaged, quick reviewers are more likely to integrate, and large change sizes lower the odds of a merge",
+            "grade": "moderate",
+            "boundary": "Logistic regression in [59], association rules in [60] and 33,000 PRs in [53], 2025 agents on AIDev L3: outside AIDev, one enterprise in [81] saw merge and revert rates hold steady as automated review overtook human review, and [82] finds that agent review and merge trends flip under equally defensible analysis choices.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub",
+                    "url": "https://consensus.app/papers/details/53381ddba9175a3bbd994695892e0535/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "When AI Teammates Meet Code Review: Collaboration Signals Shaping the Integration of Agent-Authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/00e7fbfb4a6452e083d487713c91383a/?utm_source=claude_desktop",
+                    "authors": "Costain Nachuma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "Why and When Agentic Pull Requests are (not) Accepted: An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/70a810418c705862939a22a582514cb5/?utm_source=claude_desktop",
+                    "authors": "M. Strauß et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which should you believe about how the product feels?": [
         {
             "area": "observability",
@@ -104046,6 +106201,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
                     "authors": "Valeria Pontillo et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which signal mattered least for predicting merges?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-54",
+            "claim": "Whether an agent pull request will merge can be predicted at creation from its description and metadata, and the small expensive tail of review effort from patch size and file types",
+            "grade": "moderate",
+            "boundary": "33,707 AIDev pull requests with a review-effort model at AUC 0.96 in [75], and acceptance models above F1 0.95 in [76], 2025 agents. Comment counts and time to merge were only modestly predictable in [76] [138] predicts merges at 82 percent accuracy from 31,284 pull requests, with agent identity adding almost nothing and repository context the strongest signal",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Early-Stage Prediction of Review Effort in AI-Generated Pull Requests",
+                    "url": "https://consensus.app/papers/details/e84d5d4756d85f26be578d807e5f971e/?utm_source=claude_desktop",
+                    "authors": "Dao Sy Duy Minh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 76,
+                    "title": "Predicting Acceptance and Review Effort in Human and Agent Pull Requests",
+                    "url": "https://consensus.app/papers/details/19b1536b16af5b7e8f3a01461e100a22/?utm_source=claude_desktop",
+                    "authors": "Kartik Ghanshyambhai Pansuriya et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 138,
+                    "title": "Does the Agent Matter? Predicting Merge Outcomes of AI-Authored Code",
+                    "url": "https://consensus.app/papers/details/fe1bbf5bca2e59fe8b87b85855a2a292/?utm_source=claude_desktop",
+                    "authors": "Niruthiha Selvanayagam",
+                    "year": 2026
                 }
             ]
         }
@@ -106026,6 +108214,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which weakness does this most likely show?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-111",
+            "claim": "Generated code commonly omits input validation and error handling: 35.2 percent of outputs were less robust than human code, over 90 percent of those for a missing conditional check, and exception handling was often incomplete, wrong or a catch-all",
+            "grade": "strong",
+            "boundary": "Four code models on CoderEval in 2025 in [149], 86,726 failing samples from seven models in four languages in 2026 in [150], and 3,079 Java tasks in 2023 in [151]. The outcome is robustness, not a vulnerability count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Enhancing the Robustness of LLM-Generated Code: Empirical Study and Framework",
+                    "url": "https://consensus.app/papers/details/5a4a6bd64f425f46ba0629d94fadb77d/?utm_source=claude_desktop",
+                    "authors": "Zi-Ke Li et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 150,
+                    "title": "Unreliable in Practice? A Comprehensive Study of Errors in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/20808ec705fe5755986a1673be2c8cc7/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Pato Nogueira et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 151,
+                    "title": "From Misuse to Mastery: Enhancing Code Generation with Knowledge-Driven AI Chaining",
+                    "url": "https://consensus.app/papers/details/7b72b53c9cb751e598e41f8b6f49a257/?utm_source=claude_desktop",
+                    "authors": "Xiaoxue Ren et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which were named?": [
         {
             "area": "agile",
@@ -106247,6 +108468,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fb07591e80b75d7eab2d8923db1bbe97/?utm_source=claude_desktop",
                     "authors": "L. Briand et al.",
                     "year": 2001
+                }
+            ]
+        }
+    ],
+    "Who caught the AI's errors more reliably?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-38",
+            "claim": "Reviewers who are skeptical of AI catch its errors more reliably, and requiring a correction for each flagged error made people accept more incorrect suggestions",
+            "grade": "moderate",
+            "boundary": "2,784 participants on an annotation task, not code, 2025. It speaks to who reviews and how the review is set up",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Bias in the Loop: How Humans Evaluate AI-Generated Suggestions",
+                    "url": "https://consensus.app/papers/details/30ea9cdb30c05a549f230f5b3b8cd97b/?utm_source=claude_desktop",
+                    "authors": "Jacob Beck et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -108352,6 +110592,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
                     "authors": "Bocchi et al.",
                     "year": null
+                }
+            ]
+        }
+    ],
+    "Why is that a weak measure of usefulness?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-98",
+            "claim": "Whether developers act on a review bot's comment reflects workflow pressure as much as the comment's quality, so resolution rates are a noisy measure of usefulness",
+            "grade": "moderate",
+            "boundary": "2,604 labelled bot comments at Beko in 2026, with LLM judges agreeing with the labels only 0.44 to 0.62 of the time, one study and a director interview",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Understanding the Limits of Automated Evaluation for Code Review Bots in Practice",
+                    "url": "https://consensus.app/papers/details/77addf2abf2d56b48c8b5c02f3492c5c/?utm_source=claude_desktop",
+                    "authors": "Veli Karakaya et al.",
+                    "year": 2026
                 }
             ]
         }

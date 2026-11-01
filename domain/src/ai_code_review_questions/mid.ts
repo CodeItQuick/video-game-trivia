@@ -336,6 +336,204 @@ const aiCodeReviewMidQuestions = [
         tags: ['Pull Request Outcomes', 'Contributor Experience'],
         explanation: 'In 22,953 pull requests from 2025, those from less experienced developers were larger, drew 4.52 times more review comments, were accepted 31 percent less often and stayed open 5.16 times longer. Generated volume shifts the checking onto reviewers.'
     },
+    {
+        setup: 'A generated function fails one test. You plan to look for a single bad token.',
+        question: 'Where do errors in LLM code usually sit?',
+        a: 'One token',
+        b: 'One import',
+        c: 'Several lines',
+        e: 'The comments',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Error Spread'],
+        explanation: 'An analysis of incorrect code from six 2023-24 models found errors usually non-trivial, spanning several lines and locations, and generated code was shorter yet more complex than canonical solutions. Read the whole function against the requirement.'
+    },
+    {
+        setup: 'A generated program builds, runs and prints a number. You have not checked the number.',
+        question: 'How do most wrong generated programs fail?',
+        a: 'They crash',
+        b: 'They hang',
+        c: 'They mislead',
+        e: 'They warn',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Plausible Output'],
+        explanation: 'Of 4,066 ChatGPT (GPT-3.5) programs in 2023, 1,082 ran and returned wrong output, against 177 that failed to compile or crashed. Most wrong generated code produces a plausible answer. Check the answer, not just the run.'
+    },
+    {
+        setup: 'A generated method opens a database connection and returns. It compiles, and the call exists.',
+        question: 'Which defect class should you still check?',
+        a: 'Invented API',
+        b: 'Syntax error',
+        c: 'API misuse',
+        e: 'Wrong language',
+        mmr: 200,
+        tags: ['Generated Code Defects', 'Resource Leaks'],
+        explanation: 'In 2023, 62 percent of GPT-4 answers to real Stack Overflow questions on 18 Java APIs misused the API in ways that leak resources or crash, and a 2025 study annotated 6,701 misuses. A real API used wrongly is a different defect from an invented one.'
+    },
+    {
+        setup: 'GPT-4 repairs its own code after failing tests. You can change who writes the feedback.',
+        question: 'Which feedback unlocked gains its own feedback did not?',
+        a: 'Its own critique',
+        b: 'A random hint',
+        c: 'An expert human',
+        e: 'A longer prompt',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Feedback Source'],
+        explanation: 'In 2023, feedback from expert human programmers on GPT-4 programs, and from GPT-4 on GPT-3.5 programs, unlocked repair gains the model\'s own feedback did not, and 2025 work found self-generated tests biasing repair. The critic\'s quality limits the fix.'
+    },
+    {
+        setup: 'A teammate says an AI test suite at full line coverage proves the code is safe.',
+        question: 'What can such a suite\'s mutation score look like?',
+        a: 'Also complete',
+        b: 'Near complete',
+        c: 'Very low',
+        e: 'Not defined',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Mutation Score'],
+        explanation: 'In 2025 one LLM-generated suite at 100 percent coverage killed 4 percent of mutants, and other 2024-26 studies found about 80 percent coverage beside about 35 percent mutation score. Coverage counts executed lines; mutation score counts caught bugs.'
+    },
+    {
+        setup: 'You compare two test generators by mutation score. The code under test may already be wrong.',
+        question: 'How much should the score guide your choice?',
+        a: 'Fully',
+        b: 'Mostly',
+        c: 'Little',
+        e: 'Inversely',
+        mmr: 200,
+        tags: ['Verification & Tests', 'Buggy Code Under Test'],
+        explanation: 'A 2026 replication found that when the code under test may already be buggy, coverage and mutation scores of LLM-generated tests stopped predicting whether they found the real bug. In regression settings with bug-free code they stayed useful for comparing models.'
+    },
+    {
+        setup: 'Your platform marks AI-suggested revisions with an AI badge, hoping reviewers will be stricter.',
+        question: 'What did a 385-person experiment find for acceptance?',
+        a: 'Much stricter',
+        b: 'Much looser',
+        c: 'Essentially unchanged',
+        e: 'Randomly changed',
+        mmr: 200,
+        tags: ['Human Review', 'Labels'],
+        explanation: 'In a 2026 experiment with correctness held fixed, the AI provenance label had no supported effect on whether reviewers accepted a revision. Other work found a label raised fixation time without raising thoroughness. A badge is information, not a review practice.'
+    },
+    {
+        setup: 'Generated and hand-written code are mixed in one file with no markers.',
+        question: 'How well can developers tell which is which?',
+        a: 'Very well',
+        b: 'Perfectly',
+        c: 'Often not',
+        e: 'By style alone',
+        mmr: 200,
+        tags: ['Human Review', 'Unlabelled Code'],
+        explanation: 'In a 2024 eye-tracking study with 28 participants validating Copilot code, developers often failed to identify the LLM origin without being told. Awareness raised their search and performance. Without provenance, reviewers cannot adjust where they look.'
+    },
+    {
+        setup: 'Two agents open similar pull requests with very differently written descriptions.',
+        question: 'What did a 2026 study link description style to?',
+        a: 'Nothing measurable',
+        b: 'Only CI time',
+        c: 'Reviewer response',
+        e: 'Only file count',
+        mmr: 200,
+        tags: ['Human Review', 'Agent Writing'],
+        explanation: 'Across five 2025 agents, pull request description style was associated with reviewer engagement, response time and merge outcome, and descriptions claiming unimplemented changes were accepted far less. How an agent writes shapes how it is reviewed.'
+    },
+    {
+        setup: 'You staff a team to check AI-flagged errors. Some members are AI enthusiasts and some are skeptics.',
+        question: 'Who caught the AI\'s errors more reliably?',
+        a: 'The enthusiasts',
+        b: 'The newest',
+        c: 'The skeptics',
+        e: 'The oldest',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Reviewer Attitude'],
+        explanation: 'In a 2025 study of 2,784 participants on an annotation task, attitude toward AI predicted performance above demographics: skeptics detected errors more reliably and enthusiasts over-relied. The task was not code, so treat it as a lesson about review staffing.'
+    },
+    {
+        setup: 'Your completion tool can highlight parts of a suggestion to guide the reader.',
+        question: 'Which highlights sped up programmers in 2023?',
+        a: 'Low-probability tokens',
+        b: 'Random tokens',
+        c: 'Predicted edits',
+        e: 'Long tokens',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Edit Prediction'],
+        explanation: 'Highlighting tokens a programmer was predicted to edit gave faster completion and more targeted edits for 30 programmers in 2023, while highlighting low-probability tokens gave no benefit. Point reviewers at what people actually change.'
+    },
+    {
+        setup: 'A model predicts acceptance of a completion before any code is generated.',
+        question: 'What does that tell you about acceptance rates?',
+        a: 'Measure correctness',
+        b: 'Measure speed',
+        c: 'Track developers',
+        e: 'Track models',
+        mmr: 200,
+        tags: ['Trust & Acceptance', 'Acceptance Prediction'],
+        explanation: 'In 2025-26, filters using only editor telemetry predicted acceptance well, and one nearly doubled acceptance from 18.4 to 34.2 percent without seeing code. If acceptance is predictable without the code, it cannot be a measure of the code.'
+    },
+    {
+        setup: 'You ask an LLM to confirm a correct function meets its written requirement.',
+        question: 'What error did LLMs often make here?',
+        a: 'Approving bad code',
+        b: 'Ignoring the spec',
+        c: 'Rejecting good code',
+        e: 'Rewriting the spec',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Requirement Checks'],
+        explanation: 'LLMs in 2025 often misclassified correct code as not meeting the requirement, and prompts asking for an explanation and a fix raised the misjudgment rate. A rejection from an LLM reviewer needs checking as much as an approval.'
+    },
+    {
+        setup: 'Developers resolved most comments from a new LLM reviewer. Leadership expects faster pull requests.',
+        question: 'What happened to average closure time in that deployment?',
+        a: 'Fell sharply',
+        b: 'Stayed flat',
+        c: 'Rose noticeably',
+        e: 'Fell slightly',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Closure Time'],
+        explanation: 'In one 2024 industrial deployment, developers resolved 73.8 percent of LLM comments, yet average closure time rose from 5 hours 52 minutes to 8 hours 20 minutes. Faulty and irrelevant comments cost time. Resolved is not the same as faster.'
+    },
+    {
+        setup: 'An in-house LLM reviewer filters its own comments for precision before posting.',
+        question: 'What precision did one such reviewer report?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 75 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['AI Reviewers', 'Filtered Reviewers'],
+        explanation: 'BitsAI-CR at ByteDance reported about 75 percent precision in 2025, and RovoDev at Atlassian reported 38.7 percent of comments leading to code changes in 2026. Both figures come from the teams that built the tools, and both depend on filtering out most drafts.'
+    },
+    {
+        setup: 'You read why rejected agent pull requests failed, to brief your agent users.',
+        question: 'What did rejection taxonomies find most often?',
+        a: 'Rare edge cases',
+        b: 'Random failures',
+        c: 'Incomplete work',
+        e: 'Style disputes',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Rejection Patterns'],
+        explanation: 'Rejected agent pull requests from 2025 agents failed in repetitive, predictable ways, led by incomplete implementation, specification mismatch and inadequate tests. Human rejections spread across more context-specific reasons. Predictable failures suit a checklist.'
+    },
+    {
+        setup: 'Maintainers merged most Claude Code pull requests in 157 projects.',
+        question: 'How many merged ones went in without any changes?',
+        a: 'Nearly all',
+        b: 'About 90 percent',
+        c: 'About 55 percent',
+        e: 'About 10 percent',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Merged but Edited'],
+        explanation: 'Of merged Claude Code pull requests in 2025, 54.9 percent went in without modification and 45.1 percent needed further changes, and another study found 15.4 percent of merged agent pull requests needing explicit reviewer work. A merge often includes human repair.'
+    },
+    {
+        setup: 'Your team picks a coding agent partly on how rarely its changes get reverted.',
+        question: 'How large did revert rates vary across agents?',
+        a: 'Not at all',
+        b: 'Within a point',
+        c: 'Several times over',
+        e: 'A hundred times',
+        mmr: 200,
+        tags: ['Pull Request Outcomes', 'Agent Differences'],
+        explanation: 'Reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones among 33,580 from 2025 agents, and another study put Codex below the human revert rate and Devin above it. Revert rates are agent-specific.'
+    },
 ];
 
 export default aiCodeReviewMidQuestions;

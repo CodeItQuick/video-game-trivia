@@ -18430,8 +18430,20 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-406 · Grow the Reviewing AI-Generated Code bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-404
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 32. Aimed at claims
+still carrying one question. The scratch builder caught 27 drafts before the
+append: three stems already in the bank, and 24 option-shape or length flags,
+all fixed in the round file. The append refused nothing, and QUIZ-296 did not
+fire this round, because each tier file's last question already ended with a
+comma after round 1. Every key was hand-read against its stem and its claim,
+and all were right. Length, friction and parallelism 0 on all 184 questions.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. 17
+questions record a folklore or contested distractor. Domain 459 and server 319
+passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-404 apply, less the

@@ -337,6 +337,204 @@ const aiCodeReviewStaffQuestions = [
         tags: ['Pull Request Outcomes', 'Oversight Metrics'],
         explanation: 'Analyses of the AIDev dataset of 2024-25 agents found most AI pull requests receiving no human review, with the reviews they get dominated by AI agents. One found 75.8 percent without a recorded human review. Review counts overstate oversight.'
     },
+    {
+        setup: 'You audit static-analysis issues that AI-authored commits introduced across thousands of repositories.',
+        question: 'Roughly what share survived to the latest revision?',
+        a: 'About 1 percent',
+        b: 'About 5 percent',
+        c: 'About 23 percent',
+        e: 'About 70 percent',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Issue Survival'],
+        explanation: 'In 302,600 AI-authored commits from five assistants in 2024-26, over 15 percent introduced an issue and 22.7 percent of introduced issues survived to the latest revision. These are analyzer findings, but they passed whatever review the projects ran.'
+    },
+    {
+        setup: 'You plan review guidance for agents that generate whole classes in your codebase.',
+        question: 'Which failures should the guidance target first?',
+        a: 'Formatting drift',
+        b: 'Comment style',
+        c: 'Logic errors',
+        e: 'Naming rules',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Coordination Errors'],
+        explanation: 'Logic errors were 56.2 percent and dependency errors 38.0 percent of 500 annotated class-level failures from frontier models in 2026, and repository-level code from 2024 models carried undefined variables and missing members. Target how the pieces fit.'
+    },
+    {
+        setup: 'A team claims generated code is as fast as human code. Your service needs expert-level speed.',
+        question: 'How did generated code fare against expert solutions?',
+        a: 'Equal speed',
+        b: 'Clearly faster',
+        c: 'Much slower',
+        e: 'Not measurable',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Expert Baseline'],
+        explanation: 'Against expert canonical solutions, GPT-4 code averaged 3.12 times the execution time in 2024, and the best model reached about 62 percent of expert efficiency in 2025. Against average human submissions it can look fine. The baseline decides the claim.'
+    },
+    {
+        setup: 'Your pipeline regenerates tests whenever an agent changes behavior, then trusts green runs.',
+        question: 'What risk did a 2026 study expose?',
+        a: 'Slow pipelines',
+        b: 'Flaky runners',
+        c: 'Stale assertions',
+        e: 'Excess tests',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Change Awareness'],
+        explanation: 'Across eight models and 22,374 variants, over 99 percent of failing tests generated for semantically changed code passed on the original program. Regenerated tests can encode the behavior you meant to change.'
+    },
+    {
+        setup: 'You fund one improvement to an LLM test generator used across the company.',
+        question: 'Which change has industrial evidence behind it?',
+        a: 'Longer prompts',
+        b: 'Bigger models',
+        c: 'Mutant feedback',
+        e: 'More retries',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Mutation Guidance'],
+        explanation: 'Mutation-guided generation caught up to 28 percent more faulty snippets in 2023, outperformed vanilla prompting in 2025, and engineers at Meta accepted 73 percent of mutation-guided tests in 2025. Telling the model what its tests miss works.'
+    },
+    {
+        setup: 'An agent will write its own formal specification and verify its patch against it.',
+        question: 'What did self-written specifications add to resolution?',
+        a: 'Ten points',
+        b: 'Five points',
+        c: 'Zero points',
+        e: 'Twenty points',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Spec Authorship'],
+        explanation: 'With Claude Opus 4.8 on 500 real issues in 2026, a correct specification lifted resolution from 85 to 95 percent, yet an agent writing its own gained nothing, and 56 percent of its specifications passed audit. Someone independent must own the spec.'
+    },
+    {
+        setup: 'Most pull requests in your org will soon be agent-authored.',
+        question: 'How did reviews of agent pull requests differ in tone?',
+        a: 'More social',
+        b: 'More personal',
+        c: 'More analytic',
+        e: 'More emotional',
+        mmr: 400,
+        tags: ['Human Review', 'Review Culture'],
+        explanation: 'Across 40,214 pull requests in 2,807 repositories, reviews of 2025 agent pull requests were more analytic and less social and drew proportionally more bot comments. The mentoring side of review shrinks unless someone keeps it.'
+    },
+    {
+        setup: 'You write intake rules for AI-authored pull requests from outside contributors.',
+        question: 'What did surveyed reviewers want each one to carry?',
+        a: 'A model badge',
+        b: 'A token count',
+        c: 'An accountable owner',
+        e: 'A long prompt',
+        mmr: 400,
+        tags: ['Human Review', 'Ownership Policy'],
+        explanation: 'In a 2026 survey of 239 practitioners, review effort depended on bounded scope, project-grounded rationale, validation beyond CI and an owner after merge, and a 2025 study found LLM review undermining peer accountability. Intake rules should name the human.'
+    },
+    {
+        setup: 'Your reviewers report high confidence in their verdicts on generated assertions.',
+        question: 'How did confidence track accuracy in a 2026 experiment?',
+        a: 'Rose with accuracy',
+        b: 'Fell with accuracy',
+        c: 'Stayed the same',
+        e: 'Doubled with accuracy',
+        mmr: 400,
+        tags: ['Human Review', 'Confidence Gap'],
+        explanation: 'Programmers judged correct assertions at 74 percent and incorrect ones at 49 percent, with the same confidence in both, in a 2026 experiment with 86 participants. Confidence did not separate right from wrong verdicts, so it cannot gate a review.'
+    },
+    {
+        setup: 'You can require reviewers to record their own verdict before the AI verdict appears.',
+        question: 'What does the evidence predict for user satisfaction?',
+        a: 'Highest ratings',
+        b: 'No difference',
+        c: 'Lowest ratings',
+        e: 'Mixed ratings',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Forcing Designs'],
+        explanation: 'Cognitive forcing designs reduced overreliance most in 2021 and 2025 experiments, and participants rated them least favorably. The studies used non-code tasks. Expect pushback, and judge the design by error rates, not by how it feels.'
+    },
+    {
+        setup: 'You must choose what AI explanations in your review tool should optimize.',
+        question: 'Which property made explanations reduce overreliance?',
+        a: 'Text length',
+        b: 'Stated confidence',
+        c: 'Verification cost',
+        e: 'Friendly tone',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Explanation Design'],
+        explanation: 'Five 2022 studies with 731 participants found overreliance fell when checking the AI answer became cheaper and rose with difficulty, so explanations helped only when they cut the cost of verification. Design for checkability, not persuasion.'
+    },
+    {
+        setup: 'Leadership wants a training session where reviewers debug the AI\'s mistakes first.',
+        question: 'What did such debugging do to reliance in 2024?',
+        a: 'Calibrated it',
+        b: 'Increased it',
+        c: 'Lowered it broadly',
+        e: 'Left it alone',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Weakness Training'],
+        explanation: 'In a 2024 study of 234 participants on a non-code task, debugging the AI first lowered reliance across the board instead of calibrating it, so people also rejected good advice. Training on weaknesses alone does not teach when to trust.'
+    },
+    {
+        setup: 'You plan a two-model setup where one writes code and another reviews it.',
+        question: 'What decides whether the reviewer model helps?',
+        a: 'Its vendor',
+        b: 'Its family',
+        c: 'Its strength',
+        e: 'Its speed',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Reviewer Pairing'],
+        explanation: 'In 2026, Claude reviewing Codex raised pass rates from 71.6 to 89.7 percent while Codex reviewing Claude lowered them, and a different-family reviewer was no better than a fresh same-model session. Capability, not family, decides.'
+    },
+    {
+        setup: 'Your OKR for the review bot is the share of its comments marked fixed.',
+        question: 'Why is that a weak measure of usefulness?',
+        a: 'Too precise',
+        b: 'Too cheap',
+        c: 'Workflow pressure',
+        e: 'Too stable',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Bot Metrics'],
+        explanation: 'At Beko in 2026, fixed or won\'t-fix labels on 2,604 bot comments reflected workflow pressure and priorities as much as quality, and LLM judges agreed with them only 0.44 to 0.62 of the time. A resolution rate measures the team as much as the bot.'
+    },
+    {
+        setup: 'A vendor shows an AI reviewer catching most injected bugs in a demo.',
+        question: 'How did one model do on real bug-fix diffs?',
+        a: 'About as well',
+        b: 'Even better',
+        c: 'Far worse',
+        e: 'Perfectly',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Synthetic Bugs'],
+        explanation: 'In 2026 the best of five models scored F1 0.847 on injected bugs against 0.066 on real ones, and F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150. Ask for real-diff results before buying.'
+    },
+    {
+        setup: 'Agents in your org open hardening and error-handling pull requests.',
+        question: 'How did similar pull requests fare on GitHub?',
+        a: 'Merged faster',
+        b: 'Merged equally',
+        c: 'Merged less',
+        e: 'Never reviewed',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Security Review'],
+        explanation: 'Among 33,000 AIDev pull requests from 2025 agents, the 1,293 security-related ones merged less often and waited longer for review, and rejection tracked complexity and verbosity more than the topic. Keep them small and plain.'
+    },
+    {
+        setup: 'You will route agent pull requests to reviewers using a model trained at creation time.',
+        question: 'Which signal mattered least for predicting merges?',
+        a: 'Repository context',
+        b: 'Patch size',
+        c: 'Agent identity',
+        e: 'Description text',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Triage Signals'],
+        explanation: 'In 2025-26 models, repository context was the strongest signal and patch size and description mattered, while agent identity added almost nothing to predicting merges of 31,284 pull requests. Triage on the change and the project, not the vendor.'
+    },
+    {
+        setup: 'You plan to staff a project with less experienced developers using coding agents.',
+        question: 'What happened to maintainers\' review load in a 2026 study?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose',
+        e: 'It vanished',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Contributor Mix'],
+        explanation: 'Pull requests from less experienced developers in 2025 were larger, drew 4.52 times more review comments, were accepted 31 percent less often and stayed open 5.16 times longer. Cheap generation moves the cost onto reviewers.'
+    },
 ];
 
 export default aiCodeReviewStaffQuestions;
