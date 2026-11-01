@@ -5,11 +5,13 @@
 //
 // Errors: branching or looping inside a test body. Such a test asserts
 // different things on different runs, so a pass means "one of several things
-// held" and a failure does not say which.
+// held" and a failure does not say which. Also: one helper body copied into
+// two spec files, under any name.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
 // out. Read each one and ask whether it drives the app or decides an assertion.
+// Also: one helper name with different bodies, and weak assertions.
 //
 // Never flagged: control flow in a `describe` body outside any test. That is
 // parameterisation — one test per case, each still straight-line.
@@ -34,6 +36,21 @@ const LOOPS = [
     { pattern: /\bfor\s*\(/g, name: 'for' },
     { pattern: /\bwhile\s*\(/g, name: 'while' },
     { pattern: /\.forEach\s*\(/g, name: 'forEach' },
+];
+
+/**
+ * Asserts that pass for almost any value. Each one is legal where "it exists"
+ * is the whole contract, and weak where the test knows the exact value
+ * (software_testing-100: written asserts observe less state than they can).
+ * Reported, never failed: only a reader can tell which of the two it is.
+ */
+const WEAK_ASSERTIONS = [
+    { pattern: /\.toBeDefined\(\)/g, name: 'toBeDefined()' },
+    { pattern: /\.toBeTruthy\(\)/g, name: 'toBeTruthy()' },
+    { pattern: /\.toBeFalsy\(\)/g, name: 'toBeFalsy()' },
+    { pattern: /\bexpect\(\s*typeof\b/g, name: 'expect(typeof …)' },
+    { pattern: /\.length\)\s*\.toBeGreaterThan\(\s*0\s*\)/g, name: 'length > 0' },
+    { pattern: /\.to\.(?:be\.)?(?:ok|exist)\b/g, name: 'chai ok/exist' },
 ];
 
 /** Blanks comments and string bodies so keywords inside them do not match. */
@@ -123,6 +140,7 @@ export function checkFile(path, source) {
     const clean = blankNoise(source);
     const failures = [];
     const warnings = [];
+    const weak = [];
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
     const tests = findAll(clean, '\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
@@ -141,6 +159,11 @@ export function checkFile(path, source) {
         for (const hit of hitsIn(clean, span, [])) {
             failures.push(`${path}:${hit.line}: ${hit.name} inside a test body (test starts line ${span.line})`);
         }
+        for (const { pattern, name } of WEAK_ASSERTIONS) {
+            for (const match of clean.slice(span.start, span.end).matchAll(pattern)) {
+                weak.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name}`);
+            }
+        }
     }
 
     for (const span of helpers) {
@@ -150,7 +173,7 @@ export function checkFile(path, source) {
         }
     }
 
-    return { failures, warnings };
+    return { failures, warnings, weak };
 }
 
 function testFilesUnder(path) {
@@ -162,34 +185,147 @@ function testFilesUnder(path) {
     );
 }
 
-/** Helper and constant names defined at the top level of a spec file. */
-export function definitionsIn(source) {
-    const clean = blankNoise(source);
-    const names = new Set();
+/**
+ * Blanks comments but keeps string bodies, so two copies that differ only in a
+ * literal stay different.
+ *
+ * ponytail: a regex literal holding a quote opens a false string; fine for
+ * comparing top-level definitions, wrong for anything that needs positions.
+ */
+export function blankComments(source) {
+    let out = '';
+    let quote = null;
 
-    for (const match of clean.matchAll(/^(?:export\s+)?(?:async\s+)?function\s+(\w+)/gm)) names.add(match[1]);
-    for (const match of clean.matchAll(/^(?:export\s+)?(?:const|let)\s+(\w+)\s*[:=]/gm)) names.add(match[1]);
-
-    return names;
+    for (let i = 0; i < source.length; i++) {
+        const char = source[i];
+        if (quote) {
+            out += char;
+            if (char === '\\') out += source[++i] ?? '';
+            else if (char === quote) quote = null;
+            continue;
+        }
+        if (char === '/' && source[i + 1] === '/') {
+            const end = source.indexOf('\n', i);
+            i = (end === -1 ? source.length : end) - 1;
+            continue;
+        }
+        if (char === '/' && source[i + 1] === '*') {
+            const end = source.indexOf('*/', i + 2);
+            i = (end === -1 ? source.length : end + 2) - 1;
+            continue;
+        }
+        if (char === '"' || char === "'" || char === '`') quote = char;
+        out += char;
+    }
+    return out;
 }
 
 /**
- * The same helper defined in two spec files.
+ * End of a top-level `const` statement: a `;` or a line break at bracket depth
+ * zero, unless the line plainly continues (`=`, `=>`, `,` or an open paren last).
+ */
+function statementEnd(source, from) {
+    let depth = 0;
+    for (let i = from; i < source.length; i++) {
+        const char = source[i];
+        if ('([{'.includes(char)) depth++;
+        else if (')]}'.includes(char)) depth--;
+        else if (depth === 0 && char === ';') return i;
+        else if (depth === 0 && char === '\n' && !/[=>,(]\s*$/.test(source.slice(from, i))) return i;
+    }
+    return source.length;
+}
+
+const FUNCTION_VALUE = /^(?:async\s+)?(?:function\b|\w+\s*=>|\([^]*?\)\s*(?::[^=]+)?=>)/;
+const STRING_VALUE = /^(['"`])(?:\\.|(?!\1)[^\\$])*\1\s*;?$/;
+
+/**
+ * The helpers and string constants defined at the top level of a spec file,
+ * each with its body normalised: comments dropped, whitespace collapsed, its
+ * own name replaced. Two definitions with the same `body` are the same code,
+ * whatever each file calls it.
  *
- * Copying a helper is how a spec file becomes a module nobody maintains: the
- * two copies drift, and a fix applied to one is silently absent from the other.
- * The first copy is the moment to move it into the test tree's support module.
+ * Only those two kinds are compared, because only they carry their meaning in
+ * their own text. `const bank = [...juniorQuestions, ...]` reads the same in
+ * six bank tests and names six different banks through the imports, and
+ * `createRequire(import.meta.url)` is boilerplate that never changes. Both
+ * were in the name-matched report on 2026-11-01. `let` is per-file state.
+ */
+export function definitionsIn(source) {
+    const clean = blankNoise(source);
+    const definitions = [];
+
+    const add = (name, kind, start, end) => {
+        const body = blankComments(source.slice(start, end))
+            .replace(/^export\s+/, '')
+            .replace(new RegExp(`\\b${name}\\b`), '<name>')
+            .replace(/\s+/g, ' ')
+            .trim();
+        definitions.push({ name, kind, body });
+    };
+
+    for (const match of clean.matchAll(/^(?:export\s+)?(?:async\s+)?function\s+(\w+)/gm)) {
+        const span = bodyAfter(clean, afterParams(clean, match.index));
+        if (span) add(match[1], 'function', match.index, span.end + 1);
+    }
+    for (const match of clean.matchAll(/^(?:export\s+)?const\s+(\w+)\s*(?::[^=\n]+)?=\s*/gm)) {
+        const from = match.index + match[0].length;
+        const end = statementEnd(clean, from);
+        if (FUNCTION_VALUE.test(clean.slice(from, end).trim())) add(match[1], 'function', match.index, end);
+        else if (STRING_VALUE.test(source.slice(from, end).trim())) add(match[1], 'string', match.index, end);
+    }
+
+    return definitions;
+}
+
+/**
+ * The same helper body in two spec files, under any name.
+ *
+ * The cost of a copy is the change that reaches one copy and not the other
+ * (code_quality-48). Comparing names got that wrong both ways: it failed
+ * boilerplate that never changes and helpers that share only a name, which
+ * QUIZ-054 could clear only by renaming, and a rename cleared a real copy just
+ * as well. Comparing bodies catches the renamed copy and lets the rest through.
  */
 export function duplicatedHelpers(byFile) {
+    const copies = new Map();
+
+    for (const [file, definitions] of byFile) {
+        for (const { name, body } of definitions) {
+            copies.set(body, [...(copies.get(body) ?? []), { file, name }]);
+        }
+    }
+
+    return [...copies.values()]
+        .filter(owners => new Set(owners.map(owner => owner.file)).size > 1)
+        .map(owners => {
+            const names = [...new Set(owners.map(owner => owner.name))].join(' / ');
+            const files = owners.map(owner => owner.file).join(', ');
+            return `${names}: same body in ${owners.length} spec files — ${files}`;
+        });
+}
+
+/**
+ * One helper name with different bodies in two spec files.
+ *
+ * Not a copy, so not a failure. It can be a copy that already drifted:
+ * `sit` in requeue.test.js and returning-player.test.js both start a sitting
+ * through the API, with different parameters. Read both, and move them to
+ * support/ only if they must change together.
+ */
+export function sameNameHelpers(byFile) {
     const owners = new Map();
 
-    for (const [file, names] of byFile) {
-        for (const name of names) owners.set(name, [...(owners.get(name) ?? []), file]);
+    for (const [file, definitions] of byFile) {
+        for (const { name, kind, body } of definitions) {
+            if (kind === 'function') owners.set(name, [...(owners.get(name) ?? []), { file, body }]);
+        }
     }
 
     return [...owners]
-        .filter(([, files]) => files.length > 1)
-        .map(([name, files]) => `${name}: defined in ${files.length} spec files — ${files.join(', ')}`);
+        .filter(([, found]) => new Set(found.map(owner => owner.file)).size > 1)
+        .filter(([, found]) => new Set(found.map(owner => owner.body)).size > 1)
+        .map(([name, found]) => `${name}: different bodies in ${found.length} spec files — ${found.map(owner => owner.file).join(', ')}`);
 }
 
 export function main(argv) {
@@ -198,6 +334,7 @@ export function main(argv) {
 
     const failures = [];
     const warnings = [];
+    const weak = [];
     const definitions = new Map();
 
     for (const file of files) {
@@ -206,27 +343,30 @@ export function main(argv) {
         const result = checkFile(path, source);
         failures.push(...result.failures);
         warnings.push(...result.warnings);
+        weak.push(...result.weak);
         definitions.set(path, definitionsIn(source));
     }
 
     const duplicates = duplicatedHelpers(definitions);
-    if (duplicates.length) {
-        failures.push(...duplicates.map(entry => `duplicated helper — ${entry}`));
-    }
+    const sameNames = sameNameHelpers(definitions);
+
+    // Each list under its own heading, so no total adds two kinds of finding.
+    const report = (heading, entries) => {
+        if (!entries.length) return;
+        console.log(`\n${heading} (${entries.length}):`);
+        for (const entry of entries) console.log(`  ${entry}`);
+    };
 
     console.log(`Test files: ${files.length}`);
+    report('Warnings — control flow in a helper', warnings);
+    report('Warnings — one helper name, different bodies', sameNames);
+    report('Warnings — weak assertion inside a test', weak);
+    report('Failures — copied helper', duplicates);
+    report('Failures — control flow inside a test', failures);
 
-    if (warnings.length) {
-        console.log(`\nWarnings (${warnings.length}) — control flow in a helper:`);
-        for (const warning of warnings) console.log(`  ${warning}`);
-    }
-    if (failures.length) {
-        console.log(`\nFailures (${failures.length}) — control flow inside a test:`);
-        for (const failure of failures) console.log(`  ${failure}`);
-        return 1;
-    }
+    if (failures.length || duplicates.length) return 1;
 
-    console.log('\nNo control flow inside a test body.');
+    console.log('\nNo control flow inside a test body, and no copied helper.');
     return 0;
 }
 
