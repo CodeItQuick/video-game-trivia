@@ -130,6 +130,204 @@ const llmApisStaffQuestions = [
         explanation: 'Across eight services from three providers, failures showed strong weekly and monthly patterns. ' +
             'Claude failed more often and ChatGPT took longer to recover, in data up to 2024. Provider behavior will ' +
             'have changed since, but an outage is a pattern to plan capacity and fallbacks around, not a rare accident.'
-    }
+    },
+    {
+        setup: 'Your agent\'s tools return long payloads, and conversations run for many turns.',
+        question: 'How much did long tool responses cut extraction accuracy?',
+        a: 'Not at all inside the context window',
+        b: 'By about 1 percent on average',
+        c: 'By 7 to 91 percent, by model',
+        e: 'Only once the window overflowed',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Long Tool Responses'],
+        explanation: 'A 2025 study of long-context models found that retrieving answers from tool output degraded by 7 to 91 percent as responses grew, and accuracy fell 13 to 40 percent as conversations lengthened, all well inside the context window. Trim tool output to the fields the model needs.'
+    },
+    {
+        setup: 'Your agent scores well with clean tool outputs, so you assume it will recover when a tool misbehaves.',
+        question: 'What did 2026 robustness benchmarks find about that assumption?',
+        a: 'Clean scores predicted recovery well',
+        b: 'Recovery improved most with more inference budget',
+        c: 'Clean scores did not predict recovery',
+        e: 'Recovery failed only on timeout errors',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Tool Failures'],
+        explanation: 'Two 2026 benchmarks found unreliable tool output to be the dominant failure point for tool-calling agents, and good performance with clean tools did not predict recovery from recoverable failures. Recovery hints helped more than extra inference budget.'
+    },
+    {
+        setup: 'Your local 7B serving stack adds several times the latency when you turn on JSON constraints.',
+        question: 'What did grammar-engine studies find about this overhead?',
+        a: 'It is a fixed cost of any constraint',
+        b: 'It grows with the size of the model',
+        c: 'It depends on the engine, near zero at best',
+        e: 'It vanishes once outputs are streamed',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Decoding Overhead'],
+        explanation: 'A 2026 study measured 3.6 to 8.2 times the latency with constrained decoding on 7B to 9B local models, while 2024 and 2025 engine studies brought grammar overhead near zero in end-to-end serving and cut time per output token by up to 40 percent. Measure your engine before you blame the constraint.'
+    },
+    {
+        setup: 'Your open-weight model loses accuracy when asked for JSON, and you plan to switch to a recent closed API model.',
+        question: 'What did a 2026 study find for recent closed models?',
+        a: 'A larger format tax than open models',
+        b: 'The same tax as the open models',
+        c: 'A small or absent format tax',
+        e: 'A tax only on writing tasks',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'A 2026 study across six open-weight and four API models found that most recent closed-weight models showed little or no format tax, and that in open models most of the loss came from the format request in the prompt rather than the decoder. Separating reasoning from formatting recovered most of it.'
+    },
+    {
+        setup: 'You extract flat tables of rows and columns from documents, and JSON output makes each answer long.',
+        question: 'Which format did a 2026 study find did well here?',
+        a: 'Deeply nested JSON objects',
+        b: 'XML with full schema validation',
+        c: 'CSV or TSV rows',
+        e: 'Free prose with no structure',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Output Formats'],
+        explanation: 'A 2026 study comparing formats and constraint methods found that CSV and TSV performed well for flat tabular tasks, while validated or constrained JSON suited tasks that need strict schema compliance. Choose the format by the shape of the data and the latency budget.'
+    },
+    {
+        setup: 'You pick the embedding model for your semantic cache by its best offline PR-AUC ranking score.',
+        question: 'What did a 2026 study find about choosing this way?',
+        a: 'It picks the best cache in operation',
+        b: 'It works once the threshold is tuned weekly',
+        c: 'It often picks the worst cache in operation',
+        e: 'It matters only for multilingual traffic',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Model Choice'],
+        explanation: 'A 2026 study found that the embedding models with the highest PR-AUC were often the worst at a fixed deployment threshold, because the metric measures ranking and the cache needs a usable threshold. The gap followed the training objective rather than the data scale.'
+    },
+    {
+        setup: 'You analyze real human-to-LLM chat logs to decide whether a semantic cache is worth building.',
+        question: 'What did a 2024 analysis of such logs find?',
+        a: 'Chats never repeat enough to cache',
+        b: 'Exact-match caches already capture everything',
+        c: 'Existing caches left many hits unused',
+        e: 'Caching raised token costs overall',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'A 2024 study of real chat-service interaction data found that caches ignoring semantic connections left hits and tokens unused, and a semantic design raised the hit ratio by 63 percent and token savings by 77 percent relative to GPTCache.'
+    },
+    {
+        setup: 'You benchmark prefix reuse on one H100 across chat and retrieval workloads, varying concurrency and output length.',
+        question: 'What mainly limited the first-token savings?',
+        a: 'High concurrency between requests',
+        b: 'Long outputs from each request',
+        c: 'Pressure on cache memory',
+        e: 'The choice of output format',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 benchmark on an NVIDIA H100 with vLLM and TensorRT-LLM found a regime where prefix reuse cut first-token latency substantially and a regime where cache memory pressure eroded it. Cache effectiveness barely changed with concurrency or output length.'
+    },
+    {
+        setup: 'Several agents in your workflow reuse fixed prompts, and the server evicts cached prompts by least recent use.',
+        question: 'What problem did a 2025 study find with this policy?',
+        a: 'It keeps prompts that are never used again',
+        b: 'It cannot cache prompts over 1,000 tokens',
+        c: 'It evicts prompts just before agents reuse them',
+        e: 'It doubles memory use for every agent',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Eviction'],
+        explanation: 'A 2025 study of multi-agent workflows found least-recently-used eviction often discarded an agent\'s cached prompt shortly before that agent ran again. Workflow-aware eviction that predicted the next agent gave up to 2.19 times speedup.'
+    },
+    {
+        setup: 'You raise your router\'s cost budget and notice that almost every query now goes to the largest model.',
+        question: 'What did a 2026 study find causes this?',
+        a: 'Hard queries that truly need the big model',
+        b: 'A bug in the provider\'s billing',
+        c: 'Small prediction errors flipping model rankings',
+        e: 'Rate limits on the smaller models',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing Collapse'],
+        explanation: 'A 2026 study on RouterBench called it routing collapse: as the budget grows, routers default to the most expensive model even when a cheaper one suffices, because routers trained to predict scores flip their rankings on small errors. A ranking-based router cut cost about 17 percent at GPT-4-level quality.'
+    },
+    {
+        setup: 'Your conformal router sends queries between Mixtral-8x7B and GPT-4 at a 24.5 times cost gap.',
+        question: 'What decides whether a query can safely go to Mixtral?',
+        a: 'The length of the query alone',
+        b: 'The price gap between the two models',
+        c: 'The model pair and the task together',
+        e: 'The time of day the query arrives',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routability'],
+        explanation: 'A 2026 study of conformal routing between Mixtral-8x7B and GPT-4, extended to all ten Router-Bench models, found routability jointly dependent on the model pair and the task. A router calibrated for one pair and one task does not carry over.'
+    },
+    {
+        setup: 'You compare dozens of small models against two popular LLMs on accuracy and energy use.',
+        question: 'What shape did the efficiency results take?',
+        a: 'Energy and accuracy rose in fixed proportion',
+        b: 'The smallest model won on every benchmark',
+        c: 'Last few points cost far more energy',
+        e: 'More energy never bought more accuracy',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Efficiency Frontier'],
+        explanation: 'A 2026 study of 70 or more small models from 2023 to 2025 found a Pareto frontier: the first increases in energy bought large gains, and the last points of performance needed orders of magnitude more energy. Smaller was not automatically more efficient either.'
+    },
+    {
+        setup: 'Your scheduler predicts each request\'s output length from its prompt features at arrival.',
+        question: 'How well did those features predict output length?',
+        a: 'Almost perfectly, within a few tokens',
+        b: 'Well for long prompts, poorly for short',
+        c: 'Poorly, making size-aware scheduling hard',
+        e: 'Perfectly once the model size was known',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Length Prediction'],
+        explanation: 'A five-month trace of 337,000 requests to Apertus models in 2025 and 2026 found the observable features of a request were weak predictors of its output, which makes scheduling by expected size at arrival hard.'
+    },
+    {
+        setup: 'Your coding assistant streams tokens as fast as the model makes them, in uneven bursts.',
+        question: 'What did pacing the text to the reader do?',
+        a: 'Raised frustration by slowing the answer',
+        b: 'Changed nothing about the experience',
+        c: 'Reduced frustration against standard streaming',
+        e: 'Helped only readers of very short answers',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Token Pacing'],
+        explanation: 'A controlled 2026 study with 24 participants on programming tasks found that delivering text in structured units paced to the reader\'s rhythm reduced frustration against standard streaming. Faster is not always better when the user is reading.'
+    },
+    {
+        setup: 'A reasoning model streams its answer, but users on slow networks wait long before any useful text.',
+        question: 'What did a 2026 study find was the main delay?',
+        a: 'Network transfer of the final answer',
+        b: 'Rendering the text in the browser',
+        c: 'Reasoning that runs before the answer',
+        e: 'Authentication at the API gateway',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Reasoning Delay'],
+        explanation: 'A 2026 study of chain-of-thought streaming under varied bandwidth found that the reasoning before the answer was the main delay before the user saw usable content. It treated reasoning length as a control knob to trade answer quality against responsiveness.'
+    },
+    {
+        setup: 'Your pipeline runs three models in stages, and each stage waits for the previous one to finish.',
+        question: 'What did streaming partial outputs between stages do?',
+        a: 'Raised time to first token by adding hops',
+        b: 'Cut time to first token, quality lost',
+        c: 'Cut time to first token, quality kept',
+        e: 'Changed only the total token count',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Pipeline Streaming'],
+        explanation: 'A 2025 study of multi-model pipelines began the final response as soon as partial outputs arrived from earlier steps, which cut time to first token by up to 93 percent while keeping response quality.'
+    },
+    {
+        setup: 'You buy model access through a third-party API gateway that promises a named frontier model.',
+        question: 'What did auditors of such gateways find they sometimes do?',
+        a: 'Return error codes on every failure',
+        b: 'Serve the model only at peak hours',
+        c: 'Swap models silently and return HTTP 200',
+        e: 'Charge less than the announced price',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'API Gateways'],
+        explanation: 'A 2026 measurement of ten commercial gateways found silent model substitution, truncated output and deviations from announced pricing, and a failure catalog found the most severe gateway failures return HTTP 200. A success status does not prove you got the model you paid for.'
+    },
+    {
+        setup: 'Your primary provider hits a hard rate limit, and your proxy fails over to a second provider mid-conversation.',
+        question: 'What did a 750-event failover benchmark find stateless failover loses?',
+        a: 'Nothing, since the new model sees everything',
+        b: 'Only the system prompt',
+        c: 'Almost all of the conversation history',
+        e: 'The user\'s account and billing state',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Failover'],
+        explanation: 'Across 750 failover events in 2026, stateless failover kept the service up but preserved almost none of the conversation history, while forwarding history preserved 99.2 percent. Retries against the fallback also needed backoff with jitter to avoid retry storms.'
+    },
 ];
 exports.default = llmApisStaffQuestions;

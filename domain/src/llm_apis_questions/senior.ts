@@ -28,10 +28,10 @@ const llmApisSeniorQuestions = [
     {
         setup: 'Your system prompt defines a label one way, and the description of a schema field defines it another way.',
         question: 'What happened when a study tested this kind of conflict?',
-        a: 'The system prompt always took priority',
-        b: 'The model blended the two definitions evenly',
+        a: 'The system prompt always took priority over the schema',
+        b: 'The model blended the two definitions evenly in its answers',
         c: 'The schema could override it, costing up to 45 points',
-        e: 'The API rejected the request as malformed',
+        e: 'The API rejected the request as a malformed schema',
         mmr: 300,
         tags: ['Structured Output & Schemas', 'Schema Design'],
         explanation: 'Schema descriptions act as a second instruction channel. Wrong schema instructions dropped ' +
@@ -128,7 +128,205 @@ const llmApisSeniorQuestions = [
         explanation: 'Streaming over an ordered transport means a single lost packet holds back every later token until ' +
             'it is retransmitted, even when those tokens are already on the device. ChatGPT, Claude and Bard all ' +
             'stalled more under unstable networks, and sending unacknowledged tokens again in later packets cut stalls.'
-    }
+    },
+    {
+        setup: 'An agent passes one wrong parameter to a tool early in a multi-step task.',
+        question: 'How often did it lead to a wrong final answer?',
+        a: 'Almost never, since later steps correct it',
+        b: 'About 10 percent of the time',
+        c: 'About 62 percent of the time',
+        e: 'Every time, without any exception',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Error Propagation'],
+        explanation: 'In 14,750 traces from thirteen proprietary and open-weight agents in 2026, a parameter-level error propagated to a wrong final answer with a human-calibrated probability of about 0.62. Some agents also reported tool results they had never obtained, which end-to-end scores hid.'
+    },
+    {
+        setup: 'Your model often picks a wrong tool when a request is ambiguous.',
+        question: 'What did giving it explicit defer and clarify actions do?',
+        a: 'Raised tool hallucination by adding choices',
+        b: 'Slowed every task with no reliability gain',
+        c: 'Reduced tool hallucination and raised reliability',
+        e: 'Helped only when the tool list was short',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Clarifying Actions'],
+        explanation: 'A 2024 study expanded the action space so that a model could defer a tool call, ask for clarification or change its selection, and tool hallucinations fell while task reliability rose. It agrees with the finding that models invent a missing argument when asking is not an option.'
+    },
+    {
+        setup: 'Your agent emits each action as a JSON tool call. A colleague suggests letting it write executable Python instead.',
+        question: 'What did a 17-model study find for code actions?',
+        a: 'Lower success, since code is harder to validate',
+        b: 'Equal success with far higher token cost',
+        c: 'Up to 20 percent higher success',
+        e: 'Gains only for models over 100B',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Code Actions'],
+        explanation: 'Across 17 LLMs on API-Bank and a new benchmark in 2024, expressing actions as executable code rather than JSON or text tool calls raised success by up to 20 percent, partly because code can compose several tools in one action. Code actions need a sandbox, which is a separate design cost.'
+    },
+    {
+        setup: 'Constrained decoding fixes every malformed type in your small model\'s output, such as a number sent as a string.',
+        question: 'Which failures did a 2026 study find it cannot fix?',
+        a: 'Missing closing braces in the JSON',
+        b: 'Values given the wrong data type',
+        c: 'Wrong multi-step function call logic',
+        e: 'Keys that are not in the schema',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 study of five 0.6B to 4B models found that constrained decoding rescued type-coercion failures but not instruction-semantic ones, such as a wrong multi-step function call. Its reach ends exactly where schema conformance ends.'
+    },
+    {
+        setup: 'Under constrained decoding, you rename one schema key from `answer` to `final_answer_after_checking`.',
+        question: 'What did a seven-model study find such key wording does?',
+        a: 'Nothing, since keys are only structure',
+        b: 'Lowers accuracy for every model tested',
+        c: 'Moves accuracy, up or down by model',
+        e: 'Matters only when the prompt is empty',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Schema Wording'],
+        explanation: 'A 2026 study on GSM8K and Math500 across seven models found that changing only schema-key wording changed accuracy, upward for some models and downward for others, and that prompt and schema instructions interacted. It agrees with the finding that field descriptions act as a second instruction channel.'
+    },
+    {
+        setup: 'You compare plain JSON generation against constrained-decoding JSON on several open models.',
+        question: 'What did a 2026 benchmark find between the two?',
+        a: 'Constrained JSON was more accurate and cheaper',
+        b: 'Both were equal on accuracy and tokens',
+        c: 'Plain JSON was more accurate, constrained cheaper',
+        e: 'Plain JSON was cheaper and less accurate',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 benchmark found plain JSON generation more accurate than constrained-decoding JSON, which used the fewest tokens, and some models degraded significantly under the constraint. Cheaper output is not the same as better output.'
+    },
+    {
+        setup: 'Your curated static cache misses many paraphrases because its similarity threshold is strict.',
+        question: 'What did verifying near misses with an LLM judge do?',
+        a: 'Added judge latency to every request',
+        b: 'Served more wrong answers from the cache',
+        c: 'Served curated answers far more often',
+        e: 'Lowered coverage by rejecting good matches',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Verification'],
+        explanation: 'A 2026 trace-driven study checked near-miss cache candidates with an LLM judge off the critical path and promoted approved matches. Curated answers then served 2.4 to 3.9 times more requests, and the request that triggered the check saw no added latency.'
+    },
+    {
+        setup: 'Your prompts contain a system prompt, a user query, tool outputs and the model\'s reasoning, all in one prefix cache.',
+        question: 'How did reuse rates differ across these prompt parts?',
+        a: 'All parts were reused at similar rates',
+        b: 'Reasoning was reused far more than system prompts',
+        c: 'Reuse varied up to 756x by part',
+        e: 'Only user queries were ever reused',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 study found that system prompts, user queries, tool outputs, responses and reasoning differ by up to 756 times in how often they are reused from a prefix cache. An eviction policy that treats every block alike throws away the parts most likely to come back.'
+    },
+    {
+        setup: 'Your RAG prompts reuse the same documents, but each request puts a different system prompt before them.',
+        question: 'How did exact-prefix caching do on such a workload?',
+        a: 'Near perfectly, since documents repeat',
+        b: 'Better than any segment-level approach',
+        c: 'Poorly, about 3 percent of tokens hit',
+        e: 'Well, once the cache reached 1 TB',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Non-Prefix Reuse'],
+        explanation: 'A 2026 vLLM testbed on a retrieval-style workload found exact-prefix caching reached a 3.3 percent token hit rate, against 63.9 percent for segment reuse, and only 17.9 percent even with 1 TB of cache. A 2024 study reused such chunks with selective recomputation and cut time to first token 2.2 to 3.3 times.'
+    },
+    {
+        setup: 'A vendor claims its dynamic router beats sending everything to one carefully chosen model.',
+        question: 'What did a test of six commercial routers find?',
+        a: 'Every router beat the best single model',
+        b: 'Routers cut cost by half at equal quality',
+        c: 'None beat a random pick between two models',
+        e: 'Routers only lost on the easiest queries',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2026 study of six commercial routers across 14 settings found none outperformed a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse. The routers ignored difficulty and favored short queries.'
+    },
+    {
+        setup: 'Your router chooses only which model takes each reasoning query, never how it reasons.',
+        question: 'What did also routing the reasoning strategy achieve?',
+        a: 'Higher accuracy at a much higher cost',
+        b: 'Lower accuracy than the best single model',
+        c: 'Matched accuracy at up to 60 percent less cost',
+        e: 'No change, since strategy follows the model',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Strategy Routing'],
+        explanation: 'A 2025 study routed each query to a model and a reasoning strategy together and matched or beat the best single model while cutting token use and API cost by up to 60 percent. How a model reasons is a cost decision as much as which model it is.'
+    },
+    {
+        setup: 'Your router guesses query difficulty from surface features such as query length.',
+        question: 'Which routing signal did 2026 studies find works better?',
+        a: 'The length of the user\'s query',
+        b: 'Keyword matches against past queries',
+        c: 'The model\'s own internal activations',
+        e: 'The source the query came from',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Routing Signals'],
+        explanation: 'Two 2026 studies found that a model\'s notion of difficulty differs from human difficulty, and that probes on internal activations predicted success better than surface features such as query length. Routing on those signals cut cost by up to 70 percent on MATH.'
+    },
+    {
+        setup: 'Your serving dashboard shows SLO attainment rising, yet users complain that answers feel slower.',
+        question: 'How can standard serving metrics improve while experience worsens?',
+        a: 'They cannot, since metrics track experience',
+        b: 'Only through a bug in the dashboard',
+        c: 'Delaying or dropping requests can raise them',
+        e: 'Only when streaming is turned off',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Serving Metrics'],
+        explanation: 'A 2024 analysis of LLM serving systems found that manually delaying some tokens can improve SLO attainment and abandoning requests can improve system throughput figures, both while the user experience gets worse. Pick a metric that a user would recognize.'
+    },
+    {
+        setup: 'You schedule requests against a black-box LLM API from your own client, with no view of the provider\'s queue.',
+        question: 'What information did a 2026 client scheduler most need?',
+        a: 'The provider\'s internal batch size',
+        b: 'Exact token counts for every request',
+        c: 'A coarse estimate of each output\'s size',
+        e: 'Only the class label of each request',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Client Scheduling'],
+        explanation: 'A 2026 controlled study found that client-side scheduling needs only a coarse magnitude prior on each request\'s output size, and that removing it inflated short-request p95 latency by up to 5.8 times. Class labels alone were not enough, and the scheduler tolerated up to 60 percent prediction error.'
+    },
+    {
+        setup: 'To save time, your voice assistant calls a tool while the user is still speaking.',
+        question: 'What risk did a 2026 study find in early invocation?',
+        a: 'Higher cost but no change in accuracy',
+        b: 'No risk once the intent is clear',
+        c: 'Missing arguments and the wrong tool chosen',
+        e: 'Slower answers than waiting to the end',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Early Invocation'],
+        explanation: 'A 2026 study on incrementally arriving instructions found that invoking a tool early saves time but risks missing arguments, the wrong tool and violated later constraints. Committing only when the tool state was complete and stable improved accuracy.'
+    },
+    {
+        setup: 'A provider\'s newer model scores 7 points higher on the benchmark you use for upgrade decisions.',
+        question: 'What did item-level studies find hidden inside gains like this?',
+        a: 'Nothing, since gains apply to every item',
+        b: 'Gains on hard items, ties on easy ones',
+        c: 'Items that reliably got worse',
+        e: 'Losses only in other languages',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Model Upgrades'],
+        explanation: 'Across three GPT-5.4 to GPT-5.6 upgrades in 2026, upgrades with up to 7.3 points of aggregate gain held up to 8.3 percent of items that reliably regressed, and a 2024 study saw the same negative flips between Llama 1 and Llama 2. An aggregate score hides who loses.'
+    },
+    {
+        setup: 'You must migrate your prompts from one model version to its successor.',
+        question: 'What did a migration regression-testing tool help developers do?',
+        a: 'Skip testing because the new model is better',
+        b: 'Find about half as many errors as by hand',
+        c: 'Find twice as many errors as by hand',
+        e: 'Remove the need to change any prompt',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Migration Testing'],
+        explanation: 'A 2024 study of a regression-testing tool built for model migration found that developers using it identified twice as many errors as with manual evaluation, tried 75 percent more prompts and reached 12 percent higher metric scores in the same time.'
+    },
+    {
+        setup: 'Your team self-hosts an open model, and users report crashes and wrong output.',
+        question: 'Where did a study of 705 failures place most causes?',
+        a: 'In the model weights themselves',
+        b: 'In the user prompts sent to it',
+        c: 'In the deployment stack around the model',
+        e: 'In the GPU hardware alone',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Self-Hosting'],
+        explanation: 'A 2026 study of 705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems found that self-hosting moved the reliability bottleneck from the model to the deployment stack. Crashes signaled infrastructure friction, and wrong output often pointed to tokenizer defects.'
+    },
 ];
 
 export default llmApisSeniorQuestions;

@@ -18093,8 +18093,41 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-391 · Grow the Building on LLM APIs bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-385, QUIZ-390
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 16. Domain 459 and server 319 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Tool Calling & Selection | 5 | 6 | 5 | 7 | 23 |
+| Structured Output & Schemas | 5 | 5 | 6 | 4 | 20 |
+| Caching & Reuse | 5 | 5 | 4 | 4 | 18 |
+| Cost & Model Selection | 5 | 3 | 5 | 3 | 16 |
+| Latency & Streaming | 4 | 4 | 4 | 4 | 16 |
+| Failures & Maintenance | 4 | 5 | 4 | 6 | 19 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-392 can run. The round grid for all five rounds was fixed before
+round 1 so that every line ends at 66 or 67 and every cell at 16 or 17. 112
+questions key 108 distinct claims, `claim-usage.mjs` reports zero at the
+ceiling in every line, and 5 new questions record a folklore distractor
+(`-75`, `-80`, `-81`, `-90`, `-100`).
+
+**The scripts ran the round.** The append refused no stem. QUIZ-296 fired as
+filed: each tier file's tenth question ended without a comma, and a scripted
+repair added it after the append. The round was gated on a scratch copy of the
+bank before the apply: one passive key, one setup over the friction budget and
+eleven stems over ten words were fixed in the round file first. Length,
+friction and parallelism 0 on the new questions. QUIZ-384 flagged two
+originals for length (`mid.ts#4`, `senior.ts#3`); both were levelled by
+lengthening their distractors, with no key touched, and length now reads 0 of
+28 in every tier file. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
