@@ -64,6 +64,24 @@ Nine more checks came in later on 2026-11-01, at three levels:
 | Mock of your own module | 6 | info, with `--info` |
 | Variable reassigned inside a test | 12 | info, with `--info` |
 
+An audit of ten test files on 2026-11-01 found shapes that these checks
+missed. QUIZ-503 to QUIZ-508 added them, all as warnings:
+
+| Finding | Count |
+|---|---|
+| A boolean collapsed by `every`, `some`, `has`, `includes` or `Array.isArray` | 24 |
+| `.not.toBeNull()` or `.not.toBeUndefined()` | 6 |
+| `toBeGreaterThan(0)` or `toBeLessThan(0)` on a value that is not a length | 11 |
+| Control flow in a hook | 1 |
+| Ambient state or a fixed sleep in a helper | 0 and 1 |
+| A one-time e2e read held in a variable, then asserted | 7 |
+| `console` output inside a test | 7 |
+
+The three weak shapes raised the weak-assertion count from 63 to 104. The
+reassigned info fell from 12 to 3, because a `for (let …)` counter no longer
+counts. `exists()` with `toBe(true|false)` was measured and rejected: 55 hits,
+and most of them check which component a page renders.
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
@@ -213,15 +231,22 @@ The validator reports at three levels:
   easier than retyping.
 - **Assert the exact value when the test knows it.** `toBeDefined()`,
   `toBeTruthy()`, `toBeFalsy()`, `expect(typeof …)`, `length > 0` and chai
-  `ok`/`exist` pass for almost any value. The validator counts them as
-  warnings. Each one is correct only where "it exists" is the whole contract.
+  `ok`/`exist` pass for almost any value. So do `.not.toBeNull()`,
+  `.not.toBeUndefined()` and a sign-only `toBeGreaterThan(0)`. The validator
+  counts them as warnings. Each one is correct only where "it exists" is the
+  whole contract. `expect(list.every(…)).toBe(true)` and `Array.isArray(…)`
+  collapse a value to a boolean, so a failure reports `false` and hides it.
+  Warning. `expect(list.filter(…)).toEqual([])` shows the value.
 - **No ambient state inside a test.** `Date.now()`, `new Date()` and
   `Math.random()` fail unless the file controls them: fake timers for the
   clock, a spy on `Math.random` for the draw. software_testing-83 (strong),
   -101 (moderate).
 - **No fixed sleep.** `waitForTimeout()` always fails. `setTimeout()` fails
   unless the file uses fake timers. Wait for a condition instead.
-  software_testing-14 (strong).
+  software_testing-14 (strong). In a test-file helper, ambient state and a
+  fixed sleep are warnings.
+- **Control flow in a hook is a warning,** as in a helper. An `if` whose whole
+  statement is one `delete`, the usual `process.env` restore, is exempt.
 - **Every test asserts.** A test body with no `expect`, `assert`, `should` or
   helper named `expect…`/`assert…` fails. software_testing-97 (strong).
 - **Compare with a matcher, not inside the assertion.** `expect(a === b).toBe(true)`
@@ -236,8 +261,9 @@ The validator reports at three levels:
   `unstubAllEnvs`. `Math.random = …` needs the original assigned back. A
   restore at the end of a test body does not count: a failed assertion before
   it skips it, and every later test inherits the fake. software_testing-15 and
-  -83 (strong). The check follows a spec's relative imports one level, so a
-  setup inside a `support/` helper counts at the spec's call.
+  -83 (strong). The check follows a spec's relative imports one level, static
+  or `await import()`, so a setup inside a `support/` helper counts at the
+  spec's call.
 - **No `.only` in a committed file.** It runs one test, skips the rest, and
   reports the run green. Failure. software_testing-93 (moderate).
 - **Await every async assertion.** `resolves`, `rejects`, `expect.poll` and a
@@ -245,9 +271,13 @@ The validator reports at three levels:
   can end before the assertion runs. Failure. software_testing-14 and -15
   (strong).
 - **An e2e assertion retries.** `expect(await locator.isVisible())` and the
-  other one-time reads (`textContent`, `count`, …) check the page once. Use a
-  web-first matcher, which retries. Failure, in Playwright files only.
-  software_testing-14 and -15 (strong).
+  other one-time reads (`textContent`, `count`, `evaluate`, …) check the page
+  once. Use a web-first matcher, which retries. Failure, in Playwright files
+  only. software_testing-14 and -15 (strong). The same read held in a
+  `const` and then asserted is a warning: a helper that waits first is not
+  visible to the validator. `toPass` counts as a web-first matcher.
+- **No `console` output inside a test.** A logged probe looks like a check.
+  Assert the value or delete the line. Warning.
 - **No `process.env` inside a test body.** Stub it with `vi.stubEnv`, and
   unstub it in `afterEach`. Warning. software_testing-83 (strong).
 - **No real network call inside a test.** `fetch`, `axios` or `http.get` to an
@@ -264,7 +294,7 @@ The validator reports at three levels:
 - **Info only:** a `vi.mock` of a relative or `@/` path couples the test to
   domain code (software_testing-33 and -34, moderate). A `let` reassigned
   inside a test carries the highest fault hazard among JavaScript smells
-  (frontend-16, moderate).
+  (frontend-16, moderate). A `for (let …)` loop counter does not count.
 
 ## Fixing the shapes
 

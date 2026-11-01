@@ -1596,6 +1596,11 @@ never checked an e2e test. With the body read, it reports:
   `e2e/motion.spec.ts:82` is `expect(a ?? b).toBeTruthy()`, which decides.
   `domain/tests/tiered-questioner.test.ts:249` and
   `frontend/test/features/gameplay/GamePlay.test.ts:265` drive.
+- 1 fixed sleep in a helper, which QUIZ-505 made a warning:
+  `page.waitForTimeout(400)` in `openHistory`, `e2e/accessibility.spec.ts:60`.
+- 4 one-time reads held in a variable, which QUIZ-508 made a warning. Each
+  reads once right after a `goto`, a keypress or a sleep, with no wait:
+  `e2e/accessibility.spec.ts:66`, `:102`, `:111` and `:141`.
 
 **The cost:** a sleep or an unread clock is a cause of flakiness
 (software_testing-14 and -83, strong), and a skipped assertion passes when the
@@ -1677,10 +1682,12 @@ file inherits the value, so one failure reads as several.
 ---
 
 ### QUIZ-503 · The test validator does not see a boolean collapsed by every, some or has
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a manual read of
 `frontend/test/features/gameplay/GamePlay.test.ts` against the validator's
 report, on 2026-11-01, after QUIZ-501.
+
+**Shipped:** 2026-11-01, `ccd341f`, merged in `d334904`. A warning, not a failure: 24 hits across 17 files, and some are presence checks with no value to show. It covers `every`, `some`, `has`, `includes`, `startsWith`, `endsWith` and `Array.isArray`, and reads multi-line calls.
 
 `GamePlay.test.ts:278` is `expect(buttons.every(b => b.disabled)).toBe(true)`.
 A failure reports `expected false to be true`, and it does not say which button
@@ -1708,10 +1715,12 @@ the test as clean.
 ---
 
 ### QUIZ-504 · The test validator reads a for-loop counter as a variable reassigned inside a test
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files against
 `validate-tests.mjs` on 2026-11-01. Three of the ten agents reported it, and a
 probe spec confirmed it.
+
+**Shipped:** 2026-11-01, `120ecf0`, merged in `bf28f8c`. A `let` in a `for (` header is no longer reported. The info fell from 12 hits to 3, and the 3 are real.
 
 The "variable reassigned inside a test" info fires on the counter of
 `for (let draw = 0; draw < 3; draw++)`. That counter is loop state, not test
@@ -1730,10 +1739,12 @@ hits in 12, a reader learns to skip the info, which defeats it.
 ---
 
 ### QUIZ-505 · The test validator does not scan hook callbacks, or helpers for ambient state
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01, from
 `server/tests/app.test.js` and `server/tests/auth.test.js`. A probe spec
 confirmed both halves.
+
+**Shipped:** 2026-11-01, `120ecf0`, merged in `bf28f8c`. Control flow in a hook is a warning, with 1 hit (`server/tests/app.test.js:533`). An `if` whose whole statement is one `delete` is exempt, which removes 5 `process.env` restores. Ambient state and fixed sleeps in a helper are warnings: 0 and 1 hits. The sleep is `e2e/accessibility.spec.ts:60`, filed in QUIZ-499.
 
 - **Hooks.** `checkFile()` scans test bodies and named helpers. An inline
   `beforeEach` or `afterEach` callback is neither, so an `if` or a `for` in it
@@ -1758,11 +1769,13 @@ against, and the gate reports it as clean.
 ---
 
 ### QUIZ-506 · Three weak-assertion shapes pass the test validator
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01, from
 `frontend/test/features/game-over/Statistics.test.ts`,
 `server/tests/app.test.js`, `domain/tests/statistics.test.ts` and
 `domain/tests/tiered-questioner.test.ts`.
+
+**Shipped:** 2026-11-01, `ccd341f`, merged in `d334904`. `.not.toBeNull()` and `.not.toBeUndefined()` (6 hits) and a sign-only `toBeGreaterThan(0)` or `toBeLessThan(0)` (11 hits) are weak-assertion warnings. `exists()` with `toBe(true|false)` was measured and rejected: 55 hits, and most check which component a page renders, where no stronger matcher exists.
 
 `WEAK_ASSERTIONS` lists six shapes. These three pass for almost any value and
 are not in it:
@@ -1787,9 +1800,11 @@ one. A shape outside the list is never looked at.
 ---
 
 ### QUIZ-507 · The leak check does not follow a helper loaded with await import()
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of `server/tests/role-test-crediting.test.js` on
 2026-11-01. A probe spec confirmed it.
+
+**Shipped:** 2026-11-01, `ef93af3`, merged in `9316119`. A relative `await import()` is followed like a static import, including `{ a: b }` renames. The 7 dynamic imports add no leak.
 
 QUIZ-501 made the leak check follow a spec's relative imports one level. The
 importer reads only a static `import { … } from '…'`. A helper loaded inside a
@@ -1811,9 +1826,11 @@ the repo already uses.
 ---
 
 ### QUIZ-508 · Two e2e shapes read the page once and escape the validator
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of `e2e/motion.spec.ts` and
 `e2e/double-click.spec.ts` on 2026-11-01. A probe spec confirmed both.
+
+**Shipped:** 2026-11-01, `ef93af3`, merged in `9316119`. A one-time read held in a variable and then asserted is a warning, not a failure: 7 hits, and about 3 follow a helper that waits. `evaluate`, `allTextContents` and `boundingBox` joined the one-time reads. `console` output in a test is a warning, 7 hits. `toPass` and `toBeOK` joined the web-first matchers.
 
 - **A read held in a variable.** The one-time-read check looks only inside
   `expect(…)`. `const steps = await page.evaluate(…)` and then
@@ -21885,12 +21902,12 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
 | QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
-| QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | No        |
-| QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | No        |
-| QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | No        |
-| QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt | P3 | No        |
-| QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | No        |
-| QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | No        |
+| QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | Yes       |
+| QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | Yes       |
+| QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | Yes       |
+| QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt | P3 | Yes       |
+| QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | Yes       |
+| QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | Yes       |
 | QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
 | QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | No        |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
