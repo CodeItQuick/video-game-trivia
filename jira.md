@@ -18013,8 +18013,21 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-388 · Evidence for the thinnest Building on LLM APIs categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-384, QUIZ-386
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 17 new sources, **17
+keyable claims and 1 folklore row** (`-98` to `-115`). By the time it ran,
+QUIZ-387 had lifted Cost & Model Selection to 16, so the pass took the two
+lines furthest from the gate: Failures & Maintenance went from 8 to 17 (shared
+rate limits, model retirement and migration, integration upkeep) and Latency &
+Streaming from 10 to 17 (output length as the driver of latency). The silent
+drift of a named model stays with `llm_fundamentals`, and the deprecated
+library calls that came back were not graded. Keyable claims 101, and only
+Caching & Reuse sits under the gate. Rate 5.7 keyable a query, so no
+re-slice. Lines: Tool Calling & Selection 18, Structured Output & Schemas 19,
+Caching & Reuse 13, Cost & Model Selection 17, Latency & Streaming 17, Failures
+& Maintenance 17. No claim was sent to another ledger.
 **Discovered by:** planning E30 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.

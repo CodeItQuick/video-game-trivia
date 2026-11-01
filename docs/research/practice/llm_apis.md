@@ -3,7 +3,7 @@
 - **Area:** `llm_apis`
 - **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-315, for the `llm-apis` branch of
@@ -136,6 +136,24 @@ moves, and a claim with no generation is unusable.
 | llm_apis-95 | In non-English conversations, tool calls fail even after the right intent and tool are chosen, mostly because the model writes parameter values in the user's language | moderate | One 2026 benchmark in Chinese, Hindi and Igbo. Inference-time fixes reduced the errors and none reached English-level results | [102] | — |
 | llm_apis-96 | A separate critic model that flags tool-call errors raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction | moderate | One 2025 study on the Schema-Guided Dialogue dataset, with eight error types | [103] | — |
 | llm_apis-97 | Giving a model explicit actions to defer a tool call or ask for clarification reduced tool hallucinations and raised task reliability | moderate | One 2024 study on open models with a dedicated benchmark. Agrees with `-06` | [104] | — |
+| llm_apis-98 | When many agents share one rate-limited API endpoint without coordination, 72 to 100 percent of them failed under contention, and a coordinating proxy cut failures to 0 to 18 percent, with transparent retry the most important single part | moderate | One 2026 study with 5 to 50 concurrent coding agents on Anthropic, OpenAI and local APIs. A motivating incident lost 3 of 11 agents with enough total capacity for all | [105] | — |
+| llm_apis-99 | When independent clients share one quota, plain exponential backoff causes excessive retries, and adaptive client-side retry scheduling cut HTTP 429 errors by up to 97.3 percent | moderate | One 2025 emulation with real-world traces and up to 100 clients, on HTTP APIs in general rather than one LLM provider | [106] | — |
+| llm_apis-100 | Plain exponential backoff is enough to handle a rate limit that many clients share | folklore | Named as the widely adopted client strategy in a 2025 study and contradicted there: it caused excessive retries and costs. A 2026 agent study found uncoordinated retry failed under contention. Serves Failures & Maintenance | [105][106] | — |
+| llm_apis-101 | An estimated 82 percent of migrations away from a retired model were committed after its shutdown date, after the application had started failing, and model identifiers were hard-coded in 94 percent of migrating applications | moderate | 5,139 commits matched to OpenAI, Anthropic and Google retirements, 2024 to 2026. A provider-abstraction layer did not lower the share, and longer notice did: 13 percent late under a one-year notice against 89 percent under 60 to 114 days | [107] | — |
+| llm_apis-102 | Migrating off a retired model took a median of 6 added lines in prompt-only applications and nearly 700 in fine-tuned ones, and only 8 percent of migrations switched provider | moderate | The same 2024 to 2026 GitHub study of OpenAI, Anthropic and Google retirements | [107] | — |
+| llm_apis-103 | A model upgrade with a better aggregate score still regresses individual items: upgrades with up to 7.3 points of gain held up to 8.3 percent of items that reliably got worse | moderate | Three GPT-5.4 to GPT-5.6 upgrades on 900 items queried 50 times each in 2026, and negative flips between Llama 1 and Llama 2 base models in 2024 | [108][109] | — |
+| llm_apis-104 | A regression-testing tool built for model migration let developers find twice as many errors as manual evaluation in the same time | moderate | One 2024 study with automatic evaluation and user studies | [110] | — |
+| llm_apis-105 | Only 21.9 percent of prompt changes in LLM-integrated repositories were documented in their commit messages, and changes could introduce logical inconsistencies | moderate | 1,262 prompt changes across 243 GitHub repositories, 2024. The prompt wording itself belongs to `prompting`; this row is the change record | [111] | — |
+| llm_apis-106 | In self-hosted open models, most reliability failures came from the deployment stack rather than from the model | moderate | 705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems in 2026 | [112] | — |
+| llm_apis-107 | Behind an enterprise API gateway, identity and SDK choices changed runtime behavior and private deployments made faults harder to localize | moderate | One 2026 study of production LLM services behind an enterprise API management layer | [65] | — |
+| llm_apis-108 | The time of a call is driven by the number of tokens generated rather than the number read, and longer reasoning chains raise latency linearly | moderate | A 2022 study of nine public models, a 2025 study on Qwen2.5-14B and a 2026 analysis of vision-language decoders | [113][114][115] | — |
+| llm_apis-109 | A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy | moderate | One 2026 study of vision-language models on simulated and real benchmarks | [115] | — |
+| llm_apis-110 | Capping the output length of a very small fraction of requests significantly reduced queueing delay for all of them | moderate | One 2024 queueing model checked against event-driven simulation | [116] | — |
+| llm_apis-111 | Ordinary prompts can trigger excessively long outputs across open and closed models, and a fixed conciseness reminder shortened the long tail for most models | moderate | Nine open and closed models in 2026 with a 5,000-token cap | [117] | — |
+| llm_apis-112 | Under a strict output-length budget, the best model size and prompt style differ from the best choice without a budget | moderate | About 30 LLMs on common reasoning datasets in 2025, with token budgets mapped to device latency | [118] | — |
+| llm_apis-113 | LLM output length follows a heavy-tailed distribution, so a few long responses dominate the wait for everyone else | moderate | A 2026 analysis of empirical serving data and a 2024 queueing study | [119][116] | — |
+| llm_apis-114 | Client-side scheduling against a black-box LLM API needs only a coarse estimate of each request's output size, and removing it inflated short-request p95 latency by up to 5.8 times | moderate | One 2026 controlled evaluation of a client-side scheduler | [120] | — |
+| llm_apis-115 | Choosing the model per request by predicted quality and trimming input tokens cut LLM costs by 40 to 90 percent while raising quality by 4 to 7 percent | moderate | One 2024 study on enterprise and open document-processing datasets | [121] | — |
 
 ## Research log
 
@@ -145,6 +163,7 @@ moves, and a claim with no generation is unusable.
 | 2 | 2026-10-31 | L2 | 6 | 49 claims graded: 7 strong, 35 moderate, 6 folklore, 1 contested |
 | 3 | 2026-11-01 | L3 | 3 | Boundary pass aimed at structured output, routing and latency: 24 keyable claims, `-50` to `-73`. `-24` stays contested |
 | 4 | 2026-11-01 | L3 | 3 | Folklore pass aimed at the disconnect: 6 folklore rows and 18 keyable claims, `-74` to `-97` |
+| 5 | 2026-11-01 | L3 | 3 | Aimed at Failures & Maintenance and Latency & Streaming: 17 keyable claims and 1 folklore row, `-98` to `-115` |
 
 ### Queries already run
 
@@ -168,6 +187,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `common assumption that larger more expensive LLM always better, smaller models sufficient for most production tasks`
 - `LLM caching misconceptions cache hit rate stale responses semantic cache false positives production evaluation`
 - `assumption LLM tool calling reliable in production, function calling errors hallucinated tool names arguments empirical analysis`
+- `LLM API rate limit handling client strategies retry backoff request queueing throttling evaluation`
+- `maintaining LLM-integrated applications model deprecation upgrade prompt breakage regression empirical study`
+- `LLM response latency driven by number of output tokens, limiting output length reduces latency and cost`
 
 The nondeterminism and drift queries returned material that `llm_fundamentals`
 already grades, so no row here rests on them. The last query returned papers
@@ -197,6 +219,16 @@ Tool Calling & Selection found no new named belief, so their distractors lean
 on the findings that a weaker answer contradicts. One uncertainty-based cascade
 result (25 of 27 setups) was not graded, because it pulls against `-31` and
 one 2024 study cannot settle the pair.
+
+**Pass 5 (QUIZ-388) went at the two thinnest lines.** Failures & Maintenance
+went from 8 to 17 on shared rate limits (`-98` to `-100`), model retirement
+and migration (`-101` to `-104`) and the upkeep of an integration (`-105` to
+`-107`). Latency & Streaming went from 10 to 17 on output length (`-108` to
+`-114`). Cost & Model Selection gained `-115`. The silent drift of a named
+model stays with `llm_fundamentals`. The rows here grade the migration a team
+runs when a provider retires a model, which is an engineering task. The
+deprecated-API rows that came back (code models that call retired library
+functions) are `llm_fundamentals` material and were not graded.
 
 **Six folklore rows landed, and each one came from a source that names the
 belief before it measures against it.** `-13`, `-20`, `-26`, `-33`, `-40` and
@@ -330,3 +362,20 @@ facts, not findings.
 102. [Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models](https://consensus.app/papers/details/b454a757c7225545a8095ea578b14c34/?utm_source=claude_desktop) (Zheng Luo et al., 2026, 14 citations, ArXiv, DOI: 10.48550/arxiv.2601.05366)
 103. [ToolCritic: Detecting and Correcting Tool-Use Errors in Dialogue Systems](https://consensus.app/papers/details/24d1415f1bd05e2b806205a8bd8aaa74/?utm_source=claude_desktop) (Hassan Hamad et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.17052)
 104. [Reducing Tool Hallucination via Reliability Alignment](https://consensus.app/papers/details/fea634fc5cb15dc790bc72020a19201a/?utm_source=claude_desktop) (Hong-Shen Xu et al., 2024, 54 citations, ArXiv, DOI: 10.48550/arxiv.2412.04141)
+105. [HiveMind: OS-Inspired Scheduling for Concurrent LLM Agent Workloads](https://consensus.app/papers/details/12cd2cb2ca255e31bc9671c2c4fa4b3d/?utm_source=claude_desktop) (J. O. Agyemang et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2604.17111)
+106. [Rethinking HTTP API Rate Limiting: A Client-Side Approach](https://consensus.app/papers/details/8968d29ffd265924ab5e52314e0ba9dd/?utm_source=claude_desktop) (Behrooz Farkiani et al., 2025, 3 citations, CCNC 2026, DOI: 10.1109/ccnc65079.2026.11366354)
+107. [When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications](https://consensus.app/papers/details/e8d480b294f15b65a9f41ef1447ceb24/?utm_source=claude_desktop) (Hyung-Ryeol Kim, 2026, 0 citations, DOI: 10.48550/arxiv.2609.31288)
+108. [What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations](https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop) (Xiaonan Xu et al., 2026, 3 citations, DOI: 10.48550/arxiv.2608.17719)
+109. [MUSCLE: A Model Update Strategy for Compatible LLM Evolution](https://consensus.app/papers/details/12d0be6faae756958d8fb0050a030f96/?utm_source=claude_desktop) (J. Echterhoff et al., 2024, 22 citations, DOI: 10.48550/arxiv.2407.09435)
+110. [RETAIN: Interactive Tool for Regression Testing Guided LLM Migration](https://consensus.app/papers/details/98fdea3a22945f1ebcdeae7769a6880c/?utm_source=claude_desktop) (Tanay Dixit et al., 2024, 7 citations, ArXiv, DOI: 10.48550/arxiv.2409.03928)
+111. [Prompting in the Wild: An Empirical Study of Prompt Evolution in Software Repositories](https://consensus.app/papers/details/8c6f173e8c345deea3b9b812a76c974f/?utm_source=claude_desktop) (Mahan Tafreshipour et al., 2024, 40 citations, MSR 2025, DOI: 10.1109/msr66628.2025.00106)
+112. [Why Does the LLM Stop Computing: An Empirical Study of User-Reported Failures in Open-Source LLMs](https://consensus.app/papers/details/cf75c4b4ba3d51c4bc83b240d5523542/?utm_source=claude_desktop) (Guang-Ba Yu et al., 2026, 8 citations, ArXiv, DOI: 10.48550/arxiv.2601.13655)
+113. [LLMEffiChecker: Understanding and Testing Efficiency Degradation of Large Language Models](https://consensus.app/papers/details/a293367543a95b71a8d3db2755d90db8/?utm_source=claude_desktop) (Xiao-Ning Feng et al., 2022, 40 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3664812)
+114. [TokenSkip: Controllable Chain-of-Thought Compression in LLMs](https://consensus.app/papers/details/019024f618ec516ea0a3bee995e85d1f/?utm_source=claude_desktop) (He-Ming Xia et al., 2025, 296 citations, ArXiv, DOI: 10.48550/arxiv.2502.12067)
+115. [Rethinking Model Efficiency: Multi-Agent Inference with Large Models](https://consensus.app/papers/details/8e105216345e56c294a411193312478e/?utm_source=claude_desktop) (Si-Xun Dong et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2604.04929)
+116. [A Queueing Theoretic Perspective on Low-Latency LLM Inference with Variable Token Length](https://consensus.app/papers/details/7573e87a9ce651f6b692a2e3474be877/?utm_source=claude_desktop) (Yu-Qing Yang et al., 2024, 37 citations, WiOpt 2024, DOI: 10.48550/arxiv.2407.05347)
+117. [BenchOverflow: Measuring Overflow in Large Language Models via Plain-Text Prompts](https://consensus.app/papers/details/f205619c57a5541bbe1dcda810be4a62/?utm_source=claude_desktop) (Erin Feiglin et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2601.08490)
+118. [An Empirical Study of LLM Reasoning Ability Under Strict Output Length Constraint](https://consensus.app/papers/details/7b4a5db59b21537c814b828cf9ef4b8f/?utm_source=claude_desktop) (Yi Sun et al., 2025, 14 citations, EMNLP 2025, DOI: 10.18653/v1/2025.emnlp-main.389)
+119. [Scheduling LLM Inference with Uncertainty-Aware Output Length Predictions](https://consensus.app/papers/details/329c8ae4a9365c41bacfc04d256e96a5/?utm_source=claude_desktop) (Hao Zheng et al., 2026, 11 citations, ArXiv, DOI: 10.48550/arxiv.2604.00499)
+120. [Scheduling the Unschedulable: Taming Black-Box LLM Inference at Scale](https://consensus.app/papers/details/90af4159a04d52929eba0ee20818b994/?utm_source=claude_desktop) (Ren-Zhong Yuan et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2604.06970)
+121. [Towards Optimizing the Costs of LLM Usage](https://consensus.app/papers/details/fa0d6f38608a5d56a79329a91ec04afa/?utm_source=claude_desktop) (Shivanshu Shekhar et al., 2024, 70 citations, ArXiv, DOI: 10.48550/arxiv.2402.01742)
