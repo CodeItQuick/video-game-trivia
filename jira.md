@@ -16861,7 +16861,7 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ### QUIZ-362 · Evidence for the thinnest Context & Retrieval categories
 **Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 
-**Shipped:** 2026-11-01 as pass 5. Three queries, 20 new sources, **15 keyable
+**Shipped:** 2026-11-01 as pass 5. Three queries, 20 new sources, **14 keyable
 claims** (`-114`, `-115`, `-117` to `-128`) and one `contested` row, `-116`.
 After passes 3 and 4 the thinnest lines were Long Context & Placement at 11,
 Code & Repository Context at 13, and Chunking and Context Selection at 14. The
@@ -16869,8 +16869,8 @@ pass took Long Context to 16 (routing, cost growth, map-reduce over a long
 context), Code to 18 (API documentation retrieval, outdated APIs, internal API
 context) and Selection to 18 (duplicates, diversity, pruning). No claim went to
 another ledger: the memory rows measure cost and accuracy of retrieval against
-full context, not agent memory. Keyable 105. **Measured rate: 5 keyable claims
-a query, so no re-slice.** Lines: Grounding 17, Search & Ranking 19, Chunking
+full context, not agent memory. Keyable 104. **Measured rate: 4.7 keyable
+claims a query, so no re-slice.** Lines: Grounding 17, Search & Ranking 19, Chunking
 14, Selection 18, Long Context 16, Code 18.
 **Depends on:** QUIZ-358, QUIZ-360
 **Discovered by:** planning E28 on 2026-11-01.
@@ -16887,7 +16887,18 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-363 · Take the remaining Context & Retrieval categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 22 new sources, **15 keyable
+claims** (`-129` to `-142`, `-144`) and one folklore row, `-143`, on citations
+taken as proof. Chunking & Document Preparation went from 14 to 20 on parsing,
+OCR, tables, metadata and overlap. Grounding in Sources went from 17 to 23 on
+citation support in generative search. Long Context went to 18. **Keyable 119,
+117 of them inside the lines, and every line at 16 or more by hand count**:
+Grounding 23, Search & Ranking 19,
+Chunking 20, Selection 19, Long Context 18, Code 18. `claim-budget.mjs` still
+reports per referenced claim, so QUIZ-364 is what makes it read the ledger, as
+QUIZ-288 recorded for security. Rate 5 keyable claims a query. Folklore 21.
 **Depends on:** QUIZ-362
 **Discovered by:** planning E28 on 2026-11-01.
 

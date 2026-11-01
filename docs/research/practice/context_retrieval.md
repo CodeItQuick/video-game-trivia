@@ -3,7 +3,7 @@
 - **Area:** `context_retrieval`
 - **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-311, for the Context & Retrieval
@@ -171,6 +171,22 @@ say exactly that.
 | context_retrieval-126 | Diversifying the retrieved set helps only when the candidate pool is redundant and the question needs several pieces of evidence, and it harms answers on clean pools | moderate | A 2026 study with controlled near-duplicate injection across datasets and encoders, and a 2026 study with 4 to 10 percent F1 gains on reasoning-heavy QA | [143][144] | — |
 | context_retrieval-127 | Removing exact duplicate chunks cut a quarter of enterprise-style context with no measurable quality loss, but almost nothing on clean academic corpora | moderate | One 2026 study across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1: 24.03 percent on enterprise patterns against 0.16 percent on BEIR | [145] | — |
 | context_retrieval-128 | Knowledge the model already holds can be pruned from the corpus with little loss, and that redundant knowledge hurt questions the model could answer alone | moderate | One 2025 study that pruned 30 percent of Wikipedia and sped retrieval by 27 percent with under 2 points of loss | [146] | — |
+| context_retrieval-129 | Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer | strong | Four independent 2024 to 2026 studies: PDF conversion pipelines from 86.2 to 94.1 percent accuracy, a structure-aware parser better on 47 percent of questions, no OCR solution fit to build a clean knowledge base, and a 2,965-document benchmark that names parsing as decisive | [147][148][149][150] | — |
+| context_retrieval-130 | Table-dependent questions drive the largest accuracy gaps between preparation pipelines | moderate | A 2026 study where hierarchical splitting beat basic splitting by 33 points on table questions over 1,706 pages, and a 2026 study where structure-aware table chunking gave the best answers on course documents | [147][151] | — |
+| context_retrieval-131 | Adding document metadata to each chunk, as a prefix or a fused embedding, consistently beats plain-text chunks on structured, repetitive corpora | moderate | 2025 and 2026 studies on regulatory filings and enterprise knowledge bases, and a 2026 study where metadata and hierarchy contributed more than the PDF conversion tool | [152][153][147] | — |
+| context_retrieval-132 | Chunk overlap gives little or no measurable benefit, and it raises indexing cost | moderate | A 2026 end-to-end study with SPLADE retrieval and a Mistral-8B generator, and a 2025 chemistry benchmark across 41 embedding models where low overlap was generally favored | [154][155] | — |
+| context_retrieval-133 | Structure-aligned chunks with real heading paths beat contextualized fixed windows and a shuffled-heading placebo, though the effects are small | moderate | One 2026 preregistered ablation on Wikipedia and QASPER. Naive two-stage hierarchical retrieval hurt | [156] | — |
+| context_retrieval-134 | Spending one LLM call per chunk on generated metadata gave no measurable gain over a free section-path prefix | moderate | One 2026 study with a committed analysis plan, qwen2.5:7b enrichment and hybrid and BM25 retrieval on Qasper and Laravel documentation | [157] | — |
+| context_retrieval-135 | Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse | moderate | One 2026 study, six benchmarks, four models from three families and over 24,000 responses. Metadata the model could act on helped a smaller model beat a frontier one by 19 F1 points | [158] | — |
+| context_retrieval-136 | In an industrial question-answering setup, answer quality fell sharply once retrieved context passed about 2,500 tokens | moderate | One 2026 study with SPLADE retrieval and a Mistral-8B generator on Natural Questions. The cliff depends on the model and the goal | [154] | — |
+| context_retrieval-137 | Cited answers from generative search often contain statements that their own cited sources do not support | strong | Four independent 2023 to 2026 audits: about half of sentences fully supported and 74.5 percent of citations supporting their sentence in 2023 engines, 40 to 80 percent citation accuracy in GPT-4.5 and GPT-5 era deep research, 31.08 percent citation inconsistency in Google AI summaries, and half of answers lacking full citation support on ELI5 | [159][160][161][162] | — |
+| context_retrieval-138 | Many wrong cited answers are wrong even though the cited sources contain the right evidence | moderate | One 2026 audit of Google AI summaries on 14,175 MS MARCO queries: 32.31 percent incorrect, and 56.16 percent of those errors with supporting evidence in the cited sources | [161] | — |
+| context_retrieval-139 | Unsupported claims in cited answers are more often invented specifics and overstatements than outright contradictions, and claims that depart from the source wording are more likely unsupported | moderate | One 2026 audit of Gemini 2.5 Pro over 11,943 claim and video pairs, with 3.7 to 18.7 percent unsupported by judge strictness | [163] | — |
+| context_retrieval-140 | Checking each generated citation against the retrieved documents after generation catches many bad citations at low cost | moderate | A 2025 production study with 15.46 percent relative accuracy gain, enough to swap in a model about 12 times cheaper, and a 2026 biomedical system whose claim verification cut hallucinated citations | [164][165] | — |
+| context_retrieval-141 | Automatic attribution checking is hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported | moderate | One 2024 benchmark compiled from existing attribution datasets, with over 300 error cases analyzed. See `-69` | [166] | — |
+| context_retrieval-142 | Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language | moderate | One 2026 study of 11,000 real queries over five systems including Search GPT, Perplexity and Google AI Overviews | [167] | — |
+| context_retrieval-143 | Citations in an AI answer show that the answer is supported by its sources | folklore | Searched for and contradicted. Two audits name the trustworthy appearance of cited answers as the risk and measure the gap. Serves Grounding in Sources. See `-137` | [159][161] | — |
+| context_retrieval-144 | When two retrieved sources compete, topical relevance and list position decide which one a model cites first, and formatting edits have little effect | moderate | One 2026 study of 252,000 trials over six LLMs with counterbalanced source order | [168] | — |
 
 ## Research log
 
@@ -180,7 +196,8 @@ say exactly that.
 | 2 | 2026-10-31 | L2 | 6 | 23 claims, and every claim graded: 15 strong, 28 moderate, 9 folklore, 1 contested, 1 unsupported |
 | 3 | 2026-11-01 | L3 | 6 | 38 claims: 37 keyable, 4 `strong` and 33 `moderate`, and 1 `contested`. Every keyable row bounded; `-53` kept `contested` |
 | 4 | 2026-11-01 | L3 | 3 | 21 claims: 11 `folklore`, each beside the finding that corrects it, and 10 keyable, 2 `strong` and 8 `moderate` |
-| 5 | 2026-11-01 | L3 | 3 | 16 claims aimed at the thinnest lines: 15 keyable, 1 `strong` and 14 `moderate`, and 1 `contested` |
+| 5 | 2026-11-01 | L3 | 3 | 15 claims aimed at the thinnest lines: 14 keyable, 1 `strong` and 13 `moderate`, and 1 `contested` |
+| 6 | 2026-11-01 | L3 | 3 | 16 claims aimed at the gate: 15 keyable, 2 `strong` and 13 `moderate`, and 1 `folklore` |
 
 ### Queries already run
 
@@ -208,6 +225,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `long-context LLM versus retrieval augmentation cost latency and accuracy comparison 2025 frontier models`
 - `retrieving API documentation improves code generation for unfamiliar or private libraries`
 - `redundant or duplicate retrieved passages diversity effect on retrieval-augmented generation answer quality`
+- `PDF parsing and table extraction quality effect on retrieval-augmented generation accuracy`
+- `chunk overlap and metadata enrichment effect on retrieval accuracy empirical study`
+- `citation accuracy of generative search engines answers supported by cited sources`
 
 ## Open gaps
 
@@ -218,9 +238,17 @@ was 6.2 keyable claims a query. Per line after the pass, by hand count: Groundin
 in Sources 16, Search & Ranking 15, Chunking & Document Preparation 13, Context
 Selection 14, Long Context & Placement 11, Code & Repository Context 9.
 
+**Pass 6 took every line to the gate.** Three queries took Chunking & Document
+Preparation from 14 to 20 on parsing, tables, metadata and overlap, Grounding
+in Sources from 17 to 23 on citation support, and Long Context & Placement from
+16 to 18, at 5 keyable claims a query. By hand count every line now holds 16 or
+more: Grounding 23, Search & Ranking 19, Chunking 20, Selection 19, Long
+Context 18, Code 18. That is 117 keyable claims inside the lines and 119 in
+all, with `-17` and `-18` on the seam. Folklore 21.
+
 **Pass 5 aimed at the thinnest lines.** Three queries took Long Context &
 Placement from 11 to 16, Code & Repository Context from 13 to 18 and Context
-Selection from 14 to 18, at 5 keyable claims a query. `-116`, memory store
+Selection from 14 to 18, at 4.7 keyable claims a query. `-116`, memory store
 against full history, is `contested`. Chunking & Document Preparation, at 14,
 is the one line still short of 16.
 
@@ -411,3 +439,25 @@ any of them carries more than one keyed question.
 144. [DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation](https://consensus.app/papers/details/96e226e9adff5e45b652d7780e05b8b1/?utm_source=claude_desktop) (S. Khan et al., 2026, 10 citations, Unknown Journal, DOI: 10.48550/arxiv.2601.17212)
 145. [Byte-Exact Deduplication in Retrieval-Augmented Generation: A Three-Regime Empirical Analysis Across Public Benchmarks](https://consensus.app/papers/details/f0bb860f5ff65f5d829060b7e8131da1/?utm_source=claude_desktop) (Sietse Schelpe, 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2605.09611)
 146. [Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge](https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop) (Qi Luo et al., 2025, 4 citations, Frontiers of Computer Science, DOI: 10.1007/s11704-026-50986-4)
+147. [From PDF to RAG-Ready: Evaluating Document Conversion Frameworks for Domain-Specific Question Answering](https://consensus.app/papers/details/81f80c44b9ee58e398c9efcf1efec27d/?utm_source=claude_desktop) (José Guilherme Marques dos Santos et al., 2026, 6 citations, ArXiv, DOI: 10.3390/app16105069)
+148. [Revolutionizing Retrieval-Augmented Generation with Enhanced PDF Structure Recognition](https://consensus.app/papers/details/1e3af0553ba35c3f84fce0ab7ae63d43/?utm_source=claude_desktop) (D. Lin, 2024, 40 citations, ArXiv, DOI: 10.48550/arxiv.2401.12599)
+149. [OCR Hinders RAG: Evaluating the Cascading Impact of OCR on Retrieval-Augmented Generation](https://consensus.app/papers/details/ed02e7cf62445c7a9fd135bae76e97b0/?utm_source=claude_desktop) (Junyuan Zhang et al., 2024, 45 citations, 2025 IEEE/CVF International Conference on Computer Vision (ICCV), DOI: 10.1109/iccv51701.2025.01620)
+150. [UDA: A Benchmark Suite for Retrieval Augmented Generation in Real-world Document Analysis](https://consensus.app/papers/details/2e191b74955956b9abcfadfea02d9991/?utm_source=claude_desktop) (Yu-Long Hui et al., 2024, 67 citations, ArXiv, DOI: 10.48550/arxiv.2406.15187)
+151. [Structure-Aware Chunking for Complex Tables in Retrieval-Augmented Generation Systems](https://consensus.app/papers/details/2e6b0c51ad89597d9691669770cf14d8/?utm_source=claude_desktop) (Xin-Kuang Koay et al., 2026, 1 citations, Emerging Science Journal, DOI: 10.28991/esj-2026-010-01-09)
+152. [Utilizing Metadata for Better Retrieval-Augmented Generation](https://consensus.app/papers/details/7c06c215cb6258b6915ea718df1d7e46/?utm_source=claude_desktop) (Raquib Bin Yousuf et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2601.11863)
+153. [A Systematic Framework for Enterprise Knowledge Retrieval: Leveraging LLM-Generated Metadata to Enhance RAG Systems](https://consensus.app/papers/details/4caa2150ba2650d3b288f46f1b94e2b6/?utm_source=claude_desktop) (P. Mishra et al., 2025, 5 citations, 2026 IEEE Conference on Artificial Intelligence (CAI), DOI: 10.1109/cai68641.2026.11536510)
+154. [A Systematic Analysis of Chunking Strategies for Reliable Question Answering](https://consensus.app/papers/details/194bc619d6a05d379725abbf560f4abc/?utm_source=claude_desktop) (Sofia M. Bennani et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2601.14123)
+155. [Chunk Twice, Embed Once: A Systematic Study of Segmentation and Representation Trade-offs in Chemistry-Aware Retrieval-Augmented Generation](https://consensus.app/papers/details/e4406918899852c7a1f40735204f28c3/?utm_source=claude_desktop) (Mahmoud Amiri et al., 2025, 8 citations, ArXiv, DOI: 10.48550/arxiv.2506.17277)
+156. [Does Document Structure Help Dense Retrieval? A Placebo-Controlled Ablation of Four Mechanisms Across Two Corpora](https://consensus.app/papers/details/d5c7df8df5fc5c4ea77cdb6cf26ea268/?utm_source=claude_desktop) (Andrey Kuehlkamp et al., 2026, 1 citations, Unknown Journal, DOI: 10.48550/arxiv.2610.10170)
+157. [MDKeyChunker: What Does One LLM Call per Chunk Buy for Markdown Retrieval?](https://consensus.app/papers/details/83db097612875e1d81d112bedde35a10/?utm_source=claude_desktop) (Bhavik Mangla, 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2603.23533)
+158. [Metadata, Structure, or Strategy? A Decomposition of RAG Context Enrichment](https://consensus.app/papers/details/cee26e46e9ec55deba825bbd5de37a1e/?utm_source=claude_desktop) (S. Zerhoudi et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.29645)
+159. [Evaluating Verifiability in Generative Search Engines](https://consensus.app/papers/details/6b4568e1a3525887ae042778d43a06b2/?utm_source=claude_desktop) (Nelson F. Liu et al., 2023, 490 citations, ArXiv, DOI: 10.48550/arxiv.2304.09848)
+160. [DeepTRACE: Auditing Deep Research AI Systems for Tracking Reliability Across Citations and Evidence](https://consensus.app/papers/details/7ade666b5932503d90cee6c5b1d388f0/?utm_source=claude_desktop) (P. N. Venkit et al., 2025, 15 citations, ArXiv, DOI: 10.48550/arxiv.2509.04499)
+161. [Answer First, Evidence Second? Uncovering Hidden Risks in Well-Structured AI Search Summaries](https://consensus.app/papers/details/d82b6cf5635259e8a55a67bfa3b61de3/?utm_source=claude_desktop) (Jinman Li et al., 2026, 0 citations, Proceedings of the 49th International ACM SIGIR Conference, DOI: 10.1145/3805712.3809913)
+162. [Enabling Large Language Models to Generate Text with Citations](https://consensus.app/papers/details/6de042ca10bc5a72a5747e2f97fc6a54/?utm_source=claude_desktop) (Tianyu Gao et al., 2023, 907 citations, Unknown Journal, DOI: 10.48550/arxiv.2305.14627)
+163. [Auditing the Reliability of Multimodal Generative Search](https://consensus.app/papers/details/56e76d0cf14c53b3a0716121f97da529/?utm_source=claude_desktop) (Erfan Samieyan Sahneh et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2604.00944)
+164. [CiteFix: Enhancing RAG Accuracy Through Post-Processing Citation Correction](https://consensus.app/papers/details/9aa27a8c202a5d61be66c5abea12295b/?utm_source=claude_desktop) (Harsh Maheshwari et al., 2025, 14 citations, ArXiv, DOI: 10.48550/arxiv.2504.15629)
+165. [VerifAI: A Verifiable Open-Source Search Engine for Biomedical Question Answering](https://consensus.app/papers/details/235b9d57c4c758c3a2aea52e495305ca/?utm_source=claude_desktop) (Miloš Košprdić et al., 2026, 4 citations, IEEE Access, DOI: 10.1109/access.2026.3676985)
+166. [AttributionBench: How Hard is Automatic Attribution Evaluation?](https://consensus.app/papers/details/b708c87d54e55d6b86a1c13f6cee5d2b/?utm_source=claude_desktop) (Yifei Li et al., 2024, 41 citations, Unknown Journal, DOI: 10.48550/arxiv.2402.15089)
+167. [Answer Bubbles: Information Exposure in AI-Mediated Search](https://consensus.app/papers/details/d9e4140b2ce95257be87142babf6134b/?utm_source=claude_desktop) (Michelle Huang et al., 2026, 11 citations, ArXiv, DOI: 10.48550/arxiv.2603.16138)
+168. [What Gets Cited: Competitive GEO in AI Answer Engines](https://consensus.app/papers/details/c5ed7ec84ad85ceca9ca059f8803908c/?utm_source=claude_desktop) (Rahul Vishwakarma et al., 2026, 4 citations, Proceedings of the 49th International ACM SIGIR Conference, DOI: 10.1145/3805712.3808445)
