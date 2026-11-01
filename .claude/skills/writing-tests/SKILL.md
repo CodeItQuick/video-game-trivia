@@ -143,7 +143,7 @@ Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
 `scripts/fixtures/<rule>/fails` holds the smallest test that breaks each
 failure rule, and `passes` holds the same test, fixed. Read them for a
 worked example of a rule. The validator's own tests run with
-`node --test .claude/skills/writing-tests/scripts/` and must pass its own
+`node --test ".claude/skills/writing-tests/scripts/*.test.mjs"` and must pass its own
 checks. The default run never reads the fixtures, because they are outside
 the four test roots.
 
