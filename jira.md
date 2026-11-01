@@ -18259,8 +18259,24 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-401 · Evidence for the thinnest Reviewing AI-Generated Code categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-397, QUIZ-399
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 17 sources, **10 keyable
+claims and 1 contested row** (`-81` to `-91`). By the time it ran,
+QUIZ-400 had lifted Verification & Tests to 13, so the pass took the two lines
+then furthest from the gate: Trust & Acceptance went from 8 to 13 (cognitive
+forcing, verification cost, comments and timing) and Generated Code Defects
+from 9 to 14 (repository-level pass rates and runtime efficiency, both graded
+`strong`). Whether generated code is slower than human code is graded
+`contested` (`-89`), because the human baseline decides. Two trust
+findings on students were left out, because `ai_workflow-16` and `-29`
+already grade trust while authoring. No claim was sent to another ledger.
+Keyable claims 72, the gate is 24 away. Lines: Generated Code Defects 14,
+Verification & Tests 13, Human Review 10, Trust & Acceptance 13, AI Reviewers
+10, Pull Request Outcomes 12. **Rate 3.3 keyable claims a query.** At that
+rate QUIZ-402 needs about seven queries rather than three, and it is re-sliced
+to run them in one ticket.
 **Discovered by:** planning E31 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.

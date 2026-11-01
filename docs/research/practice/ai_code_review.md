@@ -3,7 +3,7 @@
 - **Area:** `ai_code_review`
 - **Banks:** `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-317, for the Reviewing AI-Generated
@@ -126,6 +126,17 @@ reviews generated code.
 | ai_code_review-78 | A tidy, plausible AI-generated change needs less review | folklore | Searched for and contradicted. Agent pull requests carried more redundancy while reviewers reacted more positively, and repeat reviewers approved more and commented less while the pull requests did not get easier. Serves Human Review | [10][79][80] | — |
 | ai_code_review-79 | Reviewers calibrate their trust in agent pull requests as their experience with them grows | folklore | Searched for and contradicted. Rising approval, fewer inline comments and longer queue times fit habituation under workload better than calibration. Serves Human Review | [79] | — |
 | ai_code_review-80 | Maintainers reject agent pull requests because an AI wrote them | folklore | Searched for and contradicted. Rejections follow incomplete implementation, inadequate tests and workflow constraints, and surveyed reviewers said AI authorship was not a categorical rejection signal. Serves Pull Request Outcomes | [55][57][72] | — |
+| ai_code_review-81 | Making people commit to their own judgment before they see the AI answer reduces overreliance more than an explanation does, and people rate those designs least favorably | moderate | Non-code decision tasks, 199 participants in 2021 in [105] and two studies of 264 and 210 participants in 2025 in [106]. It speaks to how a review is set up, not to code specifically | [105][106] | — |
+| ai_code_review-82 | Overreliance on an AI answer falls when checking the answer becomes cheaper, and rises as the task gets harder, so an explanation helps only when it cuts the cost of verification | moderate | Five maze-task studies with 731 participants in 2022, a simulated AI, one paper. Consistent with `-23` on code | [107] | — |
+| ai_code_review-83 | AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise | moderate | 173 programmers on function-level JavaScript tasks in 2025, with adoption measured by code similarity, one study | [108] | — |
+| ai_code_review-84 | When a suggestion arrives decides whether it is used: proactive suggestions at workflow boundaries drew 52 percent engagement, mid-task ones were dismissed 62 percent of the time, and hiding suggestions likely to be rejected saves verification time | moderate | 229 proactive interventions for 15 developers in a production IDE in 2026 in [109], and Copilot telemetry from 535 programmers in 2023 in [33] | [33][109] | — |
+| ai_code_review-85 | Showing people an AI's weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it | moderate | 234 participants on a non-code prediction task in 2024, one study | [110] | — |
+| ai_code_review-86 | On repository-level tasks, even frontier models solve a minority: GPT-4 passed 20.73 percent of EvoCodeBench, GPT-5 passed 37.57 percent of masked-file reconstructions with full context, and the best model passed 45.6 percent of class-level tasks | strong | Ten 2024 models in [112], eight 2026 models in [113], and five frontier models on tasks from code contributed after January 2025 in [111]. Real repositories, not competition problems | [111][112][113] | — |
+| ai_code_review-87 | Class- and repository-level generation fails mostly through logic errors and dependency errors such as undefined variables and missing members: 56.2 and 38.0 percent of 500 annotated class-level failures | moderate | Five frontier models in 2026 in [111], and CodeGPT, CodeT5 and CodeLlama on 671 repositories in 2024 in [114] | [111][114] | — |
+| ai_code_review-88 | Generated code that passes its tests often runs far slower than an expert solution: GPT-4 code averaged 3.12 times the canonical execution time, and the most efficient model reached about 62 percent of expert efficiency | strong | 42 models in 2024 in [115], 30 models against expert reference solutions in 2024 in [117], and multi-language models up to Qwen3 in 2025 in [116]. Competitive problems | [115][116][117] | — |
+| ai_code_review-89 | LLM-generated code is less efficient than human-written code | contested | Slower than expert canonical solutions in [115] and [116], yet faster on average than typical human submissions in [118] and [119]. The human baseline decides. Serves Generated Code Defects | [115][116][118][119] | — |
+| ai_code_review-90 | Correct solutions from the same model to the same task can differ widely in memory behavior at runtime, and the spread grows with sampling temperature even as pass rates rise | moderate | Several 2025-26 models on BigOBench and CodeContests, one study | [121] | — |
+| ai_code_review-91 | On real performance work, LLM optimizations are volatile and lag human developers, because the models struggle to find the hotspot, and merged agent performance fixes often did not deliver | moderate | 65 performance tasks from open-source Java projects with JMH benchmarks in 2025 in [120], and re-executed agent performance fixes in 2026 in [56] | [56][120] | — |
 
 ## Research log
 
@@ -135,6 +146,7 @@ reviews generated code.
 | 2 | 2026-10-31 | L2 | 6 | 20 claims, every claim graded, 9 folklore rows from belief-aimed queries |
 | 3 | 2026-11-01 | L3 | 3 | 14 claims, every keyable row bounded, `-28` kept contested with its reason |
 | 4 | 2026-11-01 | L3 | 5 | 19 rows: 12 keyable, 5 folklore, 2 contested, from belief-aimed queries |
+| 5 | 2026-11-01 | L3 | 3 | 11 rows: 10 keyable, 1 contested, aimed at Trust & Acceptance and Generated Code Defects |
 
 ### Queries already run
 
@@ -157,6 +169,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `code generated by LLMs looks correct plausible but wrong reviewers fooled readability`
 - `developers believe AI-generated code has fewer bugs than human code perception survey versus measured defects`
 - `LLM-generated unit tests high coverage but weak assertions mutation score developers trust generated tests`
+- `interventions to calibrate programmer reliance on AI code suggestions experiment overreliance`
+- `repository-level code generation LLM failure analysis context dependencies errors`
+- `performance inefficiency of LLM-generated code compared with human solutions runtime`
 
 ## Open gaps
 
@@ -170,10 +185,11 @@ to `-36` and `-52` to `-59` as claims about public GitHub in 2025.
 slower and one faster, and the deciding variable looks like who sees the AI
 output.
 
-**The lines furthest from the gate of sixteen**, by hand count after pass 4:
-Trust & Acceptance 8, Generated Code Defects 9, Human Review 10, AI Reviewers
-10, Pull Request Outcomes 12, Verification & Tests 13. The next passes aim at
-the first four.
+**The lines furthest from the gate of sixteen**, by hand count after pass 5:
+Human Review 10, AI Reviewers 10, Pull Request Outcomes 12, Verification &
+Tests 13, Trust & Acceptance 13, Generated Code Defects 14. The next pass aims
+at the first two. Pass 5 left out two trust findings on 432 and 71 students,
+because `ai_workflow-16` and `-29` already grade trust while authoring.
 
 **Not graded, and why.** "Locally valid patches that are globally incoherent
 evade type checks, tests and SAST" came back from one preprint with no
@@ -301,3 +317,20 @@ a finding about one tool as evidence about that tool only.
 102. [Effective Test Generation Using Pre-trained Large Language Models and Mutation Testing](https://consensus.app/papers/details/1b503a28fcfc5f448ba8fe96e8543460/?utm_source=claude_desktop) (Arghavan Moradi Dakhel et al., 2023, 232 citations, ArXiv, DOI: 10.48550/arxiv.2308.16557)
 103. [Mutation-Guided LLM-based Test Generation at Meta](https://consensus.app/papers/details/56fb7d542b9c58cb83ba3a12c69261d0/?utm_source=claude_desktop) (Mark Harman et al., 2025, 81 citations, FSE 2025 Companion, DOI: 10.1145/3696630.3728544)
 104. [Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)](https://consensus.app/papers/details/18aedbf185445f629061444f2855c0d3/?utm_source=claude_desktop) (Jun-Da Zhao et al., 2026, 3 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3832093)
+105. [To Trust or to Think](https://consensus.app/papers/details/67a3fad12a305f21bfd17cbe33933b0a/?utm_source=claude_desktop) (Maja Malaya et al., 2021, 852 citations, Proceedings of the ACM on Human-Computer Interaction, DOI: 10.1145/3449287)
+106. [Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations](https://consensus.app/papers/details/57acb4f311c95d2f854e97eeb32bc5a0/?utm_source=claude_desktop) (S. de Jong et al., 2025, 48 citations, Proceedings of the ACM on Human-Computer Interaction, DOI: 10.1145/3710946)
+107. [Explanations Can Reduce Overreliance on AI Systems During Decision-Making](https://consensus.app/papers/details/5759c2c93f8e59a3a6f1313c1b768659/?utm_source=claude_desktop) (Helena Vasconcelos et al., 2022, 446 citations, Proceedings of the ACM on Human-Computer Interaction, DOI: 10.1145/3579605)
+108. [Do Comments and Expertise Still Matter? An Experiment on Programmers' Adoption of AI-Generated JavaScript Code](https://consensus.app/papers/details/6739648fd79a5907bfa6e860a19c1b99/?utm_source=claude_desktop) (Changwen Li et al., 2025, 6 citations, Journal of Systems and Software, DOI: 10.1016/j.jss.2025.112634)
+109. [Developer Interaction Patterns with Proactive AI: A Five-Day Field Study](https://consensus.app/papers/details/0daf70b227b5501fadd79da0ab13bd9d/?utm_source=claude_desktop) (Nadine Kuo et al., 2026, 10 citations, IUI 2026, DOI: 10.1145/3742413.3789148)
+110. [To Err Is AI! Debugging as an Intervention to Facilitate Appropriate Reliance on AI Systems](https://consensus.app/papers/details/de1bb8d91e5d527797ad2c3382d3f9f2/?utm_source=claude_desktop) (Gaole He et al., 2024, 18 citations, Hypertext 2024, DOI: 10.1145/3648188.3675130)
+111. [ClassEval-Pro: A Cross-Domain Benchmark for Class-Level Code Generation](https://consensus.app/papers/details/512c9ee7731e5c8189717fa3e21d427a/?utm_source=claude_desktop) (Ye-Heng Chen et al., 2026, 4 citations, AIware 2026, DOI: 10.1145/3805760.3814925)
+112. [EvoCodeBench: An Evolving Code Generation Benchmark Aligned with Real-World Code Repositories](https://consensus.app/papers/details/a264cb15d5385431b8676b51e6a84425/?utm_source=claude_desktop) (Jia Li et al., 2024, 102 citations, ArXiv, DOI: 10.48550/arxiv.2404.00599)
+113. [ReCUBE: Evaluating Repository-Level Context Utilization in Code Generation](https://consensus.app/papers/details/2b50d7dfeb7d5dd493e51b4f1a5617bc/?utm_source=claude_desktop) (Jiseung Hong et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2603.25770)
+114. [Teaching Code LLMs to Use Autocompletion Tools in Repository-Level Code Generation](https://consensus.app/papers/details/8423baea01f75fbc80ec340dacf4246b/?utm_source=claude_desktop) (Chong Wang et al., 2024, 85 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3714462)
+115. [EffiBench: Benchmarking the Efficiency of Automatically Generated Code](https://consensus.app/papers/details/57a583dd020850f0b9ff439822767012/?utm_source=claude_desktop) (Dong Huang et al., 2024, 146 citations, ArXiv, DOI: 10.48550/arxiv.2402.02037)
+116. [EffiBench-X: A Multi-Language Benchmark for Measuring Efficiency of LLM-Generated Code](https://consensus.app/papers/details/0bf8c3a151a05e07b1caf0c2179e2d84/?utm_source=claude_desktop) (Yuhao Qing et al., 2025, 37 citations, ArXiv, DOI: 10.48550/arxiv.2505.13004)
+117. [How Efficient is LLM-Generated Code? A Rigorous & High-Standard Benchmark](https://consensus.app/papers/details/787e2e61ae055c53a5152d8487d09bfb/?utm_source=claude_desktop) (Rui-Zhong Qiu et al., 2024, 89 citations, ArXiv, DOI: 10.48550/arxiv.2406.06647)
+118. [A Performance Study of LLM-Generated Code on Leetcode](https://consensus.app/papers/details/3d2ea3d930005267bdc2c5d52e1dd5e3/?utm_source=claude_desktop) (Tristan Coignion et al., 2024, 155 citations, EASE 2024, DOI: 10.1145/3661167.3661221)
+119. [Runtime and Memory Performance of Human-Written and LLM-Generated Code: An Empirical Study](https://consensus.app/papers/details/b41503bcdfc55c70947abffc9e8c67f2/?utm_source=claude_desktop) (M. Krishna et al., 2026, 0 citations, ICSCCC 2026, DOI: 10.1109/icsccc69031.2026.11600281)
+120. [Do AI Models Dream of Faster Code? An Empirical Study on LLM-Proposed Performance Improvements in Real-World Software](https://consensus.app/papers/details/8baab2fdc946599fbf14f86d9065559a/?utm_source=claude_desktop) (Lirong Yi et al., 2025, 2 citations, DOI: 10.48550/arxiv.2510.15494)
+121. [Correctness isn’t Efficiency: Runtime Memory Divergence in LLM-Generated Code](https://consensus.app/papers/details/377a1acb61735da98a122ee14253bb10/?utm_source=claude_desktop) (P. Rajput et al., 2026, 4 citations, ICSE-SEIP 2026, DOI: 10.1145/3786583.3786908)
