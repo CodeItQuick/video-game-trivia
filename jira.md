@@ -18025,19 +18025,139 @@ Measured on 2026-11-01, before any change:
 | Claims | **47**: 5 `strong`, 31 `moderate`, 9 `folklore` |
 | Keyable claims | **36** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E31 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 118 rows at L4 with
+98 keyable, 13 folklore and 7 contested, from 36 keyable and 9 folklore at the
+start, after six research passes and 20 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **4.08 questions a
+claim**, and 103 of the 360 new questions record a folklore or contested
+distractor. All three sharpening gates read 0 on all 400 questions, including
+the original forty, and every key was hand-read against its claim. Twenty-two
+claims sit at the ceiling of five. **Human Review and Trust & Acceptance are
+nearest their ceiling**, with nine free slots each once the three rows that
+duplicate `ai_workflow` are set aside, so they are where the next pass on
+this bank starts, and it needs research first. Four duplicate pairs with
+`ai_workflow` and `llm_fundamentals` are left to the coordinator.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AICodeReviewQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code, and security review | **security** | `security-40`, `-48`, `-68`, `-75` and `-135`, inside Secure Code Review. The outcome variable decides |
+| Defect density, complexity, smells and metrics of AI code | **code_quality** | `code_quality-29`, `-84` and `-104`, and `prompting-26` and `-27` for the repository costs of agents |
+| Code review of human code: its outcomes and coverage | **code_quality** | `code_quality-02` to `-05` and `-59`, in Working Practices & Their Effect. This bank keeps review of generated code only |
+| Productivity, time saved and skill atrophy | **ai_workflow** | that ledger's own header. `ai_workflow` keeps reliance while authoring, and this bank keeps how far trust and acceptance track the quality of the code |
+| The outcome of never reading the code | **vibe_coding** | that ledger's own header, which cedes review and pull request merges here |
+| Benchmark and verifier gaming by an agent | **agentic_coding** | that ledger's header, which cedes `-10`, `-31` to `-36`, `-39`, `-40` and `-47` here |
+| Benchmark validity and contamination, a model as a judge | **llm_evaluation** | that ledger's own header. `-08` stays here because its outcome is what a test suite misses in generated code |
+| Self-correction in general, and the invention rate of APIs | **llm_fundamentals** | `llm_fundamentals-31`, `-32`, `-16` and `-83`. This bank keeps a model reviewing its own code as a verification step, and invented APIs as a defect that review must catch |
+
+**Four seams are duplicates on the count, and are left to the coordinator.**
+`ai_workflow-08` grades the shift of time from writing to verifying, as
+`ai_code_review-24` does. `ai_workflow-31` grades the 52 percent of suggestions
+kept, as `-22` does. `ai_workflow-22` grades task type against agent pull
+request acceptance, as `-33` does. `llm_fundamentals-32` grades self-correction
+from outside feedback, as `-10` does. No other ledger is edited here, and no
+round adds a question that keys `-22`, `-24` or `-33`.
+
+### The vocabulary
+
+Six lines, cut by where a reviewer meets generated code: what is wrong in it,
+how it is checked, how a person reads it, how far trust and acceptance track
+its quality, what an AI reviewer adds, and what happens to the pull request.
+Each line passes the three tests in `CONTEXT.md`. The counts are a hand read of
+the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Generated Code Defects | which bug class hides behind one happy-path test? | the defect profile of generated code differs in kind from human code | **6**, -01 to -06 |
+| Verification & Tests | do tests the model wrote for its own code find its bug? | which gate the self-correction evidence supports in a pipeline | **6**, -08 to -12, -14 |
+| Human Review | how closely do developers read model-written code? | complexity, not provenance, moves the acceptance of wrong code | **7**, -07, -16 to -19, -24, -30 |
+| Trust & Acceptance | how many of the suggestions a developer looks at go unused? | acceptance used as a reward lowered suggestion quality | **6**, -20 to -23, -25, -38 |
+| AI Reviewers | an AI review comes first, so where does the human look? | agent-only review merges far less often than human review | **6**, -13, -15, -26, -27, -29, -31 |
+| Pull Request Outcomes | which kind of agent pull request merges best? | a merge rate describes the repository as much as the agent | **5**, -32 to -36 |
+
+**Security of Generated Code, Code Quality Metrics, Productivity & Time
+Saved, Unreviewed Generated Apps and Benchmark & Verifier Gaming were
+rejected** under ADR 0003, as the table above says.
+
+**Hallucinated APIs was rejected as a line.** It is one facet of Generated Code
+Defects, and the invention rate is `llm_fundamentals`'.
+
+**Self-Review was rejected as a line.** It is one facet of Verification &
+Tests.
+
+**Copilot & Review Bots was rejected.** It names products, the second test.
+
+**Automation Bias was rejected as a name.** It states a finding, the third
+test. The subject sits under Human Review.
+
+**Human Review Still Matters was rejected.** It states a finding, the third
+test.
+
+**Trust & Reliance and Agent Pull Requests were renamed.** They were free tags.
+`ai_workflow` keeps reliance while authoring, so the line is named for trust
+and acceptance. Pull Request Outcomes holds the ChatGPT-assisted pull requests
+of `-21` as well as agent ones.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20 (`--target 96`). The gate is
+**60 keyable claims away from 36**, and Pull Request Outcomes, at 5, is the
+line that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Human Review and
+Verification & Tests already hold eight questions each, so they take a little
+less of each round, and Pull Request Outcomes a little more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-397 · Group the Reviewing AI-Generated Code bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `ai-code-review-categories.ts` declares the six
+lines and the ten rejected ones, the questioner exposes them, and all forty
+questions carry the category first and their old second tag second. Four free
+first tags were already lines, so the retag renamed two: Trust & Reliance to
+Trust & Acceptance and Agent Pull Requests to Pull Request Outcomes.
+`'ai-code-review'` is in `UNDER_CONVERSION`. Domain 452 and server 319
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Generated Code Defects | 3 | 2 | 1 | **0** | 6 |
+| Verification & Tests | 3 | 1 | 2 | 2 | 8 |
+| Human Review | 3 | 2 | 2 | 1 | 8 |
+| Trust & Acceptance | 1 | 3 | **0** | 2 | 6 |
+| AI Reviewers | **0** | 2 | 4 | 1 | 7 |
+| Pull Request Outcomes | **0** | **0** | 1 | 4 | 5 |
+
+**Five empty cells of 24, a per-category floor of 5, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Generated Code Defects 6, Verification &
+Tests 6, Human Review 7, Trust & Acceptance 6, AI Reviewers 6, Pull Request
+Outcomes 5. Short of the gate by 60.
+
+**`answer-length-stats.mjs`:** junior 1 of 10 (`#1`), mid 2 (`#6`, `#10`),
+senior 1 (`#5`), staff 0. All four are three-word keys against two-word
+distractors, levelled in round 1.
+
 **Discovered by:** planning E31 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_code_review_questions/`, declare them, retag all forty
@@ -18063,8 +18183,15 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-398 · Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-397
+
+**Shipped:** 2026-11-01. `domain/tests/ai-code-review-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 5 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-404. Domain 458 passing. One run timed out
+`grade-the-claim-questioner.test.ts` at its 5-second limit under load, and it
+passed alone and on the next full run. It is not touched here.
 **Discovered by:** planning E31 on 2026-11-01.
 
 `domain/tests/ai-code-review-bank.test.ts`, modelled on
@@ -18080,7 +18207,21 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-399 · Take the Reviewing AI-Generated Code ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Three queries, 22 new sources, **14 new
+keyable rows** (`-48` to `-61`, all `moderate`). Maturity reads L3 and
+`validate-ledger.mjs` passes. Every keyable row already named its model
+generation, so the queries went at the open boundaries: `-15` gains a field
+study and still has no agent-era replication, `-17` has no experience
+moderator, and `-31` to `-36` gain the one enterprise study outside the
+AIDev dataset (`-60`) and a finding that mining trends flip under equally
+defensible analysis choices. `-28` stays `contested` with its reason
+logged: two new trials disagree, and who sees the AI output decides. `-37`
+stays `contested`. Keyable claims go from 36 to 50. Lines: Generated Code
+Defects 6, Verification & Tests 6, Human Review 10, Trust & Acceptance 6, AI
+Reviewers 10, Pull Request Outcomes 12. **Measured rate: 4.7 keyable claims a
+query.**
 **Discovered by:** planning E31 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -18098,7 +18239,25 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-400 · Harvest the folklore the Reviewing AI-Generated Code distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Five queries aimed at the disconnect,
+19 new sources, **five folklore rows** (`-68`, `-75`, `-78`, `-79`,
+`-80`), each beside the finding that corrects it, two `contested` rows and
+**12 keyable findings** banked on the way (`-62` to `-80`). Two beliefs
+came back mixed and are graded `contested` rather than `folklore`: that AI
+code carries fewer defects than human code (`-65`), and that a second model
+from another family catches what the first missed (`-77`), since a stronger
+reviewer does help. A belief that an LLM summary says what a function does was
+not graded `folklore` either, because GPT-5.2 got 85 percent right; the
+finding is keyed instead (`-76`). Folklore goes from 9 to 14. Keyable goes
+from 50 to 62. **Folklore per line:** Generated Code Defects 0, Verification &
+Tests 3, Human Review 4, Trust & Acceptance 3, AI Reviewers 2, Pull Request
+Outcomes 2. Generated Code Defects has no folklore row, and the shortfall is
+recorded in `## Open gaps` rather than filled. Lines: Generated Code Defects
+9, Verification & Tests 13, Human Review 10, Trust & Acceptance 8, AI
+Reviewers 10, Pull Request Outcomes 12. Measured rate: 2.4 keyable claims a
+query, 3.8 graded rows a query.
 **Discovered by:** planning E31 on 2026-11-01.
 
 9 folklore rows serve forty questions today, and 400 questions need
@@ -18114,8 +18273,24 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-401 · Evidence for the thinnest Reviewing AI-Generated Code categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-397, QUIZ-399
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 17 sources, **10 keyable
+claims and 1 contested row** (`-81` to `-91`). By the time it ran,
+QUIZ-400 had lifted Verification & Tests to 13, so the pass took the two lines
+then furthest from the gate: Trust & Acceptance went from 8 to 13 (cognitive
+forcing, verification cost, comments and timing) and Generated Code Defects
+from 9 to 14 (repository-level pass rates and runtime efficiency, both graded
+`strong`). Whether generated code is slower than human code is graded
+`contested` (`-89`), because the human baseline decides. Two trust
+findings on students were left out, because `ai_workflow-16` and `-29`
+already grade trust while authoring. No claim was sent to another ledger.
+Keyable claims 72, the gate is 24 away. Lines: Generated Code Defects 14,
+Verification & Tests 13, Human Review 10, Trust & Acceptance 13, AI Reviewers
+10, Pull Request Outcomes 12. **Rate 3.3 keyable claims a query.** At that
+rate QUIZ-402 needs about seven queries rather than three, and it is re-sliced
+to run them in one ticket.
 **Discovered by:** planning E31 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -18130,8 +18305,25 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-402 · Take the remaining Reviewing AI-Generated Code categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-401
+
+**Shipped:** 2026-11-01 as passes 6, 7 and 8, re-sliced by QUIZ-401 to nine
+queries. 35 sources, **27 keyable claims** (`-92` to `-118`). Human Review
+went from 10 to 16 (provenance labels, beginners, silent rejections), AI
+Reviewers from 10 to 18 (industrial precision, benchmark recall of 15 to 31
+percent, diff size), Pull Request Outcomes from 12 to 16 (reverts, follow-up
+fixes, merge conflicts), Verification & Tests from 13 to 16 (formal
+verification refuting a quarter of test-passing patches), Trust & Acceptance
+from 13 to 16 and Generated Code Defects from 14 to 16 (robustness, graded
+`strong`, and API misuse). Two rows were regraded to `contested` with the
+reason logged: `-42`, because a provenance label raised attention and search
+in two newer studies, and `-56`, because a survival study found agent code
+modified less often. A finding that agent adoption raises static-analysis
+warnings and complexity was left to `prompting-26`. **Keyable claims 98,
+every line at 16 or more by hand count**, so the gate holds. `claim-budget.mjs`
+still reports the referenced claims only, as QUIZ-288 recorded for E23.
+Folklore 13 after the regrade, contested 7. Rate 3 keyable a query.
 **Discovered by:** planning E31 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -18144,8 +18336,20 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-403 · Map the Reviewing AI-Generated Code ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-400, QUIZ-402
+
+**Shipped:** 2026-11-01 as pass 9. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **62 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+validator names each as a warning and passes. `validate-citation-wiring.mjs`
+passes and the dry run cites 40 of 40. The entry diff reads **0 added,
+10 changed, 0 removed**, and every change is the `grade`, `boundary` or
+`sources` field of a claim that the research passes extended (`-15`,
+`-17`, `-31`, `-32`, `-33`, `-36`) or regraded (`-42`, now
+`contested` and still only a distractor), with no stem and no claim id moved,
+as QUIZ-351 recorded for E27. Domain 458 and server 319 passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -18161,8 +18365,42 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-404 · Grow the Reviewing AI-Generated Code bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-398, QUIZ-403
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 40 to 112.** The no-empty-cell guard ships in this diff
+and the floor is ratcheted to 17. Domain 459 and server 319 passing, and the
+domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Generated Code Defects | 6 | 5 | 4 | 3 | 18 |
+| Verification & Tests | 6 | 4 | 5 | 5 | 20 |
+| Human Review | 6 | 5 | 5 | 4 | 20 |
+| Trust & Acceptance | 4 | 6 | 3 | 5 | 18 |
+| AI Reviewers | 3 | 5 | 7 | 4 | 19 |
+| Pull Request Outcomes | 3 | 3 | 4 | 7 | 17 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past ten,
+so QUIZ-405 can run. Every one of the 98 keyable claims now carries at least one
+question, `claim-usage.mjs` reports zero at the ceiling in every line, and 23
+new questions record a folklore or contested distractor. No new question keys
+`-22`, `-24` or `-33`, the rows that duplicate `ai_workflow`.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget, the length rule, the opening shape of `c`, the claim's line
+and the stem's uniqueness before the append, and caught 25 drafts, all fixed in
+the round file. The append refused nothing. QUIZ-296 fired as filed: each tier
+file's tenth question ended without a comma and was fixed after the append. The
+six answers that QUIZ-397 and the gates flagged on the original forty were
+levelled in place with no key and no stem touched: four length flags (junior
+`#1`, mid `#6` and `#10`, senior `#5`) and two negation openings (mid
+`#5`, now "About the same", and senior `#10`, now "Zero human reviews").
+Length, friction and parallelism read 0 on all 112 questions, and no file
+holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -18184,8 +18422,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-405 · Offer the Reviewing AI-Generated Code topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-404
+
+**Shipped:** 2026-11-01. `ai-code-review-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 17 or more and no empty cell.
+Server 319 and frontend 697 passing. No component work: the picker has been
+one component since QUIZ-162.
 **Discovered by:** planning E31 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -18200,8 +18444,20 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-406 · Grow the Reviewing AI-Generated Code bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-404
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 32. Aimed at claims
+still carrying one question. The scratch builder caught 27 drafts before the
+append: three stems already in the bank, and 24 option-shape or length flags,
+all fixed in the round file. The append refused nothing, and QUIZ-296 did not
+fire this round, because each tier file's last question already ended with a
+comma after round 1. Every key was hand-read against its stem and its claim,
+and all were right. Length, friction and parallelism 0 on all 184 questions.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. 17
+questions record a folklore or contested distractor. Domain 459 and server 319
+passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-404 apply, less the
@@ -18210,8 +18466,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-407 · Grow the Reviewing AI-Generated Code bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-406
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines hold 41 to 44. Aimed at the
+claims still carrying one or two questions. The scratch builder caught 16
+drafts before the append: one stem already in the bank, and length or opening
+flags on the rest, fixed in the round file. The hand read rewrote two option
+sets whose wording did not fit the stem after a stem change. The append refused
+nothing. Length, friction and parallelism 0 on all 256 questions. Entry diff
+**72 added, 0 changed, 0 removed**. None at the ceiling. 22 questions record a
+folklore or contested distractor. Domain 459 and server 319 passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-404 apply, less the
@@ -18220,8 +18486,22 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-408 · Grow the Reviewing AI-Generated Code bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-407
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 53, zero empty cells, tier spread 1.00x. Lines hold 53 to 56. Round 5 then
+varies the cell counts so that every line ends at 66 or 67. The scratch builder
+caught 12 drafts, all length or opening flags and one stem over ten words, fixed
+in the round file. The append refused nothing. Every key was hand-read against
+its stem and its claim, and all were right. Length, friction and parallelism 0
+on all 328 questions. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. 24 questions record a folklore or contested distractor. Server 319
+passing. The domain run failed one test, `game.test.ts` "carries citations
+for a researched bank", and it passed on four reruns: four `senior_tester`
+stems are shared with other banks and resolve to another area's claims, so
+the test fails when its random draw lands on one. It is not this bank's
+defect and is not touched here.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-404 apply, less the
@@ -18230,8 +18510,34 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-409 · Grow the Reviewing AI-Generated Code bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-408
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The cell counts varied from one to five this round so that each
+line landed on its target. The scratch builder caught 16 drafts, all fixed in
+the round file, and the append refused nothing.
+
+**The hand read covered all 400 questions**, each stem, the four options and
+the explanation against the keyed claim. It found no key in the wrong slot.
+It fixed five questions in place, with no index moved: senior `#20`, whose
+key "Verdict first" could be read as the AI's verdict first, now "Own verdict
+first"; senior `#41` and `#42`, which repeated the stems of senior `#7`
+and `#9` in other words, now ask why unadopted AI suggestions were dropped
+and what happened more often to agent-only reviewed pull requests; senior
+`#99`, whose distractor "A bot" could also describe the agent; and staff
+`#90`, whose key relied on a claim it did not key and now asks which factor
+had no effect. Two near-repeats across tiers stay, because a player sees one
+tier at a time: mid `#3` and senior `#97` on `-13`.
+
+Length, friction and parallelism read 0 on all 400 questions, and no file holds
+an em or en dash. Entry diff against round 4 reads **74 added, 0 changed,
+2 removed**, and the two removals are the reworded senior stems. 22 claims sit
+at the ceiling of five, none past it. 17 new questions record a folklore or
+contested distractor. Domain 459, server 319 and frontend 697 passing, and the
+domain linter reports 0 errors. `NOW.md` and the E31 rows in the epics and
+summary tables are left to the coordinator.
 **Discovered by:** planning E31 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E31 row

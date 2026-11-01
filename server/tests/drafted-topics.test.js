@@ -219,7 +219,8 @@ describe('the banks that offer a topic picker', () => {
      * their epic made the picker honest, and `agile` between QUIZ-249 and
      * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291,
      * `llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
-     * between QUIZ-358 and QUIZ-366.
+     * between QUIZ-358 and QUIZ-366, and `ai-code-review` between QUIZ-397 and
+     * QUIZ-405.
      */
     const UNDER_CONVERSION = [];
 

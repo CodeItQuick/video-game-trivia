@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../ai_code_review_questions/junior.
 const mid_js_1 = __importDefault(require("../ai_code_review_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../ai_code_review_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../ai_code_review_questions/staff.js"));
+const ai_code_review_categories_js_1 = require("../ai_code_review_questions/ai-code-review-categories.js");
 class AICodeReviewQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = ai_code_review_categories_js_1.AI_CODE_REVIEW_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Reviewing AI-Generated Code (Junior AI Code Reviewer)',
