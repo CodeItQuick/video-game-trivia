@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** E13 Role Tracks closed on 2026-10-03, QUIZ-157 last. QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110. QUIZ-301 is small and removes a flake that reads as a product bug.
+**Next:** E25 widens the AI-Assisted Developer track with Vibe Coding and Agent Specs & Planning. QUIZ-327, QUIZ-329 and QUIZ-331 are ledgers with no dependencies, so they can run in parallel. Each branch ticket waits for its ledger. E13 Role Tracks closed on 2026-10-03, QUIZ-157 last. After E25, QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110. QUIZ-301 is small and removes a flake that reads as a product bug.
 
 **Then:** the next bank. E23 finished on 2026-09-15: security went from 40 questions to 400 across six categories, its ledger from L2 with 47 keyable claims to L4 with 109 keyable and 28 folklore rows, at 3.67 questions a claim and zero uncited by design. Eight banks now hold 400 and three hold 40, after QUIZ-302 and QUIZ-303 deleted Clean Code and DSA on 2026-10-17. Passwords & Authentication and Secure Code Review each hold claims at the ceiling, so a further pass there needs research first. QUIZ-247, QUIZ-248 and QUIZ-296 are still open.
 
