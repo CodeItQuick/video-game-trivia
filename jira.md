@@ -17566,12 +17566,121 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. All `*-categories.ts` files were read, and
+the eleven other AI ledgers were grepped for judge, benchmark, evaluation,
+contamination, temperature and repeated-run subjects, before the lines below
+were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Temperature and sampling as a model property, and why greedy output still varies | **llm_fundamentals** | `llm_fundamentals-08` to `-10`, `-57`, `-61`, `-62`. Here `-20`, `-22` and `-42` duplicate `-08`, `-57` and `-09`, keep their three questions and key no new one |
+| What output variation does to a measurement: a pass rate, a ranking, a judge verdict | **llm_evaluation**, by a hand-drawn seam | `-21`, `-23` to `-25` |
+| A single-prompt benchmark score as a prompting effect | **prompting** | `prompting-71` and `-72`, which the Prompting epic settles. None is duplicated here |
+| Agent benchmark validity, such as SWE-bench | **agentic_coding** | `agentic_coding-01` to `-04` |
+| The adequacy of the tests inside a code benchmark | **ai_code_review** | `ai_code_review-08` and `-39` |
+| Faithfulness metrics for retrieval citations | **context_retrieval** | `context_retrieval-41` and `-69` |
+| Calibration and hallucination | **llm_fundamentals** | `llm_fundamentals-23`, `-51`, `-54`, `-55` |
+| What a benchmark says about an attack or a defense | **ai_security** | `ai_security-34` and `-40` |
+| Eval sets, judges, repeatability, contamination and general benchmark validity | **llm_evaluation** | `-02` to `-41`. `llm_fundamentals` names this ledger as the owner of contamination and benchmark validity |
+
+**One overlap is found and left to the coordinator.** `llm_evaluation-20`,
+`-22` and `-42` grade the same findings as `llm_fundamentals-08`, `-57` and
+`-09`. Neither ledger is edited here. The seam above stops either bank from
+growing on them.
+
+### The vocabulary
+
+Six lines, cut by the question a developer asks before trusting a measurement of
+model output: what skews a model grader and how to correct it, how far a model
+grader agrees with people, whether a result repeats, whether the model saw the
+test, what a benchmark score says about real work, and how to build and read an
+eval set of your own. Each line passes all three tests in `CONTEXT.md`. The
+counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Judge Bias & Mitigation | which of two answers does a judge favor? | a debiased mid-tier judge matches a frontier judge, and an ensemble keeps shared bias | **8**, `-04` to `-08`, `-13`, `-14`, `-19` |
+| Judge Validation | does a judge grade correctly without a reference answer? | raw judge scores inflate false positives, and a small human calibration set corrects them | **9**, `-02`, `-03`, `-09` to `-12`, `-15` to `-17` |
+| Repeatability | does one passing run show that the model handles the task? | accuracy and run-to-run agreement come apart | **4**, `-21`, `-23` to `-25`, plus `-20` and `-22` on the seam |
+| Benchmark Contamination | how common is contamination in popular models? | larger models gain more from contamination | **6**, `-26` to `-31` |
+| Benchmark Validity | does a general benchmark score predict your task? | benchmark items are not a random sample, and item correlations change rankings | **4**, `-34` to `-37` |
+| Building Eval Sets | how do product teams evaluate in practice? | CLT error bars on a small eval are too narrow, and subset prediction fails on a stronger new model | **5**, `-33`, `-38` to `-41` |
+
+No line is at zero, so the "probe first" row of the skill does not fire. The
+order is retag first, then research.
+
+**LLM Judges was rejected as one line.** It held 18 of 40 questions against 4,
+more than three times its thinnest neighbour, and it held two subjects.
+
+**Statistics was rejected as its own line.** Two claims sat under it, and a
+seventh line cannot be filled. It sits inside Building Eval Sets.
+
+**Temperature was rejected.** It names a setting, the second test, and
+`llm_fundamentals` grades it.
+
+**Leaderboards was rejected.** It names a product class, the second test.
+
+**Prompt Sensitivity was rejected.** `prompting` grades it.
+
+**Agent Benchmarks was rejected.** `agentic_coding-01` to `-04` grade it.
+
+**Retrieval Faithfulness Metrics was rejected.** `context_retrieval-41` and
+`-69` grade it.
+
+**Calibration & Hallucination was rejected.** `llm_fundamentals` grades both.
+
+**Safety Evaluation was rejected.** `ai_security-34` and `-40` grade it, and no
+claim here does.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16 keyable claims a line**,
+`claim-budget.mjs --target 80`, and the aim is 20. The ledger holds 36 keyable
+claims inside the lines that may key a new question, so the gate is **60 claims
+away**. Repeatability and Benchmark Validity, at 4, are furthest from it.
+
+### The rounds
+
+Five rounds of 72 over 24 cells, at three a cell. Round 1 fills the two empty
+cells and takes every line past ten.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-371 · Group the Evaluating LLM Output bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `llm-evaluation-categories.ts` declares the six lines,
+the two seams and nine rejected lines, the questioner exposes them, and all
+forty questions carry the category first and a descriptive second tag.
+`'llm-evaluation'` is in `UNDER_CONVERSION`. Domain 452 and server 319 passing.
+The citation dry run reports 40 questions cited before and after the retag, and
+the entry diff reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 3 | 3 | 1 | 2 | 9 |
+| Judge Validation | 2 | 1 | 5 | 1 | 9 |
+| Repeatability | 3 | 2 | 1 | 1 | 7 |
+| Benchmark Contamination | 1 | 2 | 2 | 1 | 6 |
+| Benchmark Validity | 1 | 1 | **0** | 2 | 4 |
+| Building Eval Sets | **0** | 1 | 1 | 3 | 5 |
+
+**Two empty cells of 24, a per-category floor of 4, tier spread 1.00x.**
+
+**Claim budget per line**, keyable by hand count against a gate of 16: Judge
+Bias 8, Judge Validation 9, Repeatability 4, Contamination 6, Benchmark Validity
+4, Eval Sets 5. `answer-length-stats.mjs` flags junior 0, mid 2, senior 2 and
+staff 1 of 10, each a three-word key against two-word distractors.
+`option-parallelism.mjs` flags 2 of 40 and `question-friction.mjs` 0 of 40. The
+epic's quality bar asks for all three gates at 0 on all 400, so round 1 levels
+these five keys and the two shapes in place.
 **Discovered by:** planning E29 on 2026-11-01.
 
 Draw the category lines for `domain/src/llm_evaluation_questions/`, declare them, retag all forty

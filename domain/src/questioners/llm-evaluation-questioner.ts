@@ -3,8 +3,11 @@ import juniorQuestions from '../llm_evaluation_questions/junior.js';
 import midQuestions from '../llm_evaluation_questions/mid.js';
 import seniorQuestions from '../llm_evaluation_questions/senior.js';
 import staffQuestions from '../llm_evaluation_questions/staff.js';
+import { LLM_EVALUATION_CATEGORIES } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 
 export class LLMEvaluationQuestioner extends TieredQuestioner {
+    readonly categories: readonly string[] = LLM_EVALUATION_CATEGORIES;
+
     constructor() {
         super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
             easy:    'The category is Evaluating LLM Output (Junior Eval Engineer)',

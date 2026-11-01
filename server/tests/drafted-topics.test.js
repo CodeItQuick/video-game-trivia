@@ -221,7 +221,7 @@ describe('the banks that offer a topic picker', () => {
      * `llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
      * between QUIZ-358 and QUIZ-366.
      */
-    const UNDER_CONVERSION = [];
+    const UNDER_CONVERSION = ['llm-evaluation'];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

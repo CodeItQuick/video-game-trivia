@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'Outputs still vary',
         e: 'Identical within sessions',
         mmr: 100,
-        tags: ['Nondeterminism', 'Temperature'],
+        tags: ['Repeatability', 'Temperature'],
         explanation: 'Temperature 0 removes deliberate sampling and nothing else. ChatGPT, given the same code problem ' +
             'repeatedly, often returned programs that behaved differently, and later studies found the same on several ' +
             'models and on code review. The serving hardware batches requests together, and that changes the arithmetic ' +
@@ -23,7 +23,7 @@ const juniorQuestions = [
         c: 'Nearly 18 points',
         e: 'Over 60 points',
         mmr: 100,
-        tags: ['Nondeterminism', 'Repeated Runs'],
+        tags: ['Repeatability', 'Repeated Runs'],
         explanation: 'Across 16 models run five times on each of 100 programming problems, the usual pass rate exceeded the ' +
             'share of problems solved on every run by up to 17.8 percentage points. The gap was large enough to reverse ' +
             'the ranking of two closely matched models. One pass shows that the model can solve the task, not that it ' +
@@ -37,7 +37,7 @@ const juniorQuestions = [
         c: 'The longer answer',
         e: 'The plainer answer',
         mmr: 100,
-        tags: ['LLM Judges', 'Verbosity'],
+        tags: ['Judge Bias & Mitigation', 'Verbosity'],
         explanation: 'GPT-4-era judges preferred the longer of two answers more often than human raters did. When one ' +
             'judge-scored benchmark corrected its scores for answer length, its agreement with human arena rankings rose ' +
             'from 0.94 to 0.98. Recent judges vary on this, but the bias was real for the judges that most early ' +
@@ -51,7 +51,7 @@ const juniorQuestions = [
         c: 'Higher than deserved',
         e: 'Randomly against others',
         mmr: 100,
-        tags: ['LLM Judges', 'Self-Preference'],
+        tags: ['Judge Bias & Mitigation', 'Self-Preference'],
         explanation: 'Against an independent reference judge, GPT-4o and Claude 3.5 Sonnet gave their own outputs higher ' +
             'scores than the quality of those outputs supported. They also favored outputs from other models of the same ' +
             'family. An earlier study of 15 models found the same egocentric pattern. Do not let a model grade a ' +
@@ -65,7 +65,7 @@ const juniorQuestions = [
         c: 'Shift by position',
         e: 'Reverse completely',
         mmr: 100,
-        tags: ['LLM Judges', 'Position Bias'],
+        tags: ['Judge Bias & Mitigation', 'Position Bias'],
         explanation: 'Over 150,000 comparisons by 15 judges showed that position bias is a systematic preference for one ' +
             'slot, not random noise. It was strongest when the two answers were close in quality, which is exactly where ' +
             'the verdict matters. Run each comparison in both orders and count a win only when it survives the swap.'
@@ -78,7 +78,7 @@ const juniorQuestions = [
         c: 'Accepting wrong feedback',
         e: 'Formatting its verdicts',
         mmr: 100,
-        tags: ['LLM Judges', 'Leniency'],
+        tags: ['Judge Validation', 'Leniency'],
         explanation: 'On feedback for 366 Python programs, judges accepted valid feedback 96 percent of the time and ' +
             'rejected invalid feedback less than 25 percent of the time. Other studies found the same leniency, ' +
             'especially when no reference answer was given. When most items are valid, this bias hides behind a high ' +
@@ -92,7 +92,7 @@ const juniorQuestions = [
         c: 'Widespread and rising',
         e: 'Fully solved now',
         mmr: 100,
-        tags: ['Contamination', 'Prevalence'],
+        tags: ['Benchmark Contamination', 'Prevalence'],
         explanation: 'An audit of over 15 models found 1 to 45 percent contamination across six question-answering ' +
             'benchmarks, rising over time. Another study found high contamination in several popular open model ' +
             'families, and 8 to 18 percent of HumanEval turned up in public pre-training sets. A public benchmark score ' +
@@ -106,7 +106,7 @@ const juniorQuestions = [
         c: 'Questions it solves',
         e: 'Unfamiliar questions',
         mmr: 100,
-        tags: ['LLM Judges', 'Reference Answers'],
+        tags: ['Judge Validation', 'Reference Answers'],
         explanation: 'Compared with financial experts on 1,200 responses, judges agreed with the experts mainly on the ' +
             'questions that the judge could answer correctly itself. Giving the judge an expert-written reference largely ' +
             'closed that gap, and a second study found that adding a reference flipped many verdicts. A judge with no ' +
@@ -120,7 +120,7 @@ const juniorQuestions = [
         c: 'It can collapse',
         e: 'It is identical',
         mmr: 100,
-        tags: ['Nondeterminism', 'Consistency'],
+        tags: ['Repeatability', 'Consistency'],
         explanation: 'Over 18,000 runs of GPT-4.1-mini, accuracy stayed flat across nine temperatures while agreement ' +
             'between runs fell sharply at high temperature, and many outputs stopped parsing. A medical study found that ' +
             'repeatability did not track accuracy either. Measure consistency directly, because accuracy does not ' +
@@ -134,7 +134,7 @@ const juniorQuestions = [
         c: 'For few tasks',
         e: 'Never at all',
         mmr: 100,
-        tags: ['Eval Sets', 'Benchmark Validity'],
+        tags: ['Benchmark Validity', 'Downstream Prediction'],
         explanation: 'Across 23 models from six families, commonsense benchmark scores predicted performance on downstream ' +
             'tasks for only a narrow subset of those tasks, and reworked benchmarks did not improve on that. A general ' +
             'rank is weak evidence about your own task. A small evaluation on your own inputs is stronger evidence.'
