@@ -13,6 +13,7 @@ export const lLMEvaluationQuizDefinition: QuizDefinition = {
   questionerType: 'llm-evaluation',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: lLMEvaluationGameOver,
   statisticsComponent: lLMEvaluationStatistics,
 };
