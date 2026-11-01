@@ -63,8 +63,8 @@ describe('the floor under each Prompting category', () => {
     // Ratcheted by each step of E26 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-333 filed it at 3, which was
     // the whole of Personas & Tone after the retag, and QUIZ-339 raised it to
-    // 16 with round 1.
-    const QUESTIONS_PER_CATEGORY = 16;
+    // 16 with round 1. Each later round raises it to the new minimum.
+    const QUESTIONS_PER_CATEGORY = 29;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

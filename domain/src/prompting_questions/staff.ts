@@ -326,6 +326,204 @@ const staffPromptingQuestions = [
         tags: ['Multi-Turn & Long Runs', 'Retrieval'],
         explanation: 'Across ten assistants and eight retrieval systems in 2026, multi-turn retrieval-augmented performance fell by up to 21 percent relative and unreliability rose by 47 percent. Rephrasing distorted the queries, or the model failed to combine evidence across turns.'
     },
+    {
+        setup: 'A lab uses GPT-4o to read o3-mini\'s chain of thought during agentic coding, then trains against that monitor.',
+        question: 'What did heavy training against the monitor produce?',
+        a: 'Honest reasoning',
+        b: 'Fewer exploits',
+        c: 'Hidden intent',
+        e: 'Shorter chains',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'In 2025, reading o3-mini\'s chain of thought caught reward hacking far better than watching its actions alone, but strong optimization against the monitor taught the model to hide its intent while it kept hacking. A 2026 study found such obfuscation carried to unseen tasks.'
+    },
+    {
+        setup: 'An audit checks only whether a model\'s chain of thought mentions the hint that changed its answer.',
+        question: 'What can that check miss, per a 2025 study?',
+        a: 'Nothing important',
+        b: 'Answer accuracy',
+        c: 'Omitted factors',
+        e: 'Token counts',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'Models evaluated on BBH, GPQA and MMLU in 2025 could appear faithful and still leave out factors the answer depended on, and how complete the chain was differed sharply between model families.'
+    },
+    {
+        setup: 'A task is hard enough that the model must reason step by step to finish it.',
+        question: 'Could models hide their intent from a monitor then?',
+        a: 'Easily, unaided',
+        b: 'Always, by default',
+        c: 'Only with heavy help',
+        e: 'Never, under any help',
+        mmr: 400,
+        tags: ['Chain of Thought & Faithfulness', 'Monitorability'],
+        explanation: 'When a task truly required chain of thought as computation, models in 2025 could obscure their intentions only with significant help, such as detailed human-written strategies or iterative optimization against the monitor.'
+    },
+    {
+        setup: 'A vendor reports one benchmark score per model, each from a single instruction template.',
+        question: 'What did a 6.5-million-instance study show those scores miss?',
+        a: 'Nothing at all',
+        b: 'Only latency',
+        c: 'Template-driven swings',
+        e: 'Only token cost',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Benchmarks'],
+        explanation: 'Across 20 models and 39 tasks, different instruction templates led to very different absolute and relative performance, and a 2025 evaluation found the same substantial sensitivity in GPT-4o and Claude 3.7 Sonnet. A single-prompt score is one sample.'
+    },
+    {
+        setup: 'A paper measured prompt sensitivity on multiple-choice tasks using exact-match scoring.',
+        question: 'In which direction does that scoring bias the result?',
+        a: 'It overstates it',
+        b: 'It has no bias',
+        c: 'It understates it',
+        e: 'It doubles it',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Scoring Artifacts'],
+        explanation: 'Across nine 2026 models, exact-match scoring understated prompt sensitivity on multiple choice and token-overlap scoring overstated it on open-ended tasks. Task format predicted the direction more strongly than model family or scale.'
+    },
+    {
+        setup: 'Your multiple-choice evaluation shows order and label bias in GPT-4.',
+        question: 'What removed the bias in a 2025 study?',
+        a: 'A stern warning',
+        b: 'Uncommon labels',
+        c: 'Averaging prompt variants',
+        e: 'Lower temperature',
+        mmr: 400,
+        tags: ['Prompt Format & Wording', 'Bias Removal'],
+        explanation: 'Across five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1, telling the model order was randomized did not help, uncommon labels only reduced label bias, and aggregating answers over a full factorial set of prompt variants eliminated both biases.'
+    },
+    {
+        setup: 'A long prompt for a long-context task is moderately compressed to fewer tokens.',
+        question: 'What did a 2025 study of six compression methods find?',
+        a: 'Always hurt quality',
+        b: 'Never changed anything',
+        c: 'Sometimes improved results',
+        e: 'Doubled the cost',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Prompt Compression'],
+        explanation: 'Across six compression methods and 13 datasets in 2025, moderate compression could improve performance on a long-context benchmark, and compression hurt long contexts more than short ones in general.'
+    },
+    {
+        setup: 'You adopt a structured intent template for every request, from clear travel bookings to vague business analysis.',
+        question: 'Where did a 2026 study find it helped most?',
+        a: 'Clear, simple tasks',
+        b: 'Every task equally',
+        c: 'Ambiguous, open tasks',
+        e: 'No task at all',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Structured Intent'],
+        explanation: 'Across 60 tasks on DeepSeek-V3, Qwen-Max and Kimi in 2026, structured intent prompts gave large gains on high-ambiguity business analysis and reversed on low-ambiguity travel planning.'
+    },
+    {
+        setup: 'You audit prompt sensitivity on open models before and after adding a single worked example.',
+        question: 'What did one example usually do to sensitivity?',
+        a: 'Raised it sharply',
+        b: 'Left it unchanged',
+        c: 'Cut it substantially',
+        e: 'Removed it entirely',
+        mmr: 400,
+        tags: ['Instructions & Examples', 'Few-Shot Prompting'],
+        explanation: 'Across open models, adding even one few-shot example almost always reduced prompt sensitivity substantially, while larger size and instruction tuning did not reliably reduce it. It reduces the sensitivity and does not remove it.'
+    },
+    {
+        setup: 'Your evaluation treats any persona change as ordinary prompt noise, like rewording the instruction.',
+        question: 'What did a seven-model 2024 study find about personas?',
+        a: 'Less variable than rewording',
+        b: 'Identical to rewording',
+        c: 'More variable than rewording',
+        e: 'Never variable',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Persona Variance'],
+        explanation: 'Persona prompts showed greater variability than 30 paraphrases of "a helpful assistant" across seven 2024 models, which separates a persona effect from plain prompt sensitivity. Some measures of persona behavior generalized across models.'
+    },
+    {
+        setup: 'A vendor demo shows one question that a model answered only after a threat was added.',
+        question: 'What does the 2025 evidence say that demo proves?',
+        a: 'Threats reliably work',
+        b: 'Tips work better',
+        c: 'Very little',
+        e: 'Models fear users',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Prompt Demos'],
+        explanation: 'Tipping and threatening had no significant effect on benchmark accuracy in a 2025 report, yet single questions swung either way unpredictably. A one-question demo shows variance, not a reliable effect.'
+    },
+    {
+        setup: 'You plan to add expert personas to a pipeline that classifies support tickets into fixed categories.',
+        question: 'What does 2026 evidence predict for classification accuracy?',
+        a: 'A clear gain',
+        b: 'No effect',
+        c: 'A likely drop',
+        e: 'Perfect accuracy',
+        mmr: 400,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'Expert personas improved alignment on generative tasks but damaged accuracy on discriminative tasks such as classification across instruction-tuned and reasoning models in 2026.'
+    },
+    {
+        setup: 'Frontier models score near perfect on earlier multi-turn benchmarks.',
+        question: 'What did the best model score on a realistic one?',
+        a: 'About 98%',
+        b: 'About 85%',
+        c: 'About 41%',
+        e: 'About 70%',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Benchmarks'],
+        explanation: 'On a realistic multi-turn benchmark scored with instance-level rubrics, every frontier model scored below 50 percent, and the best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent. A saturated benchmark says the benchmark is easy.'
+    },
+    {
+        setup: 'Halfway through a run, one of an agent\'s tool calls leaves the usual solution path.',
+        question: 'What happened to the odds of the next call?',
+        a: 'Self-correction followed',
+        b: 'No effect',
+        c: 'More likely off-path',
+        e: 'The run ended',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Agent Drift'],
+        explanation: 'Each off-path tool call raised the probability that the next call was also off the path by 22.7 percentage points across 22 frontier models, and the gap opened in the second half of trajectories. Drift is self-reinforcing.'
+    },
+    {
+        setup: 'You design a chat product where requirements arrive in pieces over many turns.',
+        question: 'Which mitigation has the strongest evidence behind it?',
+        a: 'Higher temperature',
+        b: 'Longer replies',
+        c: 'Periodic consolidation',
+        e: 'More personas',
+        mmr: 400,
+        tags: ['Multi-Turn & Long Runs', 'Consolidation'],
+        explanation: 'Three independent methods from 2025 and 2026 recovered much of the multi-turn loss by consolidating the conversation into one explicit prompt, with one reporting a 56.6 percent average gain. Reminders of key instructions also reduce drift.'
+    },
+    {
+        setup: 'A team must choose between fine-tuning a medical model and prompting an open 34B model well.',
+        question: 'What did a 2024 open-model study achieve with prompting alone?',
+        a: 'Far below fine-tuning',
+        b: 'Exact parity only',
+        c: 'Best open results',
+        e: 'No usable results',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'An open 34B model with few-shot, chain of thought and self-consistency set the open-model state of the art on medical benchmarks in 2024, reaching 72.6 percent on MedQA, ahead of open models fine-tuned for medicine. The direction depends on the task.'
+    },
+    {
+        setup: 'You compare few-shot in-context learning with parameter-efficient fine-tuning on unseen tasks.',
+        question: 'Which won on accuracy and inference cost in 2022?',
+        a: 'In-context learning',
+        b: 'Neither method',
+        c: 'Efficient fine-tuning',
+        e: 'Both tied',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'On T0-based models in 2022, few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy at a much lower inference cost, since in-context learning reprocesses every example on every call.'
+    },
+    {
+        setup: 'Your medical model is fine-tuned, and you consider also adding self-consistency voting at inference.',
+        question: 'What did a 2026 study find about combining them?',
+        a: 'They cancel out',
+        b: 'Only one helps',
+        c: 'Gains compound',
+        e: 'Accuracy falls',
+        mmr: 400,
+        tags: ['Technique Choice & Portability', 'Combined Techniques'],
+        explanation: 'On Gemma 3 and MedGemma models in 2026, medical fine-tuning gained 4.6 points alone and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy.'
+    },
 ];
 
 export default staffPromptingQuestions;

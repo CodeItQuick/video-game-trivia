@@ -329,5 +329,203 @@ const juniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Model Generations'],
         explanation: 'Prompting techniques aged in a model-family-specific way: newer GPT models showed diminishing or even negative gains from structured prompting, while Qwen models kept benefiting from few-shot examples. Adapt prompts per model family and generation.'
     },
+    {
+        setup: 'You add "think step by step" to a chat model that does not reason by default, and rerun a test set.',
+        question: 'Besides a small average gain, what else changed?',
+        a: 'Answers got shorter',
+        b: 'Costs went down',
+        c: 'Answers varied more',
+        e: 'Nothing at all',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Answer Variability'],
+        explanation: 'For non-reasoning models in a 2025 report, a chain-of-thought request raised the average a little but added variability, so it sometimes broke questions the model would otherwise get right. It also cost far more tokens.'
+    },
+    {
+        setup: 'Your team asks a model for step-by-step reasoning on both multi-step math and quick trivia questions.',
+        question: 'Where did a pre-registered 2026 study find the large gain?',
+        a: 'On quick trivia',
+        b: 'On both equally',
+        c: 'On multi-step math',
+        e: 'On neither task',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Task Type'],
+        explanation: 'On Qwen-2.5 and Llama-3.1 models, chain of thought gave +54 to +68 points on multi-step math such as GSM8K and only 0 to 4.6 points on shallow knowledge questions such as MMLU. The gain tracks how many serial steps a task needs.'
+    },
+    {
+        setup: 'In 2023 you ask ChatGPT to "think step by step" on arithmetic problems it already solves in steps.',
+        question: 'What did a 2023 study find the request added?',
+        a: 'A large accuracy jump',
+        b: 'A drop to chance',
+        c: 'Little or nothing',
+        e: 'Perfect accuracy',
+        mmr: 100,
+        tags: ['Chain of Thought & Faithfulness', 'Instruction Tuning'],
+        explanation: 'On ChatGPT, zero-shot chain of thought stopped helping on arithmetic, where the model already wrote steps unprompted, while it still helped some other reasoning tasks. A 2025 report found the same on recent non-reasoning models.'
+    },
+    {
+        setup: 'Your prompt keeps its meaning, but you swap some words for more precise vocabulary.',
+        question: 'Can a vocabulary change alone raise task performance?',
+        a: 'Never, meaning is all',
+        b: 'Only for tiny models',
+        c: 'Yes, by several percent',
+        e: 'Only in translation',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Word Choice'],
+        explanation: 'Across 120 tasks in 2024, adapting the vocabulary of a prompt gave a 6.7 percent median gain on Mixtral 8x7B and 5.5 percent on LLaMA 3 8B, with prompt length and similarity to training data controlled. Wording is part of the input.'
+    },
+    {
+        setup: 'You restate each coding task in JSON instead of plain prose before sending it to GPT-4o.',
+        question: 'What did a 2026 study of 8,200 runs find?',
+        a: 'Code quality collapsed',
+        b: 'Big accuracy jump',
+        c: 'Small stability gains',
+        e: 'No code produced',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Input Format'],
+        explanation: 'On HumanEval variants, JSON formatting made GPT-4o\'s code a little more efficient and stable, with minor gains in task performance, while prompts rewritten by a model did worse. No single format is best for every model.'
+    },
+    {
+        setup: 'You compare two models on a benchmark, then rephrase the prompts without changing their meaning.',
+        question: 'How often did that kind of change reorder model rankings?',
+        a: 'Almost never',
+        b: 'About 10%',
+        c: 'About 63%',
+        e: 'Every time',
+        mmr: 100,
+        tags: ['Prompt Format & Wording', 'Model Comparison'],
+        explanation: 'In a 2026 evaluation of frontier open-weight and commercial models, a single semantics-preserving perturbation changed the relative ranking of models in 63 percent of cases. One prompt wording does not settle which model is better.'
+    },
+    {
+        setup: 'Developers write ad hoc prompts in an IDE chat to generate code documentation.',
+        question: 'How often did they apply prompt-engineering techniques?',
+        a: 'Almost every time',
+        b: 'About half the time',
+        c: 'Hardly ever, unaided',
+        e: 'Only for tests',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Prompting Skill'],
+        explanation: 'In a 2024 experiment with 20 professionals and 30 students, participants rarely applied prompt-engineering techniques unaided, and for students a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.'
+    },
+    {
+        setup: 'A long, complex instruction confuses the model, so you split it into simpler numbered steps.',
+        question: 'What did a 2021 study of reframed instructions find?',
+        a: 'Accuracy fell',
+        b: 'No difference',
+        c: 'Accuracy rose',
+        e: 'Outputs got longer',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Task Decomposition'],
+        explanation: 'Reframing instructions by decomposing a complex task into simpler ones, or itemizing its steps, raised few-shot performance of GPT-3-series models by 12.5 percent across 12 tasks, and also cut the number of examples needed.'
+    },
+    {
+        setup: 'You paste the expected test cases into a Python code-generation prompt.',
+        question: 'How often did that help across 16 combinations?',
+        a: 'In about half',
+        b: 'In none of them',
+        c: 'In all of them',
+        e: 'In one of them',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'Test Cases'],
+        explanation: 'Including test cases improved code-generation accuracy in all 16 combinations of eight models and three Python benchmarks, by 6.09 percent on average. The proposed mechanism is that the tests clarify the specification.'
+    },
+    {
+        setup: 'Your team adds one more rule to the system prompt each time a bug report arrives.',
+        question: 'What happens to fully compliant answers as rules pile up?',
+        a: 'They keep rising',
+        b: 'They hold steady',
+        c: 'They fall sharply',
+        e: 'They double',
+        mmr: 100,
+        tags: ['Instructions & Examples', 'System Prompts'],
+        explanation: 'In a 2026 study of five models, the rate of answers that obeyed every rule fell to zero by 80 rules for every format and placement tested. A longer rule list is not a more controlled model.'
+    },
+    {
+        setup: 'You ask GPT-5.3 nutrition questions, once plainly and once as "a registered dietitian".',
+        question: 'What did the expert role change in a 2026 experiment?',
+        a: 'Factual accuracy',
+        b: 'Refusal rate',
+        c: 'Answer detail',
+        e: 'Answer language',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'In a 2026 repeated-measures experiment on GPT-5.3, an aligned expert role increased response detail but did not significantly change factual accuracy, terminology or irrelevant content. The role shaped how information was communicated.'
+    },
+    {
+        setup: 'You open prompts with warm encouragement, such as "You are doing great, keep going!"',
+        question: 'What else rose besides accuracy in a 2026 study?',
+        a: 'Refusals',
+        b: 'Toxicity',
+        c: 'Sycophancy',
+        e: 'Latency',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'In a 2026 study with prompts at several emotional intensities, positive emotional stimuli led to more accurate and less toxic answers but also increased sycophancy, the tendency to agree with the user.'
+    },
+    {
+        setup: 'A teammate insists that tone always matters, so every prompt gets a carefully friendly preamble.',
+        question: 'How did recent general-purpose models react to tone overall?',
+        a: 'Strongly to rudeness',
+        b: 'Strongly to politeness',
+        c: 'Mostly robust to it',
+        e: 'Unpredictably and wildly',
+        mmr: 100,
+        tags: ['Personas & Tone', 'Prompt Tone'],
+        explanation: 'On GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025, tone effects reached significance only in some humanities tasks and lost significance when aggregated. A 2026 study found emotional prefixes changed accuracy only slightly.'
+    },
+    {
+        setup: 'Your chatbot slowly drifts from the user\'s goal over a long conversation.',
+        question: 'What did 2025 and 2026 studies find reduced the drift?',
+        a: 'A higher temperature',
+        b: 'Shorter user messages',
+        c: 'Restating key instructions',
+        e: 'Fewer system rules',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Reminders'],
+        explanation: 'Simple reminder interventions reliably reduced drift on open-weight models in 2025, and keeping global instructions in a dedicated, persistent prefix improved instruction adherence on 1.7B to 7B models in 2025 and 2026.'
+    },
+    {
+        setup: 'Early in a chat you correct the model, and many turns later the same mistake reappears.',
+        question: 'What did a 2024 benchmark find models do with feedback?',
+        a: 'Remember it forever',
+        b: 'Ask about it again',
+        c: 'Gradually forget it',
+        e: 'Refuse to continue',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Corrective Feedback'],
+        explanation: 'Across numerous 2024 models, as a conversation grew longer the model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answers. Prompts that recalled and repeated the feedback helped.'
+    },
+    {
+        setup: 'You test a task fully specified in one prompt, then the same task revealed over several messages.',
+        question: 'How did top 2025 models do in the multi-message version?',
+        a: 'About the same',
+        b: 'Slightly better',
+        c: 'Clearly worse',
+        e: 'Far better',
+        mmr: 100,
+        tags: ['Multi-Turn & Long Runs', 'Multi-Turn Conversation'],
+        explanation: 'Every top open and closed model tested in 2025 did significantly worse when the task arrived over several turns, with an average drop of 39 percent across six generation tasks, mostly from a rise in unreliability.'
+    },
+    {
+        setup: 'Two students use the same chatbot, but one writes clearer, better-structured prompts than the other.',
+        question: 'Did prompting skill predict output quality in a 2024 study?',
+        a: 'No relationship',
+        b: 'Only for coding',
+        c: 'Yes, it did',
+        e: 'Only for experts',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Prompting Skill'],
+        explanation: 'In a 2024 study of students using ChatGPT, higher-quality prompt-engineering skills predicted the quality of the model\'s output, and certain aspects of AI literacy predicted the skill. Prompting is a skill that pays.'
+    },
+    {
+        setup: 'A hosted model is updated silently by its vendor, and your prompt stays exactly the same.',
+        question: 'What did case studies find can happen to your results?',
+        a: 'They only improve',
+        b: 'They never change',
+        c: 'They can regress',
+        e: 'They become random',
+        mmr: 100,
+        tags: ['Technique Choice & Portability', 'Model Updates'],
+        explanation: 'A 2023 case study on toxicity detection showed silent updates to hosted models causing regressions in working prompts, and a 2025 enterprise case study found a structured prompt migration recovered the reliability lost to GPT upgrades.'
+    },
 ];
 exports.default = juniorPromptingQuestions;

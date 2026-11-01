@@ -16578,8 +16578,21 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-341 · Grow the Prompting bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-339
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor
+ratcheted to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 34.
+Every keyable claim outside the provisional rows now carries at least one
+question except `-168` and `-193`, which round 3 takes. The append refused no
+stem, and QUIZ-296 did not fire this time because round 1 left each file
+ending in a comma. The pre-check caught four stems over ten words, fifteen
+answers off the length band and five option openings, all fixed in the round
+file before the apply. The hand read of every key against its claim found no
+miskey and dropped six folklore tags whose options did not encode the belief.
+Length, friction and parallelism 0 on all 184 questions. Entry diff **72
+added, 0 changed, 0 removed**. 24 questions record a folklore distractor.
+Domain 459 and server 319 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E26 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-339 apply, less the

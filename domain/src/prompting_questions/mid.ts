@@ -326,6 +326,204 @@ const midPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Prompt Maintenance'],
         explanation: 'Only 21.9 percent of the 1,262 prompt changes were explained in a commit message, and some changes introduced logical inconsistencies. A 2025 survey of 74 professionals found prompts are rarely reused and mostly refined by trial and error.'
     },
+    {
+        setup: 'For a 7B code model, you consider adding a bare "think step by step" to each coding prompt.',
+        question: 'What did 2025 and 2026 studies warn could happen?',
+        a: 'Pass rates double',
+        b: 'Nothing changes',
+        c: 'Pass rates drop',
+        e: 'Code gets shorter',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Code Generation'],
+        explanation: 'Structured chain-of-thought prompts raised code pass rates by 5 to 12 percent on average across six models in 2025, but a naive zero-shot request could lower them on small models. One 2026 study measured -28.7 points on HumanEval for a 7B model.'
+    },
+    {
+        setup: 'A 2023 study compared zero-shot reasoning prompts across six models, from davinci-002 to GPT-4.',
+        question: 'Which model gained most from the reasoning prompts?',
+        a: 'Flan-T5-xxl',
+        b: 'davinci-002',
+        c: 'GPT-4',
+        e: 'Cohere command',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Model Generations'],
+        explanation: 'In a small-scale 2023 study across six models and six question-answering datasets, gains from zero-shot reasoning strategies were robust, and GPT-4 benefited most. These models predate built-in reasoning, where such requests add little.'
+    },
+    {
+        setup: 'On the hardest BIG-Bench tasks, few-shot prompting left 2022 models below the average human rater.',
+        question: 'What did adding chain of thought do?',
+        a: 'Nothing measurable',
+        b: 'Hurt every task',
+        c: 'Beat humans often',
+        e: 'Fixed every task',
+        mmr: 200,
+        tags: ['Chain of Thought & Faithfulness', 'Emergent Gains'],
+        explanation: 'With chain of thought, PaLM beat the average human rater on 10 of 23 hard tasks and Codex on 17 of 23 in 2022, and flat scaling curves turned into emergent gains. It is the same model-size boundary as the original result.'
+    },
+    {
+        setup: 'Your hospital picks a model tuned on clinical data, expecting it to handle varied instruction wording well.',
+        question: 'How did clinical models compare on phrasing robustness?',
+        a: 'Far more robust',
+        b: 'Equally robust',
+        c: 'More brittle',
+        e: 'Perfectly robust',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Domain Models'],
+        explanation: 'Across seven models in 2024, with prompts collected from practising doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts.'
+    },
+    {
+        setup: 'All your few-shot examples share one formatting style, and the model breaks when users format differently.',
+        question: 'What did a 2025 study find reduces that brittleness?',
+        a: 'Fewer examples',
+        b: 'One fixed style',
+        c: 'Mixed example styles',
+        e: 'No examples at all',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Few-Shot Prompting'],
+        explanation: 'Mixing several formatting styles across the few-shot examples reduced style-induced brittleness and improved performance across prompt variations on several open models in 2025. It reduced the sensitivity rather than removing it.'
+    },
+    {
+        setup: 'A labeling script asks the model for XML output instead of plain text.',
+        question: 'What did that request do to the labels?',
+        a: 'Nothing at all',
+        b: 'Slightly improved them',
+        c: 'Changed them drastically',
+        e: 'Made them identical',
+        mmr: 200,
+        tags: ['Prompt Format & Wording', 'Output Format'],
+        explanation: 'In 2024 text-classification tests, requesting XML output changed the labels a model assigned drastically, and even a trailing space could flip answers. Output-format instructions are part of the prompt the model reacts to.'
+    },
+    {
+        setup: 'You test which few-shot examples to include, and compare the most and least helpful sets.',
+        question: 'How large was the gap in a 2023 study?',
+        a: 'Under 1 point',
+        b: 'About 2 points',
+        c: 'Up to 16 points',
+        e: 'Over 60 points',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Example Selection'],
+        explanation: 'On SuperGLUE tasks with 2023 open models, the most helpful and the least helpful examples differed by up to 16.3 points, and the last example in the prompt weighed most. Which examples go in matters a great deal.'
+    },
+    {
+        setup: 'A team guideline says one example always beats zero examples for every prompt.',
+        question: 'What did a 2025 Monte Carlo study find?',
+        a: 'One always beats zero',
+        b: 'Zero always wins',
+        c: 'Depends on the example',
+        e: 'Count never matters',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Example Count'],
+        explanation: 'When number, order and choice of examples were varied together on open models in 2025, rules of thumb about example count did not generalize, and whether one example beat none depended on which example it was.'
+    },
+    {
+        setup: 'You prepend the same fixed, task-agnostic instruction prefix to every request.',
+        question: 'What did a 2023 study find for instruction-tuned models?',
+        a: 'Worse instruction following',
+        b: 'No change',
+        c: 'Better instruction following',
+        e: 'Shorter answers only',
+        mmr: 200,
+        tags: ['Instructions & Examples', 'Instruction Prefix'],
+        explanation: 'A fixed, task-agnostic prefix improved instruction following by 12.26 percent for instruction-tuned models and 34.58 percent for base models in 2023. The authors suggest it helps the model focus on the task instruction.'
+    },
+    {
+        setup: 'In 2023, a designed role-play prompt was tested on ChatGPT across twelve reasoning benchmarks.',
+        question: 'What happened to accuracy on AQuA, a math word-problem set?',
+        a: 'Fell 10 points',
+        b: 'Stayed flat',
+        c: 'Rose 10 points',
+        e: 'Rose 50 points',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Role-Play'],
+        explanation: 'The role-play prompt raised ChatGPT\'s zero-shot accuracy on AQuA from 53.5 to 63.8 percent in 2023 and acted as a trigger for step-by-step reasoning. A 2024 replication found no significant effect for expert prompting on later models.'
+    },
+    {
+        setup: 'You add an expert persona to GPT-4 for both open-ended advice and closed factual questions.',
+        question: 'Where did a 2024 study find it helped more?',
+        a: 'Closed factual questions',
+        b: 'Neither type',
+        c: 'Open-ended questions',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Expert Personas'],
+        explanation: 'On more than 4,000 questions graded by how open each task was, a single expert persona helped GPT-4 more on high-openness, open-ended questions than on closed knowledge questions in 2024.'
+    },
+    {
+        setup: 'A 2024 study tried negative emotional phrases, such as doubt about the model\'s ability, on GPT-4.',
+        question: 'What happened to benchmark scores?',
+        a: 'They fell sharply',
+        b: 'They stayed flat',
+        c: 'They also rose',
+        e: 'They became random',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Emotional Framing'],
+        explanation: 'On five models including GPT-4 across 45 tasks in 2024, negative emotional stimuli also raised benchmark scores, which shows the earlier effect was not about encouragement. A 2024 replication found no such effect on later models.'
+    },
+    {
+        setup: 'Your expert persona also mentions the expert\'s name, hometown and favourite hobby.',
+        question: 'How much did such details cost nine 2025 models?',
+        a: 'Nothing at all',
+        b: 'About 1 point',
+        c: 'Up to 30 points',
+        e: 'Over 80 points',
+        mmr: 200,
+        tags: ['Personas & Tone', 'Persona Details'],
+        explanation: 'Irrelevant persona details such as a name or a hobby dropped task performance by almost 30 percentage points across nine 2025 models and 27 tasks. Mitigations worked only for the largest, most capable models.'
+    },
+    {
+        setup: 'A user sets several formatting constraints early in a long chat and expects them to hold.',
+        question: 'How much did accuracy fall with several constraints at once?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 40%',
+        e: 'Exactly zero',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Constraint Tracking'],
+        explanation: 'In a 2026 benchmark built from real conversation constraints, accuracy fell by more than 11 percent for one constraint as the conversation grew, and by more than 40 percent when several had to be followed at once.'
+    },
+    {
+        setup: 'Each step of a 16-step tool loop succeeds most of the time on its own.',
+        question: 'How did whole-task success behave as steps were added?',
+        a: 'Stayed flat',
+        b: 'Rose steadily',
+        c: 'Decayed geometrically',
+        e: 'Fell once',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Agents'],
+        explanation: 'Across nine 2026 models from 1.2B to 671B parameters, success decayed geometrically with the number of dependent steps, from near perfect to near zero within sixteen steps. Per-step reliability rose with scale but stayed below 1.'
+    },
+    {
+        setup: 'Early in a chat, a model guesses what you meant, and the guess is wrong.',
+        question: 'What did 200,000 simulated conversations show next?',
+        a: 'It asked for clarity',
+        b: 'It corrected itself',
+        c: 'It relied on it',
+        e: 'It started over',
+        mmr: 200,
+        tags: ['Multi-Turn & Long Runs', 'Wrong Assumptions'],
+        explanation: 'In over 200,000 simulated conversations with 2025 models, models made assumptions early, attempted final solutions too soon and then relied on them. When a model took a wrong turn, it rarely recovered.'
+    },
+    {
+        setup: 'A 2024 team retested well-known prompting tricks on GPT-4o, Gemini 1.5 Pro and Claude 3 Opus.',
+        question: 'What did they find for most techniques?',
+        a: 'Large reliable gains',
+        b: 'Consistent losses',
+        c: 'Mostly null results',
+        e: 'Gains only on GPT-4o',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Replication'],
+        explanation: 'Chain of thought, emotional prompts, expert prompts, sandbagging and re-reading showed no statistically significant difference on nearly every test across six models in 2024. The authors point to methodological weaknesses in the original studies.'
+    },
+    {
+        setup: 'Your team picks one prompting pattern, such as ReAct, for all seven models it deploys.',
+        question: 'What did a 2025 automated search across patterns find?',
+        a: 'One pattern always won',
+        b: 'Patterns never mattered',
+        c: 'Best pattern varied',
+        e: 'Zero-shot always won',
+        mmr: 200,
+        tags: ['Technique Choice & Portability', 'Prompt Patterns'],
+        explanation: 'An automated search over prompting patterns and examples on seven models from 3B to 70B gained 9.21 points on average and up to 67.5, and the selected strategy varied across models and tasks.'
+    },
 ];
 
 export default midPromptingQuestions;

@@ -327,6 +327,204 @@ const seniorPromptingQuestions = [
         tags: ['Technique Choice & Portability', 'Forecasting'],
         explanation: 'Most of 38 prompts gave negligible gains in 2025 on Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B. References to base rates helped slightly, and prompting the model to reason in a Bayesian way lowered accuracy.'
     },
+    {
+        setup: 'Researchers fine-tune LLaMA and Qwen on DeepSeek-R1 traces and on easier-to-read rewrites of them.',
+        question: 'Which traces gave the best performance?',
+        a: 'The tidy summaries',
+        b: 'The post-hoc explanations',
+        c: 'The raw R1 traces',
+        e: 'The shortest rewrites',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Reasoning Traces'],
+        explanation: 'In 2025, fine-tuning on raw DeepSeek-R1 traces gave the strongest performance, yet 100 participants rated those traces the least interpretable. What trains a model best is not what people find easiest to read.'
+    },
+    {
+        setup: 'You tell a reasoning model to reason only in English and under 200 words.',
+        question: 'How many reasoning traces complied in a 2025 benchmark?',
+        a: 'Nearly all of them',
+        b: 'About three quarters',
+        c: 'Fewer than a quarter',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Instruction Following'],
+        explanation: 'Across GPT-OSS, Qwen3 and DeepSeek-R1 in 2025, fewer than 25 percent of reasoning traces complied with format, language or length instructions, and compliance fell further on harder tasks.'
+    },
+    {
+        setup: 'Instead of free-text reasoning, the model writes a symbolic program that a deterministic solver runs.',
+        question: 'How did it compare with standard chain of thought?',
+        a: 'Worse on most',
+        b: 'Equal everywhere',
+        c: 'Better on most',
+        e: 'Only faster',
+        mmr: 300,
+        tags: ['Chain of Thought & Faithfulness', 'Faithful Reasoning'],
+        explanation: 'Turning the reasoning into a symbolic chain that a deterministic solver executes made the chain faithful by construction, and it beat standard chain of thought on 9 of 10 benchmarks with Codex and GPT-4 in 2023.'
+    },
+    {
+        setup: 'You feed contract text to GPT-4o and GPT-4.1, once with its section structure and once flattened.',
+        question: 'Which model gained about 20 points from structure?',
+        a: 'GPT-4o only',
+        b: 'Neither model',
+        c: 'GPT-4.1 only',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Input Structure'],
+        explanation: 'On contract question answering in 2025, well-structured input raised GPT-4.1 by about 20 points, while GPT-4o was robust to the structure but weaker overall. Markdown with a structure notice in the system prompt scored best on GPT-4.1.'
+    },
+    {
+        setup: 'A code prompt combines JSON output, an expert persona and mild urgency, each harmless when tested alone.',
+        question: 'What did a 2026 factorial study find on GPT-4o models?',
+        a: 'No combined effect',
+        b: 'Effects cancelled out',
+        c: 'Extra combined drop',
+        e: 'Steady improvement',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Compound Constraints'],
+        explanation: 'Across 22,140 evaluations on five OpenAI models in 2026, the GPT-4o family showed super-additive drops of 3 to 12 points beyond the single-factor predictions. The GPT-4.1 family resisted, and o3-mini sometimes gained.'
+    },
+    {
+        setup: 'You hope a bigger model, more few-shot examples or instruction tuning will end format sensitivity.',
+        question: 'Which of these removed it in studies of open models?',
+        a: 'Bigger models',
+        b: 'Extra examples',
+        c: 'None did',
+        e: 'Instruction tuning',
+        mmr: 300,
+        tags: ['Prompt Format & Wording', 'Prompt Sensitivity'],
+        explanation: 'Format sensitivity did not go away with a larger model, more few-shot examples or instruction tuning in studies of open models. Larger models were somewhat more robust, but the effect stayed.'
+    },
+    {
+        setup: 'You give GPT-4o, Gemini 1.5 Pro and an open multimodal model up to 2,000 image examples.',
+        question: 'Which model did not benefit, per a 2024 study?',
+        a: 'GPT-4o',
+        b: 'Gemini 1.5 Pro',
+        c: 'Llama 3.2-Vision',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Many-Shot'],
+        explanation: 'Across 14 multimodal datasets in 2024, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, while the open Llama 3.2-Vision model did not benefit from the examples.'
+    },
+    {
+        setup: 'For bug fixing and code summarization, you vary which demonstrations you use, their order and their number.',
+        question: 'Which of those factors mattered, per a 2023 study?',
+        a: 'Only the number',
+        b: 'Only the order',
+        c: 'All three of them',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Code Examples'],
+        explanation: 'For code summarization, bug fixing and program synthesis in 2023, the choice, order and number of demonstrations all changed results a great deal, and well-built demonstrations beat simple ones by 9.9 percent BLEU-4 or more.'
+    },
+    {
+        setup: 'You push a long-context model from a few examples to hundreds, for translation and for classification.',
+        question: 'Where did a 2024 study see clear gains?',
+        a: 'Translation only',
+        b: 'Neither task',
+        c: 'Classification only',
+        e: 'Both tasks equally',
+        mmr: 300,
+        tags: ['Instructions & Examples', 'Many-Shot'],
+        explanation: 'Across 12 long-context models in 2024, classification and summarization improved with more demonstrations, while translation and reasoning showed no clear trend. Whether more examples help depends on the task.'
+    },
+    {
+        setup: 'You prompt a 70B model with annotator personas to simulate how different groups label text.',
+        question: 'How much did persona variables explain, per a 2024 study?',
+        a: 'Over 90%',
+        b: 'About half',
+        c: 'Under 10%',
+        e: 'Exactly zero',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Persona Simulation'],
+        explanation: 'Persona variables explained less than 10 percent of the variance in human annotations on subjective datasets in 2024, so persona prompting gave only modest gains when a 70B model simulated groups.'
+    },
+    {
+        setup: 'You simulate demographic groups with five open models, using different persona prompt wordings.',
+        question: 'What did a 2025 study find about the wording?',
+        a: 'It did not matter',
+        b: 'Only length mattered',
+        c: 'It changed the portrayal',
+        e: 'Bigger models ignored it',
+        mmr: 300,
+        tags: ['Personas & Tone', 'Persona Wording'],
+        explanation: 'Across five open models and 15 intersectional groups in 2025, interview-style framing and name-based priming reduced stereotyping, and a 7B model outperformed a 70B one. How a persona is worded changes how a group is portrayed.'
+    },
+    {
+        setup: 'Your team searches for the single best persona to put in the system prompt for factual questions.',
+        question: 'How well did automatic persona selection work in 2024?',
+        a: 'Far above random',
+        b: 'Perfectly reliable',
+        c: 'About random chance',
+        e: 'Worse than none',
+        mmr: 300,
+        tags: ['Personas & Tone', 'System Prompts'],
+        explanation: 'Across 162 roles and four model families in 2024, aggregating the best persona per question helped, but automatically picking that persona performed no better than random selection. Persona effects on factual accuracy looked largely random.'
+    },
+    {
+        setup: 'A 2025 test ran a 200-turn chaotic conversation with a GPT-4 variant and DeepSeek.',
+        question: 'What did the models handle better than expected?',
+        a: 'Multi-part instruction compliance',
+        b: 'Strict length requirements',
+        c: 'Key fact recall',
+        e: 'Detailed format rules',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Long Conversations'],
+        explanation: 'Over a 200-turn test in 2025, the models kept key facts and instructions far better than expected, while they still often skipped parts of multi-part instructions. Retrieving a fact and complying with a detailed instruction degrade differently.'
+    },
+    {
+        setup: 'In a long agent run, the model\'s new actions look more and more like its earlier ones.',
+        question: 'What did a 2026 study find the model was doing?',
+        a: 'Planning ahead better',
+        b: 'Ignoring its history',
+        c: 'Copying itself',
+        e: 'Asking for help',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Conversational Inertia'],
+        explanation: 'Across eight agentic environments in 2026, models copied their own earlier responses as if they were few-shot examples, and the copying grew with context length. Longer context helped exploitation but hurt exploration.'
+    },
+    {
+        setup: 'Your booking agent mixes read-only lookups with steps that change data, and it fails often.',
+        question: 'Which deviations most predicted failure in 2025 traces?',
+        a: 'Read-only lookups',
+        b: 'Final summaries',
+        c: 'State-changing steps',
+        e: 'Planning notes',
+        mmr: 300,
+        tags: ['Multi-Turn & Long Runs', 'Agent Failures'],
+        explanation: 'On airline and retail benchmarks with 2025 state-of-the-art models, each extra deviation in a step that changed the environment cut the odds of success by up to 92 to 96 percent, while deviations in read-only steps had little effect.'
+    },
+    {
+        setup: 'You must improve how well a model codes text the way human experts do.',
+        question: 'What beat personas and chain of thought there?',
+        a: 'Longer instruction text',
+        b: 'Politer phrasing overall',
+        c: 'Systematic prompt search',
+        e: 'Higher sampling temperature',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Systematic Search'],
+        explanation: 'Combinatorially searching over construct definitions, instructions, coding guidance and examples, then picking the best on a training split, improved agreement with human coders far more than personas, chain of thought or explanations across several models in 2025.'
+    },
+    {
+        setup: 'For translation and terminology tasks, you compare expert-written prompts with optimizer-generated prompts.',
+        question: 'What did a 2026 comparison mostly find?',
+        a: 'Experts won everywhere',
+        b: 'Optimizer won everywhere',
+        c: 'Mostly no gap',
+        e: 'Both failed badly',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Expert Prompts'],
+        explanation: 'Across five model configurations in 2026, most comparisons between expert prompts and optimized prompts showed no statistically significant difference, and which approach won depended on the task and the model.'
+    },
+    {
+        setup: 'Your code-generation pipeline moves from GPT-3.5-turbo to GPT-4o.',
+        question: 'What did a 2025 regression test find on missing imports?',
+        a: 'Fully fixed now',
+        b: 'Exactly the same',
+        c: 'Up to 50% worse',
+        e: 'Slightly better overall',
+        mmr: 300,
+        tags: ['Technique Choice & Portability', 'Model Upgrades'],
+        explanation: 'Comparing update scenarios in 2025, GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo, and correctness, performance and error handling were the most regression-prone areas. A newer model needs its own regression run.'
+    },
 ];
 
 export default seniorPromptingQuestions;
