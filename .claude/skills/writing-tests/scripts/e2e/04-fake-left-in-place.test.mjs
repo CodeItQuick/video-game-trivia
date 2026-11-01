@@ -278,4 +278,57 @@ describe('4. A fake, spy or stub left in place after the test', () => {
             `,
         }, passes(1));
     });
+
+    describe('a stub set up in a helper loaded with await import()', () => {
+        const STUB_SCORE = code`
+            export const stubScore = score => {
+                vi.stubGlobal('fetch', vi.fn().mockResolvedValue(score));
+            };
+        `;
+
+        check('fails at the call site when the spec never unstubs the global', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                it('shows the score', async () => {
+                    const { stubScore } = await import('./support/stubs');
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, fails(1, { leak: ['spec.test.ts:3: stubGlobal() in stubScore() from ./support/stubs, with no unstubAllGlobals() in an afterEach or afterAll'] }));
+
+        check('fails under the name that a destructured rename gives it', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                it('shows the score', async () => {
+                    const { stubScore: stub } = await import('./support/stubs');
+                    stub(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, fails(1, { leak: ['spec.test.ts:3: stubGlobal() in stub() from ./support/stubs, with no unstubAllGlobals() in an afterEach or afterAll'] }));
+
+        check('passes when an afterEach in the spec unstubs all globals', {
+            'support/stubs.ts': STUB_SCORE,
+            'spec.test.ts': code`
+                afterEach(() => vi.unstubAllGlobals());
+
+                it('shows the score', async () => {
+                    const { stubScore } = await import('./support/stubs');
+                    stubScore(scoreResponse);
+                    expect(await loadScore()).toBe(3);
+                });
+            `,
+        }, passes(1));
+
+        check('passes when the helper does not stub anything', {
+            'support/stubs.ts': 'export const loadScoreFor = name => name;\n',
+            'spec.test.ts': code`
+                it('shows the score', async () => {
+                    const { loadScoreFor } = await import('./support/stubs');
+                    expect(loadScoreFor('ada')).toBe('ada');
+                });
+            `,
+        }, passes(1));
+    });
 });
