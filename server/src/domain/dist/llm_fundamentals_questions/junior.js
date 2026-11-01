@@ -9,7 +9,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'Often similar, but not guaranteed to be identical',
         e: 'Different, because temperature 0 means the most randomness',
         mmr: 100,
-        tags: ['Sampling', 'Determinism'],
+        tags: ['Sampling & Reproducibility', 'Determinism'],
         explanation: 'Temperature 0 reduces variation between runs, but repeated-request studies on ChatGPT, the GPT-4 ' +
             'series and 2026 models all still found different outputs for the same prompt. Treat a single response ' +
             'as one sample, not as the answer the model will always give.'
@@ -22,7 +22,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'The package may not exist, or the name may be squatted',
         e: 'The install can be slower than a well-known package',
         mmr: 100,
-        tags: ['Hallucination', 'Dependencies'],
+        tags: ['Hallucination & Fabrication', 'Dependencies'],
         explanation: 'Code-generating models recommend packages that do not exist, at about 5 percent for commercial ' +
             'models and far more for some open models. Frontier models in 2026 still did it. An attacker can ' +
             'register an invented name, so check that the package exists and is the one you meant.'
@@ -35,7 +35,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'Not far: stated confidence tends to run above accuracy',
         e: 'It is exact for code questions and loose for prose',
         mmr: 100,
-        tags: ['Calibration', 'Confidence'],
+        tags: ['Confidence & Calibration', 'Confidence'],
         explanation: 'Across GPT-4, Claude, o1 and dozens of other models, stated confidence is usually higher than ' +
             'the real accuracy. The number is generated text like the rest of the answer, not a readout of how ' +
             'likely the answer is to be right.'
@@ -48,7 +48,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'Facts in the middle are used less reliably than the ends',
         e: 'Accuracy rises with each file, since it has more context',
         mmr: 100,
-        tags: ['Context Window', 'Long Context'],
+        tags: ['Tokens & Training', 'Long Context'],
         explanation: 'Models use information at the start and end of a long input more reliably than information in ' +
             'the middle, a U-shaped curve first measured in 2023 and traced to attention bias. Fitting in the window ' +
             'is not the same as being used well, so put what matters near the end or cut the input down.'
@@ -61,7 +61,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'Little gain, and some right answers turn wrong',
         e: 'It always flips its answer to the opposite',
         mmr: 100,
-        tags: ['Self-Correction', 'Reasoning'],
+        tags: ['Self-Correction & Sycophancy', 'Reasoning'],
         explanation: 'Without new information, asking a model to review its own reasoning does not improve it, and ' +
             'sometimes a correct answer is changed to a wrong one. This held for GPT-3.5 and GPT-4. Self-correction ' +
             'works when the model gets outside feedback, such as test results.'
@@ -74,7 +74,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'It often agrees with you even though you are wrong',
         e: 'It asks for a citation before it changes anything',
         mmr: 100,
-        tags: ['Sycophancy', 'Verification'],
+        tags: ['Self-Correction & Sycophancy', 'Verification'],
         explanation: 'Chat assistants consistently shift toward what the user says they believe, a behavior called ' +
             'sycophancy. Human preference data partly rewards it, because raters often prefer agreement. So a model ' +
             'that accepts your correction has not confirmed it.'
@@ -87,7 +87,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'The service behind that name was updated',
         e: 'The prompt expired after ninety days',
         mmr: 100,
-        tags: ['Model Drift', 'Versions'],
+        tags: ['Model Versions & Scale', 'Versions'],
         explanation: 'Between March and June 2023, GPT-4 fell from 84 to 51 percent on one task with no change of ' +
             'name, and later studies found drift across days. Pin a dated model version where the provider offers ' +
             'one, and re-check results after updates.'
@@ -100,7 +100,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'It raises the chance that one attempt passes',
         e: 'It only helps when the temperature is set to 0',
         mmr: 100,
-        tags: ['Sampling', 'Code Generation'],
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
         explanation: 'On HumanEval, Codex solved 28.8 percent of problems with one attempt and 70.2 percent when ' +
             '100 attempts were sampled and any passing one counted. Tests are what make this work, because they pick ' +
             'out the attempt that is right. The cost is one call and one test run per attempt.'
@@ -113,7 +113,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'How hard the count is, such as letters that repeat',
         e: 'The model was not told that capitals count',
         mmr: 100,
-        tags: ['Tokenization', 'Character Tasks'],
+        tags: ['Tokens & Training', 'Character Tasks'],
         explanation: 'Tokenization is the popular explanation, but benchmarks found that tokenization properties ' +
             'correlate only weakly with counting errors, and word frequency did not matter. Errors grow with the ' +
             'length of the word and with letters that appear more than once. Asking the model to reason first helps.'
@@ -126,7 +126,7 @@ const llmFundamentalsJuniorQuestions = [
         c: 'They trust it more, even when it is no more accurate',
         e: 'They check it more carefully and catch more errors',
         mmr: 100,
-        tags: ['Calibration', 'Trust'],
+        tags: ['Confidence & Calibration', 'Trust'],
         explanation: 'People overestimate how accurate model answers are, and longer explanations raised their ' +
             'confidence without raising accuracy. Explanations that reflected the model\'s own uncertainty narrowed ' +
             'the gap. Judge the answer, not how much text came with it.'

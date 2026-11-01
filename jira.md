@@ -16410,12 +16410,121 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+The tier order is junior, mid, senior, staff, which is the order
+`LLMFundamentalsQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Long context: position, length and literal-match effects | **context_retrieval** | `context_retrieval-15`, `-18`, `-45` and `-50` grade the same findings as `llm_fundamentals-01` to `-05`, inside the subject that bank owns, what to put in a context window |
+| Retrieval augmentation as a mitigation | **context_retrieval** | named in this ledger's own header |
+| Prompt wording, format sensitivity, chain of thought | **prompting** | named in this ledger's own header |
+| Benchmark contamination and validity, a model used as a judge as an eval method | **llm_evaluation** | named in this ledger's own header |
+| The attack on a squatted package name | **ai_security** | `ai_security-25` to `-30`. The rate at which a model invents names stays here |
+| Cost, latency and rate limits of a call | **llm_apis** | that ledger's own header |
+| Self-correction without outside feedback | **llm_fundamentals** | `agentic_coding.md` cedes it by name |
+
+**One seam is drawn by hand.** The five long-context questions already in the
+bank (`junior.ts#4`, `mid.ts#4`, `senior.ts#2`, `senior.ts#3`, `staff.ts#7`)
+key `-01` to `-04` and are never deleted. They are tagged provisionally into
+Tokens & Training, which holds the positional attention bias, and no round adds
+a question to them. The duplicate claims are left for the coordinator to settle
+between the two ledgers.
+
+### The vocabulary
+
+Six lines, cut by which property of the model a developer runs into: what one
+call returns, what the tokens and the training put in, what the model invents,
+how sure it says it is, how its answer moves under feedback, and how a model
+changes between versions and sizes. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Sampling & Reproducibility | does temperature 0 give the same answer twice? | the best temperature depends on the skill, so no setting is right for every task | **6**, -06, -07, -08, -10, -11, -41 |
+| Tokens & Training | why does a model miscount the letters in a word? | accuracy tracks how probable the output text is, even on a deterministic task | **4**, -12, -13, -14, -40, plus -01 to -04 provisional |
+| Hallucination & Fabrication | the assistant names a package you never heard of | published rates depend on how "invented" was counted | **5**, -16, -17, -19, -20, -21 |
+| Confidence & Calibration | the model says it is 95 percent sure | stated confidence is better than token probabilities and still barely separates right from wrong | **5**, -22 to -26 |
+| Self-Correction & Sycophancy | "check your work" with nothing else added | a second model is fooled by the same counterfeit code | **6**, -31, -32, -33, -35, -36, -38 |
+| Model Versions & Scale | the same model name does worse in June than in March | an update improves some behaviors and degrades others in the same release | **2**, -28, -29 |
+
+**Long Context & Context Windows was rejected** under ADR 0003, as the table
+above says. E28 draws the line.
+
+**Retrieval Augmentation, Prompt Wording & Chain of Thought, Benchmarks &
+Contamination and Cost & Latency were rejected** under ADR 0003. Each is
+another ledger's subject.
+
+**Temperature was rejected as a name.** It names one setting on a call, which
+is the second `CONTEXT.md` test.
+
+**Package Hallucination was rejected as a line.** It is one facet of
+Hallucination & Fabrication, and the attack is `ai_security`'s.
+
+**Reasoning Models was rejected.** It names a product class, the second test.
+What a newer or larger model changes sits under Model Versions & Scale.
+
+**Model Limitations was rejected as a name.** It states a finding, the third
+test.
+
+**Transformers & Attention was rejected.** It is definitional and has no entry
+rung to grade, the first test.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20 (`--target 96`). The gate is
+**64 keyable claims away from 32**, and Model Versions & Scale, at 2, is the
+line that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Tokens & Training
+already holds nine questions, five of them provisional, so it takes a little
+less of each round than the other five lines.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-345 · Group the How LLMs Work bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `llm-fundamentals-categories.ts` declares the six
+lines and the nine rejected ones, the questioner exposes them, and all forty
+questions carry the category first and their old second tag second.
+`'llm-fundamentals'` is in `UNDER_CONVERSION`. Domain 438 and server 319
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Sampling & Reproducibility | 2 | 2 | 2 | 1 | 7 |
+| Tokens & Training | 2 (1 provisional) | 3 (1 provisional) | 3 (2 provisional) | 1 (provisional) | 9 |
+| Hallucination & Fabrication | 1 | 1 | 2 | 2 | 6 |
+| Confidence & Calibration | 2 | **0** | 2 | 2 | 6 |
+| Self-Correction & Sycophancy | 2 | 3 | 1 | 3 | 9 |
+| Model Versions & Scale | 1 | 1 | **0** | 1 | 3 |
+
+**Two empty cells of 24, a per-category floor of 3, tier spread 1.00x.** The
+five provisional questions are the long-context ones named in the boundary
+table.
+
+**`claim-budget.mjs --target 80`:** Tokens & Training 8 claims (4 without the
+provisional `-01` to `-04`), Sampling 6, Hallucination 5, Confidence 5,
+Self-Correction & Sycophancy 6, Model Versions & Scale 2. Short of the gate by
+64.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each of the four tier files.
+
 **Discovered by:** planning E27 on 2026-11-01.
 
 Draw the category lines for `domain/src/llm_fundamentals_questions/`, declare them, retag all forty

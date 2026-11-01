@@ -3,8 +3,11 @@ import juniorQuestions from '../llm_fundamentals_questions/junior.js';
 import midQuestions from '../llm_fundamentals_questions/mid.js';
 import seniorQuestions from '../llm_fundamentals_questions/senior.js';
 import staffQuestions from '../llm_fundamentals_questions/staff.js';
+import { LLM_FUNDAMENTALS_CATEGORIES } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 
 export class LLMFundamentalsQuestioner extends TieredQuestioner {
+    readonly categories: readonly string[] = LLM_FUNDAMENTALS_CATEGORIES;
+
     constructor() {
         super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
             easy:    'The category is How LLMs Work (Junior LLM Practitioner)',

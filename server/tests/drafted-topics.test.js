@@ -219,7 +219,7 @@ describe('the banks that offer a topic picker', () => {
      * their epic made the picker honest, and `agile` between QUIZ-249 and
      * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291.
      */
-    const UNDER_CONVERSION = [];
+    const UNDER_CONVERSION = ['llm-fundamentals'];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

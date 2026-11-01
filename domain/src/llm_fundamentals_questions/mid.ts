@@ -7,7 +7,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Low, below about 0.5, for a single attempt',
         e: 'Exactly 1.0, because the default was tuned for code',
         mmr: 200,
-        tags: ['Sampling', 'Code Generation'],
+        tags: ['Sampling & Reproducibility', 'Code Generation'],
         explanation: 'For GPT-era models on Python tasks, higher temperature raised the share of failing and ' +
             'non-executable code, and single attempts did best below about 0.5. Multiple-choice accuracy can stay ' +
             'flat across temperatures, but code that has to run is less forgiving.'
@@ -20,7 +20,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Often: many tasks had no two runs with equal output',
         e: 'Only on problems that the model failed every time',
         mmr: 200,
-        tags: ['Determinism', 'Reproducibility'],
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
         explanation: 'Across 829 problems, between about half and three quarters of tasks had no two requests that ' +
             'gave the same test output. One run of a model is a sample, so a conclusion drawn from it needs ' +
             'repetition behind it.'
@@ -33,7 +33,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Grouping the digits in threes with commas',
         e: 'Adding "be careful" before the numbers',
         mmr: 200,
-        tags: ['Tokenization', 'Arithmetic'],
+        tags: ['Tokens & Training', 'Arithmetic'],
         explanation: 'GPT-3.5 and GPT-4 split numbers into tokens of up to three digits from the left. Commas force ' +
             'the groups to align from the right, the way the columns of a sum align, and that largely improved ' +
             'addition. The gap shrank in larger models.'
@@ -46,7 +46,7 @@ const llmFundamentalsMidQuestions = [
         c: 'It drops, even when the padding is only whitespace',
         e: 'It drops only when the padding has distracting facts',
         mmr: 200,
-        tags: ['Context Window', 'Long Context'],
+        tags: ['Tokens & Training', 'Long Context'],
         explanation: 'Five 2025 models lost 13.9 to 85 percent of their accuracy as input grew, well inside their ' +
             'claimed context lengths, even with perfect retrieval and whitespace padding. Length itself costs ' +
             'accuracy, so a shorter prompt is a fix, not only a saving.'
@@ -59,7 +59,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Running the code and returning the test results',
         e: 'Asking it to rate its confidence before it revises',
         mmr: 200,
-        tags: ['Self-Correction', 'Code Generation'],
+        tags: ['Self-Correction & Sycophancy', 'Code Generation'],
         explanation: 'Self-correction works when the feedback comes from outside the model: execution results, unit ' +
             'tests or a sound verifier. Self-debugging with test feedback gained up to 12 percent. Asking the model ' +
             'to reread its work gives it no new information.'
@@ -72,7 +72,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Models often agree, though alone they answer it correctly',
         e: 'Models reply with the odds that the user is right',
         mmr: 200,
-        tags: ['Sycophancy', 'Verification'],
+        tags: ['Self-Correction & Sycophancy', 'Verification'],
         explanation: 'PaLM models up to 540B parameters agreed with objectively wrong addition statements once the ' +
             'user endorsed them, although they knew the right answer. Agreement tells you about the conversation, ' +
             'not about the fact.'
@@ -85,7 +85,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Real developers made about a third of all installs',
         e: 'The registry removed every one within a day',
         mmr: 200,
-        tags: ['Hallucination', 'Dependencies'],
+        tags: ['Hallucination & Fabrication', 'Dependencies'],
         explanation: 'Of 107 invented names registered on npm, 35.2 percent of installs came from developers, mostly ' +
             'within two weeks. The invented name is the attack surface, so verify any dependency an assistant ' +
             'proposes before you install it.'
@@ -98,7 +98,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Spacing out letters, one token each',
         e: 'Adding the instruction "think in letters"',
         mmr: 200,
-        tags: ['Tokenization', 'Character Tasks'],
+        tags: ['Tokens & Training', 'Character Tasks'],
         explanation: 'A token often holds several letters, which hides their order. Splitting the input into single ' +
             'characters improved string manipulation and code understanding by up to 14 percent on 2025 ' +
             'instruction-tuned models, which handle the unusual tokenization well.'
@@ -111,7 +111,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Some behaviors improve while others get worse',
         e: 'Updates change speed and price, not output',
         mmr: 200,
-        tags: ['Model Drift', 'Versions'],
+        tags: ['Model Versions & Scale', 'Versions'],
         explanation: 'A later GPT-3.5 resisted jailbreaks better and hallucinated more, and GPT-4 in June 2023 got ' +
             'better at multi-hop questions and worse at identifying primes. Re-run your own checks after an update ' +
             'instead of assuming that newer means better.'
@@ -124,7 +124,7 @@ const llmFundamentalsMidQuestions = [
         c: 'Poorly: it calls the code correct and struggles to fix it',
         e: 'Poorly, but only for languages other than Python',
         mmr: 200,
-        tags: ['Self-Correction', 'Code Generation'],
+        tags: ['Self-Correction & Sycophancy', 'Code Generation'],
         explanation: 'Models mistook these subtly wrong programs for correct ones and predicted their output as if ' +
             'they worked. Asked to fix one, a model succeeded less often than it would by solving the task from ' +
             'scratch. Tests, not the model\'s own review, are the check.'

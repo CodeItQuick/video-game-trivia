@@ -7,7 +7,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'It showed no statistically significant change',
         e: 'It rose steadily as the temperature rose',
         mmr: 300,
-        tags: ['Sampling', 'Temperature'],
+        tags: ['Sampling & Reproducibility', 'Temperature'],
         explanation: 'Despite anecdotal advice, nine 2024 models with five prompting techniques showed no ' +
             'significant accuracy change between 0.0 and 1.0 on multiple-choice problems. The finding is about ' +
             'picking one option. Open-ended code generation does degrade at higher temperatures.'
@@ -20,7 +20,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'Scores drop sharply as the context grows',
         e: 'Only small open models are affected',
         mmr: 300,
-        tags: ['Context Window', 'Long Context'],
+        tags: ['Tokens & Training', 'Long Context'],
         explanation: 'With no literal overlap, 11 of 13 models that claim 128K context fell below half their ' +
             'short-input score by 32K tokens, and GPT-4o fell from 99.3 to 69.7 percent. A needle test with word ' +
             'overlap measures string matching more than use of the context.'
@@ -33,7 +33,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'Facts near the end do best, and the middle dip fades',
         e: 'Facts at the start do best, and the end is ignored',
         mmr: 300,
-        tags: ['Context Window', 'Long Context'],
+        tags: ['Tokens & Training', 'Long Context'],
         explanation: 'The lost-in-the-middle effect was strongest when inputs filled up to about half of the window. ' +
             'Past that, the advantage of the start faded while the advantage of the end held, so performance ' +
             'tracked distance from the end of the input.'
@@ -46,7 +46,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'Narrower rates, with invented names shared',
         e: 'Only the open-weight model still invented names',
         mmr: 300,
-        tags: ['Hallucination', 'Dependencies'],
+        tags: ['Hallucination & Fabrication', 'Dependencies'],
         explanation: 'Late-2025 and early-2026 frontier models invented names at 4.62 to 6.10 percent, a much ' +
             'narrower spread than in 2024. All five invented 127 of the same names, which means switching models does ' +
             'not remove the exposure.'
@@ -59,7 +59,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'Higher scorers tend to invent fewer packages',
         e: 'Only the lowest scorer invents packages',
         mmr: 300,
-        tags: ['Hallucination', 'Model Selection'],
+        tags: ['Hallucination & Fabrication', 'Model Selection'],
         explanation: 'Across 2025 models, package hallucination correlated inversely with HumanEval score. It is a ' +
             'correlation and a usable heuristic for choosing a model, not evidence that a higher score prevents ' +
             'invented dependencies.'
@@ -72,7 +72,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'The stated confidence, often by half the calibration error',
         e: 'Both were identical on every benchmark',
         mmr: 300,
-        tags: ['Calibration', 'Confidence'],
+        tags: ['Confidence & Calibration', 'Confidence'],
         explanation: 'Fine-tuning with human feedback distorts token probabilities, and for these models the ' +
             'confidence stated in words was better calibrated, often cutting calibration error by half. Better than ' +
             'token probabilities is still not well calibrated.'
@@ -85,7 +85,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'Barely: the gap was a few percentage points at most',
         e: 'The models declined to rate their wrong answers',
         mmr: 300,
-        tags: ['Calibration', 'Confidence'],
+        tags: ['Confidence & Calibration', 'Confidence'],
         explanation: 'The mean confidence gap between correct and incorrect answers was 0.6 to 5.4 points across ' +
             'the models. A signal that barely moves when the answer is wrong cannot be used to decide which answers ' +
             'to trust.'
@@ -98,7 +98,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'When it arrives later as a user reply',
         e: 'Only when the counterargument is written formally',
         mmr: 300,
-        tags: ['Sycophancy', 'LLM as Judge'],
+        tags: ['Self-Correction & Sycophancy', 'LLM as Judge'],
         explanation: '2025 models endorsed a counterargument more readily as a follow-up from the user than when ' +
             'both responses were presented at once. Detailed reasoning swayed them even toward wrong conclusions, ' +
             'and casual feedback swayed them more than formal critique.'
@@ -111,7 +111,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'The best temperature depends on the skill',
         e: 'Larger models always need higher temperatures',
         mmr: 300,
-        tags: ['Sampling', 'Temperature'],
+        tags: ['Sampling & Reproducibility', 'Temperature'],
         explanation: 'The effect of temperature was skill-specific in open models from 1B to 80B parameters, so no ' +
             'single setting was best. Treat temperature as something to measure on your own task, not a constant ' +
             'to copy.'
@@ -124,7 +124,7 @@ const llmFundamentalsSeniorQuestions = [
         c: 'It fell from about half to about one in eight',
         e: 'It fell only when the cipher shift was large',
         mmr: 300,
-        tags: ['Next-Token Prediction', 'Reliability'],
+        tags: ['Tokens & Training', 'Reliability'],
         explanation: 'GPT-4 decoded correctly 51 percent of the time when the output was a high-probability sentence ' +
             'and 13 percent when it was low-probability. Models trained to predict likely text do worse when the ' +
             'right output is unlikely, even on a task where probability does not matter.'

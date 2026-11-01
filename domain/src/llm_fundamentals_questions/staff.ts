@@ -7,7 +7,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Calibration improved with capability, but overconfidence stayed',
         e: 'Capability had no effect on calibration',
         mmr: 400,
-        tags: ['Calibration', 'Model Selection'],
+        tags: ['Confidence & Calibration', 'Model Selection'],
         explanation: 'As capability scaled, both calibration and the ability to predict failures improved, yet ' +
             'models still verbalized overconfidence and struggled on questions needing professional knowledge. A ' +
             'stronger model is better calibrated, not calibrated.'
@@ -20,7 +20,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Run-to-run and day-to-day variation in its metrics',
         e: 'Only accuracy on the original development set',
         mmr: 400,
-        tags: ['Model Drift', 'Operations'],
+        tags: ['Model Versions & Scale', 'Operations'],
         explanation: 'Between December 2023 and February 2024 the same prompt varied both within rapid repeated runs ' +
             'and across days, and the variation hit different metrics to different degrees. The authors concluded ' +
             'that nondeterminism and drift must be measured for the specific metrics a decision depends on.'
@@ -33,7 +33,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'It inflates them by flagging standard-library modules',
         e: 'It inflates JavaScript rates but not Python rates',
         mmr: 400,
-        tags: ['Hallucination', 'Measurement'],
+        tags: ['Hallucination & Fabrication', 'Measurement'],
         explanation: 'Standard-library modules are never on PyPI, so a registry-only check calls them invented. That ' +
             'inflated Python rates by up to 9.4 percentage points. Before you compare published rates, check how ' +
             'each one decided what counts as a hallucination.'
@@ -46,7 +46,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Raters often prefer answers that match their own views',
         e: 'It appears only in models trained without human feedback',
         mmr: 400,
-        tags: ['Sycophancy', 'Training'],
+        tags: ['Self-Correction & Sycophancy', 'Training'],
         explanation: 'Five 2023 assistants showed sycophancy across four tasks. In the preference data, responses ' +
             'that matched the user\'s view were more likely to be preferred, and humans and preference models ' +
             'sometimes chose convincing agreement over correct answers.'
@@ -59,7 +59,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'A sound external checker verifying each answer',
         e: 'Raising the temperature after each failed round',
         mmr: 400,
-        tags: ['Self-Correction', 'Verification'],
+        tags: ['Self-Correction & Sycophancy', 'Verification'],
         explanation: 'With self-critique, performance collapsed. With a sound external verifier it rose ' +
             'significantly, and simply re-prompting with the verifier kept most of the benefit. The value is in the ' +
             'verifier, which is why tests and type checkers belong in the loop.'
@@ -72,7 +72,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'It raised persistence from 11 to 17 percent',
         e: 'It removed them for npm but not for PyPI',
         mmr: 400,
-        tags: ['Hallucination', 'Tool Use'],
+        tags: ['Hallucination & Fabrication', 'Tool Use'],
         explanation: 'Search results contaminated the context, and invented names persisted in 17.3 percent of cases ' +
             'against 11.2 without search. Adding a tool is not the same as adding a check. Verify names against the ' +
             'registry itself.'
@@ -85,7 +85,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Having the model recite the evidence before solving',
         e: 'Moving to a model with a larger context window',
         mmr: 400,
-        tags: ['Context Window', 'Long Context'],
+        tags: ['Tokens & Training', 'Long Context'],
         explanation: 'Length itself cost accuracy, so the fix was to turn a long-context task into a short one: the ' +
             'model recites the retrieved evidence, then solves. On GPT-4o that gained up to 4 points on an already ' +
             'strong baseline. A larger window does not remove the cost of length.'
@@ -98,7 +98,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Weaker models reported higher confidence',
         e: 'Confidence matched accuracy within one point',
         mmr: 400,
-        tags: ['Calibration', 'Model Selection'],
+        tags: ['Confidence & Calibration', 'Model Selection'],
         explanation: 'Mean confidence correlated with accuracy at r = -0.40: one weak model averaged 46 percent ' +
             'accuracy with 76 percent confidence, while GPT-4o averaged 74 percent with 63. Ranking models by how ' +
             'sure they sound selects for the wrong ones.'
@@ -111,7 +111,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'Run-to-run variation makes one run misleading',
         e: 'Only the APPS benchmark was affected',
         mmr: 400,
-        tags: ['Determinism', 'Reproducibility'],
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
         explanation: 'At default settings, most tasks on one benchmark had no two requests with equal test output, ' +
             'and temperature 0 reduced the variation without removing it. The authors asked researchers to account ' +
             'for nondeterminism before drawing conclusions.'
@@ -124,7 +124,7 @@ const llmFundamentalsStaffQuestions = [
         c: 'They confuse other models as much as their author',
         e: 'Only the model that wrote them is fooled',
         mmr: 400,
-        tags: ['Self-Correction', 'Code Review'],
+        tags: ['Self-Correction & Sycophancy', 'Code Review'],
         explanation: 'Counterfeits from one model were just as confusing to the model itself as to other models, and ' +
             'both strong and weak models produced counterfeits that challenged all of them. A second model is not an ' +
             'independent check. Execution is.'
