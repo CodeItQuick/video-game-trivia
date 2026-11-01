@@ -17874,8 +17874,38 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-378 · Grow the Evaluating LLM Output bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-372, QUIZ-377
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** Three a cell. The no-empty-cell guard ships in this diff and
+the floor is ratcheted to 16. Domain 459 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 6 | 6 | 4 | 5 | 21 |
+| Judge Validation | 5 | 4 | 8 | 4 | 21 |
+| Repeatability | 6 | 5 | 4 | 4 | 19 |
+| Benchmark Contamination | 4 | 5 | 5 | 4 | 18 |
+| Benchmark Validity | 4 | 4 | 3 | 5 | 16 |
+| Building Eval Sets | 3 | 4 | 4 | 6 | 17 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-379 can run. 112 questions key 107 distinct claims, the most on any
+one claim is two, and 11 new questions carry a folklore distractor. The five
+answers that QUIZ-371 flagged for length and the two option shapes were levelled
+in place, with no key changed in meaning and no stem touched, so all three
+sharpening gates read 0 for the original forty too.
+
+**The scripts ran the round.** The append refused nothing. A pre-append check
+of the batch caught two keys at plus 50 percent and one at minus 40 percent,
+fixed before the apply, so `answer-length-stats.mjs` reads 0 of 28 per tier
+file, option parallelism 0 of 112 and friction 0 of 112. The citation entry diff
+reads **72 added, 0 changed, 0 removed**. All four tier files again ended
+without a trailing comma, the QUIZ-296 defect, and a one-line script added it
+before the build.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
