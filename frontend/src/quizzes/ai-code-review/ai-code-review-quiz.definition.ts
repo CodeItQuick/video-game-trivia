@@ -13,6 +13,7 @@ export const aICodeReviewQuizDefinition: QuizDefinition = {
   questionerType: 'ai-code-review',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: aICodeReviewGameOver,
   statisticsComponent: aICodeReviewStatistics,
 };
