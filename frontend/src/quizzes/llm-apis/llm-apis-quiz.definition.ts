@@ -13,6 +13,7 @@ export const lLMApisQuizDefinition: QuizDefinition = {
   questionerType: 'llm-apis',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: lLMApisGameOver,
   statisticsComponent: lLMApisStatistics,
 };

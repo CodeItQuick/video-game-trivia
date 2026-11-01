@@ -18113,19 +18113,136 @@ Measured on 2026-11-01, before any change:
 | Claims | **49**: 7 `strong`, 35 `moderate`, 6 `folklore` |
 | Keyable claims | **42** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E30 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 131 rows at L4 with
+117 keyable and 13 folklore, from 42 keyable and 6 folklore at the start,
+after four research passes and 12 queries. Every one of the 400 questions keys
+a `strong` or `moderate` claim, at **3.42 questions a claim**, and 12 of the
+360 new questions record a folklore distractor. All three sharpening gates
+report 0 flagged across all 400, the original forty included, and a hand read
+of every key against its claim changed eight questions. Thirteen tickets
+shipped in one day and no defect was filed: QUIZ-296 fired on each tier file
+in round 1, as the E26 rules predicted. No claim sits at the ceiling of five.
+**Failures & Maintenance is the line nearest its ceiling**, 66 questions over
+17 claims with 14 of them at four, so it is where the next pass on this bank
+starts, and it needs research first. Two duplicates with other ledgers are left
+for the coordinator, as the boundary table below records.
+
+The tier order is junior, mid, senior, staff, which is the order
+`LLMApisQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The agent loop, autonomy and guardrails | **agentic_coding** | that ledger's header. Rows here grade the single tool call and its failure semantics |
+| Prompt wording and format sensitivity of the prompt text | **prompting** | named in this ledger's own header. The format a schema forces stays here |
+| Retrieval as a general technique | **context_retrieval** | that ledger cedes tool retrieval here by name, and `context-retrieval-categories.ts` rejects Tool Retrieval |
+| Eval design and a model used as a judge | **llm_evaluation** | that ledger's header |
+| Prompt injection, tool poisoning and exfiltration | **ai_security** | named in this ledger's own header |
+| Temperature, run-to-run nondeterminism and silent drift of a named model | **llm_fundamentals** | named in this ledger's own header |
+| Cost, latency and rate limits of a call, and the reasoning effort a call pays for | **llm_apis** | `llm-fundamentals-categories.ts` rejects Cost & Latency for this ledger |
+
+**Two duplicates are left for the coordinator.** `agentic_coding-26` grades
+the same finding as `-01` and `-02` here (tool selection falls as the visible
+tool list grows, and a filtered list restores it). `llm_fundamentals-114`
+grades the same belief as `-33` here (a longer thinking budget always buys a
+better answer), and both cite the same 2026 overthinking study. Neither other
+ledger is edited. The questions here frame `-32` to `-34` as a cost setting on
+a call, and the line is Cost & Model Selection.
+
+### The vocabulary
+
+Six lines, cut by which part of an integration a developer builds: how the
+model calls a tool, how it returns a structured answer, what a call reuses,
+what a call costs and which model takes it, how long the user waits, and what
+breaks once the integration runs. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Tool Calling & Selection | the model sees 120 tools: does it pick the right one? | models with the same aggregate score fail in different ways | **12**, -01 to -12 |
+| Structured Output & Schemas | does an output that validates mean a correct output? | causal analysis finds no effect where coarse metrics found one | **9**, -14 to -19, -21 to -23 |
+| Caching & Reuse | where does the timestamp go in a cached prompt? | prompt compression defeats the prefix cache | **5**, -35 to -39 |
+| Cost & Model Selection | send easy queries to a cheaper model first? | a cascade is only as good as its escalation estimate | **4**, -30, -31, -32, -34 |
+| Latency & Streaming | is a faster answer judged a better answer? | one lost packet stalls a stream that already arrived | **4**, -25, -27, -28, -29 |
+| Failures & Maintenance | which injected fault hurts an agent most? | a gateway substitutes the model and returns HTTP 200 | **8**, -41 to -43, -45 to -49 |
+
+**Failures & Maintenance holds two facets on purpose.** `-47` to `-49` grade
+what a running integration costs to keep. Three claims cannot reach the gate
+alone, so they sit with rate limits, retries and outages, which is what breaks
+after launch.
+
+**Agent Loops & Autonomy, Prompt Wording, Retrieval Pipelines, Temperature &
+Nondeterminism, Prompt Injection & Tool Exfiltration and Output Evaluation were
+rejected** under ADR 0003. Each is another ledger's subject.
+
+**Reasoning Models and Model Context Protocol were rejected.** Each names a
+product class or a protocol, the second test.
+
+**Semantic Caching and Rate Limits were rejected as lines.** Each names one
+technique or one account setting, the second test. Each is a facet of a line
+above.
+
+**Cutting API Cost was rejected as a name.** It states a finding, the third
+test: the ledger holds routing that cuts cost and compression that raises it.
+
+**Developer Challenges was rejected as a line.** It has no entry rung a junior
+integrator meets, the first test, and it holds three claims.
+
+### The claim budget
+
+400 over six categories is 66 or 67 each. **The gate is 16** keyable claims a
+line (`--target 80`), 96 in all, and the aim is 20. The gate is **54 keyable
+claims away from 42**, and Latency & Streaming and Cost & Model Selection, at
+4, are the lines that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 and E27 ran them. Tool
+Calling & Selection already holds twelve questions, so it takes less of each
+round than the other five lines.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-384 · Group the Building on LLM APIs bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `llm-apis-categories.ts` declares the six lines and
+the twelve rejected ones, the questioner exposes them, and all forty questions
+carry the category first and their old second tag second. `'llm-apis'` is in
+`UNDER_CONVERSION`. Domain 452 and server 319 passing, and the domain linter
+reports 0 errors. The citation dry run reports 40 questions cited, and the
+entry diff reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Tool Calling & Selection | 2 | 3 | 2 | 5 | 12 |
+| Structured Output & Schemas | 2 | 2 | 3 | 1 | 8 |
+| Caching & Reuse | 2 | 2 | 1 | **0** | 5 |
+| Cost & Model Selection | 2 | **0** | 2 | **0** | 4 |
+| Latency & Streaming | 1 | 1 | 1 | **0** | 3 |
+| Failures & Maintenance | 1 | 2 | 1 | 4 | 8 |
+
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Tool Calling & Selection 12 claims,
+Structured Output & Schemas 8, Caching & Reuse 5, Cost & Model Selection 4,
+Latency & Streaming 3, Failures & Maintenance 8. Short of the gate by 56. The
+script counts referenced claims only, so `-14` and `-27` are not in it.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in junior and staff, 1 of 10 in
+mid (`#4`) and 1 of 10 in senior (`#3`).
+
 **Discovered by:** planning E30 on 2026-11-01.
 
 Draw the category lines for `domain/src/llm_apis_questions/`, declare them, retag all forty
@@ -18151,8 +18268,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-385 · Hold the Building on LLM APIs tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-384
+
+**Shipped:** 2026-11-01. `domain/tests/llm-apis-bank.test.ts`, six tests: two
+tags, a known category, the category first only, no empty category, a floor of
+3 and the tiers within a tenth. No-empty-cell is left for QUIZ-391. Domain 458
+passing.
 **Discovered by:** planning E30 on 2026-11-01.
 
 `domain/tests/llm-apis-bank.test.ts`, modelled on
@@ -18168,7 +18290,20 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-386 · Take the Building on LLM APIs ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Three queries, 21 new sources, **24 new
+keyable rows** (`-50` to `-73`, one `strong`). Maturity reads L3 and
+`validate-ledger.mjs` passes. Every keyable row already carried its model
+generation and regime in the Boundary column, so the queries went at the
+lines whose boundary decides an answer. `-24` stays `contested` with the
+reason logged: recent closed-weight models show little or no format tax
+(`-58`), while small and open models pay one (`-16`, `-19`, `-51`). `-60` and
+`-61` bound `-30`: six commercial routers did no better than a random pick
+between two good models. Keyable claims go from 42 to 66. Lines: Tool Calling
+& Selection 12, Structured Output & Schemas 19, Caching & Reuse 5, Cost &
+Model Selection 12, Latency & Streaming 10, Failures & Maintenance 8.
+**Measured rate: 8 keyable claims a query.**
 **Discovered by:** planning E30 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -18186,7 +18321,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-387 · Harvest the folklore the Building on LLM APIs distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 18
+new sources, **six folklore rows** (`-75`, `-78`, `-80`, `-81`, `-82`, `-90`),
+each from a source that names the belief before it measures against it, and
+**18 keyable findings** banked on the way (`-74` to `-97`). Folklore goes from
+6 to 12. Keyable goes from 66 to 84. **Folklore per line:** Tool Calling &
+Selection 1, Structured Output & Schemas 2, Caching & Reuse 2, Cost & Model
+Selection 4, Latency & Streaming 2, Failures & Maintenance 1. No new belief
+came back for Failures & Maintenance or Tool Calling & Selection, and none was
+manufactured. Lines: Tool Calling & Selection 18, Structured Output & Schemas
+19, Caching & Reuse 13, Cost & Model Selection 16, Latency & Streaming 10,
+Failures & Maintenance 8. Measured rate: 6 keyable claims a query.
 **Discovered by:** planning E30 on 2026-11-01.
 
 6 folklore rows serve forty questions today, and 400 questions need
@@ -18202,8 +18349,21 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-388 · Evidence for the thinnest Building on LLM APIs categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-384, QUIZ-386
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 17 new sources, **17
+keyable claims and 1 folklore row** (`-98` to `-115`). By the time it ran,
+QUIZ-387 had lifted Cost & Model Selection to 16, so the pass took the two
+lines furthest from the gate: Failures & Maintenance went from 8 to 17 (shared
+rate limits, model retirement and migration, integration upkeep) and Latency &
+Streaming from 10 to 17 (output length as the driver of latency). The silent
+drift of a named model stays with `llm_fundamentals`, and the deprecated
+library calls that came back were not graded. Keyable claims 101, and only
+Caching & Reuse sits under the gate. Rate 5.7 keyable a query, so no
+re-slice. Lines: Tool Calling & Selection 18, Structured Output & Schemas 19,
+Caching & Reuse 13, Cost & Model Selection 17, Latency & Streaming 17, Failures
+& Maintenance 17. No claim was sent to another ledger.
 **Discovered by:** planning E30 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -18218,8 +18378,19 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-389 · Take the remaining Building on LLM APIs categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-388
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 18 new sources, **16
+keyable claims** (`-116` to `-131`). Caching & Reuse went from 13 to 19 on
+prefix caching, and the other lines moved toward the aim of 20 on batch work,
+parallel and non-blocking tool calls, and JSON repair. **Keyable claims 117,
+every line at 17 or more by hand count**, so the gate holds. `claim-budget.mjs`
+still reports fewer a line because it counts referenced claims only, and
+QUIZ-390 is what makes it report the ledger, as QUIZ-288 recorded for E23.
+Rate 5.3 keyable a query. Folklore 13. Lines: Tool Calling & Selection 21,
+Structured Output & Schemas 22, Caching & Reuse 19, Cost & Model Selection 19,
+Latency & Streaming 19, Failures & Maintenance 17.
 **Discovered by:** planning E30 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -18232,8 +18403,17 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-390 · Map the Building on LLM APIs ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-387, QUIZ-389
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **77 keyable claims are uncovered**
+and listed by line in `## Open gaps`, with the folklore rows by line beside
+them, which is what the rounds draw from. The validator names each as a
+warning and passes. `validate-citation-wiring.mjs` passes and the entry diff
+reads **0 added, 0 changed, 0 removed**, since no boundary of a referenced
+claim changed in E30.
 **Discovered by:** planning E30 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -18249,8 +18429,41 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-391 · Grow the Building on LLM APIs bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-385, QUIZ-390
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 16. Domain 459 and server 319 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Tool Calling & Selection | 5 | 6 | 5 | 7 | 23 |
+| Structured Output & Schemas | 5 | 5 | 6 | 4 | 20 |
+| Caching & Reuse | 5 | 5 | 4 | 4 | 18 |
+| Cost & Model Selection | 5 | 3 | 5 | 3 | 16 |
+| Latency & Streaming | 4 | 4 | 4 | 4 | 16 |
+| Failures & Maintenance | 4 | 5 | 4 | 6 | 19 |
+
+**Zero empty cells of 24, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-392 can run. The round grid for all five rounds was fixed before
+round 1 so that every line ends at 66 or 67 and every cell at 16 or 17. 112
+questions key 108 distinct claims, `claim-usage.mjs` reports zero at the
+ceiling in every line, and 5 new questions record a folklore distractor
+(`-75`, `-80`, `-81`, `-90`, `-100`).
+
+**The scripts ran the round.** The append refused no stem. QUIZ-296 fired as
+filed: each tier file's tenth question ended without a comma, and a scripted
+repair added it after the append. The round was gated on a scratch copy of the
+bank before the apply: one passive key, one setup over the friction budget and
+eleven stems over ten words were fixed in the round file first. Length,
+friction and parallelism 0 on the new questions. QUIZ-384 flagged two
+originals for length (`mid.ts#4`, `senior.ts#3`); both were levelled by
+lengthening their distractors, with no key touched, and length now reads 0 of
+28 in every tier file. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -18272,8 +18485,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-392 · Offer the Building on LLM APIs topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-391
+
+**Shipped:** 2026-11-01. `llm-apis-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state on this branch. `bank-grid.mjs` shows every category at 16 or more and
+no empty cell. Server 319 and frontend 697 passing. No component work: the
+picker has been one component since QUIZ-162. Other epics running in parallel
+may add their own areas to `UNDER_CONVERSION`, and the merge keeps theirs.
 **Discovered by:** planning E30 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -18288,8 +18508,24 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-393 · Grow the Building on LLM APIs bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-391
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor
+ratcheted to 28, zero empty cells, tier spread 1.00x. Lines hold 28 to 34.
+Every one of the 117 keyable claims now carries at least one question: `-14`,
+`-27`, `-54`, `-67`, `-79`, `-109`, `-112`, `-115` and `-121` took their
+first, and the validator reports no warning. `-54` is keyed with the engine
+named in its setup, so it cannot be read against `-129`. The append refused
+nothing. The hand read of every key against its stem changed one distractor
+that a reader could defend (constrained decoding as a fix for output accuracy,
+reworded to state its latency cost). Four answers flagged for length, nine
+option-shape flags and 24 stems or setups over the friction budget were fixed
+in the round file before the apply. Length, friction and parallelism 0 on the
+new questions. Entry diff **72 added, 0 changed, 0 removed**. 184 questions
+over 117 claims, none at the ceiling. 4 questions record a folklore distractor
+(`-20`, `-33`, `-40`, `-44`). Domain 459 and server 319 passing, and the domain
+linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-391 apply, less the
@@ -18298,8 +18534,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-394 · Grow the Building on LLM APIs bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-393
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor
+ratcheted to 40, zero empty cells, tier spread 1.00x. Lines hold 40 to 45.
+Aimed at claims still carrying one question, each asked from a facet that its
+earlier question did not use. The append refused nothing. The hand read found
+every key true against its claim. Fifteen answers flagged for length, fourteen
+option-shape flags and fifteen stems over ten words were fixed in the round
+file before the apply; the short three-word options of this round caused most
+of the length flags. Length, friction and parallelism 0 on the new questions.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. 1 question
+records a folklore distractor (`-13`). Domain 459 and server 319 passing, and
+the domain linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-391 apply, less the
@@ -18308,8 +18556,24 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-395 · Grow the Building on LLM APIs bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-394
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor
+ratcheted to 52, zero empty cells, tier spread 1.00x. Lines hold 52 to 57. The
+cell counts varied from three this round, as the grid fixed before round 1
+set, so that every line ends at 66 or 67 in round 5. The append refused
+nothing. **The hand read caught two keys that a second option could share**
+(a think-commit question where "planning and execution" was also right, and a
+schema-description question where "move every definition into the schema"
+also kept definitions in one place), and one question whose key leaned on the
+folklore row `-33` rather than on `-32`. All three were rewritten in the round
+file before the apply. Seventeen answers flagged for length, seven option-shape
+flags and twenty-one stems over ten words were fixed the same way. Length,
+friction and parallelism 0 on the new questions. Entry diff **72 added, 0
+changed, 0 removed**. None at the ceiling; four claims carry four questions. 2
+questions record a folklore distractor (`-33`, `-80`). Domain 459 and server
+319 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-391 apply, less the
@@ -18318,8 +18582,45 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-396 · Grow the Building on LLM APIs bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-395
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The append refused nothing. Twenty-four answers flagged for
+length, eleven option-shape flags and seventeen stems over ten words were fixed
+in the round file before the apply. The pre-apply read replaced two questions
+whose keys rested on a finding the claim's source reported beside the claim
+rather than in it (idle prefill capacity for `-123`, router transfer for
+`-30`).
+
+**The original forty were brought to the gates.** Twenty-one of them carried
+friction flags and five carried parallelism flags. Their stems were reworded in
+place, five gained a `setup` and two multi-line setups became one line, and
+the five flagged keys were reshaped without changing what they say. **All
+three gates now report 0 flagged in all four tier files**, 400 of 400, and no
+file holds an em or en dash.
+
+**The hand read of all 400 keys against their ledger claims** (a script
+printed each stem, its `c` and its keyed claim side by side) found **two
+defects after the apply**: `junior.ts#63` had the true answer, 8 percent of
+migrations switching provider, in `a` and a wrong 90 percent in `c`, and the
+two were swapped. `senior.ts#66` keyed `-94` but tested how well substring
+judges agree with human annotators, which is eval design and belongs to
+`llm_evaluation`, so it was rewritten in place onto `-94`'s own finding.
+Together with the pre-apply catches recorded on QUIZ-393, QUIZ-395 and this
+ticket, the read changed eight questions. Some keys state a detail that the
+claim's own source reports beyond the claim sentence, such as a mechanism or
+a second figure from the same study; those were kept, since no key
+contradicts its claim.
+
+Entry diff **94 added, 0 changed, 22 removed**: 72 new questions, and 22
+reworded stems that appear as one removal and one addition each, with no index
+moved. 400 questions over 117 claims, **3.42 questions a claim**, none at the
+ceiling. 12 of the 360 new questions record a folklore distractor. Domain 459,
+server 319 and frontend 697 passing, and the domain linter reports 0 errors.
+`NOW.md` and the E30 rows in the epics and summary tables are left to the
+coordinator.
 **Discovered by:** planning E30 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E30 row
