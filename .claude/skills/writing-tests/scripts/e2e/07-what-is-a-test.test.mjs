@@ -31,11 +31,14 @@ describe('7. What the validator reads as a test', () => {
             test.fixme('scores a skipped answer', () => {
                 if (answer.skipped) expect(score).toBe(0);
             });
-        `, fails(1, { controlFlow: [
-            'spec.test.ts:2: if inside a test body (test starts line 1)',
-            'spec.test.ts:6: if inside a test body (test starts line 5)',
-            'spec.test.ts:10: if inside a test body (test starts line 9)',
-        ] }));
+        `, fails(1, {
+            controlFlow: [
+                'spec.test.ts:2: if inside a test body (test starts line 1)',
+                'spec.test.ts:6: if inside a test body (test starts line 5)',
+                'spec.test.ts:10: if inside a test body (test starts line 9)',
+            ],
+            focused: ['spec.test.ts:1: .only runs this and skips every other test in the file'],
+        }));
     });
 
     describe('code that is not a test body', () => {

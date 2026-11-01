@@ -27,9 +27,10 @@ export const spec = strings => ({ 'spec.test.ts': code(strings) });
 
 /**
  * Writes `files` into a fresh folder and runs the validator CLI there.
+ * `flags` go to the CLI before the folder, such as `--info`.
  * Returns its exit code and its report. The folder is removed after the test.
  */
-function validate(context, files) {
+function validate(context, files, flags) {
     const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
     context.after(() => rmSync(folder, { recursive: true }));
     Object.entries(files).forEach(([name, source]) => {
@@ -37,15 +38,21 @@ function validate(context, files) {
         writeFileSync(join(folder, name), source);
     });
 
-    const run = spawnSync(process.execPath, [VALIDATOR, '.'], { cwd: folder, encoding: 'utf8' });
+    const run = spawnSync(process.execPath, [VALIDATOR, ...flags, '.'], { cwd: folder, encoding: 'utf8' });
     return { status: run.status, report: run.stdout };
 }
 
 /** Each kind of finding and its heading, in the order the report prints them. */
 const SECTIONS = [
+    ['mockedOwn', 'Info — mock of your own module'],
+    ['reassigned', 'Info — variable reassigned inside a test'],
     ['helper', 'Warnings — control flow in a helper'],
     ['sameName', 'Warnings — one helper name, different bodies'],
     ['weak', 'Warnings — weak assertion inside a test'],
+    ['environment', 'Warnings — process.env inside a test'],
+    ['network', 'Warnings — real network call inside a test'],
+    ['shared', 'Warnings — state shared between tests'],
+    ['longTest', 'Warnings — long test body'],
     ['copied', 'Failures — copied helper'],
     ['controlFlow', 'Failures — control flow inside a test'],
     ['ambient', 'Failures — ambient state inside a test'],
@@ -54,6 +61,9 @@ const SECTIONS = [
     ['folded', 'Failures — comparison folded into a boolean assertion'],
     ['twice', 'Failures — same test body twice'],
     ['leak', 'Failures — a fake, spy or stub left in place after the test'],
+    ['focused', 'Failures — .only left in a file'],
+    ['unawaited', 'Failures — async assertion with no await'],
+    ['unretried', 'Failures — one-time read inside an e2e assertion'],
 ];
 
 const sections = findings => SECTIONS
@@ -64,13 +74,13 @@ const sections = findings => SECTIONS
 /** The run fails: exit 1, and the report lists `findings` by kind. */
 export const fails = (files, findings) => ({ status: 1, report: `Test files: ${files}\n${sections(findings)}` });
 
-/** The run passes: exit 0, with any warnings in `findings` listed first. */
+/** The run passes: exit 0, with any info and warnings in `findings` listed first. */
 export const passes = (files, findings = {}) => ({
     status: 0,
     report: `Test files: ${files}\n${sections(findings)}\nNo test-body failure, and no copied helper or test.\n`,
 });
 
-/** One case: the validator's result on `files` is exactly `expected`. */
-export function check(title, files, expected) {
-    it(title, context => assert.deepEqual(validate(context, files), expected));
+/** One case: the validator's result on `files`, run with `flags`, is exactly `expected`. */
+export function check(title, files, expected, flags = []) {
+    it(title, context => assert.deepEqual(validate(context, files, flags), expected));
 }

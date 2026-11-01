@@ -172,4 +172,57 @@ describe('1. An assertion that does not run on every pass', () => {
             `,
         }, passes(1));
     });
+
+    describe('a focused test that skips the rest', () => {
+        check('fails on it.only, which runs one test and reports the run green', spec`
+            it.only('scores a correct answer', () => {
+                expect(scoreOf(correctAnswer)).toBe(1);
+            });
+
+            it('scores a wrong answer as zero', () => {
+                expect(scoreOf(wrongAnswer)).toBe(0);
+            });
+        `, fails(1, { focused: ['spec.test.ts:1: .only runs this and skips every other test in the file'] }));
+
+        check('fails on test.only', spec`
+            test.only('shows the score', async ({ page }) => {
+                await expect(page.getByText('Score')).toBeVisible();
+            });
+        `, fails(1, { focused: ['spec.test.ts:1: .only runs this and skips every other test in the file'] }));
+
+        check('fails on describe.only', spec`
+            describe.only('scoring', () => {
+                it('scores a correct answer', () => {
+                    expect(scoreOf(correctAnswer)).toBe(1);
+                });
+            });
+        `, fails(1, { focused: ['spec.test.ts:1: .only runs this and skips every other test in the file'] }));
+
+        check('fails on test.describe.only', spec`
+            test.describe.only('scoring', () => {
+                test('shows the score', async ({ page }) => {
+                    await expect(page.getByText('Score')).toBeVisible();
+                });
+            });
+        `, fails(1, { focused: ['spec.test.ts:1: .only runs this and skips every other test in the file'] }));
+
+        check('passes when no test is focused', spec`
+            it('scores a correct answer', () => {
+                expect(scoreOf(correctAnswer)).toBe(1);
+            });
+        `, passes(1));
+
+        check('passes on .only in a comment', spec`
+            // Use it.only while you debug, and remove it before the commit.
+            it('scores a correct answer', () => {
+                expect(scoreOf(correctAnswer)).toBe(1);
+            });
+        `, passes(1));
+
+        check('passes on it.skip, which skips one test and leaves the rest running', spec`
+            it.skip('scores a skipped answer', () => {
+                expect(scoreOf(skippedAnswer)).toBe(0);
+            });
+        `, passes(1));
+    });
 });

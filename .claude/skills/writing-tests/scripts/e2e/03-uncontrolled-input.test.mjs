@@ -81,4 +81,79 @@ describe('3. An input that the test does not control', () => {
             });
         `, passes(1));
     });
+
+    describe('the environment', () => {
+        const ENVIRONMENT = 'process.env inside a test body; stub it with vi.stubEnv and unstub it in afterEach';
+
+        check('warns on a read of process.env, which differs between machines', spec`
+            it('connects to the database', () => {
+                expect(databaseUrl()).toBe(process.env.DATABASE_URL);
+            });
+        `, passes(1, { environment: [`spec.test.ts:2: ${ENVIRONMENT}`] }));
+
+        check('warns on a write to process.env, which the next test inherits', spec`
+            it('uses the test database', () => {
+                process.env.DATABASE_URL = 'postgres://test';
+                expect(databaseUrl()).toBe('postgres://test');
+            });
+        `, passes(1, { environment: [`spec.test.ts:2: ${ENVIRONMENT}`] }));
+
+        check('passes when vi.stubEnv sets the value and an afterEach unstubs it', spec`
+            afterEach(() => vi.unstubAllEnvs());
+
+            it('reads the stubbed URL', () => {
+                vi.stubEnv('DATABASE_URL', 'postgres://test');
+                expect(process.env.DATABASE_URL).toBe('postgres://test');
+            });
+        `, passes(1));
+
+        check('passes on process.env at module level, which no test body holds', spec`
+            const URL = process.env.DATABASE_URL;
+
+            it('connects to the database', () => {
+                expect(databaseUrl()).toBe(URL);
+            });
+        `, passes(1));
+    });
+
+    describe('the network', () => {
+        check('warns on fetch to a real URL, which fails when the host is down', spec`
+            it('loads the score', async () => {
+                const response = await fetch('https://api.example.com/score');
+                expect(response.status).toBe(200);
+            });
+        `, passes(1, { network: ['spec.test.ts:2: a real network call inside a test body'] }));
+
+        check('warns on axios to a real URL', spec`
+            it('loads the score', async () => {
+                const response = await axios.get('http://localhost:3000/api/score');
+                expect(response.status).toBe(200);
+            });
+        `, passes(1, { network: ['spec.test.ts:2: a real network call inside a test body'] }));
+
+        check('passes when the file stubs fetch, and an afterEach unstubs it', spec`
+            beforeEach(() => vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ status: 200 })));
+            afterEach(() => vi.unstubAllGlobals());
+
+            it('loads the score', async () => {
+                const response = await fetch('https://api.example.com/score');
+                expect(response.status).toBe(200);
+            });
+        `, passes(1));
+
+        check('passes on a relative URL, which names no host', spec`
+            it('builds the score request', () => {
+                expect(requestFor('/api/score').url).toBe('/api/score');
+            });
+        `, passes(1));
+
+        check('passes in a Playwright file, where the network is what the test checks', spec`
+            import { test, expect } from '@playwright/test';
+
+            test('serves the health check', async () => {
+                const response = await fetch('http://localhost:3000/health');
+                expect(response.status).toBe(200);
+            });
+        `, passes(1));
+    });
 });

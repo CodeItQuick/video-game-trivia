@@ -95,14 +95,16 @@ const LEAKS = [
 /** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
 const ASSERTS = /\b(?:expect|assert)\w*\s*[.(]|\.should\b/;
 
-/** Blanks comments and string bodies so keywords inside them do not match. */
+/**
+ * Blanks comments and string bodies so keywords inside them do not match.
+ * One pass, left to right: whichever starts first wins, so the `//` in
+ * `'https://…'` stays inside its string instead of opening a comment.
+ */
 export function blankNoise(source) {
-    return source
-        .replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\n]/g, ' '))
-        .replace(/\/\/[^\n]*/g, match => ' '.repeat(match.length))
-        .replace(/`(?:\\.|[^`\\])*`/g, match => match.replace(/[^\n]/g, ' '))
-        .replace(/'(?:\\.|[^'\\\n])*'/g, match => match.replace(/[^\n]/g, ' '))
-        .replace(/"(?:\\.|[^"\\\n])*"/g, match => match.replace(/[^\n]/g, ' '));
+    return source.replace(
+        /\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/g,
+        match => match.replace(/[^\n]/g, ' '),
+    );
 }
 
 /**
@@ -331,7 +333,114 @@ export function checkFile(path, source) {
         }
     }
 
-    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies, leaks };
+    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
+}
+
+/** Playwright matchers that retry until they pass, so each must be awaited. */
+const WEB_FIRST = 'toBeVisible|toBeHidden|toBeEnabled|toBeDisabled|toBeChecked|toBeEditable|toBeEmpty|toBeFocused|toBeAttached|toBeInViewport|'
+    + 'toHaveText|toContainText|toHaveURL|toHaveTitle|toHaveCount|toHaveValues?|toHaveAttribute|toHaveClass|toHaveCSS|toHaveId|'
+    + 'toHaveJSProperty|toHaveRole|toHaveAccessibleName|toHaveAccessibleDescription|toHaveScreenshot';
+const ASYNC_CHAIN = /^\s*(?:\.\s*not\s*)?\.\s*(?:resolves|rejects)\b/;
+const WEB_FIRST_CHAIN = new RegExp(`^\\s*(?:\\.\\s*not\\s*)?\\.\\s*(?:${WEB_FIRST})\\s*\\(`);
+/** A one-time read: `expect(await locator.isVisible())` checks the page once and never retries. */
+const ONE_TIME_READ = /^\s*await\b[\s\S]*\.\s*(isVisible|isHidden|isEnabled|isDisabled|isChecked|isEditable|textContent|innerText|innerHTML|inputValue|getAttribute|count|title)\s*\(/;
+const PLAYWRIGHT = /['"]@playwright\/test['"]/;
+const FOCUSED = /\b(?:it|test|describe)(?:\s*\.\s*describe)?\s*\.\s*only\s*\(/g;
+const NETWORK_CALL = /\b(?:fetch|axios(?:\s*\.\s*\w+)?|https?\s*\.\s*(?:get|request))\s*\(\s*['"`]https?:\/\//g;
+const NETWORK_CONTROLLED = /stubGlobal\s*\(\s*['"]fetch|\b(?:vi|jest)\.mock\s*\(|\bmsw\b|\bnock\b/;
+const OWN_MODULE_MOCK = /\b(?:vi|jest)\.mock\s*\(\s*['"`]((?:\.{1,2}\/|\/|@\/)[^'"`]*)['"`]/g;
+
+/**
+ * Over this many lines, a test body is a warning. Test size is one of the two
+ * flakiness factors with a strong measured effect (software_testing-84), and
+ * long tests are the flakiest (-19). Set on 2026-11-01 just above the 99th
+ * percentile of the repo's 1,144 test bodies: median 4 lines, p99 18, max 30.
+ */
+export const LONG_TEST_LINES = 20;
+
+/** Matches an assignment to `name`: `name = …`, `name += …`, `name++`, `--name`. */
+const assignmentTo = name => new RegExp(`(?<![.\\w$])${name}\\s*(?:[-+*/%]?=(?![=>])|\\+\\+|--)|(?:\\+\\+|--)\\s*${name}\\b`, 'g');
+
+/**
+ * The checks added on 2026-11-01 from the flakiness and readability claims in
+ * docs/research/practice/software_testing.md. Failures are exact patterns,
+ * warnings are heuristics a reader judges, and info is context for the one
+ * file being edited, printed only with `--info`.
+ */
+function flakeAndReadingFindings(path, source, clean, tests) {
+    const found = { focused: [], unawaited: [], unretried: [], environment: [], network: [], shared: [], longTests: [], mockedOwn: [], reassigned: [] };
+    const at = index => `${path}:${lineOf(clean, index)}`;
+    const playwright = PLAYWRIGHT.test(source);
+    // A comment is blanked to spaces, so a call that starts on a space was in a comment.
+    const live = match => clean[match.index] !== ' ';
+
+    for (const match of clean.matchAll(FOCUSED)) {
+        found.focused.push(`${at(match.index)}: .only runs this and skips every other test in the file`);
+    }
+
+    for (const span of tests) {
+        const body = clean.slice(span.start, span.end);
+
+        // Failures: an assertion that runs too early, or reads the page once.
+        for (const match of body.matchAll(/(\bawait\s+|\breturn\s+|=>\s*)?\bexpect(\s*\.\s*(?:poll|soft))?\s*\(/g)) {
+            const open = span.start + match.index + match[0].length - 1;
+            const close = closingParen(clean, open);
+            if (close === -1) continue;
+            const tail = clean.slice(close + 1);
+            const async = /poll/.test(match[2] ?? '') || ASYNC_CHAIN.test(tail) || (playwright && WEB_FIRST_CHAIN.test(tail));
+            // An expression body starts after its `=>`, so look back past the span for it.
+            const returned = match[1] || /=>\s*$/.test(clean.slice(Math.max(0, span.start - 20), span.start + match.index));
+            if (async && !returned) found.unawaited.push(`${at(open)}: async assertion with no await, so the test can end before it runs`);
+            const read = playwright && clean.slice(open + 1, close).match(ONE_TIME_READ);
+            if (read) found.unretried.push(`${at(open)}: expect(await …${read[1]}()) reads the page once; use a web-first matcher, which retries`);
+        }
+
+        // Warnings: an input the test does not control, and a test too long to read.
+        if (!/\bstubEnv\b/.test(clean)) {
+            for (const match of body.matchAll(/\bprocess\s*\.\s*env\b/g)) {
+                found.environment.push(`${at(span.start + match.index)}: process.env inside a test body; stub it with vi.stubEnv and unstub it in afterEach`);
+            }
+        }
+        // Read the raw source: `stubGlobal('fetch'` names what it stubs in a string.
+        if (!playwright && !NETWORK_CONTROLLED.test(source)) {
+            for (const match of source.slice(span.start, span.end).matchAll(NETWORK_CALL)) {
+                if (clean[span.start + match.index] === ' ') continue;
+                found.network.push(`${at(span.start + match.index)}: a real network call inside a test body`);
+            }
+        }
+        const lines = lineOf(clean, span.end) - lineOf(clean, span.start) - 1;
+        if (lines > LONG_TEST_LINES) found.longTests.push(`${path}:${span.line}: test body is ${lines} lines, over ${LONG_TEST_LINES}`);
+
+        // Info: a let that the test reassigns.
+        for (const declaration of body.matchAll(/\blet\s+([A-Za-z_$][\w$]*)/g)) {
+            // Read from just past the name, so the declaration's own `= …` cannot match.
+            const after = body.slice(declaration.index + declaration[0].length);
+            if (assignmentTo(declaration[1]).test(after)) found.reassigned.push(`${at(span.start + declaration.index)}: ${declaration[1]} is reassigned inside the test`);
+        }
+    }
+
+    // Warning: a let outside the tests that a test assigns and no beforeEach resets.
+    const resets = testBodies(clean, '(?<!\\.)\\bbeforeEach\\s*\\(');
+    for (const declaration of clean.matchAll(/\blet\s+([A-Za-z_$][\w$]*)/g)) {
+        if (tests.some(span => declaration.index > span.start && declaration.index < span.end)) continue;
+        const name = declaration[1];
+        // A test that declares the name itself assigns its own variable, not the shared one.
+        const ownDeclaration = new RegExp(`\\b(?:let|const|var)\\s+${name}\\b`);
+        const assignedInTest = tests.some(span => {
+            const body = clean.slice(span.start, span.end);
+            return !ownDeclaration.test(body) && assignmentTo(name).test(body);
+        });
+        const resetInHook = resets.some(span => assignmentTo(name).test(clean.slice(span.start, span.end)));
+        if (assignedInTest && !resetInHook) found.shared.push(`${at(declaration.index)}: ${name} is shared between tests: a test assigns it and no beforeEach resets it`);
+    }
+
+    // Info: a mock of the project's own module.
+    for (const match of source.matchAll(OWN_MODULE_MOCK)) {
+        if (!live(match)) continue;
+        found.mockedOwn.push(`${at(match.index)}: mock of your own module ${match[1]}; a mock of domain code couples the test to it`);
+    }
+
+    return found;
 }
 
 /**
@@ -447,7 +556,7 @@ export function definitionsIn(source) {
         const span = bodyAfter(clean, afterParams(clean, match.index));
         if (span) add(match[1], 'function', match.index, span.end + 1);
     }
-    for (const match of clean.matchAll(/^(?:export\s+)?const\s+(\w+)\s*(?::[^=\n]+)?=\s*/gm)) {
+    for (const match of clean.matchAll(/^(?:export\s+)?const\s+(\w+)\s*(?::[^=\n]+)?=/gm)) {
         const from = match.index + match[0].length;
         const end = statementEnd(clean, from);
         if (FUNCTION_VALUE.test(clean.slice(from, end).trim())) add(match[1], 'function', match.index, end);
@@ -508,39 +617,33 @@ export function sameNameHelpers(byFile) {
 }
 
 export function main(argv) {
-    const paths = argv.slice(2).length ? argv.slice(2) : DEFAULT_PATHS;
-    const files = paths.flatMap(testFilesUnder);
+    // `--info` adds context lines for the file being edited. They never fail a run.
+    const info = argv.includes('--info');
+    const named = argv.slice(2).filter(argument => argument !== '--info');
+    const files = (named.length ? named : DEFAULT_PATHS).flatMap(testFilesUnder);
 
-    const failures = [];
-    const warnings = [];
-    const weak = [];
-    const ambient = [];
-    const sleeps = [];
-    const unasserted = [];
-    const folded = [];
-    const bodies = [];
-    const leaks = [];
+    const merged = {};
     const definitions = new Map();
 
     for (const file of files) {
         const path = relative(process.cwd(), file).replace(/\\/g, '/');
         const source = readFileSync(file, 'utf8');
-        const result = checkFile(path, source);
-        failures.push(...result.failures);
-        warnings.push(...result.warnings);
-        weak.push(...result.weak);
-        ambient.push(...result.ambient);
-        sleeps.push(...result.sleeps);
-        unasserted.push(...result.unasserted);
-        folded.push(...result.folded);
-        bodies.push(...result.bodies);
-        leaks.push(...result.leaks);
+        for (const [kind, list] of Object.entries(checkFile(path, source))) merged[kind] = [...(merged[kind] ?? []), ...list];
         definitions.set(path, definitionsIn(source));
     }
 
+    const found = kind => merged[kind] ?? [];
+    const failures = found('failures');
+    const warnings = found('warnings');
+    const weak = found('weak');
+    const ambient = found('ambient');
+    const sleeps = found('sleeps');
+    const unasserted = found('unasserted');
+    const folded = found('folded');
+    const leaks = found('leaks');
     const duplicates = duplicatedHelpers(definitions);
     const sameNames = sameNameHelpers(definitions);
-    const twiceWritten = duplicatedTests(bodies);
+    const twiceWritten = duplicatedTests(found('bodies'));
 
     // Each list under its own heading, so no total adds two kinds of finding.
     const report = (heading, entries) => {
@@ -550,9 +653,15 @@ export function main(argv) {
     };
 
     console.log(`Test files: ${files.length}`);
+    report('Info — mock of your own module', info ? found('mockedOwn') : []);
+    report('Info — variable reassigned inside a test', info ? found('reassigned') : []);
     report('Warnings — control flow in a helper', warnings);
     report('Warnings — one helper name, different bodies', sameNames);
     report('Warnings — weak assertion inside a test', weak);
+    report('Warnings — process.env inside a test', found('environment'));
+    report('Warnings — real network call inside a test', found('network'));
+    report('Warnings — state shared between tests', found('shared'));
+    report('Warnings — long test body', found('longTests'));
     report('Failures — copied helper', duplicates);
     report('Failures — control flow inside a test', failures);
     report('Failures — ambient state inside a test', ambient);
@@ -561,8 +670,11 @@ export function main(argv) {
     report('Failures — comparison folded into a boolean assertion', folded);
     report('Failures — same test body twice', twiceWritten);
     report('Failures — a fake, spy or stub left in place after the test', leaks);
+    report('Failures — .only left in a file', found('focused'));
+    report('Failures — async assertion with no await', found('unawaited'));
+    report('Failures — one-time read inside an e2e assertion', found('unretried'));
 
-    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten, leaks];
+    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten, leaks, found('focused'), found('unawaited'), found('unretried')];
     if (failed.some(list => list.length)) return 1;
 
     console.log('\nNo test-body failure, and no copied helper or test.');

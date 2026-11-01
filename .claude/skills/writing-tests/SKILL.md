@@ -50,6 +50,20 @@ false hit fewer. Five checks came in as failures on the same day:
 | One test body written twice in one file | 0 |
 | A fake, spy or stub left in place after the test | 5 in 3 frontend files, all `vi.stubGlobal` |
 
+Nine more checks came in later on 2026-11-01, at three levels:
+
+| Finding | Count | Kind |
+|---|---|---|
+| `.only` left in a file | 0 | failure |
+| Async assertion with no await | 0 | failure |
+| One-time read inside an e2e assertion | 0 | failure |
+| `process.env` inside a test | 22, all in `server/tests` | warning |
+| Real network call inside a test | 0 | warning |
+| State shared between tests | 0 | warning |
+| Test body over 20 lines | 4 | warning |
+| Mock of your own module | 6 | info, with `--info` |
+| Variable reassigned inside a test | 12 | info, with `--info` |
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
@@ -141,13 +155,24 @@ ledger grades came in:
 
 Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
 
-`scripts/e2e/` is a taxonomy of test smells, one file for each of seven
-families, from `1-assertion-does-not-run.test.mjs` to `7-what-is-a-test.test.mjs`.
+`scripts/e2e/` is a taxonomy of test smells, one file for each of ten
+families, from `01-assertion-does-not-run.test.mjs` to
+`10-hard-to-read-or-change.test.mjs`.
 Each rule has several failing variants, each with its reason, and the fixes
 that pass. Read the family file for a worked example of a rule. The shared
 helpers are in `scripts/e2e/validator-cli.mjs`. The validator's own tests run
 with `node --test ".claude/skills/writing-tests/scripts/**/*.test.mjs"` and
 must pass its own checks.
+
+The validator reports at three levels:
+
+- **Failure** (exit 1): an exact pattern that is wrong in every case. Fix it
+  before the commit.
+- **Warning**: a heuristic. Read each one in the file that you touch, and fix
+  it only if it is real. Detectors misclassify more than 70% of cases
+  (software_testing-59), and smell rules are judged too strict (-24).
+- **Info**: context, printed only with `--info`. Pass `--info` only for the
+  file that you write or edit. Across the repo it is noise.
 
 - **Every `expect` runs on every pass.** The whole rule. A test that can complete
   without reaching an assertion is a test that passes when the system is broken.
@@ -211,6 +236,33 @@ must pass its own checks.
   failed assertion before it skips it, and every later test inherits the
   fake. software_testing-15 and -83 (strong). The check reads one file, so a
   setup inside a `support/` helper is not seen.
+- **No `.only` in a committed file.** It runs one test, skips the rest, and
+  reports the run green. Failure. software_testing-93 (moderate).
+- **Await every async assertion.** `resolves`, `rejects`, `expect.poll` and a
+  Playwright web-first matcher need `await` or `return`. Without it the test
+  can end before the assertion runs. Failure. software_testing-14 and -15
+  (strong).
+- **An e2e assertion retries.** `expect(await locator.isVisible())` and the
+  other one-time reads (`textContent`, `count`, …) check the page once. Use a
+  web-first matcher, which retries. Failure, in Playwright files only.
+  software_testing-14 and -15 (strong).
+- **No `process.env` inside a test body.** Stub it with `vi.stubEnv`, and
+  unstub it in `afterEach`. Warning. software_testing-83 (strong).
+- **No real network call inside a test.** `fetch`, `axios` or `http.get` to an
+  `http(s)://` URL fails when the host is down. Stub it or use `msw`. Warning,
+  and not in Playwright files. software_testing-83 (strong).
+- **No `let` that tests share.** A `let` outside the tests that a test assigns
+  makes the result depend on the order. Reset it in `beforeEach`. Warning.
+  software_testing-14 and -15 (strong).
+- **A test body is 20 lines or fewer.** Test size has a strong measured effect
+  on flakiness (software_testing-84, moderate), and long tests are the
+  flakiest (-19, moderate). The limit sits just above the 99th percentile of
+  the 1,144 test bodies in the repo on 2026-11-01: median 4, p99 18, max 30.
+  Warning.
+- **Info only:** a `vi.mock` of a relative or `@/` path couples the test to
+  domain code (software_testing-33 and -34, moderate). A `let` reassigned
+  inside a test carries the highest fault hazard among JavaScript smells
+  (frontend-16, moderate).
 
 ## Fixing the shapes
 
@@ -362,12 +414,12 @@ existing test file, follow steps 1 to 4.
 ### Writing a new test
 
 1. Write the test in the shapes above.
-2. Run the validator on that file:
+2. Run the validator on that file, with `--info`:
    ```bash
-   node .claude/skills/writing-tests/scripts/validate-tests.mjs <file>
+   node .claude/skills/writing-tests/scripts/validate-tests.mjs --info <file>
    ```
-3. Fix every failure in your new test before the commit. Read every weak
-   assertion warning in it.
+3. Fix every failure in your new test before the commit. Read every warning
+   and every info line in it.
 4. Run the file with the command for its package.
 
 Do not stop between these steps. The Stop below is for an existing test. A new
