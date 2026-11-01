@@ -16012,7 +16012,7 @@ Coding branch, rated like every other branch.
 **Shipped:** 2026-11-01. `domain/src/vibe_coding_questions/` holds 40 questions keyed to
 29 claims, with all 7 folklore rows placed as distractors. The coordinator wired
 `vibe-coding` into the factory, the registry and the track, and enabled `vibe_coding`
-in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 4 errors, all in files that E25 did not touch. Playwright did not run, because port 3000 was in use (`edbdcc6`).
+in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 0 errors after `f8fefdf` removed 4 that predated E25. Playwright did not run, because port 3000 was in use (`edbdcc6`).
 
 ---
 
@@ -16075,7 +16075,7 @@ Specs & Planning branch, rated like every other branch.
 **Shipped:** 2026-11-01. `domain/src/agent_specs_questions/` holds 40 questions keyed to
 all 38 keyable claims, with all 8 folklore rows placed as distractors. The coordinator
 wired `agent-specs` into the factory, the registry and the track, and enabled
-`agent_specs` in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 4 errors, all in files that E25 did not touch. Playwright did not run, because port 3000 was in use (`edbdcc6`).
+`agent_specs` in `scripts/generate-citations.mjs`. `validate-quiz.mjs` passes it. Domain 438 tests, server 319 and frontend 697 pass. The domain linter reports 0 errors after `f8fefdf` removed 4 that predated E25. Playwright did not run, because port 3000 was in use (`edbdcc6`).
 
 ---
 
