@@ -16914,12 +16914,133 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+**E28 is complete, 2026-11-01.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 144 rows at L4 with 119
+keyable and 21 folklore, from 43 keyable and 9 folklore at the start. Every one
+of the 400 questions keys a `strong` or `moderate` claim, at **3.36 questions a
+claim**, and none is uncited. Thirteen tickets shipped in one day, and no
+defect was filed. No claim reached the ceiling of five. The line nearest its
+ceiling is Code & Repository Context, 67 questions over 18 claims with twelve
+of them at four, so that line is where the next pass on this bank starts, and
+it needs research first: retrieval over issue trackers and bug reports is still
+unsearched.
+
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. All eight `*-categories.ts` files were read,
+and the eleven other AI ledgers were grepped for retrieval and context
+subjects, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The model's window as a model property: advertised against effective length, needle tests, the middle penalty as a model trait | **llm_fundamentals** | `llm_fundamentals-02` to `-05`. Here `-17` and `-18` keep their two questions and key no new one |
+| Multi-turn degradation of a conversation, including multi-turn retrieval use | **prompting** | `prompting-58` to `-70`, with `-63` on multi-turn retrieval |
+| Agent memory across sessions | **agentic_coding** | `agentic_coding-69` to `-73` |
+| Context files such as AGENTS.md and rule files | **agentic_coding** | `agentic_coding-15` to `-20` |
+| Poisoned knowledge bases and planted retrieval triggers | **ai_security** | `ai_security-12`, `-13` and `-50` |
+| Retrieving tool descriptions for a long tool list | **llm_apis** | `llm_apis-01` and `-02` |
+| Retrieval as a mitigation for made-up answers | **context_retrieval**, by a hand-drawn seam | `-01` to `-05`, `-11`, `-44`. `llm_fundamentals` names this ledger as the owner |
+| What the developer puts in the context, how much and where | **context_retrieval**, by a hand-drawn seam | `-13` to `-16`, `-19` to `-26`, `-43` against no placement claim elsewhere |
+| How an agent finds repository context for a code task | **context_retrieval** | `-37` to `-40`. `agentic_coding` names this ledger as the owner |
+
+**Two seams are drawn by hand and go into the categories file.** The
+long-context seam is the variable that changes: a claim about what the
+developer puts in the context, how much and where, stays here, and a claim
+about the window as a property of the model goes to `llm_fundamentals`. The
+grounding seam: retrieval as a mitigation stays here, and hallucination as a
+model property goes to `llm_fundamentals`.
+
+**One overlap is found and left to the coordinator.** `prompting-52` to `-55`
+grade retrieval and hallucination, and this ledger's header says that
+`prompting` does not. Neither ledger is edited here.
+
+### The vocabulary
+
+Six lines, cut by the decision that a developer makes when a model must answer
+from material it was not trained on: whether the answer rests on a source, how
+the passages are found, how the documents are cut up, which passages go in, how
+a long input is laid out, and what context a code task gets. Each line passes
+all three tests in `CONTEXT.md`. The counts are a hand read of the ledger's
+keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Grounding in Sources | does retrieval stop made-up answers? | retrieval plus a verification step beats either one alone, and the evidence base resists meta-analysis | **10**, `-01` to `-05`, `-07`, `-11`, `-25`, `-41`, `-42` |
+| Search & Ranking | does keyword search still compete with embedding search? | a single-vector embedding cannot return every set of documents a query needs | **10**, `-08`, `-09`, `-27` to `-34` |
+| Chunking & Document Preparation | which chunk size is best? | the baseline decides whether semantic chunking wins | **2**, `-35`, `-36` |
+| Context Selection | does adding more passages help? | a plain retrieve-then-read pipeline in document order matches multi-stage pipelines at an equal token budget | **7**, `-06`, `-10`, `-12` to `-14`, `-22`, `-26` |
+| Long Context & Placement | where in a long prompt does the key fact go? | when long context beats retrieval, and at what cost | **8**, `-15`, `-16`, `-19` to `-21`, `-23`, `-24`, `-43`, plus `-17` and `-18` on the seam |
+| Code & Repository Context | what improves a completion that needs another file? | static dependency context beats retrieval for its cost | **4**, `-37` to `-40` |
+
+No line is at zero, so the "probe first" row of the skill does not fire. The
+order is retag first, then research.
+
+**Embeddings was rejected as a name.** It names a tool class, which is the
+second `CONTEXT.md` test. Search & Ranking names the problem.
+
+**Vector Databases was rejected.** It names a product class, the second test.
+
+**Hallucination was rejected.** `llm_fundamentals` grades it as a model
+property. Retrieval as its mitigation is Grounding in Sources.
+
+**Context Window Limits was rejected.** `llm_fundamentals-02` to `-05` grade it.
+
+**Conversation Memory was rejected.** `prompting` and `agentic_coding` grade it.
+
+**Context Files & Rules was rejected.** `agentic_coding-15` to `-20` grade it.
+
+**Retrieval Poisoning was rejected.** `ai_security-12` and `-13` grade it.
+
+**Tool Retrieval was rejected.** `llm_apis-01` and `-02` grade it.
+
+**Graph Retrieval was rejected.** It names a technique, and its only row,
+`-54`, is `unsupported`.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16 keyable claims a line**,
+`claim-budget.mjs --target 80`, and the aim is 20. The ledger holds 41 keyable
+claims inside the lines, so the gate is **55 claims away**. Chunking & Document
+Preparation, at 2, and Code & Repository Context, at 4, are furthest from it.
+
+### The rounds
+
+Five rounds of 72 over 24 cells, at three a cell. Round 1 fills the four empty
+cells and takes every line past ten.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-358 · Group the Context & Retrieval bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `context-retrieval-categories.ts` declares the six
+lines, the two seams and nine rejected lines, the questioner exposes them, and
+all forty questions carry the category first and their old second tag.
+`'context-retrieval'` is in `UNDER_CONVERSION`. Domain 438 and server 319
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 3 | 1 | **0** | 5 | 9 |
+| Search & Ranking | 2 | 2 | 3 | 1 | 8 |
+| Chunking & Document Preparation | 1 | 1 | **0** | **0** | 2 |
+| Context Selection | 1 | 3 | 2 | 1 | 7 |
+| Long Context & Placement | 2 | 1 | 5 | 2 | 10 |
+| Code & Repository Context | 1 | 2 | **0** | 1 | 4 |
+
+**Four empty cells of 24, a per-category floor of 2, tier spread 1.00x.**
+
+**Claim budget per line**, keyable by hand count against a gate of 16:
+Grounding 10, Search & Ranking 10, Chunking 2, Selection 7, Long Context 8,
+Code 4. `answer-length-stats.mjs` flags 0 of 10 in each tier file.
+`question-friction.mjs` flags 14 of 40, all stems written before this epic.
+A stem change moves a citation entry, so they stay.
 **Discovered by:** planning E28 on 2026-11-01.
 
 Draw the category lines for `domain/src/context_retrieval_questions/`, declare them, retag all forty
@@ -16945,8 +17066,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-359 · Hold the Context & Retrieval tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-358
+
+**Shipped:** 2026-11-01. `domain/tests/context-retrieval-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty category,
+a floor of 2 and the tiers within a tenth, with `TOLERANCE` named for the
+draw. No-empty-cell is left for QUIZ-365. Domain 444 passing.
 **Discovered by:** planning E28 on 2026-11-01.
 
 `domain/tests/context-retrieval-bank.test.ts`, modelled on
@@ -16962,7 +17088,18 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-360 · Take the Context & Retrieval ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, 40 new sources, **37 keyable
+claims** (`-55` to `-86`, `-88` to `-92`: 4 `strong`, 33 `moderate`) and one
+`contested` row, `-87`, on reordering passages for position bias. Every keyable
+row carried a Boundary already, so the pass aimed at the single-source rows and
+the thin lines. `-53` stays `contested` with its reason logged: `-57` keys the
+token-window comparison and `-36` the character-window one. `-09` gained a
+second source. Maturity reads L3 and `validate-ledger.mjs` passes. **Measured
+rate: 6.2 keyable claims a query.** Keyable goes from 43 to 80. Lines by hand
+count: Grounding 16, Search & Ranking 15, Chunking 13, Selection 14, Long
+Context 11, Code 9.
 **Discovered by:** planning E28 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -16980,7 +17117,15 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-361 · Harvest the folklore the Context & Retrieval distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Three queries aimed at the disconnect, 13 new
+sources, **eleven folklore rows** (`-93`, `-95`, `-97`, `-100`, `-107` to
+`-113`), each beside the finding that corrects it, and **ten keyable findings**
+banked on the way (`-94`, `-96`, `-98` to `-106`). Folklore goes from 9 to 20.
+Keyable goes from 80 to 90. Folklore per line: Grounding 2, Search & Ranking 6,
+Chunking 2, Selection 2, Long Context 5, Code 3. Measured rate: 3.3 keyable
+claims a query, with the folklore as the aim.
 **Discovered by:** planning E28 on 2026-11-01.
 
 9 folklore rows serve forty questions today, and 400 questions need
@@ -16996,7 +17141,19 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-362 · Evidence for the thinnest Context & Retrieval categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 5. Three queries, 20 new sources, **14 keyable
+claims** (`-114`, `-115`, `-117` to `-128`) and one `contested` row, `-116`.
+After passes 3 and 4 the thinnest lines were Long Context & Placement at 11,
+Code & Repository Context at 13, and Chunking and Context Selection at 14. The
+pass took Long Context to 16 (routing, cost growth, map-reduce over a long
+context), Code to 18 (API documentation retrieval, outdated APIs, internal API
+context) and Selection to 18 (duplicates, diversity, pruning). No claim went to
+another ledger: the memory rows measure cost and accuracy of retrieval against
+full context, not agent memory. Keyable 104. **Measured rate: 4.7 keyable
+claims a query, so no re-slice.** Lines: Grounding 17, Search & Ranking 19, Chunking
+14, Selection 18, Long Context 16, Code 18.
 **Depends on:** QUIZ-358, QUIZ-360
 **Discovered by:** planning E28 on 2026-11-01.
 
@@ -17012,7 +17169,18 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-363 · Take the remaining Context & Retrieval categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 22 new sources, **15 keyable
+claims** (`-129` to `-142`, `-144`) and one folklore row, `-143`, on citations
+taken as proof. Chunking & Document Preparation went from 14 to 20 on parsing,
+OCR, tables, metadata and overlap. Grounding in Sources went from 17 to 23 on
+citation support in generative search. Long Context went to 18. **Keyable 119,
+117 of them inside the lines, and every line at 16 or more by hand count**:
+Grounding 23, Search & Ranking 19,
+Chunking 20, Selection 19, Long Context 18, Code 18. `claim-budget.mjs` still
+reports per referenced claim, so QUIZ-364 is what makes it read the ledger, as
+QUIZ-288 recorded for security. Rate 5 keyable claims a query. Folklore 21.
 **Depends on:** QUIZ-362
 **Discovered by:** planning E28 on 2026-11-01.
 
@@ -17026,7 +17194,15 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-364 · Map the Context & Retrieval ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **79 keyable claims are uncovered**
+and listed by line in `## Open gaps`, with the folklore per line beside them,
+which is what the rounds draw from. The validator names each as a warning and
+passes. `validate-citation-wiring.mjs` passes, the dry run cites 40 of 40, and
+`citation-entry-diff.mjs --area context_retrieval` reads 0 added, 3 changed, 0 removed against the commit before, and every one of the three is a `boundary` or `sources` field of `-09` or `-53`, which pass 3 edited. No stem moved. The regenerated file ships in this diff, so the rounds diff clean against it.
 **Depends on:** QUIZ-361, QUIZ-363
 **Discovered by:** planning E28 on 2026-11-01.
 
@@ -17043,8 +17219,36 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-365 · Grow the Context & Retrieval bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-359, QUIZ-364
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** Three a cell. The no-empty-cell guard ships in this diff and
+the floor is ratcheted to 14. Domain 445 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 6 | 4 | 3 | 8 | 21 |
+| Search & Ranking | 5 | 5 | 6 | 4 | 20 |
+| Chunking & Document Preparation | 4 | 4 | 3 | 3 | 14 |
+| Context Selection | 4 | 6 | 5 | 4 | 19 |
+| Long Context & Placement | 5 | 4 | 8 | 5 | 22 |
+| Code & Repository Context | 4 | 5 | 3 | 4 | 16 |
+
+**Zero empty cells of 24, floor 14, tier spread 1.00x.** Every line is past
+ten, so QUIZ-366 can run. 112 questions key 109 distinct claims, the most on
+any one claim is two, and 13 new questions carry a folklore distractor. No
+answer was flagged for length by QUIZ-358, so nothing was levelled.
+
+**The scripts ran the round.** The append refused nothing. A pre-append check
+of the batch caught one stem over ten words and one key at plus 40 percent,
+both fixed before the apply, so `answer-length-stats.mjs` reads 0 of 28 per
+tier file. Friction 0 of 72 on the new questions; the 14 flags are all stems
+written before E28. The citation entry diff reads **72 added, 0 changed, 0
+removed**. All four tier files again ended without a trailing comma, the
+QUIZ-296 defect, and a one-line script added it before the build.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -17066,8 +17270,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-366 · Offer the Context & Retrieval topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-365
+
+**Shipped:** 2026-11-01. `context-retrieval-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting state.
+`bank-grid.mjs` shows every category at 14 or more and no empty cell. Server
+319 and frontend 697 passing. No component work: the picker has been one
+component since QUIZ-162.
 **Discovered by:** planning E28 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -17082,8 +17292,19 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-367 · Grow the Context & Retrieval bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-365
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 27, zero empty cells, tier spread 1.00x. Lines: Grounding 33, Search &
+Ranking 33, Chunking 27, Selection 30, Long Context 33, Code 28. The cell quotas
+follow a plan that spreads each cell's remaining need over the rounds left, so
+the thin lines take a fourth question in some tiers. The append refused
+nothing. The pre-append check found no stem, setup or length flag, so
+`answer-length-stats.mjs` reads 0 of 46 per file and nothing was levelled.
+Friction 0 of 72 on the new questions. Entry diff **72 added, 0 changed, 0
+removed**. 184 questions over 119 keyable claims, at most three on any one
+claim, so none is near the ceiling. Domain 445 and server 319 passing.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-365 apply, less the
@@ -17092,8 +17313,19 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-368 · Grow the Context & Retrieval bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-367
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines: Grounding 44, Search &
+Ranking 43, Chunking 41, Selection 43, Long Context 43, Code 42. Aimed at the
+claims still carrying one question, and every keyable claim but `-25` and `-71`
+now carries two or more. The append refused nothing. The pre-append check
+caught one stem at eleven words, shortened before the apply.
+`answer-length-stats.mjs` reads 0 of 64 per file. Friction 0 of 72 on the new
+questions. Entry diff **72 added, 0 changed, 0 removed**. At most three
+questions on any one claim, so none is near the ceiling. Domain 445 and server
+319 passing.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-365 apply, less the
@@ -17102,8 +17334,21 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-369 · Grow the Context & Retrieval bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-368
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. Lines: Grounding 55, Search &
+Ranking 55, Chunking 54, Selection 54, Long Context 55, Code 55. Every keyable
+claim now carries two or more questions, and the most on any one is four
+(`-15`, `-40`). The append refused nothing. The pre-append check caught one
+stem at eleven words and two keys at plus 36 percent, fixed before the apply by
+lengthening the wrong answers, so `answer-length-stats.mjs` reads 0 of 82 per
+file. Friction 0 of 72 on the new questions. Entry diff **72 added, 0 changed,
+0 removed**. Domain 445 and server 319 passing. One full domain run failed
+`game.test.ts` "should handle Staff Developer (extreme) difficulty questions",
+which draws from the default developer bank, and three reruns passed, so it is
+flaky and not this bank.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-365 apply, less the
@@ -17112,8 +17357,32 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-370 · Grow the Context & Retrieval bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-369
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x.
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 17 | 17 | 16 | 17 | 67 |
+| Search & Ranking | 17 | 16 | 17 | 17 | 67 |
+| Chunking & Document Preparation | 16 | 17 | 17 | 16 | 66 |
+| Context Selection | 17 | 16 | 17 | 16 | 66 |
+| Long Context & Placement | 16 | 17 | 17 | 17 | 67 |
+| Code & Repository Context | 17 | 17 | 16 | 17 | 67 |
+
+The append refused nothing. The pre-append check caught three stems at eleven
+words and two keys at plus 36 to 40 percent, fixed before the apply.
+`answer-length-stats.mjs` reads 0 of 100 per file, friction 0 of 72 on the new
+questions, and no em or en dash in any tier file. Entry diff **72 added, 0
+changed, 0 removed**. 400 questions over 119 claims, the most on any one claim
+is four, and 72 distractor references point at folklore or contested rows.
+Domain 445, server 319 and frontend 697 passing, and the domain linter reports
+0 errors. One full server run failed `session-continuity.test.js` on a timeout
+under load, and two isolated reruns and a full rerun passed. The epics table
+and `NOW.md` are left to the coordinator, who merges this branch.
 **Discovered by:** planning E28 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E28 row
