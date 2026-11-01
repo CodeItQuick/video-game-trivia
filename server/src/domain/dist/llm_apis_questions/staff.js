@@ -527,5 +527,203 @@ const llmApisStaffQuestions = [
         tags: ['Failures & Maintenance', 'Gateway Retries'],
         explanation: 'A 2026 study of production LLM services behind an enterprise API management layer found that the latency, cost and quota profile of LLM requests amplified gateway failures and made retries and rate limiting more disruptive than conventional workloads.'
     },
+    {
+        setup: 'Two models score within 7 points of each other when each gets its best of five tries.',
+        question: 'How far apart did repeated-run reliability put such models?',
+        a: 'Within the same 7 points',
+        b: 'Within a single point',
+        c: 'Up to 44 points apart',
+        e: 'Exactly the same score',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Run Reliability'],
+        explanation: 'A 2026 benchmark of 19 models on dependent API workflows found repeated-run reliability separated models by 44 points where best-of-five separated them by 7. A model that can succeed is not a model that does succeed every time.'
+    },
+    {
+        setup: 'You rank the task properties that most lower tool-call accuracy in your product.',
+        question: 'Which property lowered accuracy most across ten 2026 models?',
+        a: 'The number of parameters per function',
+        b: 'Whether parameters were optional',
+        c: 'The number of calls in one response',
+        e: 'The length of the function name',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Call Count'],
+        explanation: 'A 2026 benchmark of ten models found the number of calls needed in one response lowered accuracy most, by a factor of 1.59, ahead of optional parameters at 1.37 and parameter count at 1.22.'
+    },
+    {
+        setup: 'A 2024 study on GPT-3.5, Claude 3 and Gemini 1.5 found that JSON output lowered reasoning accuracy.',
+        question: 'What did later work trace most of that cost to?',
+        a: 'The JSON parser in each SDK',
+        b: 'The provider\'s rate limits',
+        c: 'The schema design and model capacity',
+        e: 'The length of the user prompt',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'The 2024 study found stricter format constraints lowered reasoning accuracy more. Later 2026 work traced most of the cost to schema design, such as answer-first field order, and to model capacity, and found recent closed models show little or no tax.'
+    },
+    {
+        setup: 'On a local 7B to 9B setup, constrained decoding gave valid JSON but some task scores fell.',
+        question: 'What did a 2026 study report beside the validity gain?',
+        a: 'Lower latency and higher scores',
+        b: 'No change in latency or scores',
+        c: 'Higher latency and some lower scores',
+        e: 'Lower latency but lower scores',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Decoding Overhead'],
+        explanation: 'A 2026 study of 7B to 9B models found constrained decoding enforced syntactic validity but added 3.6 to 8.2 times the latency and in several settings degraded task performance substantially. An optimized system prompt reached high output accuracy at near-naive latency.'
+    },
+    {
+        setup: 'You choose constrained-decoding JSON because it used the fewest tokens in your benchmark.',
+        question: 'What do you trade for those tokens, per 2026 work?',
+        a: 'Nothing, since it was also most accurate',
+        b: 'Only a slower parser',
+        c: 'Some accuracy, sharply for some models',
+        e: 'Schema validity on long outputs',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 benchmark found constrained-decoding JSON used the fewest tokens, with slightly lower accuracy overall and significant degradation for some models, while plain JSON generation gave the best accuracy.'
+    },
+    {
+        setup: 'You size a semantic cache from the share of exact repeats in a published study of web services.',
+        question: 'Why should you measure your own traffic first?',
+        a: 'Published shares are always too low',
+        b: 'Repeat shares never change over time',
+        c: 'Shares depend on the workload',
+        e: 'Caches work only on exact repeats',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Repeat Queries'],
+        explanation: 'A 2024 study of ChatGPT-era web services found about 31 percent of queries repeated an earlier one, but other work found hit rates from 5 to 60 percent by query category. The repeat share is a property of the workload, not of LLMs.'
+    },
+    {
+        setup: 'Your agent workflows repeat prompt structures with small variations, and plain matching misses them.',
+        question: 'What did a variation-aware cache cut in 2025 agent workflows?',
+        a: 'Accuracy, by about a third',
+        b: 'Nothing, since agents never repeat',
+        c: 'End-to-end latency, by about 34 percent',
+        e: 'Token use, by about 90 percent',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Structural Reuse'],
+        explanation: 'A 2025 generative cache that synthesized variation-aware responses for structurally similar prompts reached an 83 percent hit rate with minimal incorrect hits, and in agentic workflows it raised the hit rate about 20 percent and cut end-to-end latency about 34 percent.'
+    },
+    {
+        setup: 'A vendor promises its semantic cache will cut API calls by about 69 percent for any application.',
+        question: 'What did 2023 and 2024 deployments find savings depend on?',
+        a: 'The embedding model\'s vendor',
+        b: 'The size of the cache server',
+        c: 'The repetitiveness of the traffic',
+        e: 'The time of day of the traffic',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Cache Savings'],
+        explanation: 'Semantic caches in front of GPT models in 2023 and 2024 cut API calls by up to 68.8 percent on repetitive customer-service queries, with more than 97 percent of hits correct. The savings depend on how repetitive the traffic is.'
+    },
+    {
+        setup: 'Your router is trained to predict a score for each model and pick the best one.',
+        question: 'What did a 2026 study propose to stop routing collapse?',
+        a: 'Training on larger score datasets',
+        b: 'Raising the cost budget further',
+        c: 'Learning model rankings directly',
+        e: 'Removing the cheaper models',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing Collapse'],
+        explanation: 'A 2026 study traced routing collapse to an objective mismatch: routers trained to predict scalar scores flip their rankings on small errors. A decision-aware router that learned model rankings directly cut cost about 17 percent at GPT-4-level performance on RouterBench.'
+    },
+    {
+        setup: 'Within one open model family, the next larger size is twice the cost of yours.',
+        question: 'What did a 2025 study of 26 models advise?',
+        a: 'Always buy the largest size',
+        b: 'Always buy the smallest size',
+        c: 'Test the next size up and down',
+        e: 'Pick the size by its release date',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2025 study of 26 open models found size scaling generally held but with plateaus and local cases where a larger family member did worse, so it advised testing the next smallest and largest model of the same family.'
+    },
+    {
+        setup: 'Your cascade uses a small model\'s raw confidence to decide when to escalate.',
+        question: 'What did 2026 cascade studies replace raw confidence with?',
+        a: 'The length of the answer',
+        b: 'The price of the next model',
+        c: 'A calibrated uncertainty score',
+        e: 'A fixed escalation rate',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Escalation'],
+        explanation: 'A 2024 analysis named the quality estimator as the critical factor in routing and cascading, and two 2026 studies replaced miscalibrated raw confidence with calibrated scores on open models, one with distribution-free accuracy guarantees.'
+    },
+    {
+        setup: 'You cite a 2023 cascade paper that reported up to 98 percent savings against GPT-4.',
+        question: 'What did a 2026 production pilot report instead?',
+        a: 'No savings at all in production',
+        b: 'Savings above 98 percent',
+        c: 'A 58 percent cost cut',
+        e: 'A cost increase from routing',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'GPT-4-era studies from 2023 and 2024 reported savings up to 98 percent, 40 percent of GPT-4 cost and more than 2 times. In production, an 8-week 2026 pilot cut cost 58 percent and a proxy on Claude Code traffic cut it 45.8 percent.'
+    },
+    {
+        setup: 'You plan GPU spending from the assumption that a 70B model is far slower for users than an 8B model.',
+        question: 'What did a five-month public trace find?',
+        a: 'The 70B was nine times slower',
+        b: 'The 8B was always slower',
+        c: 'The two had about equal latency',
+        e: 'The 70B timed out on most requests',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Queuing'],
+        explanation: 'A 2025 to 2026 trace of 337,000 requests to Apertus models found the 8B and 70B models showed nearly the same user-perceived latency despite a 9 times parameter gap, with queuing often driving time to first token.'
+    },
+    {
+        setup: 'You design the transport for token streaming to mobile users on unstable networks.',
+        question: 'What did a 2024 study put into each new packet?',
+        a: 'Only the newest token',
+        b: 'The full answer so far',
+        c: 'New tokens and unacknowledged ones',
+        e: 'A checksum of all tokens',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Streaming Transport'],
+        explanation: 'A 2024 study found one lost packet can block rendering of later tokens in ChatGPT, Claude and Bard. Putting newly generated tokens and still-unacknowledged tokens into each outgoing packet let each packet render alone, which cut the stall ratio by 71 percent in simulation.'
+    },
+    {
+        setup: 'Your embodied voice agent uses an LLM, and its replies take several seconds.',
+        question: 'What did feedback during waits do in 2024 and 2025?',
+        a: 'Made users more impatient',
+        b: 'Had no effect on perception',
+        c: 'Reduced perceived latency',
+        e: 'Helped only text interfaces',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Wait Feedback'],
+        explanation: 'Three 2024 and 2025 studies of LLM-powered chatbots and embodied agents found visible or audible feedback during the wait, such as typing indicators or conversational fillers, reduced perceived latency and its harm to satisfaction, including in virtual reality.'
+    },
+    {
+        setup: 'You triage user bug reports for an AI coding CLI.',
+        question: 'Which symptom was most common across 3.8K issues?',
+        a: 'Crashes at startup',
+        b: 'Slow file indexing',
+        c: 'API errors',
+        e: 'Wrong code style',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Integration Bugs'],
+        explanation: 'A 2026 study of 3.8K public GitHub issues in Claude Code, Codex CLI and Gemini CLI found API errors were the most common symptom at 18.3 percent, and 37.3 percent of bugs stemmed from API, integration or configuration errors.'
+    },
+    {
+        setup: 'Your gateway streams tool-call payloads from several providers through one connection.',
+        question: 'What did a 2026 gateway failure catalog find in streaming?',
+        a: 'Streams that never fail at all',
+        b: 'Slow but fully intact payloads',
+        c: 'Index collisions corrupting tool calls',
+        e: 'Errors only on HTTP 500 codes',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Gateway Corruption'],
+        explanation: 'A 2026 failure catalog of multi-provider LLM serving found a streaming index collision that corrupted tool-call payloads, and a simulated study found non-atomic tool calls cause duplicate actions on retry. Verify tool calls before you act on them.'
+    },
+    {
+        setup: 'Your app routes model calls through a provider-abstraction layer, so you expect painless model retirements.',
+        question: 'What did a GitHub study find for such apps?',
+        a: 'They never once migrated late',
+        b: 'They migrated earlier than the rest',
+        c: 'They migrated late as often as others',
+        e: 'They switched provider every single time',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Abstraction Layers'],
+        explanation: 'A 2024 to 2026 study found an estimated 82 percent of migrations off retired models came after the shutdown date, regardless of repository popularity, prior retirement experience or a provider-abstraction layer. Notice length was what changed the share.'
+    },
 ];
 exports.default = llmApisStaffQuestions;

@@ -18198,8 +18198,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-394 · Grow the Building on LLM APIs bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-393
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 184 to 256.** Floor
+ratcheted to 40, zero empty cells, tier spread 1.00x. Lines hold 40 to 45.
+Aimed at claims still carrying one question, each asked from a facet that its
+earlier question did not use. The append refused nothing. The hand read found
+every key true against its claim. Fifteen answers flagged for length, fourteen
+option-shape flags and fifteen stems over ten words were fixed in the round
+file before the apply; the short three-word options of this round caused most
+of the length flags. Length, friction and parallelism 0 on the new questions.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. 1 question
+records a folklore distractor (`-13`). Domain 459 and server 319 passing, and
+the domain linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-391 apply, less the

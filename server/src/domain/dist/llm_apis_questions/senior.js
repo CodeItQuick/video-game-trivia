@@ -527,5 +527,203 @@ const llmApisSeniorQuestions = [
         tags: ['Failures & Maintenance', 'Deprecation Notice'],
         explanation: 'A 2024 to 2026 study of migrations off retired models found 89 percent committed after shutdown under Anthropic\'s 60 to 114 days of notice against 13 percent under OpenAI\'s one-year notice. Repository popularity and a provider-abstraction layer did not change the share.'
     },
+    {
+        setup: 'Your tool-using model must either act or answer, with no option to wait or ask.',
+        question: 'What did a 2024 study add to reduce tool hallucination?',
+        a: 'A larger catalog of tools',
+        b: 'A higher sampling temperature',
+        c: 'Actions to defer or ask',
+        e: 'Longer descriptions for each tool',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Clarifying Actions'],
+        explanation: 'A 2024 study expanded the tool-use action space with indecisive actions so that a model could defer a call, seek clarification or adjust its tool choice, which reduced tool hallucinations and improved task reliability and efficiency.'
+    },
+    {
+        setup: 'Your agent must combine several tools in one step, which JSON tool calls make awkward.',
+        question: 'Why did code actions do better in a 2024 study?',
+        a: 'They need no sandbox',
+        b: 'They avoid all tool errors',
+        c: 'Code composes several tools at once',
+        e: 'Code runs faster than JSON',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Code Actions'],
+        explanation: 'A 2024 study of 17 LLMs found executable code actions raised success by up to 20 percent over JSON or text formats, partly because code can compose several tools and revise earlier actions. Running generated code still needs a sandbox.'
+    },
+    {
+        setup: 'Your local 7B function-calling layer keeps 100 percent schema adherence at temperature 0.',
+        question: 'What did a 2026 study find the trade-off was?',
+        a: 'Lower correctness than the plain code',
+        b: 'A larger codebase to maintain',
+        c: '100 to 1,600 times the latency',
+        e: 'Frequent invalid arguments in calls',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Function Calling Cost'],
+        explanation: 'A 2026 controlled study on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B found function calling added 200 to 800 ms, 100 to 1,600 times the latency of deterministic code, while the codebase shrank by about a third. The cost was latency, not correctness.'
+    },
+    {
+        setup: 'You count on constrained decoding to fix your small model\'s multi-step function calls.',
+        question: 'Where did a 2026 study find constrained decoding\'s reach ends?',
+        a: 'At type coercion errors',
+        b: 'At missing JSON braces',
+        c: 'Where schema conformance ends',
+        e: 'At keys outside the schema',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 study of 0.6B to 4B models found constrained decoding eliminated all structural failures and rescued type-coercion errors, while instruction-semantic failures such as multi-step function calling resisted it. Its reach ends exactly where schema conformance ends.'
+    },
+    {
+        setup: 'You must choose a structured-generation engine for a high-throughput JSON service.',
+        question: 'What did 2024 and 2025 engine studies find about overhead?',
+        a: 'All engines add the same overhead',
+        b: 'Overhead always exceeds 3 times',
+        c: 'Engines differ, some near zero',
+        e: 'Overhead depends only on model size',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Decoding Overhead'],
+        explanation: 'A 2024 grammar engine reported up to 100 times faster grammar execution and near-zero overhead in end-to-end serving, and a 2025 engine cut time per output token by up to 40 percent. Unoptimized local setups measured 3.6 to 8.2 times the latency in 2026.'
+    },
+    {
+        setup: 'Your schema has ambiguous field names that made sense to the developers who wrote it.',
+        question: 'How fast did rewriting it cut extraction errors in 2025?',
+        a: 'Not at all, even after many retries',
+        b: 'By half after ten retries',
+        c: 'By 92 percent within the first retry',
+        e: 'Only after fine-tuning the model',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Schema Design'],
+        explanation: 'A 2025 industry study treated JSON schemas as a contract the model reads, rewrote them for model consumption and cut extraction errors by 92 percent within the first retry, with up to 64.7 percent better accuracy on one dataset.'
+    },
+    {
+        setup: 'Your agent workflow knows which agent runs next, but the cache evicts by least recent use.',
+        question: 'What did schedule-aware eviction give in 2025?',
+        a: 'No speedup over LRU eviction',
+        b: 'A slowdown from extra bookkeeping',
+        c: 'Up to 2.19 times speedup',
+        e: 'Gains only for single workflows',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Eviction'],
+        explanation: 'A 2025 study abstracted the agent schedule as a step graph and evicted cache entries by how soon each agent would run, with background prefetching. It gave up to 1.83 times speedup for single workflows and 2.19 times with many concurrent workflows.'
+    },
+    {
+        setup: 'Repeated requests share a solution structure but differ in output schema and numeric constants.',
+        question: 'What share took the reuse-only path in a 2026 benchmark?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 80 percent',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Step Reuse'],
+        explanation: 'In a 2026 micro-benchmark on math and JSON variants, 79.7 percent of requests took the reuse-only path, 5.4 percent needed patching and 14.9 percent skipped reuse, while mean latency fell from 2.13 to 0.67 seconds.'
+    },
+    {
+        setup: 'Your chat cache must answer follow-up questions whose meaning depends on earlier turns.',
+        question: 'How much faster were context-aware cache hits than model calls?',
+        a: 'About the same speed',
+        b: 'About twice as fast',
+        c: 'About ten times faster',
+        e: 'About a thousand times faster',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Multi-Turn Caching'],
+        explanation: 'A 2025 context-aware cache for multi-turn dialogue matched on the current query and the conversation history, improved precision and recall, and served cached responses with about 10 times lower latency than calling the LLM.'
+    },
+    {
+        setup: 'Your cascade must adapt when you add or remove models from its pool.',
+        question: 'What did a 2026 cluster-then-escalate cascade need to adapt?',
+        a: 'A full retraining for each change',
+        b: 'Human preference labels',
+        c: 'Only labels of task correctness',
+        e: 'A manual threshold per model',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Cascades'],
+        explanation: 'A 2026 two-stage cascade clustered queries, assigned each cluster its most cost-effective model and escalated low-quality outputs. It needed only task-correctness labels, adapted to changes in the model pool without manual reconfiguration, and kept 97 to 99 percent of the strongest model\'s accuracy.'
+    },
+    {
+        setup: 'You plan to squeeze the last two points of accuracy by moving to a much larger model.',
+        question: 'What did a 2026 efficiency study find those points cost?',
+        a: 'About the same as earlier gains',
+        b: 'Less energy than earlier gains',
+        c: 'Orders of magnitude more energy',
+        e: 'No extra energy at all',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Efficiency Frontier'],
+        explanation: 'A 2026 study of more than 70 small models found the efficiency landscape formed a Pareto frontier: initial increases in energy bought large gains, while the last percentage points of performance needed orders of magnitude more energy.'
+    },
+    {
+        setup: 'You want to pick a model per request without calling every model first.',
+        question: 'What did a 2024 study predict to make that choice?',
+        a: 'The user\'s monthly budget alone',
+        b: 'The length of the prompt alone',
+        c: 'The output quality of each model',
+        e: 'The provider\'s current server load',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Model Selection'],
+        explanation: 'A 2024 study predicted each LLM\'s output quality without invoking it, then chose models by an optimization over quality, cost and latency, and also trimmed tokens in a quality-aware way. Costs fell 40 to 90 percent while quality rose 4 to 7 percent.'
+    },
+    {
+        setup: 'Your scheduler uses a single predicted output length for each request.',
+        question: 'Why did a 2026 study reject a point estimate?',
+        a: 'Lengths are fixed by the prompt',
+        b: 'Lengths are identical across requests',
+        c: 'Lengths are stochastic and heavy-tailed',
+        e: 'Lengths depend only on temperature',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Output Distribution'],
+        explanation: 'A 2026 study argued that output length is uncertain by nature, set by when the end token is sampled, and found it heavy-tailed and well fitted by a log-t distribution. A tail-aware score cut per-token latency 2.31 times against point-estimate scheduling.'
+    },
+    {
+        setup: 'You let your agent call a tool as soon as it has enough of the instruction to guess the tool.',
+        question: 'What did a 2026 study gate early calls on?',
+        a: 'The user\'s current typing speed',
+        b: 'A fixed time delay per call',
+        c: 'A complete and stable tool state',
+        e: 'The model\'s sampling temperature',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Early Invocation'],
+        explanation: 'A 2026 study separated tool planning from tool execution and committed a call only when a discriminator judged the tool state complete and stable, with known arguments and no missing ones. That improved accuracy and reliability over incremental baselines.'
+    },
+    {
+        setup: 'Your Mixture-of-Agents pipeline improves answers but adds a long wait before the first token.',
+        question: 'How much did staircase streaming cut time to first token?',
+        a: 'By about 5 percent only',
+        b: 'By about 30 percent',
+        c: 'By up to 93 percent',
+        e: 'It did not change at all',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Pipeline Streaming'],
+        explanation: 'A 2025 study began generating the final response as soon as partial outputs arrived from earlier stages, which cut time to first token by up to 93 percent while keeping response quality.'
+    },
+    {
+        setup: 'Your team assumes LLM API questions are as easy to get answered as other programming questions.',
+        question: 'How hard were LLM API forum questions in 2024?',
+        a: 'Easier than most other topics',
+        b: 'About the same as other topics',
+        c: 'Hard, with many left unresolved',
+        e: 'Unanswerable in every case',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Developer Support'],
+        explanation: 'A 2024 study of 29,057 OpenAI developer forum questions rated LLM API questions as hard, and a study of Stack Overflow found 79.03 percent of LLM questions without an accepted resolution, far more than in established fields.'
+    },
+    {
+        setup: 'You look for the main source of LLM-specific technical debt inside OpenAI integrations.',
+        question: 'What did a 2025 study find was the leading source?',
+        a: 'Hard-coded API keys',
+        b: 'Missing unit tests',
+        c: 'Prompt configuration',
+        e: 'Outdated SDK versions',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Technical Debt'],
+        explanation: 'A 2025 study of 93,142 Python files found OpenAI integrations held 54.49 percent of LLM-specific self-admitted technical debt, with prompt configuration the leading source.'
+    },
+    {
+        setup: 'Your fallback provider has a strict rate limit, and many clients fail over to it at once.',
+        question: 'What did a 2026 failover study say retries need?',
+        a: 'Immediate retries with no delay',
+        b: 'One retry per client, then give up',
+        c: 'Asynchronous backoff with jitter',
+        e: 'Retries only after a full minute',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Failover'],
+        explanation: 'A 2026 benchmark of 750 failover events found that asynchronous exponential backoff with jitter is needed to prevent cascading retry storms against strict-limit fallback APIs, and that forwarding history preserved 99.2 percent of conversational context.'
+    },
 ];
 exports.default = llmApisSeniorQuestions;

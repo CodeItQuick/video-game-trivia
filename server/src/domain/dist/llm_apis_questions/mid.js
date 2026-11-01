@@ -528,5 +528,203 @@ const llmApisMidQuestions = [
         tags: ['Failures & Maintenance', 'Integration Bugs'],
         explanation: 'A 2026 study of 3.8K public GitHub issues found that 37.3 percent of bugs in Claude Code, Codex CLI and Gemini CLI came from API, integration or configuration errors, and API errors were the most common symptom at 18.3 percent.'
     },
+    {
+        setup: 'Your open-weight agent stops calling tools once you add a JSON Schema to the reply.',
+        question: 'What did a 2026 study find restores tool calls?',
+        a: 'Removing all of the tool descriptions',
+        b: 'Raising the model\'s sampling temperature',
+        c: 'Running tools and schema in two passes',
+        e: 'Adding more tools to every request',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Tool Suppression'],
+        explanation: 'A 2026 study traced tool suppression to the schema\'s grammar mask making tool-call tokens unreachable, and a transparent two-pass execution that ran tools first and then generated the schema-constrained reply restored tool invocation without retraining.'
+    },
+    {
+        setup: 'You compare a separate critic model with asking the main model to check its own tool calls.',
+        question: 'Which did a 2025 dialogue study find more accurate?',
+        a: 'Self-correction by the main model',
+        b: 'Neither, since both added nothing',
+        c: 'Feedback from a separate critic model',
+        e: 'Zero-shot prompting with no check',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Error Critics'],
+        explanation: 'A 2025 study on the Schema-Guided Dialogue dataset found a separate critic trained on eight tool-call error types raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction.'
+    },
+    {
+        setup: 'Your team uses one fixed strategy for every tool response, whatever its size.',
+        question: 'What did a 2025 study find decides the best strategy?',
+        a: 'The model vendor alone',
+        b: 'The programming language of the tool',
+        c: 'The response size and reasoning needed',
+        e: 'The time of day of the call',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Tool Outputs'],
+        explanation: 'A 2025 study of 15 open and closed models found the best tool-response processing strategy depended on the nature and size of the tool output and the complexity of the reasoning required, and strategy choice moved results by 3 to 50 percent.'
+    },
+    {
+        setup: 'You tune the system prompt carefully but name schema keys `a`, `b` and `c` under constrained decoding.',
+        question: 'What did a 2026 study find about schema keys?',
+        a: 'They do not enter the model\'s context',
+        b: 'They matter only without constraints',
+        c: 'They act as an instruction channel',
+        e: 'They affect only the parsing speed',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Schema Wording'],
+        explanation: 'A 2026 study found schema-key tokens enter the model\'s context and act as an implicit instruction channel under constrained decoding. Changing only the key wording moved accuracy up for some models and down for others across seven models.'
+    },
+    {
+        setup: 'Your format success rate varies widely from task to task with the same model.',
+        question: 'What range did a 2024 benchmark of six tasks find?',
+        a: 'Between 95 and 100 percent',
+        b: 'Between 50 and 60 percent',
+        c: 'Anywhere from 0 to 100 percent',
+        e: 'Exactly 82 percent on every task',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Output Shapes'],
+        explanation: 'A 2024 benchmark on Gemini 1.5 Pro and a 4-bit Llama 3 8B found 82.55 percent format success on average across 24 experiments, with results from 0 to 100 percent by task, model and prompting strategy.'
+    },
+    {
+        setup: 'Your open-weight model loses accuracy in JSON, and you blame the constrained decoder.',
+        question: 'Where did a 2026 study find most loss enters?',
+        a: 'In the JSON parser of the SDK',
+        b: 'In the constrained decoder itself',
+        c: 'In the format instruction itself',
+        e: 'In the tokenizer of the model',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Format Tax'],
+        explanation: 'A 2026 study of six open-weight and four API models found sampling bias from constrained decoding explained only a fraction of the format tax. Format-requesting instructions alone caused most of the loss, before any decoder constraint was applied.'
+    },
+    {
+        setup: 'You compare embedding models for a semantic cache using PR-AUC from an offline benchmark.',
+        question: 'What did a 2026 study find PR-AUC ignores?',
+        a: 'The size of the embedding vectors',
+        b: 'The language of the queries',
+        c: 'The scores at a fixed threshold',
+        e: 'The cost of the embedding calls',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Cache Model Choice'],
+        explanation: 'A 2026 study found PR-AUC measures how well scores rank and ignores whether they are usable at a fixed threshold, so models with the highest PR-AUC were often the worst in operation. It proposed a cache-aware precision metric.'
+    },
+    {
+        setup: 'You compare a semantic cache design against GPTCache on real chat-service logs.',
+        question: 'What gains did a 2024 study report for its design?',
+        a: 'No gain over GPTCache',
+        b: 'About 5 percent more hits',
+        c: 'About 63 percent more hits',
+        e: 'Hits only on exact repeats',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'A 2024 study on real human-to-LLM chat data found existing caches failed to use semantic connections, and its design raised the cache hit ratio by 63 percent and token savings by 77 percent relative to GPTCache.'
+    },
+    {
+        setup: 'Your prefix cache shares GPU memory with active requests, and memory runs tight at peak.',
+        question: 'What did a 2026 benchmark find happens to first-token savings?',
+        a: 'They grow under memory pressure',
+        b: 'They stay the same at any memory level',
+        c: 'They shrink under memory pressure',
+        e: 'They vanish only on short prompts',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 H100 benchmark of vLLM and TensorRT-LLM found a regime where prefix reuse gave substantial first-token latency reductions and a regime where cache pressure eroded them. Memory, not concurrency, set the limit.'
+    },
+    {
+        setup: 'Your router picks a model but always takes exactly one answer from it.',
+        question: 'Why did a 2025 study find such routers overspend?',
+        a: 'Large models are always the cheaper option',
+        b: 'Small models refuse most of the queries',
+        c: 'One small answer often loses to the large',
+        e: 'Routers cannot read any query difficulty',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2025 study found routers that take a single response from a small model end up overusing the large model, because one small-model answer is often not good enough. Sampling several small answers and keeping the best cut cost up to 60 percent with under 1 percent quality drop.'
+    },
+    {
+        setup: 'You can choose both the model and the reasoning strategy for each query, under a budget.',
+        question: 'What did a 2025 routing table cut while matching accuracy?',
+        a: 'Accuracy, to save more money',
+        b: 'Latency only, with cost unchanged',
+        c: 'Tokens and cost, up to 60 percent',
+        e: 'Nothing, since strategies cost the same',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Strategy Routing'],
+        explanation: 'A 2025 study built a routing table that estimated cost and performance for model and strategy pairs, and it matched or beat the best single model while cutting token use and API cost by up to 60 percent.'
+    },
+    {
+        setup: 'A router calibrated on math queries between two models now serves general-knowledge questions.',
+        question: 'What did a 2026 conformal routing study find about this?',
+        a: 'Routability is the same for every task',
+        b: 'Routability depends only on price',
+        c: 'Routability depends on pair and task',
+        e: 'Routability depends on query length',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Routability'],
+        explanation: 'A 2026 study routing between Mixtral-8x7B and GPT-4 on GSM8K and MMLU, plus all ten Router-Bench models, found routability jointly dependent on the model pair and the task. A validation-tuned baseline crossed its violation bound on GSM8K.'
+    },
+    {
+        setup: 'You study how long LLM answers and long waits together shape user satisfaction.',
+        question: 'What relationship did a 2025 study of 178 users find?',
+        a: 'No relationship with latency',
+        b: 'A simple straight-line decline',
+        c: 'Non-linear, in latency and length',
+        e: 'Only answer length mattered',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Waiting Satisfaction'],
+        explanation: 'A 2025 controlled study with 2,189 ratings from 178 crowd workers in an emulated interface found significant non-linear relationships between end-to-end latency, response length and waiting-time satisfaction.'
+    },
+    {
+        setup: 'Your time to first token is high, and you assume prompt processing is the cause.',
+        question: 'What did a public serving trace find often drives it?',
+        a: 'The size of the model',
+        b: 'The length of the output',
+        c: 'The wait in the queue',
+        e: 'The user\'s network',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Queuing'],
+        explanation: 'A 2025 to 2026 trace of 337,000 requests to Apertus models found time to first token was often driven by queuing rather than prefill compute, especially for small requests. Fix the queue before you shrink the model.'
+    },
+    {
+        setup: 'You picked your model and prompt style in tests with no output limit, then add a strict budget.',
+        question: 'What did a 2025 study find about that earlier choice?',
+        a: 'It stays best under any budget',
+        b: 'It improves under a budget',
+        c: 'It may no longer be best',
+        e: 'It fails only on long prompts',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Length Budgets'],
+        explanation: 'A 2025 study of about 30 LLMs found that under strict output-length budgets the best model size and prompt style changed from the unconstrained choice. Evaluate under the latency budget you will ship.'
+    },
+    {
+        setup: 'Your team edits prompts during feature work without tests that check model responses.',
+        question: 'What risk did a 2024 study of prompt changes find?',
+        a: 'Changes never affect model responses',
+        b: 'Changes only affect response length',
+        c: 'Inconsistencies and misaligned responses',
+        e: 'Changes break only the build',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Prompt Changes'],
+        explanation: 'A 2024 study of 1,262 prompt changes in 243 repositories found most changes came during feature development, only 21.9 percent were documented, and changes could introduce logical inconsistencies and misalign with the model\'s responses.'
+    },
+    {
+        setup: 'Your self-hosted model runs but produces wrong output rather than crashing.',
+        question: 'What did a 2026 failure study link this symptom to?',
+        a: 'Network outages',
+        b: 'GPU memory errors',
+        c: 'Tokenizer defects',
+        e: 'Prompt injection',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Self-Hosting'],
+        explanation: 'A 2026 study of 705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems found runtime crashes signaled infrastructure friction, while incorrect functionality was a signature of internal tokenizer defects.'
+    },
+    {
+        setup: 'Your enterprise gateway handles LLM traffic and conventional API traffic with the same rate limits.',
+        question: 'What did a 2026 gateway study find for LLM traffic?',
+        a: 'Limits never triggered on LLM calls',
+        b: 'Retries were cheaper than usual',
+        c: 'Retries and limits hurt more',
+        e: 'LLM calls needed no gateway',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Rate Limits'],
+        explanation: 'A 2026 enterprise gateway study found that the latency, cost and quota profile of LLM requests made retries and rate limiting more disruptive than conventional workloads, and an agent study ranked rate limiting the most damaging injected fault.'
+    },
 ];
 exports.default = llmApisMidQuestions;

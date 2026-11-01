@@ -533,5 +533,203 @@ const llmApisJuniorQuestions = [
         tags: ['Failures & Maintenance', 'Provider Outages'],
         explanation: 'A study of eight services from three providers, with incident data up to 2024, found weekly and monthly periodicity in failures, with Claude failing more often and ChatGPT taking longer to recover. Provider behavior will have changed since, so measure your own.'
     },
+    {
+        setup: 'A teammate wants to give the model every available tool, so that it can always pick the right one.',
+        question: 'What did 2025 and 2026 tool-selection studies find?',
+        a: 'More tools always meant better picks',
+        b: 'The tool count made no difference',
+        c: 'Picks got worse as the list grew',
+        e: 'Only duplicate tool names caused errors',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Tool Selection'],
+        explanation: 'Tool-calling accuracy fell as more tools were offered at once, by up to 85 percent in long-context models, and selection fell to 13.62 percent when every MCP tool was shown against 43.13 percent with a retrieved shortlist. On Claude Sonnet 4.6, an adaptive short list beat a fixed list of five.'
+    },
+    {
+        setup: 'Your assistant serves Chinese and Igbo speakers, and tool calls fail more often than in English.',
+        question: 'What did inference-time fixes achieve in a 2026 study?',
+        a: 'They removed every language-induced error',
+        b: 'They made results worse than no fix',
+        c: 'They helped but stayed below English results',
+        e: 'They worked only for Chinese speakers',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Multilingual Calls'],
+        explanation: 'A 2026 benchmark in Chinese, Hindi and Igbo traced many failures to parameter values written in the user\'s language. Several inference-time strategies reduced these errors substantially, and none of them fully recovered English-level performance.'
+    },
+    {
+        setup: 'You switch independent tool calls from one-at-a-time to parallel, and worry that accuracy will drop.',
+        question: 'What did a 2023 study find happened to accuracy?',
+        a: 'It fell sharply with parallel calls',
+        b: 'It fell slightly as the price of speed',
+        c: 'It rose by up to about 9 percent',
+        e: 'It changed only for open models',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Parallel Calls'],
+        explanation: 'A 2023 study that planned and ran independent function calls in parallel found accuracy rose by up to about 9 percent against a sequential ReAct loop, alongside latency gains of up to 3.7 times and cost savings of up to 6.7 times.'
+    },
+    {
+        setup: 'You consider strict constrained decoding for every model in your fleet, from 0.5B to 8B.',
+        question: 'Where did 2026 studies find it can lower accuracy?',
+        a: 'On the largest models with simple schemas',
+        b: 'Nowhere, since it only enforces syntax',
+        c: 'On smaller models and complex grammars',
+        e: 'Only on classification tasks',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'Three 2026 studies on 0.5B to 8B models found constrained decoding always produced valid structure but did not reliably raise semantic accuracy, and it could degrade results for smaller models or complex grammars. Test it per model and per grammar.'
+    },
+    {
+        setup: 'You plan to fix truncated JSON replies with simple deterministic rules instead of a second model call.',
+        question: 'What overhead did a 2026 study measure for such rules?',
+        a: 'About one extra second per reply',
+        b: 'About the cost of a model call',
+        c: 'Under a millisecond per reply',
+        e: 'Several seconds on long replies',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'JSON Repair'],
+        explanation: 'A 2026 study of early-exit decoding found that simple deterministic repair rules reached 100 percent parse success with sub-millisecond overhead, and the deeper exit layers were already stable. A mechanical fix for a mechanical failure is cheap.'
+    },
+    {
+        setup: 'Your tasks need strict compliance with a nested schema, and you consider plain CSV to save tokens.',
+        question: 'Which format did a 2026 study find suits such tasks?',
+        a: 'CSV with no validation at all',
+        b: 'Free prose that a script parses later',
+        c: 'JSON with validation or constraints',
+        e: 'TSV with the schema in a comment',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Output Formats'],
+        explanation: 'A 2026 study comparing formats found CSV and TSV performed well for flat tabular tasks, while JSON with validation or constrained decoding suited tasks where stability and schema compliance were critical. Pick the format by the shape of the data.'
+    },
+    {
+        setup: 'An EdTech app grades student answers with GPT-4 and considers a semantic cache.',
+        question: 'What share could the cache serve in a 2025 study?',
+        a: 'About 5 percent',
+        b: 'About 15 percent',
+        c: 'About 45 percent',
+        e: 'About 95 percent',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'A 2025 study on 94,913 answers from 20,639 students found that 45.1 percent of GPT-4 grading requests could be served from a semantic cache, with hits 4 to 12 times faster than a model call.'
+    },
+    {
+        setup: 'You expect prefix caching to help less as more users hit your server at the same time.',
+        question: 'What did a 2026 H100 benchmark find about concurrency?',
+        a: 'Concurrency removed the benefit entirely',
+        b: 'Concurrency doubled the benefit',
+        c: 'Concurrency barely changed cache effectiveness',
+        e: 'Concurrency mattered only for long outputs',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 benchmark on an NVIDIA H100 found that cache effectiveness was largely insensitive to concurrency and output length. Cache memory pressure was what eroded the first-token savings, and the remaining differences came from the scheduling layer.'
+    },
+    {
+        setup: 'Your multi-agent workflow often recomputes an agent\'s fixed prompt even though the server caches prompts.',
+        question: 'What did a 2025 study find was evicting those prompts?',
+        a: 'A cache too small for any prompt',
+        b: 'A bug in the agent framework',
+        c: 'Least-recently-used eviction just before each reuse',
+        e: 'Prompts that changed on every call',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Cache Eviction'],
+        explanation: 'A 2025 study of multi-agent workflows found least-recently-used eviction often discarded an agent\'s cached prompt shortly before that agent ran again. Eviction that knew the workflow schedule gave up to 2.19 times speedup.'
+    },
+    {
+        setup: 'You sample a 13B code model five times but have no unit tests to pick the best output.',
+        question: 'How did ranking the outputs compare with one 70B output?',
+        a: 'It beat the 70B output by 15 percent',
+        b: 'It matched the 70B output exactly',
+        c: 'It fell short of the 70B output',
+        e: 'It beat the 70B output on every task',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2024 matched-budget study found that five 13B samples beat one 70B output by up to 15 percent when unit tests picked the winner. Without unit tests, ranking-based selection from the small model fell short of a single output from the larger one.'
+    },
+    {
+        setup: 'Your company runs log summarization and bulk translation on the same GPUs as live chat.',
+        question: 'What share of GPUs did such work use in 2026?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'Up to 30 percent',
+        e: 'Over 90 percent',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Offline Batch Work'],
+        explanation: 'A 2026 analysis of 1.5 million production tasks and 23 billion requests found offline work such as log summarization and bulk translation used up to 30 percent of GPUs, and a batch-oriented system gave up to 3.9 times better output cost-efficiency.'
+    },
+    {
+        setup: 'Each time you raise your router\'s budget, more queries go to the most expensive model.',
+        question: 'What did a 2026 study find about those extra queries?',
+        a: 'They needed the expensive model',
+        b: 'They were mostly malformed queries',
+        c: 'They were within cheaper models\' reach',
+        e: 'They came from one heavy user',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Routing Collapse'],
+        explanation: 'A 2026 study on RouterBench found that as the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices, which it called routing collapse. A ranking-based router cut cost about 17 percent at GPT-4-level quality.'
+    },
+    {
+        setup: 'You cap output length only for the rare requests that run extremely long.',
+        question: 'Who did a 2024 queueing study find benefits?',
+        a: 'Only the capped requests',
+        b: 'Nobody, since rare requests barely matter',
+        c: 'All requests waiting in the queue',
+        e: 'Only requests from new users',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Output Caps'],
+        explanation: 'A 2024 queueing model, checked against simulation, found that enforcing a maximum output length on a very small fraction of requests significantly reduced queueing delay. Every request behind a very long one waits for it.'
+    },
+    {
+        setup: 'A teammate says only attack prompts can make a model write thousands of unneeded tokens.',
+        question: 'What did a 2026 benchmark find triggers such long outputs?',
+        a: 'Only adversarial suffixes',
+        b: 'Only jailbreak attempts',
+        c: 'Ordinary plain-text prompts',
+        e: 'Only very long system prompts',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Output Overflow'],
+        explanation: 'A 2026 benchmark found that ordinary plain-text prompts, with no adversarial suffix, pushed nine open and closed models into heavy tails of excessive output, raising cost and latency. A fixed conciseness reminder shortened the tail for most models.'
+    },
+    {
+        setup: 'Your model stops generating while each function call runs, then resumes when the result returns.',
+        question: 'What does this blocking design cost, per a 2024 study?',
+        a: 'Nothing, since calls run instantly',
+        b: 'Only a few milliseconds per task',
+        c: 'Up to about 5 times longer tasks',
+        e: 'Accuracy, but no time at all',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Asynchronous Calls'],
+        explanation: 'A 2024 study found synchronous function calling blocks inference, and an asynchronous design that let the model keep working while calls ran cut task completion latency by 1.6 to 5.4 times on Berkeley Function Calling Leaderboard tasks.'
+    },
+    {
+        setup: 'A proxy in front of your agents offers admission control, backoff, token budgets, priority queues and retries.',
+        question: 'Which part did a 2026 ablation find mattered most?',
+        a: 'Admission control',
+        b: 'Priority queuing',
+        c: 'Transparent retry',
+        e: 'Token budgets',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Shared Rate Limits'],
+        explanation: 'A 2026 study of agents sharing one rate-limited endpoint found transparent retry was the single most important primitive, not admission control, though the parts worked best together. The proxy cut failures from 72 to 100 percent down to 0 to 18 percent.'
+    },
+    {
+        setup: 'Your provider retires the model your app depends on, and you plan your migration.',
+        question: 'How often did migrations in a GitHub study switch provider?',
+        a: 'About 8 percent of the time',
+        b: 'About half of the time',
+        c: 'About 90 percent of the time',
+        e: 'Never in any repository',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Provider Switching'],
+        explanation: 'A 2024 to 2026 study of migrations off retired OpenAI, Anthropic and Google models found only 8 percent switched provider. Most teams moved to the same provider\'s successor model.'
+    },
+    {
+        setup: 'You plan to check a model migration by reading a sample of outputs by hand.',
+        question: 'What did a 2024 study find a regression tool did?',
+        a: 'It found fewer errors than manual review',
+        b: 'It found the same errors as manual review',
+        c: 'It found twice as many errors',
+        e: 'It removed the need for any review',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Migration Testing'],
+        explanation: 'A 2024 study of a regression-testing tool for model migration found that participants identified twice as many errors as with manual evaluation, tried 75 percent more prompts and reached 12 percent higher metric scores in the same time.'
+    },
 ];
 exports.default = llmApisJuniorQuestions;
