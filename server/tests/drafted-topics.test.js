@@ -218,9 +218,9 @@ describe('the banks that offer a topic picker', () => {
      * `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
      * their epic made the picker honest, and `agile` between QUIZ-249 and
      * QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291.
-     * `context-retrieval` is listed from QUIZ-358 until QUIZ-366.
+     * `context-retrieval` was listed between QUIZ-358 and QUIZ-366.
      */
-    const UNDER_CONVERSION = ['context-retrieval'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())
