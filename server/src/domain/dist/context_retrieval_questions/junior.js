@@ -335,5 +335,203 @@ const contextRetrievalJuniorQuestions = [
         tags: ['Code & Repository Context', 'Whole Repository'],
         explanation: 'Benchmarks from 2025 and 2026 found frontier models still struggle on repository tasks with the whole repository available. GPT-5 passed 37.57 percent of masked-file reconstructions, and longer contexts did not consistently help.'
     },
+    {
+        setup: 'A hospital gives GPT-4 retrieval over its own curated pre-operative guidelines.',
+        question: 'How did its answers compare with human clinicians?',
+        a: 'Far less accurate than the clinicians',
+        b: 'Accurate only on questions about drugs',
+        c: 'More accurate than the clinicians on that task',
+        e: 'Identical to the clinicians on every case',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Clinical Guidelines'],
+        explanation: 'A 2025 study of ten LLMs on 14 clinical scenarios found GPT-4 with retrieval over curated guidelines reached 96.4 percent accuracy against 86.6 percent for human answers. The task was narrow and the source curated.'
+    },
+    {
+        setup: 'A legal research product is marketed as hallucination-free because it retrieves real case law.',
+        question: 'What did an independent test of such tools find?',
+        a: 'No made-up content in any answer',
+        b: 'Errors only on questions about old cases',
+        c: 'Made-up content on 17 to 33 percent',
+        e: 'Errors only when citations were missing',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Legal Tools'],
+        explanation: 'A preregistered 2024 evaluation of commercial legal research tools marketed as hallucination-free found them hallucinating on 17 to 33 percent of queries. Retrieval reduced made-up content but did not remove it.'
+    },
+    {
+        setup: 'Two retrieved pages give different release dates for the same product.',
+        question: 'What do retrieval-augmented models often do with such conflicts?',
+        a: 'Always point out the conflict to the user',
+        b: 'Refuse to answer until asked again',
+        c: 'Miss the conflict and answer anyway',
+        e: 'Average the two dates into one',
+        mmr: 100,
+        tags: ['Grounding in Sources', 'Conflicting Sources'],
+        explanation: 'Three studies on GPT-3.5-era and 2024 models, including Gemini and Claude, found retrieval-augmented models often fail to notice that retrieved passages contradict each other or cannot answer, and answer anyway.'
+    },
+    {
+        setup: 'Your team ships a dense retriever trained on Wikipedia to search your legal contracts.',
+        question: 'What is the main risk compared with BM25?',
+        a: 'Dense search always beats keyword search anyway',
+        b: 'BM25 needs labelled legal data first',
+        c: 'It can fall below BM25 out of domain',
+        e: 'It will match BM25 on every query',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Domain Shift'],
+        explanation: 'BEIR, 18 English datasets in 2021, found BM25 a robust zero-shot baseline that dense retrievers trained on one domain often fell below on another. The finding replicated in 11 languages and in Dutch.'
+    },
+    {
+        setup: 'A support bot searches tickets for customers who did not renew, using embeddings.',
+        question: 'What results are likely near the top?',
+        a: 'Only customers who did not renew',
+        b: 'No results, since negation is rejected',
+        c: 'Customers who did renew, ranked highly too',
+        e: 'Only tickets that contain the word not',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Negation'],
+        explanation: 'Text embeddings are largely blind to negation. Studies of 2019 biomedical models, 2025 universal embeddings and 2026 retrievers found a sentence and its negation scoring as near-identical.'
+    },
+    {
+        setup: 'Your assistant gives a wrong answer about a policy that is in your documents.',
+        question: 'Where do most such failures start, per failure studies?',
+        a: 'In the language model\'s reasoning step',
+        b: 'In the user\'s choice of words',
+        c: 'In retrieval missing the right passage',
+        e: 'In the formatting of the final answer',
+        mmr: 100,
+        tags: ['Search & Ranking', 'Failure Points'],
+        explanation: 'A legal benchmark attributed 74.25 percent of outcomes to retrieval misses against 2.58 percent to answer realization, and 2025 and 2026 studies also found retrieval and evidence selection the key failure points.'
+    },
+    {
+        setup: 'Your users ask short factual questions, such as a single date or a part number.',
+        question: 'Which chunk size suits those questions better?',
+        a: 'The largest chunks your model can hold',
+        b: 'Whole documents with no splitting at all',
+        c: 'Small chunks of about 64 to 128 tokens',
+        e: 'Any size, since size has no effect',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Short Answers'],
+        explanation: 'Studies in 2025 and 2026 found small chunks of 64 to 128 tokens favor short factual answers, while 512 to 1024 tokens favor answers that need broad context. Embedding models also differ in which size suits them.'
+    },
+    {
+        setup: 'A procedure in your manual spans two chunks, and the answer needs both halves.',
+        question: 'What helps recover evidence split at a chunk boundary?',
+        a: 'Removing all overlap between chunks',
+        b: 'Shrinking the chunks even further',
+        c: 'Also fetching the neighboring chunk',
+        e: 'Raising the model\'s temperature',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Chunk Boundaries'],
+        explanation: 'A 2026 study traced 17.9 percent of failures to chunk boundaries with Llama-3.1-8B. Another 2026 study expanded hits to neighboring chunks and reached 92.8 percent recall on boundary-split queries, at a token cost.'
+    },
+    {
+        setup: 'Practitioners who build enterprise retrieval systems describe where their data problems appear.',
+        question: 'Where did interviews find most data quality issues start?',
+        a: 'In the final answer generation step',
+        b: 'In the user interface of the chat',
+        c: 'In early extraction and transformation steps',
+        e: 'In the model\'s training data only',
+        mmr: 100,
+        tags: ['Chunking & Document Preparation', 'Data Quality'],
+        explanation: 'Two 2025 interview studies found data quality problems in retrieval systems concentrate in the early extraction and transformation steps and propagate through the pipeline. Practitioners named preprocessing as a key challenge.'
+    },
+    {
+        setup: 'Your retriever often returns passages that are off-topic for the question.',
+        question: 'Can adding retrieval then make answers worse than none?',
+        a: 'No, retrieval can only ever help',
+        b: 'No, the model ignores weak passages',
+        c: 'Yes, below the no-retrieval baseline',
+        e: 'Only if the passages are in another language',
+        mmr: 100,
+        tags: ['Context Selection', 'Irrelevant Passages'],
+        explanation: 'Five open-domain QA benchmarks on 2023 models found accuracy can fall below the no-retrieval baseline when most retrieved passages are irrelevant. A clinical preprint on GPT-4o-mini found unsupported claims rising from 5 to 43.6 percent.'
+    },
+    {
+        setup: 'Your question-answering assistant must choose how many retrieved passages to include.',
+        question: 'What range did a study find best for question answering?',
+        a: 'One passage, never more',
+        b: 'About 50 to 100 passages',
+        c: 'Roughly 5 to 10 passages',
+        e: 'As many as the window holds',
+        mmr: 100,
+        tags: ['Context Selection', 'Passage Count'],
+        explanation: 'A 2024 study over three LLMs found 5 to 10 documents optimal for question answering, while code generation needed a setting tuned to the scenario. Long-form QA across eight LLMs improved up to 15 snippets and then stalled.'
+    },
+    {
+        setup: 'Your enterprise wiki has many copied pages, so retrieved chunks are often exact duplicates.',
+        question: 'What does removing those exact duplicates cost in quality?',
+        a: 'A large drop in answer accuracy',
+        b: 'It makes the model hallucinate more',
+        c: 'No measurable quality loss',
+        e: 'It breaks every citation link',
+        mmr: 100,
+        tags: ['Context Selection', 'Exact Duplicates'],
+        explanation: 'A 2026 study found byte-exact deduplication removed about a quarter of enterprise-style context with no measurable quality loss across four frontier APIs. On clean academic corpora it saved almost nothing.'
+    },
+    {
+        setup: 'Given enough budget, you could send the whole document set to a long-context model.',
+        question: 'How did that compare with retrieval in 2024 QA tests?',
+        a: 'Long context lost on every benchmark',
+        b: 'Both cost exactly the same to run',
+        c: 'Long context scored higher but cost more',
+        e: 'Retrieval scored higher and cost more',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Long Context or Retrieval'],
+        explanation: '2024 comparisons on Gemini-1.5 and GPT-4 found long context outperformed retrieval on average for question answering when resourced sufficiently, while retrieval cost far less. Retrieval did better on dialogue queries.'
+    },
+    {
+        setup: 'To be safe, your app asks the model five times about a long report and keeps the majority answer.',
+        question: 'Does majority voting help on long-context tasks?',
+        a: 'Yes, it always raises accuracy',
+        b: 'Yes, but only for large models',
+        c: 'No, it degraded performance there',
+        e: 'It only changes the answer length',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Majority Voting'],
+        explanation: 'A 2024 study found self-consistency degraded performance on long-context tasks instead of improving it, because every sample shares the same positional bias. The damage grew with context length and with smaller models.'
+    },
+    {
+        setup: 'You can put the key instructions and evidence anywhere in a long prompt.',
+        question: 'Which positions do models use most reliably?',
+        a: 'The exact middle of the prompt',
+        b: 'Every position equally well',
+        c: 'The start and the end',
+        e: 'Only the final sentence',
+        mmr: 100,
+        tags: ['Long Context & Placement', 'Placement'],
+        explanation: 'Models use information at the start or end of a long input more reliably than in the middle. This was measured on 2023 models including GPT-3.5-Turbo and replicated on GPT-4 and Claude 3 Opus in 2024.'
+    },
+    {
+        setup: 'A benchmark builds completion tasks that need a definition from another file.',
+        question: 'What happens when that cross-file code is left out?',
+        a: 'Models complete the code just as well',
+        b: 'Models ask the user for the file',
+        c: 'Models struggle, and adding it helps clearly',
+        e: 'Only small models are affected',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Cross-File Context'],
+        explanation: 'CrossCodeEval found code models like CodeGen and StarCoder struggle when the needed cross-file context is absent and improve clearly when it is added. RepoCoder reported over 10 percent gains from retrieving repository code.'
+    },
+    {
+        setup: 'Your code assistant retrieves repository context on every keystroke.',
+        question: 'What did studies find about much of that context?',
+        a: 'It is almost always essential',
+        b: 'It only helps in Python files',
+        c: 'Much of it is unhelpful or harmful',
+        e: 'It is ignored by the model entirely',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Always Retrieving'],
+        explanation: 'Studies on 2024 and 2025 code models found much retrieved cross-file context unhelpful or harmful. Retrieving only when needed kept quality while cutting inference time by up to 70 percent.'
+    },
+    {
+        setup: 'You can give the code model whole files or smaller static-analysis chunks, in any order.',
+        question: 'What did a context collection study find mattered?',
+        a: 'Only the total amount of context',
+        b: 'Nothing, since models ignore context order',
+        c: 'The order and granularity, not just amount',
+        e: 'Only the programming language used',
+        mmr: 100,
+        tags: ['Code & Repository Context', 'Context Order'],
+        explanation: 'A 2025 study in the ASE Context Collection Challenge found the order of files and the granularity of retrieval changed completion quality: static-analysis chunks beat whole files by 6 percent and no context by 16 percent.'
+    },
 ];
 exports.default = contextRetrievalJuniorQuestions;

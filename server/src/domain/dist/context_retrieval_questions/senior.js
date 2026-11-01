@@ -334,5 +334,203 @@ const contextRetrievalSeniorQuestions = [
         tags: ['Code & Repository Context', 'Static Analysis'],
         explanation: 'A 2023 study let static analysis guide decoding, and a 1.1B model beat text-davinci-003 on compilation. A 2024 study fed compiler feedback back in and improved GPT-3.5-Turbo and Code Llama by over 80 percent.'
     },
+    {
+        setup: 'You give the model perfect documents that contain the answer, for QA and code tasks.',
+        question: 'What share of samples still failed in one study?',
+        a: 'None, perfect documents fix every case',
+        b: 'Over 80 percent of samples',
+        c: 'Up to about 12.6 percent',
+        e: 'Exactly half of all samples',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Perfect Documents'],
+        explanation: 'A 2024 study over three LLMs found up to 12.6 percent of samples failed with retrieval even when the documents were perfect, and an 11-model study found robustness to retrieval varied by task.'
+    },
+    {
+        setup: 'You read a 2025 systematic review of 128 studies on retrieval augmentation.',
+        question: 'How do most of those studies score answers?',
+        a: 'By blinded expert human review',
+        b: 'By measured business outcomes',
+        c: 'By word overlap with reference answers',
+        e: 'By the cost of each request',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Evaluation Practice'],
+        explanation: 'A 2025 systematic review of 128 studies from 2020 to 2025 found evaluation remained overlap-heavy, mostly exact match and F1, and the results too heterogeneous for a meta-analysis.'
+    },
+    {
+        setup: 'A 2026 biomedical study varies the model, the retriever and the corpus across ten datasets.',
+        question: 'Which choice had by far the largest effect?',
+        a: 'The retrieval method',
+        b: 'The retrieval corpus',
+        c: 'The backbone model',
+        e: 'Expert versus layman sources',
+        mmr: 300,
+        tags: ['Grounding in Sources', 'Model Choice'],
+        explanation: 'Across five open models from 7B to 72B, ten datasets, four retrievers and four corpora, the choice of backbone model had a much larger effect than retriever or corpus, and retrieval added only 1 to 2 points.'
+    },
+    {
+        setup: 'Theory links an embedding\'s dimension to which document sets any query can return.',
+        question: 'What did a 2026 follow-up add to that explanation?',
+        a: 'Dimension alone fully explains the failures',
+        b: 'The theory was shown to be false',
+        c: 'Domain shift and relevance misalignment matter too',
+        e: 'Only tokenization artifacts cause the failures',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Embedding Dimension'],
+        explanation: 'A 2025 result linked single-vector embedding limits to dimension, and a 2026 follow-up found domain shift and relevance misalignment major contributors too. Multi-vector models were markedly stronger.'
+    },
+    {
+        setup: 'Your corpus is small, and you are prototyping dense retrieval quickly.',
+        question: 'What did operational advice say about flat brute-force indexes?',
+        a: 'They need a dedicated vector database',
+        b: 'They are never acceptable in practice',
+        c: 'They are a viable option at that scale',
+        e: 'They are less accurate than HNSW',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Flat Indexes'],
+        explanation: '2024 operational results on BEIR found flat brute-force indexes viable for smaller corpora and rapid prototyping, and a 2023 study served OpenAI embeddings from a standard search library without a dedicated vector store.'
+    },
+    {
+        setup: 'A per-query classifier decides whether each query needs reranking.',
+        question: 'How did it compare with always reranking?',
+        a: 'Worse recall and higher cost',
+        b: 'Identical results at identical cost',
+        c: 'Better recall and fewer harmful reranks',
+        e: 'Better recall but far higher cost',
+        mmr: 300,
+        tags: ['Search & Ranking', 'Adaptive Reranking'],
+        explanation: 'A 2026 benchmark found adaptive reranking decisions reduced harmful reranks by about 25 percent and raised Recall@1 by about 6 percent compared with always reranking.'
+    },
+    {
+        setup: 'You compare prepending document context to each chunk with late chunking, which embeds first and splits after.',
+        question: 'What trade-off did a 2025 comparison find?',
+        a: 'Late chunking was better and more expensive',
+        b: 'Both performed identically on all tests',
+        c: 'Prepended context was more coherent but costlier',
+        e: 'Prepended context was cheaper and worse',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Contextual Chunks'],
+        explanation: 'A 2025 comparison found contextual retrieval, which prepends document context to each chunk, preserved semantic coherence better but required more compute, while late chunking was more efficient but lost relevance and completeness.'
+    },
+    {
+        setup: 'You index single propositions instead of 100-word passages.',
+        question: 'Where did the finer units stop helping?',
+        a: 'On simple single-hop factual questions',
+        b: 'On every question type equally',
+        c: 'On multi-hop questions needing several facts',
+        e: 'On questions with numbers in them',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Granularity'],
+        explanation: 'A 2025 study with DPR and Contriever and LLaMA-2-7B-Chat found proposition-level indexing raised Recall@20 by up to 6.8 points and helped single-hop accuracy, but on HotpotQA passages did as well or better.'
+    },
+    {
+        setup: 'Your knowledge base is built by running OCR over scanned forms.',
+        question: 'What did an OCR benchmark find about current solutions?',
+        a: 'Current OCR is clean enough for any pipeline',
+        b: 'OCR noise has no effect on answers',
+        c: 'None was good enough for a clean knowledge base',
+        e: 'Only handwriting causes any measurable errors',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'OCR'],
+        explanation: 'OHRBench, 8,561 document images from seven domains, found no current OCR solution competent for building high-quality knowledge bases, and retrieval performance fell with the degree of OCR noise.'
+    },
+    {
+        setup: 'A clinical pipeline on Gemini 1.0 Pro changes only its chunking, from fixed tokens to topic-aligned chunks.',
+        question: 'What happened to answer accuracy on 30 questions?',
+        a: 'It stayed at about 50 percent',
+        b: 'It fell below the fixed baseline',
+        c: 'It rose from 50 to 87 percent',
+        e: 'It rose only for retrieval recall',
+        mmr: 300,
+        tags: ['Chunking & Document Preparation', 'Clinical Chunking'],
+        explanation: 'A 2025 study built four otherwise identical pipelines on Gemini 1.0 Pro. Adaptive, topic-aligned chunking reached 87 percent accuracy against 50 percent for the fixed-token baseline, with no change to the model.'
+    },
+    {
+        setup: 'You test Claude-4 Sonnet with 80 percent of its retrieved Arabic documents replaced by noise.',
+        question: 'How much accuracy did it lose?',
+        a: 'It fell to near zero',
+        b: 'It lost about half its accuracy',
+        c: 'Fewer than five points in total',
+        e: 'It gained accuracy from the noise',
+        mmr: 300,
+        tags: ['Context Selection', 'Noise Robustness'],
+        explanation: 'A 2026 Arabic benchmark found Claude-4 Sonnet lost 4.67 points at 80 percent noise. Every model tested lost accuracy as noise rose, but 2025-era frontier models lost little, and an 11-model study found robustness varied by task.'
+    },
+    {
+        setup: 'Your team compares a plain retrieve-then-read pipeline with an elaborate multi-stage one at equal tokens.',
+        question: 'What did 2024 and 2025 comparisons find?',
+        a: 'The multi-stage pipeline won by far',
+        b: 'Both failed on long-context benchmarks',
+        c: 'The plain pipeline matched or beat it',
+        e: 'Neither could be compared fairly',
+        mmr: 300,
+        tags: ['Context Selection', 'Simple Pipelines'],
+        explanation: '2024 and 2025 comparisons under matched token budgets found a simple retrieve-then-read pipeline that keeps passages in document order matched or beat more elaborate multi-stage pipelines on long-context QA.'
+    },
+    {
+        setup: 'You prune retrieved passages using a signal from the generator, not from the retriever.',
+        question: 'What did a 2026 study find on quality and tokens?',
+        a: 'Lower F1 at the same token count',
+        b: 'Higher F1 but three times the tokens',
+        c: 'Higher F1 with far fewer input tokens',
+        e: 'No change in F1 or in tokens',
+        mmr: 300,
+        tags: ['Context Selection', 'Generator-Aligned Pruning'],
+        explanation: 'A 2026 study over five QA benchmarks found generator-aligned pruning raised F1 by 12 to 20 percent relative while cutting final input tokens by 76 to 79 percent. Retriever relevance scores alone correlated weakly with answers.'
+    },
+    {
+        setup: 'A study injects two competing sources, counterbalancing their order across 252,000 trials.',
+        question: 'Which edits barely changed which source got cited?',
+        a: 'Changes to topical relevance',
+        b: 'Changes to list position',
+        c: 'Edits to formatting only',
+        e: 'Adding a recent timestamp',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Citation Drivers'],
+        explanation: 'A 2026 study of 252,000 trials over six LLMs found topical relevance and list position drove which source was cited first, with price and recency cues helping too. Formatting-only edits had little impact.'
+    },
+    {
+        setup: 'Your persistent assistant either replays the full history each turn or reads from a retrieval store.',
+        question: 'How do the two cost profiles differ?',
+        a: 'Both grow with every turn equally',
+        b: 'The store costs more per turn as it grows',
+        c: 'Long context grows per call, the store stays flat',
+        e: 'Neither cost depends on context length',
+        mmr: 300,
+        tags: ['Long Context & Placement', 'Cost Profiles'],
+        explanation: 'A 2026 cost model with GPT-5-mini found long-context inference charges more per turn as context grows even with caching, while a memory store\'s read cost stays roughly fixed after one write. A second study found a retrieval baseline 8.4 times cheaper.'
+    },
+    {
+        setup: 'You can add file-level dependencies from static analysis to the prompt, or retrieval, or both.',
+        question: 'How did the two compare in a 2024 study?',
+        a: 'Retrieval won and the two conflicted',
+        b: 'Static analysis hurt every model tested',
+        c: 'Dependencies were cheaper, and both complemented',
+        e: 'Neither helped repository-level completion',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Dependencies or Retrieval'],
+        explanation: 'A 2024 study on several code LLMs over CrossCodeEval found file-level dependencies in the prompt improved completion and were more cost-effective than retrieval augmentation, and the two were complementary.'
+    },
+    {
+        setup: 'Each paper proposing structure-aware code retrieval reports its own gain over similarity retrieval.',
+        question: 'Why do the reported gains vary so widely?',
+        a: 'Because similar code is the best context',
+        b: 'Because the benchmarks were identical',
+        c: 'Each study tests its own method',
+        e: 'Because only Python was studied',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Reported Gains'],
+        explanation: 'Four independent 2024 to 2026 studies found structure-following context beat similarity-only retrieval, with gains from 14 to 60 percent relative. Each proposes and evaluates its own method, so the direction is solid and the size varies.'
+    },
+    {
+        setup: 'You score a coding agent on whether it found the right files, not only on whether it fixed the issue.',
+        question: 'What gap did a benchmark with gold context reveal?',
+        a: 'Agents use everything they explore',
+        b: 'Agents explore almost nothing at all',
+        c: 'Agents use much less than they explore',
+        e: 'Gold context made agents slower only',
+        mmr: 300,
+        tags: ['Code & Repository Context', 'Explored Context'],
+        explanation: 'A 2026 benchmark of 1,136 issue tasks with human-annotated gold context tracked agent trajectories and found substantial gaps between explored and utilized context. Agents favored recall over precision.'
+    },
 ];
 exports.default = contextRetrievalSeniorQuestions;

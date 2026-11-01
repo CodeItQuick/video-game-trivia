@@ -333,5 +333,203 @@ const contextRetrievalMidQuestions = [
         tags: ['Code & Repository Context', 'Agent Context'],
         explanation: 'A 2026 benchmark of 1,136 issue tasks with human-annotated gold context found coding agents favor recall over precision, use much less context than they explore, and gain only marginally from elaborate scaffolding.'
     },
+    {
+        setup: 'Your model\'s context window grows from 4K to 32K tokens.',
+        question: 'Does retrieval still improve its results at 32K?',
+        a: 'No, retrieval only helps small windows',
+        b: 'No, it hurts once the window is large',
+        c: 'Yes, at both window sizes',
+        e: 'Only for questions about code',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Window Size'],
+        explanation: 'Studies on Llama2-70B at 4K and 32K in 2023, and on Llama3-70B-based models at 32K and 128K in 2024, found retrieval improved results regardless of the context window size.'
+    },
+    {
+        setup: 'Deep research agents from the GPT-5 era cite many sources for each report.',
+        question: 'What did a 2025 audit find about their citation accuracy?',
+        a: 'Near perfect for every system tested',
+        b: 'Worse than older search engines by half',
+        c: 'Between about 40 and 80 percent',
+        e: 'Always below 10 percent',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Deep Research'],
+        explanation: 'A 2025 audit of generative search engines and deep research agents, including GPT-4.5 and GPT-5 configurations, found large fractions of statements unsupported by their own sources, with citation accuracy from 40 to 80 percent.'
+    },
+    {
+        setup: 'A clinical team considers retrieval alone, a verification step alone, or both together.',
+        question: 'What did a systematic review find works best?',
+        a: 'Retrieval alone, with no checking step',
+        b: 'A verification step alone',
+        c: 'Retrieval combined with verification',
+        e: 'Neither, since both add errors',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Verification'],
+        explanation: 'A systematic review of 44 healthcare studies from 2019 to 2025 found retrieval cut hallucinations by 30 to 50 percent, and retrieval combined with verification outperformed either alone.'
+    },
+    {
+        setup: 'Your cancer-information bot can answer from a curated reference or from general web search.',
+        question: 'What did it do when the curated source was silent?',
+        a: 'It searched the web instead',
+        b: 'It guessed from its training data',
+        c: 'It declined to answer',
+        e: 'It asked a human expert',
+        mmr: 200,
+        tags: ['Grounding in Sources', 'Silent Sources'],
+        explanation: 'A 2024 study with GPT-4 and GPT-3.5 on 62 cancer questions found the curated-source system hallucinated least and declined to answer when its source was silent. With no retrieval, GPT-4 hallucinated on about 40 percent.'
+    },
+    {
+        setup: 'Your budget allows a neural model either as the first-stage retriever or as a reranker of BM25 results.',
+        question: 'Which design did benchmarks find effective and cheaper?',
+        a: 'Neural first stage, with no BM25 at all',
+        b: 'BM25 alone, with no neural model',
+        c: 'Neural reranking of the BM25 results',
+        e: 'Two neural first stages combined',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Reranker Placement'],
+        explanation: 'BEIR in 2021, 2023 embedding API studies and a 2024 Dutch replication found reranking the top BM25 results with a neural model effective and budget-friendly, often better than the neural model as first-stage retriever.'
+    },
+    {
+        setup: 'You use embedding search to find papers relevant to a specific research question.',
+        question: 'What do audits find about the nearest neighbors returned?',
+        a: 'They match the exact research agenda',
+        b: 'They are random with respect to topic',
+        c: 'They share the broad topic, not the agenda',
+        e: 'They favor the most cited papers',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Topic and Agenda'],
+        explanation: 'A 2026 audit of four embedding models including Gemini and Qwen3 found only 15 to 21 percent of top-10 neighbors in the query\'s research agenda, though about half shared the sub-field. Cosine similarity tracked broad topic.'
+    },
+    {
+        setup: 'Your team debates whether to spend a sprint swapping the vector index or the retriever model.',
+        question: 'Which change moves answer quality more?',
+        a: 'The vector index structure',
+        b: 'Neither, since both have no effect',
+        c: 'The retriever and similarity metric',
+        e: 'The database the index runs on',
+        mmr: 200,
+        tags: ['Search & Ranking', 'Retriever or Index'],
+        explanation: 'A 2026 study with ANOVA across indexes, retrievers, rerankers and metrics found retriever and similarity-metric choices dominated quality, while index structure had negligible effect. A second 2026 benchmark found HNSW matched exact search.'
+    },
+    {
+        setup: 'Half your documents are table-heavy specifications, and the rest are plain text manuals.',
+        question: 'Where does layout-aware chunking help most?',
+        a: 'On the plain text manuals',
+        b: 'Equally on both document types',
+        c: 'On the table-heavy documents',
+        e: 'On neither kind of document',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Layout'],
+        explanation: 'Two 2026 studies found layout-aware chunking helped table-heavy documents far more than text-heavy ones. Every text-only method also did poorly on engineering diagrams.'
+    },
+    {
+        setup: 'A benchmark tests 90 combinations of chunkers and embedding models across seven domains.',
+        question: 'Which simple splitter came out ahead?',
+        a: 'Fixed character windows with no overlap',
+        b: 'One chunk per whole document',
+        c: 'Sentence-based splitting with overlap',
+        e: 'Random splits of varying length',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Sentence Splitting'],
+        explanation: 'A 2025 benchmark of 90 chunker and embedding-model pairs over seven arXiv domains found sentence-based splitting with overlap beat other heuristics, and smaller embedding models held steadier across domains.'
+    },
+    {
+        setup: 'Your pipeline cuts documents every 500 characters, even in the middle of a sentence.',
+        question: 'What do chunking studies say about this splitter?',
+        a: 'It is the best method on every domain',
+        b: 'It matches every other method closely',
+        c: 'Structure-preserving splitting beats it clearly',
+        e: 'Only semantic chunking does worse than it',
+        mmr: 200,
+        tags: ['Chunking & Document Preparation', 'Character Windows'],
+        explanation: 'Two 2026 studies, one with 36 methods over six domains and five embedding models, found splitting that preserves document structure beat naive fixed-length character windows. The best scored nearly double on nDCG@5.'
+    },
+    {
+        setup: 'You compare adding random documents with adding similar-looking documents that lack the answer.',
+        question: 'Which hurt the model\'s accuracy more?',
+        a: 'The random, unrelated documents',
+        b: 'Both hurt it by the same amount',
+        c: 'The similar but answerless documents',
+        e: 'Neither had any effect',
+        mmr: 200,
+        tags: ['Context Selection', 'Near Misses'],
+        explanation: '2024 studies on open models found passages that score high on similarity without the answer hurt more than unrelated ones. In one study, adding random documents even raised accuracy by up to 35 percent.'
+    },
+    {
+        setup: 'You cut the retrieved context to a quarter of its tokens by selecting the most relevant parts.',
+        question: 'What can happen to accuracy, besides the cost?',
+        a: 'It must fall in proportion to the cut',
+        b: 'It cannot change since the facts remain',
+        c: 'It can rise as well as the cost falling',
+        e: 'It only changes for very short questions',
+        mmr: 200,
+        tags: ['Context Selection', 'Trimming Context'],
+        explanation: 'LongLLMLingua on GPT-3.5-Turbo in 2023 gained up to 21.4 percent with about four times fewer tokens, and order-preserving retrieval in 2024 beat full long context with far fewer tokens.'
+    },
+    {
+        setup: 'Your prompts fill most of a 128K window, far past half.',
+        question: 'What position bias remains near that fill level?',
+        a: 'A strong preference for the middle',
+        b: 'No position bias at all',
+        c: 'Mainly a bias toward the end',
+        e: 'A strong bias toward the start',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Fill Level'],
+        explanation: 'A 2025 study of eleven models found the lost-in-the-middle effect strongest when the input fills up to half the window. Past that, the start advantage fades and mainly a bias toward the end remains.'
+    },
+    {
+        setup: 'You run the same long prompt several times with the documents in different orders, then vote.',
+        question: 'What did 2024 studies find this permutation voting did?',
+        a: 'It made accuracy worse every time',
+        b: 'It had no effect on accuracy',
+        c: 'It improved accuracy, at extra compute',
+        e: 'It only reduced the response length',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Permutation Voting'],
+        explanation: '2024 studies on open models and on GPT-4 and Claude 3 Opus era models found calibrating attention, or permuting documents across runs and voting, improved long-context accuracy by up to 15 and 24 points at extra computation. Resampling one fixed order is different.'
+    },
+    {
+        setup: 'Your system lets the model decide per query whether to use retrieval or the full long context.',
+        question: 'What did routing keep, compared with full context?',
+        a: 'Nothing, it lost most of the quality',
+        b: 'Only speed, at much lower accuracy',
+        c: 'Most of the quality, at far lower cost',
+        e: 'Higher cost and higher quality',
+        mmr: 200,
+        tags: ['Long Context & Placement', 'Routing Savings'],
+        explanation: 'A 2024 study on Gemini-1.5 and GPT-4 found routing each query by the model\'s own judgment kept quality comparable to long context while cutting cost sharply. A 2026 cost model found distinct regimes for each strategy.'
+    },
+    {
+        setup: 'Your completion tool can raise its cross-file context budget from 2,048 to 8,192 tokens.',
+        question: 'Which mattered more there, the budget or chunk size?',
+        a: 'Chunk size, with functions as the best unit',
+        b: 'Neither had any measurable effect',
+        c: 'The amount of cross-file context',
+        e: 'Only the generator\'s parameter count',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Context Budget'],
+        explanation: 'A 2026 controlled study of 864 settings found the amount of cross-file context mattered more than chunk size: doubling from 2,048 to 8,192 tokens added up to 4.2 points. Function-level chunks underperformed.'
+    },
+    {
+        setup: 'You ask GPT-3.5 to fix a bug while showing it only the buggy function.',
+        question: 'What did a study of repository-level bugs find?',
+        a: 'It fixed nearly all of them',
+        b: 'It fixed none without fine-tuning',
+        c: 'It fixed about a fifth of them',
+        e: 'It fixed only syntax errors',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Bug Repair'],
+        explanation: 'A 2024 study of 124 repository-level bugs found GPT-3.5 repaired 22.58 percent from function context alone. Extracting precise repository context raised repair by up to 160 percent across three mainstream LLMs.'
+    },
+    {
+        setup: 'Your model must call functions from a library released after its training ended.',
+        question: 'How large were the gains from retrieving its documentation?',
+        a: 'Too small to measure in any study',
+        b: 'Gains only for Bash commands',
+        c: 'Large, up to several times better',
+        e: 'Negative, since documentation confused models',
+        mmr: 200,
+        tags: ['Code & Repository Context', 'Documentation Gains'],
+        explanation: 'Studies from 2022 to 2026 found large gains: DocPrompting improved CodeT5 by 52 percent relative pass@1, and retrieved API documentation raised LLM performance by 83 to 220 percent on less-common Python libraries.'
+    },
 ];
 exports.default = contextRetrievalMidQuestions;

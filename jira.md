@@ -17010,8 +17010,19 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-367 · Grow the Context & Retrieval bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-365
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 27, zero empty cells, tier spread 1.00x. Lines: Grounding 33, Search &
+Ranking 33, Chunking 27, Selection 30, Long Context 33, Code 28. The cell quotas
+follow a plan that spreads each cell's remaining need over the rounds left, so
+the thin lines take a fourth question in some tiers. The append refused
+nothing. The pre-append check found no stem, setup or length flag, so
+`answer-length-stats.mjs` reads 0 of 46 per file and nothing was levelled.
+Friction 0 of 72 on the new questions. Entry diff **72 added, 0 changed, 0
+removed**. 184 questions over 119 keyable claims, at most three on any one
+claim, so none is near the ceiling. Domain 445 and server 319 passing.
 **Discovered by:** planning E28 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-365 apply, less the

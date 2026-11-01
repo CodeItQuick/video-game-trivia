@@ -331,6 +331,204 @@ const contextRetrievalStaffQuestions = [
         tags: ['Code & Repository Context', 'Internal APIs'],
         explanation: 'A 2025 study inferred internal API information without relying on import statements, and beat similar-code retrieval by 22.72 percent relative in exact match on CrossCodeEval and a new benchmark.'
     },
+    {
+        setup: 'Your team wants to design all robustness into a retrieval system before launch.',
+        question: 'What did engineering case studies conclude about robustness?',
+        a: 'It can be fully specified up front',
+        b: 'It depends only on the model chosen',
+        c: 'It evolves through use, not up front',
+        e: 'It is irrelevant for internal tools',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Robustness'],
+        explanation: 'A 2024 experience report from three case studies on ChatGPT-era models concluded that a retrieval system can be validated only in operation, and that its robustness evolves rather than being designed in at the start.'
+    },
+    {
+        setup: 'A 2024 medical benchmark gives GPT-3.5 and Mixtral retrieval over medical sources.',
+        question: 'How did they compare with GPT-4 without it?',
+        a: 'They stayed far below GPT-4',
+        b: 'Retrieval made them worse',
+        c: 'They rose to about GPT-4 level',
+        e: 'Only Mixtral improved at all',
+        mmr: 400,
+        tags: ['Grounding in Sources', 'Smaller Models'],
+        explanation: 'A 2024 medical benchmark found retrieval lifted GPT-3.5 and Mixtral to GPT-4 level. In 2022, a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters.'
+    },
+    {
+        setup: 'You fine-tune a single-vector embedding model on a LIMIT-style dataset to fix its failures.',
+        question: 'What did a 2026 study find on MS MARCO afterwards?',
+        a: 'More training data fixed everything',
+        b: 'No change on MS MARCO',
+        c: 'A drop of over 40 percent',
+        e: 'It matched a multi-vector model',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Forgetting'],
+        explanation: 'A 2026 study found fine-tuning single-vector models on LIMIT-like data caused catastrophic forgetting, with MS MARCO performance dropping by more than 40 percent, while multi-vector models forgot little.'
+    },
+    {
+        setup: 'A benchmark traces where vector search loses quality between distance metrics and the real task.',
+        question: 'Which source of loss did it name?',
+        a: 'Network latency between data centers',
+        b: 'Disk speed on the index server',
+        c: 'Distances that poorly reflect task relevance',
+        e: 'The order of the user\'s keystrokes',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Information Loss'],
+        explanation: 'A 2025 benchmark of 13 vector search methods named embedding loss, metric misuse where distances poorly reflect task relevance, and sensitivity to data distribution as the sources of end-to-end degradation.'
+    },
+    {
+        setup: 'You can scale the retriever\'s strength or the generator\'s effort, for factoid and multi-hop questions.',
+        question: 'What did a 2026 study find about both returns?',
+        a: 'Both rose linearly without limit',
+        b: 'Only generator effort ever helped',
+        c: 'Both showed diminishing, uneven returns',
+        e: 'Neither changed answer quality',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Diminishing Returns'],
+        explanation: 'A 2026 study across three LLM families and four QA benchmarks found stronger retrieval generally beat more generation effort, but both showed diminishing and non-monotonic returns, so higher-complexity settings were not uniformly better.'
+    },
+    {
+        setup: 'Your evaluation of a new retriever uses only datasets from its own training domain.',
+        question: 'What does the BEIR finding warn about this evaluation?',
+        a: 'In-domain results transfer to every domain',
+        b: 'BM25 cannot be used as a baseline',
+        c: 'Out-of-domain results can fall below BM25',
+        e: 'Training domain has no effect on scores',
+        mmr: 400,
+        tags: ['Search & Ranking', 'Out-of-Domain Evaluation'],
+        explanation: 'BEIR in 2021 found dense retrievers trained on one domain often fell below BM25 on another, across 18 datasets, and the finding replicated in 11 languages and in Dutch. Evaluate out of domain before deployment.'
+    },
+    {
+        setup: 'Your review of semantic chunking studies finds one big win, against naive character windows.',
+        question: 'Why does the baseline decide the verdict?',
+        a: 'Character windows are the fairest baseline',
+        b: 'Semantic chunking always wins anyway',
+        c: 'Against token windows the gain disappears',
+        e: 'The baseline never affects the verdict',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Baselines'],
+        explanation: 'Studies from 2024 to 2026 found semantic chunking did not consistently beat fixed token windows enough to justify its cost, while content-aware chunking beat naive character windows clearly. The ledger keeps the general claim contested for that reason.'
+    },
+    {
+        setup: 'Your pipeline converts PDFs with a strong tool, but adds no metadata and splits naively.',
+        question: 'What did a 2026 conversion study find mattered more?',
+        a: 'Only the choice of conversion tool',
+        b: 'Only the language model\'s size',
+        c: 'Metadata and hierarchy-aware chunking',
+        e: 'Neither, since PDFs convert cleanly',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Conversion and Structure'],
+        explanation: 'A 2026 study over 21 pipeline configurations on 1,706 pages found metadata enrichment and hierarchy-aware chunking contributed more to accuracy than the conversion framework alone.'
+    },
+    {
+        setup: 'A 2025 chemistry benchmark varies overlap across 41 embedding models and five chunkers.',
+        question: 'Which overlap setting was generally favored?',
+        a: 'Very high overlap of over half',
+        b: 'Overlap that varies per document',
+        c: 'A low amount of overlap',
+        e: 'Overlap of exactly one sentence',
+        mmr: 400,
+        tags: ['Chunking & Document Preparation', 'Overlap Settings'],
+        explanation: 'A 2025 chemistry benchmark found embedding choice drove the largest differences and low overlap was generally favored. A 2026 end-to-end study found overlap gave no measurable benefit and raised indexing cost.'
+    },
+    {
+        setup: 'A controlled study varies whether retrieved documents are duplicates, paraphrases or different genres.',
+        question: 'What drove the gain from the diverse set?',
+        a: 'More relevant answers being available',
+        b: 'The longer total context length',
+        c: 'The variety of document genres alone',
+        e: 'The model\'s prior knowledge',
+        mmr: 400,
+        tags: ['Context Selection', 'Genre Diversity'],
+        explanation: 'A 2026 controlled study on fictional QA found diverse documents improved correctness by 17 to 47 percent, driven by the variety of genres alone and not by more relevant answers being available. Duplicates and paraphrases did not help.'
+    },
+    {
+        setup: 'Your offline tests use oracle passages, while production uses a real retriever.',
+        question: 'Why can position findings from the tests mislead?',
+        a: 'Real retrievers return only relevant passages',
+        b: 'Oracle passages are always in the middle',
+        c: 'Real retrievers rank distractors highly too',
+        e: 'Production models have no position bias',
+        mmr: 400,
+        tags: ['Context Selection', 'Oracle Tests'],
+        explanation: 'A 2025 study found current retrievers bring highly distracting passages to the top ranks, with over 60 percent of queries holding one in the top 10, so idealized position results do not transfer directly.'
+    },
+    {
+        setup: 'Your framework offers a diversification switch, and earlier studies disagree about it.',
+        question: 'What explained the disagreement in a 2026 study?',
+        a: 'Differences in the language model\'s size',
+        b: 'Random noise in small benchmarks',
+        c: 'How redundant the candidate pool was',
+        e: 'Whether answers were judged by humans',
+        mmr: 400,
+        tags: ['Context Selection', 'Diversification'],
+        explanation: 'A 2026 study found the effect of diversification depended mainly on candidate-pool redundancy and on how many distinct pieces of evidence a query needs. It harmed clean pools and helped redundant multi-evidence ones.'
+    },
+    {
+        setup: 'A paper reports that reordering passages for position bias gives large gains on oracle setups.',
+        question: 'What did a study of real pipelines find instead?',
+        a: 'The gains were even larger in production',
+        b: 'Reordering caused every answer to fail',
+        c: 'No gain over random shuffling',
+        e: 'Gains only for single-passage prompts',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Oracle Gains'],
+        explanation: 'A 2025 study found position effects marginal in real pipelines because distracting passages also sit at favored ranks, and position-based reordering did no better than random shuffling. A 2026 reproduction found idealized results did not always transfer.'
+    },
+    {
+        setup: 'Your team concludes from padding experiments that any extra context hurts accuracy.',
+        question: 'Which study result contradicts that general conclusion?',
+        a: 'Self-consistency gains on long inputs',
+        b: 'Faster answers from longer inputs',
+        c: 'Text-to-SQL gains from relevant extra context',
+        e: 'Lower costs from long prompts',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Relevant Extra Context'],
+        explanation: 'A 2025 study found Gemini 1.5 Pro did not get lost in extra schema, examples and hints for text-to-SQL, and accuracy rose. Extra context that is all relevant behaves differently from padding.'
+    },
+    {
+        setup: 'You plan compute for a long-context retrieval system under a fixed budget.',
+        question: 'What did inference scaling research model for this?',
+        a: 'That more documents always beat more steps',
+        b: 'That compute has no effect on quality',
+        c: 'The best split of compute for a budget',
+        e: 'That only model size predicts quality',
+        mmr: 400,
+        tags: ['Long Context & Placement', 'Compute Allocation'],
+        explanation: 'A 2024 study found near-linear gains with optimally allocated inference compute, and built a model that predicts the best allocation of documents and generation steps for a given budget, with up to 58.9 percent gains.'
+    },
+    {
+        setup: 'Your private-library assistant retrieves accurate API documentation, yet generated calls still fail.',
+        question: 'What did 2026 studies add to fix this?',
+        a: 'More documentation of the same kind',
+        b: 'A larger context window only',
+        c: 'Usage learned from training or execution',
+        e: 'Removing documentation from the prompt',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Beyond Documentation'],
+        explanation: 'Two 2026 studies found documentation tells a model what to call more than how. One taught usage through synthesized training data, and another accumulated usage guidelines from execution feedback, each with large gains.'
+    },
+    {
+        setup: 'Your library deprecated an API, and the update notes are in the retrieved context.',
+        question: 'What raised executable code in a study of API updates?',
+        a: 'Hiding the update notes from the model',
+        b: 'Shorter prompts with no documentation',
+        c: 'Structured documentation and self-reflection',
+        e: 'Lowering the sampling temperature to zero',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Deprecations'],
+        explanation: 'A 2026 study of 270 API updates across 11 models found structured documentation and larger models improved adoption of the update, and self-reflection raised executable code by 11 percent, though outdated patterns persisted.'
+    },
+    {
+        setup: 'A benchmark gives seven models oracle context for repository-level output prediction.',
+        question: 'What did the best model reach even then?',
+        a: 'Nearly 100 percent on every task',
+        b: 'Under 10 percent on every task',
+        c: 'About 69 percent on Pass@1',
+        e: 'Exactly the same as with no context',
+        mmr: 400,
+        tags: ['Code & Repository Context', 'Oracle Context'],
+        explanation: 'A 2026 benchmark found the best of seven models reached only 69.1 percent Pass@1 on output prediction even with oracle context, and longer contexts did not consistently improve results because of noise.'
+    },
 ];
 
 export default contextRetrievalStaffQuestions;
