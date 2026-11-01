@@ -63,8 +63,9 @@ describe('the floor under each evaluating LLM output category', () => {
     // bought cannot be quietly spent later. QUIZ-372 filed it at 4, which was
     // the whole of Benchmark Validity after the retag, and QUIZ-378 raised it
     // to 16 with round 1, QUIZ-380 to 29 with round 2, QUIZ-381 to 41 with
-    // round 3 and QUIZ-382 to 54 with round 4.
-    const QUESTIONS_PER_CATEGORY = 54;
+    // round 3, QUIZ-382 to 54 with round 4 and QUIZ-383 to 66 with round 5,
+    // where every category holds 66 or 67 of the 400.
+    const QUESTIONS_PER_CATEGORY = 66;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

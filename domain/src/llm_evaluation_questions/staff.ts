@@ -923,6 +923,204 @@ const staffQuestions = [
         tags: ['Building Eval Sets', 'Error Severity'],
         explanation: 'A 2026 cross-benchmark error taxonomy showed thinking modes changing the composition and severity of code-generation failures in ways that pass@k alone obscured.'
     },
+    {
+        setup: 'Your judge pipeline scores each pair once, always with the newer model\'s answer first.',
+        question: 'What does that design build into the results?',
+        a: 'Fair comparisons',
+        b: 'Lower costs only',
+        c: 'Position advantage',
+        e: 'Random noise only',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Fixed Order Design'],
+        explanation: 'Order alone let Vicuna-13B beat ChatGPT on 66 of 80 queries in 2023. A fixed order hands one side the slot the judge prefers, while scoring both orders and combining them removes much of it.'
+    },
+    {
+        setup: 'You audit why a judge rates its own family\'s answers higher than people do.',
+        question: 'Which capability did a 2024 study link to that?',
+        a: 'Longer context',
+        b: 'Faster decoding',
+        c: 'Self-recognition ability',
+        e: 'Tool use',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Mechanism'],
+        explanation: 'A 2024 study found a linear correlation between how well GPT-4 and Llama 2 recognized their own outputs and how strongly they preferred them, and controlled experiments resisted the simple confounders.'
+    },
+    {
+        setup: 'Your learning platform shows the grading model each learner\'s history to personalize feedback.',
+        question: 'What did a 2026 study recommend for scoring?',
+        a: 'Use the history',
+        b: 'Score twice daily',
+        c: 'Separate scoring from history',
+        e: 'Hide the rubric',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Score Isolation'],
+        explanation: 'In 2026, student-history metadata changed the score for the same answer despite instructions to ignore it, so the authors recommended separating answer-based scoring from personalization and testing score invariance.'
+    },
+    {
+        setup: 'Your clinical team evaluates generated notes with ROUGE alone.',
+        question: 'What did a 2025 review recommend instead?',
+        a: 'BLEU alone',
+        b: 'Longer references',
+        c: 'Layered evaluation',
+        e: 'Fewer test cases',
+        mmr: 400,
+        tags: ['Judge Validation', 'Layered Evaluation'],
+        explanation: 'A 2025 review of 37 clinical-note studies found lexical metrics insufficient on their own, penalizing paraphrases, and recommended layering semantic metrics, LLM evaluators and targeted human review.'
+    },
+    {
+        setup: 'You report Pearson r, Spearman rho and kappa for one binary judge.',
+        question: 'What really fixes what an agreement number estimates?',
+        a: 'The metric name',
+        b: 'The judge size',
+        c: 'The measurement protocol',
+        e: 'The dataset title',
+        mmr: 400,
+        tags: ['Judge Validation', 'Measurement Protocol'],
+        explanation: 'A 2026 analysis treated judge agreement as a measurement protocol: the scale, retained cases, abstentions and pooling decide what a reported number estimates, and protocol alone moved accuracy from 0.551 to 0.899.'
+    },
+    {
+        setup: 'You evaluate translated and cross-lingual answers with ROUGE-L.',
+        question: 'How reliable was ROUGE-L there in 2024?',
+        a: 'Highly reliable',
+        b: 'Perfectly reliable',
+        c: 'Quite unreliable',
+        e: 'Fully calibrated',
+        mmr: 400,
+        tags: ['Judge Validation', 'Cross-Lingual Scoring'],
+        explanation: 'A 2024 meta-evaluation of instruction-tuned LLMs found ROUGE-L tracking people on short English answers but unreliable on free-form and cross-lingual tasks. Overlap metrics correlate poorly with humans on open-ended generation.'
+    },
+    {
+        setup: 'You set your pairwise judge to deterministic decoding to stop its verdicts from flipping.',
+        question: 'What does deterministic decoding alone do to the flips?',
+        a: 'Ends them entirely',
+        b: 'Doubles them',
+        c: 'Reduces them partly',
+        e: 'Has no effect',
+        mmr: 400,
+        tags: ['Repeatability', 'Decoding Limits'],
+        explanation: 'With GPT-4o-mini and GPT-4.1-mini in 2026, deterministic decoding reduced but did not eliminate inconsistency, and pairwise verdicts flipped on 13.6 percent of identical trials on average.'
+    },
+    {
+        setup: 'A paper\'s headline result is pass@256 on a numeric-answer math benchmark.',
+        question: 'What should a reader ask for alongside it?',
+        a: 'Larger k values',
+        b: 'Fewer samples',
+        c: 'Reliability thresholds',
+        e: 'Longer answers',
+        mmr: 400,
+        tags: ['Repeatability', 'Reading Pass Rates'],
+        explanation: 'On tasks with discrete answers, pass@k at large k reflects the chance of a hit in the limit of many trials. A 2025 study proposed counting problems solved by at least a set share of samples, which changed method rankings.'
+    },
+    {
+        setup: 'Two models differ by two points on AIME from eight samples each.',
+        question: 'What does a credible interval tell you?',
+        a: 'The winner for sure',
+        b: 'The best prompt',
+        c: 'The gap\'s significance',
+        e: 'The model size',
+        mmr: 400,
+        tags: ['Repeatability', 'Credible Intervals'],
+        explanation: 'A 2025 Bayesian evaluation framework showed when an observed gap is statistically meaningful, through non-overlapping credible intervals, and when it is noise, at far smaller sample counts than pass@k needs.'
+    },
+    {
+        setup: 'Some contest problems are far more popular on GitHub than others.',
+        question: 'How did GPT pass rates relate to that popularity?',
+        a: 'Fell with popularity',
+        b: 'Showed no relation',
+        c: 'Rose with popularity',
+        e: 'Varied at random',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Popularity Effects'],
+        explanation: 'For GPT models in 2023, pass rates tracked how popular a problem was on GitHub. In 2024, models scored significantly higher on code benchmark items whose solutions appeared in open corpora.'
+    },
+    {
+        setup: 'Researchers paste benchmark items into a closed model\'s chat during their studies.',
+        question: 'How many samples did a review of 255 papers count?',
+        a: 'No leaked samples',
+        b: 'About 4,700 samples',
+        c: 'About 4.7 million',
+        e: 'Exactly 263 samples',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Research Leakage'],
+        explanation: 'A 2024 analysis of 255 papers estimated that GPT-3.5 and GPT-4 were exposed to about 4.7 million samples from 263 benchmarks in their first year, through data users sent to the models.'
+    },
+    {
+        setup: 'A provider\'s model card says detectors found no benchmark contamination.',
+        question: 'Why is that weak evidence of clean training?',
+        a: 'Detectors are perfect',
+        b: 'Cards are audited',
+        c: 'Detectors are evadable',
+        e: 'Benchmarks never leak',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Model Card Claims'],
+        explanation: 'A 2024 study showed deliberate contamination inflating scores while evading every current detector, and another 2024 study found detectors inconsistent and blind to contamination from instruction tuning.'
+    },
+    {
+        setup: 'Your team plans to retire a benchmark because frontier models score near 100 percent.',
+        question: 'What might a cleaned version still expose?',
+        a: 'Nothing new',
+        b: 'Better scores',
+        c: 'Remaining failures',
+        e: 'Fewer items',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Before Retiring'],
+        explanation: 'Platinum revisions of 15 popular benchmarks in 2025 removed label errors and ambiguity and still exposed frontier model failures on simple tasks, with consistent patterns of problems the models struggled on.'
+    },
+    {
+        setup: 'Your benchmark collapses a five-annotator vote into one label per item.',
+        question: 'What information does that discard?',
+        a: 'The item text',
+        b: 'The model output',
+        c: 'The human disagreement',
+        e: 'The label names',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Collapsed Votes'],
+        explanation: 'Consensus-only labels overstated model capabilities where annotators disagreed in 2025, and label noise moved performance estimates by more than 4 percent for ChatGPT in 2024.'
+    },
+    {
+        setup: 'You review whether LLM papers state the date they queried the model.',
+        question: 'What share of papers stated an evaluation date?',
+        a: 'All of them',
+        b: 'About 90 percent',
+        c: 'About 18 percent',
+        e: 'None at all',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Evaluation Dates'],
+        explanation: 'A 2026 bibliometric audit found an explicit evaluation date in only 18.4 percent of full-text LLM papers. Model version, randomness handling and temperature were also often missing in 2025 and 2026 reviews.'
+    },
+    {
+        setup: 'Your team plans to evaluate HELM and AlpacaEval with tiny curated subsets.',
+        question: 'What did 2024 tiny benchmarks reproduce?',
+        a: 'No results',
+        b: 'Only rankings of weak models',
+        c: 'The original evaluation results',
+        e: 'Only costs',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Tiny Benchmarks'],
+        explanation: 'tinyBenchmarks in 2024 released small versions of the Open LLM Leaderboard, MMLU, HELM and AlpacaEval 2.0 that reliably reproduced the original evaluation results for models like those used to build them.'
+    },
+    {
+        setup: 'You compare benchmarks by how well they separate models and match human rankings.',
+        question: 'Which benchmark separated models three times better than MT-Bench?',
+        a: 'AlpacaEval 2.0',
+        b: 'MMLU',
+        c: 'Arena-Hard-Auto',
+        e: 'HumanEval',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Separability'],
+        explanation: 'Arena-Hard-Auto, 500 prompts curated from crowdsourced data in 2024, gave three times higher separation of model performance than MT-Bench and 98.6 percent correlation with human preference rankings.'
+    },
+    {
+        setup: 'Your reward-model evaluation assumes that annotator disagreement is simple noise.',
+        question: 'What did a 2024 taxonomy show about that assumption?',
+        a: 'It holds broadly',
+        b: 'It is proven',
+        c: 'It is mistaken',
+        e: 'It is untested',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Noise Assumption'],
+        explanation: 'A 2024 taxonomy of diverging preferences found most disagreements due to task underspecification or response style, challenging the standard assumption that annotator disagreement is noise.'
+    },
 ];
 
 export default staffQuestions;

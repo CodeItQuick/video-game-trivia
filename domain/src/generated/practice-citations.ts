@@ -2299,6 +2299,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did 12 LLMs score against static MBPP+?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-89",
+            "claim": "Rewriting benchmark problems into variants with the same meaning lowers the scores of every model tested and can reorder them",
+            "grade": "strong",
+            "boundary": "10 popular code models, 2025. 21 code LLMs, 2025. 12 LLMs dropped 16.8 to 45.7 percent against MBPP+, 2025. Variable perturbation of GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Is Your Benchmark (Still) Useful? Dynamic Benchmarking for Code Language Models",
+                    "url": "https://consensus.app/papers/details/8226fb5aae245736a73b58fd2d84d0ec/?utm_source=claude_desktop",
+                    "authors": "Batu Guan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 133,
+                    "title": "Dynamic Benchmarking of Reasoning Capabilities in Code Large Language Models Under Data Contamination",
+                    "url": "https://consensus.app/papers/details/303ce9c6f5b45a6e9fa4e270cf117b2a/?utm_source=claude_desktop",
+                    "authors": "Si-Min Chen et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 135,
+                    "title": "DynaCode: A Dynamic Complexity-Aware Code Benchmark for Evaluating Large Language Models in Code Generation",
+                    "url": "https://consensus.app/papers/details/9768976cc7b75aed963b0cc713fa69df/?utm_source=claude_desktop",
+                    "authors": "Wen-Hao Hu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 134,
+                    "title": "VarBench: Robust Language Model Benchmarking Through Dynamic Variable Perturbation",
+                    "url": "https://consensus.app/papers/details/3949333d79c15f9493c0116a84e49490/?utm_source=claude_desktop",
+                    "authors": "Kun Qian et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did 2024 experiments say the two compare on tasks?": [
         {
             "area": "llm_fundamentals",
@@ -2313,6 +2353,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Understanding Emergent Abilities of Language Models from the Loss Perspective",
                     "url": "https://consensus.app/papers/details/7535700a5533501abb2cde84c6568171/?utm_source=claude_desktop",
                     "authors": "Zheng-Xiao Du et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did 2025 predictors handle that case?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-41",
+            "claim": "Predicting a full benchmark score from a random subset plus a regression beats most careful subset-selection methods, and every method fails on a new model stronger than those it has seen",
+            "grade": "moderate",
+            "boundary": "11 methods across 19 benchmarks, 2025. Random reference instances did as well as advanced selection for OpenAI models up to January 2024, and every method did worse out of distribution",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "How Benchmark Prediction from Fewer Data Misses the Mark",
+                    "url": "https://consensus.app/papers/details/69ee9ed2abdf56eb97000a69b7e6b759/?utm_source=claude_desktop",
+                    "authors": "Guan-Hua Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 91,
+                    "title": "100 instances is all you need: predicting the success of a new LLM on unseen data by testing on a few instances",
+                    "url": "https://consensus.app/papers/details/3168932135f45a7ea13aeea824cc75d8/?utm_source=claude_desktop",
+                    "authors": "Lorenzo Pacchiardi et al.",
                     "year": 2024
                 }
             ]
@@ -3078,6 +3144,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did GPT pass rates relate to that popularity?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-93",
+            "claim": "Models score significantly higher on code benchmark items whose solutions appear in open training corpora",
+            "grade": "moderate",
+            "boundary": "Surface and semantic matching of popular code benchmarks to open pretraining data, 2024 models. Pass rates tracked GitHub popularity of problems for GPT models, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Quantifying Contamination in Evaluating Code Generation Capabilities of Language Models",
+                    "url": "https://consensus.app/papers/details/e23ab2cc065558cf900f109309378180/?utm_source=claude_desktop",
+                    "authors": "Martin Riddell et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 136,
+                    "title": "Data Contamination Through the Lens of Time",
+                    "url": "https://consensus.app/papers/details/41d28621074b5e9890d28420b7714124/?utm_source=claude_desktop",
+                    "authors": "Manley Roberts et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How did GPT-4o do on hard correctness pairs?": [
         {
             "area": "llm_evaluation",
@@ -3660,6 +3752,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did most attacks compare with random guessing?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-86",
+            "claim": "Black-box membership inference barely beats random guessing at telling whether a text was in an LLM's pretraining data",
+            "grade": "strong",
+            "boundary": "Pythia-style models from 160M to 12B on the Pile, 2024. A review of 50 detection papers with three case studies, 2024. State-of-the-art 2026 LLMs at an AUC of about 0.5",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Do Membership Inference Attacks Work on Large Language Models?",
+                    "url": "https://consensus.app/papers/details/9f9e2785fab85fe2a2c28ecb06b319d0/?utm_source=claude_desktop",
+                    "authors": "Michael Duan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Does Data Contamination Detection Work (Well) for LLMs? A Survey and Evaluation on Detection Assumptions",
+                    "url": "https://consensus.app/papers/details/4febf41d1cff5c19a7f41361a1a175f2/?utm_source=claude_desktop",
+                    "authors": "Yujuan Fu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 130,
+                    "title": "Detecting Data Contamination in Large Language Models",
+                    "url": "https://consensus.app/papers/details/04fd177bd7e85ac6a4ec9cde0d41172b/?utm_source=claude_desktop",
+                    "authors": "Juliusz Janicki et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did most of them describe what they built?": [
         {
             "area": "vibe_coding",
@@ -3866,6 +3991,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Comparative Study of Quality Evaluation Methods for Text Summarization",
                     "url": "https://consensus.app/papers/details/1937087576d65b40a96d321c1a354616/?utm_source=claude_desktop",
                     "authors": "Huyen Nguyen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did overlap detection handle the translated items?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-29",
+            "claim": "String-matching decontamination misses paraphrased and translated test items, and a 13B model trained on rephrased test data matched GPT-4",
+            "grade": "strong",
+            "boundary": "n-gram decontamination failed on MMLU, GSM8K and HumanEval, 2023. Translated test sets evaded overlap detection, 2024. GPT-2 models pre-trained from scratch showed n-gram definitions are inadequate, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+                    "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
+                    "authors": "Shuo Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Data Contamination Can Cross Language Barriers",
+                    "url": "https://consensus.app/papers/details/120e53f4a94a5a0eab70d2a99a628c1d/?utm_source=claude_desktop",
+                    "authors": "Feng Yao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 48,
+                    "title": "Investigating Data Contamination for Pre-training Language Models",
+                    "url": "https://consensus.app/papers/details/d2d323ab65e851cc8096fde8c386a119/?utm_source=claude_desktop",
+                    "authors": "Minhao Jiang et al.",
                     "year": 2024
                 }
             ]
@@ -4224,6 +4382,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6417523f5644593aa58e87dcfb350962/?utm_source=claude_desktop",
                     "authors": "Mihir Agarwal et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did strong 2024 judges perform there?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-11",
+            "claim": "On hard response pairs where correctness rather than preference decides, strong 2024 judges such as GPT-4o score only slightly above random",
+            "grade": "moderate",
+            "boundary": "Knowledge, reasoning, math and coding pairs. The best code judge, GPT-4-turbo, still often misjudged whether Java and Python methods were correct",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "JudgeBench: A Benchmark for Evaluating LLM-based Judges",
+                    "url": "https://consensus.app/papers/details/f5d702656f8c59849536f9569e2d81df/?utm_source=claude_desktop",
+                    "authors": "Sijun Tan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "On the Effectiveness of LLM-as-a-Judge for Code Generation and Summarization",
+                    "url": "https://consensus.app/papers/details/b2354bf22eef5b10bdf0eb1f8cb35ffd/?utm_source=claude_desktop",
+                    "authors": "Giuseppe Crupi et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -10802,6 +10986,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many new votes did omnipresent rigging need?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-58",
+            "claim": "A small share of bad votes can move an open preference leaderboard: 10 percent of poor-quality votes moved a model up to 5 places",
+            "grade": "strong",
+            "boundary": "Chatbot Arena-style data, 2024. About a thousand targeted votes changed rankings in an offline Arena, 2025. Hundreds of rigged votes among 1.7 million historical votes raised a target model, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Challenges in Trustworthy Human Evaluation of Chatbots",
+                    "url": "https://consensus.app/papers/details/8a743e41dee05b7d96b7eef84bf9443c/?utm_source=claude_desktop",
+                    "authors": "Wen-Ting Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 84,
+                    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
+                    "url": "https://consensus.app/papers/details/8ec4ac6323bd5d1cb89f1e0e2fb693dc/?utm_source=claude_desktop",
+                    "authors": "Yangsibo Huang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 85,
+                    "title": "Improving Your Model Ranking on Chatbot Arena by Vote Rigging",
+                    "url": "https://consensus.app/papers/details/5afc29dfbd195dfcb1529762ebb8e817/?utm_source=claude_desktop",
+                    "authors": "Rui Min et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How many of 195 projects co-evolved in sync?": [
         {
             "area": "databases",
@@ -11302,6 +11519,65 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7a23a9a0e5695f0985e5b25dda86f880/?utm_source=claude_desktop",
                     "authors": "Henning Köhler et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "How many samples did 2025 work suggest at high temperature?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-50",
+            "claim": "Single-shot safety evaluations misjudge borderline prompts: 18 to 28 percent of harmful prompts flipped between refusal and compliance across seeds and temperatures",
+            "grade": "moderate",
+            "boundary": "Llama 3.1 8B, Qwen 2.5 7B, Qwen 3 8B and Gemma 3 12B on 876 prompts, 2025. A 2026 safety harness that left the grader temperature unset ran at the provider default of 1.0 and flipped borderline items in up to about half of 20 runs. Models with similar shallow safety scores showed very different failure rates under repeated sampling, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The Instability of Safety: How Random Seeds and Temperature Expose Inconsistent LLM Refusal Behavior",
+                    "url": "https://consensus.app/papers/details/c15250454561510683a4bde4f2acc315/?utm_source=claude_desktop",
+                    "authors": "E. Larsen",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "Necessary but Not Sufficient: Temperature Control and Reproducibility in LLM-as-Judge Safety Evaluations",
+                    "url": "https://consensus.app/papers/details/31a3f6894b07585aacd5ffa8821bdd92/?utm_source=claude_desktop",
+                    "authors": "H. Tamba",
+                    "year": 2026
+                },
+                {
+                    "n": 204,
+                    "title": "Evaluating LLM Safety Under Repeated Inference via Accelerated Prompt Stress Testing",
+                    "url": "https://consensus.app/papers/details/82097c55bbf05972b26195aaa5842286/?utm_source=claude_desktop",
+                    "authors": "Keita Broadwater",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How many samples did a review of 255 papers count?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-116",
+            "claim": "Benchmark data also leaks indirectly: through prompts sent to closed APIs, through synthetic training data, and through model selection on the test set",
+            "grade": "moderate",
+            "boundary": "255 papers exposed GPT-3.5 and GPT-4 to about 4.7 million samples from 263 benchmarks in their first year, 2024. Three leakage routes for code generation test sets, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 181,
+                    "title": "Leak, Cheat, Repeat: Data Contamination and Evaluation Malpractices in Closed-Source LLMs",
+                    "url": "https://consensus.app/papers/details/64cb28cf7c235e738b344290cbf0e50a/?utm_source=claude_desktop",
+                    "authors": "Simone Balloccu et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 182,
+                    "title": "On Leakage of Code Generation Evaluation Datasets",
+                    "url": "https://consensus.app/papers/details/4fd1623e6cd65b67a31794e57b699276/?utm_source=claude_desktop",
+                    "authors": "A. Matton et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -11845,6 +12121,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2f7936e9316854e694ad1ece137cc4b8/?utm_source=claude_desktop",
                     "authors": "Jussi Rytkönen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How might its taste for answer length change?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-07",
+            "claim": "Verbosity bias is model-specific in 2025 and 2026 judges: some families prefer longer answers, one prefers concise ones, and a 21-judge audit measured it as small under a single pairwise rubric",
+            "grade": "moderate",
+            "boundary": "Gemini 2.5 Pro, Gemini 2.5 Flash and Llama preferred longer answers, Claude preferred concise ones and GPT-4o was neutral. It bounds `-06` rather than contradicting it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+                    "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
+                    "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -12724,6 +13026,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "PoisonForge: Task-Level Targeted Poisoning Benchmark for Instruction-Tuned LLMs",
                     "url": "https://consensus.app/papers/details/b2562bb86cb45951bc6cee88cdc39544/?utm_source=claude_desktop",
                     "authors": "Lu-Ze Sun et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much does the first validation transfer?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-02",
+            "claim": "How well an LLM judge agrees with humans varies sharply with the task, the property judged and the expertise of the human raters, so a judge validated on one task says little about another",
+            "grade": "strong",
+            "boundary": "11 open and proprietary 2024 models over 20 datasets. 2026 frontier models (GPT-5.2, Claude Opus 4.5, Gemini 3 Pro) held rank agreement above 0.6 on structured physics questions and near zero on essays. Judge rankings shifted by up to 14 positions across benchmarks through April 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "LLMs instead of Human Judges? A Large Scale Empirical Study across 20 NLP Evaluation Tasks",
+                    "url": "https://consensus.app/papers/details/3503cb8f2909577d9f185a864dec42d2/?utm_source=claude_desktop",
+                    "authors": "Anna Bavaresco et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 28,
+                    "title": "LLM-as-a-judge validity is strongly task-dependent across physics assessment formats",
+                    "url": "https://consensus.app/papers/details/ee78b558f3b55f0e8fda9e165674ae96/?utm_source=claude_desktop",
+                    "authors": "Will Yeadon et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
                     "year": 2026
                 }
             ]
@@ -14000,6 +14335,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often did such a judge match ground truth?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-81",
+            "claim": "A judge's run-to-run consistency says little about its accuracy: the most deterministic of six frontier judges reached perfect consistency by repeating wrong verdicts, and agreed with ground truth 51 percent of the time",
+            "grade": "moderate",
+            "boundary": "Six frontier judges over four benchmarks, 2026. Two production judges combined test-retest reliability above 0.95 with severe position bias, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "All Verdicts are Not Equal: Rethinking LLM Judge Reliability",
+                    "url": "https://consensus.app/papers/details/a71a5875ba6f57e68fdbb2706d432da5/?utm_source=claude_desktop",
+                    "authors": "Vineet Kumar et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often did such patches meet design constraints?": [
         {
             "area": "agent_specs",
@@ -14954,6 +15315,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How reliable was ROUGE-L there in 2024?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-106",
+            "claim": "Lexical overlap metrics such as BLEU and ROUGE correlate poorly with human judgment on open-ended generation",
+            "grade": "strong",
+            "boundary": "GPT-4-based G-Eval against BLEU and ROUGE on summarization and dialogue, 2023. BLEURT on WMT, 2020. 37 clinical-note studies, 2025. ROUGE-L tracked humans well on short English answers and failed on free-form and cross-lingual tasks, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+                    "url": "https://consensus.app/papers/details/88a4f4e8050459ac81e3ee873691ad81/?utm_source=claude_desktop",
+                    "authors": "Yang Liu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 163,
+                    "title": "BLEURT: Learning Robust Metrics for Text Generation",
+                    "url": "https://consensus.app/papers/details/bc3a2a8fcbd95529b809c8e91057762b/?utm_source=claude_desktop",
+                    "authors": "T. Sellam et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 164,
+                    "title": "Measuring the Quality of AI-Generated Clinical Notes: A Systematic Review and Experimental Benchmark of Evaluation Methods",
+                    "url": "https://consensus.app/papers/details/1fc0bd65103650aba4fd99d542e68fcc/?utm_source=claude_desktop",
+                    "authors": "Alexandra Dahlberg et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 165,
+                    "title": "How Reliable Are Automatic Evaluation Methods for Instruction-Tuned LLMs?",
+                    "url": "https://consensus.app/papers/details/0c8be223f482533a951d67331575d9a5/?utm_source=claude_desktop",
+                    "authors": "Ehsan Doostmohammadi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How reliable were its correctness verdicts?": [
         {
             "area": "llm_evaluation",
@@ -15021,6 +15422,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/07cbef01cd2c5fc49b0916a083a4eba4/?utm_source=claude_desktop",
                     "authors": "Nikolai Skripko",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How reliably does contamination inflate scores?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-27",
+            "claim": "Contamination does not inflate every benchmark equally: accuracy rose up to 14 percent on contaminated C-Eval and barely moved on contaminated MMLU",
+            "grade": "moderate",
+            "boundary": "15 models, 2023. On a fresh GSM8K-style set, several families dropped up to 8 percent while frontier models showed minimal overfitting, 2024. BERT models in 2022 memorized some contaminated data without exploiting it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 41,
+                    "title": "A Careful Examination of Large Language Model Performance on Grade School Arithmetic",
+                    "url": "https://consensus.app/papers/details/abd244de0b8c575ca6bdcd40e88cce60/?utm_source=claude_desktop",
+                    "authors": "Hugh Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 203,
+                    "title": "Data Contamination: From Memorization to Exploitation",
+                    "url": "https://consensus.app/papers/details/28322294e4ca50328f416aa758986d12/?utm_source=claude_desktop",
+                    "authors": "Inbal Magar et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -15911,6 +16345,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5e50db105dda5d06884bb5632264ee61/?utm_source=claude_desktop",
                     "authors": "Irwin Kwan et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "How typical is that in 2026 practice?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-38",
+            "claim": "Teams that build LLM products evaluate largely by informal reading of outputs, and they struggle to turn evaluation results into concrete changes",
+            "grade": "moderate",
+            "boundary": "19 practitioner interviews, 2026. Formative interviews found developers spending large effort on reading outputs by hand, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Results-Actionability Gap: Understanding How Practitioners Evaluate LLM Products in the Wild",
+                    "url": "https://consensus.app/papers/details/024f1d60080457bea5cd3e3eccab4449/?utm_source=claude_desktop",
+                    "authors": "Willem van der Maden et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "EvalLM: Interactive Evaluation of Large Language Model Prompts on User-Defined Criteria",
+                    "url": "https://consensus.app/papers/details/2127d74588ce5a0cbca71351b52b041f/?utm_source=claude_desktop",
+                    "authors": "Tae Soo Kim et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -20685,6 +21145,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can a model-free classifier do with them?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-87",
+            "claim": "Reported successes of membership inference on LLMs mostly come from a distribution shift between the member and non-member sets, not from memorization",
+            "grade": "strong",
+            "boundary": "Six post-hoc datasets separated by a model-less classifier, 2024. Temporal splits gave apparent success in 2024. Shifts between seen and unseen sets broke detection, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "SoK: Membership Inference Attacks on LLMs are Rushing Nowhere (and How to Fix It)",
+                    "url": "https://consensus.app/papers/details/7353bc0907dc51d69befb3669f2a556f/?utm_source=claude_desktop",
+                    "authors": "Matthieu Meeus et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 128,
+                    "title": "Do Membership Inference Attacks Work on Large Language Models?",
+                    "url": "https://consensus.app/papers/details/9f9e2785fab85fe2a2c28ecb06b319d0/?utm_source=claude_desktop",
+                    "authors": "Michael Duan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Does Data Contamination Detection Work (Well) for LLMs? A Survey and Evaluation on Detection Assumptions",
+                    "url": "https://consensus.app/papers/details/4febf41d1cff5c19a7f41361a1a175f2/?utm_source=claude_desktop",
+                    "authors": "Yujuan Fu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What can a reranker do when first results are strong?": [
         {
             "area": "context_retrieval",
@@ -21039,6 +21532,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
                     "authors": "Negar Hashemi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What can greedy decoding hide in its verdicts?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-19",
+            "claim": "Lower judge temperature buys consistency rather than accuracy: sampled judging aligned better with humans than greedy judging, and higher temperature exposed uncertainty that greedy decoding hid",
+            "grade": "moderate",
+            "boundary": "2025 open models on BIGGENBench and EvalBiasBench. A 2026 study across judge models, prompting strategies and evaluation paradigms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "An Empirical Study of LLM-as-a-Judge: How Design Choices Impact Evaluation Reliability",
+                    "url": "https://consensus.app/papers/details/d4a91c8e14c954cd8e02c17b50c825d3/?utm_source=claude_desktop",
+                    "authors": "Yusuke Yamauchi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 26,
+                    "title": "The Necessity of Setting Temperature in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/135e029ec244523a828b2e1164a07e5a/?utm_source=claude_desktop",
+                    "authors": "Lujun Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -24671,6 +25190,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did 2023 and 2024 studies conclude?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-61",
+            "claim": "Crowdsourced arena votes agree well with expert raters on the same comparisons",
+            "grade": "moderate",
+            "boundary": "Over 240,000 votes on 2024 models. Crowd and expert preferences on 2023 models agreed at the level of inter-human agreement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+                    "url": "https://consensus.app/papers/details/8942bc52c8915f53a9808a35b01d00f3/?utm_source=claude_desktop",
+                    "authors": "Wei-Lin Chiang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 1,
+                    "title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+                    "url": "https://consensus.app/papers/details/ed80596b4bf35f5a96257cc63c9825b2/?utm_source=claude_desktop",
+                    "authors": "Lian-Min Zheng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did 2023 and 2024 studies on 70B models find?": [
         {
             "area": "context_retrieval",
@@ -25199,6 +25744,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did 2024 tiny benchmarks reproduce?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-73",
+            "claim": "About a hundred well-chosen items can estimate a large benchmark's score for models like those used to choose them",
+            "grade": "strong",
+            "boundary": "100 curated MMLU items reproduced 14,000-item results for 2024 leaderboard models. 100 reference instances worked up to GPT-4 of January 2024 and failed out of distribution. A random subset cut MMLU by 89 percent with at most 2.62 points of drift, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "tinyBenchmarks: evaluating LLMs with fewer examples",
+                    "url": "https://consensus.app/papers/details/3a883af7de285053975c4703904c1431/?utm_source=claude_desktop",
+                    "authors": "Felipe Maia Polo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 91,
+                    "title": "100 instances is all you need: predicting the success of a new LLM on unseen data by testing on a few instances",
+                    "url": "https://consensus.app/papers/details/3168932135f45a7ea13aeea824cc75d8/?utm_source=claude_desktop",
+                    "authors": "Lorenzo Pacchiardi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 94,
+                    "title": "MINCE: Shrinking LLM Evaluation Datasets via Few-Model Monte Carlo Calibration",
+                    "url": "https://consensus.app/papers/details/af8d3470492454898aab4200f6b9f321/?utm_source=claude_desktop",
+                    "authors": "Devleena Das et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did 2024 work show attackers can exploit?": [
         {
             "area": "llm_evaluation",
@@ -25557,6 +26135,115 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8e80639031ba5ce191f8925f096db036/?utm_source=claude_desktop",
                     "authors": "Zheng Ma et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did 2025 work find about such questions?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-77",
+            "claim": "LLM-generated eval items are usually valid but easier than human-written ones, and they track method rankings on simple tasks better than on complex ones",
+            "grade": "moderate",
+            "boundary": "CondaQA and DROP variants, 2025. Intent classification held and named entity recognition did not, 2024. Synthetic retrieval test collections biased absolute scores more than relative comparisons, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "What Has Been Lost with Synthetic Evaluation?",
+                    "url": "https://consensus.app/papers/details/9353e5db2f6e574ba7104d3f5746368f/?utm_source=claude_desktop",
+                    "authors": "Alexander Gill et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 109,
+                    "title": "Efficacy of Synthetic Data as a Benchmark",
+                    "url": "https://consensus.app/papers/details/609a16263386592f98189ae8b884b679/?utm_source=claude_desktop",
+                    "authors": "Gaurav Maheshwari et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 111,
+                    "title": "Towards Understanding Bias in Synthetic Data for Evaluation",
+                    "url": "https://consensus.app/papers/details/f3c33e2a0d9d59c68b17fff3aad809bf/?utm_source=claude_desktop",
+                    "authors": "Hossein A. Rahmani et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-95",
+            "claim": "A benchmark generated by an LLM is a neutral substitute for a human-curated one",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. LLM-generated benchmarks are documented as a cheap and growing alternative, and they favor their generator and run easier than human-written sets",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "When LLMs Benchmark Themselves: Deconstructing Self-Bias in Automated Evaluation",
+                    "url": "https://consensus.app/papers/details/2e6ed777ed1656dc8b61c4a68a251334/?utm_source=claude_desktop",
+                    "authors": "Wenda Xu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 110,
+                    "title": "What Has Been Lost with Synthetic Evaluation?",
+                    "url": "https://consensus.app/papers/details/9353e5db2f6e574ba7104d3f5746368f/?utm_source=claude_desktop",
+                    "authors": "Alexander Gill et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did 2025 work find about their repeatability?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-25",
+            "claim": "Accuracy and consistency come apart: a model can hold stable accuracy while run-to-run agreement collapses, and repeatability does not correlate with accuracy",
+            "grade": "moderate",
+            "boundary": "GPT-4.1-mini over 18,000 runs across nine temperatures, 2026. Medical reasoning on standardized and real cases, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "A statistical framework for evaluating the repeatability and reproducibility of large language models",
+                    "url": "https://consensus.app/papers/details/aeaceba995495cdb94be1f96ec1fb044/?utm_source=claude_desktop",
+                    "authors": "Cathy Shyr et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did 2025 work show about several generations?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-51",
+            "claim": "Scoring each item from several generations estimates a benchmark score more accurately, and with lower variance, than one generation per item",
+            "grade": "moderate",
+            "boundary": "A hierarchical model over 2025 open models. Instance-level intervals reached full coverage with three runs where standard intervals reached at most 63 percent with eight, on 2025 classification tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Beyond the Singular: Revealing the Value of Multiple Generations in Benchmark Evaluation",
+                    "url": "https://consensus.app/papers/details/2fcadcfbd9885eba9f24821d5fb72c6a/?utm_source=claude_desktop",
+                    "authors": "Wen-Bo Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 67,
+                    "title": "On Measuring Large Language Models Performance with Inferential Statistics",
+                    "url": "https://consensus.app/papers/details/4fa7dd2967005537ad9d3701a314ddf8/?utm_source=claude_desktop",
+                    "authors": "Jesús M. Fraile-Hernández et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -27044,6 +27731,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2024 taxonomy show about that assumption?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-124",
+            "claim": "Most disagreement between people labeling LLM outputs comes from an underspecified task or from response style, not from random noise",
+            "grade": "moderate",
+            "boundary": "A ten-category taxonomy of diverging preferences, 2024. Repeated RLHF annotation under different task formats and annotators, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 193,
+                    "title": "Diverging Preferences: When do Annotators Disagree and do Models Know?",
+                    "url": "https://consensus.app/papers/details/68e0c9d97afa5584b81147d2ef6356ce/?utm_source=claude_desktop",
+                    "authors": "Michael J.Q. Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 194,
+                    "title": "Sources of Disagreement in Data for LLM Instruction Tuning",
+                    "url": "https://consensus.app/papers/details/0feca2ef523253baa8fcf31de5af3115/?utm_source=claude_desktop",
+                    "authors": "Russel Dsouza et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 analysis find about the claimed authority?": [
         {
             "area": "llm_fundamentals",
@@ -27269,6 +27982,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2025 review recommend instead?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-107",
+            "claim": "Lexical metrics penalize paraphrases that keep the meaning, and an answer that scores high on them can still carry critical factual errors",
+            "grade": "moderate",
+            "boundary": "Synthetic clinical cases with targeted perturbations, 2025. Botanical question answering against expert ratings, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Measuring the Quality of AI-Generated Clinical Notes: A Systematic Review and Experimental Benchmark of Evaluation Methods",
+                    "url": "https://consensus.app/papers/details/1fc0bd65103650aba4fd99d542e68fcc/?utm_source=claude_desktop",
+                    "authors": "Alexandra Dahlberg et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 166,
+                    "title": "Beyond BLEU: Ethical Risks of Misleading Evaluation in Domain-Specific QA with LLMs",
+                    "url": "https://consensus.app/papers/details/be7d7e75829159af84d205820a0dc1d9/?utm_source=claude_desktop",
+                    "authors": "Ayoub Nainia et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 study add to protect pruned questions?": [
         {
             "area": "context_retrieval",
@@ -27283,6 +28022,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge",
                     "url": "https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop",
                     "authors": "Qi Luo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study advise practitioners to do?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-49",
+            "claim": "Single-run leaderboards are brittle: 10 of 12 benchmark slices inverted at least one pairwise rank against the three-run majority, and a second run removed about 83 percent of those inversions",
+            "grade": "moderate",
+            "boundary": "Eight 2025 frontier models on AI4Math, three runs each. Under greedy decoding, the best of ten reasoning strategies beat its nearest rival in only 77 percent of 30 runs, across 12 models in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Do Repetitions Matter? Strengthening Reliability in LLM Evaluations",
+                    "url": "https://consensus.app/papers/details/fbec11e5a363568d8abb0f0d58b410ae/?utm_source=claude_desktop",
+                    "authors": "Miguel Angel Alvarado Gonzalez et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 62,
+                    "title": "ReasonBENCH: Benchmarking the (In)Stability of LLM Reasoning",
+                    "url": "https://consensus.app/papers/details/41fba91f0ab25d60a7224b668f3092e2/?utm_source=claude_desktop",
+                    "authors": "Nearchos Potamitis et al.",
                     "year": 2025
                 }
             ]
@@ -27613,6 +28378,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems",
                     "url": "https://consensus.app/papers/details/7c2907781b565218b19aad49fba44b43/?utm_source=claude_desktop",
                     "authors": "Richard Ren et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study say those intervals can hide?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-63",
+            "claim": "An LLM-judged benchmark can produce confident rankings that are mostly noise: on Arena-Hard Auto, over 90 percent of one judge's verdict variance went unexplained by its own rubric",
+            "grade": "moderate",
+            "boundary": "DeepSeek-R1-32B and other popular 2025 judges, with factor correlations above 0.93 for most criteria. ELO-style aggregation masked the ranking uncertainty",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "When Judgment Becomes Noise: How Design Failures in LLM Judge Benchmarks Silently Undermine Validity",
+                    "url": "https://consensus.app/papers/details/a8ff788e88265b0f937672e1debdb355/?utm_source=claude_desktop",
+                    "authors": "Ben Feuer et al.",
                     "year": 2025
                 }
             ]
@@ -27995,6 +28779,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2026 interface study find?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-62",
+            "claim": "Model rankings change across prompt slices, so one averaged leaderboard hides which model is best for a kind of prompt",
+            "grade": "moderate",
+            "boundary": "Prompt-level leaderboards from Chatbot Arena data, 2025. LMArena slices, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Prompt-to-Leaderboard",
+                    "url": "https://consensus.app/papers/details/3dfe61ed98095518baf1c6f2c3635031/?utm_source=claude_desktop",
+                    "authors": "Evan Frick et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 60,
+                    "title": "Who Defines “Best”? Towards Interactive, User-Defined Evaluation of LLM Leaderboards",
+                    "url": "https://consensus.app/papers/details/d890c5d4629f50018e9397c9f832a229/?utm_source=claude_desktop",
+                    "authors": "Mi-Gyeong Jung et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 Monte Carlo study warn?": [
         {
             "area": "llm_evaluation",
@@ -28315,6 +29125,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2026 study find about such shared errors?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-78",
+            "claim": "Judge errors are correlated, so ten judges carried about as much information as 3.5 independent ones, and ignoring the shared errors made one system look significantly better in up to 28 percent of comparisons",
+            "grade": "moderate",
+            "boundary": "Ten open-weight and frontier judges, with stronger dependence among the frontier judges from different providers, 2026. Model-level agreement of 0.99 hid sample-level agreement of 0.72 across 32 models and three frontier judges, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus",
+                    "url": "https://consensus.app/papers/details/24a0af61d5335e4fabfbbd84e849edbb/?utm_source=claude_desktop",
+                    "authors": "Elias Hossain et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 116,
+                    "title": "Beyond the Illusion of Consensus: From Surface Heuristics to Knowledge-Grounded Evaluation in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/78143974cfdd51dda32e30d5e38d56cc/?utm_source=claude_desktop",
+                    "authors": "Ming-Yang Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find about the 13B model?": [
         {
             "area": "llm_fundamentals",
@@ -28531,6 +29367,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a 2026 study find that weak judges do?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-105",
+            "claim": "A judge weaker than the models it grades masks real differences between them: the original Omni-Judge was wrong in 96.4 percent of its disagreements with GPT-5 mini",
+            "grade": "moderate",
+            "boundary": "Omni-MATH-2, 4,181 audited problems with expert annotation, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "Benchmarks Saturate When The Model Gets Smarter Than The Judge",
+                    "url": "https://consensus.app/papers/details/9a5d7c84bdaf5acf93c2fa58ec0a32f8/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find with maximum reasoning?": [
         {
             "area": "llm_fundamentals",
@@ -28614,6 +29469,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
                     "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
                     "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study recommend for scoring?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-67",
+            "claim": "Context that a judge should ignore, such as earlier grades in the session or facts about the author, shifts its scores",
+            "grade": "moderate",
+            "boundary": "Student-history framing shifted 16 percent of 39,997 paired grades across eight open-weight models, 2026. Continuous interaction history drifted Grok and GPT grading standards away from expert scores, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "GradeDrift-LLM: Measuring Student-History-Induced Score Drift in LLM-Based Automated Grading",
+                    "url": "https://consensus.app/papers/details/30583003e6c554039afa62d1c06cd796/?utm_source=claude_desktop",
+                    "authors": "Cătălin Anghel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "Impacts of Histories and Models on LLM Grading: A Study in Advanced Software Engineering Courses",
+                    "url": "https://consensus.app/papers/details/5a9d50d1aa565fb9a97510622eddb6ce/?utm_source=claude_desktop",
+                    "authors": "Qi-Li Zhou et al.",
                     "year": 2026
                 }
             ]
@@ -33876,6 +34757,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did leave-one-family-out tests show about prediction?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-37",
+            "claim": "General benchmark scores predict downstream performance only for a narrow set of tasks",
+            "grade": "moderate",
+            "boundary": "23 models from six families, four commonsense benchmarks and eight downstream tasks, with leave-one-family-out validation, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Benchmarking the Benchmarks: Testing the Predictive Validity of Commonsense Benchmarks",
+                    "url": "https://consensus.app/papers/details/5bb98f5f0fe7581e91781731ec2e67ec/?utm_source=claude_desktop",
+                    "authors": "I. Gevers et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did leaving free page space measurably do?": [
         {
             "area": "databases",
@@ -34072,6 +34972,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did majority voting do to leniency in 2025?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-13",
+            "claim": "An ensemble of judges does not remove shared judge bias",
+            "grade": "moderate",
+            "boundary": "A strict three-judge ensemble across Qwen, Llama and Gemma still accepted 55 percent of hacked answers, 2026. Majority voting over 14 judges did not fix leniency, 2025. A jury of 2026 frontier judges matched clinicians on one more criterion of 11",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health.",
+                    "url": "https://consensus.app/papers/details/407473c8f5a955ea87a21aa4690d157a/?utm_source=claude_desktop",
+                    "authors": "G. Williams et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-47",
+            "claim": "Several judges voting cancel out the bias of each judge",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Majority voting and juries were proposed as mitigations and measured short in three independent studies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 17,
+                    "title": "More Convincing, Not More Correct: Self-Play Reward Hacking of Reference-Free LLM Judges",
+                    "url": "https://consensus.app/papers/details/88f25f942fc65f46af6ebec8a596c91a/?utm_source=claude_desktop",
+                    "authors": "Chen-Yu Zhou",
+                    "year": 2026
+                },
+                {
+                    "n": 18,
+                    "title": "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health.",
+                    "url": "https://consensus.app/papers/details/407473c8f5a955ea87a21aa4690d157a/?utm_source=claude_desktop",
+                    "authors": "G. Williams et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did mandated developers produce, compared with motivated ones?": [
@@ -45150,6 +46114,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do adjacent positions on such boards often show?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-34",
+            "claim": "Many reported gaps between adjacent models are noise: 3 of 8 adjacent MMLU gaps were not significant after correction, and one fifth to three quarters of adjacent judge-leaderboard positions were indistinguishable",
+            "grade": "moderate",
+            "boundary": "Nine models on MMLU, 2026. Four frontier judges, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "evalci: A Python Library for Statistically Rigorous Comparison of Language Model Evaluations",
+                    "url": "https://consensus.app/papers/details/8317fcca74f455baa76b796b82f8cc79/?utm_source=claude_desktop",
+                    "authors": "Shreyas K. Chandrahas",
+                    "year": 2026
+                },
+                {
+                    "n": 34,
+                    "title": "Pinned and Still Unstable: Within-Judge Verdict Variance and the Noise Floor of LLM-as-Judge Leaderboards",
+                    "url": "https://consensus.app/papers/details/9a59a9acb80259159e187ecf162f4f7c/?utm_source=claude_desktop",
+                    "authors": "Krishna Chytanya Ayyagari",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do adopters report?": [
         {
             "area": "agile",
@@ -49164,6 +50154,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does a credible interval tell you?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-115",
+            "claim": "With few samples per item, pass@k gives unstable model rankings, while average accuracy with an uncertainty interval converges faster",
+            "grade": "moderate",
+            "boundary": "AIME, HMMT and BrUMO with 2025 reasoning models. A stability-aware pass@k variant exposed instability that single scores hid, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 179,
+                    "title": "Don't Pass@k: A Bayesian Framework for Large Language Model Evaluation",
+                    "url": "https://consensus.app/papers/details/dc9361494ac157f6ae045f171a930e41/?utm_source=claude_desktop",
+                    "authors": "Mohsen Hariri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 180,
+                    "title": "Are Your LLMs Capable of Stable Reasoning?",
+                    "url": "https://consensus.app/papers/details/a87cd1a88bf556a48c4a3f65def9d384/?utm_source=claude_desktop",
+                    "authors": "Jun-Nan Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does a frontier model usually do?": [
         {
             "area": "llm_fundamentals",
@@ -49531,6 +50547,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does adding items do for ranking confidence?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-72",
+            "claim": "A judge with only modest human correlation can still rank models with high confidence on a large enough eval set, so lost correlation can be bought back with more items",
+            "grade": "moderate",
+            "boundary": "Monte Carlo simulation validated on RoSE summarization, 2024 GPT-era evaluators, with hundreds of items",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Characterizing the Confidence of Large Language Model-Based Automatic Evaluation Metrics",
+                    "url": "https://consensus.app/papers/details/9b3925a8eb3c5810b6ca92fec6666462/?utm_source=claude_desktop",
+                    "authors": "Rickard Stureborg et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "What does adoption prove?": [
@@ -50194,6 +51229,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a8b97a619c3757c4a5d17c94af676bfb/?utm_source=claude_desktop",
                     "authors": "Theodoros Amanatidis et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does deterministic decoding alone do to the flips?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-80",
+            "claim": "Single-trial judging is too noisy for a decision: pairwise verdicts flipped on 13.6 percent of identical trials, and about 11 trials were needed for a majority to recover the stable verdict",
+            "grade": "moderate",
+            "boundary": "GPT-4o-mini and GPT-4.1-mini on 29 tasks with 50 trials each, 2026. Deterministic decoding reduced the flips without ending them. Single-shot judgments on single-turn and multi-turn benchmarks, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation",
+                    "url": "https://consensus.app/papers/details/88dc4cd88c44598a90a595dd43372d92/?utm_source=claude_desktop",
+                    "authors": "A. Yagubyan",
+                    "year": 2026
+                },
+                {
+                    "n": 119,
+                    "title": "Can You Trust LLM Judgments? Reliability of LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/90dd96c975d957378fb39d9c263c243c/?utm_source=claude_desktop",
+                    "authors": "Kayla Schroeder et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -51537,6 +52598,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Decomposing Factual Sycophancy in Language Models: How Size and Instruction Tuning Shape Robustness",
                     "url": "https://consensus.app/papers/details/b5be298d00645f5185fa350e807e3758/?utm_source=claude_desktop",
                     "authors": "Walter Daelemans",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does one pass in five show?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-24",
+            "claim": "A single-run pass rate overstates how often a model succeeds without retries, by up to 17.8 points, and the gap can reverse rankings between close models",
+            "grade": "moderate",
+            "boundary": "16 models from five providers, 100 LeetCode-style problems, five runs each, 2026. Single-trial accuracy masked volatility across 11 LLMs in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Accuracy, Stability, and Repeated-Run Reliability of Large Language Models on Deterministic Programming Tasks",
+                    "url": "https://consensus.app/papers/details/4faacde7ef985f4da84fbe09022e5687/?utm_source=claude_desktop",
+                    "authors": "Yong-Xin Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 68,
+                    "title": "Consistency over accuracy: run-to-run stability of contemporary large language models on Turkish curriculum-aligned theoretical anatomy multiple-choice questions",
+                    "url": "https://consensus.app/papers/details/5a71bd59ed905e14b592f62048ab7700/?utm_source=claude_desktop",
+                    "authors": "Ömer Alperen Gürses et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-48",
+            "claim": "One passing run shows that the model handles the task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A single accurate run does not guarantee a reproducible one, and single-run pass rates overstate retry-free success",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Accuracy, Stability, and Repeated-Run Reliability of Large Language Models on Deterministic Programming Tasks",
+                    "url": "https://consensus.app/papers/details/4faacde7ef985f4da84fbe09022e5687/?utm_source=claude_desktop",
+                    "authors": "Yong-Xin Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
                     "year": 2026
                 }
             ]
@@ -53188,6 +54299,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that average ignore?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-36",
+            "claim": "Benchmark items are not a random sample of any one use case: correlations among items change model rankings, and arena prompts skew toward some topics",
+            "grade": "moderate",
+            "boundary": "Major benchmarks, 2024. LMArena data, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Examining the robustness of LLM evaluation to the distributional assumptions of benchmarks",
+                    "url": "https://consensus.app/papers/details/b0147689380e54ec9710315b27ea5a2f/?utm_source=claude_desktop",
+                    "authors": "Melissa Ailem et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 60,
+                    "title": "Who Defines “Best”? Towards Interactive, User-Defined Evaluation of LLM Leaderboards",
+                    "url": "https://consensus.app/papers/details/d890c5d4629f50018e9397c9f832a229/?utm_source=claude_desktop",
+                    "authors": "Mi-Gyeong Jung et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that avoid?": [
         {
             "area": "code_quality",
@@ -53848,6 +54985,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f57cfaf80ab6549082e7dfd72c8d4767/?utm_source=claude_desktop",
                     "authors": "Amandeep Kaur",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does that design build into the results?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-65",
+            "claim": "Averaging a judge's verdicts across both answer orders removes much of its position bias",
+            "grade": "moderate",
+            "boundary": "ChatGPT and GPT-4 as judges, 2023: by order alone Vicuna-13B beat ChatGPT on 66 of 80 queries, and balanced position calibration brought verdicts closer to human labels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Large Language Models are not Fair Evaluators",
+                    "url": "https://consensus.app/papers/details/93a36167e5995bdabd4b6e7d3fbb3e11/?utm_source=claude_desktop",
+                    "authors": "Peiyi Wang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -55326,6 +56482,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that pattern give evidence of?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-90",
+            "claim": "Models pass more of the problems released before their training cutoff than after it, but how the questions are built can create or remove that drop",
+            "grade": "moderate",
+            "boundary": "GPT models on Codeforces and Project Euler, 2023. LiveCodeBench problems from May 2023 to May 2024. An LLM rewrite of the same LiveCodeBench problems removed the post-cutoff pattern, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "Data Contamination Through the Lens of Time",
+                    "url": "https://consensus.app/papers/details/41d28621074b5e9890d28420b7714124/?utm_source=claude_desktop",
+                    "authors": "Manley Roberts et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 137,
+                    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+                    "url": "https://consensus.app/papers/details/5b6cabcc2a3952e7aa63552eba206229/?utm_source=claude_desktop",
+                    "authors": "Naman Jain et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 138,
+                    "title": "Test of Time: Rethinking Temporal Signal of Benchmark Contamination",
+                    "url": "https://consensus.app/papers/details/16cba0afc3c55b7ea9f83f8c90dd6080/?utm_source=claude_desktop",
+                    "authors": "Terry Jingchen Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that pattern indicate?": [
         {
             "area": "observability",
@@ -55502,6 +56691,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fb920d22235655cea9ec07cbdc3f4ac1/?utm_source=claude_desktop",
                     "authors": "Yuepu Guo et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does that practice risk?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-123",
+            "claim": "Teams rarely lock the test set before they tune prompts, which lets the test data leak into the setup",
+            "grade": "moderate",
+            "boundary": "Locking was not reported for 99.8 percent of 440 tasks in 229 studies, 2026. Test-data independence was reported in 13.2 percent of 159 medical studies, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Large language models for systematic reviews were reported to perform well but rarely with verifiable safeguards: a cross-sectional study.",
+                    "url": "https://consensus.app/papers/details/6b64d411081f5d8ebc90283055c93da2/?utm_source=claude_desktop",
+                    "authors": "H. Lai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 190,
+                    "title": "Adherence of Studies on Large Language Models for Medical Applications Published in Leading Medical Journals According to the MI-CLEAR-LLM Checklist",
+                    "url": "https://consensus.app/papers/details/e0860dc539f9504e87ecaca8d499ede9/?utm_source=claude_desktop",
+                    "authors": "Ji-Su Ko et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -64299,6 +65514,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else can explain part of the drop?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-31",
+            "claim": "Evolving a coding benchmark into new problems cut 51 models' scores by 39.4 percent on average and reordered their rankings",
+            "grade": "moderate",
+            "boundary": "HumanEval-derived problems, 2024 models. It mixes contamination with overfitting to the problem style, so it does not isolate memorization",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Top Leaderboard Ranking = Top Coding Proficiency, Always? EvoEval: Evolving Coding Benchmarks via LLM",
+                    "url": "https://consensus.app/papers/details/0d54ad2e55df5c7298ccda2523a54f36/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What else changed besides the average score?": [
         {
             "area": "llm_evaluation",
@@ -64977,6 +66211,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What error is it most likely making?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-10",
+            "claim": "LLM judges are lenient: they accept valid outputs at a high rate and reject invalid ones poorly, with a 96 percent true positive rate against a true negative rate under 25 percent on code feedback",
+            "grade": "strong",
+            "boundary": "14 judges on 366 Python programs, 2025. Over-crediting without a reference, 2026. Leniency across 13 judges, 2024. ChatGPT-4 and DeepSeek-3 both over-scored incorrect dental answers, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations",
+                    "url": "https://consensus.app/papers/details/d89fad3473a05c2392091f5bfde5be78/?utm_source=claude_desktop",
+                    "authors": "Suryaansh Jain et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 13,
+                    "title": "LLM Judges Can Be Too Generous When There Is No Reference Answer",
+                    "url": "https://consensus.app/papers/details/41276798883254f0a68dd9d04788dcd0/?utm_source=claude_desktop",
+                    "authors": "Chalamalasetti Kranti et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges",
+                    "url": "https://consensus.app/papers/details/7533163f559958748e0ad6829022e50f/?utm_source=claude_desktop",
+                    "authors": "Aman Singh Thakur et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 115,
+                    "title": "Calibration of AI large language models with human subject matter experts for grading of clinical short-answer responses in dental education",
+                    "url": "https://consensus.app/papers/details/fcc0fc1382085d96a0b847e835d639e5/?utm_source=claude_desktop",
+                    "authors": "Fatma E. A. Hassanein et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What error is most likely?": [
         {
             "area": "llm_fundamentals",
@@ -65006,6 +66280,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/866acb4058ca54dfa57435cc461c5ca1/?utm_source=claude_desktop",
                     "authors": "Yu-Jia Chen et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What error rate did a 2021 audit estimate?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-101",
+            "claim": "Popular benchmarks carry many ground-truth errors: an estimated 6.49 percent of MMLU questions are wrong, and 57 percent of its Virology subset",
+            "grade": "strong",
+            "boundary": "MMLU-Redux, 2024. An item response theory audit of seven benchmarks with 114 models, 2026. At least 3.3 percent across 10 common test sets, 2021. About 37 percent of BIRD and 27 percent of Spider, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Are We Done with MMLU?",
+                    "url": "https://consensus.app/papers/details/64c1b36b05af5572ba5c27d44cb6e4f4/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 151,
+                    "title": "Auditing LLM Benchmarks with Item Response Theory",
+                    "url": "https://consensus.app/papers/details/1c6e37e45b3859eb82d48b33c4514216/?utm_source=claude_desktop",
+                    "authors": "Sander Land et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 152,
+                    "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+                    "url": "https://consensus.app/papers/details/61419890976a55e0990dfc0d114301be/?utm_source=claude_desktop",
+                    "authors": "Curtis G. Northcutt et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 153,
+                    "title": "SALUS: Automated Auditing of NL-to-SQL Benchmarks through Weak Supervision of Multi-Agent Output",
+                    "url": "https://consensus.app/papers/details/db843560baef5affacad06ec021ed870/?utm_source=claude_desktop",
+                    "authors": "Shi-Yuan Zhou et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -65152,6 +66466,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What exact match rate did ChatGPT reach?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-30",
+            "claim": "Commercial models can reconstruct masked benchmark content: GPT-4 guessed a hidden wrong option on MMLU with 57 percent exact match",
+            "grade": "moderate",
+            "boundary": "ChatGPT 52 and GPT-4 57 percent, 2023. ChatGPT on HumanEval, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Investigating Data Contamination in Modern Benchmarks for Large Language Models",
+                    "url": "https://consensus.app/papers/details/8f73aac1c373535191d6ae15668b2e34/?utm_source=claude_desktop",
+                    "authors": "Chunyuan Deng et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Generalization or Memorization: Data Contamination and Trustworthy Evaluation for Large Language Models",
+                    "url": "https://consensus.app/papers/details/e131a57d752f5589b89789503ded63d9/?utm_source=claude_desktop",
+                    "authors": "Yihong Dong et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "What exact match rate did GPT-4 reach in 2023?": [
@@ -71827,6 +73167,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What information does that discard?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-104",
+            "claim": "Noise and disagreement in human labels move benchmark estimates, and consensus-only labels overstate models where people disagree",
+            "grade": "moderate",
+            "boundary": "Label noise moved ChatGPT's estimated commonsense performance by more than 4 percent, 2024. Gemma 3 and Qwen 2.5 VL on high-disagreement content moderation items, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "A noise audit of human-labeled benchmarks for machine commonsense reasoning",
+                    "url": "https://consensus.app/papers/details/16cbf4249f455fb8bd017b61b05a60f9/?utm_source=claude_desktop",
+                    "authors": "M. Kejriwal et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 160,
+                    "title": "Rethinking Ground Truth: A Case Study on Human Label Variation in MLLM Benchmarking",
+                    "url": "https://consensus.app/papers/details/95df1cada5415a2fa5d75ef0cccd9a42/?utm_source=claude_desktop",
+                    "authors": "T. Ruiz et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What is a budget-friendly way to combine them?": [
         {
             "area": "context_retrieval",
@@ -77992,6 +79358,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What keeps driving the need for replacements?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-57",
+            "claim": "Established benchmarks saturate and lose their power to separate frontier models",
+            "grade": "strong",
+            "boundary": "16 models over 10 benchmarks, 2026. OpenAI, Anthropic and Google reasoning models across several years, 2025. Adding answer options or pairing questions reopened headroom on GPQA and MMLU variants, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Large Language Model Benchmarks: A Taxonomy of Capabilities, Scientific Quality Assessment, and Saturation Analysis",
+                    "url": "https://consensus.app/papers/details/3ed6d0e521095b719ce14cf0fb7be273/?utm_source=claude_desktop",
+                    "authors": "R. Gómez et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "The Ouroboros of Benchmarking: Reasoning Evaluation in an Era of Saturation",
+                    "url": "https://consensus.app/papers/details/f377caa7814c5fd39d0818d978464793/?utm_source=claude_desktop",
+                    "authors": "Ibrahim Ethem Deveci et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 76,
+                    "title": "Resurrecting saturated LLM benchmarks with adversarial encoding",
+                    "url": "https://consensus.app/papers/details/814fcd7fb3f851a0a8a7a3b99e1b7b66/?utm_source=claude_desktop",
+                    "authors": "Igor Ivanov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What keeps Kanban in use?": [
         {
             "area": "agile",
@@ -80144,6 +81543,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/60c8bb92c8b459bba18234b0785d0c51/?utm_source=claude_desktop",
                     "authors": "Junwen Yang et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What might a cleaned version still expose?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-103",
+            "claim": "A benchmark that looks saturated can hide unreliable behavior that a cleaned version exposes",
+            "grade": "moderate",
+            "boundary": "Platinum revisions of 15 popular benchmarks showed 2025 frontier models still failing simple tasks such as elementary math word problems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Do Large Language Model Benchmarks Test Reliability?",
+                    "url": "https://consensus.app/papers/details/ebbca0ba4e925d54b39aa5116a9623f5/?utm_source=claude_desktop",
+                    "authors": "Joshua Vendrow et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -83230,6 +84648,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What range did a 2023 report find?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-26",
+            "claim": "Benchmark contamination is widespread in popular models and grows over time",
+            "grade": "strong",
+            "boundary": "1 to 45 percent contamination across six QA benchmarks for over 15 models, 2023. High contamination in Mistral, Llama, Yi and the top three Open LLM Leaderboard models, 2024. 8 to 18 percent of HumanEval found in RedPajama and StarCoder data. Test-set misuse across 31 LLMs on math benchmarks, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 46,
+                    "title": "ConStat: Performance-Based Contamination Detection in Large Language Models",
+                    "url": "https://consensus.app/papers/details/715e553f959c555fb8bb3743aba66d3e/?utm_source=claude_desktop",
+                    "authors": "Jasper Dekoninck et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 42,
+                    "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+                    "url": "https://consensus.app/papers/details/b8a929889c9f5cb5be1e3e4b088737f6/?utm_source=claude_desktop",
+                    "authors": "Shuo Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 186,
+                    "title": "Benchmarking Benchmark Leakage in Large Language Models",
+                    "url": "https://consensus.app/papers/details/947b1796048b51f8bd56cb76085da613/?utm_source=claude_desktop",
+                    "authors": "Rui-Jie Xu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What range did a study find best for question answering?": [
         {
             "area": "context_retrieval",
@@ -83408,6 +84866,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ac7c990ef21d5b7095d8165d44a566ea/?utm_source=claude_desktop",
                     "authors": "Simon Koch et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What really fixes what an agreement number estimates?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-125",
+            "claim": "How agreement is computed, such as which cases are excluded and how verdicts are pooled, can move a judge's reported accuracy from 0.55 to 0.90 without changing a single verdict",
+            "grade": "moderate",
+            "boundary": "Three published 2026 LLM-judge evaluations reanalysed. Cohen's kappa ran 33 to 41 points below exact match on MT-Bench, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 195,
+                    "title": "Agreement Metrics for LLM-as-Judge Evaluation: What to Report and Why",
+                    "url": "https://consensus.app/papers/details/2bb278a8a6cf5b198abb651be073bb10/?utm_source=claude_desktop",
+                    "authors": "D. Rao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -85498,6 +86982,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of papers stated an evaluation date?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-121",
+            "claim": "Published LLM evaluations rarely report the settings that decide a score, such as the exact model version, the number of runs, the temperature and the evaluation date",
+            "grade": "strong",
+            "boundary": "27.6 percent of 246 radiology studies gave the model version, 2026. 15.1 percent of 159 medical studies described how they handled randomness, 2025. 18.4 percent of papers stated an evaluation date, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Insufficient reporting quality in large language model studies in the field of radiology",
+                    "url": "https://consensus.app/papers/details/5c0609e754ce5dcca836f637ac30d4a7/?utm_source=claude_desktop",
+                    "authors": "Pae Sun Suh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 190,
+                    "title": "Adherence of Studies on Large Language Models for Medical Applications Published in Leading Medical Journals According to the MI-CLEAR-LLM Checklist",
+                    "url": "https://consensus.app/papers/details/e0860dc539f9504e87ecaca8d499ede9/?utm_source=claude_desktop",
+                    "authors": "Ji-Su Ko et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 191,
+                    "title": "Frontier Lag: A Bibliometric Audit of Capability Misrepresentation in Academic AI Evaluation",
+                    "url": "https://consensus.app/papers/details/2b9202f3828156fbb5ff38d181b03f32/?utm_source=claude_desktop",
+                    "authors": "David Gringras et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of passing trials violated the requirements?": [
         {
             "area": "agentic_coding",
@@ -85728,6 +87245,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of replicates kept the middle four's ranks?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-55",
+            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, and the top two kept their rank in 68 percent of replicates",
+            "grade": "moderate",
+            "boundary": "Eight open models, 2026. Nominal differences among the top anatomy models did not survive multiplicity control, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "How Reproducible Are Evaluation Conclusions? A Self-Audit of LLM-Inferred Prompt Structure",
+                    "url": "https://consensus.app/papers/details/f267293bad5e56efa6108f84704cdcfc/?utm_source=claude_desktop",
+                    "authors": "Dipankar Sarkar",
+                    "year": 2026
+                },
+                {
+                    "n": 68,
+                    "title": "Consistency over accuracy: run-to-run stability of contemporary large language models on Turkish curriculum-aligned theoretical anatomy multiple-choice questions",
+                    "url": "https://consensus.app/papers/details/5a71bd59ed905e14b592f62048ab7700/?utm_source=claude_desktop",
+                    "authors": "Ömer Alperen Gürses et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of requests became working apps?": [
         {
             "area": "vibe_coding",
@@ -85743,6 +87286,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ce8cdfdc82b851378b339011375d796f/?utm_source=claude_desktop",
                     "authors": "Minghe Wang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of reviewed health evaluations did the same?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-40",
+            "claim": "Evaluations rarely use real deployment data: 5 percent of 519 health care LLM evaluations used real patient data, and 95.4 percent measured accuracy alone",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4-era studies from 2022 to 2024. One domain, which is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "Testing and Evaluation of Health Care Applications of Large Language Models: A Systematic Review.",
+                    "url": "https://consensus.app/papers/details/35d184402053596686a7c133c200ffb4/?utm_source=claude_desktop",
+                    "authors": "S. Bedi et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -86357,6 +87919,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
                     "authors": "Kabinna et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What should a reader ask for alongside it?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-114",
+            "claim": "At a large k, pass@k on tasks with a small answer space rewards lucky guesses, and requiring a share of samples to be correct changes the ranking of methods",
+            "grade": "moderate",
+            "boundary": "2025 reasoning models trained with verifiable rewards. Pass@k beyond the number of samples drawn is not identified by the data, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "Beyond Pass@k: Breadth-Depth Metrics for Reasoning Boundaries",
+                    "url": "https://consensus.app/papers/details/a27bf8f49b3653f49d8303ded4b8bb3b/?utm_source=claude_desktop",
+                    "authors": "Marius Dragoi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 178,
+                    "title": "What Fixed-Rollout pass@k Evaluations Can Identify",
+                    "url": "https://consensus.app/papers/details/b7c3da6065955fffaf6e8e0e8a3212a6/?utm_source=claude_desktop",
+                    "authors": "Pranavi Singh et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -87527,6 +89115,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
                     "authors": "Emil Alégroth et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What should the team expect to change?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-70",
+            "claim": "LLM judges differ far more from each other in severity than trained human raters do",
+            "grade": "strong",
+            "boundary": "12 judges from 4 providers spread 15 to 33 percent of the score range against about 1 percent between trained humans, 2026. ChatGPT, Claude and Gemini agreed more with the instructor than with each other, 2026. Grok and GPT disagreed with each other, 2026. Nine judges reached a Krippendorff alpha of 0.042 with each other while each stayed self-consistent, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora",
+                    "url": "https://consensus.app/papers/details/04ffa2d9b9645b2d9e6697df4c214985/?utm_source=claude_desktop",
+                    "authors": "Veerendra Kumar Sunkavalli",
+                    "year": 2026
+                },
+                {
+                    "n": 100,
+                    "title": "Evaluating large language models for rubric-based essay grading in an undergraduate biology course",
+                    "url": "https://consensus.app/papers/details/cf838705ce45588aa079d14095a49bcb/?utm_source=claude_desktop",
+                    "authors": "M. Naidu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "Impacts of Histories and Models on LLM Grading: A Study in Advanced Software Engineering Courses",
+                    "url": "https://consensus.app/papers/details/5a9d50d1aa565fb9a97510622eddb6ce/?utm_source=claude_desktop",
+                    "authors": "Qi-Li Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 126,
+                    "title": "Evaluative Fingerprints: Stable and Systematic Differences in LLM Evaluator Behavior",
+                    "url": "https://consensus.app/papers/details/24de3654ee66526ab9e1190a8b3ff8b7/?utm_source=claude_desktop",
+                    "authors": "Wajid Nasser",
+                    "year": 2026
                 }
             ]
         }
@@ -91407,6 +93035,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What was its accuracy on that task in June?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-54",
+            "claim": "Hosted models change behavior over weeks without a public changelog, so a score measured once goes stale",
+            "grade": "strong",
+            "boundary": "Three model families over ten weekly waves in 2026: one stable, one improving, one degrading. All five 2026 version contrasts shifted judge severity. PaLM 2, Claude 2, GPT-3.5 and GPT-4 essay scores fluctuated over time in 2024. GPT-4 fell from 84 to 51 percent on one task between March and June 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+                    "url": "https://consensus.app/papers/details/f6c4e41e5ee9597aa9bfdc0ef5666eba/?utm_source=claude_desktop",
+                    "authors": "Thomas Wiese",
+                    "year": 2026
+                },
+                {
+                    "n": 97,
+                    "title": "LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora",
+                    "url": "https://consensus.app/papers/details/04ffa2d9b9645b2d9e6697df4c214985/?utm_source=claude_desktop",
+                    "authors": "Veerendra Kumar Sunkavalli",
+                    "year": 2026
+                },
+                {
+                    "n": 99,
+                    "title": "Large language models and automated essay scoring of English language learner writing: Insights into validity and reliability",
+                    "url": "https://consensus.app/papers/details/ae77df0fa62d5ed7ab17ae8d9a109c68/?utm_source=claude_desktop",
+                    "authors": "Austin Pack et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 145,
+                    "title": "How is ChatGPT's behavior changing over time?",
+                    "url": "https://consensus.app/papers/details/c4ac27a800ba5a8ba7e5f908200cafa1/?utm_source=claude_desktop",
+                    "authors": "Lingjiao Chen et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What was more accurate?": [
         {
             "area": "code_quality",
@@ -93235,6 +94903,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When did a 2025 paper call CLT error bars fine?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-33",
+            "claim": "CLT-based error bars on an eval of fewer than a few hundred items are usually too narrow",
+            "grade": "moderate",
+            "boundary": "Position paper with simulations, 2025. Monte Carlo study of evals under 100 items, which also warns against bootstrap intervals, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Position: Don't use the CLT in LLM evals with fewer than a few hundred datapoints",
+                    "url": "https://consensus.app/papers/details/ceb10e81be365f8484dcfc74396832b3/?utm_source=claude_desktop",
+                    "authors": "Sam Bowyer et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 23,
+                    "title": "How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats",
+                    "url": "https://consensus.app/papers/details/f02e238d31e25c01b9ede08d76cb8c17/?utm_source=claude_desktop",
+                    "authors": "Ian Arawjo",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "When did a non-cheapest plan measure faster?": [
         {
             "area": "databases",
@@ -93738,6 +95432,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "When is a judge's position bias strongest?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-04",
+            "claim": "Position bias in LLM judges is systematic rather than random, and it grows as the two candidates get closer in quality",
+            "grade": "strong",
+            "boundary": "15 judges, over 150,000 instances, 2024. First reported for GPT-4 in 2023. Two production judges in 2026 kept position bias above 0.10 with test-retest reliability above 0.95",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+                    "url": "https://consensus.app/papers/details/ed80596b4bf35f5a96257cc63c9825b2/?utm_source=claude_desktop",
+                    "authors": "Lian-Min Zheng et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 4,
+                    "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/3be88f1fe8ba5fceb95543b3f72debc1/?utm_source=claude_desktop",
+                    "authors": "Lin Shi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "When is a judge's position bias weakest?": [
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-04",
@@ -94306,6 +96033,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/134f6bdef7d15e2f9940c470a84e8319/?utm_source=claude_desktop",
                     "authors": "T. Chen et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where did industry put more emphasis?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-39",
+            "claim": "Tests in open-source LLM agent applications are mostly narrow unit tests with heavy mocking and shallow assertions",
+            "grade": "moderate",
+            "boundary": "2,572 test methods from 240 modules plus 10 practitioner interviews, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Tangent: An Empirical Study of Testing Practices for LLM-Based Agent Applications",
+                    "url": "https://consensus.app/papers/details/97d16ac9c16a5a6e90a25b52d9333804/?utm_source=claude_desktop",
+                    "authors": "Rangeet Pan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -97975,6 +99721,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which aligned closely with human evaluation in 2024?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-108",
+            "claim": "Strong proprietary LLM judges track human ratings of summaries better than ROUGE and BERTScore, and open-weight judges can fall below criteria-specific metrics",
+            "grade": "moderate",
+            "boundary": "Multilingual summary meta-evaluation with five 2025 LLMs. Patent summaries with eight automatic metrics, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Evaluating the Evaluator: Summarization Metrics and LLM-Judges beyond English",
+                    "url": "https://consensus.app/papers/details/788aeee1e09a5a5fbfedce696a519571/?utm_source=claude_desktop",
+                    "authors": "Jeremy Barnes et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 168,
+                    "title": "A Comparative Study of Quality Evaluation Methods for Text Summarization",
+                    "url": "https://consensus.app/papers/details/1937087576d65b40a96d321c1a354616/?utm_source=claude_desktop",
+                    "authors": "Huyen Nguyen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which anomaly detection algorithm should you reach for first?": [
         {
             "area": "observability",
@@ -98817,6 +100589,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which benchmark separated models three times better than MT-Bench?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-75",
+            "claim": "An eval set curated from real user prompts and stratified across domains separates models better, and tracks human rankings more closely, than generic prompt sets",
+            "grade": "moderate",
+            "boundary": "Arena-Hard-Auto reached 98.6 percent correlation with human rankings and three times MT-Bench's separation, 2024. A 1,573-item stratified set beat Arena-Hard by 9 points of agreement, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "From Crowdsourced Data to High-Quality Benchmarks: Arena-Hard and BenchBuilder Pipeline",
+                    "url": "https://consensus.app/papers/details/b2f2f3b98f795228a4bd0519b4de2efd/?utm_source=claude_desktop",
+                    "authors": "Tian-Le Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 93,
+                    "title": "Constructing Domain-Specific Evaluation Sets for LLM-as-a-judge",
+                    "url": "https://consensus.app/papers/details/c37a846ef837549e96f5353eeb170c2f/?utm_source=claude_desktop",
+                    "authors": "R. Raju et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which benefit is best supported?": [
         {
             "area": "agile",
@@ -98895,6 +100693,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Sources of Hallucination by Large Language Models on Inference Tasks",
                     "url": "https://consensus.app/papers/details/5ac783dac5885adeadb90a6edcf892a4/?utm_source=claude_desktop",
                     "authors": "Nick McKenna et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which bias does that setup invite?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-05",
+            "claim": "LLM judges score their own outputs, and outputs of their own model family, higher than an independent judge does",
+            "grade": "moderate",
+            "boundary": "GPT-4o and Claude 3.5 Sonnet among nine judges, over 5,000 pairs with expert labels, 2025. 15 models in 2023 showed egocentric bias",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/3588300a76bb5000ba36f65a1c3b32ab/?utm_source=claude_desktop",
+                    "authors": "Evangelia Spiliopoulou et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Benchmarking Cognitive Biases in Large Language Models as Evaluators",
+                    "url": "https://consensus.app/papers/details/711ff7858d945f6cbc365e33c2148cc0/?utm_source=claude_desktop",
+                    "authors": "Ryan Koo et al.",
                     "year": 2023
                 }
             ]
@@ -99062,6 +100886,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6ed1ffbc13c6533da75849d9dbbcb822/?utm_source=claude_desktop",
                     "authors": "Lan Cheng et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which capability did a 2024 study link to that?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-66",
+            "claim": "Judges can recognize their own outputs, and the strength of that self-recognition tracks the strength of their self-preference",
+            "grade": "moderate",
+            "boundary": "GPT-4 and Llama 2 out of the box and after fine-tuning, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+                    "url": "https://consensus.app/papers/details/e67f9460e0215b08b88e26316a09ec27/?utm_source=claude_desktop",
+                    "authors": "Arjun Panickssery et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -100414,6 +102257,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which claim does that evidence fail to support?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-52",
+            "claim": "A model can be stable and wrong: repeated runs reproduce the same incorrect answer on some items, so run-to-run consistency cannot be read as accuracy",
+            "grade": "moderate",
+            "boundary": "11 LLMs on 100 Turkish anatomy items over three runs, 2025. Eight open models from 8B to 675B, where reproducibility did not track accuracy against annotations, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Consistency over accuracy: run-to-run stability of contemporary large language models on Turkish curriculum-aligned theoretical anatomy multiple-choice questions",
+                    "url": "https://consensus.app/papers/details/5a71bd59ed905e14b592f62048ab7700/?utm_source=claude_desktop",
+                    "authors": "Ömer Alperen Gürses et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 69,
+                    "title": "How Reproducible Are Evaluation Conclusions? A Self-Audit of LLM-Inferred Prompt Structure",
+                    "url": "https://consensus.app/papers/details/f267293bad5e56efa6108f84704cdcfc/?utm_source=claude_desktop",
+                    "authors": "Dipankar Sarkar",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which claim survived the test?": [
         {
             "area": "agile",
@@ -101462,6 +103331,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/af4efdab659d52d19f6553219fccf196/?utm_source=claude_desktop",
                     "authors": "Alejandro Cuadron et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which did 2024 reward models tend to prefer?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-08",
+            "claim": "Style bias, for example a preference for markdown over plain prose, is larger than position bias in 2025 and 2026 judges, and a small amount of biased data can teach a reward model a format preference",
+            "grade": "moderate",
+            "boundary": "Style bias 0.10 to 0.76 against position bias of at most 0.04 across five judges, 2026. Lists, bold text and emojis in GPT-4 and RewardBench models, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+                    "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
+                    "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "From Lists to Emojis: How Format Bias Affects Model Alignment",
+                    "url": "https://consensus.app/papers/details/61b06e4418e759c9a695187448c2a317/?utm_source=claude_desktop",
+                    "authors": "Xuan-Chang Zhang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -105786,6 +107681,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which models gained more from contamination?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-28",
+            "claim": "Larger models gain more from contamination: inflation was 2.5 times larger for an 8B model than for a 1B model, up to 30 BLEU points",
+            "grade": "moderate",
+            "boundary": "Controlled contamination in machine translation, 2025. Larger models also gained more on contaminated sets in 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Overestimation in LLM Evaluation: A Controlled Large-Scale Study on Data Contamination's Impact on Machine Translation",
+                    "url": "https://consensus.app/papers/details/44ddaad399bc5a1f902d6664ba4e02cd/?utm_source=claude_desktop",
+                    "authors": "Muhammed Yusuf Kocyigit et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 40,
+                    "title": "An Open-Source Data Contamination Report for Large Language Models",
+                    "url": "https://consensus.app/papers/details/6373426944d55911b3cd8f2920080f32/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which models paid the largest accuracy cost when asked to answer in JSON?": [
         {
             "area": "llm_apis",
@@ -106274,6 +108195,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
                     "authors": "Martin Kleppmann",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which one did GPT-4-era judges tend to pick?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-06",
+            "claim": "LLM judges prefer longer answers at comparable quality, and controlling for length raised AlpacaEval's Spearman correlation with Chatbot Arena from 0.94 to 0.98",
+            "grade": "moderate",
+            "boundary": "GPT-4-era judges, 2023 to 2024. Later judges differ, see `-07`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+                    "url": "https://consensus.app/papers/details/be94b487e70c586ea3d10ecf56665193/?utm_source=claude_desktop",
+                    "authors": "Yann Dubois et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 9,
+                    "title": "Verbosity Bias in Preference Labeling by Large Language Models",
+                    "url": "https://consensus.app/papers/details/9fb4c40195185be3ab65300d62812704/?utm_source=claude_desktop",
+                    "authors": "Keita Saito et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -110103,6 +112050,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which statistic corrects that number for chance?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-03",
+            "claim": "Percent agreement overstates a judge: chance-corrected Cohen's kappa ran 33 to 41 points below exact-match agreement on MT-Bench, and judges with high percent agreement still assigned very different scores",
+            "grade": "moderate",
+            "boundary": "21 judges from nine providers through the April 2026 frontier, and 13 judges in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+                    "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
+                    "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 2,
+                    "title": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges",
+                    "url": "https://consensus.app/papers/details/7533163f559958748e0ad6829022e50f/?utm_source=claude_desktop",
+                    "authors": "Aman Singh Thakur et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which statistic helps?": [
         {
             "area": "agile",
@@ -110941,6 +112914,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
                     "url": "https://consensus.app/papers/details/1f84c883149f520087f88dd8da8ca20b/?utm_source=claude_desktop",
                     "authors": "Worawalan Chatlatanagulchai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which tournament design reduced baseline sensitivity?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-64",
+            "claim": "Judge preferences are not transitive, so rankings against a single baseline model depend on which baseline is chosen, and round-robin comparison with a Bradley-Terry model repairs much of it",
+            "grade": "moderate",
+            "boundary": "AlpacaEval with 2025 judges. Spearman correlation with Chatbot Arena rose from 95.0 to 96.4 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Investigating Non-Transitivity in LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/b0ecce397ddf5cb487a154ea3076f821/?utm_source=claude_desktop",
+                    "authors": "Yi Xu et al.",
                     "year": 2025
                 }
             ]
@@ -112787,6 +114779,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why can their rankings disagree?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-35",
+            "claim": "Small benchmark perturbations, such as a change of answer-choice order or answer-selection method, move a model up to 8 places on an MMLU leaderboard",
+            "grade": "moderate",
+            "boundary": "2024 open models. Shuffling the answer contents lowered MMLU accuracy for every 2024 model tested, unequally. Prompt wording sensitivity is owned by `prompting`, see the header",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards",
+                    "url": "https://consensus.app/papers/details/4f0588216ffc5aa5b198666646912534/?utm_source=claude_desktop",
+                    "authors": "Norah A. Alzahrani et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 170,
+                    "title": "Changing Answer Order Can Decrease MMLU Accuracy",
+                    "url": "https://consensus.app/papers/details/62c9b6ce8a325938936e79849cc3a704/?utm_source=claude_desktop",
+                    "authors": "Vipul Gupta et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why can they still differ in your application?": [
         {
             "area": "context_retrieval",
@@ -114398,6 +116416,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why is that weak evidence of clean training?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-117",
+            "claim": "Contamination detectors disagree with each other, miss contamination added during instruction tuning, and can be evaded on purpose while scores stay inflated",
+            "grade": "moderate",
+            "boundary": "Five detection approaches against four state-of-the-art LLMs on eight datasets, 2024. A simple deliberate contamination method evaded every current detector, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 183,
+                    "title": "Towards Data Contamination Detection for Modern Large Language Models: Limitations, Inconsistencies, and Oracle Challenges",
+                    "url": "https://consensus.app/papers/details/997027ee2beb5b028851b335ce445e58/?utm_source=claude_desktop",
+                    "authors": "Vinay Samuel et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 184,
+                    "title": "Evading Data Contamination Detection for Language Models is (too) Easy",
+                    "url": "https://consensus.app/papers/details/f9b6ce81126456fba189eaa53ddbfc6e/?utm_source=claude_desktop",
+                    "authors": "Jasper Dekoninck et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why is that wrong?": [
         {
             "area": "code_quality",
@@ -114763,6 +116807,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cc4a7f482ed55f168180fe84e953e3d6/",
                     "authors": "Chiarot et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Why report variance across seeds?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-53",
+            "claim": "Seed variance in benchmark scores is large enough that small differences between training choices are not meaningful, and item response theory did little to reduce it",
+            "grade": "moderate",
+            "boundary": "Llama-2-era open models and models pretrained from scratch, 2024. Repeated runs widened the prediction interval of a benchmark score, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Quantifying Variance in Evaluation Benchmarks",
+                    "url": "https://consensus.app/papers/details/8bbb87eb98d0558ab65646d90eb20a1a/?utm_source=claude_desktop",
+                    "authors": "Lovish Madaan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 64,
+                    "title": "Towards Reproducible LLM Evaluation: Quantifying Uncertainty in LLM Benchmark Scores",
+                    "url": "https://consensus.app/papers/details/905c6740e6065c158a56a3be42ab1220/?utm_source=claude_desktop",
+                    "authors": "Robert E. Blackwell et al.",
+                    "year": 2024
                 }
             ]
         }

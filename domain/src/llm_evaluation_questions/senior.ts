@@ -924,6 +924,204 @@ const seniorQuestions = [
         tags: ['Building Eval Sets', 'Relabeling'],
         explanation: 'Annotating the same RLHF data under different conditions in 2025 gave instance labels that were correlated but not identical. Disagreement depended on task formulation and annotator choice, with few universally ambiguous items.'
     },
+    {
+        setup: 'Fourteen judges vote on each code-feedback item to fix judge leniency.',
+        question: 'What did majority voting do to leniency in 2025?',
+        a: 'Removed it fully',
+        b: 'Reversed it sharply',
+        c: 'Left it unfixed',
+        e: 'Doubled it quickly',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Voting Limits'],
+        explanation: 'Majority voting over 14 judges did not fix leniency on code feedback in 2025, and a strict three-judge ensemble still accepted 55 percent of hacked answers in 2026. Shared bias survives a vote.'
+    },
+    {
+        setup: 'Your judge runs at temperature zero, and its verdicts look confident and stable.',
+        question: 'What can greedy decoding hide in its verdicts?',
+        a: 'Its training data',
+        b: 'Its model name',
+        c: 'Its uncertainty',
+        e: 'Its prompt template',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Hidden Uncertainty'],
+        explanation: 'A 2026 study found that higher judge temperature exposed uncertainty that greedy decoding hid, and in 2025 sampled judging aligned better with human preferences than greedy judging.'
+    },
+    {
+        setup: 'You rank ten models by pairwise judging against one fixed baseline model.',
+        question: 'Which tournament design reduced baseline sensitivity?',
+        a: 'Single elimination',
+        b: 'Fixed baseline only',
+        c: 'Round-robin play',
+        e: 'Random byes',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Tournament Design'],
+        explanation: 'Because 2025 judges showed non-transitive preferences, rankings against a single baseline depended on the baseline. Round-robin tournaments with a Bradley-Terry model, or a cheaper Swiss-style variant, gave more reliable rankings.'
+    },
+    {
+        setup: 'A judge is perfectly consistent across ten repetitions of a hard task.',
+        question: 'How often did such a judge match ground truth?',
+        a: 'Every single time',
+        b: 'About 90 percent',
+        c: 'About 51 percent',
+        e: 'Not even once',
+        mmr: 300,
+        tags: ['Judge Validation', 'Consistent and Wrong'],
+        explanation: 'The most deterministic of six frontier judges in 2026 achieved perfect consistency by repeating incorrect verdicts and agreed with ground truth only 51 percent of the time. Reliability is item-specific.'
+    },
+    {
+        setup: 'Your new math benchmark is checked by a judge that cannot solve its problems.',
+        question: 'What did a 2026 study find that weak judges do?',
+        a: 'Grade more strictly',
+        b: 'Separate models better',
+        c: 'Mask real differences',
+        e: 'Speed up grading',
+        mmr: 300,
+        tags: ['Judge Validation', 'Underpowered Judges'],
+        explanation: 'On Omni-MATH-2 in 2026, the original Omni-Judge was wrong in 96.4 percent of disagreements with GPT-5 mini and could not separate models. Judges must keep pace with the models they grade.'
+    },
+    {
+        setup: 'You score patent summaries with BERTScore, ROUGE-2 and an LLM-based evaluator.',
+        question: 'Which aligned closely with human evaluation in 2024?',
+        a: 'ROUGE-2 overlap',
+        b: 'BERTScore similarity',
+        c: 'LLM-based evaluation',
+        e: 'SummaC consistency',
+        mmr: 300,
+        tags: ['Judge Validation', 'Patent Summaries'],
+        explanation: 'On patent summaries in 2024, an LLM-based evaluation aligned closely with people while ROUGE-2, BERTScore and SummaC did not and lacked consistency. Proprietary judges also led a 2025 multilingual comparison.'
+    },
+    {
+        setup: 'A dashboard shows that your model\'s answers never vary across reruns.',
+        question: 'Which claim does that evidence fail to support?',
+        a: 'The outputs repeat',
+        b: 'The model is stable',
+        c: 'The answers are correct',
+        e: 'The reruns agree',
+        mmr: 300,
+        tags: ['Repeatability', 'Stability Claims'],
+        explanation: 'Run-to-run consistency cannot be read as accuracy: eight open models in 2026 and eleven LLMs on anatomy items in 2025 showed stable outputs that were wrong.'
+    },
+    {
+        setup: 'Your team compares two pretraining runs that differ only by random seed.',
+        question: 'Why report variance across seeds?',
+        a: 'It looks thorough',
+        b: 'Seeds never matter',
+        c: 'Gaps can be noise',
+        e: 'Reviewers ignore it',
+        mmr: 300,
+        tags: ['Repeatability', 'Seed Reporting'],
+        explanation: 'A 2024 study measured seed variance across initializations for many models and found it large enough that small differences between training choices are not meaningful without it.'
+    },
+    {
+        setup: 'GPT-4 identified prime numbers with 84 percent accuracy in March 2023.',
+        question: 'What was its accuracy on that task in June?',
+        a: '84 percent again',
+        b: 'About 95 percent',
+        c: 'About 51 percent',
+        e: 'Exactly 100 percent',
+        mmr: 300,
+        tags: ['Repeatability', 'Version Drift'],
+        explanation: 'The March and June 2023 versions of GPT-4 scored 84 and 51 percent on the same prime-number task, partly because the model followed chain-of-thought prompts less well. The same service can change within months.'
+    },
+    {
+        setup: 'You build a member set from older books and a non-member set from newer books.',
+        question: 'What can a model-free classifier do with them?',
+        a: 'Nothing at all',
+        b: 'Detect the authors',
+        c: 'Separate them anyway',
+        e: 'Measure memorization',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Model-Free Baselines'],
+        explanation: 'In 2024, a bag-of-words classifier with no access to the model separated the member and non-member sets of six post-hoc datasets. Such shifts invalidate claims of strong memorization.'
+    },
+    {
+        setup: 'A dynamic benchmark generates complex nested code problems on demand.',
+        question: 'How did 12 LLMs score against static MBPP+?',
+        a: 'Higher across the board',
+        b: 'About the same',
+        c: 'Substantially lower',
+        e: 'Exactly doubled',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Dynamic Benchmarks'],
+        explanation: 'On DynaCode in 2025, 12 recent LLMs dropped 16.8 to 45.7 percent against the static MBPP+ benchmark, falling further as complexity rose. Rewritten problems lowered every tested model\'s score.'
+    },
+    {
+        setup: 'GPT pass rates on Codeforces track GitHub popularity and problem release date.',
+        question: 'What does that pattern give evidence of?',
+        a: 'Better reasoning',
+        b: 'Larger context',
+        c: 'Data contamination',
+        e: 'Faster decoding',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Natural Experiments'],
+        explanation: 'A 2023 longitudinal analysis used GPT training cutoffs as a natural experiment and found significant trends between pass rate, GitHub popularity and release date on Codeforces and Project Euler.'
+    },
+    {
+        setup: 'You compare an arena\'s crowd verdicts with those of hired experts on the same battles.',
+        question: 'What did 2023 and 2024 studies conclude?',
+        a: 'Crowds were useless',
+        b: 'Experts disagreed wildly',
+        c: 'Agreement was good',
+        e: 'Crowds were biased',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Expert Comparison'],
+        explanation: 'Crowd and expert preferences agreed at about inter-human level in 2023, and over 240,000 Chatbot Arena votes on 2024 models agreed well with expert raters.'
+    },
+    {
+        setup: 'Users weight prompt slices to build their own view of an arena leaderboard.',
+        question: 'What did a 2026 interface study find?',
+        a: 'Rankings never changed',
+        b: 'Users ignored slices',
+        c: 'Rankings shifted by slice',
+        e: 'Slices were empty',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'User-Defined Rankings'],
+        explanation: 'A 2026 analysis of LMArena data found model rankings varying across prompt slices, and an interface that let users weight slices showed rankings changing with their priorities.'
+    },
+    {
+        setup: 'Ten common vision, language and audio test sets are audited for label errors.',
+        question: 'What error rate did a 2021 audit estimate?',
+        a: 'Exactly zero percent',
+        b: 'Under 0.1 percent',
+        c: 'At least 3.3 percent',
+        e: 'Over 50 percent',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Test Set Errors'],
+        explanation: 'A 2021 audit estimated at least 3.3 percent label errors on average across 10 commonly used test sets, enough to change which model looks best. MMLU carried an estimated 6.49 percent errors in 2024.'
+    },
+    {
+        setup: 'Your health chatbot evaluation measures only answer accuracy on exam questions.',
+        question: 'What share of reviewed health evaluations did the same?',
+        a: 'About 10 percent',
+        b: 'About half',
+        c: 'About 95 percent',
+        e: 'Exactly none',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Accuracy-Only Evals'],
+        explanation: 'A 2024 review of 519 health care LLM evaluations from the GPT-3.5 and GPT-4 era found 95.4 percent measured accuracy alone, and only 5 percent used real patient data.'
+    },
+    {
+        setup: 'Your subset predictor was fit on older models and now meets a much stronger one.',
+        question: 'How did 2025 predictors handle that case?',
+        a: 'Very accurately indeed',
+        b: 'Slightly better still',
+        c: 'All failed badly',
+        e: 'Exactly right again',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Stronger Models'],
+        explanation: 'Across 11 methods and 19 benchmarks in 2025, every method for predicting full benchmark scores from a subset failed on a new model stronger than those it had seen.'
+    },
+    {
+        setup: 'Your eight-model table holds firm at the bottom under a bootstrap over prompts.',
+        question: 'What share of replicates kept the middle four\'s ranks?',
+        a: 'Over 95 percent',
+        b: 'Exactly 100 percent',
+        c: '27 to 48 percent',
+        e: 'Under 1 percent',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Middle Ranks'],
+        explanation: 'Under a joint cluster bootstrap in 2026, the middle four of an eight-model table held their rank in only 27 to 48 percent of replicates. Small-sample evaluations look more definitive than their evidence supports.'
+    },
 ];
 
 export default seniorQuestions;

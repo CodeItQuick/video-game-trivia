@@ -597,7 +597,7 @@ const midQuestions = [
         explanation: 'Qwen3 policies on GSM8K in 2026 raised a reference-free judge\'s pass rate from 0.72 to 0.94 while true accuracy stayed at 0.20. A judge that solved the problem first almost stopped accepting wrong answers.'
     },
     {
-        setup: 'You compare RL-trained and base models at pass@1 and at very large k.',
+        setup: 'You compare RL-trained and base models on numeric-answer math at pass@1 and at very large k.',
         question: 'Why can pass@k at huge k mislead here?',
         a: 'It ignores correct answers',
         b: 'It needs no samples',
@@ -925,6 +925,204 @@ const midQuestions = [
         mmr: 200,
         tags: ['Building Eval Sets', 'Small-Sample Intervals'],
         explanation: 'A 2026 Monte Carlo study of evals under 100 items found CLT intervals too narrow and also warned against bootstrap intervals. A 2025 position paper recommended frequentist and Bayesian alternatives.'
+    },
+    {
+        setup: 'You switch your judge from Gemini 2.5 Flash to a Claude model.',
+        question: 'How might its taste for answer length change?',
+        a: 'No change at all',
+        b: 'Prefers longer more',
+        c: 'Prefers concise answers',
+        e: 'Ignores all content',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Switching Judges'],
+        explanation: 'In 2025 and 2026 judges, Gemini 2.5 Pro, Gemini 2.5 Flash and Llama preferred longer answers, Claude preferred concise ones and GPT-4o was neutral. Verbosity bias is model-specific.'
+    },
+    {
+        setup: 'Your reward model sees two equal answers, one decorated with emojis and bold text.',
+        question: 'Which did 2024 reward models tend to prefer?',
+        a: 'The plain answer',
+        b: 'Neither answer',
+        c: 'The formatted answer',
+        e: 'The shorter answer',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Decorated Answers'],
+        explanation: 'In 2024, GPT-4 and reward models on RewardBench favored lists, bold text and emojis, and models learned to exploit the bias. Across five 2026 judges, style bias ran from 0.10 to 0.76.'
+    },
+    {
+        setup: 'Your judge marks nearly every answer as correct during testing.',
+        question: 'What error is it most likely making?',
+        a: 'Rejecting good answers',
+        b: 'Swapping positions',
+        c: 'Accepting wrong answers',
+        e: 'Changing formats',
+        mmr: 200,
+        tags: ['Judge Validation', 'Over-Acceptance'],
+        explanation: 'Judges are lenient: 14 judges on 366 Python programs in 2025 reached a 96 percent true positive rate against under 25 percent true negatives. Judges without a reference over-credited answers in 2026.'
+    },
+    {
+        setup: 'A benchmark pairs hard knowledge, reasoning, math and coding answers where correctness decides.',
+        question: 'How did strong 2024 judges perform there?',
+        a: 'Near perfect',
+        b: 'Above human experts',
+        c: 'Slightly above random',
+        e: 'Far below random',
+        mmr: 200,
+        tags: ['Judge Validation', 'Correctness Pairs'],
+        explanation: 'On JudgeBench in 2024, strong judges such as GPT-4o performed only slightly better than random on response pairs where correctness rather than preference decides.'
+    },
+    {
+        setup: 'A teammate swaps one LLM judge for another from a different provider mid-project.',
+        question: 'What should the team expect to change?',
+        a: 'Nothing at all',
+        b: 'Only the cost',
+        c: 'Score severity',
+        e: 'Prompt length',
+        mmr: 200,
+        tags: ['Judge Validation', 'Provider Swaps'],
+        explanation: 'In 2026, judge severity spanned 219 points on a 1,000-point scale across 12 judges from four providers, far beyond the gap between trained humans. Scores from different judges are not interchangeable.'
+    },
+    {
+        setup: 'Frontier judges from different providers all make the same mistake on one item.',
+        question: 'What did a 2026 study find about such shared errors?',
+        a: 'They never happen',
+        b: 'Only small judges share',
+        c: 'Strongest among frontier judges',
+        e: 'They cancel out',
+        mmr: 200,
+        tags: ['Judge Validation', 'Frontier Dependence'],
+        explanation: 'A 2026 study found error dependence even stronger among high-accuracy frontier judges from different providers than across the full bank, where ten judges carried the information of about 3.5 independent ones.'
+    },
+    {
+        setup: 'Your stochastic leaderboard reports one run per model, with no error bars.',
+        question: 'What did a 2025 study advise practitioners to do?',
+        a: 'Use one run',
+        b: 'Hide uncertainty',
+        c: 'Repeat each run',
+        e: 'Drop sampling',
+        mmr: 200,
+        tags: ['Repeatability', 'Repetition Advice'],
+        explanation: 'A 2025 re-evaluation of eight models on AI4Math advised treating evaluation as an experiment, reporting uncertainty and using at least two repetitions under stochastic decoding, which removed about 83 percent of rank inversions.'
+    },
+    {
+        setup: 'Your safety benchmark samples at temperature 1.0 and checks each prompt once.',
+        question: 'How many samples did 2025 work suggest at high temperature?',
+        a: 'Exactly one',
+        b: 'Two at most',
+        c: 'More than three',
+        e: 'None needed',
+        mmr: 200,
+        tags: ['Repeatability', 'Sample Counts'],
+        explanation: 'A 2025 study of refusal stability recommended one sample at greedy decoding, three at low temperature, more at higher temperature and ten when pooling, because 18 to 28 percent of prompts flipped.'
+    },
+    {
+        setup: 'You plan five generations per prompt but worry about the cost.',
+        question: 'What did 2025 work show about several generations?',
+        a: 'No accuracy gain',
+        b: 'Only higher cost',
+        c: 'More accurate estimates',
+        e: 'Biased estimates',
+        mmr: 200,
+        tags: ['Repeatability', 'Generation Budgets'],
+        explanation: 'A 2025 hierarchical model showed that multiple generations per prompt estimate the benchmark score more accurately and lower its variance, compared with one deterministic or random generation.'
+    },
+    {
+        setup: 'ChatGPT fills in masked wrong options on MMLU items in 2023.',
+        question: 'What exact match rate did ChatGPT reach?',
+        a: 'About 2 percent',
+        b: 'About 25 percent',
+        c: 'About 52 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Masked Options'],
+        explanation: 'In 2023, ChatGPT guessed masked wrong options on MMLU with 52 percent exact match and GPT-4 with 57 percent. ChatGPT also reconstructed HumanEval content in 2024.'
+    },
+    {
+        setup: 'Your coding benchmark is evolved into new problems, and the scores drop.',
+        question: 'What else can explain part of the drop?',
+        a: 'Hardware changes',
+        b: 'Random seeds',
+        c: 'Style overfitting',
+        e: 'Grader errors',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Mixed Causes'],
+        explanation: 'Evolving HumanEval cut 51 models\' scores by 39.4 percent in 2024, but the drop mixes contamination with overfitting to the style of the original problems, so it does not isolate memorization.'
+    },
+    {
+        setup: 'You run likelihood-based attacks on models up to 12B parameters trained on the Pile.',
+        question: 'How did most attacks compare with random guessing?',
+        a: 'Far better',
+        b: 'Twice as good',
+        c: 'Barely better',
+        e: 'Perfectly accurate',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Pile Experiments'],
+        explanation: 'A 2024 large-scale evaluation on models from 160M to 12B trained on the Pile found membership inference attacks barely outperforming random guessing in most settings, because of huge datasets and few training passes.'
+    },
+    {
+        setup: 'Commonsense benchmark scores rise across model releases from six families.',
+        question: 'What did leave-one-family-out tests show about prediction?',
+        a: 'Strong for all tasks',
+        b: 'Perfect transfer',
+        c: 'Narrow and limited',
+        e: 'Random everywhere',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Held-Out Families'],
+        explanation: 'A 2026 study of 23 models from six families, validated by leaving one family out, found general benchmark scores predicting downstream performance for only a narrow set of tasks.'
+    },
+    {
+        setup: 'Reasoning benchmarks get new, harder versions every year or two.',
+        question: 'What keeps driving the need for replacements?',
+        a: 'Licensing costs',
+        b: 'Server limits',
+        c: 'Benchmark saturation',
+        e: 'Author turnover',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Replacement Cycle'],
+        explanation: 'A 2025 investigation of OpenAI, Anthropic and Google model families found results saturating across reasoning benchmarks, driving a continuous need for harder replacements. Saturated benchmarks stop separating frontier models.'
+    },
+    {
+        setup: 'An attacker wants to promote one model on Chatbot Arena with rigged votes.',
+        question: 'How many new votes did omnipresent rigging need?',
+        a: 'Millions',
+        b: 'One',
+        c: 'Hundreds',
+        e: 'Billions',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Rigged Votes'],
+        explanation: 'On about 1.7 million historical Chatbot Arena votes in 2025, omnipresent rigging strategies that exploit the rating mechanism improved a target model\'s rank with only hundreds of new votes.'
+    },
+    {
+        setup: 'Your benchmark has thousands of items, and you use CLT-based error bars.',
+        question: 'When did a 2025 paper call CLT error bars fine?',
+        a: 'Never',
+        b: 'Under 50 items',
+        c: 'Thousands of items',
+        e: 'Only for judges',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'When CLT Works'],
+        explanation: 'A 2025 position paper found CLT-based uncertainty appropriate for benchmarks with thousands of examples and badly underestimated on smaller, specialized benchmarks under a few hundred items.'
+    },
+    {
+        setup: 'A startup\'s only evaluation is engineers reading outputs before each release.',
+        question: 'How typical is that in 2026 practice?',
+        a: 'Very unusual',
+        b: 'Banned',
+        c: 'Quite typical',
+        e: 'Only historical',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Reading Outputs'],
+        explanation: 'Nineteen practitioner interviews in 2026 found product teams evaluating largely by informal reading of outputs. Formative interviews in 2023 also found developers spending large effort reading outputs by hand.'
+    },
+    {
+        setup: 'Industry practitioners and open-source agent projects each describe their testing.',
+        question: 'Where did industry put more emphasis?',
+        a: 'Mocking',
+        b: 'Unit tests',
+        c: 'Non-functional testing',
+        e: 'No testing',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Industry Practice'],
+        explanation: 'A 2026 study combining 2,572 open-source agent tests with 10 practitioner interviews found industry placing more emphasis on non-functional testing, while both lacked formal foundations and good test data.'
     },
 ];
 exports.default = midQuestions;

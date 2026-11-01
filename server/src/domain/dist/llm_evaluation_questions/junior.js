@@ -844,15 +844,15 @@ const juniorQuestions = [
         explanation: 'Semantic-preserving mutations of code benchmarks in 2025 made all 10 tested models perform significantly worse, and some rankings shifted dramatically.'
     },
     {
-        setup: 'Your team\'s filter flagged nothing when it checked ZebraLogic problems against a corpus.',
+        setup: 'Your team\'s exact-match filter flagged nothing when it checked CodeForces problems against a corpus.',
         question: 'What did a 2026 study find in the Olmo3 corpus?',
         a: 'No copies at all',
-        b: 'Only paraphrased copies',
-        c: 'Exact copies for half',
+        b: 'Only exact copies',
+        c: 'Many semantic duplicates',
         e: 'Only translated copies',
         mmr: 100,
         tags: ['Benchmark Contamination', 'Exact Duplicates'],
-        explanation: 'Embedding the Olmo3 training corpus in 2026 found exact duplicates for 50 percent of ZebraLogic problems and semantic duplicates for 78 percent of CodeForces problems.'
+        explanation: 'Embedding the Olmo3 training corpus in 2026 found semantic duplicates, items with the same meaning in other words, for 78 percent of CodeForces problems. An exact-match filter misses them, and training on such duplicates lifted scores even on held-out items.'
     },
     {
         setup: 'A few providers test many private model versions on a public arena.',
@@ -930,6 +930,204 @@ const juniorQuestions = [
         mmr: 100,
         tags: ['Building Eval Sets', 'Ranking Ends'],
         explanation: 'Under a cluster bootstrap in 2026, the two least reproducible models held their rank in 99 and 86 percent of replicates, while the top two held in 68 percent. The table found the worst model reliably, not the best.'
+    },
+    {
+        setup: 'Your judge compares an excellent answer with a clearly weak one, in both orders.',
+        question: 'When is a judge\'s position bias weakest?',
+        a: 'When answers are close',
+        b: 'When prompts are long',
+        c: 'When quality differs widely',
+        e: 'When judges are small',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Quality Gaps'],
+        explanation: 'Over 150,000 instances with 15 judges in 2024, position bias grew as the two candidates got closer in quality and mattered less when one answer was clearly better. It was weakly affected by prompt length.'
+    },
+    {
+        setup: 'A teammate lets the same model write the answers and grade the comparison.',
+        question: 'Which bias does that setup invite?',
+        a: 'Position bias',
+        b: 'Leniency only',
+        c: 'Self-preference bias',
+        e: 'Length aversion',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Same-Model Grading'],
+        explanation: 'GPT-4o and Claude 3.5 Sonnet scored their own outputs higher than an independent judge did in 2025, and 15 models showed egocentric bias in 2023. Do not let a model grade a comparison that includes its own work.'
+    },
+    {
+        setup: 'Two answers are equally good, but one is three times longer.',
+        question: 'Which one did GPT-4-era judges tend to pick?',
+        a: 'The shorter one',
+        b: 'Neither one',
+        c: 'The longer one',
+        e: 'Either at random',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Longer Answers'],
+        explanation: 'GPT-4-era judges in 2023 and 2024 preferred longer answers at comparable quality, and length control raised AlpacaEval\'s correlation with Chatbot Arena from 0.94 to 0.98. Later judges differ by model family.'
+    },
+    {
+        setup: 'A judge validated on one task is about to grade a very different task.',
+        question: 'How much does the first validation transfer?',
+        a: 'Almost fully',
+        b: 'Better than before',
+        c: 'Very little',
+        e: 'Exactly the same',
+        mmr: 100,
+        tags: ['Judge Validation', 'Transfer'],
+        explanation: 'Across 20 datasets in 2024, judge agreement with people varied sharply with the task, the property judged and the raters\' expertise. Validate a judge on the task you will use it for.'
+    },
+    {
+        setup: 'Your judge shows 85 percent exact agreement with human labels.',
+        question: 'Which statistic corrects that number for chance?',
+        a: 'Raw accuracy',
+        b: 'Percent agreement',
+        c: 'Cohen\'s kappa',
+        e: 'Word overlap',
+        mmr: 100,
+        tags: ['Judge Validation', 'Kappa'],
+        explanation: 'Percent agreement overstates a judge. Cohen\'s kappa ran 33 to 41 points below exact-match agreement on MT-Bench across 21 judges in 2026, and high-agreement judges still assigned very different scores in 2024.'
+    },
+    {
+        setup: 'Your LLM-judged benchmark ranks ten models with tight confidence intervals.',
+        question: 'What did a 2025 study say those intervals can hide?',
+        a: 'Nothing at all',
+        b: 'Model names',
+        c: 'Judge incoherence',
+        e: 'Prompt counts',
+        mmr: 100,
+        tags: ['Judge Validation', 'Interval Illusions'],
+        explanation: 'A 2025 study of Arena-Hard Auto found severe schema incoherence and factor collapse in popular judges, and ELO-style aggregation masked the real ranking uncertainty behind confident results.'
+    },
+    {
+        setup: 'Your model passes a programming problem on one run out of five.',
+        question: 'What does one pass in five show?',
+        a: 'Reliable success',
+        b: 'Full mastery',
+        c: 'Unreliable success',
+        e: 'Guaranteed reuse',
+        mmr: 100,
+        tags: ['Repeatability', 'Occasional Success'],
+        explanation: 'Across 16 models with five runs per problem in 2026, the usual pass rate overstated retry-free success by up to 17.8 points. One passing run shows that a model can solve a task, not that it will next time.'
+    },
+    {
+        setup: 'Two models score the same accuracy on a set of medical cases.',
+        question: 'What did 2025 work find about their repeatability?',
+        a: 'Must be equal',
+        b: 'Tracks accuracy',
+        c: 'Unrelated to accuracy',
+        e: 'Always higher',
+        mmr: 100,
+        tags: ['Repeatability', 'Accuracy Versus Consistency'],
+        explanation: 'A 2025 statistical framework applied to medical reasoning found that repeatability did not correlate with accuracy, and GPT-4.1-mini kept stable accuracy while run-to-run agreement collapsed in 2026.'
+    },
+    {
+        setup: 'You test 15 popular models on six QA benchmarks for contamination.',
+        question: 'What range did a 2023 report find?',
+        a: 'None in any',
+        b: 'Exactly 50 percent',
+        c: '1 to 45 percent',
+        e: 'Over 90 percent',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Contamination Range'],
+        explanation: 'An open-source contamination report in 2023 found 1 to 45 percent contamination across six popular QA benchmarks for over 15 models, rising quickly over time.'
+    },
+    {
+        setup: 'Your benchmark leaked into training, and you expect a big jump in scores.',
+        question: 'How reliably does contamination inflate scores?',
+        a: 'Always strongly',
+        b: 'Never at all',
+        c: 'Unevenly by benchmark',
+        e: 'Always by 14 percent',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Uneven Effects'],
+        explanation: 'Contamination raised accuracy by up to 14 percent on C-Eval and barely moved MMLU across 15 models in 2023. BERT models in 2022 memorized some contaminated data without exploiting it.'
+    },
+    {
+        setup: 'Your team assumes bigger models memorize less of a leaked test set.',
+        question: 'Which models gained more from contamination?',
+        a: 'Smaller models',
+        b: 'Neither size',
+        c: 'Larger models',
+        e: 'Medium models only',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Size Effects'],
+        explanation: 'Larger models gained more from contamination: the inflation was 2.5 times larger for an 8B model than a 1B model in 2025 machine translation, and larger models gained more in 2023 too.'
+    },
+    {
+        setup: 'You translate a benchmark into another language before it ends up in training data.',
+        question: 'How did overlap detection handle the translated items?',
+        a: 'Caught them all',
+        b: 'Flagged most',
+        c: 'Missed them',
+        e: 'Blocked training',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Translated Leaks'],
+        explanation: 'In 2024, translated test sets evaded overlap detection while still inflating scores. In 2023, rephrased samples evaded n-gram decontamination on MMLU, GSM8K and HumanEval.'
+    },
+    {
+        setup: 'Model A beats model B by one rank on a judge leaderboard.',
+        question: 'What do adjacent positions on such boards often show?',
+        a: 'Clear superiority',
+        b: 'Exact ties',
+        c: 'Uncertain differences',
+        e: 'Reversed quality',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Neighbor Ranks'],
+        explanation: 'Under a paired bootstrap in 2026, one fifth to three quarters of adjacent judge-leaderboard positions were statistically indistinguishable. Many reported gaps between neighbors are noise.'
+    },
+    {
+        setup: 'Two leaderboards test the same models but order MMLU answer choices differently.',
+        question: 'Why can their rankings disagree?',
+        a: 'Different model versions',
+        b: 'Different test hardware',
+        c: 'Choice order effects',
+        e: 'Different paper authors',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Choice Order'],
+        explanation: 'Changing answer-choice order or answer-selection method moved 2024 open models up to 8 places on an MMLU leaderboard, and shuffling answer contents lowered every tested model\'s accuracy.'
+    },
+    {
+        setup: 'Your team averages a benchmark as if its items were a random sample of your use case.',
+        question: 'What does that average ignore?',
+        a: 'Item difficulty only',
+        b: 'Model size',
+        c: 'Item correlations',
+        e: 'Test length',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Sampling Assumptions'],
+        explanation: 'A 2024 study showed that benchmark items are not a random sample of one use case: correlations among items changed model rankings. LMArena prompts in 2026 were also skewed toward some topics.'
+    },
+    {
+        setup: 'Your new judge correlates moderately with people, and you can afford more items.',
+        question: 'What does adding items do for ranking confidence?',
+        a: 'Nothing',
+        b: 'Lowers it',
+        c: 'Raises it',
+        e: 'Randomizes it',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'More Items'],
+        explanation: 'A 2024 Monte Carlo study found that modest increases in eval set size compensate for an evaluator\'s lower correlation with humans, so rankings become confident with hundreds of items.'
+    },
+    {
+        setup: 'An LLM writes your test questions so that you can skip hiring writers.',
+        question: 'What did 2025 work find about such questions?',
+        a: 'Harder than human ones',
+        b: 'Identical to human ones',
+        c: 'Valid but easier',
+        e: 'Mostly invalid',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Generated Questions'],
+        explanation: 'LLM-generated versions of CondaQA and DROP in 2025 were often valid under the annotation guidelines at a fraction of the cost, but less challenging for LLMs than the human-authored originals.'
+    },
+    {
+        setup: 'You tune prompts on your test set, then report accuracy on that same set.',
+        question: 'What does that practice risk?',
+        a: 'Lower scores',
+        b: 'Slower runs',
+        c: 'Inflated accuracy',
+        e: 'Missing labels',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Test Set Tuning'],
+        explanation: 'Locking the test set before prompt optimization is a basic protection against leakage, yet a 2026 review found it unreported in 99.8 percent of 440 tasks. Tuning on the test set overstates accuracy.'
     },
 ];
 exports.default = juniorQuestions;

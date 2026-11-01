@@ -17566,6 +17566,18 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+**E29 is complete, 2026-11-01.** The bank holds 400 questions across six
+categories, 66 or 67 each, and the ledger holds 129 rows at L4 with 108 keyable
+and 17 folklore, from 38 keyable and 7 folklore at the start. Every one of the
+400 questions keys a `strong` or `moderate` claim, at **3.70 questions a
+claim**, and none is uncited. All three sharpening gates read 0 for all four
+tier files, and a hand read of all 400 keys found no miskey. Thirteen tickets
+shipped in one day, and no defect was filed. No claim reached the ceiling of
+five. The line nearest its ceiling is Repeatability, 66 questions over 16
+growable claims with every one at four, so that line is where the next pass on
+this bank starts, and it needs research first: how often teams rerun an eval
+after a model update is still unsearched.
+
 ### The boundary with the other banks
 
 ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
@@ -18009,8 +18021,47 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-383 · Grow the Evaluating LLM Output bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-382
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 328 to exactly 400, 100 a
+tier.** Floor ratcheted to 66, where every category holds 66 or 67. Zero empty
+cells, tier spread 1.00x.
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Judge Bias & Mitigation | 17 | 17 | 16 | 17 | 67 |
+| Judge Validation | 17 | 17 | 17 | 16 | 67 |
+| Repeatability | 16 | 17 | 17 | 16 | 66 |
+| Benchmark Contamination | 17 | 16 | 17 | 17 | 67 |
+| Benchmark Validity | 17 | 16 | 17 | 17 | 67 |
+| Building Eval Sets | 16 | 17 | 16 | 17 | 66 |
+
+The append refused nothing. The pre-append check caught six option shapes,
+three key lengths and six stems at eleven words, fixed before the apply. **All
+three sharpening gates read 0 of 100 for every tier file, the original forty
+included**, and no tier file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 400 questions over 108 claims, at most four on any one
+claim, and 34 distractor references point at folklore rows.
+
+**Every one of the 400 questions was read by hand against its keyed claim**,
+checking that `c` is true per the claim, that no other option is also true, and
+that the explanation agrees. No miskey was found. Two questions were rewritten
+in place, with no stem changed:
+
+- `junior.ts#75` asked about exact ZebraLogic copies, a source detail outside
+  `-119`, which grades semantic duplicates. The setup and the options now ask
+  about CodeForces semantic duplicates, the figure the claim records.
+- `mid.ts#53` left out the condition that `-114` needs, a small answer space,
+  so "It rewards lucky guesses" was not certain. The setup now names
+  numeric-answer math.
+
+About seven keys rest on a detail from the cited source that the claim row does
+not repeat, such as the 92.5 percent single-shot agreement in `junior.ts#54` and
+the per-prompt router in `senior.ts#60`. Each is true per the source and was
+left, because a change to a row's boundary moves its citation entry. Domain 459, server 319 and frontend 697
+passing, and the domain linter reports 0 errors and 4 warnings. The epics table
+and `NOW.md` are left to the coordinator, who merges this branch.
 **Discovered by:** planning E29 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E29 row
