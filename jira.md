@@ -16806,7 +16806,18 @@ draw. No-empty-cell is left for QUIZ-365. Domain 444 passing.
 ---
 
 ### QUIZ-360 · Take the Context & Retrieval ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, 40 new sources, **37 keyable
+claims** (`-55` to `-86`, `-88` to `-92`: 4 `strong`, 33 `moderate`) and one
+`contested` row, `-87`, on reordering passages for position bias. Every keyable
+row carried a Boundary already, so the pass aimed at the single-source rows and
+the thin lines. `-53` stays `contested` with its reason logged: `-57` keys the
+token-window comparison and `-36` the character-window one. `-09` gained a
+second source. Maturity reads L3 and `validate-ledger.mjs` passes. **Measured
+rate: 6.2 keyable claims a query.** Keyable goes from 43 to 80. Lines by hand
+count: Grounding 16, Search & Ranking 15, Chunking 13, Selection 14, Long
+Context 11, Code 9.
 **Discovered by:** planning E28 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.

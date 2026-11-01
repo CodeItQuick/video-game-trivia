@@ -2,9 +2,9 @@
 
 - **Area:** `context_retrieval`
 - **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-10-31
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-311, for the Context & Retrieval
 branch of the AI-Assisted Developer track (E24). It covers retrieval
@@ -23,6 +23,17 @@ about code retrieval for completion (`-37` to `-40`, `-52`) stay here. A later
 `agentic_coding` ledger grades what an agent does with that context across a
 tool loop, not how the context is retrieved.
 
+**Two seams, drawn by hand by QUIZ-358.** A claim about what a developer puts
+in the context, how much and where, stays here. A claim about the context
+window as a property of the model goes to `llm_fundamentals`, which grades the
+same window results as `llm_fundamentals-02` to `-05`. So `-17` and `-18` keep
+their two questions and key no new one. Retrieval as a mitigation for made-up
+answers stays here, and hallucination as a model property goes to
+`llm_fundamentals`. Multi-turn degradation stays with `prompting`, agent memory
+and context files with `agentic_coding`, poisoned knowledge bases with
+`ai_security`, and tool retrieval with `llm_apis`. Compression of retrieved
+context is graded here, and `prompting-38` keeps compression of a prompt.
+
 **The object of study moves.** Every claim names the model generation it was
 measured on, in the claim or in the boundary. A finding about 2023 models with a
 4K window can be false about a 2026 model with a 1M window, and `-16` and `-24`
@@ -40,7 +51,7 @@ say exactly that.
 | context_retrieval-06 | Adding retrieval can lower accuracy below the no-retrieval baseline when most retrieved passages are irrelevant | strong | Five open-domain QA benchmarks on 2023 models. An expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of top-16 passages relevant and factuality down by up to 6 percent. A clinical preprint on GPT-4o-mini found unsupported claims rise from 5 to 43.6 percent | [12][13][14] | `mid.ts#5:key` |
 | context_retrieval-07 | Whether retrieval helps is task-dependent: up to 12.6 percent of samples failed with retrieval even when the documents were perfect, and robustness to retrieval varied substantially across tasks | moderate | Three LLMs across QA and code generation, and 11 LLMs of 2024 and 2025 across five datasets. Both studies conclude that retrieval is a case-by-case decision | [15][16] | `staff.ts#3:key` |
 | context_retrieval-08 | Most failures of a retrieval-augmented system start at the retrieval stage, not at generation | moderate | A legal benchmark attributed 74.25 percent of outcomes to retrieval misses against 2.58 percent to answer realization. A 2026 pipeline study found the retriever choice dominant, and the 2025 expert evaluation of GPT-4o found retrieval and evidence selection the key failure points | [17][18][13] | `senior.ts#3:key` |
-| context_retrieval-09 | In a modular retrieval pipeline, the choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect | moderate | One 2026 study with ANOVA across indexes, retrievers, rerankers and metrics on a QA system. Index choice still matters for latency and cost | [18] | `senior.ts#7:key` |
+| context_retrieval-09 | In a modular retrieval pipeline, the choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect | moderate | A 2026 study with ANOVA across indexes, retrievers, rerankers and metrics on a QA system, and a 2026 benchmark where HNSW matched exact search. Index choice still matters for latency and cost | [18][84] | `senior.ts#7:key` |
 | context_retrieval-10 | Retrieved passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages do | moderate | 2024 open models. In one study, adding random documents raised accuracy by up to 35 percent, while semantically related distractors misled every model tested | [19][20] | `mid.ts#1:key` |
 | context_retrieval-11 | Retrieval-augmented models often fail to notice that the retrieved set cannot answer the question or contradicts itself, and they hallucinate an answer instead | strong | Three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Imperfect retrieval was found common as well as harmful | [21][22][23] | `junior.ts#9:key` |
 | context_retrieval-12 | Every model tested loses accuracy as the share of noisy retrieved documents rises, but 2025-era frontier models lose little | moderate | Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark. A second study across 11 LLMs found generally high robustness that varied by task | [24][16] | `senior.ts#9:key` |
@@ -84,8 +95,46 @@ say exactly that.
 | context_retrieval-50 | A near-perfect needle-in-a-haystack score shows that a model handles long context | folklore | Searched for and contradicted by two benchmarks built to test exactly this. See `-18` | [33][34] | `mid.ts#4:distractor` |
 | context_retrieval-51 | Cosine similarity between embeddings reflects meaning, including negation | folklore | Searched for and contradicted. One 2026 source names the assumption that vector search rests on, and three sources measure where it breaks. See `-33` and `-34` | [57][54][56] | `junior.ts#6:distractor`, `staff.ts#9:distractor` |
 | context_retrieval-52 | Functions are the best unit to chunk code into for retrieval | folklore | Searched for and contradicted by one controlled study that calls its result contrary to intuition and notes that practitioner recommendations are inconsistent. See `-37` | [64] | `mid.ts#7:distractor` |
-| context_retrieval-53 | Semantic or LLM-based chunking beats fixed-size chunking | contested | Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer | [60][63][61][62] | `mid.ts#8:distractor`, `junior.ts#10:distractor` |
+| context_retrieval-53 | Semantic or LLM-based chunking beats fixed-size chunking | contested | Three 2026 studies found no consistent advantage over fixed token windows or recursive splitting. A fourth found content-aware chunking far better than fixed character windows. The baseline being compared against decides the answer. Pass 3 kept the grade: `-57` keys the token-window comparison and `-36` the character-window one | [60][63][61][62] | `mid.ts#8:distractor`, `junior.ts#10:distractor` |
 | context_retrieval-54 | Graph-based retrieval beats vector retrieval for questions over developer documentation | unsupported | No study returned compares the two on developer documentation. Graph retrieval papers report gains on multi-hop Wikipedia QA only | — | — |
+| context_retrieval-55 | The best chunking method depends on the retrieval setting: simple structure-based splitting matches or beats LLM-guided chunking for search across a corpus, while an LLM-guided chunker did best for search inside one long document | moderate | One 2026 reproduction study of published chunkers over 2024 to 2026 embedding models. Contextualized chunking helped corpus search and hurt in-document search | [74] | — |
+| context_retrieval-56 | Changing only the chunking, with the model and retriever held fixed, moves retrieval and answer quality by large margins | strong | 2025 and 2026 studies. Gemini 1.0 Pro clinical answers rose from 50 to 87 percent accurate with topic-aligned chunks on 30 questions, nDCG@5 roughly doubled across five embedding models, and structure-aware chunking won on enterprise documents | [75][62][77] | — |
+| context_retrieval-57 | Semantic chunking does not deliver gains consistent enough to justify its extra computation over fixed-size token chunking | strong | 2024 to 2026 studies on document, evidence and answer tasks with 2024 to 2026 embedding models and Llama-era generators. The comparison is with token windows, not character windows, which is why `-53` stays contested | [76][60][63][74] | — |
+| context_retrieval-58 | Layout-aware chunking helps table-heavy documents far more than text-heavy ones, and every text-only method did poorly on engineering diagrams | moderate | Two 2026 studies: Turkish documents with two LLMs and 9,000 graded answers, and oil and gas enterprise documents | [80][77] | — |
+| context_retrieval-59 | Across 90 chunker and embedding-model pairs, sentence-based splitting with overlap beat other heuristics, and smaller embedding models held steadier across domains than larger ones | moderate | One 2025 benchmark, seven open-source embedding models, seven arXiv domains and 2,520 runs. Retrieval metrics only | [78] | — |
+| context_retrieval-60 | Prepending document context to each chunk before embedding kept retrieval coherent better than late chunking, at a higher compute cost | moderate | One 2025 comparison of the two techniques with open embedding models on RAG benchmarks | [79] | — |
+| context_retrieval-61 | A larger embedding model scores higher but stays sensitive to poor segmentation, so it does not make up for bad chunking | moderate | 2025 and 2026 studies across five or more embedding models. Models also differ in which chunk size suits them | [62][59] | — |
+| context_retrieval-62 | Smaller chunks enlarge the index and raise retrieval latency, while larger chunks cut it | moderate | Two 2026 studies with fixed and content-aware chunkers. Retrieval latency only, not generation | [62][60] | — |
+| context_retrieval-63 | Evidence split across chunk boundaries is a measurable failure, and expanding a hit to its neighboring chunks recovers it at a token cost | moderate | A 2026 study traced 17.9 percent of failures to chunk boundaries with Llama-3.1-8B. A 2026 policy reached 92.8 percent recall on boundary-split queries with text-embedding-3-large and BGE models | [28][81] | — |
+| context_retrieval-64 | Finer retrieval units such as single propositions raise recall and single-hop accuracy, but the advantage fades on multi-hop questions | moderate | One 2025 controlled study with DPR and Contriever and LLaMA-2-7B-Chat on NQ, TriviaQA and HotpotQA | [82] | — |
+| context_retrieval-65 | Neither engineers nor LLMs can tell by reading which version of a document will retrieve better: majority judgments fell at or below chance | moderate | One 2026 study, 100 manufacturing cases, five engineers and five 2025-era LLMs, with one chunk a case | [95] | — |
+| context_retrieval-66 | For open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points over no retrieval, and the choice of model mattered far more than the retriever or the corpus | moderate | One 2026 study, five open models, ten datasets, four retrievers and four corpora. The boundary on `-01` for capable open models in a domain they already know | [83] | — |
+| context_retrieval-67 | Enlarging the retrieval corpus can buy as much accuracy as moving to a larger model tier, with diminishing returns, and mid-sized models gain the most | moderate | One 2025 study on open-domain QA across open generator sizes. The gain comes from coverage of answer-bearing passages, not from better use of them | [89] | — |
+| context_retrieval-68 | Retrieving only for questions predicted to benefit gives better answers than retrieving for every question | moderate | 2026 studies on open-domain QA, and a 2024 study on code completion with 2024 code models where selective retrieval also cut inference time by up to 70 percent | [91][92][68] | — |
+| context_retrieval-69 | Automatic faithfulness metrics struggle to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best | moderate | 2024 comparisons against human judgments of citation support, and a 2026 study that found RAGAs faithfulness of limited reliability on academic texts | [93][63] | — |
+| context_retrieval-70 | Models often fail to stay faithful to retrieved context that is unanswerable, inconsistent or counterfactual, and larger models were not more faithful | moderate | FaithEval, 4.9K problems over open and proprietary models of 2024. Agrees with `-11` | [94] | — |
+| context_retrieval-71 | With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent | moderate | One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. A narrow task with a curated source, as in `-05` | [96] | — |
+| context_retrieval-72 | Approximate nearest-neighbor indexing such as HNSW matched exact search quality while cutting query latency | moderate | 2026 studies of question-answering pipelines with open embedding models. Agrees with `-09`: the index decides latency, not quality | [84][18] | — |
+| context_retrieval-73 | Spending on stronger retrieval generally buys more answer quality than spending on more generation effort, though both show diminishing returns | moderate | 2026 studies across three LLM families and four QA benchmarks, and a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B where retrieval quality was the main determinant | [90][84] | — |
+| context_retrieval-74 | Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, and it added latency and failure points | moderate | One 2026 study of 12 quantized local generators on a reduced KILT-NQ set with one rewrite prompt | [85] | — |
+| context_retrieval-75 | Reranking every query is suboptimal: when first-stage retrieval is already strong, reranking can make results worse | moderate | A 2026 benchmark with open cross-encoder rerankers, where deciding per query raised Recall@1 by about 6 percent, and a 2024 study where selection added little for a strong generator | [109][87] | — |
+| context_retrieval-76 | Language-specialized embedding models gave no measurable retrieval advantage over the leading general ones | moderate | One 2026 Turkish study, five embedding models, paired tests over 9,000 graded answers. See `-30` for where language does matter | [80] | — |
+| context_retrieval-77 | Retrieval relevance scores such as nDCG correlate weakly with end-to-end answer quality, and the correlation can turn negative when many passages are injected | moderate | One 2026 study over five open-domain QA benchmarks with several retrievers and generators. A generator-aligned pruning step gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens | [86] | — |
+| context_retrieval-78 | A passage-selection step matters most for weaker generators and ambiguous tasks, and adds little for a strong generator on a clear task, where recall decides the outcome | moderate | One 2024 controlled study mixing gold and distractor knowledge across generators | [87] | — |
+| context_retrieval-79 | When retrieved text is summarized, filtered or reworded, accuracy depends on whether the answer-bearing content survives, not on the wording, structure or length | moderate | A 2026 comparison of fourteen representations across four generators, and a 2025 study that found some compressors drop key details | [88][113] | — |
+| context_retrieval-80 | Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10 | moderate | A 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o where only 22 percent of top-16 passages were relevant | [106][13] | — |
+| context_retrieval-81 | Extractive compression, which keeps whole relevant sentences, often beats abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss | moderate | One 2024 standardized comparison on long-context tasks with open models. Gains on summarization tasks were marginal | [110] | — |
+| context_retrieval-82 | Compressing the context saves end-to-end time only when prompt length, compression ratio and hardware are matched, and outside that window the compression step cancels the gain | moderate | One 2026 study, 30,000 queries over several open LLMs and three GPU classes, with up to 18 percent speed-up from LLMLingua | [111] | — |
+| context_retrieval-83 | Compressors trained on English supervision strip the useful content out of non-English contexts at keep rates where English text survives | moderate | One 2026 audit, ten languages, eleven target models from ten vendors and over 250,000 calls | [112] | — |
+| context_retrieval-84 | In real retrieval pipelines, reordering passages to suit the model's position bias did no better than random shuffling, because distracting passages also sit at the favored ranks | moderate | A 2025 study on three benchmarks, and a 2026 reproduction finding that idealized position results do not always transfer to retriever-fed pipelines on current LLMs. The boundary on `-15` and `-43` | [106][107] | — |
+| context_retrieval-85 | With the right document fixed in first place, answers still changed substantially across orderings of the other retrieved documents | moderate | One 2026 study, top-5 retrieval on three QA datasets with open models | [108] | — |
+| context_retrieval-86 | The number of topics a test samples decides whether an ordering effect shows: small topic sets can mask or exaggerate lost in the middle | moderate | One 2026 reproducibility study on contemporary LLMs | [107] | — |
+| context_retrieval-87 | Reordering retrieved passages to put the best ones at the start and end improves retrieval-augmented answers | contested | A 2024 study on long-context models reports gains from reordering, and a 2025 study in real pipelines found no gain over random shuffling. Retrieval quality decides it | [25][106] | — |
+| context_retrieval-88 | For repository-level code generation, in-file context and API information help, while retrieved similar code often adds noise and cut results by up to 15 percent | moderate | One 2025 study on two benchmarks with 2024 code LLMs. Agrees with `-39` | [97] | — |
+| context_retrieval-89 | Context that follows code structure, such as types, call chains and dependencies, beats similarity-only retrieval for repository-level code generation | strong | Four independent 2024 to 2026 studies on Java, Rust and Python benchmarks with code and general models up to DeepSeek-V3. Each study proposes its own method, so the gain varies from 14 to 60 percent relative | [98][99][100][101] | — |
+| context_retrieval-90 | Checking generated code against the repository with static analysis or compiler feedback fixes many project-context errors | moderate | A 2023 study where a 1.1B model guided this way beat text-davinci-003 on compilation in Java, and a 2024 study where compiler feedback improved GPT-3.5-Turbo and Code Llama by over 80 percent on context-dependent Python | [102][103] | — |
+| context_retrieval-91 | In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens | moderate | One 2026 industrial report at Ant Group with a one-week A/B test of 80,000 requests | [104] | — |
+| context_retrieval-92 | For code completion, the order of files in the context and the granularity of what is retrieved change quality, not only the amount | moderate | One 2025 study in the ASE Context Collection Challenge on Python: static-analysis chunks beat whole files by 6 percent and no context by 16 percent | [105] | — |
 
 ## Research log
 
@@ -93,6 +142,7 @@ say exactly that.
 |---|---|---|---|---|
 | 1 | 2026-10-31 | L1 | 4 | 31 claims, ungraded: retrieval effects, noise, long-context degradation, embeddings |
 | 2 | 2026-10-31 | L2 | 6 | 23 claims, and every claim graded: 15 strong, 28 moderate, 9 folklore, 1 contested, 1 unsupported |
+| 3 | 2026-11-01 | L3 | 6 | 38 claims: 37 keyable, 4 `strong` and 33 `moderate`, and 1 `contested`. Every keyable row bounded; `-53` kept `contested` |
 
 ### Queries already run
 
@@ -108,8 +158,21 @@ Verbatim, so a later pass can target what these did not reach.
 - `practitioner assumptions about retrieval-augmented generation not supported by evidence failure points`
 - `embedding semantic similarity fails negation retrieval limitations of single-vector embeddings`
 - `repository-level code completion retrieval cross-file context improves code generation`
+- `semantic chunking versus fixed-size chunking retrieval quality evaluation`
+- `retriever choice versus generator choice effect on retrieval-augmented generation answer quality`
+- `retrieval-augmented generation evaluation faithfulness metrics agreement with human judgments`
+- `static analysis context versus retrieval for repository-level code generation`
+- `reordering retrieved documents to counter position bias in retrieval-augmented generation`
+- `prompt compression long context cost accuracy trade-off evaluation`
 
 ## Open gaps
+
+**Pass 3, the L3 pass, aimed its six queries at the boundaries.** It bounded
+every keyable row, kept `-53` contested with its reason, gave `-09` a second
+source, and graded 37 keyable claims and one `contested` row, `-87`. The rate
+was 6.2 keyable claims a query. Per line after the pass, by hand count: Grounding
+in Sources 16, Search & Ranking 15, Chunking & Document Preparation 13, Context
+Selection 14, Long Context & Placement 11, Code & Repository Context 9.
 
 **The pass aimed at belief earned nine folklore rows**, `-44` to `-52`. Each one
 rests on a source that states or implies the belief and then measures against
@@ -121,24 +184,25 @@ it. `-53` stayed `contested` because the baseline decides it, and `-54` is
 - **Developer-facing retrieval.** Only `-37` to `-40` concern code. Nothing
   graded here measures retrieval over issue trackers, internal wikis or API
   documentation, which is where a developer meets retrieval at work.
-- **Multi-turn context.** Every claim concerns one prompt. How a conversation
-  degrades as it fills the window, and whether summarizing earlier turns helps,
-  was not searched.
+- **Multi-turn context is not this ledger's.** `prompting-58` to `-70` grade
+  multi-turn degradation, so QUIZ-358 left it there.
 - **Reranker and query rewriting effects on answers, not on retrieval scores.**
   `-31` grades rerankers on retrieval metrics. Query reformulation appears only
   as a mitigation inside `-06`.
 - **Retrieval poisoning and prompt injection through retrieved documents.**
   Deliberately left to the `ai_security` ledger.
-- **A boundary for every keyable claim** at L3. `-15` and `-16`, and `-23` and
-  `-24`, are pairs whose regime decides the answer. A question that keys one of
-  them must state the regime in its `setup`.
+- **Regime pairs.** `-15` and `-16`, `-23` and `-24`, and `-15` and `-84` are
+  pairs whose regime decides the answer. A question that keys one of them must
+  state the regime in its `setup`.
+- **Code & Repository Context is furthest from the gate**, at 9. Retrieval over
+  issue trackers, bug reports and API documentation is still unsearched.
 
 **What no claim can reach.** The bank's questions on a specific model's window
 size or a specific vector database product. Those are vendor facts that move
 each release.
 
-**Grades resting on one study.** `-05`, `-09`, `-19`, `-21`, `-28`, `-37`, `-40`
-and `-41` each rest on a single source. They are `moderate` because each is
+**Grades resting on one study.** `-05`, `-19`, `-21`, `-28`, `-37`, `-40`
+and `-41` each rest on a single source, and so do most rows from pass 3. They are `moderate` because each is
 large or well controlled, and an L3 pass must look for a second source before
 any of them carries more than one keyed question.
 
@@ -217,3 +281,43 @@ any of them carries more than one keyed question.
 71. [A Systematic Literature Review of Retrieval-Augmented Generation: Techniques, Metrics, and Challenges](https://consensus.app/papers/details/497383253aa85076a0cb56e7b00d0a03/?utm_source=claude_desktop) (Andrew Brown et al., 2025, 80 citations, ArXiv, DOI: 10.48550/arxiv.2508.06401)
 72. [Seven Failure Points When Engineering a Retrieval Augmented Generation System](https://consensus.app/papers/details/a87b2ff30118550887f67d53f0ad1367/?utm_source=claude_desktop) (Scott Barnett et al., 2024, 339 citations, 2024 IEEE/ACM 3rd International Conference on AI Engineering – Software Engineering for AI (CAIN), DOI: 10.1145/3644815.3644945)
 73. [Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization](https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=claude_desktop) (Cheng-Yu Hsieh et al., 2024, 148 citations, Unknown Journal, DOI: 10.48550/arxiv.2406.16008)
+74. [Beyond Chunk-Then-Embed: A Comprehensive Taxonomy and Evaluation of Document Chunking Strategies for Information Retrieval](https://consensus.app/papers/details/6399cf228dac538c8639c501cd5dd9bc/?utm_source=claude_desktop) (Yong Zhou et al., 2026, 5 citations, Proceedings of the 49th International ACM SIGIR Conference, DOI: 10.1145/3805712.3808575)
+75. [Comparative Evaluation of Advanced Chunking for Retrieval-Augmented Generation in Large Language Models for Clinical Decision Support](https://consensus.app/papers/details/77c9cb7a24e359448537da4266cf4607/?utm_source=claude_desktop) (C. A. Gomez-Cabello et al., 2025, 19 citations, Bioengineering, DOI: 10.3390/bioengineering12111194)
+76. [Is Semantic Chunking Worth the Computational Cost?](https://consensus.app/papers/details/8a1da9c1f10a5fbca780d984cbacda64/?utm_source=claude_desktop) (Renyi Qu et al., 2024, 77 citations, ArXiv, DOI: 10.48550/arxiv.2410.13070)
+77. [Evaluating Chunking Strategies For Retrieval-Augmented Generation in Oil and Gas Enterprise Documents](https://consensus.app/papers/details/13549d64e1ca555bb4f9316a2850cb47/?utm_source=claude_desktop) (Samuel Taiwo et al., 2026, 4 citations, ArXiv, DOI: 10.5121/csit.2026.160507)
+78. [The Impact of Chunking Strategies on Domain-Specific Information Retrieval in RAG Systems](https://consensus.app/papers/details/c35a6a94d0fd55c4add19e031122c518/?utm_source=claude_desktop) (Maximilian Stäbler et al., 2025, 10 citations, 2025 IEEE COINS, DOI: 10.1109/coins65080.2025.11125724)
+79. [Reconstructing Context: Evaluating Advanced Chunking Strategies for Retrieval-Augmented Generation](https://consensus.app/papers/details/879e40ba97ef52e3ab28c5017837e6f1/?utm_source=claude_desktop) (Carlo Merola et al., 2025, 31 citations, ArXiv, DOI: 10.48550/arxiv.2504.19754)
+80. [Comparing Chunking and Embedding Strategies for Turkish RAG Systems](https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop) (Mustafa Sertac Turkel et al., 2026, 1 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.26192)
+81. [SCAR: Semantic Continuity-Aware Retrieval for Efficient Context Expansion in RAG](https://consensus.app/papers/details/ab3f7c8efd5c50219ec9b2612f7dc46f/?utm_source=claude_desktop) (Nathanaël Langlois, 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2606.16661)
+82. [Passage, Sentence, or Proposition? An Empirical Comparison of Retrieval Granularity Effects on LLM Answer Accuracy in Retrieval-Augmented Generation](https://consensus.app/papers/details/666fabb19881525582db70ccecc7e22c/?utm_source=claude_desktop) (Xu Wang et al., 2025, 1 citations, Journal of Global Engineering Review, DOI: 10.66372/jger.v3i1.6)
+83. [When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG](https://consensus.app/papers/details/ead6ed9116c25f2cb039adf0e15f05c5/?utm_source=claude_desktop) (E. Nourbakhsh et al., 2026, 3 citations, Unknown Journal, DOI: 10.18653/v1/2026.bionlp-1.72)
+84. [Comparative evaluation of embedding and generative model combinations in retrieval-augmented generation pipelines](https://consensus.app/papers/details/cc7309c40355570e8826977b7942e7b5/?utm_source=claude_desktop) (Mateo Hitl et al., 2026, 1 citations, Data Technologies and Applications, DOI: 10.1108/dta-07-2025-0609)
+85. [Resource-Constrained Evaluation of Quantized Local LLMs for Retrieval-Augmented Generation on a Reduced-Corpus Setting](https://consensus.app/papers/details/ec674c163e805d3c83e945bac14dcdee/?utm_source=claude_desktop) (Márcio L. Lima de Oliveira et al., 2026, 1 citations, IEEE Access, DOI: 10.1109/access.2026.3691267)
+86. [Less is More for RAG: Information Gain Pruning for Generator-Aligned Reranking and Evidence Selection](https://consensus.app/papers/details/bef51fe8fba559e090b58588cf53c2a6/?utm_source=claude_desktop) (Zhi-Peng Song et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2601.17532)
+87. [How Does Knowledge Selection Help Retrieval Augmented Generation?](https://consensus.app/papers/details/22e07433034956fab0bd2ab2c6f9b3c5/?utm_source=claude_desktop) (Xiangci Li et al., 2024, 4 citations, Unknown Journal, DOI: 10.18653/v1/2025.findings-emnlp.218)
+88. [On the impact of retrieved content representations in RAG Pipelines](https://consensus.app/papers/details/ac6e78993a1d506f9ce7cbb577a820f7/?utm_source=claude_desktop) (Jonathan J. Ross et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2605.30790)
+89. [Less LLM, More Documents: Searching for Improved RAG](https://consensus.app/papers/details/8c061345f9fa57ab9f7f0f579ee0df87/?utm_source=claude_desktop) (Jing-Jie Ning et al., 2025, 8 citations, Unknown Journal, DOI: 10.48550/arxiv.2510.02657)
+90. [One Size Does Not Fit All! Dynamic Retriever and Generator Selection for RAG](https://consensus.app/papers/details/9280f0ebb41258c7a438804270aa07a6/?utm_source=claude_desktop) (Neeraj Anand et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.17709)
+91. [Predicting the Benefit of Retrieval Augmentation in Open-Domain Question Answering](https://consensus.app/papers/details/8870ce9ab7505cc69d4708e86fc5effc/?utm_source=claude_desktop) (Or Dado et al., 2026, 1 citations, Unknown Journal, DOI: 10.1145/3799682.3840689)
+92. [Adaptive Query Performance Prediction for Retrieval-Augmented Generation: Bridging Retrieval Quality and Generation Relevance](https://consensus.app/papers/details/5ea96426e70756ccbb593d33143ff63c/?utm_source=claude_desktop) (Aparajita Sinha et al., 2026, 2 citations, ACM Transactions on Information Systems, DOI: 10.1145/3827605)
+93. [Towards Fine-Grained Citation Evaluation in Generated Text: A Comparative Analysis of Faithfulness Metrics](https://consensus.app/papers/details/d84b0f5768835a3bb7cc5a705237f197/?utm_source=claude_desktop) (Weijia Zhang et al., 2024, 26 citations, ArXiv, DOI: 10.48550/arxiv.2406.15264)
+94. [FaithEval: Can Your Language Model Stay Faithful to Context, Even If "The Moon is Made of Marshmallows"](https://consensus.app/papers/details/bfb487991943551d887b50bf549e7147/?utm_source=claude_desktop) (Yifei Ming et al., 2024, 111 citations, ArXiv, DOI: 10.48550/arxiv.2410.03727)
+95. [Evaluating Data Suitability for RAG Systems in Manufacturing: A Comparison Between Human and LLM Judgments](https://consensus.app/papers/details/5e62ec9915d05984a8ed86f86b4c60bd/?utm_source=claude_desktop) (T. Keller et al., 2026, 0 citations, Journal of Machine Engineering, DOI: 10.36897/jme/218709)
+96. [Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness](https://consensus.app/papers/details/48c20515a8b95107a2b5d1cd124bf963/?utm_source=claude_desktop) (Yu-He Ke et al., 2025, 160 citations, NPJ Digital Medicine, DOI: 10.1038/s41746-025-01519-z)
+97. [What to Retrieve for Effective Retrieval-Augmented Code Generation? An Empirical Study and Beyond](https://consensus.app/papers/details/5818a9bd83ed5fe085fd1959fbf24a10/?utm_source=claude_desktop) (Wenchao Gu et al., 2025, 37 citations, Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering, DOI: 10.1145/3744916.3773224)
+98. [CatCoder: Repository-Level Code Generation with Relevant Code and Type Context](https://consensus.app/papers/details/758e88978c4b528cb2d14890620370b8/?utm_source=claude_desktop) (Zhi-Yuan Pan et al., 2024, 16 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3779217)
+99. [RepoScope: Leveraging Call Chain-Aware Multi-View Context for Repository-Level Code Generation](https://consensus.app/papers/details/a02ffad3948f5d3889a7bc490a4a6aef/?utm_source=claude_desktop) (Yang Liu et al., 2025, 9 citations, Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering, DOI: 10.1145/3744916.3773211)
+100. [Effective and Efficient Context Retrieval via Partial Dependency Graph for Repository-Level Code Generation](https://consensus.app/papers/details/1548045089995c4099a3309986ced73a/?utm_source=claude_desktop) (Zhong-Xin Liu et al., 2026, 1 citations, Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering, DOI: 10.1145/3832783.3834350)
+101. [GRACE: Graph-Guided Repository-Aware Code Completion through Hierarchical Code Fusion](https://consensus.app/papers/details/2536258e8ff3526f848366b292cf5050/?utm_source=claude_desktop) (Xing-Liang Wang et al., 2025, 7 citations, ArXiv, DOI: 10.48550/arxiv.2509.05980)
+102. [Monitor-Guided Decoding of Code LMs with Static Analysis of Repository Context](https://consensus.app/papers/details/8e8dd9ea085d5aeda36210cfa9e3868d/?utm_source=claude_desktop) (Lakshya A Agrawal et al., 2023, 57 citations, Advances in Neural Information Processing Systems 36, DOI: 10.52202/075280-1401)
+103. [Iterative Refinement of Project-Level Code Context for Precise Code Generation with Compiler Feedback](https://consensus.app/papers/details/aa86980a2981523aabb550458c55e4f5/?utm_source=claude_desktop) (Zhangqian Bi et al., 2024, 71 citations, Unknown Journal, DOI: 10.48550/arxiv.2403.16792)
+104. [RepoFuse: A Dual-Context Approach to Repository-Level Code Completion at Industrial Scale](https://consensus.app/papers/details/946d855305835133a2f079b05a13ca2b/?utm_source=claude_desktop) (Ming Liang et al., 2026, 0 citations, Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering, DOI: 10.1145/3803437.3805230)
+105. [Beyond More Context: How Granularity and Order Drive Code Completion Quality](https://consensus.app/papers/details/2769ccda54c75953b5dbc3608236c3f8/?utm_source=claude_desktop) (Uswat Yusuf et al., 2025, 1 citations, 2025 40th IEEE/ACM International Conference on Automated Software Engineering Workshops (ASEW), DOI: 10.1109/asew67777.2025.00075)
+106. [Do RAG Systems Really Suffer From Positional Bias?](https://consensus.app/papers/details/154ecc3863d552c6a0a68284e3b4e90b/?utm_source=claude_desktop) (Florin Cuconasu et al., 2025, 17 citations, Unknown Journal, DOI: 10.18653/v1/2025.emnlp-main.1422)
+107. [Lost in the Evidence? Reproducing Document Position and Context Size Effects in RAG](https://consensus.app/papers/details/cffe324c0bf75a1086ca3b2165af87a0/?utm_source=claude_desktop) (Jorge Gabín et al., 2026, 1 citations, Proceedings of the 49th International ACM SIGIR Conference, DOI: 10.1145/3805712.3808569)
+108. [Stable-RAG: Mitigating Retrieval-Permutation-Induced Hallucinations in Retrieval-Augmented Generation](https://consensus.app/papers/details/5681b791bf585acbb16bb43e95081e91/?utm_source=claude_desktop) (Qianchi Zhang et al., 2026, 7 citations, Unknown Journal, DOI: 10.48550/arxiv.2601.02993)
+109. [When to Rerank? Adaptive Reranking Decisions for Efficient Information Retrieval](https://consensus.app/papers/details/f14179d1f30859f88f7319b9c7ee1a1b/?utm_source=claude_desktop) (Carlos Gonzalez-Gamella et al., 2026, 1 citations, Unknown Journal, DOI: 10.5220/0014803000004018)
+110. [Characterizing Prompt Compression Methods for Long Context Inference](https://consensus.app/papers/details/826f9fc4a5ee5267bd1b6325e741cc7d/?utm_source=claude_desktop) (Siddharth Jha et al., 2024, 27 citations, ArXiv, DOI: 10.48550/arxiv.2407.08892)
+111. [Prompt Compression in the Wild: Measuring Latency, Rate Adherence, and Quality for Faster LLM Inference](https://consensus.app/papers/details/3077878c97325c0eab1c7b7c9d9fe1fd/?utm_source=claude_desktop) (Cornelius Kummer et al., 2026, 9 citations, Unknown Journal, DOI: 10.1007/978-3-032-21289-4_17)
+112. [Lost in Compression: A Controlled Cross-Lingual Audit of Extractive Prompt Compressors](https://consensus.app/papers/details/237e9856eb85522dae1214a716d0b8b4/?utm_source=claude_desktop) (Mantas Lukauskas, 2026, 1 citations, Unknown Journal, DOI: 10.48550/arxiv.2608.26175)
+113. [Understanding and Improving Information Preservation in Prompt Compression for LLMs](https://consensus.app/papers/details/7f441b4817605a38b2a11b72c97235e9/?utm_source=claude_desktop) (Weronika Lajewska et al., 2025, 21 citations, Unknown Journal, DOI: 10.48550/arxiv.2503.19114)
