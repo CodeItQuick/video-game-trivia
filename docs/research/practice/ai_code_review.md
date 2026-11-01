@@ -3,7 +3,7 @@
 - **Area:** `ai_code_review`
 - **Banks:** `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-317, for the Reviewing AI-Generated
@@ -107,6 +107,25 @@ reviews generated code.
 | ai_code_review-59 | AI-co-authored pull requests merge faster and with less feedback than human ones, and about 80 percent of those from contributors with no prior ownership merge without explicit review | moderate | AIDev extended with code ownership in [80], consistent with [49], 2025 agents | [49][80] | — |
 | ai_code_review-60 | Under an enterprise mandate, AI adoption doubled merged pull requests per engineer, roughly doubled each reviewer's load and moved most review to automation, while merge and revert rates held steady | moderate | 802 developers and 196,212 pull requests at one company, 2024-26, mixed model generations, staggered difference-in-differences, one study. The one agent pull request result outside open source | [81] | — |
 | ai_code_review-61 | Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial, and showing them only to authors removed the slowdown | moderate | One randomized trial at Meta in 2025 with fine-tuned Llama models. Who sees the AI output decides its cost | [83] | — |
+| ai_code_review-62 | The correctness of generated code falls steeply with task difficulty: Copilot's suggestions were accepted on 89.3 percent of easy LeetCode problems against 43.4 percent of hard ones | strong | Copilot on 2,033 LeetCode problems in four languages in 2024-25 in [87], ChatGPT (GPT-3.5) on 4,066 programs in 2023 in [86], and five completion tools on 65,325 suggestions in 2026 in [88]. Competitive problems, not repository tasks | [86][87][88] | — |
+| ai_code_review-63 | Most incorrect generated programs run and return a wrong answer rather than failing to build: of 4,066 ChatGPT programs, 1,082 gave wrong output and 177 failed to compile or crashed | moderate | ChatGPT (GPT-3.5) in 2023 on 2,033 tasks in Java and Python in [86]. [4] finds the errors of six 2023-24 models non-trivial and spread over several lines | [4][86] | — |
+| ai_code_review-64 | Generated code fails far more often when the task depends on code outside the single class or function, and bugs on real projects are distributed differently from bugs on benchmarks | moderate | Copilot, Tabnine, ChatGPT and Bard on 100 real Java methods in 2024 in [89], and a real-world benchmark for nine 2023-24 models in [2] | [2][89] | — |
+| ai_code_review-65 | LLM-generated code carries fewer defects than human-written code | contested | SonarQube found fewer bugs in LLM Python solutions in [93] but new structural issues on competition problems. GPT-4 passed more tests yet produced more severe outliers in [94]. [7] finds a different profile, not a smaller one. Task difficulty and the measure decide. Serves Generated Code Defects | [7][93][94] | — |
+| ai_code_review-66 | Feeding static-analysis findings back to the model sharply cuts the analyzer warnings in its code: GPT-4o readability violations fell from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds | moderate | GPT-4o on PythonSecurityEval in 2025 in [90], and open models fixing much of their C code from analyzer reports in 2024 in [20]. Analyzer findings, not confirmed failures | [20][90] | — |
+| ai_code_review-67 | LLM-generated unit tests reach high coverage with much lower mutation scores: about 80 percent coverage against about 35 percent mutation score, and one suite at 100 percent coverage killed 4 percent of mutants | moderate | Several 2024-26 models in [95], [96] and [97]. The gap narrows with mutation feedback. `software_testing-50` grades the same gap for pre-LLM generators | [95][96][97] | — |
+| ai_code_review-68 | High coverage from AI-generated tests shows that the code is well tested | folklore | Searched for and contradicted. The studies name coverage as the metric the field over-weights, then measure suites with high coverage and low mutation scores. Serves Verification & Tests | [95][96][97] | — |
+| ai_code_review-69 | Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program | moderate | Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent | [98] | — |
+| ai_code_review-70 | On real-world functions whose tests have not leaked into training data, LLM-generated tests are far weaker than on common benchmarks: about 41 percent accurate with a 40 percent mutation score across 12 models | moderate | 12 models in 2025 on 3,909 Python functions, against 91.79 percent accuracy on TestEval. One benchmark study | [99] | — |
+| ai_code_review-71 | LLM-generated test suites often fail to compile because the model invents symbols, APIs and dependencies, at up to 86 percent of class-level suites, and suites that pass still carry wrong assertions and test smells | moderate | GPT-3.5, GPT-4, Mistral 7B and Mixtral 8x7B on 216,300 tests in [100], and ChatGPT in 2024, where most execution failures came from incorrect assertions, in [101] | [100][101] | — |
+| ai_code_review-72 | Feeding surviving mutants back to the model makes its generated tests catch more faults: up to 28 percent more faulty snippets were detected, and engineers at Meta accepted 73 percent of mutation-guided tests | moderate | Codex-era and 2025 models in [102] and [95], and an industrial deployment on 10,795 Kotlin classes in 2025 in [103] | [95][102][103] | — |
+| ai_code_review-73 | When the code under test may already be buggy, the coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug | moderate | A replication across many 2025-26 models in [104]. In a regression setting with bug-free code the same metrics stayed useful for comparing models | [104] | — |
+| ai_code_review-74 | Highlighting the tokens a programmer is likely to edit speeds the review of a code completion, while highlighting the tokens the model was least sure of gives no benefit | moderate | A mixed-methods study with 30 programmers on a 2023 completion model, one study | [91] | — |
+| ai_code_review-75 | The model's own token probabilities show a reviewer where generated code is likely to be wrong | folklore | Searched for and contradicted. The technique was proposed and shipped, and highlighting by generation probability did no better than no highlighting. Serves Trust & Acceptance | [91] | — |
+| ai_code_review-76 | LLM summaries of code describe what the code seems meant to do rather than what it does: GPT-4 summaries missed injected behavior changes on about half of real programs, and accuracy fell with complexity | moderate | 624 mutation and summary evaluations in 2026. GPT-4 reached 49.3 percent on real programs and 17.3 percent on multi-threaded ones, and GPT-5.2 reached 85.3 percent. The gap narrows with the generation and does not close | [92] | — |
+| ai_code_review-77 | A second model from a different family catches what the first model missed | contested | A different-family reviewer was not significantly better than a fresh same-model session in [65], though the two found partly different errors. Claude raised Codex drafts and Codex lowered Claude drafts in [66]. The reviewer's strength decides, as `-48` grades. Serves AI Reviewers | [65][66] | — |
+| ai_code_review-78 | A tidy, plausible AI-generated change needs less review | folklore | Searched for and contradicted. Agent pull requests carried more redundancy while reviewers reacted more positively, and repeat reviewers approved more and commented less while the pull requests did not get easier. Serves Human Review | [10][79][80] | — |
+| ai_code_review-79 | Reviewers calibrate their trust in agent pull requests as their experience with them grows | folklore | Searched for and contradicted. Rising approval, fewer inline comments and longer queue times fit habituation under workload better than calibration. Serves Human Review | [79] | — |
+| ai_code_review-80 | Maintainers reject agent pull requests because an AI wrote them | folklore | Searched for and contradicted. Rejections follow incomplete implementation, inadequate tests and workflow constraints, and surveyed reviewers said AI authorship was not a categorical rejection signal. Serves Pull Request Outcomes | [55][57][72] | — |
 
 ## Research log
 
@@ -115,6 +134,7 @@ reviews generated code.
 | 1 | 2026-10-31 | L1 | 3 | 27 claims, landscape: defects, review dynamics, trust |
 | 2 | 2026-10-31 | L2 | 6 | 20 claims, every claim graded, 9 folklore rows from belief-aimed queries |
 | 3 | 2026-11-01 | L3 | 3 | 14 claims, every keyable row bounded, `-28` kept contested with its reason |
+| 4 | 2026-11-01 | L3 | 5 | 19 rows: 12 keyable, 5 folklore, 2 contested, from belief-aimed queries |
 
 ### Queries already run
 
@@ -132,6 +152,11 @@ Verbatim, so a later pass can target what these did not reach.
 - `LLM-assisted code review controlled experiment reviewer experience moderates defect detection`
 - `AI-generated pull requests industrial setting acceptance review effort compared with open source`
 - `code review time with and without AI reviewer randomized field experiment`
+- `developers overestimate correctness of AI-generated code perceived versus actual quality`
+- `practitioner beliefs about AI code assistants not supported by empirical evidence misconceptions`
+- `code generated by LLMs looks correct plausible but wrong reviewers fooled readability`
+- `developers believe AI-generated code has fewer bugs than human code perception survey versus measured defects`
+- `LLM-generated unit tests high coverage but weak assertions mutation score developers trust generated tests`
 
 ## Open gaps
 
@@ -145,12 +170,10 @@ to `-36` and `-52` to `-59` as claims about public GitHub in 2025.
 slower and one faster, and the deciding variable looks like who sees the AI
 output.
 
-**The lines furthest from the gate of sixteen**, by hand count after pass 3:
-Generated Code Defects 6, Verification & Tests 6, Trust & Acceptance 6. Human
-Review holds 10, AI Reviewers 10 and Pull Request Outcomes 12. The next passes
-aim at the first three: defect taxonomies across model generations, test and
-verification of generated code, and trust calibration against measured
-correctness.
+**The lines furthest from the gate of sixteen**, by hand count after pass 4:
+Trust & Acceptance 8, Generated Code Defects 9, Human Review 10, AI Reviewers
+10, Pull Request Outcomes 12, Verification & Tests 13. The next passes aim at
+the first four.
 
 **Not graded, and why.** "Locally valid patches that are globally incoherent
 evade type checks, tests and SAST" came back from one preprint with no
@@ -159,13 +182,14 @@ waits for a second source. "Trust does not predict compliance" came from one
 27-person study. A controlled debugging study of 50 engineers came back from a
 low-ranked journal with no citations and is not used. None is in the ledger.
 
-**What the folklore rows still miss.** Nine folklore rows landed, all from the
-belief-aimed queries of pass 2. Beliefs worth a pass of their own:
-
-- that a second model from a different family catches what the first one missed
-- that an AI-generated pull request needs less review because it is small and
-  tidy
-- that declaring a change as AI-generated changes how it is reviewed
+**The folklore per line after pass 4:** Generated Code Defects 0,
+Verification & Tests 3, Human Review 4, Trust & Acceptance 3, AI Reviewers 2,
+Pull Request Outcomes 2. Generated Code Defects has none. The belief that AI
+code carries fewer defects than human code came back mixed, so `-65` is
+graded `contested` and not `folklore`, and no row was manufactured to fill
+the line. Its distractors stay invented until a pass finds a documented belief.
+The belief that a second model from another family catches what the first
+missed is also `contested` (`-77`), because a stronger reviewer does help.
 
 **What no claim here can reach.** Anything about a specific current model or
 review product. Keep the ledger on effects that survive a generation, and treat
@@ -258,3 +282,22 @@ a finding about one tool as evidence about that tool only.
 83. [AI-Assisted Fixes to Code Review Comments at Scale](https://consensus.app/papers/details/96d70531cafe57b88a5eea9384dc1741/?utm_source=claude_desktop) (C. Maddila et al., 2025, 3 citations, FSE 2025, DOI: 10.1145/3803437.3805217)
 84. [DeputyDev - AI Powered Developer Assistant: Breaking the Code Review Logjam through Contextual AI to Boost Developer Productivity](https://consensus.app/papers/details/3353def3b182510c9f7065d42ddcd0b9/?utm_source=claude_desktop) (Vishal Khare et al., 2025, 2 citations, ArXiv, DOI: 10.48550/arxiv.2508.09676)
 85. [Fine-Tuning Large Language Models to Improve Accuracy and Comprehensibility of Automated Code Review](https://consensus.app/papers/details/802e850ad2575bc4bec4f8440724b2e0/?utm_source=claude_desktop) (Yong-Da Yu et al., 2024, 65 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3695993)
+86. [Refining ChatGPT-Generated Code: Characterizing and Mitigating Code Quality Issues](https://consensus.app/papers/details/355494740f485f46b9a4f1724fb1273e/?utm_source=claude_desktop) (Yue Liu et al., 2023, 268 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3643674)
+87. [Assessing and Analyzing the Correctness of GitHub Copilot’s Code Suggestions](https://consensus.app/papers/details/92528dc3656c50c19468eb7f99219a4f/?utm_source=claude_desktop) (Ran Mo et al., 2025, 19 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3715108)
+88. [A Multi-Dimensional Quality Evaluation of Code Generated by LLM-Based Tools across Multiple Programming Languages](https://consensus.app/papers/details/3f15bf39ff0957eab5bf3de6be76c792/?utm_source=claude_desktop) (Rui-Meng Li et al., 2026, 3 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3800582)
+89. [Generating Java Methods: An Empirical Assessment of Four AI-Based Code Assistants](https://consensus.app/papers/details/05430a428b0c5b91a299ca3ac90ec4c9/?utm_source=claude_desktop) (Vincenzo Corso et al., 2024, 37 citations, ICPC 2024, DOI: 10.1145/3643916.3644402)
+90. [Static Analysis as a Feedback Loop: Enhancing LLM-Generated Code Beyond Correctness](https://consensus.app/papers/details/ef7b1566317c530883bf58872d1df269/?utm_source=claude_desktop) (Scott Blyth et al., 2025, 19 citations, SCAM 2025, DOI: 10.1109/scam67354.2025.00017)
+91. [Generation Probabilities Are Not Enough: Uncertainty Highlighting in AI Code Completions](https://consensus.app/papers/details/6bd6efeeb73c5ea18e0aec1236b77a51/?utm_source=claude_desktop) (Helena Vasconcelos et al., 2023, 41 citations, ACM Transactions on Computer-Human Interaction, DOI: 10.1145/3702320)
+92. [Using Mutation-Analysis to Examine an LLM's Ability to Summarize Code](https://consensus.app/papers/details/8f5bffd05f4958c8aa5915cde803d98c/?utm_source=claude_desktop) (Lara Khatib et al., 2026, 3 citations, AIware 2026, DOI: 10.1145/3805760.3814892)
+93. [Is LLM-Generated Code More Maintainable & Reliable Than Human-Written Code?](https://consensus.app/papers/details/305f1ee636e1574890aa76171f41a35e/?utm_source=claude_desktop) (Alfred Santa Molison et al., 2025, 31 citations, ESEM 2025, DOI: 10.1109/esem64174.2025.00036)
+94. [Comparing Human and LLM Generated Code: The Jury is Still Out!](https://consensus.app/papers/details/d642fa3269ff584b937a7373010ed90c/?utm_source=claude_desktop) (S. Licorish et al., 2025, 25 citations, ArXiv, DOI: 10.48550/arxiv.2501.16857)
+95. [Mutation-Guided Unit Test Generation With a Large Language Model](https://consensus.app/papers/details/1294c8851429553fa813ae4994584a5f/?utm_source=claude_desktop) (Guan-Cheng Wang et al., 2025, 13 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2026.3682975)
+96. [Beyond Coverage: Automatic Test Suite Augmentation for Enhanced Effectiveness using Large Language Models](https://consensus.app/papers/details/d7e0e78332165c81ab894f666de58c18/?utm_source=claude_desktop) (Ze-Yu Lu et al., 2026, 2 citations, Proceedings of the ACM on Programming Languages, DOI: 10.1145/3798251)
+97. [GEM: A Framework for Strengthening LLM-Generated Unit Tests Using Mutation Feedback](https://consensus.app/papers/details/ad306410f72e52458dcff5c7aad26749/?utm_source=claude_desktop) (Arda Celik et al., 2026, 1 citations, CIbSE 2026, DOI: 10.5753/cibse.2026.42441)
+98. [Evaluating LLM-Based Test Generation Under Software Evolution](https://consensus.app/papers/details/b6171aa6d1f159f7959a7804672d1a6b/?utm_source=claude_desktop) (Sabaat Haroon et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2603.23443)
+99. [Benchmarking LLMs for Unit Test Generation from Real-World Functions](https://consensus.app/papers/details/35889c705c4d57d0a8e727c6f155ff68/?utm_source=claude_desktop) (Dong Huang et al., 2025, 22 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3805043)
+100. [Prompt engineering in LLMs for automated unit test generation: A large-scale study](https://consensus.app/papers/details/a6f9757d6cec5181a3cbcae56d0354c8/?utm_source=claude_desktop) (Wendkûuni C. Ouédraogo et al., 2026, 8 citations, Empirical Software Engineering, DOI: 10.1007/s10664-026-10840-4)
+101. [Evaluating and Improving ChatGPT for Unit Test Generation](https://consensus.app/papers/details/5224ccc30a2458b3966b88f519330d29/?utm_source=claude_desktop) (Zhi-Qiang Yuan et al., 2024, 266 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3660783)
+102. [Effective Test Generation Using Pre-trained Large Language Models and Mutation Testing](https://consensus.app/papers/details/1b503a28fcfc5f448ba8fe96e8543460/?utm_source=claude_desktop) (Arghavan Moradi Dakhel et al., 2023, 232 citations, ArXiv, DOI: 10.48550/arxiv.2308.16557)
+103. [Mutation-Guided LLM-based Test Generation at Meta](https://consensus.app/papers/details/56fb7d542b9c58cb83ba3a12c69261d0/?utm_source=claude_desktop) (Mark Harman et al., 2025, 81 citations, FSE 2025 Companion, DOI: 10.1145/3696630.3728544)
+104. [Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)](https://consensus.app/papers/details/18aedbf185445f629061444f2855c0d3/?utm_source=claude_desktop) (Jun-Da Zhao et al., 2026, 3 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3832093)

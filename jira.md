@@ -18225,7 +18225,25 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-400 · Harvest the folklore the Reviewing AI-Generated Code distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Five queries aimed at the disconnect,
+19 new sources, **five folklore rows** (`-68`, `-75`, `-78`, `-79`,
+`-80`), each beside the finding that corrects it, two `contested` rows and
+**12 keyable findings** banked on the way (`-62` to `-80`). Two beliefs
+came back mixed and are graded `contested` rather than `folklore`: that AI
+code carries fewer defects than human code (`-65`), and that a second model
+from another family catches what the first missed (`-77`), since a stronger
+reviewer does help. A belief that an LLM summary says what a function does was
+not graded `folklore` either, because GPT-5.2 got 85 percent right; the
+finding is keyed instead (`-76`). Folklore goes from 9 to 14. Keyable goes
+from 50 to 62. **Folklore per line:** Generated Code Defects 0, Verification &
+Tests 3, Human Review 4, Trust & Acceptance 3, AI Reviewers 2, Pull Request
+Outcomes 2. Generated Code Defects has no folklore row, and the shortfall is
+recorded in `## Open gaps` rather than filled. Lines: Generated Code Defects
+9, Verification & Tests 13, Human Review 10, Trust & Acceptance 8, AI
+Reviewers 10, Pull Request Outcomes 12. Measured rate: 2.4 keyable claims a
+query, 3.8 graded rows a query.
 **Discovered by:** planning E31 on 2026-11-01.
 
 9 folklore rows serve forty questions today, and 400 questions need
