@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+import { seededRandom } from './support/random.js';
 
 // The app reaches its stores through require, so an import here would build a
 // second in-memory store and read an empty one.
@@ -15,11 +16,16 @@ let handler;
 let player;
 let nextPlayer = 0;
 
+// The sitting draws its banks and questions at random. A seeded draw repeats on
+// every run, so a count of branches cannot come up short by chance.
 beforeEach(async () => {
+    vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
     handler = await readyApp();
     nextPlayer++;
     player = `role-player-${nextPlayer}`;
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 async function sitRoleTest(playerId, count = 10) {
     const app = handler.fastify;
