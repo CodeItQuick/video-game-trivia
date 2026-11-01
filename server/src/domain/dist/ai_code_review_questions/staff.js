@@ -933,5 +933,203 @@ const aiCodeReviewStaffQuestions = [
         tags: ['Pull Request Outcomes', 'Revert Monitoring'],
         explanation: 'One 2026 study found reverting commits in 0.7 to 7.6 percent of agent pull requests by agent, and another compared revert rates with humans using a different count. Define the measure before comparing vendors.'
     },
+    {
+        setup: 'You plan which work to hand to agents based on function-level benchmark results.',
+        question: 'What correction should repository-level evidence apply?',
+        a: 'Raise expectations',
+        b: 'No correction',
+        c: 'Lower expectations',
+        e: 'Ignore benchmarks',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Capability Planning'],
+        explanation: 'On repository tasks, GPT-4 passed 20.73 percent of EvoCodeBench in 2024, GPT-5 37.57 percent of masked-file reconstructions in 2026, and the best model 45.6 percent of class-level tasks. Plan for far less than benchmark scores imply.'
+    },
+    {
+        setup: 'Your SLA depends on tight latency, and agents now write some hot-path code.',
+        question: 'Which gate does the efficiency evidence support?',
+        a: 'Test pass only',
+        b: 'Code review only',
+        c: 'Benchmark runs',
+        e: 'Lint only',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Performance Gates'],
+        explanation: 'GPT-4 code averaged 3.12 times expert execution time in 2024, and the best model reached about 62 percent of expert efficiency in 2025. Passing tests and reading code will not show this; measuring will.'
+    },
+    {
+        setup: 'Agents keep submitting pull requests that claim performance wins.',
+        question: 'What should your policy require before merge?',
+        a: 'A long description',
+        b: 'A senior approval',
+        c: 'A measured benchmark',
+        e: 'A second agent',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Speed-Up Claims'],
+        explanation: 'Merged agent performance fixes in 2026 often did not deliver when re-executed, and LLM optimizations on 65 real Java tasks in 2025 were volatile and lagged humans. Require the measurement, not the claim.'
+    },
+    {
+        setup: 'An audit finds generated handlers crashing on empty or malformed input.',
+        question: 'Where do such robustness gaps mostly come from?',
+        a: 'Slow I/O',
+        b: 'Bad logs',
+        c: 'Absent checks',
+        e: 'Old libraries',
+        mmr: 400,
+        tags: ['Generated Code Defects', 'Guard Clauses'],
+        explanation: 'Over 90 percent of robustness gaps in 2025 generated code came from missing conditional checks, and generated code often omitted validation in a 2026 study of 86,726 failing samples. Make guard clauses a review item.'
+    },
+    {
+        setup: 'Your agent writes code and tests together. You can add one independent check.',
+        question: 'What must that check be independent of?',
+        a: 'The CI tool',
+        b: 'The language',
+        c: 'The generated code',
+        e: 'The repository',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Independent Tests'],
+        explanation: 'Tests generated after faulty code inherit the fault: detection fell from 25 to 14 percent in 2026, and bug detection fell 47 percent across 11 models. Tests must come from the requirement, not from the code.'
+    },
+    {
+        setup: 'A dashboard reports AI-test coverage as the quality signal for each service.',
+        question: 'What should it report beside coverage?',
+        a: 'Line counts',
+        b: 'Test runtime',
+        c: 'Mutation score',
+        e: 'Commit counts',
+        mmr: 400,
+        tags: ['Verification & Tests', 'Quality Dashboards'],
+        explanation: 'LLM-generated suites in 2024-26 reached about 80 percent coverage with about 35 percent mutation scores, and one at 100 percent coverage killed 4 percent of mutants. Report detection beside execution.'
+    },
+    {
+        setup: 'Your policy assumes every AI suggestion is read before acceptance.',
+        question: 'What does eye-tracking evidence say about that assumption?',
+        a: 'Fully confirmed',
+        b: 'Partly true',
+        c: 'Often false',
+        e: 'Never tested',
+        mmr: 400,
+        tags: ['Human Review', 'Eyes on Code'],
+        explanation: 'Copilot users gave model code less visual attention than human code in 2022, and about half of inline suggestions were never looked at in 2025. Policies that assume reading need a check that reading happened.'
+    },
+    {
+        setup: 'You must choose between labelling AI revisions and adding complexity-based review routing.',
+        question: 'Which factor showed no effect on wrong acceptances?',
+        a: 'Code complexity',
+        b: 'Both of them',
+        c: 'AI labels',
+        e: 'Neither one',
+        mmr: 400,
+        tags: ['Human Review', 'Labels Versus Process'],
+        explanation: 'In a 2026 experiment with 385 participants, the provenance label had no supported effect on acceptance, while higher complexity raised acceptance of wrong revisions. Route scrutiny by complexity.'
+    },
+    {
+        setup: 'Your graduate hires will review AI-generated code from their first week.',
+        question: 'What does the evidence say they will struggle with?',
+        a: 'Nothing much',
+        b: 'Only syntax',
+        c: 'Judging correctness',
+        e: 'Only tooling',
+        mmr: 400,
+        tags: ['Human Review', 'Reviewer Training'],
+        explanation: 'CS1 students understood generated implementations on 32.5 percent of tasks in 2025, and 120 beginners in 2024 struggled to judge generated code. Train comprehension before granting approval rights.'
+    },
+    {
+        setup: 'Your assistant explains every suggestion, and reviewers report high confidence.',
+        question: 'What did poor explanations do to accuracy?',
+        a: 'Raised it',
+        b: 'Held it',
+        c: 'Lowered it',
+        e: 'Fixed it',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Confidence Effects'],
+        explanation: 'In a 2026 study, low-quality explanations lowered judgment accuracy while raising confidence, and explanations gave no overall benefit. Confidence after an explanation is not evidence of accuracy.'
+    },
+    {
+        setup: 'Your annual survey measures trust in AI tools by suggestion acceptance.',
+        question: 'What did a critical review warn about that?',
+        a: 'Too costly',
+        b: 'Too slow',
+        c: 'Wrong construct',
+        e: 'Too strict',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Trust Measures'],
+        explanation: 'A 2025 critical review warned against equating trust with acceptance of generated content, Copilot data in 2023 showed optimizing acceptance lowered quality, and ChatGPT code integration tracked fit rather than correctness.'
+    },
+    {
+        setup: 'You fund one feature to cut overreliance in your review tool.',
+        question: 'Which feature does the evidence favor?',
+        a: 'Longer rationales',
+        b: 'Confidence meters',
+        c: 'Cheaper verification',
+        e: 'Brand labels',
+        mmr: 400,
+        tags: ['Trust & Acceptance', 'Tool Budget'],
+        explanation: 'Five 2022 studies with 731 participants found overreliance fell only when verification became cheaper, and code studies found live values and intent tests reducing misplaced reliance. Fund the cheap check.'
+    },
+    {
+        setup: 'Your AI reviewer will report defects across a large codebase.',
+        question: 'How should you plan to handle its reports?',
+        a: 'Auto-fix all',
+        b: 'Trust all',
+        c: 'Verify each',
+        e: 'Ignore all',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Triage Load'],
+        explanation: 'About half of Copilot review bugs were confirmed in 2026, an adversarial pipeline discarded about 80 percent of model-proposed defects, and ten model reviewers once endorsed a nonexistent bug. Budget verification time.'
+    },
+    {
+        setup: 'Your AI reviewer posts both refactoring and functional comments.',
+        question: 'Which kind did reviewers accept less often in a study?',
+        a: 'Refactor ones',
+        b: 'Name ones',
+        c: 'Functional ones',
+        e: 'Format ones',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Comment Mix'],
+        explanation: 'At Mozilla and Ubisoft in 2024, functional comments were accepted about 5 percent of the time against about 18 percent for refactoring ones. The AI reviewer is least trusted where bugs live.'
+    },
+    {
+        setup: 'Teams that built in-house AI reviewers filter every comment for precision before posting.',
+        question: 'What did that filtering make possible?',
+        a: 'Zero reviewers',
+        b: 'Perfect recall',
+        c: 'Usable precision',
+        e: 'No human comments',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Precision Gates'],
+        explanation: 'BitsAI-CR at ByteDance reported about 75 percent precision in 2025 and RovoDev at Atlassian about a third fewer human comments in 2026, both by filtering heavily. Self-reported numbers, but the design lesson holds.'
+    },
+    {
+        setup: 'Leadership proposes letting an AI reviewer approve pull requests alone.',
+        question: 'What share of human-flagged issues did top models find?',
+        a: 'Almost all',
+        b: 'About two thirds',
+        c: 'Under a third',
+        e: 'About half',
+        mmr: 400,
+        tags: ['AI Reviewers', 'Coverage Gap'],
+        explanation: 'Eight frontier models found 15 to 31 percent of human-flagged issues on 350 pull requests in 2026, and more context made them worse. A 2025 benchmark of 1,000 pull requests agreed. AI-only approval leaves most issues unseen.'
+    },
+    {
+        setup: 'You write a checklist agents must pass before opening a pull request.',
+        question: 'Which item addresses a top rejection cause?',
+        a: 'Emoji in title',
+        b: 'Branch naming',
+        c: 'Spec coverage',
+        e: 'Commit time',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Checklist Design'],
+        explanation: 'Rejected agent pull requests from 2025 agents failed mostly through incomplete implementation, specification mismatch and inadequate tests, in predictable ways. A spec-coverage check targets the leading causes.'
+    },
+    {
+        setup: 'Two agents differ in revert rate by a factor of ten in one study.',
+        question: 'What should you conclude for your own repositories?',
+        a: 'Rates transfer',
+        b: 'Rates irrelevant',
+        c: 'Measure locally',
+        e: 'Pick cheapest',
+        mmr: 400,
+        tags: ['Pull Request Outcomes', 'Vendor Comparison'],
+        explanation: 'Revert rates ranged from 0.7 to 7.6 percent across five 2025 agents in one study, and another compared agents with humans using a different count. Rates depend on the agent and the measure, so measure in your own setting.'
+    },
 ];
 exports.default = aiCodeReviewStaffQuestions;

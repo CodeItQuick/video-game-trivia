@@ -931,6 +931,204 @@ const aiCodeReviewJuniorQuestions = [
         tags: ['Pull Request Outcomes', 'Incomplete Work'],
         explanation: 'Rejected agent pull requests from 2025 agents failed mostly through incomplete implementation, specification mismatch and inadequate tests, in predictable patterns. Check that the whole request is done before opening one.'
     },
+    {
+        setup: 'Your generated script runs without a single error and prints a result.',
+        question: 'What does the clean run tell you about correctness?',
+        a: 'Fully proven',
+        b: 'Mostly proven',
+        c: 'Very little',
+        e: 'Everything needed',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Clean Runs'],
+        explanation: 'Of 4,066 ChatGPT (GPT-3.5) programs in 2023, 1,082 ran and returned the wrong output while only 177 failed to compile or crashed. Most wrong generated code runs cleanly. Check the result against what you expected.'
+    },
+    {
+        setup: 'An assistant breezes through simple utility functions. Tomorrow you will ask it for a tricky graph algorithm.',
+        question: 'What should you expect from its accuracy?',
+        a: 'About the same',
+        b: 'Even higher',
+        c: 'Noticeably lower',
+        e: 'Exactly perfect',
+        mmr: 100,
+        tags: ['Generated Code Defects', 'Harder Tasks'],
+        explanation: 'Copilot\'s suggestions were accepted on 89.3 percent of easy LeetCode problems and 43.4 percent of hard ones in 2024-25, and other tools showed the same drop from 2023 to 2026. Success on easy code does not carry over.'
+    },
+    {
+        setup: 'You change a function on purpose, then ask an LLM for tests of the new version.',
+        question: 'What should you check in those tests?',
+        a: 'Their speed',
+        b: 'Their names',
+        c: 'Their expectations',
+        e: 'Their length',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Changed Behavior'],
+        explanation: 'In 2026, over 99 percent of failing tests that eight models generated for semantically changed code passed on the original program. Generated tests often expect the old behavior. Check what each test expects.'
+    },
+    {
+        setup: 'A tool shows which planted bugs your generated tests failed to catch.',
+        question: 'What should you do with that list?',
+        a: 'Ignore it',
+        b: 'Delete it',
+        c: 'Feed it',
+        e: 'Archive it',
+        mmr: 100,
+        tags: ['Verification & Tests', 'Missed Bugs'],
+        explanation: 'Feeding surviving mutants back to the model caught up to 28 percent more faulty snippets in 2023, beat vanilla prompting in 2025, and produced tests Meta engineers accepted 73 percent of the time. The list of misses is the best prompt.'
+    },
+    {
+        setup: 'Most pull requests on your team now come from an agent.',
+        question: 'What kind of review talk tends to shrink?',
+        a: 'Analytic talk',
+        b: 'Bot comments',
+        c: 'Social feedback',
+        e: 'Diff size',
+        mmr: 100,
+        tags: ['Human Review', 'Mentoring Loss'],
+        explanation: 'Reviews of 2025 agent pull requests in 40,214 pull requests were more analytic and less social, with proportionally more bot comments, while human pull requests drew more elaborative feedback. The teaching side of review shrinks.'
+    },
+    {
+        setup: 'A wrong AI revision sits in a complex function you barely understand.',
+        question: 'How does the complexity affect your chance of accepting it?',
+        a: 'Lowers it',
+        b: 'No effect',
+        c: 'Raises it',
+        e: 'Removes it',
+        mmr: 100,
+        tags: ['Human Review', 'Hard Code'],
+        explanation: 'Higher code complexity significantly increased acceptance of incorrect revisions in a 2026 experiment with 385 participants. When code is hard to check, ready-made suggestions get waved through more often.'
+    },
+    {
+        setup: 'A tool predicts whether you will accept a completion before generating it.',
+        question: 'What does it mostly use to predict?',
+        a: 'Code quality',
+        b: 'Test results',
+        c: 'Your behavior',
+        e: 'Bug counts',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Accept Prediction'],
+        explanation: 'Filters using only editor telemetry, such as typing and navigation, predicted acceptance well in 2025-26 and nearly doubled acceptance from 18.4 to 34.2 percent. Acceptance reflects the developer\'s state as much as the code.'
+    },
+    {
+        setup: 'Two AI solutions are identical, but one has helpful comments on every line.',
+        question: 'Which one will programmers adopt more of?',
+        a: 'The bare one',
+        b: 'Neither one',
+        c: 'The commented one',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Commented Code'],
+        explanation: 'In 2025, AI-written comments significantly raised how much of the generated code 173 programmers adopted, regardless of expertise. Comments make code look trustworthy. Read the code, not the narration.'
+    },
+    {
+        setup: 'You are unsure whether an AI-generated function is right. You can read it again or run it.',
+        question: 'Which choice best calibrates your trust?',
+        a: 'Reread it',
+        b: 'Ask again',
+        c: 'Run it',
+        e: 'Rename it',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Running Code'],
+        explanation: 'Making AI code cheaper to validate by running it, with live values or intent-clarifying tests, reduced over- and under-reliance and improved correct evaluation in 2023-24 studies. Execution is the cheapest honest check.'
+    },
+    {
+        setup: 'A study measured age, background and AI attitude in people checking AI errors.',
+        question: 'Which factor best predicted catching errors?',
+        a: 'Age',
+        b: 'Gender',
+        c: 'Skepticism',
+        e: 'Education',
+        mmr: 100,
+        tags: ['Trust & Acceptance', 'Attitude Effects'],
+        explanation: 'In a 2025 study of 2,784 participants on an annotation task, attitude toward AI was the strongest predictor of performance, above demographics: skeptics detected errors more reliably. The task was not code.'
+    },
+    {
+        setup: 'Developers resolved about three in four comments from a new AI reviewer.',
+        question: 'Did pull requests close faster on average?',
+        a: 'Much faster',
+        b: 'Slightly faster',
+        c: 'Actually slower',
+        e: 'Same speed',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Resolved Comments'],
+        explanation: 'In a 2024 industrial deployment, 73.8 percent of LLM review comments were resolved, yet average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes. Faulty and irrelevant comments add work.'
+    },
+    {
+        setup: 'Some agent pull requests got reviews only from AI review agents.',
+        question: 'How did their merge rate compare with human-reviewed ones?',
+        a: 'Higher',
+        b: 'Equal',
+        c: 'Lower',
+        e: 'Perfect',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Review Agents Alone'],
+        explanation: 'Agent-only reviewed pull requests merged at 45.2 percent against 68.37 percent for human-only review on 2025 AIDev data, and were abandoned more often. Most review agents had low signal ratios.'
+    },
+    {
+        setup: 'An LLM says your generated function is correct.',
+        question: 'How much should that verdict count?',
+        a: 'Fully trusted',
+        b: 'Mostly trusted',
+        c: 'Hint only',
+        e: 'Final answer',
+        mmr: 100,
+        tags: ['AI Reviewers', 'LLM Verdicts'],
+        explanation: 'GPT-4o and Gemini 2.0 Flash judged correctness right 68.5 and 63.9 percent of the time on 492 generated code blocks in 2025, worse without the problem description. A verdict that is wrong one time in three is a hint.'
+    },
+    {
+        setup: 'A teammate prefers LLM review comments to comments from colleagues.',
+        question: 'What do engineers report LLM comments cost less of?',
+        a: 'Reading time',
+        b: 'Mental effort',
+        c: 'Emotional effort',
+        e: 'Detail level',
+        mmr: 100,
+        tags: ['AI Reviewers', 'Less Stress'],
+        explanation: 'Interviews with 20 engineers in 2025 found LLM feedback lower in emotional cost than peer feedback, but its excess detail raised cognitive load, and adoption hinged on trust and context. Easier to hear, harder to process.'
+    },
+    {
+        setup: 'You want to know at creation whether an agent pull request will need heavy review.',
+        question: 'Which signal helps predict that?',
+        a: 'Agent brand',
+        b: 'Weekday',
+        c: 'Patch size',
+        e: 'Author age',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Early Signals'],
+        explanation: 'In 33,707 AIDev pull requests, patch size and file types predicted the expensive review tail at AUC 0.96, and acceptance was predictable from description and metadata. Agent identity added little in another study.'
+    },
+    {
+        setup: 'Less experienced developers open pull requests with agents. Experienced ones do too.',
+        question: 'Whose pull requests are larger?',
+        a: 'Experienced developers',
+        b: 'Neither group',
+        c: 'Newer developers',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Bigger Requests'],
+        explanation: 'In 22,953 pull requests from 2025, those from less experienced developers had 2.15 times more commits and 1.47 times more files changed, drew 4.52 times more review comments and were accepted 31 percent less often.'
+    },
+    {
+        setup: 'An agent opened its pull request from yesterday\'s main branch. Today main has moved.',
+        question: 'What problem is common for such pull requests?',
+        a: 'License errors',
+        b: 'Lost commits',
+        c: 'Merge conflicts',
+        e: 'Wrong author',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Branch Drift'],
+        explanation: 'Merge simulation of over 107,000 agent pull requests from 2025-26 found 27.67 percent conflicting with their target branch. Agents work from a snapshot. Rebase before review.'
+    },
+    {
+        setup: 'You look at reviews on AI-generated pull requests in a large GitHub dataset.',
+        question: 'Who left most of those reviews?',
+        a: 'Human maintainers',
+        b: 'First-time contributors',
+        c: 'AI agents',
+        e: 'Project founders',
+        mmr: 100,
+        tags: ['Pull Request Outcomes', 'Who Reviews'],
+        explanation: 'Reviews of AI-generated pull requests in the 2024-25 AIDev dataset were dominated by AI agents, most pull requests had no review at all, and 75.8 percent lacked a recorded human review. Count humans, not reviews.'
+    },
 ];
 
 export default aiCodeReviewJuniorQuestions;

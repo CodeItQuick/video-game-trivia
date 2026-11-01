@@ -18025,6 +18025,20 @@ Measured on 2026-11-01, before any change:
 | Claims | **47**: 5 `strong`, 31 `moderate`, 9 `folklore` |
 | Keyable claims | **36** |
 
+**E31 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 118 rows at L4 with
+98 keyable, 13 folklore and 7 contested, from 36 keyable and 9 folklore at the
+start, after six research passes and 20 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **4.08 questions a
+claim**, and 103 of the 360 new questions record a folklore or contested
+distractor. All three sharpening gates read 0 on all 400 questions, including
+the original forty, and every key was hand-read against its claim. Twenty-two
+claims sit at the ceiling of five. **Human Review and Trust & Acceptance are
+nearest their ceiling**, with nine free slots each once the three rows that
+duplicate `ai_workflow` are set aside, so they are where the next pass on
+this bank starts, and it needs research first. Four duplicate pairs with
+`ai_workflow` and `llm_fundamentals` are left to the coordinator.
+
 The tier order is junior, mid, senior, staff, which is the order
 `AICodeReviewQuestioner` passes to `TieredQuestioner` as easy, medium, hard
 and extreme. The ledger sits at L2, so the order is E23's: **retag first, then
@@ -18482,8 +18496,12 @@ caught 12 drafts, all length or opening flags and one stem over ten words, fixed
 in the round file. The append refused nothing. Every key was hand-read against
 its stem and its claim, and all were right. Length, friction and parallelism 0
 on all 328 questions. Entry diff **72 added, 0 changed, 0 removed**. None at the
-ceiling. 24 questions record a folklore or contested distractor. Domain 459 and
-server 319 passing.
+ceiling. 24 questions record a folklore or contested distractor. Server 319
+passing. The domain run failed one test, `game.test.ts` "carries citations
+for a researched bank", and it passed on four reruns: four `senior_tester`
+stems are shared with other banks and resolve to another area's claims, so
+the test fails when its random draw lands on one. It is not this bank's
+defect and is not touched here.
 **Discovered by:** planning E31 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-404 apply, less the
@@ -18492,8 +18510,34 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-409 · Grow the Reviewing AI-Generated Code bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-408
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The cell counts varied from one to five this round so that each
+line landed on its target. The scratch builder caught 16 drafts, all fixed in
+the round file, and the append refused nothing.
+
+**The hand read covered all 400 questions**, each stem, the four options and
+the explanation against the keyed claim. It found no key in the wrong slot.
+It fixed five questions in place, with no index moved: senior `#20`, whose
+key "Verdict first" could be read as the AI's verdict first, now "Own verdict
+first"; senior `#41` and `#42`, which repeated the stems of senior `#7`
+and `#9` in other words, now ask why unadopted AI suggestions were dropped
+and what happened more often to agent-only reviewed pull requests; senior
+`#99`, whose distractor "A bot" could also describe the agent; and staff
+`#90`, whose key relied on a claim it did not key and now asks which factor
+had no effect. Two near-repeats across tiers stay, because a player sees one
+tier at a time: mid `#3` and senior `#97` on `-13`.
+
+Length, friction and parallelism read 0 on all 400 questions, and no file holds
+an em or en dash. Entry diff against round 4 reads **74 added, 0 changed,
+2 removed**, and the two removals are the reworded senior stems. 22 claims sit
+at the ceiling of five, none past it. 17 new questions record a folklore or
+contested distractor. Domain 459, server 319 and frontend 697 passing, and the
+domain linter reports 0 errors. `NOW.md` and the E31 rows in the epics and
+summary tables are left to the coordinator.
 **Discovered by:** planning E31 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E31 row
