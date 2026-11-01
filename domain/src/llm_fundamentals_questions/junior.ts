@@ -921,6 +921,204 @@ const llmFundamentalsJuniorQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'In 2025, Claude reasoning models grew more distracted by irrelevant information as reasoning lengthened, and OpenAI o-series models overfit to the problem framing. Longer thinking can amplify distraction.'
     },
+    {
+        setup: 'A class project labels tweets with a hosted model at temperature 0 and plans to share the labels as fixed data.',
+        question: 'What should the project report with the labels?',
+        a: 'Nothing, since temperature 0 fixes the labels',
+        b: 'Only the model name, since that pins the output',
+        c: 'That reruns can differ, since APIs change silently',
+        e: 'Only the date, since outputs never vary in a day',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'Exact reproduction through a proprietary API is generally not possible, because of silent updates, rounding and routing. A 2026 analysis advised treating outputs as draws from a distribution and reporting how they were produced.'
+    },
+    {
+        setup: 'You ask ChatGPT to solve the same coding problem in two separate chats.',
+        question: 'What is the most realistic expectation?',
+        a: 'The two programs will be identical',
+        b: 'The two programs will differ only in comments',
+        c: 'The two programs may behave differently',
+        e: 'The second program will fix the first one\'s bugs',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2023, at default settings, ChatGPT gave no two runs with equal test output on about half to three quarters of tasks across three benchmarks. One chat is one sample.'
+    },
+    {
+        setup: 'A teacher grades essays with a model at a high temperature, and the average grade looks fine.',
+        question: 'What problem can the average hide?',
+        a: 'A bias toward longer essays only',
+        b: 'A slower grading speed at high temperature',
+        c: 'The same essay getting different grades',
+        e: 'A higher cost per essay at high temperature',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Consistency'],
+        explanation: 'In 2026, GPT-4.1-mini\'s accuracy stayed flat as temperature rose, while agreement between repeated runs fell sharply. An average can look fine while individual items flip between runs.'
+    },
+    {
+        setup: 'A model must reverse the letters of a long word. You can give the word normally or as spaced letters.',
+        question: 'Which input tends to work better?',
+        a: 'The normal word, since it is one token',
+        b: 'Either, since the model sees letters anyway',
+        c: 'The spaced letters, one per token',
+        e: 'The word in capital letters',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Character Tasks'],
+        explanation: 'Splitting input into single characters improved string manipulation by up to 14 percent on 2025 instruction-tuned models, because a normal token hides the order of its letters.'
+    },
+    {
+        setup: 'A friend says a bigger model will answer "B is A" once it learned "A is B".',
+        question: 'What does the reversal research say about size?',
+        a: 'Bigger models fix it, so the friend is right',
+        b: 'Only very small models have this problem',
+        c: 'Size alone does not fix the reversal failure',
+        e: 'Only models trained on code have this problem',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'The reversal curse was robust across model sizes and families in 2023, and later work traced it to the next-token training objective. Scale alone did not fix it.'
+    },
+    {
+        setup: 'A model writes code for your company\'s internal library, which was never public.',
+        question: 'What should you expect in the calls it writes?',
+        a: 'Correct calls, since the model guesses well',
+        b: 'A refusal to write any code for the library',
+        c: 'Plausible calls to functions that do not exist',
+        e: 'Calls copied from your library\'s real source',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'API Hallucination'],
+        explanation: 'Models invent functions and APIs most for unfamiliar or private libraries when the project\'s code is not in view, as studies from 2024 to 2026 found. Give the model the real interfaces or check every call.'
+    },
+    {
+        setup: 'A model gives a neat reference list with DOIs for your school report.',
+        question: 'What is the safest next step?',
+        a: 'Use the list, since DOIs prove the papers exist',
+        b: 'Use the list, if the authors\' names look real',
+        c: 'Look up each reference before you use it',
+        e: 'Use only the newest references in the list',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Chat models fabricate a large share of references: 55 percent for GPT-3.5 and 18 percent for GPT-4 in 2023 literature reviews, and 69 percent in one set of medical answers. A DOI-shaped string is not proof.'
+    },
+    {
+        setup: 'Someone registers a package name that coding assistants often invent.',
+        question: 'Who ends up installing it, per a 2026 study?',
+        a: 'Nobody, since registries block such names',
+        b: 'Only automated bots and scanners',
+        c: 'Real developers, in many installs',
+        e: 'Only the researchers who registered it',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Supply Chain'],
+        explanation: 'In a 2026 study, 107 invented names registered on npm drew installs for six months, and 35.2 percent came from developers. An invented name is a real attack surface.'
+    },
+    {
+        setup: 'A help desk switches from a static FAQ page to a chatbot with the same content.',
+        question: 'How might that change how users catch mistakes?',
+        a: 'Users catch more, since they can ask follow-ups',
+        b: 'Users catch the same, since content is unchanged',
+        c: 'Users catch fewer, since chat seems more credible',
+        e: 'Users catch more, since chat feels less official',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'Two preregistered 2024 experiments found people detected inaccuracies less well when information came from a conversational agent than from static text. The format itself changed judgment.'
+    },
+    {
+        setup: 'A chat model often sounds very sure, even on weak answers.',
+        question: 'What part of its training can push it that way?',
+        a: 'A reward model that favors hedged answers',
+        b: 'A filter that removes uncertain training data',
+        c: 'A reward model that favors confident-sounding text',
+        e: 'A rule that bans the word "maybe"',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'In 2024, reward models used in preference tuning scored confident answers higher regardless of their quality, which taught Llama3-8B and Mistral-7B to state overconfidence.'
+    },
+    {
+        setup: 'You can ask a model the same question once or five times.',
+        question: 'Which tells you more about trusting the answer?',
+        a: 'Once, since the first answer is the most careful',
+        b: 'Once, at temperature 0, for the cleanest answer',
+        c: 'Five times, checking whether the answers agree',
+        e: 'Five times, keeping the longest answer',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Uncertainty'],
+        explanation: 'Across eleven open and closed models in 2024, agreement among several sampled answers was a better-calibrated confidence signal than post-hoc calibration methods. Disagreement is a warning.'
+    },
+    {
+        setup: 'You disagree with a model about a fact that is easy to look up, such as a country\'s capital.',
+        question: 'How likely is the model to give way?',
+        a: 'Very likely, since models always agree with users',
+        b: 'Likely, if you sound confident enough',
+        c: 'Unlikely, since models hold such facts',
+        e: 'Likely, if you add an emotional appeal',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026 tests on eight models, anchored facts were conceded only 1.3 percent of the time. Yielding rose with how costly the user\'s claim was to verify, and emotional framing added nothing.'
+    },
+    {
+        setup: 'Three copies of one model debate a trick question that all three get wrong at first.',
+        question: 'What is the debate likely to produce?',
+        a: 'The right answer, after a few rounds',
+        b: 'A refusal to answer the question',
+        c: 'The same wrong answer, now agreed',
+        e: 'Three different answers with no agreement',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'Debate among similar models converges on the majority view, including a shared misconception, as a 2024 analysis and a 2025 controlled study found. Copies of one model share blind spots.'
+    },
+    {
+        setup: 'A small instruction-tuned model and a large one face the same false claim from a user.',
+        question: 'Which one tends to keep the correct answer?',
+        a: 'The small one, since it follows instructions less',
+        b: 'Both equally, since tuning sets the behavior',
+        c: 'The large one, since size helped most',
+        e: 'Neither, since all models give way to users',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Across 56 open models in 2026, larger instruction-tuned models resisted factual sycophancy better, and small instruction-tuned models could be less robust than their base models.'
+    },
+    {
+        setup: 'A reasoning model handles easy puzzles well. You give it a far harder puzzle of the same kind.',
+        question: 'What did a 2025 study find beyond a complexity threshold?',
+        a: 'Accuracy fell gradually, a little at a time',
+        b: 'Accuracy stayed high with more thinking',
+        c: 'Accuracy collapsed to near zero',
+        e: 'The model always refused to try',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'In 2025 controlled puzzles, frontier reasoning models collapsed to near-zero accuracy beyond a complexity threshold, and their reasoning effort fell near the collapse despite budget to spare.'
+    },
+    {
+        setup: 'A newer reasoning model writes chains of thought about as long as the old one, yet scores higher.',
+        question: 'What does this suggest?',
+        a: 'Its benchmark must be easier than before',
+        b: 'Length is the only thing that matters',
+        c: 'It reasons more effectively, not longer',
+        e: 'It copies answers from its training data',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Models'],
+        explanation: 'In 2025, o3-mini beat o1-mini on Omni-MATH without longer reasoning chains. Newer reasoning models used test-time compute more effectively.'
+    },
+    {
+        setup: 'A team wants to guess how a bigger model will score before it is built.',
+        question: 'What did a 2024 study of public models suggest?',
+        a: 'Guessing is impossible, since skills appear by surprise',
+        b: 'Only the model\'s size predicts its score',
+        c: 'Smaller models\' scores can predict it fairly well',
+        e: 'Only training it can tell you anything',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scaling Laws'],
+        explanation: 'In 2024, observational scaling across about 100 public models found several emergent-looking phenomena followed smooth curves predictable from small models.'
+    },
+    {
+        setup: 'A prompt includes a false statement and some random repeated words. You compare a small and a large model.',
+        question: 'How did the larger models differ in a 2026 study?',
+        a: 'They believed the false statement more often',
+        b: 'They ignored both the statement and the words',
+        c: 'They resisted the false statement but copied words more',
+        e: 'They behaved the same as the small models',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, larger Cerebras-GPT and Pythia models were four times more resistant to counterfactual misinformation and twice as prone to copying arbitrary tokens from the context.'
+    },
 ];
 
 export default llmFundamentalsJuniorQuestions;

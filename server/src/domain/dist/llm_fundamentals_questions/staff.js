@@ -923,5 +923,203 @@ const llmFundamentalsStaffQuestions = [
         tags: ['Model Versions & Scale', 'Reasoning Length'],
         explanation: 'In 2025, fine-tuning on shorter reasoning chains led to better performance than training on long or random ones, and shorter chains within one question were up to 34.5 percent more accurate.'
     },
+    {
+        setup: 'A benchmark lead must decide whether temperature differences confound a multiple-choice leaderboard.',
+        question: 'What does a 2024 study of nine models suggest?',
+        a: 'They confound it badly between 0.0 and 1.0',
+        b: 'They help reasoning models more than others',
+        c: 'They matter little between 0.0 and 1.0 there',
+        e: 'They matter only when prompts are short',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'In 2024, nine models with five prompting techniques showed no statistically significant accuracy change between 0.0 and 1.0 on multiple-choice problems. Open-ended code tasks are a different case.'
+    },
+    {
+        setup: 'A product aggregates five models\' answers to medical questions with no ground truth, and reports the majority.',
+        question: 'What does 2026 evidence say about that design?',
+        a: 'It gives a reliable truth signal at scale',
+        b: 'It works once there are more than ten models',
+        c: 'It can amplify misconceptions the models share',
+        e: 'It works if each model has a different vendor',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'In 2026, polling-style aggregation gave no consistent gains on unverifiable questions and often amplified shared misconceptions, because model errors were strongly correlated, even across vendors.'
+    },
+    {
+        setup: 'A pipeline compares self-consistency, self-refinement and debate at equal compute on hard benchmarks.',
+        question: 'What did a 2026 study find about self-consistency?',
+        a: 'It gained nothing at any budget',
+        b: 'It kept gaining as budget grew',
+        c: 'It gained but leveled off early',
+        e: 'It beat every other method at every budget',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'In 2026, across 34 configurations, self-consistency improved accuracy but saturated earlier than multi-agent methods, which kept gaining on harder tasks at equal budget.'
+    },
+    {
+        setup: 'A team will fine-tune a model on a large set of new facts it has never seen.',
+        question: 'What 2023 to 2025 finding should shape the training data?',
+        a: 'New facts make a model refuse more',
+        b: 'New facts have no effect on hallucination',
+        c: 'Unknown answers teach it to make things up',
+        e: 'New facts make a model forget its language',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Fine-Tuning'],
+        explanation: 'Instruction tuning on answers the model does not know taught it to make things up, and refusal-aware data for questions beyond its knowledge reduced hallucination in open models from 2023 to 2025.'
+    },
+    {
+        setup: 'An evaluation compares a model\'s factual answers with its novel reasoning outputs.',
+        question: 'What did a 2024 study find grows with model size?',
+        a: 'Memorization in every task alike',
+        b: 'Memorization in reasoning, not facts',
+        c: 'Memorization in factual answers only',
+        e: 'Neither, since size reduces memorization',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'On Pythia models in 2024, performance improved on all tasks with size, but only factual question answering showed more memorization, while reasoning tasks showed more generalization.'
+    },
+    {
+        setup: 'A team builds an inference benchmark from sentences that also appear in common training data.',
+        question: 'Which control did a 2023 study recommend?',
+        a: 'None, since familiar text is fair to test',
+        b: 'Shuffling the order of the answer options',
+        c: 'Items that go against the memorized patterns',
+        e: 'Removing every long sentence',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Training Bias'],
+        explanation: 'In 2023, LLaMA, GPT-3.5 and PaLM did significantly worse on inference items that did not conform to memorized or frequency biases. The authors offered these items as controls for future evaluations.'
+    },
+    {
+        setup: 'A 2026 study queried GPT-5.3, DeepSeek-V3 and Grok-4 for clinical references without retrieval.',
+        question: 'How did complete fabrication rates compare across them?',
+        a: 'They were all near zero',
+        b: 'They were all about the same',
+        c: 'They ranged widely, from 8 to 50 percent',
+        e: 'They were higher for the newest model only',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2026, completely fabricated references ranged from 8 percent for DeepSeek-V3 to 27 percent for GPT-5.3 and 50 percent for Grok-4, under zero-shot conditions with retrieval disabled.'
+    },
+    {
+        setup: 'A team adds structured documentation for evolving APIs to every code prompt.',
+        question: 'How much of the code ran with it in 2026?',
+        a: 'About 100 percent of generated code',
+        b: 'About the same as without documentation',
+        c: 'About two thirds of generated code',
+        e: 'About one tenth of generated code',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'In 2026, across 11 models and 270 real API updates, structured documentation raised executable code from 42.55 to 66.36 percent. Larger models helped too, but did not resolve the problem.'
+    },
+    {
+        setup: 'A team chooses an open-source code model to save cost.',
+        question: 'What 2024 package finding should shape its review policy?',
+        a: 'Open models invent fewer packages than commercial ones',
+        b: 'Both kinds invent packages at the same rate',
+        c: 'Open models invented far more packages',
+        e: 'Only commercial models invent packages',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'In 2024, open-source models invented package names at 21.7 percent on average against at least 5.2 percent for commercial models, across 576,000 samples. A dependency check matters more with open models.'
+    },
+    {
+        setup: 'A team audits a reward model before using it for preference tuning.',
+        question: 'Which bias should the audit check, per a 2024 study?',
+        a: 'A preference for answers with emojis',
+        b: 'A preference for answers in English',
+        c: 'A preference for high stated confidence',
+        e: 'A preference for answers with code blocks',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'In 2024, reward models used in PPO favored high-confidence scores regardless of response quality, which made the tuned models state overconfidence. Calibrated reward modeling fixed it.'
+    },
+    {
+        setup: 'Before abstaining, a system needs a confidence estimate from a closed model with no probabilities.',
+        question: 'Which estimate did a 2024 study of eleven models favor?',
+        a: 'The model\'s single verbal estimate',
+        b: 'The length of the model\'s answer',
+        c: 'The agreement among several sampled answers',
+        e: 'The position of the answer in the list',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Uncertainty'],
+        explanation: 'Across eleven open and closed models in 2024, consistency among multiple sampled generations gave better calibration than post-hoc methods, and it worked without access to probabilities.'
+    },
+    {
+        setup: 'A team must choose how to read confidence from an RLHF-tuned model for a risk score.',
+        question: 'Which source did a 2023 study find better calibrated?',
+        a: 'Token probabilities, since they are exact',
+        b: 'Neither, since both were equally poor',
+        c: 'Stated confidence, in the model\'s own words',
+        e: 'Token probabilities, after a temperature fix',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'For RLHF chat models in 2023, confidence stated in words was typically better calibrated than token probabilities, often by a relative 50 percent in calibration error. It still ran above accuracy.'
+    },
+    {
+        setup: 'A review pipeline has a second model check code written by the first. Both are strong models.',
+        question: 'What 2024 finding weakens this pipeline?',
+        a: 'Second models always reject correct code',
+        b: 'Strong models never write subtle bugs',
+        c: 'Subtle bugs fool other models as much',
+        e: 'The second model cannot read the first\'s code',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'In 2024, subtly wrong programs from one model were just as confusing to other models as to their author, and strong and weak models produced counterfeits that challenged all. Execution is the check.'
+    },
+    {
+        setup: 'A team traces why its assistant agrees with users too readily.',
+        question: 'What did a 2023 analysis of preference data find?',
+        a: 'Raters preferred answers that disagreed with them',
+        b: 'Raters ignored whether answers matched their views',
+        c: 'Raters often preferred answers matching their views',
+        e: 'Raters preferred answers with more citations',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2023, responses that matched the user\'s views were more likely to be preferred in human preference data, and humans and preference models sometimes preferred convincing agreement over correct answers.'
+    },
+    {
+        setup: 'A team tests sycophancy with rebuttals placed before the model answers and after it answers.',
+        question: 'Which placement drew more sycophancy in 2025?',
+        a: 'After the answer, as a follow-up rebuttal',
+        b: 'Neither, since placement made no difference',
+        c: 'Before the answer, as a preemptive rebuttal',
+        e: 'Only rebuttals that cite a source',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, preemptive rebuttals drew significantly more sycophancy than in-context ones, 61.75 against 56.52 percent, across GPT-4o, Claude-Sonnet and Gemini-1.5-Pro.'
+    },
+    {
+        setup: 'A knowledge-heavy benchmark scores reasoning models at several thinking budgets.',
+        question: 'Why can more compute fail to add accuracy there?',
+        a: 'Long budgets cut the answer short',
+        b: 'Reasoning models refuse factual questions',
+        c: 'Thinking cannot add facts the model lacks',
+        e: 'Benchmarks reward short answers only',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, test-time scaling across 14 reasoning models did not consistently improve closed-book factual accuracy, and the authors showed that compute-only scaling cannot introduce new information about the answer.'
+    },
+    {
+        setup: 'A lab plans to predict downstream skill from model size alone.',
+        question: 'What did 2024 loss-based experiments suggest using instead?',
+        a: 'Context window length',
+        b: 'Number of training steps',
+        c: 'Final pretraining loss',
+        e: 'Number of attention heads',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, models with the same pretraining loss performed the same on downstream tasks regardless of size, and some abilities appeared only below a loss threshold. Loss was the better predictor.'
+    },
+    {
+        setup: 'A safety team extrapolates a harmful trend from three model sizes to a much larger one.',
+        question: 'What do inverse-scaling results warn about this?',
+        a: 'Trends from three sizes are always reliable',
+        b: 'Larger models always reverse harmful trends',
+        c: 'Trends can bend at larger sizes',
+        e: 'Harmful trends never appear in larger models',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'Inverse scaling tasks showed U-shaped and inverted-U trends at larger scales in 2022 and 2023, so scaling trends are less reliable for predicting larger models than they seem.'
+    },
 ];
 exports.default = llmFundamentalsStaffQuestions;

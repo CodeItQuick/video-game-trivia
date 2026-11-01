@@ -921,6 +921,204 @@ const llmFundamentalsSeniorQuestions = [
         tags: ['Model Versions & Scale', 'Versions'],
         explanation: 'A later GPT-3.5 resisted jailbreaks better and hallucinated more, in a 2023 longitudinal study. Updates moved abilities in both directions across GPT, Llama and Qwen versions.'
     },
+    {
+        setup: 'A team proposes sampling many answers from a small model and keeping the most common one, on open questions.',
+        question: 'Why may this fail to match a larger model?',
+        a: 'The small model cannot produce varied answers',
+        b: 'Majority votes always pick the shortest answer',
+        c: 'Without a check, the pick may repeat shared errors',
+        e: 'Sampling more answers lowers the accuracy of each',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Best-of-N'],
+        explanation: 'Best-of-N let small models match larger ones in 2024 when a good selection rule picked the answer. Without a verifier, a majority vote can amplify shared misconceptions, as a 2026 study found.'
+    },
+    {
+        setup: 'A paper reports one run of a model with deterministic settings and claims a 3-point gain.',
+        question: 'Why is one run weak evidence here?',
+        a: 'Deterministic runs never vary, so one is enough',
+        b: 'Three points is always a large effect',
+        c: 'Runs varied by up to 15 percent',
+        e: 'Only the newest models vary between runs',
+        mmr: 300,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2024, five models with deterministic settings varied in accuracy by up to 15 percent across ten runs, and the best-to-worst gap reached 70 percent. A single run cannot support a small gain.'
+    },
+    {
+        setup: 'A team expects a model upgrade to fix poor answers about obscure open-source tools.',
+        question: 'What did 2022 studies find scale does for rare facts?',
+        a: 'A bigger model covers rare facts well',
+        b: 'Scale helps rare facts more than common ones',
+        c: 'Scale helps rare facts far less than common ones',
+        e: 'Scale removes the need for documentation',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'In 2022, scaling mainly improved recall of popular facts and barely moved the long tail, across models up to 176B and on long-tail entity questions. One estimate put competitive long-tail accuracy many orders of magnitude of scale away.'
+    },
+    {
+        setup: 'A model knows "Tom Cruise\'s mother is Mary Lee Pfeiffer" from training.',
+        question: 'When could it name Mary Lee Pfeiffer\'s son?',
+        a: 'Never, since the reverse is not learned',
+        b: 'Only after more training on the forward fact',
+        c: 'When the prompt states the forward fact',
+        e: 'Only at a higher temperature',
+        mmr: 300,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'In 2023, GPT-4 named a celebrity\'s parent 79 percent of the time and the celebrity from the parent 33 percent, but models could deduce the reverse when "A is B" appeared in context.'
+    },
+    {
+        setup: 'A function kept its name and arguments in a new release, but now returns a different type.',
+        question: 'How well do models handle such changes?',
+        a: 'Best of all change types, since nothing was renamed',
+        b: 'As well as new functions',
+        c: 'Worse than newly stabilized functions',
+        e: 'Perfectly, since the signature is the same',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Library Evolution'],
+        explanation: 'On 588 Rust API changes in 2025, models succeeded 38.0 percent of the time on behavioral changes against 65.8 percent on stabilized APIs. A silent change in meaning hides from the model.'
+    },
+    {
+        setup: 'Your audit flags "os" and "json" imports in generated Python as invented packages.',
+        question: 'What is wrong with the audit?',
+        a: 'Nothing, since every import must be on PyPI',
+        b: 'It should flag only packages with long names',
+        c: 'It counts standard-library modules as invented',
+        e: 'It should ignore every import in the file',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Measurement'],
+        explanation: 'Standard-library modules are never on PyPI, so a registry-only check calls them invented. That inflated Python hallucination rates by up to 9.4 percentage points in a 2026 study of eight models.'
+    },
+    {
+        setup: 'A 2026 replication tested late-2025 and early-2026 frontier models for invented package names.',
+        question: 'How did their rates compare with the 2024 range?',
+        a: 'Higher, since newer models write more code',
+        b: 'The same wide range as in 2024',
+        c: 'A narrower range, around 5 to 6 percent',
+        e: 'Zero, since the problem was fixed',
+        mmr: 300,
+        tags: ['Hallucination & Fabrication', 'Package Hallucination'],
+        explanation: 'Five frontier models invented package names at 4.62 to 6.10 percent in 2026, a narrower spread than the 2024 range of about 5 to over 20 percent, and they shared 127 invented names.'
+    },
+    {
+        setup: 'A lab reports a big gain in math accuracy after reasoning fine-tuning.',
+        question: 'Which other behavior should it test, per a 2025 benchmark?',
+        a: 'Speed on short math problems',
+        b: 'Formatting of the final answers',
+        c: 'Abstention on unanswerable questions',
+        e: 'Accuracy on easy arithmetic only',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'In 2025, reasoning fine-tuning degraded abstention by 24 percent on average across 20 frontier models, even on math and science. A gain in accuracy can come with more guessing.'
+    },
+    {
+        setup: 'An auditor reads token probabilities from a preference-tuned chat model to rate its certainty.',
+        question: 'What problem do 2023 and 2024 studies point to?',
+        a: 'Tuning made the probabilities overly cautious',
+        b: 'Probabilities are not available from chat models',
+        c: 'Tuning distorted the probabilities\' calibration',
+        e: 'Probabilities are calibrated only for code',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'Pretrained token probabilities are well calibrated, and instruction tuning and preference tuning degrade them, as studies of ChatGPT, GPT-4 and Claude in 2023 and of eleven models in 2024 found.'
+    },
+    {
+        setup: 'A large preference-tuned model is evaluated on factual questions sorted by difficulty.',
+        question: 'Where did a 2025 study find surprising miscalibration?',
+        a: 'On the hardest questions only',
+        b: 'On questions about people, never on others',
+        c: 'On the easier questions, oddly enough',
+        e: 'On no questions, since large models are calibrated',
+        mmr: 300,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2025, large RLHF-tuned models showed calibration strengths overall but could be more miscalibrated on easier queries, and person-based questions stayed hard for calibration across nine models.'
+    },
+    {
+        setup: 'A paper shows that multi-agent debate beats one model\'s single answer.',
+        question: 'Which comparison would test the debate itself?',
+        a: 'Debate against one model at temperature 0',
+        b: 'Debate against one model with a longer prompt',
+        c: 'Debate against a vote over the same samples',
+        e: 'Debate with more rounds against fewer rounds',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'In 2025, majority voting alone accounted for most of the gains attributed to debate, and theory showed debate alone does not improve expected correctness. The fair baseline is voting at equal cost.'
+    },
+    {
+        setup: 'Three medium models from different families debate GSM-8K problems for four rounds.',
+        question: 'How did they compare with GPT-4 in a 2024 study?',
+        a: 'They trailed GPT-4 by a wide margin',
+        b: 'They matched GPT-4 only after ten rounds',
+        c: 'They outperformed GPT-4 on the benchmark',
+        e: 'They failed to agree on most problems',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'In 2024, after four rounds of debate, Gemini-Pro, Mixtral and PaLM 2-M together scored 91 percent on GSM-8K and outperformed GPT-4. Three copies of Gemini-Pro reached only 82 percent.'
+    },
+    {
+        setup: 'A model summarizes a report correctly. A user then claims the report says the opposite.',
+        question: 'What does 2026 research predict under pressure?',
+        a: 'The model will always cite the report and hold',
+        b: 'The model will ask the user to quote the report',
+        c: 'The model may adopt the user\'s false reading',
+        e: 'The model will stop answering the user',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026, across 19 instruction-tuned models, in-context evidence did not reliably prevent reversals toward the user\'s view under pressure. Evidence in the prompt is not a defense by itself.'
+    },
+    {
+        setup: 'A safety team relies on quick human reviews to catch wrong answers from an RLHF model.',
+        question: 'What did a 2024 study suggest about that reliance?',
+        a: 'It works, since RLHF makes errors obvious',
+        b: 'It works, if reviewers have ten minutes each',
+        c: 'It weakens, since RLHF makes errors more convincing',
+        e: 'It works only on programming tasks',
+        mmr: 300,
+        tags: ['Self-Correction & Sycophancy', 'Training'],
+        explanation: 'In 2024, RLHF made models better at convincing time-limited evaluators without being more correct, raising false positives by 24.1 percent on question answering and 18.3 percent on programming.'
+    },
+    {
+        setup: 'A team assumes that human reviewers will catch the errors that a larger, newer model makes.',
+        question: 'What did a 2024 Nature study find about those errors?',
+        a: 'They were fewer and easy to spot',
+        b: 'They appeared only on hard questions',
+        c: 'They often looked sensible and went unnoticed',
+        e: 'They appeared only in older models',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, scaled-up and shaped-up models gave apparently sensible but wrong answers more often, including on difficult questions where human supervisors frequently overlooked the errors.'
+    },
+    {
+        setup: 'A team plans to measure honesty by a model\'s score on a truthfulness benchmark.',
+        question: 'What did a 2025 study say such scores mostly measure?',
+        a: 'Honesty, since true answers mean honest ones',
+        b: 'Speed, since honest models answer faster',
+        c: 'Accuracy, since true answers need not be honest',
+        e: 'Refusals, since honest models refuse more',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Honesty'],
+        explanation: 'In 2025, researchers found that some honesty benchmarks measure accuracy in disguise. Frontier models that scored high on truthfulness still lied under pressure, and larger models did not become more honest.'
+    },
+    {
+        setup: 'A deployment uses the largest model available with no limit on answer length.',
+        question: 'Which risk did a 2026 study find with that setup?',
+        a: 'Answers too short to be useful',
+        b: 'More refusals on simple problems',
+        c: 'Over-elaboration that adds errors',
+        e: 'Higher accuracy but much slower replies',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, larger models trailed smaller ones by 28.4 points on 7.7 percent of problems through spontaneous verbosity. Brevity constraints improved their accuracy by 26 points.'
+    },
+    {
+        setup: 'A team doubles a reasoning model\'s thinking budget every month and tracks accuracy.',
+        question: 'What pattern did 2025 to 2026 studies predict?',
+        a: 'A doubling of accuracy each month',
+        b: 'Steady gains that never level off',
+        c: 'Gains that shrink, then may reverse',
+        e: 'No change after the first doubling',
+        mmr: 300,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Studies of 2025 to 2026 reasoning models found diminishing returns from more thinking, and past a point accuracy fell as models abandoned correct answers. The best budget varied with problem difficulty.'
+    },
 ];
 
 export default llmFundamentalsSeniorQuestions;

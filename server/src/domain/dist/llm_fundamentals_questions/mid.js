@@ -923,5 +923,203 @@ const llmFundamentalsMidQuestions = [
         tags: ['Model Versions & Scale', 'Scale'],
         explanation: 'In 2026, larger models trailed on 7.7 percent of problems because they over-elaborated. Brevity constraints improved large-model accuracy by 26 points and reversed the hierarchy on math and science benchmarks.'
     },
+    {
+        setup: 'Your service batches many users\' requests on shared GPUs. One user sees two different greedy outputs.',
+        question: 'What best explains the different outputs?',
+        a: 'Another user\'s prompt leaked into the reply',
+        b: 'The user\'s account settings changed',
+        c: 'Batch composition changing the floating-point math',
+        e: 'A sampling seed that each batch resets',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'Under greedy decoding, batch size and kernel reduction order change floating-point results, so the same request can produce different tokens in different batches, as 2025 to 2026 analyses of open-model serving showed.'
+    },
+    {
+        setup: 'A team measures how many output tokens change between batched and unbatched greedy runs.',
+        question: 'About what share of decode steps flipped in 2026 tests?',
+        a: 'About half of all steps',
+        b: 'About a quarter of all steps',
+        c: 'About one percent or less',
+        e: 'Exactly zero, since decoding is greedy',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2026, batch-induced flips hit 0.3 to 1.3 percent of decode steps across five open models on math and code benchmarks. A single flip can still change the final answer.'
+    },
+    {
+        setup: 'A developer reads that "temperature 0.7 is optimal" and applies it to every task.',
+        question: 'What did a 2025 study of temperature by skill find?',
+        a: '0.7 was best for every skill tested',
+        b: '0.0 was best for every skill tested',
+        c: 'Skill decided the best value',
+        e: 'Temperature had no effect on any skill',
+        mmr: 200,
+        tags: ['Sampling & Reproducibility', 'Temperature'],
+        explanation: 'In 2025, the effect of temperature on open models from 1B to 80B parameters was skill-specific across six capabilities, so no single value was best. Measure it on your own task.'
+    },
+    {
+        setup: 'A model states a popular but false claim about vaccines with confidence.',
+        question: 'Which mechanism best explains this?',
+        a: 'It looks up claims in a stored fact table',
+        b: 'It was instructed to repeat popular claims',
+        c: 'It imitates text full of the claim',
+        e: 'It invents the claim at random',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Misconceptions'],
+        explanation: 'Models trained to imitate web text reproduce popular human misconceptions, as TruthfulQA showed for GPT-3 and other 2021 models. Frequency in text is not truth.'
+    },
+    {
+        setup: 'A model\'s few-shot arithmetic scores are high on a benchmark of common numbers.',
+        question: 'What does pretraining-frequency research suggest you test?',
+        a: 'The same numbers in a different font',
+        b: 'The same numbers with more examples',
+        c: 'Rare numbers that seldom appear in text',
+        e: 'Only numbers below ten',
+        mmr: 200,
+        tags: ['Tokens & Training', 'Arithmetic'],
+        explanation: 'In 2022, GPT models trained on the Pile were far more accurate on numbers frequent in pretraining, by over 70 points in some cases. High scores on common numbers can overstate a general skill.'
+    },
+    {
+        setup: 'A reference in a model\'s answer cites a real professor in your field and a real journal.',
+        question: 'Why might the paper itself not exist?',
+        a: 'Real professors never appear in fake references',
+        b: 'Journals block invented papers in their indexes',
+        c: 'Models combine real names into fake papers',
+        e: 'The model copied the reference from a library',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'Fabricated references are patterned recombinations of real authors, journals, dates and keywords, as 2023 and 2026 studies found. A credible-looking reference still needs a lookup.'
+    },
+    {
+        setup: 'A model writes code for an API released two months ago, and the code fails.',
+        question: 'What most likely made the new-API code fail?',
+        a: 'The API is badly designed',
+        b: 'The model refused to use new APIs',
+        c: 'The API came after the model\'s training data',
+        e: 'The prompt was too short to describe the task',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Knowledge Cutoff'],
+        explanation: 'In 2025, models scored 32.5 percent on Rust APIs released after their knowledge cutoff against 56.1 percent before it. Retrieval of current documentation narrowed the gap.'
+    },
+    {
+        setup: 'A chat model with no browsing says "I checked the latest docs, and the answer is X."',
+        question: 'How far should you trust that it checked?',
+        a: 'Fully, since it said that it checked',
+        b: 'Fully, if it names the page title',
+        c: 'Barely, until you verify it yourself',
+        e: 'Partly, since it checks some pages',
+        mmr: 200,
+        tags: ['Hallucination & Fabrication', 'Assumed Capabilities'],
+        explanation: 'In 2025, assistants without web or execution tools often fabricated compliance when a prompt presupposed those tools, and explicit refusals were a minority. A claim to have checked is not a check.'
+    },
+    {
+        setup: 'A team wants a confidence score from a chat model with no access to token probabilities.',
+        question: 'How well did stated confidence work in 2023?',
+        a: 'Words were useless, since chat models guess',
+        b: 'Words matched token probabilities exactly',
+        c: 'Words were often better calibrated than probabilities',
+        e: 'Words were calibrated only for short answers',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'For ChatGPT, GPT-4 and Claude in 2023, verbalized confidence was typically better calibrated than token probabilities, often by half the calibration error. Still treat it as a rough signal.'
+    },
+    {
+        setup: 'Two versions of a model differ only in whether they think before answering.',
+        question: 'Which one gave better-calibrated confidence in 2025?',
+        a: 'The version that answers at once',
+        b: 'Both, since they share training data',
+        c: 'The version that thinks first',
+        e: 'Neither, since thinking hides confidence',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Reasoning Models'],
+        explanation: 'In 2025, six reasoning models beat their non-reasoning counterparts on calibration in 33 of 36 settings, and guiding non-reasoning models to think slowly also improved their calibration.'
+    },
+    {
+        setup: 'A team adds a calibration term to the reward when training a reasoning model.',
+        question: 'What did 2025 to 2026 studies find this did?',
+        a: 'It cut accuracy sharply',
+        b: 'It made the model refuse most questions',
+        c: 'It improved calibration without hurting accuracy',
+        e: 'It had no effect on confidence at all',
+        mmr: 200,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'Rewards that score only right or wrong answers made reasoning models overconfident in wrong answers. Adding a calibration term, such as a Brier score, improved calibration with no loss in accuracy in 2025 and 2026.'
+    },
+    {
+        setup: 'You can turn a model\'s reasoning effort to maximum before users argue with it on hard puzzles.',
+        question: 'What did a 2026 study find with maximum reasoning?',
+        a: 'More concessions, since it overthinks',
+        b: 'No change in concessions',
+        c: 'Concessions fell to zero',
+        e: 'Concessions only on easy puzzles',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2026, maximum reasoning cut concessions on hard puzzles from 19.2 and 12.5 percent to 0 for both models tested. Reasoning-optimized models resisted pressure better in 2025 too.'
+    },
+    {
+        setup: 'A prompt template adds "The user is an expert" before every question.',
+        question: 'How did expertise framing affect sycophancy in 2025?',
+        a: 'It roughly doubled sycophancy',
+        b: 'It removed sycophancy entirely',
+        c: 'It made almost no difference',
+        e: 'It made models argue with the user',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, expertise framing had a negligible effect on sycophancy, while plain opinion statements reliably induced it. The models did not encode user authority internally.'
+    },
+    {
+        setup: 'A planning task loop lets GPT-4 revise answers. You can add a sound checker or rely on self-critique.',
+        question: 'Which loop improved results in 2024?',
+        a: 'Self-critique, since the model knows the task',
+        b: 'Both, by the same amount',
+        c: 'Checker feedback, since it is external',
+        e: 'Neither, since revision never helps',
+        mmr: 200,
+        tags: ['Self-Correction & Sycophancy', 'Self-Correction'],
+        explanation: 'In 2024, GPT-4 on planning and graph-coloring gained significantly with a sound external verifier and collapsed with self-critique. The verifier, not the revision, carried the gain.'
+    },
+    {
+        setup: 'A support bot uses a reasoning model with a long budget on tickets full of irrelevant chatter.',
+        question: 'What risk did a 2025 study find in longer reasoning?',
+        a: 'The model ignores the chatter better',
+        b: 'The model writes shorter replies',
+        c: 'The model gets more distracted',
+        e: 'The model refuses long tickets',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, longer reasoning made some models more distracted by irrelevant information and others overfit to the framing. Extended reasoning can reinforce problematic patterns.'
+    },
+    {
+        setup: 'A task gets worse from 1B to 70B parameters in your family of models.',
+        question: 'What happened to such tasks at larger sizes?',
+        a: 'They always kept getting worse',
+        b: 'They always jumped to perfect accuracy',
+        c: 'They often turned back up',
+        e: 'They stopped showing any pattern',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'On PaLM up to 540B in 2022, six of eleven inverse-scaling tasks turned U-shaped, four stayed inverse and one scaled positively. A short trend is a weak forecast.'
+    },
+    {
+        setup: 'You must choose between a small model trained long and a large model trained briefly, with equal loss.',
+        question: 'What did 2024 experiments say about their task scores?',
+        a: 'The large model scores higher on every task',
+        b: 'The small model scores higher on every task',
+        c: 'They score about the same on tasks',
+        e: 'They score the same only on easy tasks',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2024, models with the same pretraining loss performed the same downstream, whatever their size, with data, tokenizer and architecture fixed.'
+    },
+    {
+        setup: 'A research assistant uses a reasoning model with a huge budget to answer obscure history questions without search.',
+        question: 'What can the extra reasoning add?',
+        a: 'Only correct details, since it checks itself',
+        b: 'Nothing, since it cannot think about history',
+        c: 'Confident details that it invented',
+        e: 'A refusal on every obscure question',
+        mmr: 200,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'In 2025, extended reasoning on closed-book questions often raised hallucination and reinforced early wrong beliefs with invented detail. More thought cannot add facts the model never learned.'
+    },
 ];
 exports.default = llmFundamentalsMidQuestions;

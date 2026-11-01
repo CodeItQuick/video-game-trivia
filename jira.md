@@ -16403,12 +16403,20 @@ Measured on 2026-11-01, before any change:
 | Claims | **41**: 8 `strong`, 24 `moderate`, 8 `folklore` |
 | Keyable claims | **32** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E27 is complete, 2026-11-01.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 131 rows at L4 with
+110 keyable and 19 folklore, from 32 keyable and 8 folklore at the start, after
+four research passes and 14 queries. Every one of the 400 questions keys a
+`strong` or `moderate` claim, at **3.64 questions a claim**, and 71 of the 360
+new questions record a folklore distractor. Thirteen tickets shipped in one
+day and no defect was filed: QUIZ-296 fired on each tier file in round 1, as
+the E26 rules predicted. Six claims sit at the ceiling of five: `-25`, `-52`
+and `-54` in Confidence & Calibration, and `-66`, `-68` and `-111` in Model
+Versions & Scale. Those two lines hold 16 claims each, the fewest, so they are
+where the next pass on this bank starts, and it needs research first. The five
+long-context questions stay provisional in Tokens & Training until the
+coordinator settles `-01` to `-05` against `context_retrieval-15`, `-18`,
+`-45` and `-50`.
 
 The tier order is junior, mid, senior, staff, which is the order
 `LLMFundamentalsQuestioner` passes to `TieredQuestioner` as easy, medium, hard
@@ -16856,8 +16864,23 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-357 · Grow the How LLMs Work bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-356
+
+**Shipped:** 2026-11-01. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, where every category holds 66 or 67. Zero empty cells, tier
+spread 1.00x. The append refused three stems already in agile, observability
+and this bank, reworded. The hand read caught one question whose key leaned on
+retrieval, which is the context_retrieval bank's subject, and rewrote it onto
+the scale claim before the apply. Twelve answers flagged for length, six stems
+over the friction budget and seventeen option-shape flags were fixed in the
+round file before the apply. Length, friction and parallelism 0 on all 360 new
+questions, no em or en dash in any file; the 12 friction and 5 parallelism
+flags left are on the original forty, which no E27 ticket rewrote. Entry diff
+**72 added, 0 changed, 0 removed**. Six claims reached the ceiling of five:
+`-25`, `-52`, `-54`, `-66`, `-68` and `-111`. Domain 445, server 319 and
+frontend 697 passing, and the domain linter reports 0 errors. `NOW.md` and the
+E27 rows in the epics and summary tables are left to the coordinator.
 **Discovered by:** planning E27 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E27 row
