@@ -16377,7 +16377,24 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-335 · Harvest the folklore the Prompting distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Six queries aimed at the disconnect, 40
+sources, **five folklore rows** (`-121` tipping, `-122` threats, `-123` that
+prompt tricks make a good prompter, `-124` that a visible reasoning trace lets
+a user spot wrong answers, `-125` that more examples are always better), each
+beside the finding that corrects it, and **32 keyable findings** banked on the
+way (`-126` to `-157`). Folklore goes from 12 to 17. **Folklore per line:**
+Chain of Thought & Faithfulness 3, Prompt Format & Wording 0, Instructions &
+Examples 2, Personas & Tone 4, Multi-Turn & Long Runs 3, Technique Choice &
+Portability 3, plus `-31` and `-76` on the provisional rows. Prompt Format &
+Wording has no folklore yet, and none was manufactured. One seam was drawn:
+`llm_fundamentals-26` grades user over-trust in explanations, so this ledger
+grades only what a reasoning trace does. Lines by hand count: Chain of Thought
+& Faithfulness 21, Prompt Format & Wording 20, Instructions & Examples 23,
+Personas & Tone 23, Multi-Turn & Long Runs 17, Technique Choice & Portability
+17. **Every line is at the gate of 16.** Measured rate: 5.3 keyable claims a
+query.
 **Discovered by:** planning E26 on 2026-11-01.
 
 13 folklore rows serve forty questions today, and 400 questions need
