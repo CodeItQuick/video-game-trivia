@@ -13,8 +13,8 @@ import { trackBranches, type Quiz } from './quiz-catalog';
 /**
  * The track, from a cold start. QUIZ-297.
  *
- * The one place that knows how the app is entered. Since QUIZ-307 `/` opens a
- * chooser once there are two tracks, so a track is entered by its link.
+ * The one place that knows how the app is entered. `/` opens only the
+ * first track, so a track is entered by its link.
  */
 export async function openTrack(page: Page, trackId = 'backend-developer') {
     await page.goto(`/?track=${trackId}`);

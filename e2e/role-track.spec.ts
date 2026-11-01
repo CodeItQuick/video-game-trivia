@@ -44,6 +44,15 @@ test('a track link opens the track directly', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 });
 
+test('the navbar switches to the other track', async ({ page }) => {
+    await page.goto('/');
+
+    await page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' }).click();
+
+    await expect(page).toHaveURL(/\?track=ai-assisted-developer$/);
+    await expect(page.getByRole('heading', { name: 'AI-Assisted Developer' })).toBeVisible();
+});
+
 test('a link naming a track that does not exist says so', async ({ page }) => {
     await page.goto('/?track=astronaut');
 

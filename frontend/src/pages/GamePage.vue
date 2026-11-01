@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import {ref, computed} from "vue";
+import {ref} from "vue";
 import Navbar from '../components/Navbar.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
@@ -11,25 +11,22 @@ import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link
 
 const props = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'choose-track' | 'not-found';
+type HomePage = 'role-track' | 'not-found';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
  * bookmarked or sent to anyone. A query param read once at boot is the smaller
  * half of the answer than a router, and it is all a share link needs.
  *
- * QUIZ-307 and QUIZ-308. With more than one track, no param opens the chooser,
- * and an id nothing recognises opens a not-found screen rather than a guess.
+ * QUIZ-308. No param opens the first track, and the navbar names every track.
+ * An id nothing recognises opens a not-found screen rather than a guess.
  */
 const trackLink = trackFromLocation(window.location.search);
 const requestedTrack: string | null =
   trackLink.kind === 'track' ? trackLink.id
-  : trackLink.kind === 'none' && LINKABLE_TRACKS.length === 1 ? DEFAULT_TRACK.id
+  : trackLink.kind === 'none' ? DEFAULT_TRACK.id
   : null;
-const homePage: HomePage =
-  requestedTrack ? 'role-track'
-  : trackLink.kind === 'unknown' ? 'not-found'
-  : 'choose-track';
+const homePage: HomePage = requestedTrack ? 'role-track' : 'not-found';
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -41,16 +38,9 @@ const finalMMR = ref(0);
 const sessionId = ref<string>('');
 const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
-// Navigation items for the navbar
-const navItems = [
-  { id: homePage, label: LINKABLE_TRACKS.find(track => track.id === requestedTrack)?.label ?? 'Tracks' },
-  // { id: 'user-profile', label: 'User Profile' },
-];
-
-// Compute the active navigation item
-const activeNavItem = computed(() => {
-  return currentPage.value;
-});
+// One navbar item per track, keyed by track id.
+const navItems = LINKABLE_TRACKS.map(track => ({ id: track.id, label: track.label }));
+const activeNavItem = requestedTrack ?? '';
 
 /** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
 const notice = ref<string | null>(null);
@@ -85,11 +75,11 @@ const onRestart = () => {
   questionerType.value = quizRegistry[0]?.id || '';
 };
 
-// Handle navbar item clicks for navigation
-const handleNavClick = (itemId: string) => {
-  if (itemId === homePage || itemId === 'user-profile') {
-    currentPage.value = itemId;
-  }
+// The open track returns to its page. Another track is a new URL, since the
+// track is read once at boot.
+const handleNavClick = (trackId: string) => {
+  if (trackId === requestedTrack) currentPage.value = 'role-track';
+  else window.location.assign(`?track=${trackId}`);
 };
 
 // Handle back button from UserProfile
@@ -160,21 +150,11 @@ const handleBackToGame = () => {
           />
         </div>
 
-        <!-- QUIZ-307. A plain link per track, so the URL carries the choice. -->
-        <section v-else-if="currentPage === 'choose-track'" id="track-chooser" class="card">
-          <h1 class="text-2xl font-semibold mb-4">Choose a track</h1>
-          <ul class="flex flex-col gap-3">
-            <li v-for="track in LINKABLE_TRACKS" :key="track.id">
-              <a :href="`?track=${track.id}`" class="text-sage underline">{{ track.label }}</a>
-            </li>
-          </ul>
-        </section>
-
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
           <p class="mb-4">This link names a track that does not exist.</p>
-          <a href="/" class="text-sage underline">See all tracks</a>
+          <a href="/" class="text-sage underline">Go to the start</a>
         </section>
 
         <!-- User Profile Section -->
