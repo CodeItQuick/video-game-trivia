@@ -1642,6 +1642,26 @@ in the same file runs against the last stub, so its result depends on order.
 
 ---
 
+### QUIZ-502 · Six server specs set process.env inside a test and clean up at its end
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `process.env` warning added to `validate-tests.mjs` on
+2026-11-01.
+
+The validator warns 22 times, all in `server/tests`: `auth.test.js` 8,
+`claim.test.js` 6, and 2 each in `answered-questions`, `player-tier`,
+`results-repository` and `session-snapshots`. `auth.test.js:205` sets
+`AUTH0_DOMAIN` and deletes it at line 215, in the same body. **The cost:** a
+failed assertion before the `delete` skips it, and every later test in the
+file inherits the value, so one failure reads as several.
+
+**Acceptance Criteria:**
+- Each file sets the value with `vi.stubEnv` and calls `vi.unstubAllEnvs()` in
+  an `afterEach`, or uses one module in `server/tests/support/`
+- `validate-tests.mjs` reports 0 `process.env` warnings in `server/tests`
+- The server suite passes
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -21599,3 +21619,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
