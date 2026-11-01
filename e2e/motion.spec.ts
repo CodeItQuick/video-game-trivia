@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { startBranch, playToGameOver, firstOption } from './support/candidate';
+import { startBranch, playToGameOver, firstOption, questionHeading } from './support/candidate';
+import { authoredRules, watchLeavingQuestion } from './support/styles';
 
 /**
  * The two pieces of motion that carry a job: a crossfade that says the question
@@ -11,21 +12,13 @@ const { branchId, quiz } = trackBranches.find(b => b.quiz.answerStyle === 'multi
 
 test('the question block crossfades on change, and the leaving one is not clickable', async ({ page }) => {
     await startBranch(page, branchId);
-    const first = await page.getByRole('heading', { level: 3 }).textContent();
+    const first = await questionHeading(page).textContent();
+    const leavingPointerEvents = await watchLeavingQuestion(page);
 
     await firstOption(page).click();
 
-    // Catch the leaving block mid-transition.
-    const leaving = await page.evaluate(() => {
-        const el = document.querySelector('.question-leave-active');
-        if (!el) return null;
-        const s = getComputedStyle(el);
-        return { pointerEvents: s.pointerEvents, duration: s.transitionDuration };
-    });
-    if (leaving) expect(leaving.pointerEvents).toBe('none');
-
-    await expect.poll(async () => page.getByRole('heading', { level: 3 }).textContent())
-        .not.toBe(first);
+    await expect.poll(leavingPointerEvents).toBe('none');
+    await expect(questionHeading(page)).not.toHaveText(first!);
 });
 
 test('the enter and leave durations stay inside the budget', async ({ page }) => {
@@ -33,15 +26,11 @@ test('the enter and leave durations stay inside the budget', async ({ page }) =>
 
     // Read the authored rules. The styles are Vue-scoped, so a synthetic
     // element carries no data-v attribute and matches nothing.
-    const rules = await page.evaluate(() =>
-        [...document.styleSheets]
-            .flatMap(sheet => { try { return [...sheet.cssRules]; } catch { return []; } })
-            .map(rule => rule.cssText)
-            .filter(text => text.includes('question-enter-active') || text.includes('question-leave-active')));
+    const opacityRule = async (selector: string) =>
+        (await authoredRules(page, selector)).find(rule => rule.includes('opacity'));
+    const enter = await opacityRule('question-enter-active');
+    const leave = await opacityRule('question-leave-active');
 
-    console.log('RULES ' + JSON.stringify(rules));
-    const enter = rules.find(r => r.includes('question-enter-active') && r.includes('opacity'))!;
-    const leave = rules.find(r => r.includes('question-leave-active') && r.includes('opacity'))!;
     // Chromium preserves the authored unit rather than normalising to seconds.
     expect(enter).toContain('160ms');
     expect(leave).toContain('80ms');
@@ -72,24 +61,18 @@ test('the results screen enters in three staged chunks', async ({ page }) => {
     await startBranch(page, branchId);
     await playToGameOver(page, quiz);
 
-    const steps = await page.evaluate(() =>
-        [...document.querySelectorAll('.enter-step')].map(el => {
-            const s = getComputedStyle(el);
-            return { name: s.animationName, duration: s.animationDuration, delay: s.animationDelay };
-        }));
-    console.log('STEPS ' + JSON.stringify(steps));
-
-    expect(steps).toHaveLength(3);
-    expect(steps.map(s => s.delay)).toEqual(['0s', '0.08s', '0.16s']);
-    steps.forEach(s => expect(s.animationName ?? s.duration).toBeTruthy());
+    const enterSteps = () => page.locator('.enter-step').evaluateAll(steps => steps.map(step => {
+        const style = getComputedStyle(step);
+        return { name: style.animationName, delay: style.animationDelay };
+    }));
+    // Vue scopes the keyframes, so the name carries a suffix. GameOver.vue.
+    const entering = expect.stringMatching(/^game-over-enter/);
+    await expect.poll(enterSteps).toEqual(['0s', '0.08s', '0.16s'].map(delay => ({ name: entering, delay })));
 
     // Opt-in, so reduced motion gets no animation rather than a delayed snap.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await startBranch(page, branchId);
     await playToGameOver(page, quiz);
-    const reduced = await page.evaluate(() =>
-        getComputedStyle(document.querySelector('.enter-step')!).animationName);
-    console.log('REDUCED_ANIMATION ' + reduced);
-    expect(reduced).toBe('none');
+    await expect.poll(enterSteps).toEqual(Array(3).fill({ name: 'none', delay: '0s' }));
 });
