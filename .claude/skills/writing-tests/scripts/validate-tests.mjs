@@ -9,12 +9,14 @@
 // two spec files, under any name. Also, inside a test body: ambient state, a
 // fixed sleep, no assertion, a comparison folded into a boolean, one test
 // body written twice, and a fake, spy or stub that no after-hook restores,
-// including one set up in a helper that the spec imports from a relative path.
+// including one set up in a helper that the spec imports from a relative path,
+// statically or with `await import()`.
 //
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
 // out. Read each one and ask whether it drives the app or decides an assertion.
-// Also: one helper name with different bodies, and weak assertions.
+// Also: control flow in a before or after hook, ambient state or a fixed sleep
+// in a helper, one helper name with different bodies, and weak assertions.
 //
 // Never flagged: control flow in a `describe` body outside any test. That is
 // parameterisation — one test per case, each still straight-line.
@@ -100,6 +102,9 @@ const LEAKS = [
 ];
 const AFTER_HOOK = '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(';
 const callOf = name => new RegExp(`(?<![.\\w$])${name}\\s*\\(`, 'g');
+
+/** An `if` whose whole statement is one `delete`: an after-hook putting back a value that was unset. */
+const RESTORING_DELETE = /^if\s*\([^()]*\)\s*(?:delete\b[^;{}\n]*|\{\s*delete\b[^;{}]*;?\s*\})/;
 
 /** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
 const ASSERTS = /\b(?:expect|assert)\w*\s*[.(]|\.should\b/;
@@ -209,7 +214,7 @@ function hitsIn(source, span, nested) {
         for (const match of source.slice(span.start, span.end).matchAll(pattern)) {
             const at = span.start + match.index;
             if (nested.some(inner => at > inner.start && at < inner.end)) continue;
-            found.push({ name, line: lineOf(source, at) });
+            found.push({ name, at, line: lineOf(source, at) });
         }
     }
     return found.sort((a, b) => a.line - b.line);
@@ -328,19 +333,23 @@ function exportedHelpers(clean) {
 
 /**
  * The helpers that the spec imports by name from a relative path, read one
- * level deep: a helper's own imports are not followed.
+ * level deep: a helper's own imports are not followed. A static
+ * `import { x } from '…'` and a `const { x } = await import('…')` count alike.
  */
+const IMPORT_FROM = /\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]|\{([^{}]*)\}\s*=\s*await\s+import\s*\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g;
+
 function importedHelpers(source, clean, readImport) {
     const helpers = [];
     // Read the raw source: blanking empties the path string.
-    for (const match of source.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    for (const match of source.matchAll(IMPORT_FROM)) {
         if (clean[match.index] === ' ') continue;
-        const module = readImport(match[2]);
+        const [bindings, specifier] = match[1] === undefined ? [match[3], match[4]] : [match[1], match[2]];
+        const module = readImport(specifier);
         if (module === null) continue;
         const exported = exportedHelpers(blankNoise(module));
-        for (const binding of match[1].split(',').map(text => text.trim()).filter(Boolean)) {
-            const [name, local = name] = binding.split(/\s+as\s+/);
-            if (exported.has(name)) helpers.push({ local, from: match[2], ...exported.get(name) });
+        for (const binding of bindings.split(',').map(text => text.trim()).filter(Boolean)) {
+            const [name, local = name] = binding.split(/\s+as\s+|\s*:\s*/);
+            if (exported.has(name)) helpers.push({ local, from: specifier, ...exported.get(name) });
         }
     }
     return helpers;
@@ -357,7 +366,22 @@ export function checkFile(path, source, readImport = () => null) {
     const folded = [];
     const bodies = [];
     const leaks = [];
+    const helperAmbient = [];
+    const helperSleeps = [];
     const controlled = kind => kind && CONTROLS[kind].test(clean);
+    /** Each AMBIENT or SLEEPS hit in `span` that the file does not control. */
+    const uncontrolledIn = (span, checks) => checks.flatMap(({ pattern, name, exempt }) => {
+        if (controlled(exempt)) return [];
+        // Confirmed on the raw source: blanking turns `new Date('2026-11-01')` into `new Date(   )`.
+        const raw = new RegExp(pattern.source, 'y');
+        return [...clean.slice(span.start, span.end).matchAll(pattern)]
+            .map(match => span.start + match.index)
+            .filter(at => {
+                raw.lastIndex = at;
+                return raw.test(source);
+            })
+            .map(at => ({ name, line: lineOf(clean, at) }));
+    });
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
     // The body follows the callback's `=>` or its parameter list. The first `{`
@@ -389,22 +413,8 @@ export function checkFile(path, source, readImport = () => null) {
         for (const { line, name } of collapsedBooleans(clean, span)) {
             weak.push(`${path}:${line}: expect(${name}(…)) collapses to a boolean; compare the value with a matcher so a failure shows it`);
         }
-        for (const { pattern, name, exempt } of AMBIENT) {
-            if (controlled(exempt)) continue;
-            // Confirmed on the raw source: blanking turns `new Date('2026-11-01')` into `new Date(   )`.
-            const raw = new RegExp(pattern.source, 'y');
-            for (const match of body.matchAll(pattern)) {
-                raw.lastIndex = span.start + match.index;
-                if (!raw.test(source)) continue;
-                ambient.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body, and the file does not control it`);
-            }
-        }
-        for (const { pattern, name, exempt } of SLEEPS) {
-            if (controlled(exempt)) continue;
-            for (const match of body.matchAll(pattern)) {
-                sleeps.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body`);
-            }
-        }
+        for (const { name, line } of uncontrolledIn(span, AMBIENT)) ambient.push(`${path}:${line}: ${name} inside a test body, and the file does not control it`);
+        for (const { name, line } of uncontrolledIn(span, SLEEPS)) sleeps.push(`${path}:${line}: ${name} inside a test body`);
         if (!ASSERTS.test(body)) unasserted.push(`${path}:${span.line}: test has no assertion`);
         for (const line of foldedComparisons(clean, span)) {
             folded.push(`${path}:${line}: comparison inside the assertion; compare with a matcher so a failure shows both values`);
@@ -441,20 +451,41 @@ export function checkFile(path, source, readImport = () => null) {
         for (const hit of hitsIn(clean, span, [])) {
             warnings.push(`${path}:${hit.line}: ${hit.name} in a test-file helper (helper starts line ${span.line})`);
         }
+        // `const stamp = () => Date.now()` called from a test hides the clock one function out (QUIZ-505).
+        for (const { name, line } of uncontrolledIn(span, AMBIENT)) helperAmbient.push(`${path}:${line}: ${name} in a test-file helper, and the file does not control it (helper starts line ${span.line})`);
+        for (const { name, line } of uncontrolledIn(span, SLEEPS)) helperSleeps.push(`${path}:${line}: ${name} in a test-file helper (helper starts line ${span.line})`);
     }
 
-    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
+    // A hook callback is neither a test nor a named helper, so neither scan
+    // above reads it. A setup that branches decides what every test runs
+    // against (QUIZ-505). A hook inside a helper or a test, and a helper inside
+    // the hook, are already read by those scans.
+    const hookFlow = [];
+    const inside = (inner, outer) => inner.start > outer.start && inner.end < outer.end;
+    for (const span of testBodies(clean, '(?<!\\.)\\b(?:beforeEach|afterEach|beforeAll|afterAll)\\s*\\(')) {
+        if ([...helpers, ...tests].some(outer => inside(span, outer))) continue;
+        for (const hit of hitsIn(clean, span, helpers.filter(inner => inside(inner, span)))) {
+            // `if (ORIGINAL === undefined) delete process.env.X` restores an unset variable. It decides nothing.
+            if (RESTORING_DELETE.test(clean.slice(hit.at))) continue;
+            hookFlow.push(`${path}:${hit.line}: ${hit.name} in a test-file hook (hook starts line ${span.line})`);
+        }
+    }
+
+    return { failures, warnings, hookFlow, helperAmbient, helperSleeps, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
 }
 
 /** Playwright matchers that retry until they pass, so each must be awaited. */
 const WEB_FIRST = 'toBeVisible|toBeHidden|toBeEnabled|toBeDisabled|toBeChecked|toBeEditable|toBeEmpty|toBeFocused|toBeAttached|toBeInViewport|'
     + 'toHaveText|toContainText|toHaveURL|toHaveTitle|toHaveCount|toHaveValues?|toHaveAttribute|toHaveClass|toHaveCSS|toHaveId|'
-    + 'toHaveJSProperty|toHaveRole|toHaveAccessibleName|toHaveAccessibleDescription|toHaveScreenshot';
+    + 'toHaveJSProperty|toHaveRole|toHaveAccessibleName|toHaveAccessibleDescription|toHaveScreenshot|toPass|toBeOK';
 const ASYNC_CHAIN = /^\s*(?:\.\s*not\s*)?\.\s*(?:resolves|rejects)\b/;
 const WEB_FIRST_CHAIN = new RegExp(`^\\s*(?:\\.\\s*not\\s*)?\\.\\s*(?:${WEB_FIRST})\\s*\\(`);
 /** A one-time read: `expect(await locator.isVisible())` checks the page once and never retries. */
-const ONE_TIME_READ = /^\s*await\b[\s\S]*\.\s*(isVisible|isHidden|isEnabled|isDisabled|isChecked|isEditable|textContent|innerText|innerHTML|inputValue|getAttribute|count|title)\s*\(/;
-const PLAYWRIGHT = /['"]@playwright\/test['"]/;
+const READ_METHODS = 'isVisible|isHidden|isEnabled|isDisabled|isChecked|isEditable|textContent|innerText|innerHTML|inputValue|getAttribute|count|title|evaluate|allTextContents|boundingBox';
+const ONE_TIME_READ = new RegExp(`^\\s*await\\b[\\s\\S]*\\.\\s*(${READ_METHODS})\\s*\\(`);
+/** `const steps = await page.evaluate(` — a one-time read stored for a later `expect(steps…)`. */
+const HELD_READ = new RegExp(`\\b(?:const|let)\\s+(\\w+)\\s*=\\s*await\\b[^;]*?\\.\\s*(${READ_METHODS})\\s*\\(`, 'g');
+const PLAYWRIGHT =/['"]@playwright\/test['"]/;
 const FOCUSED = /\b(?:it|test|describe)(?:\s*\.\s*describe)?\s*\.\s*only\s*\(/g;
 const NETWORK_CALL = /\b(?:fetch|axios(?:\s*\.\s*\w+)?|https?\s*\.\s*(?:get|request))\s*\(\s*['"`]https?:\/\//g;
 const NETWORK_CONTROLLED = /stubGlobal\s*\(\s*['"]fetch|\b(?:vi|jest)\.mock\s*\(|\bmsw\b|\bnock\b/;
@@ -478,7 +509,7 @@ const assignmentTo = name => new RegExp(`(?<![.\\w$])${name}\\s*(?:[-+*/%]?=(?![
  * file being edited, printed only with `--info`.
  */
 function flakeAndReadingFindings(path, source, clean, tests) {
-    const found = { focused: [], unawaited: [], unretried: [], environment: [], network: [], shared: [], longTests: [], mockedOwn: [], reassigned: [] };
+    const found = { focused: [], unawaited: [], unretried: [], held: [], logged: [], environment: [], network: [], shared: [], longTests: [], mockedOwn: [], reassigned: [] };
     const at = index => `${path}:${lineOf(clean, index)}`;
     const playwright = PLAYWRIGHT.test(source);
     // A comment is blanked to spaces, so a call that starts on a space was in a comment.
@@ -505,6 +536,25 @@ function flakeAndReadingFindings(path, source, clean, tests) {
             if (read) found.unretried.push(`${at(open)}: expect(await …${read[1]}()) reads the page once; use a web-first matcher, which retries`);
         }
 
+        // The same read, held in a variable that a later expect checks.
+        // Not flagged: a read inside `expect(async () => …).toPass()`, which retries it, and a
+        // read after an awaited `expect`, which already waited for the page.
+        if (playwright) {
+            const retried = [...body.matchAll(/\bexpect\s*\(\s*async\b/g)].map(match => ({ start: match.index, end: closingParen(body, body.indexOf('(', match.index)) }));
+            for (const held of body.matchAll(HELD_READ)) {
+                const rest = body.slice(held.index + held[0].length);
+                if (!new RegExp(`\\bexpect\\s*\\(\\s*${held[1]}\\b`).test(rest)) continue;
+                if (retried.some(call => held.index > call.start && held.index < call.end)) continue;
+                if (/\bawait\s+expect\b/.test(body.slice(0, held.index))) continue;
+                found.held.push(`${at(span.start + held.index)}: ${held[1]} holds a one-time ${held[2]}() read, and expect(${held[1]}) checks it once; use expect.poll or a web-first matcher, which retries`);
+            }
+        }
+
+        // Probe output left in a test: the value is computed and logged, not asserted.
+        for (const match of body.matchAll(/\bconsole\s*\.\s*(?:log|debug|info)\s*\(/g)) {
+            found.logged.push(`${at(span.start + match.index)}: console output inside a test body; assert the value or delete the line`);
+        }
+
         // Warnings: an input the test does not control, and a test too long to read.
         if (!/\bstubEnv\b/.test(clean)) {
             for (const match of body.matchAll(/\bprocess\s*\.\s*env\b/g)) {
@@ -521,8 +571,9 @@ function flakeAndReadingFindings(path, source, clean, tests) {
         const lines = lineOf(clean, span.end) - lineOf(clean, span.start) - 1;
         if (lines > LONG_TEST_LINES) found.longTests.push(`${path}:${span.line}: test body is ${lines} lines, over ${LONG_TEST_LINES}`);
 
-        // Info: a let that the test reassigns.
-        for (const declaration of body.matchAll(/\blet\s+([A-Za-z_$][\w$]*)/g)) {
+        // Info: a let that the test reassigns. A `for (let i = 0; …; i++)` counter
+        // is loop state, and the `for` already fails as control flow (QUIZ-504).
+        for (const declaration of body.matchAll(/(?<!\bfor\s*\(\s*)\blet\s+([A-Za-z_$][\w$]*)/g)) {
             // Read from just past the name, so the declaration's own `= …` cannot match.
             const after = body.slice(declaration.index + declaration[0].length);
             if (assignmentTo(declaration[1]).test(after)) found.reassigned.push(`${at(span.start + declaration.index)}: ${declaration[1]} is reassigned inside the test`);
@@ -773,10 +824,15 @@ export function main(argv) {
     report('Info — mock of your own module', info ? found('mockedOwn') : []);
     report('Info — variable reassigned inside a test', info ? found('reassigned') : []);
     report('Warnings — control flow in a helper', warnings);
+    report('Warnings — control flow in a hook', found('hookFlow'));
+    report('Warnings — ambient state in a helper', found('helperAmbient'));
+    report('Warnings — fixed sleep in a helper', found('helperSleeps'));
     report('Warnings — one helper name, different bodies', sameNames);
     report('Warnings — weak assertion inside a test', weak);
     report('Warnings — process.env inside a test', found('environment'));
     report('Warnings — real network call inside a test', found('network'));
+    report('Warnings — one-time read held in a variable, then asserted', found('held'));
+    report('Warnings — console output inside a test', found('logged'));
     report('Warnings — state shared between tests', found('shared'));
     report('Warnings — long test body', found('longTests'));
     report('Failures — copied helper', duplicates);

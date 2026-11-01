@@ -194,6 +194,51 @@ describe('1. An assertion that does not run on every pass', () => {
         }, passes(1));
     });
 
+    describe('control flow in a before or after hook', () => {
+        check('warns on an if in a beforeEach, which decides what every test runs against', spec`
+            beforeEach(() => {
+                if (process.env.CI) store.seed(fixtures);
+            });
+
+            it('lists the seeded results', () => {
+                expect(store.size).toBe(3);
+            });
+        `, passes(1, { hookFlow: ['spec.test.ts:2: if in a test-file hook (hook starts line 1)'] }));
+
+        check('warns on a driving loop in a beforeAll', spec`
+            beforeAll(async () => {
+                for (const record of fixtures) await store.save(record);
+            });
+
+            it('lists the seeded results', () => {
+                expect(store.size).toBe(3);
+            });
+        `, passes(1, { hookFlow: ['spec.test.ts:2: for in a test-file hook (hook starts line 1)'] }));
+
+        check('passes on an if that only deletes, which puts back a variable that was unset', spec`
+            afterEach(() => {
+                process.env.DATABASE_URL = ORIGINAL_DATABASE_URL;
+                if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
+            });
+
+            it('connects without a database', () => {
+                expect(connect(UNREACHABLE).ready).toBe(false);
+            });
+        `, passes(1));
+
+        check('passes on the same restore with braces', spec`
+            afterEach(() => {
+                if (ORIGINAL_DATABASE_URL === undefined) {
+                    delete process.env.DATABASE_URL;
+                }
+            });
+
+            it('connects without a database', () => {
+                expect(connect(UNREACHABLE).ready).toBe(false);
+            });
+        `, passes(1));
+    });
+
     describe('a focused test that skips the rest', () => {
         check('fails on it.only, which runs one test and reports the run green', spec`
             it.only('scores a correct answer', () => {

@@ -45,6 +45,27 @@ describe('3. An input that the test does not control', () => {
             });
         `, passes(1));
 
+        check('warns on Date.now() in a helper, which moves the clock one function out', spec`
+            const stamp = () => Date.now();
+
+            it('keeps a fresh session', () => {
+                session.createdAt = stamp();
+                expect(store.cleanup()).toEqual([]);
+            });
+        `, passes(1, { helperAmbient: ['spec.test.ts:1: Date.now() in a test-file helper, and the file does not control it (helper starts line 1)'] }));
+
+        check('passes on Date.now() in a helper when fake timers fix the clock', spec`
+            beforeEach(() => vi.useFakeTimers().setSystemTime(new Date('2026-11-01')));
+            afterEach(() => vi.useRealTimers());
+
+            const stamp = () => Date.now();
+
+            it('keeps a fresh session', () => {
+                session.createdAt = stamp();
+                expect(store.cleanup()).toEqual([]);
+            });
+        `, passes(1));
+
         check('passes on a fixed date, which is the same on every run', spec`
             it('keeps a fresh session', () => {
                 session.createdAt = new Date('2026-11-01');

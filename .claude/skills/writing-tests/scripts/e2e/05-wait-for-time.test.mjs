@@ -43,6 +43,30 @@ describe('5. A wait for a time, not for a condition', () => {
             });
         `, passes(1));
 
+        check('warns on waitForTimeout in a helper, which hides the guess one function out', spec`
+            async function openReview(page) {
+                await page.getByRole('button', { name: 'Review' }).click();
+                await page.waitForTimeout(400);
+            }
+
+            test('opens the review', async ({ page }) => {
+                await openReview(page);
+                await expect(page.getByRole('dialog')).toBeVisible();
+            });
+        `, passes(1, { helperSleep: ['spec.test.ts:3: waitForTimeout() in a test-file helper (helper starts line 1)'] }));
+
+        check('passes when the helper waits for the condition', spec`
+            async function openReview(page) {
+                await page.getByRole('button', { name: 'Review' }).click();
+                await expect(page.getByRole('dialog')).toBeVisible();
+            }
+
+            test('opens the review', async ({ page }) => {
+                await openReview(page);
+                await expect(page.getByRole('dialog')).toHaveAccessibleName('Your answers');
+            });
+        `, passes(1));
+
         check('passes on setTimeout under fake timers, which advance by hand', spec`
             beforeEach(() => vi.useFakeTimers());
             afterEach(() => vi.useRealTimers());
