@@ -13,6 +13,25 @@ exports.citationsByStem = void 0;
  * keeps this honest when a stem is reworded.
  */
 exports.citationsByStem = {
+    "About how many queries repeat, per a 2024 study?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-86",
+            "claim": "About 31 percent of the queries sent to LLM web services repeat an earlier query",
+            "grade": "moderate",
+            "boundary": "One 2024 user-centric caching study on ChatGPT-era services. The share depends on the workload",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "MeanCache: User-Centric Semantic Cache for Large Language Model Based Web Services",
+                    "url": "https://consensus.app/papers/details/9f22d1b3895f5d068af2614ef00e4f7b/?utm_source=claude_desktop",
+                    "authors": "authors not returned",
+                    "year": null
+                }
+            ]
+        }
+    ],
     "About how much did the solved share grow?": [
         {
             "area": "llm_fundamentals",
@@ -4725,6 +4744,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the small model compare in that benchmark?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-57",
+            "claim": "Format-following success varies widely by output shape: lists and composite objects failed most, with success from 0 to 100 percent across tasks",
+            "grade": "moderate",
+            "boundary": "Gemini 1.5 Pro and a 4-bit Llama 3 8B in 2024, 82.55 percent on average over 24 experiments",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "StructuredRAG: JSON Response Formatting with Large Language Models",
+                    "url": "https://consensus.app/papers/details/249b875153365e7581af57cf9cac82a3/?utm_source=claude_desktop",
+                    "authors": "C. Shorten et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did the SQL tasks differ?": [
         {
             "area": "databases",
@@ -5351,6 +5389,25 @@ exports.citationsByStem = {
                     "title": "How Do Practitioners Build SE Agents? Insights from a Mixed-Methods Study",
                     "url": "https://consensus.app/papers/details/4a7f383a383c5797bdd90487f922e10c/?utm_source=claude_desktop",
                     "authors": "Yunbo Lyu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did users in a 2026 experiment explain long waits?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-25",
+            "claim": "Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds, and their interaction behavior did not change",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 experiment on knowledge tasks. Long waits sometimes turned into frustration or doubts about reliability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
+                    "url": "https://consensus.app/papers/details/cd6bf56294c05192805dc43d6d5e71d7/?utm_source=claude_desktop",
+                    "authors": "Felicia Fang-Yi Tan et al.",
                     "year": 2026
                 }
             ]
@@ -8376,6 +8433,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How large was the median such migration?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-102",
+            "claim": "Migrating off a retired model took a median of 6 added lines in prompt-only applications and nearly 700 in fine-tuned ones, and only 8 percent of migrations switched provider",
+            "grade": "moderate",
+            "boundary": "The same 2024 to 2026 GitHub study of OpenAI, Anthropic and Google retirements",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications",
+                    "url": "https://consensus.app/papers/details/e8d480b294f15b65a9f41ef1447ceb24/?utm_source=claude_desktop",
+                    "authors": "Hyung-Ryeol Kim",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How large was the relative gain in one 2023 study?": [
         {
             "area": "context_retrieval",
@@ -9351,6 +9427,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many error types did a 2025 critic distinguish?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-96",
+            "claim": "A separate critic model that flags tool-call errors raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction",
+            "grade": "moderate",
+            "boundary": "One 2025 study on the Schema-Guided Dialogue dataset, with eight error types",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "ToolCritic: Detecting and Correcting Tool-Use Errors in Dialogue Systems",
+                    "url": "https://consensus.app/papers/details/24d1415f1bd05e2b806205a8bd8aaa74/?utm_source=claude_desktop",
+                    "authors": "Hassan Hamad et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How many evaluated real users?": [
         {
             "area": "security",
@@ -9949,6 +10044,58 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/266cd832fc69555683dfb09fc87e42d3/?utm_source=claude_desktop",
                     "authors": "Kowshik Chowdhury et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How many more prompts did users try in 2024?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-104",
+            "claim": "A regression-testing tool built for model migration let developers find twice as many errors as manual evaluation in the same time",
+            "grade": "moderate",
+            "boundary": "One 2024 study with automatic evaluation and user studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "RETAIN: Interactive Tool for Regression Testing Guided LLM Migration",
+                    "url": "https://consensus.app/papers/details/98fdea3a22945f1ebcdeae7769a6880c/?utm_source=claude_desktop",
+                    "authors": "Tanay Dixit et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many more tokens did reasoning models spend here?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-32",
+            "claim": "Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort",
+            "grade": "strong",
+            "boundary": "53 models in one 2025 study, 33 in another, and o1-mini against o3-mini in a third. Hard problems still benefit, so the claim is about easy tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff in Language Models",
+                    "url": "https://consensus.app/papers/details/234cab4a4f82528c97e5ef1a730cc3a3/?utm_source=claude_desktop",
+                    "authors": "Gaurav Srivastava et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 44,
+                    "title": "OptimalThinkingBench: Evaluating Over and Underthinking in LLMs",
+                    "url": "https://consensus.app/papers/details/95498c1dfb835f3a9516c7b4360f267a/?utm_source=claude_desktop",
+                    "authors": "Pranjal Aggarwal et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -11078,6 +11225,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much compute did a 2026 proxy stop wasting?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-98",
+            "claim": "When many agents share one rate-limited API endpoint without coordination, 72 to 100 percent of them failed under contention, and a coordinating proxy cut failures to 0 to 18 percent, with transparent retry the most important single part",
+            "grade": "moderate",
+            "boundary": "One 2026 study with 5 to 50 concurrent coding agents on Anthropic, OpenAI and local APIs. A motivating incident lost 3 of 11 agents with enough total capacity for all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "HiveMind: OS-Inspired Scheduling for Concurrent LLM Agent Workloads",
+                    "url": "https://consensus.app/papers/details/12cd2cb2ca255e31bc9671c2c4fa4b3d/?utm_source=claude_desktop",
+                    "authors": "J. O. Agyemang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much context would byte-exact deduplication remove?": [
         {
             "area": "context_retrieval",
@@ -11097,6 +11263,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much cost did a 2023 study save against ReAct?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-124",
+            "claim": "Running independent function calls in parallel rather than one after another cut latency by up to 3.7 times and cost by up to 6.7 times, with accuracy up by about 9 percent",
+            "grade": "moderate",
+            "boundary": "One 2023 study against ReAct on open and closed models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "An LLM Compiler for Parallel Function Calling",
+                    "url": "https://consensus.app/papers/details/39d56657a5b65859927dc608b78b989b/?utm_source=claude_desktop",
+                    "authors": "Sehoon Kim et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How much cost do they carry?": [
         {
             "area": "code_quality",
@@ -11112,6 +11297,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How much did a 2024 design raise token savings?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-91",
+            "claim": "On real-world human-to-LLM chat data, caches that ignore semantic connections leave hits and tokens unused, and a semantic design raised the hit ratio by 63 percent and token savings by 77 percent relative to GPTCache",
+            "grade": "moderate",
+            "boundary": "One 2024 study on real chat-service interaction data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "SCALM: Towards Semantic Caching for Automated Chat Services with Large Language Models",
+                    "url": "https://consensus.app/papers/details/bce4ca3e48db5ec49b14ba2e99ff7430/?utm_source=claude_desktop",
+                    "authors": "Jiaxing Li et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -11325,6 +11529,25 @@ exports.citationsByStem = {
                     "title": "Staircase Streaming for Low-Latency Multi-Agent Inference",
                     "url": "https://consensus.app/papers/details/e2a85cf1225f554ab30f9d9f4f57fa3c/?utm_source=claude_desktop",
                     "authors": "Junlin Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How much did templates cut tool-use errors in 2025?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-11",
+            "claim": "Free-form chain of thought is insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative",
+            "grade": "moderate",
+            "boundary": "One 2025 study across several open and closed model series",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Improving Large Language Models Function Calling and Interpretability via Guided-Structured Templates",
+                    "url": "https://consensus.app/papers/details/ba719efcecdc5a15a256fb436ccc7229/?utm_source=claude_desktop",
+                    "authors": "Hy Dang et al.",
                     "year": 2025
                 }
             ]
@@ -15375,6 +15598,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well did such checks match human annotators?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-94",
+            "claim": "A parameter-level error in a tool call led to a wrong final answer about 62 percent of the time, and some agents reported tool results they never obtained",
+            "grade": "moderate",
+            "boundary": "14,750 traces from nine proprietary and four open-weight models in 2026, under human-validated judging",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "Auditing Automated Evaluation, Error Propagation, and Runtime Mitigation in Tool-Using Language Agents",
+                    "url": "https://consensus.app/papers/details/acf787dc0f7a5339bc846685d7c7e9e2/?utm_source=claude_desktop",
+                    "authors": "Bhaskar Gurram",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How well did they find the mistakes?": [
         {
             "area": "vibe_coding",
@@ -18529,6 +18771,46 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5c782fd4c19a59cea50dd50bc502d224/?utm_source=claude_desktop",
                     "authors": "Adam Tornhill et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What becomes the new weak point, per 2025-26 studies?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-02",
+            "claim": "Retrieving a short list of relevant tools before the call cuts tool-description tokens by half or more and raises selection accuracy",
+            "grade": "strong",
+            "boundary": "Four 2025 and 2026 studies on MCP-style tool catalogs of 100 tools or more. The retriever becomes the new bottleneck when it misses the right tool",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/4b802b3e07195fddbea8438a18d45a47/?utm_source=claude_desktop",
+                    "authors": "Tiantian Gan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 4,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "Semantic Tool Discovery for Large Language Models: A Vector-Based Approach to MCP Tool Selection",
+                    "url": "https://consensus.app/papers/details/d80040b8d7e053138e7f0388e14c638d/?utm_source=claude_desktop",
+                    "authors": "Sarat Mudunuri et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 6,
+                    "title": "Hi‐RAG: A Hierarchical Retrieval‐Augmented Generation Framework for Scalable and Generalisable Tool Selection in Large Language Model Agents",
+                    "url": "https://consensus.app/papers/details/56b66b5334105705b0a7da10baf239d8/?utm_source=claude_desktop",
+                    "authors": "Wei Tian et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -23415,6 +23697,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did 2025 benchmarks find on easy tasks?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-32",
+            "claim": "Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort",
+            "grade": "strong",
+            "boundary": "53 models in one 2025 study, 33 in another, and o1-mini against o3-mini in a third. Hard problems still benefit, so the claim is about easy tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff in Language Models",
+                    "url": "https://consensus.app/papers/details/234cab4a4f82528c97e5ef1a730cc3a3/?utm_source=claude_desktop",
+                    "authors": "Gaurav Srivastava et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 44,
+                    "title": "OptimalThinkingBench: Evaluating Over and Underthinking in LLMs",
+                    "url": "https://consensus.app/papers/details/95498c1dfb835f3a9516c7b4360f267a/?utm_source=claude_desktop",
+                    "authors": "Pranjal Aggarwal et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-33",
+            "claim": "A higher reasoning effort or a longer thinking budget buys a better answer",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. One 2026 study names it as the implicit assumption of the field, and finds diminishing returns and correct answers abandoned under extended reasoning",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Do LLMs Overthink Basic Math Reasoning? Benchmarking the Accuracy-Efficiency Tradeoff in Language Models",
+                    "url": "https://consensus.app/papers/details/234cab4a4f82528c97e5ef1a730cc3a3/?utm_source=claude_desktop",
+                    "authors": "Gaurav Srivastava et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 46,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did 2025 cache studies find breaks this in conversations?": [
         {
             "area": "llm_apis",
@@ -24165,6 +24511,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 19-model diagnostic find about pairs like these?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-07",
+            "claim": "Models with similar aggregate tool-use scores fail in different ways: skipping a needed tool, ignoring its result, inventing output, or calling a tool when none is needed",
+            "grade": "moderate",
+            "boundary": "19 models in 2026. The best reached 86.33 percent clean tool use, and Llama-3.1 models called tools on control tasks that needed none",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "ToolFailBench: Diagnosing Tool-Use Failures in LLM Agents",
+                    "url": "https://consensus.app/papers/details/4f49d767fb1755a392df6dcbdb8832f9/?utm_source=claude_desktop",
+                    "authors": "Harsh Soni",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 19-model diagnostic find some Llama-3.1 models do?": [
         {
             "area": "llm_apis",
@@ -24701,6 +25066,25 @@ exports.citationsByStem = {
                     "title": "Generalization v.s. Memorization: Tracing Language Models' Capabilities Back to Pretraining Data",
                     "url": "https://consensus.app/papers/details/80f8804ca73f56b095232fd82c02f62d/?utm_source=claude_desktop",
                     "authors": "Antonis Antoniades et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2024 queueing model help choose?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-110",
+            "claim": "Capping the output length of a very small fraction of requests significantly reduced queueing delay for all of them",
+            "grade": "moderate",
+            "boundary": "One 2024 queueing model checked against event-driven simulation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "A Queueing Theoretic Perspective on Low-Latency LLM Inference with Variable Token Length",
+                    "url": "https://consensus.app/papers/details/7573e87a9ce651f6b692a2e3474be877/?utm_source=claude_desktop",
+                    "authors": "Yu-Qing Yang et al.",
                     "year": 2024
                 }
             ]
@@ -25285,6 +25669,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2024 study suggest you will usually find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-105",
+            "claim": "Only 21.9 percent of prompt changes in LLM-integrated repositories were documented in their commit messages, and changes could introduce logical inconsistencies",
+            "grade": "moderate",
+            "boundary": "1,262 prompt changes across 243 GitHub repositories, 2024. The prompt wording itself belongs to `prompting`; this row is the change record",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Prompting in the Wild: An Empirical Study of Prompt Evolution in Software Repositories",
+                    "url": "https://consensus.app/papers/details/8c6f173e8c345deea3b9b812a76c974f/?utm_source=claude_desktop",
+                    "authors": "Mahan Tafreshipour et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 2025 analysis find about the claimed authority?": [
         {
             "area": "llm_fundamentals",
@@ -25491,6 +25894,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 per-prompt threshold give?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-38",
+            "claim": "Semantic caches with one static similarity threshold give no correctness guarantee, and they return wrong answers when similar queries differ in a critical detail or in conversational context",
+            "grade": "moderate",
+            "boundary": "Three 2025 studies on embedding caches in front of 2024 and 2025 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "vCache: Verified Semantic Prompt Caching",
+                    "url": "https://consensus.app/papers/details/d2d619ac3d7b5d17b8277a06455b1390/?utm_source=claude_desktop",
+                    "authors": "L. G. Schroeder et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "ContextCache: Context-Aware Semantic Cache for Multi-Turn Queries in Large Language Models",
+                    "url": "https://consensus.app/papers/details/bd970311d30653c1b3168d64133095c2/?utm_source=claude_desktop",
+                    "authors": "Jianxin Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 54,
+                    "title": "Generative Caching for Structurally Similar Prompts and Responses",
+                    "url": "https://consensus.app/papers/details/4e58558a36df5a999389bbcbb62f886a/?utm_source=claude_desktop",
+                    "authors": "Sarthak Chakraborty et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 routing table cut while matching accuracy?": [
         {
             "area": "llm_apis",
@@ -25524,6 +25960,25 @@ exports.citationsByStem = {
                     "title": "Zero-RAG: towards retrieval-augmented generation with zero redundant knowledge",
                     "url": "https://consensus.app/papers/details/e800af648c585ebd8eb2837f112a4aa9/?utm_source=claude_desktop",
                     "authors": "Qi Luo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study call this lookup?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-63",
+            "claim": "Routing on the reasoning strategy as well as the model matched or beat the best single model while cutting tokens and API cost by up to 60 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 study on reasoning benchmarks, published at the Web Conference 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Adaptive Model and Strategy Routing for Cost-Efficient LLM Services",
+                    "url": "https://consensus.app/papers/details/23c8cfd6347757c39a5156aa9d8e81d6/?utm_source=claude_desktop",
+                    "authors": "Zhi-Hong Pan et al.",
                     "year": 2025
                 }
             ]
@@ -25978,6 +26433,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2025 study offer as a next step?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-27",
+            "claim": "Waiting-time satisfaction with an LLM depends on end-to-end latency and response length in non-linear ways",
+            "grade": "moderate",
+            "boundary": "2,189 ratings from 178 crowd workers in an emulated 2025 interface",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Assessing the Influence of End-to-End Request Latency and Response Length on Waiting Time Satisfaction of LLM Users",
+                    "url": "https://consensus.app/papers/details/b7be780b6a0a5aeeab47f9b3e8467073/?utm_source=claude_desktop",
+                    "authors": "Florian Schlechte et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a 2025 study say drove the gain?": [
         {
             "area": "context_retrieval",
@@ -26273,6 +26747,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 benchmark measure to compare models?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-111",
+            "claim": "Ordinary prompts can trigger excessively long outputs across open and closed models, and a fixed conciseness reminder shortened the long tail for most models",
+            "grade": "moderate",
+            "boundary": "Nine open and closed models in 2026 with a 5,000-token cap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "BenchOverflow: Measuring Overflow in Large Language Models via Plain-Text Prompts",
+                    "url": "https://consensus.app/papers/details/f205619c57a5541bbe1dcda810be4a62/?utm_source=claude_desktop",
+                    "authors": "Erin Feiglin et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 cache add before approving a hit?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-84",
+            "claim": "A semantic cache that ignores how fresh its source is serves stale answers when the underlying knowledge changes, and freshness-aware invalidation cut stale hits by over 92 percent",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies of caches in front of retrieval-augmented systems, one on real web snapshots and one on a simulated enterprise FAQ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs",
+                    "url": "https://consensus.app/papers/details/1fcca3621c21550f8f05a693a6762339/?utm_source=claude_desktop",
+                    "authors": "Muhammad Mansoor et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 93,
+                    "title": "CacheSense: Freshness-Aware Semantic Caching with Selective Invalidation for LLM-Serving Backends",
+                    "url": "https://consensus.app/papers/details/bb7becbb06bb546abbc7d82d62ed9773/?utm_source=claude_desktop",
+                    "authors": "Si-Yuan Dang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 CHI study call latency?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-25",
+            "claim": "Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds, and their interaction behavior did not change",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 experiment on knowledge tasks. Long waits sometimes turned into frustration or doubts about reliability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
+                    "url": "https://consensus.app/papers/details/cd6bf56294c05192805dc43d6d5e71d7/?utm_source=claude_desktop",
+                    "authors": "Felicia Fang-Yi Tan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 cluster-then-escalate cascade need to adapt?": [
         {
             "area": "llm_apis",
@@ -26287,6 +26825,25 @@ exports.citationsByStem = {
                     "title": "Cluster, Route, Escalate: Cascaded Framework for Cost-Aware LLM Serving",
                     "url": "https://consensus.app/papers/details/dec219bf885a531ebee7102d709683c8/?utm_source=claude_desktop",
                     "authors": "Yasmin Moslem et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 conformal router provide?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-65",
+            "claim": "Whether a query can go safely to a cheaper model depends jointly on the model pair and the task",
+            "grade": "moderate",
+            "boundary": "One 2026 study routing between Mixtral-8x7B and GPT-4 at a 24.5 times cost gap, plus all ten Router-Bench models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Conformal LLM Routing with Distribution-Free Safety Guarantees",
+                    "url": "https://consensus.app/papers/details/11b88673388f539db2c5f762f9a00a66/?utm_source=claude_desktop",
+                    "authors": "I. Uddin et al.",
                     "year": 2026
                 }
             ]
@@ -26581,7 +27138,52 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 item-level study find inside aggregate losses?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-103",
+            "claim": "A model upgrade with a better aggregate score still regresses individual items: upgrades with up to 7.3 points of gain held up to 8.3 percent of items that reliably got worse",
+            "grade": "moderate",
+            "boundary": "Three GPT-5.4 to GPT-5.6 upgrades on 900 items queried 50 times each in 2026, and negative flips between Llama 1 and Llama 2 base models in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations",
+                    "url": "https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop",
+                    "authors": "Xiaonan Xu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 109,
+                    "title": "MUSCLE: A Model Update Strategy for Compatible LLM Evolution",
+                    "url": "https://consensus.app/papers/details/12d0be6faae756958d8fb0050a030f96/?utm_source=claude_desktop",
+                    "authors": "J. Echterhoff et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 2026 pacing study find for programming tasks?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-71",
+            "claim": "Pacing streamed text to the reader's rhythm reduced frustration against standard streaming on programming tasks",
+            "grade": "moderate",
+            "boundary": "One controlled 2026 study with 24 participants, after a 12-person pilot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Just-in-Time Tokens: Adaptive Token Pacing for Cognitive-Friendly LLM Streaming",
+                    "url": "https://consensus.app/papers/details/a5aae834ac455221a1c384b6309d5053/?utm_source=claude_desktop",
+                    "authors": "Hailiang Zhu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 pacing system align delivery with?": [
         {
             "area": "llm_apis",
             "claimId": "llm_apis-71",
@@ -26861,6 +27463,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study call the resulting effect?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-107",
+            "claim": "Behind an enterprise API gateway, identity and SDK choices changed runtime behavior and private deployments made faults harder to localize",
+            "grade": "moderate",
+            "boundary": "One 2026 study of production LLM services behind an enterprise API management layer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Large Language Models as a Stress Test for Enterprise API Gateways",
+                    "url": "https://consensus.app/papers/details/27bda4bd5882568f9dfbbea761f3f5e1/?utm_source=claude_desktop",
+                    "authors": "Zi-Xin Wang",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study call this weakness?": [
         {
             "area": "context_retrieval",
@@ -27087,6 +27708,25 @@ exports.citationsByStem = {
             "boundary": "Contradicted by `-27` and `-28`",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did a 2026 study find about it in operation?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-89",
+            "claim": "The embedding model with the best offline ranking score often makes the worst semantic cache at a fixed threshold",
+            "grade": "moderate",
+            "boundary": "One 2026 study. The gap followed the training objective rather than the data scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "Closing the Operational Gap in Semantic Caching",
+                    "url": "https://consensus.app/papers/details/610327e26688506188294897751bbcb7/?utm_source=claude_desktop",
+                    "authors": "Aditeya Baral et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did a 2026 study find about schema keys?": [
@@ -27333,6 +27973,44 @@ exports.citationsByStem = {
                     "title": "The Format Tax",
                     "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
                     "authors": "Ivan Lee et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find for the GPT-4.1 family?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-23",
+            "claim": "Prompt constraints that are harmless alone can combine: JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini",
+            "grade": "moderate",
+            "boundary": "2026, HumanEval+. The GPT-4.1 family was largely resistant, so the effect depends on the model family",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Compound Prompt Constraints in LLM Code Generation: A Factorial Study of Format, Persona, and Urgency",
+                    "url": "https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop",
+                    "authors": "Shrenik Jadhav et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study find full-context caching could do?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-36",
+            "claim": "Where the cache boundary sits matters: putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context, which could increase latency",
+            "grade": "moderate",
+            "boundary": "One 2026 study across three providers, with provider-specific differences",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks",
+                    "url": "https://consensus.app/papers/details/29aa5eb8e4a551bfbd9ea97da62ae385/?utm_source=claude_desktop",
+                    "authors": "Elias Lumer et al.",
                     "year": 2026
                 }
             ]
@@ -27668,6 +28346,87 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study measure on competition math?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-16",
+            "claim": "The accuracy cost of structured output depends on model capacity: models with headroom absorb it, and models near their limits lose up to 36 points",
+            "grade": "moderate",
+            "boundary": "2026. Claude Haiku lost 36.2 points, mostly to truncation, GPT-4o-mini lost 28 points, and Opus 4.7 still lost 5.3 points on competition math",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "The Format Tax",
+                    "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
+                    "authors": "Ivan Lee et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Capacity, Not Format: Rethinking Structured Reasoning Failures",
+                    "url": "https://consensus.app/papers/details/3a59e70beb1c5d29863e3a0f860e3005/?utm_source=claude_desktop",
+                    "authors": "Heng Fan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study of 70 small models find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-77",
+            "claim": "Model efficiency forms a Pareto frontier: the first increases in energy buy large gains, and the last few points of performance cost orders of magnitude more",
+            "grade": "moderate",
+            "boundary": "70 or more small models from 2023 to 2025 against two popular LLMs, on five task benchmarks, in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Mapping the Efficiency Landscape of Small Language Models",
+                    "url": "https://consensus.app/papers/details/b8aa42dd72e252dfb3b9e2d276046695/?utm_source=claude_desktop",
+                    "authors": "Fabian Reichwald et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study of commercial routers argue?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-60",
+            "claim": "Six commercial LLM routers across 14 settings did no better than a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse",
+            "grade": "moderate",
+            "boundary": "One 2026 study on a benchmark of eight task categories. The authors trace the gap to routers that ignore difficulty and prefer short queries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Dynamic LLM Routers are Often Misguided",
+                    "url": "https://consensus.app/papers/details/cc8e4e1ff5695a20924f856deeaf60f1/?utm_source=claude_desktop",
+                    "authors": "Sam Wang et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-80",
+            "claim": "A dynamic router beats sending everything to one well-chosen model",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names the promise of routers and finds six commercial routers no better than a random pick between two well-chosen models at matched cost. Serves Cost & Model Selection",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Dynamic LLM Routers are Often Misguided",
+                    "url": "https://consensus.app/papers/details/cc8e4e1ff5695a20924f856deeaf60f1/?utm_source=claude_desktop",
+                    "authors": "Sam Wang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study of five frontier models find?": [
         {
             "area": "llm_fundamentals",
@@ -27711,6 +28470,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study of paired results find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-64",
+            "claim": "A model's own notion of difficulty differs from human difficulty, and routers that read the model's internal activations beat routers that read surface features such as query length",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies with open-weight encoders, one predicting closed-model success. Cost cut up to 70 percent on MATH and 74 percent in the other",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "LLMs Encode Their Failures: Predicting Success from Pre-Generation Activations",
+                    "url": "https://consensus.app/papers/details/373e7f7191ab504cab5962ba051fa9ca/?utm_source=claude_desktop",
+                    "authors": "William Lugoloobi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 79,
+                    "title": "LLM Router: Rethinking Routing with Prefill Activations",
+                    "url": "https://consensus.app/papers/details/f61a71b8813e54aea5372cf046c91da5/?utm_source=claude_desktop",
+                    "authors": "Tanay Varshney et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study propose to stop routing collapse?": [
         {
             "area": "llm_apis",
@@ -27749,6 +28534,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study say should drive format choice?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-55",
+            "claim": "JSON is not always the most efficient output format: CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance",
+            "grade": "moderate",
+            "boundary": "One 2026 study on local open models and commercial lightweight models, measuring correctness, latency and tokens",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "Research on Structured Output of Large Language Models Based on Dual-Dimensional Testing",
+                    "url": "https://consensus.app/papers/details/53a4c56247b45c69bae682b35d66b5d9/?utm_source=claude_desktop",
+                    "authors": "Chao Zhang",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study see these models do?": [
         {
             "area": "llm_apis",
@@ -27768,6 +28572,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 study separate for speed and safety?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-126",
+            "claim": "Invoking a tool while the user's instruction is still arriving saves time but risks missing arguments and the wrong tool, and committing only when the tool state is complete improved accuracy",
+            "grade": "moderate",
+            "boundary": "One 2026 study on Glaive Function Calling v2 with incrementally arriving instructions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "Think-Commit Decoupling for Accelerated and Reliable Tool Invocation in LLM Agents",
+                    "url": "https://consensus.app/papers/details/26e8fdab653c5ea386cd519dec20f0c1/?utm_source=claude_desktop",
+                    "authors": "Xun Lu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study treat as the control knob?": [
         {
             "area": "llm_apis",
@@ -27782,6 +28605,44 @@ exports.citationsByStem = {
                     "title": "DRLLMS: Network-Adaptive Reasoning Control for Interactive LLM Streaming",
                     "url": "https://consensus.app/papers/details/3368074200395859b005c8ebe001303a/?utm_source=claude_desktop",
                     "authors": "Tao Lyu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 study's finding suggest you do?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-21",
+            "claim": "Schema field descriptions act as a second instruction channel: when they conflicted with the prompt, accuracy fell by 5 to 45 points, Claude Haiku 4.5 from 52.5 to 7 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 study, ten configurations from two vendors including GPT-4.1, GPT-5.4 and GPT-5.5",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Your Prompt Is Not the Only Prompt: How Much Do LLMs Weight Structured-Output Schema Descriptions?",
+                    "url": "https://consensus.app/papers/details/b886fe4c6ef55bc5920690179216b883/?utm_source=claude_desktop",
+                    "authors": "Sin-Ying Lin",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2026 test of six commercial routers find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-60",
+            "claim": "Six commercial LLM routers across 14 settings did no better than a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse",
+            "grade": "moderate",
+            "boundary": "One 2026 study on a benchmark of eight task categories. The authors trace the gap to routers that ignore difficulty and prefer short queries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Dynamic LLM Routers are Often Misguided",
+                    "url": "https://consensus.app/papers/details/cc8e4e1ff5695a20924f856deeaf60f1/?utm_source=claude_desktop",
+                    "authors": "Sam Wang et al.",
                     "year": 2026
                 }
             ]
@@ -27854,6 +28715,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e5de94bec66b573d8dd84bb3b6a354d4/?utm_source=claude_desktop",
                     "authors": "Peikai Li et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 22,140-run factorial study find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-17",
+            "claim": "The effect of structured output is model-specific and can reverse between models on one task: it raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent",
+            "grade": "moderate",
+            "boundary": "100 radiology cases, plus a 22,140-run factorial study where o3-mini improved under structure and the GPT-4o family degraded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Influence of structured output constraints on GPT-5-Thinking, Gemini 2.5 Pro, and open-weight LLMs for radiology protocol selection",
+                    "url": "https://consensus.app/papers/details/1da01904be6a5215aec90f9531cfcbb8/?utm_source=claude_desktop",
+                    "authors": "M. Bahaaeldin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "Compound Prompt Constraints in LLM Code Generation: A Factorial Study of Format, Persona, and Urgency",
+                    "url": "https://consensus.app/papers/details/5aca4483b99f56609cc0a06c02011244/?utm_source=claude_desktop",
+                    "authors": "Shrenik Jadhav et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -28063,6 +28950,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8548b7d2ab0f5e2092c1c3f46a8228ea/?utm_source=claude_desktop",
                     "authors": "Vishal Pandey et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a benchmark built from real user instructions find?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-06",
+            "claim": "When an instruction omits a required argument, models tend to invent a value and call the tool rather than ask the user",
+            "grade": "moderate",
+            "boundary": "2024 models on a benchmark built from real user instructions. Prompting the model to ask when needed improved the result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Learning to Ask: When LLM Agents Meet Unclear Instruction",
+                    "url": "https://consensus.app/papers/details/1eabd136edba5e72a22c51a0ac39abdb/?utm_source=claude_desktop",
+                    "authors": "Wenxuan Wang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -30178,6 +31084,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a ten-model study find about model scale?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-93",
+            "claim": "Calls to tools that do not exist concentrate on the raw-JSON invocation surface rather than native tool calling, and model scale does not prevent them: a 675B model matched a 7B to 8B one",
+            "grade": "moderate",
+            "boundary": "Ten hosted models in 2026, 322 hallucinated calls. Merging several MCP servers into one namespace caused new ones, even in frontier models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Closed-World Resolution Against Tool Hallucination in LLM Agents",
+                    "url": "https://consensus.app/papers/details/d70e9768f8005db896c00672784a8657/?utm_source=claude_desktop",
+                    "authors": "Lax Iyer",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a test of six commercial routers find?": [
         {
             "area": "llm_apis",
@@ -32032,6 +32957,53 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did drafting freely before constraining do in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-15",
+            "claim": "Letting the model reason before it formats recovers most of the accuracy that structured output costs: a reasoning field before the answer field, a free draft before constrained decoding, or a second formatting pass",
+            "grade": "strong",
+            "boundary": "Five 2026 studies on open-weight and API models, including Claude Sonnet 4.6 and Opus 4.7. A required reasoning field raised schema-only accuracy by 15 to 24 points where there was headroom",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Structure Tax: How Structured Output affects LLMs Performance",
+                    "url": "https://consensus.app/papers/details/23f9ab5cd0435092972186d797d2b9b5/?utm_source=claude_desktop",
+                    "authors": "Vineet Kumar et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 21,
+                    "title": "Your Prompt Is Not the Only Prompt: How Much Do LLMs Weight Structured-Output Schema Descriptions?",
+                    "url": "https://consensus.app/papers/details/b886fe4c6ef55bc5920690179216b883/?utm_source=claude_desktop",
+                    "authors": "Sin-Ying Lin",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "The Format Tax",
+                    "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
+                    "authors": "Ivan Lee et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Capacity, Not Format: Rethinking Structured Reasoning Failures",
+                    "url": "https://consensus.app/papers/details/3a59e70beb1c5d29863e3a0f860e3005/?utm_source=claude_desktop",
+                    "authors": "Heng Fan",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding",
+                    "url": "https://consensus.app/papers/details/6c80301daed95497bbf043c43ee9555f/?utm_source=claude_desktop",
+                    "authors": "A. Reddy et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did eager version pruning change?": [
         {
             "area": "databases",
@@ -32496,6 +33468,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c15457f004325789909055df8acbdd9d/?utm_source=claude_desktop",
                     "authors": "Giuseppe Romeo et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did fair queuing give short requests in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-114",
+            "claim": "Client-side scheduling against a black-box LLM API needs only a coarse estimate of each request's output size, and removing it inflated short-request p95 latency by up to 5.8 times",
+            "grade": "moderate",
+            "boundary": "One 2026 controlled evaluation of a client-side scheduler",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Scheduling the Unschedulable: Taming Black-Box LLM Inference at Scale",
+                    "url": "https://consensus.app/papers/details/90af4159a04d52929eba0ee20818b994/?utm_source=claude_desktop",
+                    "authors": "Ren-Zhong Yuan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -43708,6 +44699,25 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did this cost in completion time in 2025?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-99",
+            "claim": "When independent clients share one quota, plain exponential backoff causes excessive retries, and adaptive client-side retry scheduling cut HTTP 429 errors by up to 97.3 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 emulation with real-world traces and up to 100 clients, on HTTP APIs in general rather than one LLM provider",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "Rethinking HTTP API Rate Limiting: A Client-Side Approach",
+                    "url": "https://consensus.app/papers/details/8968d29ffd265924ab5e52314e0ba9dd/?utm_source=claude_desktop",
+                    "authors": "Behrooz Farkiani et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What did this do to calibration error in 2025?": [
@@ -58022,6 +59032,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the evidence predict for the call's time?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-108",
+            "claim": "The time of a call is driven by the number of tokens generated rather than the number read, and longer reasoning chains raise latency linearly",
+            "grade": "moderate",
+            "boundary": "A 2022 study of nine public models, a 2025 study on Qwen2.5-14B and a 2026 analysis of vision-language decoders",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "LLMEffiChecker: Understanding and Testing Efficiency Degradation of Large Language Models",
+                    "url": "https://consensus.app/papers/details/a293367543a95b71a8d3db2755d90db8/?utm_source=claude_desktop",
+                    "authors": "Xiao-Ning Feng et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 114,
+                    "title": "TokenSkip: Controllable Chain-of-Thought Compression in LLMs",
+                    "url": "https://consensus.app/papers/details/019024f618ec516ea0a3bee995e85d1f/?utm_source=claude_desktop",
+                    "authors": "He-Ming Xia et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 115,
+                    "title": "Rethinking Model Efficiency: Multi-Agent Inference with Large Models",
+                    "url": "https://consensus.app/papers/details/8e105216345e56c294a411193312478e/?utm_source=claude_desktop",
+                    "authors": "Si-Xun Dong et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the evidence predict for their skills?": [
         {
             "area": "ai_workflow",
@@ -64434,6 +65477,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What failure can this check miss, per a 2026 study?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-22",
+            "claim": "As nested output grows more complex, models put correct values in the wrong place before they get values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity",
+            "grade": "moderate",
+            "boundary": "Six 2026 models from 7B to frontier. Qwen2.5-7B misplaced 74 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Where vs What: Decomposing Structural and Content Failures in LLM-Generated Structured Outputs",
+                    "url": "https://consensus.app/papers/details/1c6a755e3e7e51e9a0f94e652a4926e2/?utm_source=claude_desktop",
+                    "authors": "Yiwen Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What failure does chaos engineering address that testing does not?": [
         {
             "area": "observability",
@@ -64985,6 +66047,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
                     "authors": "Kang-il Park et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What gets harder in private deployments, per 2026 work?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-107",
+            "claim": "Behind an enterprise API gateway, identity and SDK choices changed runtime behavior and private deployments made faults harder to localize",
+            "grade": "moderate",
+            "boundary": "One 2026 study of production LLM services behind an enterprise API management layer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Large Language Models as a Stress Test for Enterprise API Gateways",
+                    "url": "https://consensus.app/papers/details/27bda4bd5882568f9dfbbea761f3f5e1/?utm_source=claude_desktop",
+                    "authors": "Zi-Xin Wang",
+                    "year": 2026
                 }
             ]
         }
@@ -66360,6 +67441,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f05fbce12cfc5c409908a6bf57070c2e/?utm_source=claude_desktop",
                     "authors": "Adnan Alhomssi et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What happened under a hard tool-call schema in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-19",
+            "claim": "Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent",
+            "grade": "moderate",
+            "boundary": "Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. Frontier models were not measured this way",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models",
+                    "url": "https://consensus.app/papers/details/ee17c0bc7af550088964b69ccf332aad/?utm_source=claude_desktop",
+                    "authors": "Jaideep Ray",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding",
+                    "url": "https://consensus.app/papers/details/6c80301daed95497bbf043c43ee9555f/?utm_source=claude_desktop",
+                    "authors": "A. Reddy et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -69687,6 +70794,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What helped recovery more in a 2026 benchmark?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-10",
+            "claim": "Perturbed or unreliable tool output is the dominant failure point for tool-calling agents, and good performance with clean tools does not predict recovery from recoverable tool failures",
+            "grade": "moderate",
+            "boundary": "Two 2026 benchmarks, seven models in one. Recovery hints helped more than extra inference budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "ToolRobustBench: Stage-Wise Perturbation Evaluation and Failure Diagnosis for Tool-Calling Agents",
+                    "url": "https://consensus.app/papers/details/821d89ab7f8d5af2a99fbfc27d409852/?utm_source=claude_desktop",
+                    "authors": "YiShan Zheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 14,
+                    "title": "Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability",
+                    "url": "https://consensus.app/papers/details/d402536b68e0515a806f242d223cb40f/?utm_source=claude_desktop",
+                    "authors": "Yang Tian et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What helped retrieval separate such chunks in a 2026 study?": [
         {
             "area": "context_retrieval",
@@ -69820,6 +70953,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/81f80c44b9ee58e398c9efcf1efec27d/?utm_source=claude_desktop",
                     "authors": "José Guilherme Marques dos Santos et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What hit rate did a 2026 cost study measure there?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-37",
+            "claim": "Query-aware prompt compression changes the prompt prefix on every call and so defeats prefix caching: on a public agent benchmark it cost 40.1 percent more than no optimization",
+            "grade": "moderate",
+            "boundary": "One 2026 study on the Claude Sonnet 4.6 API, which also measured a cache hit rate near 0.83 below about 3,500 tokens",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Cache-Aware Prompt Compression:A Two-Tier Cost Model for LLM API Caching",
+                    "url": "https://consensus.app/papers/details/54da3359afc5564795e187c4134f44a9/?utm_source=claude_desktop",
+                    "authors": "Yangfan Song",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What hit rate does this need to break even?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-83",
+            "claim": "Semantic cache hit rates vary by query category: high-repetition categories such as code reached 40 to 60 percent, while volatile or low-repetition categories reached 5 to 15 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 analysis of heterogeneous LLM serving workloads. It also found one fixed threshold gave false hits in dense embedding regions and missed paraphrases in sparse ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Category-Aware Semantic Caching for Heterogeneous LLM Workloads",
+                    "url": "https://consensus.app/papers/details/032752b7f2b6583a9d8c440cbf2b55c0/?utm_source=claude_desktop",
+                    "authors": "Chen Wang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -77458,6 +78629,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What made size-aware scheduling hard in a public trace?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-69",
+            "claim": "The observable features of a request predict its output length poorly, so scheduling by expected size at arrival is hard",
+            "grade": "moderate",
+            "boundary": "The same 2025 to 2026 Apertus trace",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Where the Time Goes: Analysis of a Public LLM Serving System",
+                    "url": "https://consensus.app/papers/details/ecd8977d4aa25c07bf72532a4f0df1ac/?utm_source=claude_desktop",
+                    "authors": "Ehsan Yousefzadeh-Asl-Miandoab et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What made test outcomes hardest to predict?": [
         {
             "area": "databases",
@@ -81270,6 +82460,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What quality cost did a 2025 study measure for this?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-62",
+            "claim": "Sampling several answers from a small model and keeping the best one lets a router cut cost by up to 60 percent with under a 1 percent quality drop",
+            "grade": "moderate",
+            "boundary": "One 2025 study on real-world datasets, small open models against a large one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute",
+                    "url": "https://consensus.app/papers/details/73d082688c81538f99d1268283b4d715/?utm_source=claude_desktop",
+                    "authors": "Dujian Ding et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What raised adoption most?": [
         {
             "area": "security",
@@ -83112,6 +84321,25 @@ exports.citationsByStem = {
         }
     ],
     "What share did a 2026 pilot find routine?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-66",
+            "claim": "In a production customer-service workload, over 70 percent of queries were routine and within reach of smaller models, and routing cut p99 latency from 1,847 to 387 ms",
+            "grade": "moderate",
+            "boundary": "One 8-week 2026 enterprise pilot, about 5,000 queries a day",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "RouteNLP: Closed-Loop LLM Routing with Conformal Cascading and Distillation Co-Optimization",
+                    "url": "https://consensus.app/papers/details/2405acd6f29c59c8a2a8ff723d19bf4d/?utm_source=claude_desktop",
+                    "authors": "Dong Guo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share did a 2026 study find routine?": [
         {
             "area": "llm_apis",
             "claimId": "llm_apis-66",
@@ -88442,6 +89670,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What trade-off did a single threshold force in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-88",
+            "claim": "Verifying near-miss cache candidates with an LLM judge off the critical path served curated answers to 2.4 to 3.9 times more requests with no added latency",
+            "grade": "moderate",
+            "boundary": "One 2026 trace-driven simulation on conversational and search traffic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Asynchronous Verified Semantic Caching for Tiered LLM Architectures",
+                    "url": "https://consensus.app/papers/details/94479ad684eb574dbf3ae38e43cf88bb/?utm_source=claude_desktop",
+                    "authors": "Asmita Singh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What trade-off did it report for human review?": [
         {
             "area": "context_retrieval",
@@ -88952,6 +90199,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b1be3724892655078d8b7b44da269a3e/?utm_source=claude_desktop",
                     "authors": "Marko Leppänen et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What validity did constrained decoding reach in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-51",
+            "claim": "Constrained decoding takes schema validity to 100 percent on small models but does not reliably raise semantic accuracy, and it can lower it for smaller models and complex grammars",
+            "grade": "strong",
+            "boundary": "Three 2026 studies on 0.5B to 8B open models, including Qwen2.5, SmolLM2 and 11 on-device models. Frontier API models were not measured this way",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models",
+                    "url": "https://consensus.app/papers/details/ee17c0bc7af550088964b69ccf332aad/?utm_source=claude_desktop",
+                    "authors": "Jaideep Ray",
+                    "year": 2026
+                },
+                {
+                    "n": 67,
+                    "title": "Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap",
+                    "url": "https://consensus.app/papers/details/bc93cf25ad62511abd46c208f4032e88/?utm_source=claude_desktop",
+                    "authors": "Akash Chavan",
+                    "year": 2026
+                },
+                {
+                    "n": 68,
+                    "title": "StructureBench: A Unified Benchmark Suite for Multi-Scenario Structured Generation Tasks with On-Device Models",
+                    "url": "https://consensus.app/papers/details/9bcc0308f2cf5b5290786eb6b6c65cfa/?utm_source=claude_desktop",
+                    "authors": "Xiao-Kun Xiong et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -90813,6 +92093,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "When did a 2024 repository study find most changes happen?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-105",
+            "claim": "Only 21.9 percent of prompt changes in LLM-integrated repositories were documented in their commit messages, and changes could introduce logical inconsistencies",
+            "grade": "moderate",
+            "boundary": "1,262 prompt changes across 243 GitHub repositories, 2024. The prompt wording itself belongs to `prompting`; this row is the change record",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Prompting in the Wild: An Empirical Study of Prompt Evolution in Software Repositories",
+                    "url": "https://consensus.app/papers/details/8c6f173e8c345deea3b9b812a76c974f/?utm_source=claude_desktop",
+                    "authors": "Mahan Tafreshipour et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "When did a large model finish sooner in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-109",
+            "claim": "A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy",
+            "grade": "moderate",
+            "boundary": "One 2026 study of vision-language models on simulated and real benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Rethinking Model Efficiency: Multi-Agent Inference with Large Models",
+                    "url": "https://consensus.app/papers/details/8e105216345e56c294a411193312478e/?utm_source=claude_desktop",
+                    "authors": "Si-Xun Dong et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "When did a non-cheapest plan measure faster?": [
         {
             "area": "databases",
@@ -91727,6 +93045,25 @@ exports.citationsByStem = {
                     "title": "The Format Tax",
                     "url": "https://consensus.app/papers/details/67e576c34d7b5ec9b21906a6b5307ca4/?utm_source=claude_desktop",
                     "authors": "Ivan Lee et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did a 2026 study find the reliability bottleneck moves?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-106",
+            "claim": "In self-hosted open models, most reliability failures came from the deployment stack rather than from the model",
+            "grade": "moderate",
+            "boundary": "705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Why Does the LLM Stop Computing: An Empirical Study of User-Reported Failures in Open-Source LLMs",
+                    "url": "https://consensus.app/papers/details/cf75c4b4ba3d51c4bc83b240d5523542/?utm_source=claude_desktop",
+                    "authors": "Guang-Ba Yu et al.",
                     "year": 2026
                 }
             ]
@@ -94711,6 +96048,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where should the rule be enforced, given 2025 findings?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-09",
+            "claim": "Frontier models frequently break format rules written into a tool parameter description, such as an ISO date format, even when the argument is otherwise right",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark of 750 cases, on models including GPT-5 and Claude 4.1 Opus",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Instruction-Following Evaluation in Function Calling for Large Language Models",
+                    "url": "https://consensus.app/papers/details/07cbef01cd2c5fc49b0916a083a4eba4/?utm_source=claude_desktop",
+                    "authors": "Nikolai Skripko",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where should the work go?": [
         {
             "area": "observability",
@@ -96707,6 +98063,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which change breaks that reuse?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-116",
+            "claim": "Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half",
+            "grade": "moderate",
+            "boundary": "Enterprise-scale use of an open KV cache layer with vLLM and SGLang, reported in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference",
+                    "url": "https://consensus.app/papers/details/65b7eca34ea6591cb1acd95c7c7741cd/?utm_source=claude_desktop",
+                    "authors": "Yuhan Liu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which change did 2024 and 2025 studies find most reliable?": [
         {
             "area": "llm_fundamentals",
@@ -98452,6 +99827,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which declined less as chains grew in 2025?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-34",
+            "claim": "Accuracy generally declines as reasoning chains grow, even when problem difficulty is controlled, and newer generations decline less",
+            "grade": "moderate",
+            "boundary": "o1-mini and o3-mini on Omni-MATH in 2025, and a 2026 budget sweep. This is correlation over chains, not proof that cutting a chain helps",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "The relationship between reasoning and performance in large language models—o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 46,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which describes reality better?": [
         {
             "area": "system_design",
@@ -98639,6 +100040,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/134f6bdef7d15e2f9940c470a84e8319/?utm_source=claude_desktop",
                     "authors": "T. Chen et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which did a 2024 matched-budget study favor?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-74",
+            "claim": "Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent",
+            "grade": "moderate",
+            "boundary": "2024 code models of several sizes on five tasks. Without unit tests to select the winner, ranking the small model's outputs fell short of the large model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "The Larger the Better? Improved LLM Code-Generation via Budget Reallocation",
+                    "url": "https://consensus.app/papers/details/59a1358baa36595e85a2b3cb1ff157aa/?utm_source=claude_desktop",
+                    "authors": "Michael Hassid et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -100509,6 +101929,46 @@ exports.citationsByStem = {
                     "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
                     "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
                     "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which gave higher selection accuracy in a 2026 study?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-01",
+            "claim": "Tool-calling accuracy falls as more tools are offered at once: by 7 to 85 percent in long-context models, and tool selection fell to 13.62 percent when every MCP tool was shown against 43.13 percent with a retrieved shortlist",
+            "grade": "strong",
+            "boundary": "2025 and 2026 models. On Claude Sonnet 4.6 an adaptive short list gave 93.1 percent against 87.1 percent with a fixed list of five, so the length of the list matters as well as its content",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "LongFuncEval: Measuring the effectiveness of long context models for function calling",
+                    "url": "https://consensus.app/papers/details/7065b46d479953eeb85434b51a014c27/?utm_source=claude_desktop",
+                    "authors": "K. Kate et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 2,
+                    "title": "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation",
+                    "url": "https://consensus.app/papers/details/4b802b3e07195fddbea8438a18d45a47/?utm_source=claude_desktop",
+                    "authors": "Tiantian Gan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 3,
+                    "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+                    "url": "https://consensus.app/papers/details/a44b9a4e92fe5aaea752e564e036d225/?utm_source=claude_desktop",
+                    "authors": "Vyzantinos Repantis et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
                     "year": 2026
                 }
             ]
@@ -102562,6 +104022,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which metric did a 2026 streaming study find more telling?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-72",
+            "claim": "For a reasoning model, the reasoning that runs before the answer is the main delay before the user sees usable content",
+            "grade": "moderate",
+            "boundary": "One 2026 study of chain-of-thought streaming under varied network bandwidth",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "DRLLMS: Network-Adaptive Reasoning Control for Interactive LLM Streaming",
+                    "url": "https://consensus.app/papers/details/3368074200395859b005c8ebe001303a/?utm_source=claude_desktop",
+                    "authors": "Tao Lyu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which metric leads?": [
         {
             "area": "agile",
@@ -102707,6 +104186,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
                     "authors": "Guang-Rui Fan et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which model led a 2025 multi-hop benchmark?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-04",
+            "claim": "Multi-hop tool use, where each call needs the result of the one before, is unsolved: the best of 14 models, GPT-4o, reached 49.04 percent",
+            "grade": "moderate",
+            "boundary": "995 queries, five 2024 and 2025 families: LLaMA3.1, Qwen2.5, Gemini1.5, Claude3.5 and GPT",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "ToolHop: A Query-Driven Benchmark for Evaluating Large Language Models in Multi-Hop Tool Use",
+                    "url": "https://consensus.app/papers/details/a9faef6b492d5f2da269e77a72a8e7f2/?utm_source=claude_desktop",
+                    "authors": "Junjie Ye et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -104867,6 +106365,25 @@ exports.citationsByStem = {
                     "title": "Why and When Agentic Pull Requests are (not) Accepted: An Exploratory Study",
                     "url": "https://consensus.app/papers/details/70a810418c705862939a22a582514cb5/?utm_source=claude_desktop",
                     "authors": "M. Strauß et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which queries did a 2026 cascade reserve for expensive models?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-67",
+            "claim": "A cluster-then-escalate cascade kept 97 to 99 percent of the strongest model's accuracy while cutting time per output token",
+            "grade": "moderate",
+            "boundary": "One 2026 study. The cascade needs only correctness labels and adapts when the model pool changes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Cluster, Route, Escalate: Cascaded Framework for Cost-Aware LLM Serving",
+                    "url": "https://consensus.app/papers/details/dec219bf885a531ebee7102d709683c8/?utm_source=claude_desktop",
+                    "authors": "Yasmin Moslem et al.",
                     "year": 2026
                 }
             ]
@@ -107479,6 +108996,51 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which tasks did naive segment reuse struggle with in 2026?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-119",
+            "claim": "Exact-prefix caching misses content that repeats after a different prefix: on a retrieval-style workload it reached a 3.3 percent token hit rate where segment reuse reached 63.9 percent, and reusing such chunks with selective recomputation cut time to first token 2.2 to 3.3 times",
+            "grade": "moderate",
+            "boundary": "A 2026 vLLM testbed and a 2024 study on six open models. Cross-document reasoning suffered under naive segment reuse",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "KV-Repurpose: A Testbed for Evaluating Non-Prefix KV-Cache Reuse",
+                    "url": "https://consensus.app/papers/details/e4c8ee7fb5da57e9a28a085f01de1ef1/?utm_source=claude_desktop",
+                    "authors": "Taiga Ikeda et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 126,
+                    "title": "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion",
+                    "url": "https://consensus.app/papers/details/1ee2e7f16d0b50e7b8d4b212863fcb30/?utm_source=claude_desktop",
+                    "authors": "Jia-Yi Yao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which tasks went best for most models in 2025?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-76",
+            "claim": "Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost",
+            "grade": "moderate",
+            "boundary": "Eleven proprietary and open-weight models on ten tasks in 2025, judged by an LLM-based evaluation. Conceptual tasks challenged most models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Sustainability via LLM Right-sizing",
+                    "url": "https://consensus.app/papers/details/8662a804147755ebb123801ca625a21d/?utm_source=claude_desktop",
+                    "authors": "Jennifer Haase et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which technique finds them cheaply?": [
         {
             "area": "software_testing",
@@ -107964,6 +109526,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which two reuse patterns did a 2026 study separate?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-117",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently",
+            "grade": "moderate",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "Not All Tokens Are Worth Caching: Learning Semantic-Aware Eviction for LLM Prefix Caches",
+                    "url": "https://consensus.app/papers/details/9ce3c2426c0356119745c72f01d0380b/?utm_source=claude_desktop",
+                    "authors": "Shao-Ke Fang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which two survived?": [
         {
             "area": "software_testing",
@@ -108230,6 +109811,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
                     "authors": "Muhammad Firhard Roslan et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which was most resilient to format in a 2025 study?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-18",
+            "claim": "On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects",
+            "grade": "moderate",
+            "boundary": "One 2025 study across eight reasoning tasks. OpenAI o3 was more resilient to output format than GPT-4o and GPT-4.1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Quantifying the Impact of Structured Output Format on Large Language Models through Causal Inference",
+                    "url": "https://consensus.app/papers/details/2b93f53aaf3251d8b00bc976754392fc/?utm_source=claude_desktop",
+                    "authors": "Han Yuan et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -109427,6 +111027,25 @@ exports.citationsByStem = {
                     "title": "BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute",
                     "url": "https://consensus.app/papers/details/73d082688c81538f99d1268283b4d715/?utm_source=claude_desktop",
                     "authors": "Dujian Ding et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why did a 2025 study find this wastes retries?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-99",
+            "claim": "When independent clients share one quota, plain exponential backoff causes excessive retries, and adaptive client-side retry scheduling cut HTTP 429 errors by up to 97.3 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 emulation with real-world traces and up to 100 clients, on HTTP APIs in general rather than one LLM provider",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "Rethinking HTTP API Rate Limiting: A Client-Side Approach",
+                    "url": "https://consensus.app/papers/details/8968d29ffd265924ab5e52314e0ba9dd/?utm_source=claude_desktop",
+                    "authors": "Behrooz Farkiani et al.",
                     "year": 2025
                 }
             ]

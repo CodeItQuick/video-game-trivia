@@ -726,5 +726,203 @@ const llmApisMidQuestions = [
         tags: ['Failures & Maintenance', 'Rate Limits'],
         explanation: 'A 2026 enterprise gateway study found that the latency, cost and quota profile of LLM requests made retries and rate limiting more disruptive than conventional workloads, and an agent study ranked rate limiting the most damaging injected fault.'
     },
+    {
+        setup: 'Your queries need several tool calls in sequence, each using the last result.',
+        question: 'Which model led a 2025 multi-hop benchmark?',
+        a: 'Claude 3.5, near 80 percent',
+        b: 'LLaMA 3.1, near 60 percent',
+        c: 'GPT-4o, near 49 percent',
+        e: 'Gemini 1.5, near 90 percent',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Multi-Hop Calls'],
+        explanation: 'A 2025 benchmark of 995 multi-hop queries across 14 models from the LLaMA3.1, Qwen2.5, Gemini1.5, Claude3.5 and GPT families found the best, GPT-4o, reached 49.04 percent. Dependent tool calls were far from solved.'
+    },
+    {
+        setup: 'Your benchmark uses clean, complete instructions, so models never meet a missing argument.',
+        question: 'What did a benchmark built from real user instructions find?',
+        a: 'Real instructions are always complete',
+        b: 'Models ask whenever a value is missing',
+        c: 'Models invent missing values and call',
+        e: 'Models refuse incomplete requests',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Missing Arguments'],
+        explanation: 'A 2024 benchmark built from real user instructions found that, due to next-token training, models tend to generate a missing argument arbitrarily and call the tool, which risks hallucinated actions. An ask-when-needed prompt improved results.'
+    },
+    {
+        setup: 'You weigh free-form chain of thought against a structured reasoning template before each tool call.',
+        question: 'How much did templates cut tool-use errors in 2025?',
+        a: 'Not at all in any test',
+        b: 'By about 50 percent',
+        c: 'By 3 to 12 percent',
+        e: 'By about 90 percent',
+        mmr: 200,
+        tags: ['Tool Calling & Selection', 'Reasoning Before Calls'],
+        explanation: 'A 2025 study found free-form chain of thought insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative across several open and closed model series.'
+    },
+    {
+        setup: 'In a 2026 code study, you test structured output on o3-mini and on the GPT-4o family.',
+        question: 'What did a 22,140-run factorial study find?',
+        a: 'Both improved under structure',
+        b: 'Both degraded under structure',
+        c: 'o3-mini improved, GPT-4o degraded',
+        e: 'Neither changed under structure',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Model Choice'],
+        explanation: 'A 22,140-run factorial study found o3-mini improved under structured output while the GPT-4o family degraded, and a radiology study saw Gemini 2.5 Pro gain while GPT-5-Thinking lost. The direction of the effect is model-specific.'
+    },
+    {
+        setup: 'You compare GPT-4o, GPT-4.1 and o3 on how much output format changes their reasoning.',
+        question: 'Which was most resilient to format in a 2025 study?',
+        a: 'OpenAI GPT-4o',
+        b: 'OpenAI GPT-4.1',
+        c: 'OpenAI o3',
+        e: 'All three equally',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Causal Measurement'],
+        explanation: 'A 2025 causal-inference study across eight reasoning tasks found OpenAI o3 more resilient to output format than GPT-4o and GPT-4.1, and no causal effect of structured output on GPT-4o in 43 of 48 scenarios.'
+    },
+    {
+        setup: 'A 1.5B model calls a calendar tool correctly 91.5 percent of the time with prompt-only JSON.',
+        question: 'What happened under a hard tool-call schema in 2026?',
+        a: 'It rose to 100 percent',
+        b: 'It stayed at 91.5 percent',
+        c: 'It fell to 48 percent',
+        e: 'It fell to 0 percent',
+        mmr: 200,
+        tags: ['Structured Output & Schemas', 'Constraint Tax'],
+        explanation: 'In a 2026 study, Qwen2.5-1.5B reached 91.5 percent executable accuracy with prompt-only JSON and 48.0 percent under the same hard tool-call schema, while both modes were 100 percent schema-valid. The error was semantic, not structural.'
+    },
+    {
+        setup: 'You plan to cache the full context of each agent call, tool results included.',
+        question: 'What did a 2026 study find full-context caching could do?',
+        a: 'Always give the best savings',
+        b: 'Remove every cache miss',
+        c: 'Increase latency in some cases',
+        e: 'Lower cost by 99 percent',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Cache Boundaries'],
+        explanation: 'A 2026 study across three providers found caching the full context, dynamic tool results included, could increase latency, while caching only the stable prefix and leaving dynamic results out gave more consistent savings.'
+    },
+    {
+        setup: 'Your prefix cache serves multi-turn chats and templated single-turn requests together.',
+        question: 'Which two reuse patterns did a 2026 study separate?',
+        a: 'Hot and cold reuse',
+        b: 'Local and remote reuse',
+        c: 'Session and structural reuse',
+        e: 'Exact and fuzzy reuse',
+        mmr: 200,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A 2026 eviction study separated session reuse in multi-turn requests from structural reuse in templated single-turn requests, and found reuse rates differ by up to 756 times across prompt parts. One eviction rule for both patterns wastes cache.'
+    },
+    {
+        setup: 'You compare o1-mini and o3-mini on how accuracy changes as their reasoning chains grow.',
+        question: 'Which declined less as chains grew in 2025?',
+        a: 'The older o1-mini',
+        b: 'Both declined equally',
+        c: 'The newer o3-mini',
+        e: 'Neither one declined',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Reasoning Length'],
+        explanation: 'A 2025 study on Omni-MATH found accuracy generally declined as reasoning chains grew, even at controlled difficulty, and the newer o3-mini declined less than o1-mini: it thinks harder, not longer.'
+    },
+    {
+        setup: 'Your router estimates cost and quality for every model and strategy pair before it chooses.',
+        question: 'What did a 2025 study call this lookup?',
+        a: 'A model leaderboard',
+        b: 'A price list',
+        c: 'A routing table',
+        e: 'A cache index',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Strategy Routing'],
+        explanation: 'A 2025 study learned vector representations of models and reasoning strategies, built a routing table that estimates cost and performance for each pair, and consulted it per query. It matched the best single model at up to 60 percent lower cost.'
+    },
+    {
+        setup: 'You assume a model finds the same problems hard that humans find hard.',
+        question: 'What did a 2026 study of paired results find?',
+        a: 'Model and human difficulty match',
+        b: 'Humans find more problems hard',
+        c: 'Model difficulty differs from human',
+        e: 'Difficulty is random for models',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Routing Signals'],
+        explanation: 'A 2026 study using problems with both human and model results found models encode a model-specific notion of difficulty distinct from human difficulty, and the gap grew with extended reasoning. Probes on that signal routed queries at up to 70 percent lower cost.'
+    },
+    {
+        setup: 'You assume that a smaller model always uses less energy for the same task.',
+        question: 'What did a 2026 study of 70 small models find?',
+        a: 'Smaller models always used less energy',
+        b: 'Energy gains always bought accuracy',
+        c: 'Smaller was not automatically efficient',
+        e: 'Energy use was the same for all',
+        mmr: 200,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2026 study of 70 or more small models from 2023 to 2025 challenged common assumptions: smaller models were not automatically more efficient, more energy did not guarantee better results, and the last points of performance cost orders of magnitude more energy.'
+    },
+    {
+        setup: 'Your scheduler must order requests before their outputs are known.',
+        question: 'What made size-aware scheduling hard in a public trace?',
+        a: 'Prompt length was always zero',
+        b: 'Outputs were all the same length',
+        c: 'Input features predicted output poorly',
+        e: 'Requests arrived too slowly',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Length Prediction'],
+        explanation: 'A 2025 to 2026 trace of 337,000 requests found observable input features were weak predictors of output length, which makes size-aware scheduling at arrival difficult, and a large share of requests were dominated by prefill or queuing rather than decoding.'
+    },
+    {
+        setup: 'Your streaming interface releases text in uneven bursts as fast as it arrives.',
+        question: 'What did a 2026 pacing system align delivery with?',
+        a: 'The server\'s token generation rate',
+        b: 'A fixed one-second display tick',
+        c: 'The reader\'s rhythm and task complexity',
+        e: 'The network\'s packet size limits',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Token Pacing'],
+        explanation: 'A 2026 study built a scheduler that aligned text delivery with individual reading rhythms and task complexity in structured units. In a controlled study of 24 people on programming tasks, it reduced frustration against standard streaming.'
+    },
+    {
+        setup: 'Your assistant can plan a tool call while instructions still arrive, or wait for the whole message.',
+        question: 'What did a 2026 study separate for speed and safety?',
+        a: 'Reading and writing',
+        b: 'Prompting and parsing',
+        c: 'Planning and execution',
+        e: 'Retrieval and ranking',
+        mmr: 200,
+        tags: ['Latency & Streaming', 'Early Invocation'],
+        explanation: 'A 2026 study separated internal tool planning from external tool execution, called think-commit decoupling, so the agent could plan early while committing a call only when the tool state was complete and stable.'
+    },
+    {
+        setup: 'Your app depends on a fine-tuned model that its provider will retire.',
+        question: 'How large was the median such migration?',
+        a: 'About 6 added lines',
+        b: 'About 60 added lines',
+        c: 'Nearly 700 added lines',
+        e: 'Over 10,000 added lines',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Migration Effort'],
+        explanation: 'A 2024 to 2026 study of migrations off retired OpenAI, Anthropic and Google models found a median of 6 added lines for prompt-only applications and nearly 700 for fine-tuned ones. Fine-tuning raises the cost of every retirement.'
+    },
+    {
+        setup: 'An upgrade loses 2 points on aggregate, so you plan to skip it.',
+        question: 'What did a 2026 item-level study find inside aggregate losses?',
+        a: 'Only regressions on every item',
+        b: 'No change on any single item',
+        c: 'Many items that reliably improved',
+        e: 'Losses only in mathematics',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Model Upgrades'],
+        explanation: 'Across GPT-5.4 to GPT-5.6 upgrades in 2026, edges with aggregate losses still held up to 10.7 percent of items that reliably improved, and edges with gains held up to 8.3 percent that regressed. Read item-level results for the items you care about.'
+    },
+    {
+        setup: 'You use a dedicated tool for regression testing during a model migration.',
+        question: 'How many more prompts did users try in 2024?',
+        a: 'About 5 percent more',
+        b: 'About the same number',
+        c: 'About 75 percent more',
+        e: 'About 10 times more',
+        mmr: 200,
+        tags: ['Failures & Maintenance', 'Migration Testing'],
+        explanation: 'A 2024 user study of a regression-testing tool built for model migration found participants tried 75 percent more prompts, found twice as many errors and reached 12 percent higher metric scores than with manual evaluation in the same time.'
+    },
 ];
 exports.default = llmApisMidQuestions;

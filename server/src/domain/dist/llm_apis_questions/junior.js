@@ -731,5 +731,203 @@ const llmApisJuniorQuestions = [
         tags: ['Failures & Maintenance', 'Migration Testing'],
         explanation: 'A 2024 study of a regression-testing tool for model migration found that participants identified twice as many errors as with manual evaluation, tried 75 percent more prompts and reached 12 percent higher metric scores in the same time.'
     },
+    {
+        setup: 'You add a retriever that picks a few relevant tools for each query from a catalog of 300.',
+        question: 'What becomes the new weak point, per 2025-26 studies?',
+        a: 'The size of the context window',
+        b: 'The tool descriptions\' language',
+        c: 'The retriever missing the right tool',
+        e: 'The speed of the tool servers',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Tool Retrieval'],
+        explanation: 'Retrieving a short list of tools cut description tokens by half or more and raised selection accuracy in four 2025 and 2026 studies. The retriever then becomes the bottleneck: when it misses the right tool, the model cannot pick it.'
+    },
+    {
+        setup: 'Two models earn the same aggregate score on your tool-use benchmark.',
+        question: 'What did a 19-model diagnostic find about pairs like these?',
+        a: 'They fail in the same ways',
+        b: 'They are interchangeable in production',
+        c: 'They can fail in very different ways',
+        e: 'They differ only in latency',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Failure Modes'],
+        explanation: 'A 2026 benchmark of 19 models found that models with similar aggregate scores failed differently: skipping a needed tool, ignoring its result, inventing output or calling a tool when none was needed. The best reached 86.33 percent clean tool use.'
+    },
+    {
+        setup: 'Your agent struggles when tools return errors or odd output, and you consider a bigger reasoning budget.',
+        question: 'What helped recovery more in a 2026 benchmark?',
+        a: 'A larger reasoning budget per step',
+        b: 'A larger context window for tools',
+        c: 'A hint on how to recover',
+        e: 'A lower sampling temperature',
+        mmr: 100,
+        tags: ['Tool Calling & Selection', 'Tool Failures'],
+        explanation: 'A 2026 benchmark of seven models found perturbed or unreliable tool output to be the dominant failure point for tool-calling agents, and recovery hints helped more than extra inference budget.'
+    },
+    {
+        setup: 'You assume a frontier model such as Opus 4.7 pays no cost when asked for structured output.',
+        question: 'What did a 2026 study measure on competition math?',
+        a: 'A gain of about 5 points',
+        b: 'Exactly zero change',
+        c: 'A loss of about 5 points',
+        e: 'A loss of about 36 points',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Model Capacity'],
+        explanation: 'A 2026 study found the cost of structured output depends on model capacity: Claude Haiku lost 36.2 points and GPT-4o-mini 28 points, while Opus 4.7 still lost 5.3 points on competition math. Even large models are not immune on hard tasks.'
+    },
+    {
+        setup: 'Your label definitions live in both the system prompt and the schema field descriptions.',
+        question: 'What did a 2026 study\'s finding suggest you do?',
+        a: 'Repeat each definition in both places',
+        b: 'Add a third copy in the user message',
+        c: 'Keep each definition in one place',
+        e: 'Remove the schema descriptions',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Schema Descriptions'],
+        explanation: 'A 2026 study found schema descriptions act as a second instruction channel, and conflicting definitions cut accuracy by 5 to 45 points. Keeping each definition in one place, and testing prompt and schema together, avoids the conflict.'
+    },
+    {
+        setup: 'Your test checks that every expected value appears somewhere in a nested JSON reply.',
+        question: 'What failure can this check miss, per a 2026 study?',
+        a: 'Invalid JSON syntax anywhere',
+        b: 'Values missing from the reply',
+        c: 'Right values under wrong keys',
+        e: 'Replies that run too long',
+        mmr: 100,
+        tags: ['Structured Output & Schemas', 'Nested Output'],
+        explanation: 'Across six 2026 models from 7B to frontier, models put correct values in the wrong place before they got values wrong as output complexity grew. A check that only finds values anywhere in the reply misses this.'
+    },
+    {
+        setup: 'Your provider caches the beginning of each prompt and reuses it when the next prompt starts the same way.',
+        question: 'Which change breaks that reuse?',
+        a: 'Adding a question at the end',
+        b: 'Appending new turns to the conversation',
+        c: 'Cutting old turns from the start',
+        e: 'Streaming the answer to the user',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Prefix Caching'],
+        explanation: 'A prefix cache matches only from the start of the prompt, so trimming old turns from the beginning changes every later position. Enterprise use reported in 2025 found context truncation can cut the prefix cache hit ratio by half.'
+    },
+    {
+        setup: 'Your semantic cache uses one fixed similarity threshold for every cached prompt.',
+        question: 'What did a 2025 per-prompt threshold give?',
+        a: 'Fewer hits and more errors',
+        b: 'The same hits and errors',
+        c: 'More hits and far fewer errors',
+        e: 'More errors but faster hits',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Similarity Thresholds'],
+        explanation: 'A 2025 study found static thresholds give no correctness guarantee and unexpected error rates. Learning a threshold for each cached prompt met user-defined error bounds with up to 12.5 times higher hit rates and 26 times lower error rates.'
+    },
+    {
+        setup: 'You pick the embedding model with the best offline benchmark score for your semantic cache.',
+        question: 'What did a 2026 study find about it in operation?',
+        a: 'It is always the best in operation',
+        b: 'It matters only for large caches',
+        c: 'It often ranks among the worst',
+        e: 'It works only in English',
+        mmr: 100,
+        tags: ['Caching & Reuse', 'Cache Model Choice'],
+        explanation: 'A 2026 study found the embedding models with the highest offline ranking scores were often the worst in operation at a fixed threshold, because ranking quality is not threshold usability. Measure the cache at the threshold you will run.'
+    },
+    {
+        setup: 'A reasoning model answers simple arithmetic questions for your app.',
+        question: 'How many more tokens did reasoning models spend here?',
+        a: 'About the same number',
+        b: 'About twice as many',
+        c: 'About 18 times as many',
+        e: 'About 1,000 times as many',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Reasoning Effort'],
+        explanation: 'A 2025 benchmark of 53 models found reasoning models spent about 18 times the tokens on basic math without a matching accuracy gain. Easy tasks are where reasoning effort is most often wasted.'
+    },
+    {
+        setup: 'You must choose between buying a commercial router and simply using two well-chosen models.',
+        question: 'What did a 2026 test of six commercial routers find?',
+        a: 'Routers beat any fixed pair of models',
+        b: 'Routers were always cheaper at equal quality',
+        c: 'None beat a random pick between two',
+        e: 'Routers failed only on long queries',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2026 study of six commercial routers across 14 settings found none outperformed a router that picks at random between two well-chosen models at matched cost. Choosing the two models well did most of the work.'
+    },
+    {
+        setup: 'Your team runs everyday office tasks and wonders whether a small local model is enough.',
+        question: 'Which tasks went best for most models in 2025?',
+        a: 'Conceptual and abstract tasks',
+        b: 'Open-ended strategy tasks',
+        c: 'Aggregation and transformation tasks',
+        e: 'Tasks needing long reasoning',
+        mmr: 100,
+        tags: ['Cost & Model Selection', 'Right-Sizing'],
+        explanation: 'A 2025 study of eleven models on ten occupational tasks found aggregation and transformation tasks yielded better performance, while conceptual tasks challenged most models. Smaller models such as Gemma-3 and Phi-4 did well on most tasks.'
+    },
+    {
+        setup: 'You assume a small model always answers sooner than a large one.',
+        question: 'When did a large model finish sooner in 2026?',
+        a: 'When it ran on slower hardware',
+        b: 'When its answer was much longer',
+        c: 'When it answered in far fewer tokens',
+        e: 'When the prompt was very long',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Model Size and Latency'],
+        explanation: 'A 2026 study of vision-language models found that a large model answering in few tokens could be more efficient than a small model with a long output, with comparable accuracy. Count the tokens, not only the parameters.'
+    },
+    {
+        setup: 'Users of your assistant wait 9 seconds for the first token instead of 2.',
+        question: 'How did users in a 2026 experiment explain long waits?',
+        a: 'As a server crash',
+        b: 'As a network fault',
+        c: 'As the AI deliberating',
+        e: 'As a rate limit',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Perceived Quality'],
+        explanation: 'In a controlled 2026 experiment, participants attributed delays to AI deliberation and rated outputs after 9 or 20 seconds as more thoughtful and useful than after 2 seconds, though long waits sometimes turned into frustration or doubts about reliability.'
+    },
+    {
+        setup: 'Your client sends short interactive requests and long batch requests to one black-box API.',
+        question: 'What did fair queuing give short requests in 2026?',
+        a: 'Worse p90 latency than FIFO',
+        b: 'No change from FIFO',
+        c: 'About 32 percent better p90',
+        e: 'Twice the long-request overhead',
+        mmr: 100,
+        tags: ['Latency & Streaming', 'Client Scheduling'],
+        explanation: 'A 2026 controlled evaluation of client-side scheduling found fair queuing improved short-request p90 latency by 32 percent over FIFO at 17 percent long-request overhead, against short-priority scheduling\'s 27 percent gain at 116 percent overhead.'
+    },
+    {
+        setup: 'Each of your services retries 429 errors on its own schedule against one shared quota.',
+        question: 'Why did a 2025 study find this wastes retries?',
+        a: 'Each retry is always admitted',
+        b: 'The quota resets after every retry',
+        c: 'No client sees the others\' load',
+        e: 'The server ignores retry headers',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Retry Strategy'],
+        explanation: 'A 2025 study found that when independent clients share a quota, none of them sees the others\' load, so retry attempts often fail and cost money. Adaptive client-side scheduling that inferred congestion cut 429 errors by up to 97.3 percent.'
+    },
+    {
+        setup: 'You check commit messages to learn why a prompt in your repository changed last month.',
+        question: 'What did a 2024 study suggest you will usually find?',
+        a: 'A clear note on every change',
+        b: 'A linked test for every change',
+        c: 'A message that skips the prompt change',
+        e: 'A full prompt history in the message',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'Prompt Changes'],
+        explanation: 'A 2024 study of 1,262 prompt changes in 243 GitHub repositories found only 21.9 percent were documented in commit messages. Most prompt changes leave no record of why they were made.'
+    },
+    {
+        setup: 'Your company puts an existing API gateway in front of its new LLM service.',
+        question: 'What gets harder in private deployments, per 2026 work?',
+        a: 'Authentication of every user',
+        b: 'Billing for each token used',
+        c: 'Locating the cause of faults',
+        e: 'Encrypting all of the traffic',
+        mmr: 100,
+        tags: ['Failures & Maintenance', 'API Gateways'],
+        explanation: 'A 2026 study of production LLM services behind an enterprise API layer found private deployments weakened observability and made fault localization substantially harder, and that identity choices leaked into runtime behavior.'
+    },
 ];
 exports.default = llmApisJuniorQuestions;

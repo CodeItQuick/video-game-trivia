@@ -723,6 +723,204 @@ const llmApisStaffQuestions = [
         tags: ['Failures & Maintenance', 'Abstraction Layers'],
         explanation: 'A 2024 to 2026 study found an estimated 82 percent of migrations off retired models came after the shutdown date, regardless of repository popularity, prior retirement experience or a provider-abstraction layer. Notice length was what changed the share.'
     },
+    {
+        setup: 'On Claude Sonnet 4.6 you compare a fixed list of five tools with an adaptive short list.',
+        question: 'Which gave higher selection accuracy in a 2026 study?',
+        a: 'The fixed list of five',
+        b: 'Both gave the same accuracy',
+        c: 'The adaptive short list',
+        e: 'Showing every tool instead',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Tool Selection'],
+        explanation: 'A 2026 study on Claude Sonnet 4.6 found an adaptive short list reached 93.1 percent against 87.1 percent for a fixed list of five, so the length of the list matters as well as its content. Showing every tool was worse still.'
+    },
+    {
+        setup: 'You train a critic to flag tool-call errors such as premature calls and argument misalignment.',
+        question: 'How many error types did a 2025 critic distinguish?',
+        a: 'Two',
+        b: 'Four',
+        c: 'Eight',
+        e: 'Twenty',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Error Critics'],
+        explanation: 'A 2025 critic for multi-turn tool-augmented dialogue detected eight distinct tool-calling error types, such as premature invocation, argument misalignment and misread tool outputs, and its feedback raised accuracy by up to 13 percent.'
+    },
+    {
+        setup: 'Your planner turns a request into a graph of function calls and runs the independent ones at once.',
+        question: 'How much cost did a 2023 study save against ReAct?',
+        a: 'About 5 percent',
+        b: 'About half',
+        c: 'Up to 6.7 times',
+        e: 'Up to 100 times',
+        mmr: 400,
+        tags: ['Tool Calling & Selection', 'Parallel Calls'],
+        explanation: 'A 2023 study used a function-calling planner, a task fetching unit and a parallel executor, and cut cost by up to 6.7 times and latency by up to 3.7 times against ReAct, with accuracy up by about 9 percent.'
+    },
+    {
+        setup: 'Your 0.6B to 4B models output JSON with 78.6 to 92.9 percent schema validity before constraints.',
+        question: 'What validity did constrained decoding reach in 2026?',
+        a: 'About 90 percent',
+        b: 'About 95 percent',
+        c: '100 percent',
+        e: 'Lower than before',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Constrained Decoding'],
+        explanation: 'A 2026 study of 0.6B to 4B models found constrained decoding raised schema validity from 78.6 to 92.9 percent to 100 percent across all models, while content accuracy kept a scale-dependent gap. Validity is solved, and correctness is not.'
+    },
+    {
+        setup: 'You choose an output format for a service with a tight latency budget and a strong repair step.',
+        question: 'What did a 2026 study say should drive format choice?',
+        a: 'A preference for JSON everywhere',
+        b: 'The newest format on offer',
+        c: 'The task, latency and repair needs',
+        e: 'The model vendor\'s default format',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Output Formats'],
+        explanation: 'A 2026 study measuring syntax, semantics, latency and tokens found output formats and constraint methods should be chosen by task shape, latency budget, model capability and tolerance for downstream repair rather than a fixed preference for one format.'
+    },
+    {
+        setup: 'In 2024, a 4-bit Llama 3 8B competes with Gemini 1.5 Pro on your format-following tasks.',
+        question: 'How did the small model compare in that benchmark?',
+        a: 'It failed every format task',
+        b: 'It trailed by about 50 points',
+        c: 'It often performed competitively',
+        e: 'It beat Gemini on every task',
+        mmr: 400,
+        tags: ['Structured Output & Schemas', 'Output Shapes'],
+        explanation: 'A 2024 benchmark of six tasks found the 4-bit Llama 3 8B often performed competitively with Gemini 1.5 Pro on response formatting, with an average success of 82.55 percent across both models and wide variation by task.'
+    },
+    {
+        setup: 'Your Claude Sonnet 4.6 prompts are under 3,500 tokens, and you measure the cache hit rate.',
+        question: 'What hit rate did a 2026 cost study measure there?',
+        a: 'Near 0.10',
+        b: 'Near 0.40',
+        c: 'Near 0.83',
+        e: 'Near 1.00',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Compression and Caching'],
+        explanation: 'A 2026 study on the Claude Sonnet 4.6 API measured a cache hit rate near 0.83 below about 3,500 tokens, and found query-aware compression defeated prefix caching and cost 40.1 percent more than no optimization.'
+    },
+    {
+        setup: 'Your cache misses cost 30 ms each on a remote vector database.',
+        question: 'What hit rate does this need to break even?',
+        a: 'About 1 percent of requests',
+        b: 'About 5 percent of requests',
+        c: 'About 15 to 20 percent',
+        e: 'About 60 percent of requests',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Hit Rates'],
+        explanation: 'A 2025 analysis found remote vector search at about 30 ms per miss needs 15 to 20 percent hit rates to break even, leaving low-repetition categories uncached. Moving search in memory cut misses to 2 ms and the break-even to 3 to 5 percent.'
+    },
+    {
+        setup: 'You compare a semantic cache design against GPTCache on token savings.',
+        question: 'How much did a 2024 design raise token savings?',
+        a: 'By about 7 percent',
+        b: 'By about 30 percent',
+        c: 'By about 77 percent',
+        e: 'By about 300 percent',
+        mmr: 400,
+        tags: ['Caching & Reuse', 'Semantic Caching'],
+        explanation: 'A 2024 study on real chat-service data found its semantic design raised token savings by 77 percent and the cache hit ratio by 63 percent relative to GPTCache, which ignored many semantic connections.'
+    },
+    {
+        setup: 'Your platform team sets reasoning effort to maximum by default, since more thinking should never hurt.',
+        question: 'What did 2025 benchmarks find on easy tasks?',
+        a: 'Accuracy rose with each effort level',
+        b: 'Low effort failed most easy tasks',
+        c: 'Equal accuracy, far more tokens',
+        e: 'High effort cut total tokens',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Reasoning Effort'],
+        explanation: 'A 2026 study named the belief that more test-time compute is always better as the field\'s implicit assumption and found diminishing returns and correct answers abandoned under extended reasoning. 2025 benchmarks found GPT-5 and o-series models gained nothing from low to high effort on easy tasks.'
+    },
+    {
+        setup: 'Your enterprise spends over $200K a month on inference for customer-service queries.',
+        question: 'What share did a 2026 study find routine?',
+        a: 'Under 10 percent',
+        b: 'About a third',
+        c: 'Over 70 percent',
+        e: 'Nearly all of them',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Routine Traffic'],
+        explanation: 'A 2026 study at an enterprise spending over $200K a month found more than 70 percent of queries were routine tasks within reach of smaller models, and routing cut inference cost 58 percent in an 8-week pilot.'
+    },
+    {
+        setup: 'Your cascade sends low-confidence outputs to a stronger model after a quality check.',
+        question: 'Which queries did a 2026 cascade reserve for expensive models?',
+        a: 'All queries from new users',
+        b: 'All queries over 100 tokens',
+        c: 'Only hard or low-confidence cases',
+        e: 'Random queries for auditing',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Cascades'],
+        explanation: 'A 2026 two-stage cascade first sent each query cluster to its most cost-effective model, then escalated only outputs judged low-quality, so only hard or low-confidence cases reached expensive models. It kept 97 to 99 percent of the strongest model\'s accuracy.'
+    },
+    {
+        setup: 'You can afford one 70B call or five 13B calls per coding task, with a unit-test suite.',
+        question: 'Which did a 2024 matched-budget study favor?',
+        a: 'One 70B call alone',
+        b: 'Either, with equal results',
+        c: 'Five 13B calls, tests choosing',
+        e: 'One 13B call alone',
+        mmr: 400,
+        tags: ['Cost & Model Selection', 'Model Size'],
+        explanation: 'A 2024 study found repeated small-model calls with unit-test selection gave consistent improvements of up to 15 percent over one large-model call at the same budget. Without tests, ranking the small model\'s outputs fell short.'
+    },
+    {
+        setup: 'Your product team wants to cut every response delay to the minimum possible.',
+        question: 'What did a 2026 CHI study call latency?',
+        a: 'A pure cost to remove',
+        b: 'Irrelevant to perception',
+        c: 'A tunable design variable',
+        e: 'A fixed property of models',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Perceived Quality'],
+        explanation: 'A controlled 2026 study found users who waited 2 seconds rated outputs less thoughtful and useful than users who waited 9 or 20 seconds, and concluded that latency is not simply a cost to reduce but a tunable design variable with ethical implications.'
+    },
+    {
+        setup: 'You want a model that predicts user waiting satisfaction from latency and response length.',
+        question: 'What did a 2025 study offer as a next step?',
+        a: 'Dropping latency from the model',
+        b: 'Using response length on its own',
+        c: 'Optimizing for time to first token',
+        e: 'Using a straight-line model',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Waiting Satisfaction'],
+        explanation: 'A 2025 controlled study found non-linear effects of end-to-end latency and response length on waiting-time satisfaction, and named animated response delivery and time-to-first-token-driven optimization as next steps for LLM systems.'
+    },
+    {
+        setup: 'You select a model for a shared service and worry about runaway output length.',
+        question: 'What did a 2026 benchmark measure to compare models?',
+        a: 'Prompt token counts per request',
+        b: 'Average output length on its own',
+        c: 'How often outputs hit the cap',
+        e: 'Model parameter counts only',
+        mmr: 400,
+        tags: ['Latency & Streaming', 'Output Overflow'],
+        explanation: 'A 2026 benchmark used cap-saturation rates at 1,000, 3,000 and 5,000 tokens and distribution tails to compare nine models, and found overflow reproducible but different across families. It framed length control as a cost and reliability concern.'
+    },
+    {
+        setup: 'You replace plain backoff with adaptive client-side retry scheduling across 100 clients.',
+        question: 'What did this cost in completion time in 2025?',
+        a: 'It doubled the completion time',
+        b: 'It made completion impossible to reach',
+        c: 'It rose slightly, with far fewer errors',
+        e: 'Nothing at all, and no fewer errors',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'Retry Strategy'],
+        explanation: 'A 2025 study found adaptive client-side retry scheduling reduced HTTP 429 errors by up to 97.3 percent against exponential backoff, with a modest increase in completion time that the reduction in errors outweighed.'
+    },
+    {
+        setup: 'Your enterprise identity provider and SDK choice differ between two LLM services behind one gateway.',
+        question: 'What did a 2026 study call the resulting effect?',
+        a: 'A clean separation of concerns',
+        b: 'A pure billing difference',
+        c: 'An abstraction leak into runtime',
+        e: 'A security improvement',
+        mmr: 400,
+        tags: ['Failures & Maintenance', 'API Gateways'],
+        explanation: 'A 2026 study of production LLM services behind an enterprise gateway found interactions among authentication mechanisms, SDKs and model interfaces created abstraction leaks in which identity choices affected runtime behavior.'
+    },
 ];
 
 export default llmApisStaffQuestions;

@@ -723,6 +723,204 @@ const llmApisSeniorQuestions = [
         tags: ['Failures & Maintenance', 'Failover'],
         explanation: 'A 2026 benchmark of 750 failover events found that asynchronous exponential backoff with jitter is needed to prevent cascading retry storms against strict-limit fallback APIs, and that forwarding history preserved 99.2 percent of conversational context.'
     },
+    {
+        setup: 'Your tool parameter description says amounts must be integers in cents, and the model sometimes sends dollars.',
+        question: 'Where should the rule be enforced, given 2025 findings?',
+        a: 'Only in the parameter description',
+        b: 'Only in the system prompt',
+        c: 'In code that validates each argument',
+        e: 'Nowhere, since models follow descriptions',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Parameter Rules'],
+        explanation: 'A 2025 benchmark of 750 cases found frontier models including GPT-5 and Claude 4.1 Opus frequently broke format rules in tool parameter descriptions even when the argument was otherwise right. A description is a request, and validation in code is the rule.'
+    },
+    {
+        setup: 'You audit your agents with simple substring checks on their final answers.',
+        question: 'How well did such checks match human annotators?',
+        a: 'Almost perfectly',
+        b: 'Moderately well',
+        c: 'At chance level',
+        e: 'Better than humans',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Error Propagation'],
+        explanation: 'A 2026 audit of 14,750 agent traces found substring-heuristic judging agreed with human annotation only at chance level, a kappa of 0.049, while a single GPT-4o-mini judge reached 0.567. Under validated judging, a parameter error led to a wrong answer about 62 percent of the time.'
+    },
+    {
+        setup: 'You expect a larger model to stop calling tools that do not exist.',
+        question: 'What did a ten-model study find about model scale?',
+        a: 'Scale removed every invented tool call',
+        b: 'Larger models invented even more tools',
+        c: 'Scale did not help, 675B matched 7B',
+        e: 'Only frontier models invented any tools',
+        mmr: 300,
+        tags: ['Tool Calling & Selection', 'Invented Tools'],
+        explanation: 'A 2026 study of ten hosted models measured 322 hallucinated tool calls and found model scale did not help: a 675B model matched a 7B to 8B one. Calls to non-existent tools concentrated on the raw-JSON surface.'
+    },
+    {
+        setup: 'Your small 1B model must produce strict JSON for math problems under constrained decoding.',
+        question: 'What did drafting freely before constraining do in 2026?',
+        a: 'Lowered accuracy by doubling the tokens',
+        b: 'Changed nothing for the small models',
+        c: 'Raised strict accuracy by up to 24 points',
+        e: 'Broke the schema in most of its outputs',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Draft Then Format'],
+        explanation: 'A 2026 study of draft-conditioned constrained decoding generated an unconstrained draft first and then applied constraints conditioned on it, raising strict structured accuracy by up to 24 points, from 15.2 to 39.0 percent on GSM8K with a 1B model.'
+    },
+    {
+        setup: 'You test JSON output, a persona and urgency wording one at a time on GPT-4.1.',
+        question: 'What did a 2026 study find for the GPT-4.1 family?',
+        a: 'A large combined drop',
+        b: 'A drop only with JSON',
+        c: 'A family largely resistant to it',
+        e: 'A gain from every constraint',
+        mmr: 300,
+        tags: ['Structured Output & Schemas', 'Compound Constraints'],
+        explanation: 'A 2026 factorial study on HumanEval+ found the three constraints together cut GPT-4o-mini\'s pass@1 by up to 12.2 points beyond the additive prediction, while the GPT-4.1 family was largely resistant. Test combinations on the model you ship.'
+    },
+    {
+        setup: 'Your open-web RAG system caches answers whose sources change hourly.',
+        question: 'What did a 2026 cache add before approving a hit?',
+        a: 'A second embedding model',
+        b: 'A larger similarity threshold',
+        c: 'A staleness probability estimate',
+        e: 'A human review step',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Freshness'],
+        explanation: 'A 2026 study estimated the probability that a cached result was stale with a fitted decay model and approved reuse only below an error budget. The temporal risk gate cut stale error by 11.6 points over similarity-only reuse.'
+    },
+    {
+        setup: 'You expect a semantic cache to serve most traffic for a general web assistant.',
+        question: 'About how many queries repeat, per a 2024 study?',
+        a: 'Almost all of them',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Almost none',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Repeat Queries'],
+        explanation: 'A 2024 study of LLM web services found repeated queries were about 31 percent of all queries. A cache can only serve what repeats, so a third is a ceiling on exact reuse for that kind of traffic.'
+    },
+    {
+        setup: 'Your static cache uses one similarity threshold for curated answers.',
+        question: 'What trade-off did a single threshold force in 2026?',
+        a: 'No trade-off at any threshold level',
+        b: 'Lower thresholds are always safer',
+        c: 'Strict misses reuse, loose serves wrong',
+        e: 'Loose thresholds are always slower',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Cache Verification'],
+        explanation: 'A 2026 study found one similarity threshold forces a hard trade-off: conservative thresholds miss safe reuse, and aggressive ones serve semantically wrong answers. Verifying near misses with an LLM judge off the critical path widened safe coverage.'
+    },
+    {
+        setup: 'You reuse cached document segments that appear after varying prefixes in your RAG prompts.',
+        question: 'Which tasks did naive segment reuse struggle with in 2026?',
+        a: 'Single-document question answering',
+        b: 'Single-document summarization',
+        c: 'Cross-document reasoning',
+        e: 'Short factual lookups',
+        mmr: 300,
+        tags: ['Caching & Reuse', 'Non-Prefix Reuse'],
+        explanation: 'A 2026 vLLM testbed found naive segment reuse largely preserved quality for single-document question answering and summarization but exposed clear limits in cross-document reasoning, since reused segments miss attention to text before them.'
+    },
+    {
+        setup: 'Your team assumes a larger roster of specialized models gives a router more to gain.',
+        question: 'What did a 2026 study of commercial routers argue?',
+        a: 'Large rosters always win on cost',
+        b: 'Specialized models beat general ones',
+        c: 'A good pair leaves little to route',
+        e: 'Routing gains grow with roster size',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2026 study of six commercial routers found none beat a random pick between two well-chosen models, argued that model granularity and specialization do not hold empirically, and found even a better router gained little because a well-chosen roster leaves little to route.'
+    },
+    {
+        setup: 'Your router chooses a model and also how many answers to sample from it, by query difficulty.',
+        question: 'What quality cost did a 2025 study measure for this?',
+        a: 'About a 10 percent drop',
+        b: 'About a 25 percent drop',
+        c: 'Under a 1 percent drop',
+        e: 'A 5 percent gain',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Routing'],
+        explanation: 'A 2025 study chose both the model and the number of samples per query and kept the best answer, cutting cost by up to 60 percent with under a 1 percent performance drop on real-world datasets.'
+    },
+    {
+        setup: 'Your router needs a formal bound on how often the cheap model fails among routed queries.',
+        question: 'What did a 2026 conformal router provide?',
+        a: 'No bound, only an average',
+        b: 'A bound only on latency',
+        c: 'A distribution-free bound on violations',
+        e: 'A bound only for one benchmark',
+        mmr: 300,
+        tags: ['Cost & Model Selection', 'Routability'],
+        explanation: 'A 2026 conformal router used a calibrated gate so that the violation rate among routed queries stayed below a set tolerance with high probability, across a sweep from 0.05 to 0.50. A validation-tuned baseline crossed its bound on GSM8K.'
+    },
+    {
+        setup: 'You measure your reasoning service by time to first token, and it looks fast.',
+        question: 'Which metric did a 2026 streaming study find more telling?',
+        a: 'Tokens per second',
+        b: 'Time to first token',
+        c: 'Time to first answer',
+        e: 'Total request count',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Reasoning Delay'],
+        explanation: 'A 2026 study of chain-of-thought streaming introduced time to first answer, since a reasoning model can stream its first token quickly while the user still waits through reasoning for usable content.'
+    },
+    {
+        setup: 'You trim the prompt from 3,000 to 1,500 tokens to speed up a call that writes 2,000 tokens.',
+        question: 'What does the evidence predict for the call\'s time?',
+        a: 'It halves with the prompt',
+        b: 'It doubles with the prompt',
+        c: 'It barely changes at all',
+        e: 'It drops to near zero',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Output Length'],
+        explanation: 'Studies from 2022 to 2026 found the output length rather than the input length determines most of the time of a call, because decoding writes one token at a time. Halving a prompt saves little when the answer is long.'
+    },
+    {
+        setup: 'You must set a maximum output length for an interactive service with a long-tailed output distribution.',
+        question: 'What did a 2024 queueing model help choose?',
+        a: 'The model size',
+        b: 'The batch timeout',
+        c: 'The optimal output limit',
+        e: 'The streaming chunk size',
+        mmr: 300,
+        tags: ['Latency & Streaming', 'Output Caps'],
+        explanation: 'A 2024 M/G/1 queueing analysis showed that capping the output length of a very small fraction of requests significantly reduced queueing delay, and its model supported choosing the optimal limit. It also derived delays for several batching schemes.'
+    },
+    {
+        setup: 'Your 30 coding agents share one endpoint with no coordination, and many fail under contention.',
+        question: 'How much compute did a 2026 proxy stop wasting?',
+        a: 'None of it',
+        b: 'About 10 percent of it',
+        c: '48 to 100 percent of it',
+        e: 'All of it in every case',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Shared Rate Limits'],
+        explanation: 'A 2026 study of 5 to 50 concurrent agents found uncoordinated agents failed at 72 to 100 percent rates under contention, and a coordinating proxy cut failures to 0 to 18 percent and eliminated 48 to 100 percent of wasted compute, with under 3 ms overhead.'
+    },
+    {
+        setup: 'You study when developers change the prompts inside LLM-integrated apps.',
+        question: 'When did a 2024 repository study find most changes happen?',
+        a: 'During incident response',
+        b: 'During code review only',
+        c: 'During feature development',
+        e: 'During dependency upgrades',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Prompt Changes'],
+        explanation: 'A 2024 study of 1,262 prompt changes in 243 GitHub repositories found developers mostly added to and modified prompts during feature development, and only 21.9 percent of the changes were documented in commit messages.'
+    },
+    {
+        setup: 'Your team moves from a hosted API to self-hosting an open model to gain control.',
+        question: 'Where did a 2026 study find the reliability bottleneck moves?',
+        a: 'Into the model\'s weights',
+        b: 'Into the user\'s prompts',
+        c: 'Into the deployment stack',
+        e: 'Into the network edge',
+        mmr: 300,
+        tags: ['Failures & Maintenance', 'Self-Hosting'],
+        explanation: 'A 2026 study of 705 failures in open-model ecosystems found that white-box orchestration relocated the reliability bottleneck from model defects to the fragility of the deployment stack, with configuration struggles in fine-tuning and environment incompatibilities at inference.'
+    },
 ];
 
 export default llmApisSeniorQuestions;

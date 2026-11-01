@@ -18220,8 +18220,24 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-395 · Grow the Building on LLM APIs bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-394
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor
+ratcheted to 52, zero empty cells, tier spread 1.00x. Lines hold 52 to 57. The
+cell counts varied from three this round, as the grid fixed before round 1
+set, so that every line ends at 66 or 67 in round 5. The append refused
+nothing. **The hand read caught two keys that a second option could share**
+(a think-commit question where "planning and execution" was also right, and a
+schema-description question where "move every definition into the schema"
+also kept definitions in one place), and one question whose key leaned on the
+folklore row `-33` rather than on `-32`. All three were rewritten in the round
+file before the apply. Seventeen answers flagged for length, seven option-shape
+flags and twenty-one stems over ten words were fixed the same way. Length,
+friction and parallelism 0 on the new questions. Entry diff **72 added, 0
+changed, 0 removed**. None at the ceiling; four claims carry four questions. 2
+questions record a folklore distractor (`-33`, `-80`). Domain 459 and server
+319 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E30 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-391 apply, less the
