@@ -1,5 +1,5 @@
 import { describe } from 'node:test';
-import { check, passes, spec } from './validator-cli.mjs';
+import { check, fails, passes, spec } from './validator-cli.mjs';
 
 /** One spec file whose single test body is `lines` lines of assertions. */
 const testOfLines = lines => ({
@@ -73,6 +73,24 @@ describe('10. A test that is hard to read or change', () => {
                 expect(total).toBe(1);
             });
         `, passes(1, { reassigned: ['spec.test.ts:2: total is reassigned inside the test'] }), INFO);
+
+        check('reports a let that a loop in the test adds to', spec`
+            it('totals the answers', () => {
+                let total = 0;
+                for (const answer of answers) total += answer;
+                expect(total).toBe(3);
+            });
+        `, fails(1, {
+            reassigned: ['spec.test.ts:2: total is reassigned inside the test'],
+            controlFlow: ['spec.test.ts:3: for inside a test body (test starts line 1)'],
+        }), INFO);
+
+        check('reports nothing for a for-loop counter, which is loop state, and the for already fails', spec`
+            it('draws three questions', () => {
+                for (let draw = 0; draw < 3; draw++) questioner.next();
+                expect(questioner.asked).toBe(3);
+            });
+        `, fails(1, { controlFlow: ['spec.test.ts:2: for inside a test body (test starts line 1)'] }), INFO);
 
         check('reports nothing for a const, which holds one value', spec`
             it('counts the answers', () => {

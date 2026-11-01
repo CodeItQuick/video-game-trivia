@@ -14,7 +14,8 @@
 // Warnings: the same inside a module-level helper in a test file. Legal, and
 // how a conditional assertion usually escapes an error — it moves one function
 // out. Read each one and ask whether it drives the app or decides an assertion.
-// Also: one helper name with different bodies, and weak assertions.
+// Also: control flow in a before or after hook, ambient state or a fixed sleep
+// in a helper, one helper name with different bodies, and weak assertions.
 //
 // Never flagged: control flow in a `describe` body outside any test. That is
 // parameterisation — one test per case, each still straight-line.
@@ -98,6 +99,9 @@ const LEAKS = [
 ];
 const AFTER_HOOK = '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(';
 const callOf = name => new RegExp(`(?<![.\\w$])${name}\\s*\\(`, 'g');
+
+/** An `if` whose whole statement is one `delete`: an after-hook putting back a value that was unset. */
+const RESTORING_DELETE = /^if\s*\([^()]*\)\s*(?:delete\b[^;{}\n]*|\{\s*delete\b[^;{}]*;?\s*\})/;
 
 /** Any call that asserts: `expect`, `assert`, chai `should`, or a helper named for one. */
 const ASSERTS = /\b(?:expect|assert)\w*\s*[.(]|\.should\b/;
@@ -207,7 +211,7 @@ function hitsIn(source, span, nested) {
         for (const match of source.slice(span.start, span.end).matchAll(pattern)) {
             const at = span.start + match.index;
             if (nested.some(inner => at > inner.start && at < inner.end)) continue;
-            found.push({ name, line: lineOf(source, at) });
+            found.push({ name, at, line: lineOf(source, at) });
         }
     }
     return found.sort((a, b) => a.line - b.line);
@@ -318,7 +322,22 @@ export function checkFile(path, source, readImport = () => null) {
     const folded = [];
     const bodies = [];
     const leaks = [];
+    const helperAmbient = [];
+    const helperSleeps = [];
     const controlled = kind => kind && CONTROLS[kind].test(clean);
+    /** Each AMBIENT or SLEEPS hit in `span` that the file does not control. */
+    const uncontrolledIn = (span, checks) => checks.flatMap(({ pattern, name, exempt }) => {
+        if (controlled(exempt)) return [];
+        // Confirmed on the raw source: blanking turns `new Date('2026-11-01')` into `new Date(   )`.
+        const raw = new RegExp(pattern.source, 'y');
+        return [...clean.slice(span.start, span.end).matchAll(pattern)]
+            .map(match => span.start + match.index)
+            .filter(at => {
+                raw.lastIndex = at;
+                return raw.test(source);
+            })
+            .map(at => ({ name, line: lineOf(clean, at) }));
+    });
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
     // The body follows the callback's `=>` or its parameter list. The first `{`
@@ -347,22 +366,8 @@ export function checkFile(path, source, readImport = () => null) {
                 weak.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name}`);
             }
         }
-        for (const { pattern, name, exempt } of AMBIENT) {
-            if (controlled(exempt)) continue;
-            // Confirmed on the raw source: blanking turns `new Date('2026-11-01')` into `new Date(   )`.
-            const raw = new RegExp(pattern.source, 'y');
-            for (const match of body.matchAll(pattern)) {
-                raw.lastIndex = span.start + match.index;
-                if (!raw.test(source)) continue;
-                ambient.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body, and the file does not control it`);
-            }
-        }
-        for (const { pattern, name, exempt } of SLEEPS) {
-            if (controlled(exempt)) continue;
-            for (const match of body.matchAll(pattern)) {
-                sleeps.push(`${path}:${lineOf(clean, span.start + match.index)}: ${name} inside a test body`);
-            }
-        }
+        for (const { name, line } of uncontrolledIn(span, AMBIENT)) ambient.push(`${path}:${line}: ${name} inside a test body, and the file does not control it`);
+        for (const { name, line } of uncontrolledIn(span, SLEEPS)) sleeps.push(`${path}:${line}: ${name} inside a test body`);
         if (!ASSERTS.test(body)) unasserted.push(`${path}:${span.line}: test has no assertion`);
         for (const line of foldedComparisons(clean, span)) {
             folded.push(`${path}:${line}: comparison inside the assertion; compare with a matcher so a failure shows both values`);
@@ -399,9 +404,27 @@ export function checkFile(path, source, readImport = () => null) {
         for (const hit of hitsIn(clean, span, [])) {
             warnings.push(`${path}:${hit.line}: ${hit.name} in a test-file helper (helper starts line ${span.line})`);
         }
+        // `const stamp = () => Date.now()` called from a test hides the clock one function out (QUIZ-505).
+        for (const { name, line } of uncontrolledIn(span, AMBIENT)) helperAmbient.push(`${path}:${line}: ${name} in a test-file helper, and the file does not control it (helper starts line ${span.line})`);
+        for (const { name, line } of uncontrolledIn(span, SLEEPS)) helperSleeps.push(`${path}:${line}: ${name} in a test-file helper (helper starts line ${span.line})`);
     }
 
-    return { failures, warnings, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
+    // A hook callback is neither a test nor a named helper, so neither scan
+    // above reads it. A setup that branches decides what every test runs
+    // against (QUIZ-505). A hook inside a helper or a test, and a helper inside
+    // the hook, are already read by those scans.
+    const hookFlow = [];
+    const inside = (inner, outer) => inner.start > outer.start && inner.end < outer.end;
+    for (const span of testBodies(clean, '(?<!\\.)\\b(?:beforeEach|afterEach|beforeAll|afterAll)\\s*\\(')) {
+        if ([...helpers, ...tests].some(outer => inside(span, outer))) continue;
+        for (const hit of hitsIn(clean, span, helpers.filter(inner => inside(inner, span)))) {
+            // `if (ORIGINAL === undefined) delete process.env.X` restores an unset variable. It decides nothing.
+            if (RESTORING_DELETE.test(clean.slice(hit.at))) continue;
+            hookFlow.push(`${path}:${hit.line}: ${hit.name} in a test-file hook (hook starts line ${span.line})`);
+        }
+    }
+
+    return { failures, warnings, hookFlow, helperAmbient, helperSleeps, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
 }
 
 /** Playwright matchers that retry until they pass, so each must be awaited. */
@@ -479,8 +502,9 @@ function flakeAndReadingFindings(path, source, clean, tests) {
         const lines = lineOf(clean, span.end) - lineOf(clean, span.start) - 1;
         if (lines > LONG_TEST_LINES) found.longTests.push(`${path}:${span.line}: test body is ${lines} lines, over ${LONG_TEST_LINES}`);
 
-        // Info: a let that the test reassigns.
-        for (const declaration of body.matchAll(/\blet\s+([A-Za-z_$][\w$]*)/g)) {
+        // Info: a let that the test reassigns. A `for (let i = 0; …; i++)` counter
+        // is loop state, and the `for` already fails as control flow (QUIZ-504).
+        for (const declaration of body.matchAll(/(?<!\bfor\s*\(\s*)\blet\s+([A-Za-z_$][\w$]*)/g)) {
             // Read from just past the name, so the declaration's own `= …` cannot match.
             const after = body.slice(declaration.index + declaration[0].length);
             if (assignmentTo(declaration[1]).test(after)) found.reassigned.push(`${at(span.start + declaration.index)}: ${declaration[1]} is reassigned inside the test`);
@@ -731,6 +755,9 @@ export function main(argv) {
     report('Info — mock of your own module', info ? found('mockedOwn') : []);
     report('Info — variable reassigned inside a test', info ? found('reassigned') : []);
     report('Warnings — control flow in a helper', warnings);
+    report('Warnings — control flow in a hook', found('hookFlow'));
+    report('Warnings — ambient state in a helper', found('helperAmbient'));
+    report('Warnings — fixed sleep in a helper', found('helperSleeps'));
     report('Warnings — one helper name, different bodies', sameNames);
     report('Warnings — weak assertion inside a test', weak);
     report('Warnings — process.env inside a test', found('environment'));
