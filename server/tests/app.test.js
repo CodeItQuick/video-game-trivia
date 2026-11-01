@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { playToGameOver, startSitting } from './support/sittings.js';
 import { buildApp, buildHandler } from './support/app.js';
 
@@ -93,10 +93,29 @@ describe('API endpoints', () => {
             expect(body.gameOver).toBe(false);
         });
 
-        it('returns correctAnswer as true, false, or partial after answering', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-            const body = JSON.parse(res.body);
-            expect([true, false, 'partial']).toContain(body.correctAnswer);
+        describe('with the draw fixed', () => {
+            // Math.random() at 0 picks the ordering [0,1,2,4] at
+            // tiered-questioner.ts:67, which shows the correct answer, original
+            // index 2, third. The session starts here, after the spy.
+            let fixedSessionId;
+
+            beforeEach(async () => {
+                vi.spyOn(Math, 'random').mockReturnValue(0);
+                const res = await app.inject({ method: 'GET', url: '/api/' });
+                fixedSessionId = JSON.parse(res.body).sessionId;
+            });
+
+            afterEach(() => vi.restoreAllMocks());
+
+            it('returns correctAnswer true for the right answer', async () => {
+                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=3` });
+                expect(JSON.parse(res.body).correctAnswer).toBe(true);
+            });
+
+            it('returns correctAnswer false for a wrong answer', async () => {
+                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                expect(JSON.parse(res.body).correctAnswer).toBe(false);
+            });
         });
 
         it('returns a numeric MMR value after answering', async () => {
