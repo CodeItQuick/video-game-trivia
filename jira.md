@@ -18042,8 +18042,19 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-389 · Take the remaining Building on LLM APIs categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-388
+
+**Shipped:** 2026-11-01 as pass 6. Three queries, 18 new sources, **16
+keyable claims** (`-116` to `-131`). Caching & Reuse went from 13 to 19 on
+prefix caching, and the other lines moved toward the aim of 20 on batch work,
+parallel and non-blocking tool calls, and JSON repair. **Keyable claims 117,
+every line at 17 or more by hand count**, so the gate holds. `claim-budget.mjs`
+still reports fewer a line because it counts referenced claims only, and
+QUIZ-390 is what makes it report the ledger, as QUIZ-288 recorded for E23.
+Rate 5.3 keyable a query. Folklore 13. Lines: Tool Calling & Selection 21,
+Structured Output & Schemas 22, Caching & Reuse 19, Cost & Model Selection 19,
+Latency & Streaming 19, Failures & Maintenance 17.
 **Discovered by:** planning E30 on 2026-11-01.
 
 QUIZ-288 is the template.

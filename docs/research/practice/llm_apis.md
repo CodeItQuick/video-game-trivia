@@ -3,7 +3,7 @@
 - **Area:** `llm_apis`
 - **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-315, for the `llm-apis` branch of
@@ -154,6 +154,22 @@ moves, and a claim with no generation is unusable.
 | llm_apis-113 | LLM output length follows a heavy-tailed distribution, so a few long responses dominate the wait for everyone else | moderate | A 2026 analysis of empirical serving data and a 2024 queueing study | [119][116] | — |
 | llm_apis-114 | Client-side scheduling against a black-box LLM API needs only a coarse estimate of each request's output size, and removing it inflated short-request p95 latency by up to 5.8 times | moderate | One 2026 controlled evaluation of a client-side scheduler | [120] | — |
 | llm_apis-115 | Choosing the model per request by predicted quality and trimming input tokens cut LLM costs by 40 to 90 percent while raising quality by 4 to 7 percent | moderate | One 2024 study on enterprise and open document-processing datasets | [121] | — |
+| llm_apis-116 | Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half | moderate | Enterprise-scale use of an open KV cache layer with vLLM and SGLang, reported in 2025 | [122] | — |
+| llm_apis-117 | Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently | moderate | One 2026 study across heterogeneous serving workloads with open models | [123] | — |
+| llm_apis-118 | Prefix reuse gives large first-token latency savings in one regime and loses them under cache memory pressure, while its effectiveness barely changes with concurrency or output length | moderate | One 2026 benchmark on an NVIDIA H100 with vLLM and TensorRT-LLM, on chat and retrieval workloads | [124] | — |
+| llm_apis-119 | Exact-prefix caching misses content that repeats after a different prefix: on a retrieval-style workload it reached a 3.3 percent token hit rate where segment reuse reached 63.9 percent, and reusing such chunks with selective recomputation cut time to first token 2.2 to 3.3 times | moderate | A 2026 vLLM testbed and a 2024 study on six open models. Cross-document reasoning suffered under naive segment reuse | [125][126] | — |
+| llm_apis-120 | Least-recently-used eviction often discards an agent's cached prompt shortly before that agent runs again, and workflow-aware eviction gave up to 2.19 times speedup | moderate | One 2025 study of multi-agent workflows on SGLang | [127] | — |
+| llm_apis-121 | Reusing verified steps of a cached answer and regenerating only the failing parts cut mean latency from 2.13 to 0.67 seconds and raised checked correctness from 72.5 to 100 percent | moderate | One 2026 CPU-only micro-benchmark on math and JSON variants, three seeds | [128] | — |
+| llm_apis-122 | Answering several samples in one call cut token and time cost by up to five times with comparable or better accuracy | moderate | 2023, on Codex across ten datasets, with the benefit holding for GPT-3.5 and GPT-4. The number of samples in a batch and the task complexity change the result | [129] | — |
+| llm_apis-123 | Offline LLM work such as log summarization and bulk translation used up to 30 percent of production GPUs, and serving it as throughput-oriented batch work gave up to 3.9 times better output cost-efficiency | moderate | 1.5 million production tasks and 23 billion requests across text and multimodal models, 2026 | [130] | — |
+| llm_apis-124 | Running independent function calls in parallel rather than one after another cut latency by up to 3.7 times and cost by up to 6.7 times, with accuracy up by about 9 percent | moderate | One 2023 study against ReAct on open and closed models | [131] | — |
+| llm_apis-125 | Letting the model keep generating while function calls run, rather than blocking on each call, cut task completion latency by 1.6 to 5.4 times | moderate | One 2024 study on the Berkeley Function Calling Leaderboard tasks | [132] | — |
+| llm_apis-126 | Invoking a tool while the user's instruction is still arriving saves time but risks missing arguments and the wrong tool, and committing only when the tool state is complete improved accuracy | moderate | One 2026 study on Glaive Function Calling v2 with incrementally arriving instructions | [133] | — |
+| llm_apis-127 | A generation that stops early often leaves incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost | moderate | One 2026 study of early-exit decoding in an educational feedback service | [134] | — |
+| llm_apis-128 | Processing a complex JSON tool response remains hard even for frontier models, and the processing strategy changed results by 3 to 50 percent | moderate | 15 open and closed models in 2025. The best strategy depended on the size of the output and the reasoning it needed | [135] | — |
+| llm_apis-129 | The overhead of constrained decoding depends on the engine: optimized grammar engines brought it near zero in end-to-end serving | moderate | Two 2024 and 2025 engine studies, up to 100 times faster grammar execution and 40 percent lower time per output token. Contrast `-54`, measured with unoptimized local serving | [136][137] | — |
+| llm_apis-130 | Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry | moderate | One 2025 industry study on SGD, SWDE and internal retail data across several models | [138] | — |
+| llm_apis-131 | Letting a model act through executable code rather than JSON or text tool calls raised success by up to 20 percent | moderate | 17 LLMs on API-Bank and a new benchmark in 2024 | [139] | — |
 
 ## Research log
 
@@ -164,6 +180,7 @@ moves, and a claim with no generation is unusable.
 | 3 | 2026-11-01 | L3 | 3 | Boundary pass aimed at structured output, routing and latency: 24 keyable claims, `-50` to `-73`. `-24` stays contested |
 | 4 | 2026-11-01 | L3 | 3 | Folklore pass aimed at the disconnect: 6 folklore rows and 18 keyable claims, `-74` to `-97` |
 | 5 | 2026-11-01 | L3 | 3 | Aimed at Failures & Maintenance and Latency & Streaming: 17 keyable claims and 1 folklore row, `-98` to `-115` |
+| 6 | 2026-11-01 | L3 | 3 | Aimed at Caching & Reuse, batch cost and streamed tool calls: 16 keyable claims, `-116` to `-131`. Every line at the gate |
 
 ### Queries already run
 
@@ -190,6 +207,9 @@ Verbatim, so a later pass can target what these did not reach.
 - `LLM API rate limit handling client strategies retry backoff request queueing throttling evaluation`
 - `maintaining LLM-integrated applications model deprecation upgrade prompt breakage regression empirical study`
 - `LLM response latency driven by number of output tokens, limiting output length reduces latency and cost`
+- `prefix caching KV cache reuse shared prompt prefix hit rate production LLM workloads cost latency`
+- `offline batch inference LLM asynchronous batch API cost throughput latency-tolerant workloads`
+- `incremental parsing of streamed LLM output partial JSON function call streaming early action`
 
 The nondeterminism and drift queries returned material that `llm_fundamentals`
 already grades, so no row here rests on them. The last query returned papers
@@ -379,3 +399,21 @@ facts, not findings.
 119. [Scheduling LLM Inference with Uncertainty-Aware Output Length Predictions](https://consensus.app/papers/details/329c8ae4a9365c41bacfc04d256e96a5/?utm_source=claude_desktop) (Hao Zheng et al., 2026, 11 citations, ArXiv, DOI: 10.48550/arxiv.2604.00499)
 120. [Scheduling the Unschedulable: Taming Black-Box LLM Inference at Scale](https://consensus.app/papers/details/90af4159a04d52929eba0ee20818b994/?utm_source=claude_desktop) (Ren-Zhong Yuan et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2604.06970)
 121. [Towards Optimizing the Costs of LLM Usage](https://consensus.app/papers/details/fa0d6f38608a5d56a79329a91ec04afa/?utm_source=claude_desktop) (Shivanshu Shekhar et al., 2024, 70 citations, ArXiv, DOI: 10.48550/arxiv.2402.01742)
+122. [LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference](https://consensus.app/papers/details/65b7eca34ea6591cb1acd95c7c7741cd/?utm_source=claude_desktop) (Yuhan Liu et al., 2025, 193 citations, ArXiv, DOI: 10.48550/arxiv.2510.09665)
+123. [Not All Tokens Are Worth Caching: Learning Semantic-Aware Eviction for LLM Prefix Caches](https://consensus.app/papers/details/9ce3c2426c0356119745c72f01d0380b/?utm_source=claude_desktop) (Shao-Ke Fang et al., 2026, 7 citations, ArXiv, DOI: 10.48550/arxiv.2605.18825)
+124. [PrefixBench-H100: Characterizing Prefix Reuse and Time-to-First-Token in H100 LLM Serving](https://consensus.app/papers/details/6ef288113b6f5590ad8c9ee953afed24/?utm_source=claude_desktop) (Omkar Shewale et al., 2026, 0 citations, DOI: 10.48550/arxiv.2609.19657)
+125. [KV-Repurpose: A Testbed for Evaluating Non-Prefix KV-Cache Reuse](https://consensus.app/papers/details/e4c8ee7fb5da57e9a28a085f01de1ef1/?utm_source=claude_desktop) (Taiga Ikeda et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.13060)
+126. [CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion](https://consensus.app/papers/details/1ee2e7f16d0b50e7b8d4b212863fcb30/?utm_source=claude_desktop) (Jia-Yi Yao et al., 2024, 332 citations, ACM Transactions on Computer Systems, DOI: 10.1145/3790254)
+127. [KVFlow: Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows](https://consensus.app/papers/details/651c62cc66385b6f8a557260e5abcd6f/?utm_source=claude_desktop) (Zai-Feng Pan et al., 2025, 81 citations, ArXiv, DOI: 10.48550/arxiv.2507.07400)
+128. [StepCache: Step-Level Reuse with Lightweight Verification and Selective Patching for LLM Serving](https://consensus.app/papers/details/8bf5391fc3aa5097b8cca27eaa57bbdb/?utm_source=claude_desktop) (Azam Nouri, 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2603.28795)
+129. [Batch Prompting: Efficient Inference with Large Language Model APIs](https://consensus.app/papers/details/cf670a7108fd5935b352c448a018866f/?utm_source=claude_desktop) (Zhou-Jun Cheng et al., 2023, 149 citations, DOI: 10.48550/arxiv.2301.08721)
+130. [Batched in Back: Characterizing and Optimizing Offline LLM Inference in Production with ACDC](https://consensus.app/papers/details/f6c1bfe89a2254af8e052ed7301247ab/?utm_source=claude_desktop) (Le-Ping Yang et al., 2026, 0 citations, SOSP 2026, DOI: 10.1145/3830418.3843877)
+131. [An LLM Compiler for Parallel Function Calling](https://consensus.app/papers/details/39d56657a5b65859927dc608b78b989b/?utm_source=claude_desktop) (Sehoon Kim et al., 2023, 259 citations, ArXiv, DOI: 10.48550/arxiv.2312.04511)
+132. [Asynchronous LLM Function Calling](https://consensus.app/papers/details/34aa7658d97f5bda94193b44fdb08269/?utm_source=claude_desktop) (In Gim et al., 2024, 24 citations, ArXiv, DOI: 10.48550/arxiv.2412.07017)
+133. [Think-Commit Decoupling for Accelerated and Reliable Tool Invocation in LLM Agents](https://consensus.app/papers/details/26e8fdab653c5ea386cd519dec20f0c1/?utm_source=claude_desktop) (Xun Lu et al., 2026, 0 citations, CISAT 2026, DOI: 10.1109/cisat71030.2026.11682253)
+134. [Reliable Structured Feedback Generation for Educational LLM Systems Under Early Exit](https://consensus.app/papers/details/20cd4f84559158fe89240636d2e09b2f/?utm_source=claude_desktop) (August Chao et al., 2026, 0 citations, ICCE-Taiwan 2026, DOI: 10.1109/icce-taiwan71481.2026.11652794)
+135. [How Good Are LLMs at Processing Tool Outputs?](https://consensus.app/papers/details/e2e692ff4e5356c78b43562ea85e859e/?utm_source=claude_desktop) (K. Kate et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.15955)
+136. [XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models](https://consensus.app/papers/details/c263e3a3232659dca7c519595dfa3bf0/?utm_source=claude_desktop) (Yi-Xin Dong et al., 2024, 112 citations, ArXiv, DOI: 10.48550/arxiv.2411.15100)
+137. [Pre3: Enabling Deterministic Pushdown Automata for Faster Structured LLM Generation](https://consensus.app/papers/details/c41eb05aa9db54e9b2c25e6483b39d82/?utm_source=claude_desktop) (Jun-Yi Chen et al., 2025, 18 citations, ArXiv, DOI: 10.18653/v1/2025.acl-long.551)
+138. [PARSE: LLM Driven Schema Optimization for Reliable Entity Extraction](https://consensus.app/papers/details/9571092d423359d180c1d4642d59ec7b/?utm_source=claude_desktop) (Anubhav Shrimal et al., 2025, 18 citations, ArXiv, DOI: 10.18653/v1/2025.emnlp-industry.184)
+139. [Executable Code Actions Elicit Better LLM Agents](https://consensus.app/papers/details/0e0d58afcb985d3cafbe86f4ba6fbef6/?utm_source=claude_desktop) (Xingyao Wang et al., 2024, 743 citations, ArXiv, DOI: 10.48550/arxiv.2402.01030)
