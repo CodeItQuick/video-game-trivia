@@ -17792,19 +17792,121 @@ Measured on 2026-11-01, before any change:
 | Claims | **49**: 7 `strong`, 35 `moderate`, 6 `folklore` |
 | Keyable claims | **42** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`LLMApisQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The agent loop, autonomy and guardrails | **agentic_coding** | that ledger's header. Rows here grade the single tool call and its failure semantics |
+| Prompt wording and format sensitivity of the prompt text | **prompting** | named in this ledger's own header. The format a schema forces stays here |
+| Retrieval as a general technique | **context_retrieval** | that ledger cedes tool retrieval here by name, and `context-retrieval-categories.ts` rejects Tool Retrieval |
+| Eval design and a model used as a judge | **llm_evaluation** | that ledger's header |
+| Prompt injection, tool poisoning and exfiltration | **ai_security** | named in this ledger's own header |
+| Temperature, run-to-run nondeterminism and silent drift of a named model | **llm_fundamentals** | named in this ledger's own header |
+| Cost, latency and rate limits of a call, and the reasoning effort a call pays for | **llm_apis** | `llm-fundamentals-categories.ts` rejects Cost & Latency for this ledger |
+
+**Two duplicates are left for the coordinator.** `agentic_coding-26` grades
+the same finding as `-01` and `-02` here (tool selection falls as the visible
+tool list grows, and a filtered list restores it). `llm_fundamentals-114`
+grades the same belief as `-33` here (a longer thinking budget always buys a
+better answer), and both cite the same 2026 overthinking study. Neither other
+ledger is edited. The questions here frame `-32` to `-34` as a cost setting on
+a call, and the line is Cost & Model Selection.
+
+### The vocabulary
+
+Six lines, cut by which part of an integration a developer builds: how the
+model calls a tool, how it returns a structured answer, what a call reuses,
+what a call costs and which model takes it, how long the user waits, and what
+breaks once the integration runs. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Tool Calling & Selection | the model sees 120 tools: does it pick the right one? | models with the same aggregate score fail in different ways | **12**, -01 to -12 |
+| Structured Output & Schemas | does an output that validates mean a correct output? | causal analysis finds no effect where coarse metrics found one | **9**, -14 to -19, -21 to -23 |
+| Caching & Reuse | where does the timestamp go in a cached prompt? | prompt compression defeats the prefix cache | **5**, -35 to -39 |
+| Cost & Model Selection | send easy queries to a cheaper model first? | a cascade is only as good as its escalation estimate | **4**, -30, -31, -32, -34 |
+| Latency & Streaming | is a faster answer judged a better answer? | one lost packet stalls a stream that already arrived | **4**, -25, -27, -28, -29 |
+| Failures & Maintenance | which injected fault hurts an agent most? | a gateway substitutes the model and returns HTTP 200 | **8**, -41 to -43, -45 to -49 |
+
+**Failures & Maintenance holds two facets on purpose.** `-47` to `-49` grade
+what a running integration costs to keep. Three claims cannot reach the gate
+alone, so they sit with rate limits, retries and outages, which is what breaks
+after launch.
+
+**Agent Loops & Autonomy, Prompt Wording, Retrieval Pipelines, Temperature &
+Nondeterminism, Prompt Injection & Tool Exfiltration and Output Evaluation were
+rejected** under ADR 0003. Each is another ledger's subject.
+
+**Reasoning Models and Model Context Protocol were rejected.** Each names a
+product class or a protocol, the second test.
+
+**Semantic Caching and Rate Limits were rejected as lines.** Each names one
+technique or one account setting, the second test. Each is a facet of a line
+above.
+
+**Cutting API Cost was rejected as a name.** It states a finding, the third
+test: the ledger holds routing that cuts cost and compression that raises it.
+
+**Developer Challenges was rejected as a line.** It has no entry rung a junior
+integrator meets, the first test, and it holds three claims.
+
+### The claim budget
+
+400 over six categories is 66 or 67 each. **The gate is 16** keyable claims a
+line (`--target 80`), 96 in all, and the aim is 20. The gate is **54 keyable
+claims away from 42**, and Latency & Streaming and Cost & Model Selection, at
+4, are the lines that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 and E27 ran them. Tool
+Calling & Selection already holds twelve questions, so it takes less of each
+round than the other five lines.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-384 · Group the Building on LLM APIs bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `llm-apis-categories.ts` declares the six lines and
+the twelve rejected ones, the questioner exposes them, and all forty questions
+carry the category first and their old second tag second. `'llm-apis'` is in
+`UNDER_CONVERSION`. Domain 452 and server 319 passing, and the domain linter
+reports 0 errors. The citation dry run reports 40 questions cited, and the
+entry diff reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Tool Calling & Selection | 2 | 3 | 2 | 5 | 12 |
+| Structured Output & Schemas | 2 | 2 | 3 | 1 | 8 |
+| Caching & Reuse | 2 | 2 | 1 | **0** | 5 |
+| Cost & Model Selection | 2 | **0** | 2 | **0** | 4 |
+| Latency & Streaming | 1 | 1 | 1 | **0** | 3 |
+| Failures & Maintenance | 1 | 2 | 1 | 4 | 8 |
+
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Tool Calling & Selection 12 claims,
+Structured Output & Schemas 8, Caching & Reuse 5, Cost & Model Selection 4,
+Latency & Streaming 3, Failures & Maintenance 8. Short of the gate by 56. The
+script counts referenced claims only, so `-14` and `-27` are not in it.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in junior and staff, 1 of 10 in
+mid (`#4`) and 1 of 10 in senior (`#3`).
+
 **Discovered by:** planning E30 on 2026-11-01.
 
 Draw the category lines for `domain/src/llm_apis_questions/`, declare them, retag all forty

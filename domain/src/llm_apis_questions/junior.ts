@@ -7,7 +7,7 @@ const llmApisJuniorQuestions = [
         c: 'It falls as the tool list grows, sometimes very sharply',
         e: 'It falls only when two of the tools share a similar name',
         mmr: 100,
-        tags: ['Tool Calls', 'Tool Selection'],
+        tags: ['Tool Calling & Selection', 'Tool Selection'],
         explanation: 'Measured tool-calling accuracy drops as more tools are offered at once, by up to 85 percent in ' +
             'long-context models. Sending only a short, retrieved list of relevant tools raised selection accuracy ' +
             'and cut tokens. More options are not free: each one is something the model can confuse with the right one.'
@@ -20,7 +20,7 @@ const llmApisJuniorQuestions = [
         c: 'It fell, even though schema validity reached 100 percent',
         e: 'It rose for short answers and fell for the longer ones',
         mmr: 100,
-        tags: ['Structured Output', 'Reliability'],
+        tags: ['Structured Output & Schemas', 'Reliability'],
         explanation: 'Validity went from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent. The ' +
             'share of outputs that were valid but wrong rose sharply. A response that matches the schema has the right ' +
             'shape; nothing about the schema checks that the values in it are right.'
@@ -33,7 +33,7 @@ const llmApisJuniorQuestions = [
         c: 'Reasoning first, so the model reasons before it commits',
         e: 'Alphabetical order, so the schema stays stable over time',
         mmr: 100,
-        tags: ['Structured Output', 'Schema Design'],
+        tags: ['Structured Output & Schemas', 'Schema Design'],
         explanation: 'The model writes the fields in order, so an answer-first schema makes it commit before it has ' +
             'reasoned. Reasoning-first ordering matched or beat free-form accuracy in several 2026 studies, and a ' +
             'required reasoning field before the label raised accuracy by 15 to 24 points where there was room to gain.'
@@ -47,7 +47,7 @@ const llmApisJuniorQuestions = [
         c: 'Move dynamic content, such as the timestamp, to the end',
         e: 'Send each request to a different model to spread load',
         mmr: 100,
-        tags: ['Caching', 'Cost'],
+        tags: ['Caching & Reuse', 'Cost'],
         explanation: 'A cache of this kind only matches an identical prefix, so anything that changes on every request ' +
             'must come after the stable part. Putting dynamic content at the end and leaving dynamic tool results out ' +
             'of the cached block gave more consistent savings than caching the full context, which sometimes added ' +
@@ -62,7 +62,7 @@ const llmApisJuniorQuestions = [
         c: 'Wrong answers when questions differ in a critical detail',
         e: 'More calls to the model than running with no cache at all',
         mmr: 100,
-        tags: ['Caching', 'Reliability'],
+        tags: ['Caching & Reuse', 'Reliability'],
         explanation: 'Two questions can be close in embedding space and still need different answers, for example ' +
             'when one word changes the account or the date, or when earlier turns change the meaning. A single static ' +
             'threshold gave unexpected error rates, and newer designs verify a hit or learn a threshold per entry.'
@@ -75,7 +75,7 @@ const llmApisJuniorQuestions = [
         c: 'Quality near the strong model at a fraction of the cost',
         e: 'Savings appeared only when both models had one vendor',
         mmr: 100,
-        tags: ['Cost', 'Routing'],
+        tags: ['Cost & Model Selection', 'Routing'],
         explanation: 'Routing and cascades matched the strong model on quality at a large discount in several studies, ' +
             'from about 40 percent of GPT-4 cost to reported savings of up to 98 percent, and a 58 percent cut in an ' +
             '8-week production pilot. Most traffic is easier than the hardest traffic, and only the hard part needs the ' +
@@ -89,7 +89,7 @@ const llmApisJuniorQuestions = [
         c: 'Many more tokens were spent with no gain in accuracy',
         e: 'Accuracy improved while the latency stayed the same',
         mmr: 100,
-        tags: ['Cost', 'Reasoning Models'],
+        tags: ['Cost & Model Selection', 'Reasoning Models'],
         explanation: 'On basic math, reasoning models used about 18 times the tokens and were sometimes less accurate, ' +
             'and GPT-5 and o-series models gained nothing from low to high effort. Hard problems still benefit, so ' +
             'the effort setting is a cost decision to make per task, not a quality dial to leave at maximum.'
@@ -102,7 +102,7 @@ const llmApisJuniorQuestions = [
         c: 'Less thoughtful and useful than the slower groups did',
         e: 'Higher on advice tasks and lower on creation tasks',
         mmr: 100,
-        tags: ['Streaming', 'Latency'],
+        tags: ['Latency & Streaming', 'Latency'],
         explanation: 'Participants read a short wait as less deliberation, and rated the same kind of output as less ' +
             'thoughtful and useful. Their interaction behavior did not change. Latency still has a ceiling, since long ' +
             'waits sometimes turned into frustration, but faster is not automatically judged better.'
@@ -116,7 +116,7 @@ const llmApisJuniorQuestions = [
         c: 'Invent a plausible date and call the tool with it',
         e: 'Call the tool with the date argument left empty',
         mmr: 100,
-        tags: ['Tool Calls', 'Reliability'],
+        tags: ['Tool Calling & Selection', 'Reliability'],
         explanation: 'Models trained to predict the next token tend to fill a missing argument with a plausible value ' +
             'rather than stop, which turns a gap in the request into a confident wrong action. Prompting the model to ' +
             'ask when information is missing improved results, and validating required arguments in code is cheaper ' +
@@ -130,7 +130,7 @@ const llmApisJuniorQuestions = [
         c: 'Rate limiting by the model API',
         e: 'Timeouts on individual tool calls',
         mmr: 100,
-        tags: ['Reliability', 'Rate Limits'],
+        tags: ['Failures & Maintenance', 'Rate Limits'],
         explanation: 'Rate limiting was the most damaging fault in the ablations. LLM requests are slow and expensive, so ' +
             'a request that is throttled and retried costs far more than in a typical web workload. Backoff, queueing ' +
             'and a budget for retries belong in the design, not in a later fix.'

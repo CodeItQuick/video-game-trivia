@@ -10,7 +10,7 @@ const llmApisSeniorQuestions = [
         c: 'It fell to about 74 percent, above the independent product',
         e: 'It rose, because later calls corrected earlier ones',
         mmr: 300,
-        tags: ['Tool Calls', 'Reliability'],
+        tags: ['Tool Calling & Selection', 'Reliability'],
         explanation: 'Success fell to 74 percent on clean 20-call chains, which is 33 points above what multiplying ' +
             'independent subtask rates predicts, so errors are not independent. The same study found that asking for ' +
             'success on all five runs separated models by 44 points, against 7 for best-of-five.'
@@ -22,7 +22,7 @@ const llmApisSeniorQuestions = [
         c: 'Correct values written into the wrong fields',
         e: 'Output truncated before the structure closes',
         mmr: 300,
-        tags: ['Structured Output', 'Schema Design'],
+        tags: ['Structured Output & Schemas', 'Schema Design'],
         explanation: 'Measured separately, structural placement degraded earlier and more sharply than content accuracy. ' +
             'At the highest complexity, even DeepSeek-V4-Flash with reasoning misplaced 35 percent of the values it ' +
             'recalled. The output parses and the facts are right, but they sit under the wrong keys.'
@@ -35,7 +35,7 @@ const llmApisSeniorQuestions = [
         c: 'The schema could override it, costing up to 45 points',
         e: 'The API rejected the request as malformed',
         mmr: 300,
-        tags: ['Structured Output', 'Schema Design'],
+        tags: ['Structured Output & Schemas', 'Schema Design'],
         explanation: 'Schema descriptions act as a second instruction channel. Wrong schema instructions dropped ' +
             'accuracy by 5 to 45 points, with Claude Haiku 4.5 falling from 52.5 to 7 percent. Keep definitions in one ' +
             'place, and treat prompt and schema together as one surface to test.'
@@ -48,7 +48,7 @@ const llmApisSeniorQuestions = [
         c: 'Pass rates fell beyond the additive prediction',
         e: 'Only the persona had any measurable effect',
         mmr: 300,
-        tags: ['Structured Output', 'Model Choice'],
+        tags: ['Structured Output & Schemas', 'Model Choice'],
         explanation: 'The combination cut pass@1 by up to 12.2 points beyond what the single-factor results predicted. ' +
             'The GPT-4.1 family was largely resistant, so the effect depends on the model family. Testing one prompt ' +
             'change at a time can miss what the changes do together.'
@@ -62,7 +62,7 @@ const llmApisSeniorQuestions = [
         c: 'It broke the prefix cache and cost more than doing nothing',
         e: 'It lowered accuracy while saving money on each call',
         mmr: 300,
-        tags: ['Caching', 'Cost'],
+        tags: ['Caching & Reuse', 'Cost'],
         explanation: 'A prefix cache only matches an identical prefix, and per-query compression makes every prefix ' +
             'different. On the benchmark it was the most expensive strategy, 40.1 percent above no optimization. ' +
             'Compressing the same way for every query kept the cache working and was the cheapest option.'
@@ -74,7 +74,7 @@ const llmApisSeniorQuestions = [
         c: 'How good the estimate is that decides to escalate',
         e: 'Whether all the models share one tokenizer',
         mmr: 300,
-        tags: ['Cost', 'Routing'],
+        tags: ['Cost & Model Selection', 'Routing'],
         explanation: 'A cascade saves money only if it knows when the cheap answer is good enough. The quality ' +
             'estimator was identified as the critical factor, and raw model confidence was miscalibrated for the job, ' +
             'so newer designs calibrate the score before they set an escalation threshold.'
@@ -88,7 +88,7 @@ const llmApisSeniorQuestions = [
         c: 'Accuracy declined as chains grew longer',
         e: 'Only the older model gained from longer chains',
         mmr: 300,
-        tags: ['Cost', 'Reasoning Models'],
+        tags: ['Cost & Model Selection', 'Reasoning Models'],
         explanation: 'Accuracy generally declined with chain length across models and compute settings, and the newer ' +
             'model declined less. The finding is a correlation over chains: it does not show that cutting a chain ' +
             'short would help, but it does show that a long chain is not a sign of a good answer.'
@@ -100,7 +100,7 @@ const llmApisSeniorQuestions = [
         c: 'Changing the tool output the agent reads back',
         e: 'Changing the runtime environment of the tool',
         mmr: 300,
-        tags: ['Tool Calls', 'Reliability'],
+        tags: ['Tool Calling & Selection', 'Reliability'],
         explanation: 'Perturbed tool output was the dominant bottleneck across seven models. A second benchmark found ' +
             'that agents that do well with clean tools often fail under recoverable faults, and that recovery hints ' +
             'helped more than extra inference budget. Clean-tool accuracy does not predict production behavior.'
@@ -113,7 +113,7 @@ const llmApisSeniorQuestions = [
         c: 'Silent model swaps, truncation and billing gaps',
         e: 'Every failure surfaced as an HTTP error code',
         mmr: 300,
-        tags: ['Reliability', 'Cost'],
+        tags: ['Failures & Maintenance', 'Cost'],
         explanation: 'Gateways silently substituted models, truncated output, degraded multi-turn memory and charged ' +
             'away from announced prices. A separate failure catalog found that the most severe gateway failures return ' +
             'HTTP 200 and pass health checks, so only checks on the content itself detect them.'
@@ -126,7 +126,7 @@ const llmApisSeniorQuestions = [
         c: 'One lost packet blocks later tokens that already arrived',
         e: 'The server restarts generation after each lost packet',
         mmr: 300,
-        tags: ['Streaming', 'Reliability'],
+        tags: ['Latency & Streaming', 'Reliability'],
         explanation: 'Streaming over an ordered transport means a single lost packet holds back every later token until ' +
             'it is retransmitted, even when those tokens are already on the device. ChatGPT, Claude and Bard all ' +
             'stalled more under unstable networks, and sending unacknowledged tokens again in later packets cut stalls.'
