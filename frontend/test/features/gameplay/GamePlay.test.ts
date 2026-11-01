@@ -1,8 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 import { HOST, SESSION } from '../../support/api';
 import { mountAndFlush } from '../../support/mounting';
+
+afterEach(() => vi.unstubAllGlobals());
 
 // Stub ButtonGroup so tests drive answer selection via emits,
 // without depending on ButtonGroup's internal DOM.

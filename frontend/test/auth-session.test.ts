@@ -30,7 +30,10 @@ const sessionFrom = (): AuthSession => {
   return captured;
 };
 
-afterEach(() => setAuth0Hook(null));
+afterEach(() => {
+  setAuth0Hook(null);
+  vi.unstubAllGlobals();
+});
 
 describe('useAuthSession — with no tenant configured', () => {
   it('reports that no account is available', () => {

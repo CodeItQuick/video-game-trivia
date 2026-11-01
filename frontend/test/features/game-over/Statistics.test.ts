@@ -1,9 +1,11 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Statistics from '../../../src/features/game-over/Statistics.vue';
 import { HOST, SESSION } from '../../support/api';
 import { mockFetchJson } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+
+afterEach(() => vi.unstubAllGlobals());
 
 // ---------------------------------------------------------------------------
 // Helpers
