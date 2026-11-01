@@ -13,6 +13,7 @@ export const promptingQuizDefinition: QuizDefinition = {
   questionerType: 'prompting',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: promptingGameOver,
   statisticsComponent: promptingStatistics,
 };
