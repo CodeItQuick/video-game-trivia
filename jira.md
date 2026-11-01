@@ -17728,7 +17728,19 @@ draw. No-empty-cell is left for QUIZ-378. Domain 458 passing.
 ---
 
 ### QUIZ-373 · Take the Evaluating LLM Output ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 3. Six queries, 55 new sources, **29 keyable
+claims** (`-49` to `-70`, `-72` to `-77`: 6 `strong`, 23 `moderate`) and one
+`contested` row, `-71`, on expert rubrics for a judge. Every keyable row carried
+a Boundary already, so the pass aimed at the single-source rows and the thin
+lines. `-10`, `-21`, `-24` and `-41` gained a second source. `-01`, `-18` and
+`-32` stay `contested` with their reasons logged in `## Open gaps`: no pass-3
+source settled the boundary that each row names. Maturity reads L3 and
+`validate-ledger.mjs` passes. **Measured rate: 4.8 keyable claims a query.**
+Keyable goes from 38 to 67. Lines by hand count, less the three seam rows:
+Judge Bias 14, Judge Validation 11, Repeatability 10, Contamination 6,
+Benchmark Validity 11, Eval Sets 12.
 **Discovered by:** planning E29 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
