@@ -133,7 +133,7 @@ const aiCodeReviewJuniorQuestions = [
         c: 'Over 75 percent',
         e: 'About 50 percent',
         mmr: 100,
-        tags: ['Trust & Reliance', 'Suggestion Use'],
+        tags: ['Trust & Acceptance', 'Suggestion Use'],
         explanation: 'About half of the suggestions were never looked at, and over 75 percent of the ones that were looked at ' +
             'were not used. Each one still cost a brief interruption. A large survey of developers likewise reports that ' +
             'initial suggestions are not accepted at a high rate. Most of what an assistant offers is discarded, so the ' +

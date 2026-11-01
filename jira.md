@@ -18025,19 +18025,125 @@ Measured on 2026-11-01, before any change:
 | Claims | **47**: 5 `strong`, 31 `moderate`, 9 `folklore` |
 | Keyable claims | **36** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`AICodeReviewQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first, then
+research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code, and security review | **security** | `security-40`, `-48`, `-68`, `-75` and `-135`, inside Secure Code Review. The outcome variable decides |
+| Defect density, complexity, smells and metrics of AI code | **code_quality** | `code_quality-29`, `-84` and `-104`, and `prompting-26` and `-27` for the repository costs of agents |
+| Code review of human code: its outcomes and coverage | **code_quality** | `code_quality-02` to `-05` and `-59`, in Working Practices & Their Effect. This bank keeps review of generated code only |
+| Productivity, time saved and skill atrophy | **ai_workflow** | that ledger's own header. `ai_workflow` keeps reliance while authoring, and this bank keeps how far trust and acceptance track the quality of the code |
+| The outcome of never reading the code | **vibe_coding** | that ledger's own header, which cedes review and pull request merges here |
+| Benchmark and verifier gaming by an agent | **agentic_coding** | that ledger's header, which cedes `-10`, `-31` to `-36`, `-39`, `-40` and `-47` here |
+| Benchmark validity and contamination, a model as a judge | **llm_evaluation** | that ledger's own header. `-08` stays here because its outcome is what a test suite misses in generated code |
+| Self-correction in general, and the invention rate of APIs | **llm_fundamentals** | `llm_fundamentals-31`, `-32`, `-16` and `-83`. This bank keeps a model reviewing its own code as a verification step, and invented APIs as a defect that review must catch |
+
+**Four seams are duplicates on the count, and are left to the coordinator.**
+`ai_workflow-08` grades the shift of time from writing to verifying, as
+`ai_code_review-24` does. `ai_workflow-31` grades the 52 percent of suggestions
+kept, as `-22` does. `ai_workflow-22` grades task type against agent pull
+request acceptance, as `-33` does. `llm_fundamentals-32` grades self-correction
+from outside feedback, as `-10` does. No other ledger is edited here, and no
+round adds a question that keys `-22`, `-24` or `-33`.
+
+### The vocabulary
+
+Six lines, cut by where a reviewer meets generated code: what is wrong in it,
+how it is checked, how a person reads it, how far trust and acceptance track
+its quality, what an AI reviewer adds, and what happens to the pull request.
+Each line passes the three tests in `CONTEXT.md`. The counts are a hand read of
+the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Generated Code Defects | which bug class hides behind one happy-path test? | the defect profile of generated code differs in kind from human code | **6**, -01 to -06 |
+| Verification & Tests | do tests the model wrote for its own code find its bug? | which gate the self-correction evidence supports in a pipeline | **6**, -08 to -12, -14 |
+| Human Review | how closely do developers read model-written code? | complexity, not provenance, moves the acceptance of wrong code | **7**, -07, -16 to -19, -24, -30 |
+| Trust & Acceptance | how many of the suggestions a developer looks at go unused? | acceptance used as a reward lowered suggestion quality | **6**, -20 to -23, -25, -38 |
+| AI Reviewers | an AI review comes first, so where does the human look? | agent-only review merges far less often than human review | **6**, -13, -15, -26, -27, -29, -31 |
+| Pull Request Outcomes | which kind of agent pull request merges best? | a merge rate describes the repository as much as the agent | **5**, -32 to -36 |
+
+**Security of Generated Code, Code Quality Metrics, Productivity & Time
+Saved, Unreviewed Generated Apps and Benchmark & Verifier Gaming were
+rejected** under ADR 0003, as the table above says.
+
+**Hallucinated APIs was rejected as a line.** It is one facet of Generated Code
+Defects, and the invention rate is `llm_fundamentals`'.
+
+**Self-Review was rejected as a line.** It is one facet of Verification &
+Tests.
+
+**Copilot & Review Bots was rejected.** It names products, the second test.
+
+**Automation Bias was rejected as a name.** It states a finding, the third
+test. The subject sits under Human Review.
+
+**Human Review Still Matters was rejected.** It states a finding, the third
+test.
+
+**Trust & Reliance and Agent Pull Requests were renamed.** They were free tags.
+`ai_workflow` keeps reliance while authoring, so the line is named for trust
+and acceptance. Pull Request Outcomes holds the ChatGPT-assisted pull requests
+of `-21` as well as agent ones.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20 (`--target 96`). The gate is
+**60 keyable claims away from 36**, and Pull Request Outcomes, at 5, is the
+line that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Human Review and
+Verification & Tests already hold eight questions each, so they take a little
+less of each round, and Pull Request Outcomes a little more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-397 · Group the Reviewing AI-Generated Code bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `ai-code-review-categories.ts` declares the six
+lines and the ten rejected ones, the questioner exposes them, and all forty
+questions carry the category first and their old second tag second. Four free
+first tags were already lines, so the retag renamed two: Trust & Reliance to
+Trust & Acceptance and Agent Pull Requests to Pull Request Outcomes.
+`'ai-code-review'` is in `UNDER_CONVERSION`. Domain 452 and server 319
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Generated Code Defects | 3 | 2 | 1 | **0** | 6 |
+| Verification & Tests | 3 | 1 | 2 | 2 | 8 |
+| Human Review | 3 | 2 | 2 | 1 | 8 |
+| Trust & Acceptance | 1 | 3 | **0** | 2 | 6 |
+| AI Reviewers | **0** | 2 | 4 | 1 | 7 |
+| Pull Request Outcomes | **0** | **0** | 1 | 4 | 5 |
+
+**Five empty cells of 24, a per-category floor of 5, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Generated Code Defects 6, Verification &
+Tests 6, Human Review 7, Trust & Acceptance 6, AI Reviewers 6, Pull Request
+Outcomes 5. Short of the gate by 60.
+
+**`answer-length-stats.mjs`:** junior 1 of 10 (`#1`), mid 2 (`#6`, `#10`),
+senior 1 (`#5`), staff 0. All four are three-word keys against two-word
+distractors, levelled in round 1.
+
 **Discovered by:** planning E31 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_code_review_questions/`, declare them, retag all forty

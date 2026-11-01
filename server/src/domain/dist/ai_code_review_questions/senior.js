@@ -134,7 +134,7 @@ const aiCodeReviewSeniorQuestions = [
         c: 'No human review',
         e: 'Three human reviews',
         mmr: 300,
-        tags: ['Agent Pull Requests', 'Oversight'],
+        tags: ['Pull Request Outcomes', 'Oversight'],
         explanation: 'Most AI-generated pull requests receive no review at all, and the reviews they do get are dominated by ' +
             'AI agents, with human involvement often reduced to steering the agent. One analysis found 75.8 percent of ' +
             'agent pull requests with no recorded human review. Review counts in mining studies are a poor proxy for human ' +

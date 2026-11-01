@@ -104,7 +104,7 @@ const aiCodeReviewMidQuestions = [
         c: 'Negligible benefit',
         e: 'Removed all errors',
         mmr: 200,
-        tags: ['Trust & Reliance', 'Explanations'],
+        tags: ['Trust & Acceptance', 'Explanations'],
         explanation: 'Explanations gave no overall accuracy benefit, and low-quality explanations lowered accuracy while they ' +
             'raised confidence. In a separate study, fully explained AI code reviews earned the most trust without earning ' +
             'the most agreement. Reviews of automation bias reach the same place: an explanation can make an output feel ' +
@@ -118,7 +118,7 @@ const aiCodeReviewMidQuestions = [
         c: 'About 52 percent',
         e: 'About 10 percent',
         mmr: 200,
-        tags: ['Trust & Reliance', 'Trust Revision'],
+        tags: ['Trust & Acceptance', 'Trust Revision'],
         explanation: 'Developers often reversed their trust decisions after accepting, keeping only 52 percent of the original ' +
             'suggestions. They judged trustworthiness mainly by how comprehensible the code was and whether it looked ' +
             'correct, and acceptance also varied with their expertise in the language and the file they were in. An ' +
@@ -132,7 +132,7 @@ const aiCodeReviewMidQuestions = [
         c: 'Cheaper execution checks',
         e: 'Provenance labels',
         mmr: 200,
-        tags: ['Trust & Reliance', 'Validation Cost'],
+        tags: ['Trust & Acceptance', 'Validation Cost'],
         explanation: 'Live programming, which shows runtime values continuously, lowered the cost of validating AI programs ' +
             'by running them and reduced both over- and under-reliance. A test-driven workflow that clarified intent made ' +
             'programmers significantly more likely to evaluate AI code correctly, with less cognitive load. Making ' +

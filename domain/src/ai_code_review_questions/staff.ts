@@ -7,7 +7,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'Quality fell',
         e: 'Latency rose',
         mmr: 400,
-        tags: ['Trust & Reliance', 'Acceptance Metrics'],
+        tags: ['Trust & Acceptance', 'Acceptance Metrics'],
         explanation: 'Using suggestion acceptance as the reward signal for display decisions led to suggestions of reduced ' +
             'quality. A critical review of trust research warns against equating trust with the acceptance of generated ' +
             'content, and integration of ChatGPT code into pull requests tracked contextual fit and maintainer trust ' +
@@ -21,7 +21,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'Documentation updates',
         e: 'Security patches',
         mmr: 400,
-        tags: ['Agent Pull Requests', 'Task Type'],
+        tags: ['Pull Request Outcomes', 'Task Type'],
         explanation: 'Agent pull requests merge less often than human ones in the same repositories, and the gap is task-shaped: ' +
             'documentation, CI and build updates merge best, while bug-fix and performance tasks merge worst. For bug ' +
             'fixes one study measured 71.37 percent against 87.62 percent for humans. Behavior-changing work is where agent ' +
@@ -35,7 +35,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'Repository popularity',
         e: 'Commit count',
         mmr: 400,
-        tags: ['Agent Pull Requests', 'Merge Metrics'],
+        tags: ['Pull Request Outcomes', 'Merge Metrics'],
         explanation: 'Across 2.7 million agent pull requests, the merge rate fell from 91.58 percent in repositories with no ' +
             'stars to 60.05 percent in those with a thousand or more, inside every agent. Only 35.7 percent of rejections ' +
             'reflected a clear agent failure, and merged performance fixes often failed to deliver what they claimed. A ' +
@@ -49,7 +49,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'Incomplete implementation',
         e: 'Rebase conflicts',
         mmr: 400,
-        tags: ['Agent Pull Requests', 'Rejection Reasons'],
+        tags: ['Pull Request Outcomes', 'Rejection Reasons'],
         explanation: 'Rejected agent pull requests fail in repetitive, predictable ways: incomplete implementation, a ' +
             'mismatch with the specification, and inadequate tests lead the taxonomies. Human rejections spread across ' +
             'more context-specific reasons. Predictable failure modes are what a checklist is good at, so this is where a ' +
@@ -63,7 +63,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'Small, quickly reviewed',
         e: 'Many commits',
         mmr: 400,
-        tags: ['Agent Pull Requests', 'Integration'],
+        tags: ['Pull Request Outcomes', 'Integration'],
         explanation: 'Agent pull requests are more likely to be accepted when they are small and integrators respond quickly, ' +
             'and reviewer engagement has the strongest association with integration. Larger change sizes and ' +
             'coordination-disrupting actions such as force pushes lower the odds of a merge. Not-merged agent pull ' +
@@ -77,7 +77,7 @@ const aiCodeReviewStaffQuestions = [
         c: 'AI skeptics',
         e: 'Youngest participants',
         mmr: 400,
-        tags: ['Trust & Reliance', 'Reviewer Attitude'],
+        tags: ['Trust & Acceptance', 'Reviewer Attitude'],
         explanation: 'Attitude toward AI was the strongest predictor of performance, above demographics: skeptical ' +
             'participants detected errors more reliably, and those favorable toward automation over-relied on it. ' +
             'Requiring a correction for each flagged error reduced engagement and increased acceptance of wrong ' +
