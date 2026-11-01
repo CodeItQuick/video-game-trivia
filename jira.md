@@ -18322,8 +18322,20 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-403 · Map the Reviewing AI-Generated Code ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-400, QUIZ-402
+
+**Shipped:** 2026-11-01 as pass 9. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **62 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from. The
+validator names each as a warning and passes. `validate-citation-wiring.mjs`
+passes and the dry run cites 40 of 40. The entry diff reads **0 added,
+10 changed, 0 removed**, and every change is the `grade`, `boundary` or
+`sources` field of a claim that the research passes extended (`-15`,
+`-17`, `-31`, `-32`, `-33`, `-36`) or regraded (`-42`, now
+`contested` and still only a distractor), with no stem and no claim id moved,
+as QUIZ-351 recorded for E27. Domain 458 and server 319 passing.
 **Discovered by:** planning E31 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.

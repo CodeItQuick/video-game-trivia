@@ -3571,8 +3571,8 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "area": "ai_code_review",
             "claimId": "ai_code_review-42",
             "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "grade": "contested",
+            "boundary": "Regraded from folklore in pass 6. The provenance label had no effect on acceptance in [27], reviewers were more positive toward agent pull requests in [10], and model code drew less visual attention in [25]. Yet awareness raised search and performance in [122], and the label raised fixation time without raising thoroughness in [123]. The outcome measured decides. Serves Human Review",
             "role": "distractor",
             "sources": [
                 {
@@ -3594,6 +3594,20 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
                     "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
                     "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
                     "year": 2026
                 }
             ]
@@ -3984,7 +3998,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-31",
             "claim": "Pull requests reviewed only by code review agents merged at 45.2 percent against 68.37 percent for human-only review, and 12 of 13 agents had an average signal ratio below 60 percent",
             "grade": "moderate",
-            "boundary": "3,109 AIDev pull requests from 2025 agents. Selection into agent-only review is not random",
+            "boundary": "3,109 AIDev pull requests from 2025 agents. Selection into agent-only review is not random L3: outside AIDev, one enterprise in [81] saw merge and revert rates hold steady as automated review overtook human review, and [82] finds that agent review and merge trends flip under equally defensible analysis choices.",
             "role": "key",
             "sources": [
                 {
@@ -4043,8 +4057,8 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "area": "ai_code_review",
             "claimId": "ai_code_review-42",
             "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "grade": "contested",
+            "boundary": "Regraded from folklore in pass 6. The provenance label had no effect on acceptance in [27], reviewers were more positive toward agent pull requests in [10], and model code drew less visual attention in [25]. Yet awareness raised search and performance in [122], and the label raised fixation time without raising thoroughness in [123]. The outcome measured decides. Serves Human Review",
             "role": "distractor",
             "sources": [
                 {
@@ -4066,6 +4080,20 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
                     "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
                     "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
                     "year": 2026
                 }
             ]
@@ -9573,7 +9601,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-15",
             "claim": "Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence",
             "grade": "moderate",
-            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024",
+            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024 L3: a field experiment with RAG-based upfront reviews in [64] found the preference for the AI-led review varied with codebase familiarity and review risk. No study returned an agent-era reviewer that reads the whole repository, so the anchoring finding stands for 2024 LLM reviewers.",
             "role": "key",
             "sources": [
                 {
@@ -42379,7 +42407,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-32",
             "claim": "Most AI-generated pull requests receive no human review, and the reviews they do receive are dominated by AI agents",
             "grade": "moderate",
-            "boundary": "Three analyses in [49], [50] and [51], all on the AIDev dataset of 2024-25 agents, so not independent samples. [50] finds 75.8 percent without a recorded human review",
+            "boundary": "Three analyses in [49], [50] and [51], all on the AIDev dataset of 2024-25 agents, so not independent samples. [50] finds 75.8 percent without a recorded human review L3: [80] confirms the pattern on AIDev with code ownership added, and [81] saw automated review overtake human review in one enterprise.",
             "role": "key",
             "sources": [
                 {
@@ -87195,7 +87223,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-17",
             "claim": "Higher code complexity raises the rate at which reviewers accept incorrect suggested revisions",
             "grade": "moderate",
-            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software",
+            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software L3: no study returned a moderator by reviewer experience. The 385-participant experiment did not vary it, so the finding holds across its sample only.",
             "role": "key",
             "sources": [
                 {
@@ -89510,7 +89538,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-15",
             "claim": "Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence",
             "grade": "moderate",
-            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024",
+            "boundary": "A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024 L3: a field experiment with RAG-based upfront reviews in [64] found the preference for the AI-led review varied with codebase familiarity and review risk. No study returned an agent-era reviewer that reads the whole repository, so the anchoring finding stands for 2024 LLM reviewers.",
             "role": "key",
             "sources": [
                 {
@@ -100100,7 +100128,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-17",
             "claim": "Higher code complexity raises the rate at which reviewers accept incorrect suggested revisions",
             "grade": "moderate",
-            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software",
+            "boundary": "A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software L3: no study returned a moderator by reviewer experience. The 385-participant experiment did not vary it, so the finding holds across its sample only.",
             "role": "key",
             "sources": [
                 {
@@ -100123,8 +100151,8 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "area": "ai_code_review",
             "claimId": "ai_code_review-42",
             "claim": "Reviewers scrutinize code harder once they know that it is AI-generated",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. The provenance label had no effect on acceptance, reviewers were more positive toward agent pull requests, and model code drew less visual attention",
+            "grade": "contested",
+            "boundary": "Regraded from folklore in pass 6. The provenance label had no effect on acceptance in [27], reviewers were more positive toward agent pull requests in [10], and model code drew less visual attention in [25]. Yet awareness raised search and performance in [122], and the label raised fixation time without raising thoroughness in [123]. The outcome measured decides. Serves Human Review",
             "role": "distractor",
             "sources": [
                 {
@@ -100146,6 +100174,20 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Effect of Complexity and Provenance on Code Review Decisions: Evidence from a Controlled Experiment",
                     "url": "https://consensus.app/papers/details/de38bd7fac6b503da30eb6185c0d7d95/?utm_source=claude_desktop",
                     "authors": "Neha Singh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
                     "year": 2026
                 }
             ]
@@ -100195,7 +100237,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-36",
             "claim": "Small agent pull requests with engaged, quick reviewers are more likely to integrate, and large change sizes lower the odds of a merge",
             "grade": "moderate",
-            "boundary": "Logistic regression in [59], association rules in [60] and 33,000 PRs in [53], 2025 agents on AIDev",
+            "boundary": "Logistic regression in [59], association rules in [60] and 33,000 PRs in [53], 2025 agents on AIDev L3: outside AIDev, one enterprise in [81] saw merge and revert rates hold steady as automated review overtook human review, and [82] finds that agent review and merge trends flip under equally defensible analysis choices.",
             "role": "key",
             "sources": [
                 {
@@ -102738,7 +102780,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_code_review-33",
             "claim": "Agent-authored pull requests merge less often than human ones in the same repositories, worst on bug-fix and performance tasks and best on documentation and CI",
             "grade": "moderate",
-            "boundary": "Codex, Copilot, Cursor, Claude Code and Devin, 2025, in [52], [53] and [54]. All three use AIDev",
+            "boundary": "Codex, Copilot, Cursor, Claude Code and Devin, 2025, in [52], [53] and [54]. All three use AIDev L3: outside AIDev, one enterprise in [81] saw merge and revert rates hold steady as automated review overtook human review, and [82] finds that agent review and merge trends flip under equally defensible analysis choices.",
             "role": "key",
             "sources": [
                 {

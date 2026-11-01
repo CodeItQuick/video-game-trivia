@@ -2,8 +2,8 @@
 
 - **Area:** `ai_code_review`
 - **Banks:** `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 8
+- **Maturity:** L4
+- **Passes:** 9
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-317, for the Reviewing AI-Generated
@@ -177,6 +177,7 @@ reviews generated code.
 | 6 | 2026-11-01 | L3 | 3 | 12 keyable claims, `-42` and `-56` regraded to contested |
 | 7 | 2026-11-01 | L3 | 3 | 7 keyable claims, aimed at Verification & Tests, Trust & Acceptance and AI Reviewers |
 | 8 | 2026-11-01 | L3 | 3 | 8 keyable claims, every line at 16 or more |
+| 9 | 2026-11-01 | L4 | 0 | mapping pass: 40 of 40 questions key a strong or moderate claim, 62 keyable claims uncovered |
 
 ### Queries already run
 
@@ -214,15 +215,23 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-**L3 is reached.** Every keyable row carries a boundary that names the model
-generation and the sample. Pass 3 found no agent-era replication of `-15`, no
-experience moderator for `-17`, and one enterprise study (`-60`) outside the
-AIDev dataset that nearly all pull request evidence comes from. Treat `-31`
-to `-36` and `-52` to `-59` as claims about public GitHub in 2025.
+**L4 is reached (pass 9).** Every one of the forty questions keys a `strong` or
+`moderate` claim, and none keys a row graded below `moderate`. `-42` was
+regraded to `contested` in pass 6 and serves only as a distractor, which is
+allowed. **62 keyable claims are uncovered**, listed by line below, and
+they are what the authoring rounds draw from:
 
-**`-28` and `-37` stay contested.** Pass 3 added two trials to `-28`, one
-slower and one faster, and the deciding variable looks like who sees the AI
-output.
+- **Generated Code Defects**, 10: `-62`, `-63`, `-64`, `-86`, `-87`, `-88`, `-90`, `-91`, `-111`, `-112`
+- **Verification & Tests**, 10: `-66`, `-67`, `-69`, `-70`, `-71`, `-72`, `-73`, `-104`, `-105`, `-106`
+- **Human Review**, 9: `-51`, `-58`, `-59`, `-92`, `-93`, `-94`, `-116`, `-117`, `-118`
+- **Trust & Acceptance**, 10: `-74`, `-76`, `-81`, `-82`, `-83`, `-84`, `-85`, `-107`, `-108`, `-109`
+- **AI Reviewers**, 12: `-48`, `-49`, `-50`, `-61`, `-95`, `-96`, `-97`, `-98`, `-110`, `-113`, `-114`, `-115`
+- **Pull Request Outcomes**, 11: `-52`, `-53`, `-54`, `-55`, `-57`, `-60`, `-99`, `-100`, `-101`, `-102`, `-103`
+
+**Three rows duplicate another ledger and take no new question:** `-22`
+(`ai_workflow-31`), `-24` (`ai_workflow-08`) and `-33` (`ai_workflow-22`).
+`-10` duplicates `llm_fundamentals-32` and keeps its two existing questions.
+The coordinator settles the pairs.
 
 **Every line is at the gate of sixteen after pass 8**, by hand count:
 Generated Code Defects 16, Verification & Tests 16, Human Review 16, Trust &
