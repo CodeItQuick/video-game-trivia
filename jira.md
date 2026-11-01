@@ -18169,8 +18169,15 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-398 · Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-397
+
+**Shipped:** 2026-11-01. `domain/tests/ai-code-review-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 5 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-404. Domain 458 passing. One run timed out
+`grade-the-claim-questioner.test.ts` at its 5-second limit under load, and it
+passed alone and on the next full run. It is not touched here.
 **Discovered by:** planning E31 on 2026-11-01.
 
 `domain/tests/ai-code-review-bank.test.ts`, modelled on
