@@ -16604,7 +16604,20 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-348 · Harvest the folklore the How LLMs Work distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01 as pass 4. Five queries aimed at the disconnect,
+38 sources, **seven folklore rows** (`-69`, `-76`, `-85`, `-87`, `-88`, `-89`,
+`-96`), each beside the finding that corrects it, and **26 keyable findings**
+banked on the way (`-63` to `-96`). `-64`, that abilities appear abruptly at a
+size threshold, is graded `contested` and not `folklore`, because a 2024 loss
+study keeps a real threshold. Folklore goes from 8 to 15. Keyable goes from 53
+to 79. **Folklore per line:** Sampling 2, Tokens & Training 2, Hallucination 3,
+Confidence 2, Self-Correction & Sycophancy 2, Model Versions & Scale 3. Lines:
+Sampling 13, Tokens & Training 6, Hallucination 15, Confidence 16,
+Self-Correction & Sycophancy 15, Model Versions & Scale 10. Measured rate: 5.2
+keyable claims a query.
+
 **Discovered by:** planning E27 on 2026-11-01.
 
 8 folklore rows serve forty questions today, and 400 questions need
