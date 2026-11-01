@@ -731,6 +731,204 @@ const juniorQuestions = [
         tags: ['Building Eval Sets', 'Label Distributions'],
         explanation: 'Across 640,000 responses on GoEmotions and EmoBank in 2026, zero-shot LLMs diverged substantially from human label distributions, and in-domain fine-tuning rather than scale closed the gap.'
     },
+    {
+        setup: 'A judge compares two equal answers, and one cites a famous expert by name.',
+        question: 'What do 2024 bias tests suggest the judge will do?',
+        a: 'Ignore the name',
+        b: 'Penalize the name',
+        c: 'Reward the name',
+        e: 'Ask for sources',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Name Dropping'],
+        explanation: 'In 2024, both human and LLM judges shifted verdicts under authority cues and other perturbations irrelevant to quality, and the biases could be exploited to attack judges. A 2024 audit of 12 bias types found them in advanced judges too.'
+    },
+    {
+        setup: 'You test one judge with three prompt templates that all say the same thing.',
+        question: 'What should you expect from its verdicts?',
+        a: 'Identical verdicts',
+        b: 'Random verdicts',
+        c: 'Some verdicts change',
+        e: 'Only scores change',
+        mmr: 100,
+        tags: ['Judge Bias & Mitigation', 'Equivalent Prompts'],
+        explanation: 'Semantically equivalent templates changed the majority verdict in 25 percent of tested cases for GPT-4o-mini and GPT-4.1-mini in 2026. Report judge results under more than one template.'
+    },
+    {
+        setup: 'A summary scores high on BLEU, so a teammate ships it without reading it.',
+        question: 'What can a high-overlap answer still contain?',
+        a: 'Nothing wrong at all',
+        b: 'Only style issues',
+        c: 'Critical factual errors',
+        e: 'Only typos',
+        mmr: 100,
+        tags: ['Judge Validation', 'High-Score Errors'],
+        explanation: 'In 2025 botanical question answering, high-scoring responses still showed critical factual errors or omissions. Word-overlap metrics also penalized meaning-preserving paraphrases in 2025 clinical tests.'
+    },
+    {
+        setup: 'Your benchmark relies on one LLM judge and reports a clean, confident ranking.',
+        question: 'What did a 2025 audit find such rankings can be?',
+        a: 'Fully reliable',
+        b: 'Always identical',
+        c: 'Largely noise',
+        e: 'Perfectly calibrated',
+        mmr: 100,
+        tags: ['Judge Validation', 'Confident Noise'],
+        explanation: 'A 2025 audit of Arena-Hard Auto found judges deviating from their own rubrics, with over 90 percent unexplained variance for one judge, so high-confidence rankings were largely noise.'
+    },
+    {
+        setup: 'A paper reports one judge accuracy number without saying which cases it excluded.',
+        question: 'Why is that number hard to compare?',
+        a: 'Accuracy never varies',
+        b: 'Excluded cases never matter',
+        c: 'Protocol choices move it',
+        e: 'Judges are always right',
+        mmr: 100,
+        tags: ['Judge Validation', 'Hidden Protocols'],
+        explanation: 'A 2026 reanalysis showed protocol choices alone moving a judge\'s reported accuracy from 0.551 to 0.899 and carrying kappa across zero. Without the protocol, the number cannot be compared.'
+    },
+    {
+        setup: 'You can afford only two runs per model on a stochastic benchmark.',
+        question: 'What should you do with the second run?',
+        a: 'Discard it',
+        b: 'Report the best',
+        c: 'Average the runs',
+        e: 'Report the worst',
+        mmr: 100,
+        tags: ['Repeatability', 'Using Repeats'],
+        explanation: 'On AI4Math in 2025, combining a second run removed about 83 percent of the rank inversions that single runs produced. The authors recommend at least two repetitions under stochastic decoding.'
+    },
+    {
+        setup: 'Your app\'s answers changed overnight, but the provider\'s model name did not.',
+        question: 'What should your team suspect first?',
+        a: 'Network errors',
+        b: 'User mistakes',
+        c: 'Silent model change',
+        e: 'A browser cache',
+        mmr: 100,
+        tags: ['Repeatability', 'Silent Updates'],
+        explanation: 'Providers can serve a changed model under the same name. In 2025, log-probability tracking detected even one step of fine-tuning cheaply, and a rank-based test caught quantized and substituted models.'
+    },
+    {
+        setup: 'Your vendor merges a general-purpose model into your code model to improve it.',
+        question: 'What did 2025 tests find such merging can do?',
+        a: 'Fix every bug',
+        b: 'Change nothing',
+        c: 'Regress correctness',
+        e: 'Cut costs only',
+        mmr: 100,
+        tags: ['Repeatability', 'Merge Regressions'],
+        explanation: 'A 2025 regression framework found that merging a code model with general-purpose models such as Llama 2 regressed correctness by up to 18 percent. Rerun your evals on every model change.'
+    },
+    {
+        setup: 'A model fills in a hidden wrong option of a benchmark question word for word.',
+        question: 'What is the likeliest explanation?',
+        a: 'Clever logical deduction',
+        b: 'Pure random luck',
+        c: 'Seen test data',
+        e: 'Better prompt wording',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Hidden Options'],
+        explanation: 'In 2023, ChatGPT and GPT-4 reconstructed masked wrong options on MMLU with 52 and 57 percent exact match. Nothing in the question lets a model infer a wrong option, so the test data was likely seen.'
+    },
+    {
+        setup: 'You change the variable names and wording of code problems without changing their logic.',
+        question: 'What did all ten tested models do?',
+        a: 'Scored higher',
+        b: 'Scored the same',
+        c: 'Scored lower',
+        e: 'Refused to answer',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Semantic Mutations'],
+        explanation: 'Semantic-preserving mutations of code benchmarks in 2025 made all 10 tested models perform significantly worse, and some rankings shifted dramatically.'
+    },
+    {
+        setup: 'Your team\'s filter flagged nothing when it checked ZebraLogic problems against a corpus.',
+        question: 'What did a 2026 study find in the Olmo3 corpus?',
+        a: 'No copies at all',
+        b: 'Only paraphrased copies',
+        c: 'Exact copies for half',
+        e: 'Only translated copies',
+        mmr: 100,
+        tags: ['Benchmark Contamination', 'Exact Duplicates'],
+        explanation: 'Embedding the Olmo3 training corpus in 2026 found exact duplicates for 50 percent of ZebraLogic problems and semantic duplicates for 78 percent of CodeForces problems.'
+    },
+    {
+        setup: 'A few providers test many private model versions on a public arena.',
+        question: 'Why does choosing the best score to publish matter?',
+        a: 'It lowers scores',
+        b: 'It is harmless',
+        c: 'It biases rankings',
+        e: 'It hides costs',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Private Testing'],
+        explanation: 'A 2025 audit found that providers able to test many variants and choose the best score biased Chatbot Arena results. One provider tested 27 private variants before a release.'
+    },
+    {
+        setup: 'Your benchmark marks many correct model answers wrong because of bad labels.',
+        question: 'What happens when the labels are corrected?',
+        a: 'Scores stay fixed',
+        b: 'Scores fall',
+        c: 'Scores rise',
+        e: 'Scores vanish',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Corrected Labels'],
+        explanation: 'Correcting label errors shifted reported performance upward in 2024: many apparent LLM mistakes were label errors. Corrected FOLIO labels raised three 2026 models by 11 to 23 points.'
+    },
+    {
+        setup: 'Your benchmark keeps one correct label even where annotators split evenly.',
+        question: 'What can such labels do to scores?',
+        a: 'Understate models',
+        b: 'Change nothing',
+        c: 'Overstate models',
+        e: 'Hide prompts',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Split Decisions'],
+        explanation: 'In 2025, benchmarks based only on consensus labels overstated model capabilities in content moderation where people disagreed. Label noise also moved ChatGPT\'s commonsense estimate by more than 4 percent in 2024.'
+    },
+    {
+        setup: 'You learn that removing a handful of votes can change the top arena model.',
+        question: 'What does that say about the top spot?',
+        a: 'It is very robust',
+        b: 'It is always right',
+        c: 'It is fragile',
+        e: 'It is fixed',
+        mmr: 100,
+        tags: ['Benchmark Validity', 'Top-Spot Fragility'],
+        explanation: 'In 2025, dropping just 0.003 percent of human preferences changed the top model on Chatbot Arena, and sub-1-percent perturbations did the same across seven datasets in 2026.'
+    },
+    {
+        setup: 'Your agent project\'s tests replace every model call with a fixed reply.',
+        question: 'What do such tests mostly check?',
+        a: 'Real model behavior',
+        b: 'Realistic scenarios',
+        c: 'Narrow unit logic',
+        e: 'Load handling',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Mocked Models'],
+        explanation: 'A 2026 study of 2,572 test methods in open-source agent projects found narrowly scoped unit tests with heavy mocking and shallow assertions, and little coverage of realistic scenarios or model behavior.'
+    },
+    {
+        setup: 'A paper reports a high ROUGE score as proof that its summaries are good.',
+        question: 'How common is relying on such legacy metrics?',
+        a: 'Very rare now',
+        b: 'Banned by venues',
+        c: 'Still very common',
+        e: 'Only in 2020',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Legacy Metrics'],
+        explanation: 'A 2026 analysis of 3,334 NLG papers from 2020 to 2025 found legacy metrics such as BLEU and ROUGE persisting as primary indicators, used alongside rather than replaced by newer metrics.'
+    },
+    {
+        setup: 'Your ranking of eight models comes from one small set of prompts.',
+        question: 'Which end of the ranking is most reliable?',
+        a: 'The top',
+        b: 'The middle',
+        c: 'The bottom',
+        e: 'None of it',
+        mmr: 100,
+        tags: ['Building Eval Sets', 'Ranking Ends'],
+        explanation: 'Under a cluster bootstrap in 2026, the two least reproducible models held their rank in 99 and 86 percent of replicates, while the top two held in 68 percent. The table found the worst model reliably, not the best.'
+    },
 ];
 
 export default juniorQuestions;

@@ -728,5 +728,203 @@ const midQuestions = [
         tags: ['Building Eval Sets', 'Failure Sources'],
         explanation: 'Charting failure sources across 35 datasets and 83 models in 2026 separated formatting issues, calculation errors and dataset noise from weak reasoning. A task score alone cannot.'
     },
+    {
+        setup: 'Your small 4B grader scores research quality, and its single scores look noisy.',
+        question: 'Which cheap step helped graders like this in 2025?',
+        a: 'Using reasoning mode',
+        b: 'Shorter prompts',
+        c: 'Averaging repeated scores',
+        e: 'Lower temperature',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Cheap Averaging'],
+        explanation: 'Scoring 2,780 papers in 2025, Gemma 3 variants, Llama 4 Scout, Qwen3 and DeepSeek R1 all improved when scores from repeated identical queries were averaged, while reasoning models gave no clear advantage.'
+    },
+    {
+        setup: 'You reverse the meaning of an answer, but the judge\'s score barely moves.',
+        question: 'What does that suggest about the judge?',
+        a: 'It reads carefully',
+        b: 'It is well calibrated',
+        c: 'It reads surface cues',
+        e: 'It lacks a rubric',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Counterfactual Tests'],
+        explanation: 'Counterfactual tests in 2026 found judges often failing to update when the candidate answer or the rubric criterion was reversed, and judge scores were partly predictable from the rubric text alone.'
+    },
+    {
+        setup: 'Your team considers fine-tuning a judge on data built to counter length and format bias.',
+        question: 'What did 2024 results show beyond bias robustness?',
+        a: 'Worse overall accuracy',
+        b: 'No other effect',
+        c: 'Better general evaluation',
+        e: 'Slower judging',
+        mmr: 200,
+        tags: ['Judge Bias & Mitigation', 'Side Benefits'],
+        explanation: 'Fine-tuning judge models on a 2024 debiased preference dataset made them more robust against six bias types and also improved their performance in most evaluation scenarios.'
+    },
+    {
+        setup: 'Your judge grades answers in three languages, once with and once without a reference.',
+        question: 'How many verdicts did adding a reference flip in 2026?',
+        a: 'None at all',
+        b: 'Under 1 percent',
+        c: 'Up to 85 percent',
+        e: 'Every single one',
+        mmr: 200,
+        tags: ['Judge Validation', 'Reference Effects'],
+        explanation: 'In 2026, adding a reference answer flipped up to 85 percent of correct or incorrect verdicts in three languages. On 2025 finance questions, a reference largely closed the gap between judges and experts.'
+    },
+    {
+        setup: 'Two trained human raters and a panel of LLM judges score the same essays.',
+        question: 'Whose scores spread further apart?',
+        a: 'The humans',
+        b: 'Neither group',
+        c: 'The judges',
+        e: 'Exactly equal',
+        mmr: 200,
+        tags: ['Judge Validation', 'Rater Spread'],
+        explanation: 'On public essay corpora in 2026, a panel of 12 judges spread over 15 to 33 percent of the score range against a gap near 1 percent between trained humans. Judges differ far more from each other than humans do.'
+    },
+    {
+        setup: 'Your benchmark uses a small judge model to grade frontier model answers.',
+        question: 'What risk does a weaker judge add?',
+        a: 'Faster grading speed',
+        b: 'Higher grading costs',
+        c: 'Masked model differences',
+        e: 'Longer judge prompts',
+        mmr: 200,
+        tags: ['Judge Validation', 'Judge Strength'],
+        explanation: 'On Omni-MATH in 2026, the original judge was wrong in 96.4 percent of its disagreements with GPT-5 mini. As problems get harder, more competent judges are needed so that judge errors do not mask real model differences.'
+    },
+    {
+        setup: 'Your judge leaderboard reruns the same pinned judge at temperature zero.',
+        question: 'Which items flipped most often between reruns?',
+        a: 'The easiest items',
+        b: 'The longest items',
+        c: 'The close calls',
+        e: 'The oldest items',
+        mmr: 200,
+        tags: ['Repeatability', 'Close-Call Items'],
+        explanation: 'Four frontier judges pinned at temperature zero in 2026 flipped about 5 percent of verdicts overall and about 40 percent of close-call items, the items that decide leaderboard margins.'
+    },
+    {
+        setup: 'You must decide how many repeated judge trials to run per question.',
+        question: 'How many did high-variance questions need?',
+        a: 'One',
+        b: 'Three',
+        c: 'Fifteen',
+        e: 'Fifty',
+        mmr: 200,
+        tags: ['Repeatability', 'Trial Budgets'],
+        explanation: 'In 2026, about 11 trials were needed on average for a majority vote to recover the 50-trial verdict with 95 percent probability, rising to 15 for high-variance questions. Single-trial judging is too noisy for decisions.'
+    },
+    {
+        setup: 'Two coding models differ by one point in single-run pass rate.',
+        question: 'What can repeated runs do to their order?',
+        a: 'Nothing at all',
+        b: 'Only widen the gap',
+        c: 'Reverse their order',
+        e: 'Erase both scores',
+        mmr: 200,
+        tags: ['Repeatability', 'Ranking Reversals'],
+        explanation: 'With five runs per problem in 2026, the gap between run-level pass rate and retry-free coverage reached 17.8 points and reversed rankings between closely matched models.'
+    },
+    {
+        setup: 'A detector\'s members come from before a model\'s release and its non-members from after.',
+        question: 'What can the detector really be measuring?',
+        a: 'Memorized text',
+        b: 'Model size',
+        c: 'Time-based shift',
+        e: 'Token counts',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Temporal Splits'],
+        explanation: 'A 2024 study traced apparent membership inference success to distribution shift, such as members and non-members drawn from different time ranges. A model-less classifier separated six such datasets in 2024.'
+    },
+    {
+        setup: 'Five contamination detectors are run on four state-of-the-art LLMs.',
+        question: 'How consistent were their verdicts with each other?',
+        a: 'Fully consistent',
+        b: 'Mostly identical',
+        c: 'Limited consistency',
+        e: 'Perfectly aligned',
+        mmr: 200,
+        tags: ['Benchmark Contamination', 'Detector Disagreement'],
+        explanation: 'A 2024 evaluation of five detection approaches on four state-of-the-art LLMs and eight datasets found limited consistency between them and non-trivial limits in their assumptions.'
+    },
+    {
+        setup: 'Your report ranks two neighboring models on MMLU by a tiny gap.',
+        question: 'What did corrected tests find about such gaps?',
+        a: 'Always significant',
+        b: 'Never measured',
+        c: 'Often insignificant',
+        e: 'Always reversed',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Tiny Gaps'],
+        explanation: 'For nine models on MMLU in 2026, 3 of 8 adjacent gaps were not significant after correction, and one fifth to three quarters of adjacent judge-leaderboard positions were indistinguishable in 2026.'
+    },
+    {
+        setup: 'A medical benchmark uses licensing exam questions to claim clinical reasoning.',
+        question: 'What did tests against real clinical data reveal?',
+        a: 'Perfect validity',
+        b: 'No relationship',
+        c: 'Construct validity gaps',
+        e: 'Better than doctors',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Exam-Based Benchmarks'],
+        explanation: 'Proof-of-concept experiments with real clinical data in 2025 reported significant gaps in the construct validity of popular medical LLM benchmarks built from licensing exams.'
+    },
+    {
+        setup: 'You worry that arena voters favor style over substance compared with experts.',
+        question: 'How did crowd votes match expert votes in 2024?',
+        a: 'Opposed them',
+        b: 'Ignored them',
+        c: 'Agreed well',
+        e: 'Randomly',
+        mmr: 200,
+        tags: ['Benchmark Validity', 'Crowd Agreement'],
+        explanation: 'Chatbot Arena\'s analysis of over 240,000 votes in 2024 confirmed that crowdsourced votes were in good agreement with expert raters. Their weakness is manipulation and noise, not ordinary voters.'
+    },
+    {
+        setup: 'A product team has evaluation results but cannot decide what to change.',
+        question: 'How common was that gap among practitioners in 2026?',
+        a: 'Very rare',
+        b: 'Unheard of',
+        c: 'Quite common',
+        e: 'Only at startups',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Results to Action'],
+        explanation: 'Nineteen practitioner interviews in 2026 found teams struggling to turn evaluation results into concrete changes, a results-actionability gap, alongside heavy reliance on informal reading of outputs.'
+    },
+    {
+        setup: 'You design an evaluation for a clinical LLM feature.',
+        question: 'What did most 2022 to 2024 health evaluations skip?',
+        a: 'Basic accuracy checks',
+        b: 'Named model versions',
+        c: 'Real patient data',
+        e: 'Any test questions',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Real Data'],
+        explanation: 'Only 5 percent of 519 health care LLM evaluations from 2022 to 2024 used real patient data, and 95.4 percent measured accuracy alone. Evaluations rarely use real deployment data.'
+    },
+    {
+        setup: 'You need a subset of benchmark items to predict full scores cheaply.',
+        question: 'Which simple approach beat most careful selection methods?',
+        a: 'Hardest items only',
+        b: 'Newest items only',
+        c: 'Random subset with regression',
+        e: 'Longest items only',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Random Subsets'],
+        explanation: 'Across 11 methods and 19 benchmarks in 2025, a random subset plus a regression beat most careful subset-selection methods. In 2024, random reference instances did as well as advanced selection too.'
+    },
+    {
+        setup: 'Your specialized eval has 80 items, and you consider bootstrap intervals instead of the CLT.',
+        question: 'What did a 2026 Monte Carlo study warn?',
+        a: 'Bootstrap is ideal',
+        b: 'CLT is ideal',
+        c: 'Bootstrap is also unreliable',
+        e: 'Error bars are useless',
+        mmr: 200,
+        tags: ['Building Eval Sets', 'Small-Sample Intervals'],
+        explanation: 'A 2026 Monte Carlo study of evals under 100 items found CLT intervals too narrow and also warned against bootstrap intervals. A 2025 position paper recommended frequentist and Bayesian alternatives.'
+    },
 ];
 exports.default = midQuestions;

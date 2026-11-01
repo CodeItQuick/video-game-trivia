@@ -725,6 +725,204 @@ const staffQuestions = [
         tags: ['Building Eval Sets', 'Reasoning Annotators'],
         explanation: 'Across 60 setups in 2025, reasoning trained with verifiable rewards degraded how well LLMs modeled human disagreement, while plain chain of thought helped RLHF models. LLM labels miss the spread of human judgment.'
     },
+    {
+        setup: 'Two papers compare alignment methods with the same judge but different prompt templates.',
+        question: 'Why can their conclusions disagree?',
+        a: 'Judges are deterministic',
+        b: 'Methods are identical',
+        c: 'Templates shift judge reliability',
+        e: 'Datasets were shared',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Cross-Paper Comparisons'],
+        explanation: 'A 2024 evaluation of LLM judges on alignment tasks found that prompt templates significantly changed judge performance, which can make comparisons between alignment methods inconsistent.'
+    },
+    {
+        setup: 'A judge\'s long explanation walks through the rubric criteria one by one.',
+        question: 'What does that explanation guarantee about its score?',
+        a: 'That it is substantive',
+        b: 'That it is calibrated',
+        c: 'Nothing about its basis',
+        e: 'That it is unbiased',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Explanations'],
+        explanation: 'In 2026, judges produced sophisticated critiques while anchoring their scores on surface heuristics shared across judges, and high-quality outputs got the least consistent evaluations. A rubric-shaped explanation does not show a substantive score.'
+    },
+    {
+        setup: 'Your judging pipeline uses Claude Sonnet 4, and finance wants a cheaper option.',
+        question: 'What did a debiased Gemini 2.5 Flash reach against it?',
+        a: 'Far lower agreement',
+        b: 'Half the agreement',
+        c: 'Slightly higher agreement',
+        e: 'No agreement at all',
+        mmr: 400,
+        tags: ['Judge Bias & Mitigation', 'Cheaper Judges'],
+        explanation: 'In a 2026 study, debiased Gemini 2.5 Flash reached 71.0 percent agreement against 69.5 percent for Claude Sonnet 4, at about one fifteenth of the cost. Debiasing can matter more than judge size.'
+    },
+    {
+        setup: 'After a rubric repair, your judges agree with each other more often than before.',
+        question: 'What does the higher consensus show about accuracy?',
+        a: 'It rose greatly',
+        b: 'It rose slightly',
+        c: 'Nothing on its own',
+        e: 'It became perfect',
+        mmr: 400,
+        tags: ['Judge Validation', 'Consensus Is Not Accuracy'],
+        explanation: 'In a preregistered 2026 study, selecting rubric clauses by judge disagreement raised agreement among five judges, but agreement with expert ratings showed no detectable change. Consensus among judges is not evidence of accuracy.'
+    },
+    {
+        setup: 'Your team judges multilingual summaries with an open-source LLM to save money.',
+        question: 'How did open judges compare in 2025?',
+        a: 'Best of all methods',
+        b: 'Equal to proprietary',
+        c: 'Below criteria metrics',
+        e: 'Perfect on coherence',
+        mmr: 400,
+        tags: ['Judge Validation', 'Multilingual Summaries'],
+        explanation: 'On 2,040 multilingual summaries in 2025, proprietary judges had the highest correlation with human judgments, criteria-specific metrics came next, and open-source judges performed poorly.'
+    },
+    {
+        setup: 'Your 2025 judge accepts a wrong code fix as valid feedback.',
+        question: 'Which judge failure does that illustrate?',
+        a: 'Harshness',
+        b: 'Position bias',
+        c: 'Leniency',
+        e: 'Self-preference',
+        mmr: 400,
+        tags: ['Judge Validation', 'Leniency'],
+        explanation: 'Judges are lenient: on 366 Python programs in 2025 they accepted valid feedback 96 percent of the time but rejected invalid feedback under 25 percent of the time. Leniency appeared across 13 judges in 2024 too.'
+    },
+    {
+        setup: 'Some 2026 frontier models no longer accept a temperature setting at all.',
+        question: 'What does that remove for judge reproducibility?',
+        a: 'Nothing important here',
+        b: 'Latency control only',
+        c: 'A key mitigation',
+        e: 'Model choice entirely',
+        mmr: 400,
+        tags: ['Repeatability', 'Deprecated Temperature'],
+        explanation: 'Claude Opus 4.7 and 4.8 deprecated the temperature setting, so the usual step of pinning a judge at temperature zero is gone. Even pinned judges flipped about 5 percent of verdicts in 2026.'
+    },
+    {
+        setup: 'You plan to compare five models with one deterministic run each.',
+        question: 'What did ten runs show about such settings in 2024?',
+        a: 'Identical outputs',
+        b: 'Identical accuracy',
+        c: 'Accuracy still varied',
+        e: 'Only formats varied',
+        mmr: 400,
+        tags: ['Repeatability', 'Deterministic Myths'],
+        explanation: 'Five 2024 models configured to be deterministic varied by up to 15 percent in accuracy across ten runs on eight tasks, with up to a 70 percent gap between the best and worst possible runs.'
+    },
+    {
+        setup: 'Your test for an LLM feature passes only if 9 of 10 runs succeed.',
+        question: 'What kind of test oracle is that?',
+        a: 'An atomic oracle',
+        b: 'A random oracle',
+        c: 'An aggregated oracle',
+        e: 'A manual oracle',
+        mmr: 400,
+        tags: ['Repeatability', 'Aggregated Oracles'],
+        explanation: 'A 2025 taxonomy of LLM test design separated atomic oracles, judging one run, from aggregated oracles over many runs, and found current tools lacking explicit aggregation. Correctness is a distribution.'
+    },
+    {
+        setup: 'A 2024 study builds a fresh grade-school math set in the style of GSM8K.',
+        question: 'Which models dropped up to 8 percent on it?',
+        a: 'Only frontier models',
+        b: 'No model at all',
+        c: 'Several model families',
+        e: 'Every model equally',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Fresh Test Sets'],
+        explanation: 'On a fresh GSM8K-style set in 2024, several model families dropped up to 8 percent while frontier models showed minimal overfitting. Contamination does not inflate every model or benchmark equally.'
+    },
+    {
+        setup: 'You compare contamination gains for 1B and 8B models across languages.',
+        question: 'How large did the 8B inflation reach in BLEU?',
+        a: 'About 1 point',
+        b: 'About 3 points',
+        c: 'Up to 30 points',
+        e: 'Over 90 points',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'BLEU Inflation'],
+        explanation: 'In a controlled 2025 machine translation study, contamination inflated BLEU up to 30 points for an 8B model, 2.5 times the inflation for a 1B model. Larger models also gained more in 2023.'
+    },
+    {
+        setup: 'You evolve HumanEval into new problems for 51 models.',
+        question: 'What else changed besides the average score?',
+        a: 'Nothing else',
+        b: 'Only runtimes',
+        c: 'The model rankings',
+        e: 'The test count',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Reordered Rankings'],
+        explanation: 'Evolving HumanEval in 2024 cut the 51 models\' scores by 39.4 percent on average and reordered their rankings. The result mixes contamination with overfitting to the problem style.'
+    },
+    {
+        setup: 'An LLM rewrites LiveCodeBench problems while keeping the same source material.',
+        question: 'What happened to the post-cutoff score drop?',
+        a: 'It grew sharply',
+        b: 'It stayed the same',
+        c: 'It disappeared entirely',
+        e: 'It reversed sign',
+        mmr: 400,
+        tags: ['Benchmark Contamination', 'Temporal Signals'],
+        explanation: 'A 2025 study showed that a simple LLM rewrite of the same LiveCodeBench problems removed the post-cutoff decay. The temporal signal depends on how the questions are built.'
+    },
+    {
+        setup: 'Sub-1-percent perturbations are applied to seven pairwise-comparison datasets.',
+        question: 'What changed in many of them?',
+        a: 'Nothing at all',
+        b: 'Only vote counts',
+        c: 'The top-ranked model',
+        e: 'The dataset size',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Targeted Perturbations'],
+        explanation: 'A 2026 framework showed modern Bradley-Terry leaderboards non-robust: targeted perturbations under 1 percent changed the top-ranked model, degraded rank consistency and altered confidence intervals.'
+    },
+    {
+        setup: 'Over time, two providers each received about a fifth of all arena data.',
+        question: 'What did that data asymmetry encourage?',
+        a: 'Better general quality',
+        b: 'Fewer model tests',
+        c: 'Arena-specific overfitting',
+        e: 'Lower arena scores',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Arena Overfitting'],
+        explanation: 'A 2025 audit found that access to arena data yielded relative gains of up to 112 percent on the arena distribution, driving overfitting to arena-specific dynamics rather than general model quality.'
+    },
+    {
+        setup: 'You review a benchmark that claims to measure safety and robustness.',
+        question: 'What property did a 2025 review find often missing?',
+        a: 'Large size',
+        b: 'Public release',
+        c: 'Construct validity',
+        e: 'A leaderboard',
+        mmr: 400,
+        tags: ['Benchmark Validity', 'Abstract Constructs'],
+        explanation: 'Measuring abstract phenomena such as safety and robustness needs strong construct validity. A 2025 review of 445 benchmarks found patterns in phenomena, tasks and metrics that undermine it.'
+    },
+    {
+        setup: 'You curate 1,573 eval prompts across 14 categories with clustering and stratified sampling.',
+        question: 'How did its agreement with Chatbot Arena compare?',
+        a: 'Worse than AlpacaEval',
+        b: 'Equal to MT-Bench',
+        c: 'Higher than Arena-Hard',
+        e: 'Unmeasured',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Stratified Curation'],
+        explanation: 'A 2024 domain-specific evaluation set of 1,573 samples reached 84 percent agreement with Chatbot Arena, 9 points better than Arena-Hard and 20 better than AlpacaEval 2.0 LC, with 84 percent separability.'
+    },
+    {
+        setup: 'Your code models show similar pass@k with and without a thinking mode.',
+        question: 'What can an error taxonomy still reveal?',
+        a: 'Nothing more',
+        b: 'Only latency',
+        c: 'Severity shifts',
+        e: 'The model size',
+        mmr: 400,
+        tags: ['Building Eval Sets', 'Error Severity'],
+        explanation: 'A 2026 cross-benchmark error taxonomy showed thinking modes changing the composition and severity of code-generation failures in ways that pass@k alone obscured.'
+    },
 ];
 
 export default staffQuestions;

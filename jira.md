@@ -17989,8 +17989,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-382 · Grow the Evaluating LLM Output bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-381
+
+**Shipped:** 2026-11-01. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. Lines: Judge Bias 56, Judge
+Validation 54, Repeatability 55, Contamination 54, Benchmark Validity 55, Eval
+Sets 54. Most keyable claims now carry three questions, and the most on any one
+is four. The append refused the batch once, on one stem already used by the
+System Design bank, and took it after the stem was reworded. The pre-append
+check caught five option shapes and eight key lengths, fixed before the apply,
+so all three gates read 0 of 328. Entry diff **72 added, 0 changed, 0
+removed**. Domain 459 and server 319 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-378 apply, less the

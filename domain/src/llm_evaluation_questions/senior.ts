@@ -726,6 +726,204 @@ const seniorQuestions = [
         tags: ['Building Eval Sets', 'Style Match'],
         explanation: 'In 2025, each model\'s implicit stylistic tendencies made generated test data homogeneous and inflated its own scores, even with diversity controls. Another 2025 study traced self-bias to domain, style and wrong labels.'
     },
+    {
+        setup: 'ChatGPT judges answers from Vicuna-13B and from ChatGPT itself, in one fixed order.',
+        question: 'How many of 80 queries did order alone hand Vicuna?',
+        a: 'None of them',
+        b: 'About 10',
+        c: '66 of 80',
+        e: 'All 80',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Order Effects'],
+        explanation: 'With ChatGPT as the evaluator in 2023, changing only the order of the answers let Vicuna-13B beat ChatGPT on 66 of 80 queries. Balanced position calibration, scoring both orders, mitigated it.'
+    },
+    {
+        setup: 'Your grader keeps a long chat history of its earlier grading sessions.',
+        question: 'What did 2026 graders\' standards do over that history?',
+        a: 'Stayed fixed',
+        b: 'Matched experts better',
+        c: 'Drifted from experts',
+        e: 'Reset each time',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'History Drift'],
+        explanation: 'On 180 graduate submissions in 2026, continuous interaction history drove systematic drift in Grok and GPT grading standards away from expert scores. Student-history notes also shifted scores in eight open-weight models.'
+    },
+    {
+        setup: 'An attacker adds plausible but irrelevant details to a weak answer before judging.',
+        question: 'What did 2024 work show attackers can exploit?',
+        a: 'Nothing reliable',
+        b: 'Only position',
+        c: 'Judge biases',
+        e: 'Only length',
+        mmr: 300,
+        tags: ['Judge Bias & Mitigation', 'Bias Attacks'],
+        explanation: 'A 2024 study measured authority, beauty, gender and misinformation biases in human and LLM judges and then exploited those biases to attack LLM judges. Cues irrelevant to quality move verdicts.'
+    },
+    {
+        setup: 'Two production judges show test-retest reliability above 0.95.',
+        question: 'What did a 2026 audit still find in them?',
+        a: 'No bias at all',
+        b: 'Perfect validity',
+        c: 'Severe position bias',
+        e: 'Random verdicts',
+        mmr: 300,
+        tags: ['Judge Validation', 'Reliable but Biased'],
+        explanation: 'A 2026 audit of 21 judges found two production judges combining test-retest reliability above 0.95 with position bias above 0.10. Consistent verdicts can be consistently wrong.'
+    },
+    {
+        setup: 'Your benchmark scores long creative stories with BLEU against one reference story.',
+        question: 'Why is BLEU a weak choice here?',
+        a: 'It is too slow',
+        b: 'It needs no reference',
+        c: 'It misses quality',
+        e: 'It ignores spelling',
+        mmr: 300,
+        tags: ['Judge Validation', 'Creative Tasks'],
+        explanation: 'Reference-based metrics such as BLEU and ROUGE correlate poorly with human judgment on tasks that need creativity and diversity, as GPT-4-based G-Eval showed in 2023 and later studies confirmed.'
+    },
+    {
+        setup: 'Your benchmark draws one random generation per prompt for each model.',
+        question: 'What variance does that leave unaccounted for?',
+        a: 'Prompt length variance',
+        b: 'Hardware variance only',
+        c: 'Sample-to-sample variance',
+        e: 'Label variance',
+        mmr: 300,
+        tags: ['Repeatability', 'Sampling Variance'],
+        explanation: 'A 2025 hierarchical model of benchmarking showed that a single random sample per prompt leaves sampling variance unaccounted for, and that multiple generations estimate the score more accurately with lower variance.'
+    },
+    {
+        setup: 'A provider might serve a quantized model while you think you get the full one.',
+        question: 'Which 2025 method verified behavioral equality?',
+        a: 'Price comparison',
+        b: 'Latency timing',
+        c: 'Rank-based testing',
+        e: 'Model card reading',
+        mmr: 300,
+        tags: ['Repeatability', 'Equality Audits'],
+        explanation: 'A 2025 rank-based uniformity test checked whether a black-box API behaved like a locally deployed authentic model, and caught quantization, harmful fine-tuning and full substitution with few queries.'
+    },
+    {
+        setup: 'Your team fine-tunes a code model on cross-language data before release.',
+        question: 'What regression did 2025 tests find from that?',
+        a: 'Faster execution times',
+        b: 'Fewer import errors',
+        c: 'More syntax errors',
+        e: 'Shorter generated code',
+        mmr: 300,
+        tags: ['Repeatability', 'Fine-Tuning Regressions'],
+        explanation: 'A 2025 regression study found that fine-tuning code models on cross-language datasets increased syntax errors by up to 12 percent. Logical correctness and error handling were the most regression-prone areas.'
+    },
+    {
+        setup: 'Semantic matching finds near-identical solutions for some code benchmark items in pretraining data.',
+        question: 'How do models perform on that subset?',
+        a: 'Worse than elsewhere',
+        b: 'Same as elsewhere',
+        c: 'Significantly better',
+        e: 'Not measurable',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Matched Subsets'],
+        explanation: 'A 2024 study matched popular code benchmarks to open pretraining corpora at the surface and semantic level, and models performed significantly better on the subset with similar solutions seen in training.'
+    },
+    {
+        setup: 'You compare permutation tests, n-gram methods and a cheap semi-half check for leaks.',
+        question: 'Which did a 2025 study find most accurate?',
+        a: 'Permutation tests',
+        b: 'Semi-half checks',
+        c: 'N-gram methods',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Detector Comparison'],
+        explanation: 'Under continual pretraining with simulated leakage in 2025, the n-gram method consistently reached the highest F1 score, and the cheap semi-half question offered a lower-cost but weaker alternative.'
+    },
+    {
+        setup: 'You must reuse a leaked benchmark and keep the difficulty of each item unchanged.',
+        question: 'Which 2024 approach fits that need?',
+        a: 'Discarding all items',
+        b: 'Raising the temperature',
+        c: 'Rewriting leaked items',
+        e: 'Adding answer hints',
+        mmr: 300,
+        tags: ['Benchmark Contamination', 'Reusing Benchmarks'],
+        explanation: 'Inference-time decontamination in 2024 detected and rewrote leaked samples without altering their difficulty, cutting inflated accuracy by 22.9 percent on GSM8K and 19.0 percent on MMLU.'
+    },
+    {
+        setup: 'Your MMLU leaderboard changes how it picks a model\'s answer from the model\'s output.',
+        question: 'What can such a scoring change do to ranks?',
+        a: 'Nothing at all',
+        b: 'Only ties change',
+        c: 'Move models 8 places',
+        e: 'Reverse every rank',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Scoring Method'],
+        explanation: 'Small benchmark perturbations, such as a change of answer-selection method or answer order, moved 2024 open models up to 8 places on an MMLU leaderboard.'
+    },
+    {
+        setup: 'Your arena relies on site visitors who have no reason to vote carefully.',
+        question: 'What can apathetic voters do to the leaderboard?',
+        a: 'Nothing measurable',
+        b: 'Only add ties',
+        c: 'Shift the rankings',
+        e: 'Delete models',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Apathetic Voters'],
+        explanation: 'In 2024, only 10 percent of poor-quality votes from apathetic or adversarial annotators changed model rankings by up to 5 places on an open leaderboard.'
+    },
+    {
+        setup: 'You read a 2025 paper concluding that AI cannot do a task well.',
+        question: 'What should you check before you trust it?',
+        a: 'The journal\'s prestige',
+        b: 'The author count',
+        c: 'The model it tested',
+        e: 'The page count',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Outdated Models'],
+        explanation: 'Across 18,574 evaluated-model records from 2022 to 2026, the median paper tested a model already behind the frontier, and the gap was growing. A conclusion about AI holds for the model tested.'
+    },
+    {
+        setup: 'A 2026 code benchmark audit regrades fixed model outputs after fixing its ground truth.',
+        question: 'What happened to the best-to-worst model spread?',
+        a: 'It shrank to zero',
+        b: 'It stayed the same',
+        c: 'It roughly doubled',
+        e: 'It reversed',
+        mmr: 300,
+        tags: ['Benchmark Validity', 'Audited Ground Truth'],
+        explanation: 'Regrading fixed outputs after a 2026 audit changed 9 percent of correctness labels and widened the best-to-worst model spread from 11.9 to 23.7 points, though aggregate correctness barely moved.'
+    },
+    {
+        setup: 'Your validation sample has 20 items, and your full suite has 2,000.',
+        question: 'Where should a prompt edit prove itself?',
+        a: 'On the 20 items',
+        b: 'On a single demo',
+        c: 'On the full suite',
+        e: 'On a new user',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Full-Suite Testing'],
+        explanation: 'In 2026, a few-shot revision that looked effective on a small sample cut full-scale F1 from 0.948 to 0.914. Treat each prompt edit as a regression risk and test it against the whole task suite.'
+    },
+    {
+        setup: 'A 2026 method fixes a random MMLU subset, sized by Monte Carlo simulation.',
+        question: 'How much did it shrink MMLU with small drift?',
+        a: 'By 10 percent',
+        b: 'By half',
+        c: 'By 89 percent',
+        e: 'Not at all',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Subset Sizing'],
+        explanation: 'MINCE in 2026 cut MMLU by 89 percent with at most 2.62 points of drift on its calibration models, and the frozen subsets generalized to held-out GPU models. tinyBenchmarks used 100 curated items in 2024.'
+    },
+    {
+        setup: 'Your preference data was labeled twice, with different task formats and different annotators.',
+        question: 'How did the two sets of instance labels compare?',
+        a: 'Exactly the same',
+        b: 'Completely unrelated labels',
+        c: 'Correlated, not identical',
+        e: 'Fully reversed labels',
+        mmr: 300,
+        tags: ['Building Eval Sets', 'Relabeling'],
+        explanation: 'Annotating the same RLHF data under different conditions in 2025 gave instance labels that were correlated but not identical. Disagreement depended on task formulation and annotator choice, with few universally ambiguous items.'
+    },
 ];
 
 export default seniorQuestions;
