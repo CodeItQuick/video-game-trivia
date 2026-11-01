@@ -17706,8 +17706,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-372 · Hold the Evaluating LLM Output tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-371
+
+**Shipped:** 2026-11-01. `domain/tests/llm-evaluation-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty category,
+a floor of 4 and the tiers within a tenth, with `TOLERANCE` named for the
+draw. No-empty-cell is left for QUIZ-378. Domain 458 passing.
 **Discovered by:** planning E29 on 2026-11-01.
 
 `domain/tests/llm-evaluation-bank.test.ts`, modelled on
