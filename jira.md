@@ -1840,9 +1840,20 @@ the repo already uses.
 ---
 
 ### QUIZ-509 · Four tests pass without checking what their titles claim
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01. No
 validator rule can see these, and each was confirmed by reading the code.
+
+**Shipped:** 2026-11-01, three of the four.
+- `584f918` exports `quizDefinitionFor()` from `quiz-registry.ts`. The three
+  views and the test now call that one lookup.
+- `ef99978` asserts the colour class of each performance band on its chip.
+- `7543cd2` presses an answer option and polls its computed `scale`: `0.97`,
+  then `none` under reduced motion.
+
+Each new assertion failed when its source was changed on purpose. The
+`app.test.js:99` test asserts what its title says. Its real defect is an
+answer key that the test does not control, so it moved to QUIZ-510.
 
 - `frontend/test/quiz-registry/resolves-its-own-views.test.ts:19-45`. The tests
   "finds itself by its own questionerType" and "falls back to the developer
@@ -1867,7 +1878,7 @@ validator rule can see these, and each was confirmed by reading the code.
 
 ---
 
-### QUIZ-510 · Three suites depend on inputs that the code under test reads and the test does not control
+### QUIZ-510 · Four suites depend on inputs that the code under test reads and the test does not control
 **Type:** Tech Debt | **Priority:** P3
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01. The
 validator scans only test text, so it cannot see an input that `src/` reads.
@@ -1882,6 +1893,11 @@ validator scans only test text, so it cannot see an input that `src/` reads.
 - `server/tests/role-test-crediting.test.js:88` asserts that exactly 10
   branches are touched, after a server-side random draw that the file does
   not seed.
+- `server/tests/app.test.js:99` asserts
+  `expect([true, false, 'partial']).toContain(body.correctAnswer)`, because no
+  server test knows which answer is correct. Moved from QUIZ-509 on
+  2026-11-01. The fix needs a draw with a known key, so the test can assert
+  `true` for a right answer and `false` for a wrong one.
 
 **The cost:** a rare red run that is not a product failure, the same cost as
 QUIZ-490 and QUIZ-498.
@@ -21857,5 +21873,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt | P3 | No        |
 | QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | No        |
 | QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | No        |
-| QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | No        |
-| QUIZ-510 | Three suites depend on inputs that the code under test reads and the test does not control                                    | E2 Tech Debt | P3 | No        |
+| QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
+| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | No        |
