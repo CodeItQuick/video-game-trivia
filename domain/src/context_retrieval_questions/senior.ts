@@ -7,7 +7,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'Neither wins, the task and model decide',
         e: 'They perform identically on every task',
         mmr: 300,
-        tags: ['Long Context', 'Retrieval'],
+        tags: ['Long Context & Placement', 'Retrieval'],
         explanation: 'Comparisons disagree because the answer depends on model size, long-context ability, input ' +
             'length, task type and the retrieved chunks. In 2024, retrieval with many chunks beat direct long ' +
             'context on the same models, while other work found long context ahead on average. Test both.'
@@ -21,7 +21,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'The sheer length of the input itself',
         e: 'The model ran out of output tokens',
         mmr: 300,
-        tags: ['Long Context', 'Degradation'],
+        tags: ['Long Context & Placement', 'Degradation'],
         explanation: 'A 2025 study across five models, including GPT-4o, found performance fell by 13.9 to 85 ' +
             'percent as inputs grew, even with perfect retrieval and well inside the claimed window. It held when ' +
             'the extra tokens were whitespace. Having the model recite the evidence first recovered a few points.'
@@ -34,7 +34,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'Retrieval, before the model generates',
         e: 'The vector index data structure',
         mmr: 300,
-        tags: ['Retrieval', 'Debugging'],
+        tags: ['Search & Ranking', 'Debugging'],
         explanation: 'When failures were attributed stage by stage, retrieval dominated: in one legal benchmark, ' +
             '74.25 percent of outcomes were retrieval misses against 2.58 percent failures to turn good evidence ' +
             'into an answer. Retriever choice also dominated quality in a 2026 study, while the index barely mattered.'
@@ -48,7 +48,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'It shifts, so the end bias alone remains',
         e: 'It grows, so the middle is lost completely',
         mmr: 300,
-        tags: ['Long Context', 'Position'],
+        tags: ['Long Context & Placement', 'Position'],
         explanation: 'Lost in the middle is strongest when the input fills up to about half the window. Beyond that, ' +
             'the advantage of the start fades and a bias toward the end stays. Most 2024 models handle a single ' +
             'fact in the middle well, but several facts spaced apart still bias them.'
@@ -62,7 +62,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'They still degrade, and distract more easily',
         e: 'They need no retrieval step at all',
         mmr: 300,
-        tags: ['Long Context', 'Reasoning'],
+        tags: ['Long Context & Placement', 'Reasoning'],
         explanation: 'Benchmarks built without literal matches found that reasoning models and chain-of-thought ' +
             'prompting still struggled as context grew. A second benchmark found deep reasoning models more easily ' +
             'affected by distractors. Reasoning spends tokens; it does not restore what length takes away.'
@@ -76,7 +76,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'It rose while tokens and cost fell',
         e: 'It stayed fixed and only latency changed',
         mmr: 300,
-        tags: ['Context Window', 'Cost'],
+        tags: ['Context Selection', 'Cost'],
         explanation: 'Compressing a prompt to its key information raised accuracy by up to 21.4 percent with about ' +
             'four times fewer tokens on GPT-3.5-Turbo. Order-preserving retrieval also beat feeding a whole long ' +
             'context, with far fewer tokens. Less, better-chosen context can beat more.'
@@ -90,7 +90,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'The retriever and its similarity metric',
         e: 'Both moved quality by the same amount',
         mmr: 300,
-        tags: ['Retrieval', 'Pipeline Design'],
+        tags: ['Search & Ranking', 'Pipeline Design'],
         explanation: 'A 2026 study varied indexes, retrievers, rerankers and similarity metrics with statistical ' +
             'testing. Retriever and similarity metric choices dominated quality, and index choice had a negligible ' +
             'effect on most metrics. Index choice still matters for latency and cost.'
@@ -103,7 +103,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'One vector can return only limited result sets',
         e: 'Similarity search is too slow at scale',
         mmr: 300,
-        tags: ['Embeddings', 'Limits'],
+        tags: ['Search & Ranking', 'Limits'],
         explanation: 'Learning theory bounds how many distinct top-k result sets a single vector of a given ' +
             'dimension can return. A 2025 dataset built to reach that bound defeated state-of-the-art embedding ' +
             'models on simple queries. Multi-vector representations were markedly stronger.'
@@ -116,7 +116,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'They lost accuracy, but only a little',
         e: 'They were completely unaffected by noise',
         mmr: 300,
-        tags: ['Retrieval', 'Noise'],
+        tags: ['Context Selection', 'Noise'],
         explanation: 'Every model tested lost accuracy as noise rose, but the best 2025 model, Claude-4 Sonnet, lost ' +
             'only 4.67 points with 80 percent noise. Another study across 11 models found generally high robustness ' +
             'that varied by task. Older and smaller models degraded more.'
@@ -129,7 +129,7 @@ const contextRetrievalSeniorQuestions = [
         c: 'Reordering documents across runs and voting',
         e: 'Asking the model to read more carefully',
         mmr: 300,
-        tags: ['Long Context', 'Position'],
+        tags: ['Long Context & Placement', 'Position'],
         explanation: 'Positional bias can be reduced without retraining. Shuffling the documents across several runs ' +
             'and choosing the most central answer improved accuracy by up to 24 percent, and calibrating attention ' +
             'for position improved retrieval results by up to 15 points. Both cost extra computation.'

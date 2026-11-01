@@ -16643,12 +16643,122 @@ one, and E24 and E25 already drew the subject lines between them. The gate
 and the round grid follow from the category count, as
 `converting-a-bank-to-categories` sets them.
 
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. All eight `*-categories.ts` files were read,
+and the eleven other AI ledgers were grepped for retrieval and context
+subjects, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The model's window as a model property: advertised against effective length, needle tests, the middle penalty as a model trait | **llm_fundamentals** | `llm_fundamentals-02` to `-05`. Here `-17` and `-18` keep their two questions and key no new one |
+| Multi-turn degradation of a conversation, including multi-turn retrieval use | **prompting** | `prompting-58` to `-70`, with `-63` on multi-turn retrieval |
+| Agent memory across sessions | **agentic_coding** | `agentic_coding-69` to `-73` |
+| Context files such as AGENTS.md and rule files | **agentic_coding** | `agentic_coding-15` to `-20` |
+| Poisoned knowledge bases and planted retrieval triggers | **ai_security** | `ai_security-12`, `-13` and `-50` |
+| Retrieving tool descriptions for a long tool list | **llm_apis** | `llm_apis-01` and `-02` |
+| Retrieval as a mitigation for made-up answers | **context_retrieval**, by a hand-drawn seam | `-01` to `-05`, `-11`, `-44`. `llm_fundamentals` names this ledger as the owner |
+| What the developer puts in the context, how much and where | **context_retrieval**, by a hand-drawn seam | `-13` to `-16`, `-19` to `-26`, `-43` against no placement claim elsewhere |
+| How an agent finds repository context for a code task | **context_retrieval** | `-37` to `-40`. `agentic_coding` names this ledger as the owner |
+
+**Two seams are drawn by hand and go into the categories file.** The
+long-context seam is the variable that changes: a claim about what the
+developer puts in the context, how much and where, stays here, and a claim
+about the window as a property of the model goes to `llm_fundamentals`. The
+grounding seam: retrieval as a mitigation stays here, and hallucination as a
+model property goes to `llm_fundamentals`.
+
+**One overlap is found and left to the coordinator.** `prompting-52` to `-55`
+grade retrieval and hallucination, and this ledger's header says that
+`prompting` does not. Neither ledger is edited here.
+
+### The vocabulary
+
+Six lines, cut by the decision that a developer makes when a model must answer
+from material it was not trained on: whether the answer rests on a source, how
+the passages are found, how the documents are cut up, which passages go in, how
+a long input is laid out, and what context a code task gets. Each line passes
+all three tests in `CONTEXT.md`. The counts are a hand read of the ledger's
+keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Grounding in Sources | does retrieval stop made-up answers? | retrieval plus a verification step beats either one alone, and the evidence base resists meta-analysis | **10**, `-01` to `-05`, `-07`, `-11`, `-25`, `-41`, `-42` |
+| Search & Ranking | does keyword search still compete with embedding search? | a single-vector embedding cannot return every set of documents a query needs | **10**, `-08`, `-09`, `-27` to `-34` |
+| Chunking & Document Preparation | which chunk size is best? | the baseline decides whether semantic chunking wins | **2**, `-35`, `-36` |
+| Context Selection | does adding more passages help? | a plain retrieve-then-read pipeline in document order matches multi-stage pipelines at an equal token budget | **7**, `-06`, `-10`, `-12` to `-14`, `-22`, `-26` |
+| Long Context & Placement | where in a long prompt does the key fact go? | when long context beats retrieval, and at what cost | **8**, `-15`, `-16`, `-19` to `-21`, `-23`, `-24`, `-43`, plus `-17` and `-18` on the seam |
+| Code & Repository Context | what improves a completion that needs another file? | static dependency context beats retrieval for its cost | **4**, `-37` to `-40` |
+
+No line is at zero, so the "probe first" row of the skill does not fire. The
+order is retag first, then research.
+
+**Embeddings was rejected as a name.** It names a tool class, which is the
+second `CONTEXT.md` test. Search & Ranking names the problem.
+
+**Vector Databases was rejected.** It names a product class, the second test.
+
+**Hallucination was rejected.** `llm_fundamentals` grades it as a model
+property. Retrieval as its mitigation is Grounding in Sources.
+
+**Context Window Limits was rejected.** `llm_fundamentals-02` to `-05` grade it.
+
+**Conversation Memory was rejected.** `prompting` and `agentic_coding` grade it.
+
+**Context Files & Rules was rejected.** `agentic_coding-15` to `-20` grade it.
+
+**Retrieval Poisoning was rejected.** `ai_security-12` and `-13` grade it.
+
+**Tool Retrieval was rejected.** `llm_apis-01` and `-02` grade it.
+
+**Graph Retrieval was rejected.** It names a technique, and its only row,
+`-54`, is `unsupported`.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16 keyable claims a line**,
+`claim-budget.mjs --target 80`, and the aim is 20. The ledger holds 41 keyable
+claims inside the lines, so the gate is **55 claims away**. Chunking & Document
+Preparation, at 2, and Code & Repository Context, at 4, are furthest from it.
+
+### The rounds
+
+Five rounds of 72 over 24 cells, at three a cell. Round 1 fills the four empty
+cells and takes every line past ten.
+
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-358 · Group the Context & Retrieval bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-01. `context-retrieval-categories.ts` declares the six
+lines, the two seams and nine rejected lines, the questioner exposes them, and
+all forty questions carry the category first and their old second tag.
+`'context-retrieval'` is in `UNDER_CONVERSION`. Domain 438 and server 319
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Grounding in Sources | 3 | 1 | **0** | 5 | 9 |
+| Search & Ranking | 2 | 2 | 3 | 1 | 8 |
+| Chunking & Document Preparation | 1 | 1 | **0** | **0** | 2 |
+| Context Selection | 1 | 3 | 2 | 1 | 7 |
+| Long Context & Placement | 2 | 1 | 5 | 2 | 10 |
+| Code & Repository Context | 1 | 2 | **0** | 1 | 4 |
+
+**Four empty cells of 24, a per-category floor of 2, tier spread 1.00x.**
+
+**Claim budget per line**, keyable by hand count against a gate of 16:
+Grounding 10, Search & Ranking 10, Chunking 2, Selection 7, Long Context 8,
+Code 4. `answer-length-stats.mjs` flags 0 of 10 in each tier file.
+`question-friction.mjs` flags 14 of 40, all stems written before this epic.
+A stem change moves a citation entry, so they stay.
 **Discovered by:** planning E28 on 2026-11-01.
 
 Draw the category lines for `domain/src/context_retrieval_questions/`, declare them, retag all forty

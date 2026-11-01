@@ -7,7 +7,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'They fall but still occur regularly',
         e: 'They stay the same as before',
         mmr: 100,
-        tags: ['Retrieval', 'Hallucination'],
+        tags: ['Grounding in Sources', 'Hallucination'],
         explanation: 'Retrieval grounds the answer in a source, and that cuts fabrication. It does not end it. A ' +
             'preregistered test of commercial legal research tools, sold as hallucination-free, found them making ' +
             'things up on 17 to 33 percent of queries. Treat retrieval as a reduction you still have to check.'
@@ -21,7 +21,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'Worse, because models use middle text least',
         e: 'Better, because the model reads in order',
         mmr: 100,
-        tags: ['Long Context', 'Position'],
+        tags: ['Long Context & Placement', 'Position'],
         explanation: 'Models use information at the start and end of a long input more reliably than information ' +
             'in the middle, a pattern called lost in the middle. It was measured on 2023 models and replicated on ' +
             'GPT-4 and Claude 3 Opus. Placing the key material near the start or end is a cheap fix.'
@@ -35,7 +35,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'It rises at first, then starts to fall',
         e: 'It falls from the very first extra passage',
         mmr: 100,
-        tags: ['Retrieval', 'Context Size'],
+        tags: ['Context Selection', 'Context Size'],
         explanation: 'Four independent studies found the same curve: quality rises as passages are added, peaks, ' +
             'then declines, even while the chance of including the right passage keeps going up. The extra ' +
             'passages are mostly near misses that look relevant and mislead the model.'
@@ -49,7 +49,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'Keyword search is a strong, hard-to-beat baseline',
         e: 'Both perform about the same everywhere',
         mmr: 100,
-        tags: ['Embeddings', 'Keyword Search'],
+        tags: ['Search & Ranking', 'Keyword Search'],
         explanation: 'On a benchmark of 18 varied datasets, BM25 proved a robust baseline, and dense retrievers ' +
             'trained on one domain often fell below it on another. The result replicated in other languages. Newer ' +
             'large embedding models can beat it, so measure on your own data before assuming either way.'
@@ -62,7 +62,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'Usually much less than the advertised size',
         e: 'More than advertised, with good prompting',
         mmr: 100,
-        tags: ['Long Context', 'Context Window'],
+        tags: ['Long Context & Placement', 'Context Window'],
         explanation: 'Benchmarks built to test real use found effective context far shorter than claimed. Of 17 ' +
             'models claiming 32K tokens or more, only half held up at 32K. In a 2025 test, 11 of 13 models claiming ' +
             '128K fell below half their short-input score at 32K.'
@@ -76,7 +76,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'Failed deploys can rank as top matches',
         e: 'Only exact keyword matches are returned',
         mmr: 100,
-        tags: ['Embeddings', 'Negation'],
+        tags: ['Search & Ranking', 'Negation'],
         explanation: 'Text embeddings are largely blind to negation. Three studies, from 2019 biomedical models to ' +
             '2026 retrievers, found a sentence and its negation scoring as near-identical. Tickets about failed ' +
             'deploys can therefore rank highly. A keyword filter or a reranker can catch it.'
@@ -89,7 +89,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'More accurate answers on knowledge-heavy questions',
         e: 'Better results on creative writing tasks',
         mmr: 100,
-        tags: ['Retrieval', 'Accuracy'],
+        tags: ['Grounding in Sources', 'Accuracy'],
         explanation: 'From the 2020 models that introduced it to GPT-4-era medical systems, retrieval raised ' +
             'factual accuracy on questions whose answer sits in a document. It adds a retrieval step and longer ' +
             'prompts, so it costs time and tokens rather than saving them.'
@@ -103,7 +103,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'The code retrieved from other repository files',
         e: 'A lower sampling temperature on the model',
         mmr: 100,
-        tags: ['Code Retrieval', 'Context'],
+        tags: ['Code & Repository Context', 'Context'],
         explanation: 'Benchmarks built from real repositories show models struggle when the needed definitions live ' +
             'in another file, and gain clearly when that cross-file code is retrieved into the prompt: over 10 ' +
             'percent on one benchmark and a 34 percent relative rise in exact matches on another.'
@@ -116,7 +116,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'Answer anyway with something made up',
         e: 'Ask the user to rephrase the question',
         mmr: 100,
-        tags: ['Retrieval', 'Hallucination'],
+        tags: ['Grounding in Sources', 'Hallucination'],
         explanation: 'Three independent studies found that models given a retrieved set that cannot answer the ' +
             'question, or that contradicts itself, usually fail to notice and answer anyway. Declining is the ' +
             'behavior you want, and it has to be designed in, for example with an answerability check.'
@@ -130,7 +130,7 @@ const contextRetrievalJuniorQuestions = [
         c: 'No single size, since it depends on the questions',
         e: 'Semantic splitting, which beats any fixed size',
         mmr: 100,
-        tags: ['Chunking', 'Retrieval'],
+        tags: ['Chunking & Document Preparation', 'Retrieval'],
         explanation: 'Small chunks favor precise, short factual answers, and large chunks favor answers that need ' +
             'broad context. Embedding models also differ in which size suits them. Nothing measured shows one size, ' +
             'or one splitting method, winning everywhere, so test sizes against your own questions.'

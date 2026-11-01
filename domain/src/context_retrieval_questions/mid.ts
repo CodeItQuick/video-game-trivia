@@ -7,7 +7,7 @@ const contextRetrievalMidQuestions = [
         c: 'They hurt accuracy more than unrelated text',
         e: 'They hurt exactly as much as unrelated text',
         mmr: 200,
-        tags: ['Retrieval', 'Noise'],
+        tags: ['Context Selection', 'Noise'],
         explanation: 'Passages that look relevant but lack the answer mislead the model more than random text does. ' +
             'One 2024 study found that adding random documents raised accuracy by up to 35 percent, while ' +
             'semantically related distractors misled every model tested in another.'
@@ -20,7 +20,7 @@ const contextRetrievalMidQuestions = [
         c: 'Hybrid retrieval, mixing keyword and dense',
         e: 'Whichever single method is the newest',
         mmr: 200,
-        tags: ['Embeddings', 'Hybrid Search'],
+        tags: ['Search & Ranking', 'Hybrid Search'],
         explanation: 'Keyword and dense retrieval fail on different queries, so combining them recovers results each ' +
             'one misses. One study found a 20.4 percent relative gain over the dense model and 9.54 percent over ' +
             'keywords out of domain, and hybrid search did best outside English.'
@@ -33,7 +33,7 @@ const contextRetrievalMidQuestions = [
         c: 'Reranking the top BM25 results',
         e: 'Nowhere, since keyword search is enough',
         mmr: 200,
-        tags: ['Embeddings', 'Reranking'],
+        tags: ['Search & Ranking', 'Reranking'],
         explanation: 'A 2023 evaluation of commercial embedding APIs found reranking BM25 results the most effective, ' +
             'budget-friendly use in English, ahead of the usual practice of using embeddings as the first stage. ' +
             'Benchmarks rank reranking among the strongest zero-shot designs, at extra compute per query.'
@@ -47,7 +47,7 @@ const contextRetrievalMidQuestions = [
         c: 'That it fails without literal matching',
         e: 'Nothing, since the test measures speed',
         mmr: 200,
-        tags: ['Long Context', 'Evaluation'],
+        tags: ['Long Context & Placement', 'Evaluation'],
         explanation: 'In the standard test the question and the hidden sentence share words, so the model can find ' +
             'it by literal matching. When that overlap is removed, scores collapse: GPT-4o fell from 99.3 to 69.7 ' +
             'percent at 32K tokens, and most models fell below half their short-input score.'
@@ -61,7 +61,7 @@ const contextRetrievalMidQuestions = [
         c: 'It can fall below baseline, since noise misleads',
         e: 'It stays fixed, since the model ignores noise',
         mmr: 200,
-        tags: ['Retrieval', 'Accuracy'],
+        tags: ['Context Selection', 'Accuracy'],
         explanation: 'Retrieval helps only when it retrieves the right things. Across five QA benchmarks, retrieval ' +
             'sometimes reduced accuracy. In a 2025 expert evaluation of GPT-4o, only 22 percent of retrieved ' +
             'passages were relevant, and factuality fell by up to 6 percent against no retrieval.'
@@ -74,7 +74,7 @@ const contextRetrievalMidQuestions = [
         c: 'Much retrieved context is unhelpful or harmful',
         e: 'Retrieval costs nothing, so always do it',
         mmr: 200,
-        tags: ['Code Retrieval', 'Noise'],
+        tags: ['Code & Repository Context', 'Noise'],
         explanation: 'Studies on repository benchmarks found that only a small share of retrieved chunks help, and ' +
             'some make completions worse. Retrieving only when the model judged it useful kept quality and cut ' +
             'inference time by up to 70 percent.'
@@ -88,7 +88,7 @@ const contextRetrievalMidQuestions = [
         c: 'Worse than the other splitting methods tested',
         e: 'Best, but only for small repositories',
         mmr: 200,
-        tags: ['Code Retrieval', 'Chunking'],
+        tags: ['Code & Repository Context', 'Chunking'],
         explanation: 'Across 864 settings, function-based chunks underperformed the other strategies by 3.57 to ' +
             '5.64 points, a result the authors call contrary to intuition. How much cross-file context reached the ' +
             'model mattered more than how the code was chunked.'
@@ -102,7 +102,7 @@ const contextRetrievalMidQuestions = [
         c: 'Retrieval improves when chunks keep structure',
         e: 'Retrieval gets worse with larger pieces',
         mmr: 200,
-        tags: ['Chunking', 'Retrieval'],
+        tags: ['Chunking & Document Preparation', 'Retrieval'],
         explanation: 'Two 2026 studies found that splitting along document structure, such as paragraphs or ' +
             'recursive sections, beat cutting at a fixed character count. Whether model-driven semantic splitting ' +
             'does better still is contested: against fixed token windows it showed no consistent advantage.'
@@ -115,7 +115,7 @@ const contextRetrievalMidQuestions = [
         c: 'Curated content gave fewer wrong answers',
         e: 'Neither beat having no retrieval at all',
         mmr: 200,
-        tags: ['Retrieval', 'Hallucination'],
+        tags: ['Grounding in Sources', 'Hallucination'],
         explanation: 'In one study of GPT-4 and GPT-3.5 answering cancer questions, the curated source produced the ' +
             'fewest harmful errors, web search more, and no retrieval about 40 percent. The curated bot also ' +
             'declined when its source was silent, which is part of why it erred less.'
@@ -128,7 +128,7 @@ const contextRetrievalMidQuestions = [
         c: 'Per task, with Q&A peaking near 5 to 10',
         e: 'The same fixed number for both tasks',
         mmr: 200,
-        tags: ['Retrieval', 'Context Size'],
+        tags: ['Context Selection', 'Context Size'],
         explanation: 'In a 2024 study across QA and code generation, question answering peaked at about 5 to 10 ' +
             'documents, while code generation needed a setting tuned to its scenario. Long-form QA in another study ' +
             'improved up to 15 snippets and then stalled.'
