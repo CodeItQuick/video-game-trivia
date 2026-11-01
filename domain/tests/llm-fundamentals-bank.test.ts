@@ -62,8 +62,9 @@ describe('the How LLMs Work bank', () => {
 describe('the floor under each How LLMs Work category', () => {
     // Ratcheted by each step of E27 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-346 filed it at 3, which was
-    // the whole of Model Versions & Scale after the retag.
-    const QUESTIONS_PER_CATEGORY = 3;
+    // the whole of Model Versions & Scale after the retag, and QUIZ-352
+    // raised it to 15 with round 1.
+    const QUESTIONS_PER_CATEGORY = 15;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -74,6 +75,25 @@ describe('the floor under each How LLMs Work category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-346 deliberately left this out and QUIZ-352 adds it here, in the
+        // same diff as the questions that make it pass. Two of 24 cells were
+        // empty after the retag.
+        const missing = LLM_FUNDAMENTALS_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

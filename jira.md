@@ -16716,8 +16716,39 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-352 · Grow the How LLMs Work bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-346, QUIZ-351
+
+**Shipped:** 2026-11-01. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 40 to 112.** The no-empty-cell guard ships in this diff
+and the floor is ratcheted to 15. Domain 445 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Sampling & Reproducibility | 5 | 5 | 5 | 4 | 19 |
+| Tokens & Training | 5 | 6 | 6 | 4 | 21 |
+| Hallucination & Fabrication | 4 | 4 | 5 | 5 | 18 |
+| Confidence & Calibration | 5 | 3 | 5 | 5 | 18 |
+| Self-Correction & Sycophancy | 5 | 6 | 4 | 6 | 21 |
+| Model Versions & Scale | 4 | 4 | 3 | 4 | 15 |
+
+**Zero empty cells of 24, floor 15, tier spread 1.00x.** Every line is past ten,
+so QUIZ-353 can run. 112 questions key 103 distinct claims, `claim-usage.mjs`
+reports zero at the ceiling in every line, and 22 questions record a folklore
+distractor. No new question keys `-01` to `-05`.
+
+**The scripts ran the round.** The append refused three stems already in the
+bank, in observability and in software testing, reworded before the apply.
+QUIZ-296 fired as filed: each tier file's tenth question ended without a comma
+and was fixed by hand after the append. Ten answers were flagged for length on
+the first draft, all keys shorter than their distractors, and levelled without
+touching a key. Two stems over the friction budget and nineteen option-shape
+flags on the new questions were fixed in the round file before the citations
+were regenerated. Length 0 of 28 per tier file, friction and parallelism flags
+only on the original forty. No QUIZ-345 answer was flagged, so nothing older
+was levelled. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E27 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the

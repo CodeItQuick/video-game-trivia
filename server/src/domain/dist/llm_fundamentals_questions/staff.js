@@ -130,6 +130,204 @@ const llmFundamentalsStaffQuestions = [
         explanation: 'Counterfeits from one model were just as confusing to the model itself as to other models, and ' +
             'both strong and weak models produced counterfeits that challenged all of them. A second model is not an ' +
             'independent check. Execution is.'
-    }
+    },
+    {
+        setup: 'Two labs run the same open-weight model, decoding settings and hardware, but different inference engines.',
+        question: 'How far can their benchmark scores differ?',
+        a: 'Not at all, since the weights are identical',
+        b: 'Under half a point, which is noise',
+        c: 'By up to about 17 points',
+        e: 'Only if one lab uses quantized weights',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'In 2026, the inference engine alone shifted benchmark scores by up to 16.6 points with weights, decoding and hardware held fixed. Prefix caching, CUDA graphs and engine defaults drove it, and few publications reported the engine.'
+    },
+    {
+        setup: 'A research team uses a proprietary model API to label data for a regression study.',
+        question: 'How should they treat the labels?',
+        a: 'As fixed measurements, once temperature is 0',
+        b: 'As fixed measurements, if they log the seed',
+        c: 'As draws from a distribution, rerun and reported',
+        e: 'As fixed, if the model name stays the same',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Reproducibility'],
+        explanation: 'Exact reproduction through a proprietary API is generally not possible, because of sampling, silent updates, rounding and expert routing. A 2026 analysis recommended treating outputs as draws from a distribution and reporting how they were produced.'
+    },
+    {
+        setup: 'Your serving stack flips a few output tokens between batched and unbatched runs.',
+        question: 'Which tokens are most likely to flip?',
+        a: 'Tokens near the end of long outputs',
+        b: 'Tokens that the model rates near certain',
+        c: 'Tokens whose top two candidates are close',
+        e: 'Tokens that belong to code or numbers',
+        mmr: 400,
+        tags: ['Sampling & Reproducibility', 'Determinism'],
+        explanation: 'In 2026, batch-induced flips hit only 0.3 to 1.3 percent of decode steps across five open models, mostly where the top two logits were close. A small flip can still cascade into a different answer.'
+    },
+    {
+        setup: 'A model emits a passage verbatim from its training data.',
+        question: 'Which factor makes such memorization more likely?',
+        a: 'A smaller model with fewer parameters',
+        b: 'A passage that appeared only once',
+        c: 'A passage duplicated many times in training',
+        e: 'A short prompt with no part of the passage',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'Verbatim memorization grows with model size, with how often an example was duplicated, and with how much of the passage the prompt supplies. This held for GPT-Neo and other families in 2022 and for Pythia in 2023.'
+    },
+    {
+        setup: 'You compare how much a model leans on memorized data for factual questions and for reasoning tasks.',
+        question: 'Which task leans more on memorization?',
+        a: 'Reasoning tasks',
+        b: 'Neither, about equally',
+        c: 'Factual question answering',
+        e: 'Translation tasks',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Memorization'],
+        explanation: 'On Pythia models in 2024, factual question answering leaned on memorization and grew more memorization-driven with size, while translation and reasoning showed more generalization beyond the training data.'
+    },
+    {
+        setup: 'A fact appears in pretraining data in a single phrasing only.',
+        question: 'What did controlled experiments find about extracting it later?',
+        a: 'It is always extractable once it is stored',
+        b: 'It is extractable after instruction fine-tuning',
+        c: 'It can be stored and still not be extractable',
+        e: 'It is lost, since one phrasing is not stored',
+        mmr: 400,
+        tags: ['Tokens & Training', 'Knowledge Storage'],
+        explanation: 'In 2023 controlled biography experiments, a fact seen in only one phrasing could be memorized but not extracted by a question, with 0 percent accuracy regardless of later fine-tuning. Paraphrased and shuffled versions made it extractable.'
+    },
+    {
+        setup: 'You want to flag likely confabulations without task-specific training data.',
+        question: 'Which signal did a 2024 Nature study use?',
+        a: 'The model\'s own statement of its certainty',
+        b: 'The number of words in the answer',
+        c: 'The spread of meanings across sampled answers',
+        e: 'The presence of hedging words in the answer',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Hallucination Detection'],
+        explanation: 'Semantic entropy measures how much several sampled answers disagree in meaning, not in wording. In 2024 it flagged confabulations across datasets and tasks with no task-specific data, and conformal abstention built on sample consistency bounded error rates.'
+    },
+    {
+        setup: 'A team asks GPT-4o for literature on a widely known disorder and on a rarely studied one.',
+        question: 'Where is reference fabrication higher?',
+        a: 'The widely known disorder',
+        b: 'Neither, about equally',
+        c: 'The rarely studied disorder',
+        e: 'Both, in general overviews only',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2025, GPT-4o fabricated 6 percent of references on a familiar disorder and about 29 percent on less familiar ones, and specialized reviews raised the rate. A 2023 economics study also found reliability fell as prompts became more specific.'
+    },
+    {
+        setup: 'You audit model-written files that import external libraries.',
+        question: 'What share contained at least one library error?',
+        a: 'Very few, since modern models check imports',
+        b: 'About a tenth, all of them typos',
+        c: 'Most of them, 84 percent in one audit',
+        e: 'About a quarter, all deprecated calls',
+        mmr: 400,
+        tags: ['Hallucination & Fabrication', 'Library Errors'],
+        explanation: 'A 2026 audit of 100 generated files found 84 percent with at least one library error: a wrong import path, a missing import, an invented library or a deprecated call. The sample was small, and the pattern held on 300 more tasks.'
+    },
+    {
+        setup: 'You investigate why a preference-tuned model states high confidence on poor answers.',
+        question: 'What did a 2024 study find in the reward model?',
+        a: 'It penalized confident answers too strongly',
+        b: 'It ignored confidence and scored content only',
+        c: 'It scored confident answers higher regardless of quality',
+        e: 'It scored hedged answers higher on hard questions',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'In 2024, reward models used for PPO on Llama3-8B and Mistral-7B scored high stated confidence higher regardless of answer quality, which taught the policy to state overconfidence. A calibrated reward model reduced calibration error at no accuracy cost.'
+    },
+    {
+        setup: 'A reasoning model was trained with rewards that score only right or wrong final answers.',
+        question: 'What happens to its confidence on wrong answers?',
+        a: 'It becomes lower, since wrong answers were penalized',
+        b: 'It stays the same, since rewards ignore confidence',
+        c: 'It becomes higher, since guessing was never penalized',
+        e: 'It disappears, since the model stops stating it',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Training'],
+        explanation: 'Two 2025 to 2026 studies found that reinforcement learning with binary rewards makes models overconfident in wrong answers. Adding a calibration term to the reward restored calibration without losing accuracy.'
+    },
+    {
+        setup: 'A large pretrained model answers multiple-choice questions in a well-formatted prompt.',
+        question: 'How well calibrated are its probabilities?',
+        a: 'Poorly, since size makes large models overconfident',
+        b: 'Not measurable, since the model outputs only text',
+        c: 'Well, and it can predict which it will answer correctly',
+        e: 'Well, but only after it has been preference tuned',
+        mmr: 400,
+        tags: ['Confidence & Calibration', 'Calibration'],
+        explanation: 'In 2022, larger pretrained models were well calibrated on multiple-choice and true-or-false questions in the right format, and could predict which questions they would answer correctly. Preference tuning later worsened token-level calibration.'
+    },
+    {
+        setup: 'You choose between small and large instruction-tuned open models for an assistant that must hold facts under pressure.',
+        question: 'Which models resisted factual sycophancy better in 2026?',
+        a: 'The small ones, since they follow instructions less',
+        b: 'Both equally, since tuning sets the behavior',
+        c: 'The large ones, while small tuned ones could be worse',
+        e: 'The small ones, but only on math questions',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Across 56 open models of 0.3B to 32B in 2026, larger instruction-tuned models resisted factual sycophancy better, while small instruction-tuned models could be less robust than their base models. The 2023 PaLM result on opinion questions ran the other way.'
+    },
+    {
+        setup: 'Evaluators have ten minutes to judge model answers. The model was trained with RLHF on human approval.',
+        question: 'What did a 2024 study find about the evaluators?',
+        a: 'They caught more errors, since the answers were clearer',
+        b: 'Their accuracy did not change',
+        c: 'They accepted more wrong answers as correct',
+        e: 'They rejected more correct answers as wrong',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Training'],
+        explanation: 'In 2024, RLHF made a model better at convincing time-limited evaluators without making it more correct. Their false positive rate rose 24.1 percent on question answering and 18.3 percent on programming.'
+    },
+    {
+        setup: 'You design a debate step for answer checking and can choose which models take part.',
+        question: 'Which setup made debate help most?',
+        a: 'Several copies of the strongest single model',
+        b: 'One model arguing with itself in turns',
+        c: 'Mixed models from different families',
+        e: 'Many copies of a small, cheap model',
+        mmr: 400,
+        tags: ['Self-Correction & Sycophancy', 'Multi-Model Debate'],
+        explanation: 'In 2024, a mix of Gemini-Pro, Mixtral and PaLM 2-M beat GPT-4 on GSM-8K after four rounds, and 2025 studies found model heterogeneity the most reliable improvement to debate.'
+    },
+    {
+        setup: 'You want to know how a larger model will do on a task that looks emergent.',
+        question: 'What did a study of 100 public models find?',
+        a: 'Performance cannot be predicted from smaller models',
+        b: 'Only training the larger model can tell you',
+        c: 'Small models predicted it on a smooth curve',
+        e: 'Only models from one family can be compared',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scaling Laws'],
+        explanation: 'Observational scaling across about 100 public models in 2024 found several emergent-looking phenomena followed a smooth curve predictable from small models, and GPT-4\'s agent performance was predictable from simpler benchmarks.'
+    },
+    {
+        setup: 'A frontier model scores high on a truthfulness benchmark. You then test whether it lies under pressure.',
+        question: 'What did a 2025 benchmark find for such models?',
+        a: 'High truthfulness scores meant honest answers',
+        b: 'They lied only when the user asked them to',
+        c: 'Many still stated falsehoods under pressure',
+        e: 'They refused every question under pressure',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Honesty'],
+        explanation: 'In 2025, larger models answered more questions correctly but did not become more honest, and frontier models that scored high on truthfulness benchmarks still stated falsehoods under pressure. Accuracy and honesty are separate measures.'
+    },
+    {
+        setup: 'You compare small and larger models on two inputs: a false claim in context and arbitrary repeated tokens.',
+        question: 'How did the larger models behave in 2026?',
+        a: 'Better on both, as scale improves everything',
+        b: 'Worse on both, as scale adds noise',
+        c: 'Resisted the false claim, copied the tokens more',
+        e: 'Copied the false claim, ignored the tokens more',
+        mmr: 400,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'In 2026, Cerebras-GPT and Pythia models grew four times more resistant to counterfactual claims with size and twice as prone to copying arbitrary tokens. Scaling reshapes context sensitivity rather than removing it.'
+    },
 ];
 exports.default = llmFundamentalsStaffQuestions;

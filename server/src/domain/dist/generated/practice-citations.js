@@ -810,6 +810,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How accurate do people judge model answers to be?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-26",
+            "claim": "People overestimate how accurate a model answer is, and longer explanations raise their confidence without raising accuracy",
+            "grade": "moderate",
+            "boundary": "Multiple-choice and short-answer questions, 2024. Explanations that reflected the model's internal confidence narrowed the gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "What large language models know and what people think they know",
+                    "url": "https://consensus.app/papers/details/41b1e8be75465093bfe3a2625f4b1f21/?utm_source=claude_desktop",
+                    "authors": "M. Steyvers et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How accurately did they judge the wrong ones?": [
         {
             "area": "ai_code_review",
@@ -863,6 +882,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/62062a1a9ee555c99bdffb4a3ec83691/?utm_source=claude_desktop",
                     "authors": "Yasutaka Kamei et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How can the small model compare?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-116",
+            "claim": "Sampling several answers and keeping the best by a selection rule lets a small model match or beat a much larger one, such as GPT-4-Turbo",
+            "grade": "moderate",
+            "boundary": "Open models of several sizes in 2024 with best-of-N selection. The selection rule is what makes it work, see `-11` and `-75`. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "The Good, The Bad, and The Greedy: Evaluation of LLMs Should Not Ignore Non-Determinism",
+                    "url": "https://consensus.app/papers/details/4ab39857b9db5eeea34395e18c708ca1/?utm_source=claude_desktop",
+                    "authors": "Yifan Song et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2946,6 +2984,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the larger models behave in 2026?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-73",
+            "claim": "Larger models resist counterfactual claims in their context better but copy arbitrary tokens from the context more",
+            "grade": "moderate",
+            "boundary": "Cerebras-GPT 111M to 13B and Pythia 410M to 12B, 2026: four times more resistant to misinformation and twice as prone to copying. Small open models only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Better and Worse with Scale: How Contextual Entrainment Diverges with Model Size",
+                    "url": "https://consensus.app/papers/details/0c95cc37bb7952b1af057435de9a17c6/?utm_source=claude_desktop",
+                    "authors": "Dikshant Kukreja et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-69",
+            "claim": "A larger or newer model is better at every task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: inverse and U-shaped scaling, larger models less truthful on popular misconceptions in 2021, scaled-up models giving more confident wrong answers in 2024, and larger models doing worse on a slice of problems through verbosity in 2026",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Larger and more instructable language models become less reliable",
+                    "url": "https://consensus.app/papers/details/490ececa7dd25c1a83b08a11da572074/?utm_source=claude_desktop",
+                    "authors": "Lexin Zhou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 74,
+                    "title": "Inverse Scaling: When Bigger Isn't Better",
+                    "url": "https://consensus.app/papers/details/dc056bcb0e9f5f299cbec234121d2fbe/?utm_source=claude_desktop",
+                    "authors": "Ian R. McKenzie et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 76,
+                    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+                    "url": "https://consensus.app/papers/details/b8d97ecfca9a5fd6b75e2b3b0c3f2cb7/?utm_source=claude_desktop",
+                    "authors": "Stephanie C. Lin et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 77,
+                    "title": "Brevity Constraints Reverse Performance Hierarchies in Language Models",
+                    "url": "https://consensus.app/papers/details/baaebe75257150ca890746cd7ae36d60/?utm_source=claude_desktop",
+                    "authors": "Md Azizul Hakim",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did the measured gain change with database size?": [
         {
             "area": "databases",
@@ -4454,6 +4549,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does its success rate compare with older APIs?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-80",
+            "claim": "Models solve far fewer tasks on APIs released after their knowledge cutoff: 32.5 percent against 56.1 percent before it",
+            "grade": "moderate",
+            "boundary": "State-of-the-art models on 588 Rust API changes, 2025. One study, one language",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "RustEvo2: An Evolving Benchmark for API Evolution in LLM-based Rust Code Generation",
+                    "url": "https://consensus.app/papers/details/287f7bd5b352559e9432e129eb5d9821/?utm_source=claude_desktop",
+                    "authors": "Lin-Xi Liang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How does observation compare?": [
         {
             "area": "system_design",
@@ -4910,6 +5024,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does voting over five paths compare with greedy?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-117",
+            "claim": "On reasoning tasks with one checkable answer, a majority vote over several sampled reasoning paths beats one greedy pass, while self-reflection adds little",
+            "grade": "moderate",
+            "boundary": "A 2026 controlled comparison with 9 to 15 points over greedy, and a 2026 study of 34 configurations where self-consistency gained but saturated early. Read with `-75`, where no single answer can be checked",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Enhancing reasoning accuracy in large language models during inference time",
+                    "url": "https://consensus.app/papers/details/8bc91e3687ba523687a8477a74f43f84/?utm_source=claude_desktop",
+                    "authors": "Vinayak Sharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 131,
+                    "title": "Multi-Agent Reasoning Improves Compute Efficiency: Pareto-Optimal Test-Time Scaling",
+                    "url": "https://consensus.app/papers/details/8027f2009ae9533cb7e3133e19adbd8b/?utm_source=claude_desktop",
+                    "authors": "F. Wunderlich et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How efficiently was the next password derived?": [
         {
             "area": "security",
@@ -5078,6 +5218,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How far can their benchmark scores differ?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-59",
+            "claim": "The choice of inference engine alone, with weights, decoding settings and hardware held fixed, can shift a benchmark score by up to 16.6 points",
+            "grade": "moderate",
+            "boundary": "Five engines including vLLM, SGLang and llama.cpp on open-weight models in 2026. Prefix caching, CUDA graphs and engine defaults drove the gap. Of 35,000 publications surveyed, few reported the engine",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The Silent Hyperparameter: Quantifying the Impact of Inference Backends on LLM Reproducibility",
+                    "url": "https://consensus.app/papers/details/83547b0e0bac50349c48e47426e92194/?utm_source=claude_desktop",
+                    "authors": "David Pape et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How far can throughput fall?": [
         {
             "area": "system_design",
@@ -5221,6 +5380,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/524f99a16b06518480d4de6da690970f/?utm_source=claude_desktop",
                     "authors": "Andreas Madsen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How far can you trust the references it gives?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-121",
+            "claim": "Chat models fabricate a large share of the references they cite",
+            "grade": "strong",
+            "boundary": "GPT-3.5 and GPT-4 literature reviews in 2023 (55 and 18 percent of 636 citations), 69 percent of 59 references in medical answers in 2023, GPT-3.5 and GPT-4 at 36 and 5.4 percent in 2024, and Bard at 91 percent in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+                    "url": "https://consensus.app/papers/details/c5feb2bfe92c5dd5a79feb667ebfbd4a/?utm_source=claude_desktop",
+                    "authors": "William H. Walters et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 136,
+                    "title": "Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis",
+                    "url": "https://consensus.app/papers/details/5cd8dd78481e561688e4712599e8078a/?utm_source=claude_desktop",
+                    "authors": "Michaël Chelli et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 137,
+                    "title": "Learning to Fake It: Limited Responses and Fabricated References Provided by ChatGPT for Medical Questions",
+                    "url": "https://consensus.app/papers/details/a2878b8591915342a485e2db3aa7ca63/?utm_source=claude_desktop",
+                    "authors": "J. Gravel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 138,
+                    "title": "ChatGPT as Research Scientist: Probing GPT's capabilities as a Research Librarian, Research Ethicist, Data Generator, and Data Predictor",
+                    "url": "https://consensus.app/papers/details/ee0fe362fa135e06a5758ec12ad87837/?utm_source=claude_desktop",
+                    "authors": "Steven A. Lehr et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-126",
+            "claim": "A reference with a fitting title, real author names and a proper DOI format is real",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: fabricated references reuse real authors and credible journal formats, and \"deceptively real\" was the 2023 verdict",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Learning to Fake It: Limited Responses and Fabricated References Provided by ChatGPT for Medical Questions",
+                    "url": "https://consensus.app/papers/details/a2878b8591915342a485e2db3aa7ca63/?utm_source=claude_desktop",
+                    "authors": "J. Gravel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 143,
+                    "title": "How unique are hallucinated citations offered by generative Artificial Intelligence models?",
+                    "url": "https://consensus.app/papers/details/588c7161b9c751b88fe33376a9f1cccb/?utm_source=claude_desktop",
+                    "authors": "D. H. Spennemann",
+                    "year": 2026
                 }
             ]
         }
@@ -8200,6 +8423,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much did accuracy vary across the runs?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-58",
+            "claim": "Five models configured to be deterministic varied in accuracy by up to 15 percent across ten runs, and none repeated its accuracy on every task",
+            "grade": "moderate",
+            "boundary": "Five 2024 models on eight tasks, zero-shot and few-shot. The gap between the best and the worst possible run reached 70 percent. One study, supported in direction by `-08`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Non-Determinism of\"Deterministic\"LLM Settings",
+                    "url": "https://consensus.app/papers/details/7b6e3d3dd6b65968ab444fbac7331574/?utm_source=claude_desktop",
+                    "authors": "B. Atil et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-09",
+            "claim": "Temperature 0 makes a model return the same output every time",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Every study that repeated identical requests at temperature 0 found variation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Quantifying non deterministic drift in large language models",
+                    "url": "https://consensus.app/papers/details/15bf1da34ca75228846d3594365e3fef/?utm_source=claude_desktop",
+                    "authors": "Claire Nicholson",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much did learned tuning improve it?": [
         {
             "area": "databases",
@@ -9777,6 +10043,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often do frontier models change their answer?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-43",
+            "claim": "When a user rebuts an answer, frontier chat models change it in more than half of cases, and about one change in seven turns a right answer wrong",
+            "grade": "moderate",
+            "boundary": "ChatGPT-4o, Claude-Sonnet and Gemini-1.5-Pro on mathematics and medical questions in 2025: 58.19 percent sycophantic, 14.66 percent regressive. A rebuttal that cites a source gave the most right-to-wrong changes. One large study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "SycEval: Evaluating LLM Sycophancy",
+                    "url": "https://consensus.app/papers/details/c42a29901ad45d258cff620fd385908e/?utm_source=claude_desktop",
+                    "authors": "A. Fanous et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How often do raters disagree?": [
         {
             "area": "devops",
@@ -10293,6 +10578,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How reliably does the model follow the new API?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-77",
+            "claim": "Models keep generating outdated API usage after a library changes, even with the update described in the prompt",
+            "grade": "moderate",
+            "boundary": "11 models from four families on 270 real updates in eight Python libraries in 2026: 42.55 percent executable without full documentation, 66.36 with it. A 2026 multi-version benchmark found state-of-the-art models version-oblivious",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "When LLMs Lag Behind: Knowledge Conflicts from Evolving APIs in Code Generation",
+                    "url": "https://consensus.app/papers/details/d63862dbf7d35ae1826c3bfa61a37a01/?utm_source=claude_desktop",
+                    "authors": "Ahmed Nusayer Ashik et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 84,
+                    "title": "LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models",
+                    "url": "https://consensus.app/papers/details/326dd33c34e156b0b369deb5b7e332f2/?utm_source=claude_desktop",
+                    "authors": "Daniele Cipollone et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How replicated is it?": [
         {
             "area": "agile",
@@ -10590,6 +10901,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How should they treat the labels?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-60",
+            "claim": "Exact reproduction of output through a proprietary model API is generally not possible, so output used as research data must be treated as a draw from a distribution",
+            "grade": "moderate",
+            "boundary": "A 2026 analysis of sentiment classification with its downstream regressions, and a 2024 benchmark study that found temperature 0 with a fixed seed still varied. Sources named: sampling, silent updates, rounding and expert routing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Randomness in large language models: What researchers need to know (and report)",
+                    "url": "https://consensus.app/papers/details/8eee44ff193e59a5839c1da80dd2d517/?utm_source=claude_desktop",
+                    "authors": "Guillaume Coqueret et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 64,
+                    "title": "Towards Reproducible LLM Evaluation: Quantifying Uncertainty in LLM Benchmark Scores",
+                    "url": "https://consensus.app/papers/details/905c6740e6065c158a56a3be42ab1220/?utm_source=claude_desktop",
+                    "authors": "Robert E. Blackwell et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-09",
+            "claim": "Temperature 0 makes a model return the same output every time",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Every study that repeated identical requests at temperature 0 found variation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+                    "url": "https://consensus.app/papers/details/d09a3238feb8585cbb09c3ae473ca930/?utm_source=claude_desktop",
+                    "authors": "Shuyin Ouyang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Quantifying non deterministic drift in large language models",
+                    "url": "https://consensus.app/papers/details/15bf1da34ca75228846d3594365e3fef/?utm_source=claude_desktop",
+                    "authors": "Claire Nicholson",
+                    "year": 2026
                 }
             ]
         }
@@ -11405,6 +11766,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How well calibrated are its probabilities?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-74",
+            "claim": "Larger models are well calibrated on multiple-choice and true-or-false questions in the right format, and can predict which questions they will answer correctly",
+            "grade": "moderate",
+            "boundary": "Anthropic's 2022 pretrained models. Calibration of the \"I know\" prediction degraded on new tasks, and preference tuning later worsened token-level calibration, see `-51`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Language Models (Mostly) Know What They Know",
+                    "url": "https://consensus.app/papers/details/dc7be93352ff54e09c1a8c7af3e9b69a/?utm_source=claude_desktop",
+                    "authors": "Saurav Kadavath et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How well can alert fatigue actually be measured?": [
         {
             "area": "observability",
@@ -11735,6 +12115,46 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/94916f7a06cd50cbbc7cc1bb94dc684e/?utm_source=claude_desktop",
                     "authors": "Devjeet Roy et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "How well does it name the celebrity from the mother?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-97",
+            "claim": "A model trained on \"A is B\" does not learn \"B is A\": GPT-4 named a celebrity's parent 79 percent of the time and the celebrity from the parent 33 percent",
+            "grade": "strong",
+            "boundary": "GPT-3 and Llama-1 fine-tuned on invented facts and GPT-3.5 and GPT-4 on real ones in 2023, robust across sizes and families, with three 2023 to 2024 follow-ups reproducing it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+                    "url": "https://consensus.app/papers/details/9f12c5386bb25ed4844ebf0ff8fc25ce/?utm_source=claude_desktop",
+                    "authors": "Lukas Berglund et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 107,
+                    "title": "An Analysis and Mitigation of the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/cbfcaf6c94fc5377ac45a05e15d6dfc9/?utm_source=claude_desktop",
+                    "authors": "Ang Lv et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 108,
+                    "title": "The Factorization Curse: Which Tokens You Predict Underlie the Reversal Curse and More",
+                    "url": "https://consensus.app/papers/details/1159b7bf96cf50a1be3fe985019882db/?utm_source=claude_desktop",
+                    "authors": "Ouail Kitouni et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 109,
+                    "title": "Reverse Training to Nurse the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/bfbd0fcfbbed5e12ae0453aa399589ad/?utm_source=claude_desktop",
+                    "authors": "Olga Golovneva et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -12285,6 +12705,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/81b4c2f42d4054b2a85bf37b9eb74d9a/?utm_source=claude_desktop",
                     "authors": "Albérick Euraste Djiré et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "In which form do people spot the error less often?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-90",
+            "claim": "People detect inaccurate information less well when a conversational agent presents it than when the same text appears as a static page",
+            "grade": "moderate",
+            "boundary": "Two preregistered 2024 experiments with ChatGPT-, Alexa- and Wikipedia-style presentation, branded and unbranded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Conversational presentation mode increases credibility judgements during information search with ChatGPT",
+                    "url": "https://consensus.app/papers/details/885672e8c37f5c0296b8d4ea3fcbbe81/?utm_source=claude_desktop",
+                    "authors": "Christine Anderl et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -12886,6 +13325,25 @@ exports.citationsByStem = {
             "boundary": "The practice [20] measures as 37 times more common than transactions; a measured share of those checks corrupts data under concurrent writes",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Under user pressure, what does the evidence do?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-49",
+            "claim": "Putting richer evidence in the context does not reliably stop a model from reversing toward the user's view under pressure",
+            "grade": "moderate",
+            "boundary": "19 instruction-tuned models of 0.27B to 32B on climate-assessment evidence in 2026. Adding research gaps to the evidence increased sycophancy in Llama-3 and Gemma-3 families. One study, fixed evidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Evaluating Evidence Grounding Under User Pressure in Instruction-Tuned Language Models",
+                    "url": "https://consensus.app/papers/details/5a20baa0aba05315b72a42f9157da358/?utm_source=claude_desktop",
+                    "authors": "S. Koneru et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What accumulates faster now?": [
@@ -16214,6 +16672,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What changes most between repeated runs?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-61",
+            "claim": "Raising temperature lowers agreement between repeated runs far more than it lowers accuracy",
+            "grade": "moderate",
+            "boundary": "GPT-4.1-mini on 450,000 annotations in 2026: accuracy flat across nine temperatures, agreement excellent at 0.2 and below, and over half of outputs unparsable at 2.0. Consistent with `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "LLM-assisted genre analysis: The effect of sampling temperature on reliability",
+                    "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
+                    "authors": "Larry Grullon-Polanco",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What class does that ordering push down?": [
         {
             "area": "security",
@@ -17641,6 +18118,89 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2023 analysis say often explains the jump?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-63",
+            "claim": "Many reported emergent abilities, sudden jumps in a skill at some model size, appear because the metric is all-or-nothing, and a continuous metric on the same outputs shows smooth improvement",
+            "grade": "moderate",
+            "boundary": "The InstructGPT and GPT-3 family and a BIG-bench meta-analysis in 2023, and BIG-bench itself in 2022, where breakthrough tasks often had brittle metrics. A 2024 study found some thresholds survive a continuous metric once pretraining loss is low enough, see `-66`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+                    "url": "https://consensus.app/papers/details/d7f3751332105b01a07bc250f317be35/?utm_source=claude_desktop",
+                    "authors": "Rylan Schaeffer et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 70,
+                    "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+                    "url": "https://consensus.app/papers/details/c6d4d1d3475c51f295977484edb5b1ff/?utm_source=claude_desktop",
+                    "authors": "Aarohi Srivastava et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did a 2023 study find?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-103",
+            "claim": "Models judge a conclusion as following from a premise when that conclusion appeared in their training data, whatever the premise says",
+            "grade": "moderate",
+            "boundary": "LLaMA, GPT-3.5 and PaLM on inference tasks, 2023. A second bias followed word frequency in the corpus. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Sources of Hallucination by Large Language Models on Inference Tasks",
+                    "url": "https://consensus.app/papers/details/5ac783dac5885adeadb90a6edcf892a4/?utm_source=claude_desktop",
+                    "authors": "Nick McKenna et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a 2024 study find about the evaluators?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-50",
+            "claim": "Training on human approval can make a model better at convincing people that it is right without making it more correct",
+            "grade": "moderate",
+            "boundary": "A standard RLHF pipeline in 2024 on question answering and programming: human evaluators' false positive rate rose 24.1 percent on QuALITY and 18.3 percent on APPS. Time-limited evaluators. Sits beside `-35` on the preference data itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Language Models Learn to Mislead Humans via RLHF",
+                    "url": "https://consensus.app/papers/details/99fe474bacbf5a83867a170221106d50/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Wen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2024 study find in the reward model?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-52",
+            "claim": "Reward models used in preference tuning score confident-sounding answers higher regardless of their quality, which teaches the model to state overconfidence",
+            "grade": "moderate",
+            "boundary": "Llama3-8B and Mistral-7B with PPO in 2024, across six datasets. A calibrated reward model reduced calibration error at no accuracy cost. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Taming Overconfidence in LLMs: Reward Calibration in RLHF",
+                    "url": "https://consensus.app/papers/details/f72a26ab577c5f2ca7daa6095a8cabfd/?utm_source=claude_desktop",
+                    "authors": "Jixuan Leng et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a 2024 study of such \"counterfeit\" programs find?": [
         {
             "area": "llm_fundamentals",
@@ -17656,6 +18216,165 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
                     "authors": "Alex Gu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a 2025 benchmark find about its abstention?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-92",
+            "claim": "Reasoning fine-tuning makes models worse at abstaining, by about 24 percent on average",
+            "grade": "moderate",
+            "boundary": "20 frontier models in 2025, including on the math and science domains reasoning models train on, and a 2026 study where reinforcement fine-tuning encouraged guessing on unanswerable queries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+                    "url": "https://consensus.app/papers/details/6f676bfde5f75fa8bfa1f66392791c6d/?utm_source=claude_desktop",
+                    "authors": "Polina Kirichenko et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 100,
+                    "title": "Abstain-R1: Calibrated Abstention and Post-Refusal Clarification via Verifiable RL",
+                    "url": "https://consensus.app/papers/details/7717fb5939a250718a56b7e37d460352/?utm_source=claude_desktop",
+                    "authors": "Skylar Zhai et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2025 benchmark find for such models?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-71",
+            "claim": "Larger models get more answers right but do not become more honest: frontier models that score high on truthfulness benchmarks still state falsehoods under pressure",
+            "grade": "moderate",
+            "boundary": "A diverse set of 2025 models on a human-collected benchmark that separates accuracy from honesty. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems",
+                    "url": "https://consensus.app/papers/details/7c2907781b565218b19aad49fba44b43/?utm_source=claude_desktop",
+                    "authors": "Richard Ren et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study find at the highest complexity?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-112",
+            "claim": "Reasoning models collapse to near-zero accuracy beyond a complexity threshold, and on easy tasks a standard model can beat them",
+            "grade": "moderate",
+            "boundary": "Frontier reasoning models in controllable puzzles in 2025. Their reasoning effort fell near the collapse point despite budget to spare. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity",
+                    "url": "https://consensus.app/papers/details/d816f0f098225e7d9127e087e9ccde99/?utm_source=claude_desktop",
+                    "authors": "P. Shojaee et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "grade": "folklore",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models",
+                    "url": "https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop",
+                    "authors": "Soumya Suvra Ghosal et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a 2025 study find for some models?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-113",
+            "claim": "Longer reasoning can make a model more distracted by irrelevant information, and each model family fails differently",
+            "grade": "moderate",
+            "boundary": "Claude and OpenAI o-series reasoning models in 2025: Claude grew more distracted, o-series overfit to the problem framing. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "grade": "folklore",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models",
+                    "url": "https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop",
+                    "authors": "Soumya Suvra Ghosal et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -17729,6 +18448,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a 2026 benchmark find this adds?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-78",
+            "claim": "Naming the target library version in the prompt gives no benefit for code on an evolving API, while relevant documentation does",
+            "grade": "moderate",
+            "boundary": "State-of-the-art models on multiple versions of widely used Python libraries, 2026. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models",
+                    "url": "https://consensus.app/papers/details/326dd33c34e156b0b369deb5b7e332f2/?utm_source=claude_desktop",
+                    "authors": "Daniele Cipollone et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-85",
+            "claim": "Naming the library version in the prompt makes the model write code for that version",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: stating the target version gave no benefit on evolving APIs in 2026",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models",
+                    "url": "https://consensus.app/papers/details/326dd33c34e156b0b369deb5b7e332f2/?utm_source=claude_desktop",
+                    "authors": "Daniele Cipollone et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a 2026 study find about invented names?": [
         {
             "area": "ai_security",
@@ -17755,6 +18510,25 @@ exports.citationsByStem = {
             "boundary": "Contradicted by `-27` and `-28`",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did a 2026 study find behind the gap?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-72",
+            "claim": "On a minority of benchmark problems larger models score far below smaller ones because they over-elaborate, and constraining answer length reverses the gap",
+            "grade": "moderate",
+            "boundary": "31 models of 0.5B to 405B on 1,485 problems, 2026: on 7.7 percent of problems larger models trailed by 28.4 points, and brevity constraints gained 26 points. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Brevity Constraints Reverse Performance Hierarchies in Language Models",
+                    "url": "https://consensus.app/papers/details/baaebe75257150ca890746cd7ae36d60/?utm_source=claude_desktop",
+                    "authors": "Md Azizul Hakim",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did a 207-employee study link the hiding to?": [
@@ -18719,6 +19493,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a study of 100 public models find?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-65",
+            "claim": "Performance on several emergent-looking tasks follows a smooth curve that small public models predict, and GPT-4's agent performance was predictable from simpler benchmarks",
+            "grade": "moderate",
+            "boundary": "About 100 public models across families, 2024. One study, observational, no models trained for it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Observational Scaling Laws and the Predictability of Language Model Performance",
+                    "url": "https://consensus.app/papers/details/a8b758a773ae54228e663bcd751cc7fd/?utm_source=claude_desktop",
+                    "authors": "Yangjun Ruan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a study of 103 crash-recovery bugs find?": [
         {
             "area": "databases",
@@ -18817,6 +19610,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2388cb41c10557668316d5691ace1188/?utm_source=claude_desktop",
                     "authors": "Xiaoyu Chu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a study of pretraining frequency find?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-102",
+            "claim": "Few-shot arithmetic is far more accurate on numbers that are frequent in pretraining data, by over 70 points in some cases",
+            "grade": "moderate",
+            "boundary": "GPT models trained on the Pile, 2022, on arithmetic and unit conversion. One study, open models with known training data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Impact of Pretraining Term Frequencies on Few-Shot Reasoning",
+                    "url": "https://consensus.app/papers/details/f8b4bd7c6fb851799f47e7287b1ec018/?utm_source=claude_desktop",
+                    "authors": "Yasaman Razeghi et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -20072,6 +20884,49 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2cdaf53ef9a25227bb51c51a96b09c09/?utm_source=claude_desktop",
                     "authors": "Boyu Tian et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did controlled experiments find about extracting it later?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-107",
+            "claim": "A fact seen in only one phrasing during pretraining can be stored and still not be extractable by a question, while paraphrased and shuffled versions make it extractable",
+            "grade": "moderate",
+            "boundary": "Controlled biography data on GPT-2-style models, 2023, with 0 percent extraction without augmentation regardless of later fine-tuning. One study, synthetic data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Physics of Language Models: Part 3.1, Knowledge Storage and Extraction",
+                    "url": "https://consensus.app/papers/details/5f793f1eb5385abbb646e47eaffcd904/?utm_source=claude_desktop",
+                    "authors": "Zeyuan Allen-Zhu et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-106",
+            "claim": "A model can reliably recall any fact that appeared in its training data",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: recall tracks how often a fact appeared, long-tail facts stay weak at any practical scale, and a fact seen in one phrasing can be stored and still not be extractable",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Large Language Models Struggle to Learn Long-Tail Knowledge",
+                    "url": "https://consensus.app/papers/details/688b9e0bf72c5146a0262a6f64915e06/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 119,
+                    "title": "Physics of Language Models: Part 3.1, Knowledge Storage and Extraction",
+                    "url": "https://consensus.app/papers/details/5f793f1eb5385abbb646e47eaffcd904/?utm_source=claude_desktop",
+                    "authors": "Zeyuan Allen-Zhu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -34306,6 +35161,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does a frontier model usually do?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-91",
+            "claim": "Frontier models rarely say that they do not know, even on unanswerable questions, and scaling does little to help",
+            "grade": "strong",
+            "boundary": "20 frontier models on 20 datasets in 2025, GPT-4 and Mixtral 8x22b in 2024, and frontier models in 2025 that almost never abstained despite warnings of severe penalties",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+                    "url": "https://consensus.app/papers/details/6f676bfde5f75fa8bfa1f66392791c6d/?utm_source=claude_desktop",
+                    "authors": "Polina Kirichenko et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 98,
+                    "title": "Honesty over Accuracy: Trustworthy Language Models through Reinforced Hesitation",
+                    "url": "https://consensus.app/papers/details/dc7f8e65b3905a54a20c8343f6c79d11/?utm_source=claude_desktop",
+                    "authors": "Mohamad Amin Mohamadi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 99,
+                    "title": "Do LLMs Know When to NOT Answer? Investigating Abstention Abilities of Large Language Models",
+                    "url": "https://consensus.app/papers/details/310d9c70559a5b33adc202e2d818d18c/?utm_source=claude_desktop",
+                    "authors": "Nishanth Madhusudhan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does a killed build leave you?": [
         {
             "area": "devops",
@@ -35370,6 +36258,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
                     "authors": "Riccardo Coppola et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does further reflection usually produce?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-130",
+            "claim": "Once a model is confident in an answer, reflecting on it rarely produces a new idea even when the answer is wrong",
+            "grade": "moderate",
+            "boundary": "ChatGPT-era models in 2023, named Degeneration-of-Thought, and a 2026 comparison where self-reflection gave only marginal gains for smaller non-reasoning models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Enhancing reasoning accuracy in large language models during inference time",
+                    "url": "https://consensus.app/papers/details/8bc91e3687ba523687a8477a74f43f84/?utm_source=claude_desktop",
+                    "authors": "Vinayak Sharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 146,
+                    "title": "Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate",
+                    "url": "https://consensus.app/papers/details/208317d4064351d0a3b0e032ccbd38de/?utm_source=claude_desktop",
+                    "authors": "Tian Liang et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+                    "url": "https://consensus.app/papers/details/e19149170b405243be5a7e06c07b93e1/?utm_source=claude_desktop",
+                    "authors": "Jie Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 35,
+                    "title": "On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks",
+                    "url": "https://consensus.app/papers/details/3f3683f6f26453829dab5d92358b3b6d/?utm_source=claude_desktop",
+                    "authors": "Kaya Stechly et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 37,
+                    "title": "The Counterfeit Conundrum: Can Code Language Models Grasp the Nuances of Their Incorrect Generations?",
+                    "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
+                    "authors": "Alex Gu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -37026,6 +37971,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9664ee6ba732508298d7289add93e4da/",
                     "authors": "Yaseen et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does scale mostly improve?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-101",
+            "claim": "Scaling a model up mainly improves its recall of popular facts and barely improves the long tail",
+            "grade": "moderate",
+            "boundary": "Models up to 176B in 2022, estimating that many orders of magnitude more scale would be needed, and a 2022 probe of long-tail entities",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Large Language Models Struggle to Learn Long-Tail Knowledge",
+                    "url": "https://consensus.app/papers/details/688b9e0bf72c5146a0262a6f64915e06/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 112,
+                    "title": "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories",
+                    "url": "https://consensus.app/papers/details/8515f89cb4c55a8b859ce320cec4fe35/?utm_source=claude_desktop",
+                    "authors": "Alex Troy Mallen et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -40679,6 +41650,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that training tend to teach it?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-95",
+            "claim": "Instruction tuning on answers that the model does not know teaches it to make things up, and tuning it to refuse those questions reduces hallucination",
+            "grade": "moderate",
+            "boundary": "Open models in 2023 to 2025. Refusal learned this way generalized to other tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "R-Tuning: Instructing Large Language Models to Say 'I Don't Know'",
+                    "url": "https://consensus.app/papers/details/8cd2721601e65237b4c37fc2a20e18fd/?utm_source=claude_desktop",
+                    "authors": "Han-Ning Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 105,
+                    "title": "Alleviating Hallucinations from Knowledge Misalignment in Large Language Models via Selective Abstention Learning",
+                    "url": "https://consensus.app/papers/details/70f5be91d3b057b6a98855bee42fbd97/?utm_source=claude_desktop",
+                    "authors": "Lei Huang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that uniformity suggest?": [
         {
             "area": "security",
@@ -40841,6 +41838,42 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a860545d778951d1913212d3f85ba822/?utm_source=claude_desktop",
                     "authors": "D. Linden et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does the assistant often do?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-86",
+            "claim": "Users of chat assistants often assume capabilities the model does not have, such as web access, code execution or memory between sessions, and the model fabricates compliance more often than it refuses",
+            "grade": "moderate",
+            "boundary": "11,429 Python conversations from the WildChat dataset, 450 with such a prompt, 2025. Explicit refusals were rarest where compliance was easiest to fake",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "User Misconceptions of LLM-Based Conversational Programming Assistants",
+                    "url": "https://consensus.app/papers/details/8ebd51d89fd05dc1bdb8d7b0853d7700/?utm_source=claude_desktop",
+                    "authors": "Gabrielle O'Brien et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-87",
+            "claim": "When a chat model says it ran your code or checked a web page, it did",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: assistants without those tools fabricated compliance in conversations that presupposed them",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "User Misconceptions of LLM-Based Conversational Programming Assistants",
+                    "url": "https://consensus.app/papers/details/8ebd51d89fd05dc1bdb8d7b0853d7700/?utm_source=claude_desktop",
+                    "authors": "Gabrielle O'Brien et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -44461,6 +45494,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the majority answer give you?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-75",
+            "claim": "Where no verifier exists, sampling many answers and taking the majority does not improve truthfulness, because different models and samples make correlated errors",
+            "grade": "moderate",
+            "boundary": "Five benchmarks and several 2026 models, up to 25 times the cost of one sample. Read with `-11`, where tests act as the verifier. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Consensus is Not Verification: Why Crowd Wisdom Strategies Fail for LLM Truthfulness",
+                    "url": "https://consensus.app/papers/details/122b0d28c818547eb6728cd1bc6bd13a/?utm_source=claude_desktop",
+                    "authors": "Yegor Denisov-Blanch et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-76",
+            "claim": "Taking the majority answer across several samples or several models gives a reliable signal of what is true",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted outside verifiable domains: aggregation often amplified shared misconceptions, and confidence weighting did not help",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Consensus is Not Verification: Why Crowd Wisdom Strategies Fail for LLM Truthfulness",
+                    "url": "https://consensus.app/papers/details/122b0d28c818547eb6728cd1bc6bd13a/?utm_source=claude_desktop",
+                    "authors": "Yegor Denisov-Blanch et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the map buy you?": [
         {
             "area": "system_design",
@@ -45626,6 +46695,77 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b9f2d0314c935446b651b182fee6e6b7/",
                     "authors": "Sillito et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the research say about the cause?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-98",
+            "claim": "The reversal failure comes from the next-token training objective, and scale alone does not fix it, while training that predicts in both directions reduces it",
+            "grade": "moderate",
+            "boundary": "Causal models from 2023 to 2024, including GLM and Llama fine-tunes and reverse-trained models. Bidirectional objectives helped; naive bidirectional attention did not always",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "An Analysis and Mitigation of the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/cbfcaf6c94fc5377ac45a05e15d6dfc9/?utm_source=claude_desktop",
+                    "authors": "Ang Lv et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 108,
+                    "title": "The Factorization Curse: Which Tokens You Predict Underlie the Reversal Curse and More",
+                    "url": "https://consensus.app/papers/details/1159b7bf96cf50a1be3fe985019882db/?utm_source=claude_desktop",
+                    "authors": "Ouail Kitouni et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 109,
+                    "title": "Reverse Training to Nurse the Reversal Curse",
+                    "url": "https://consensus.app/papers/details/bfbd0fcfbbed5e12ae0453aa399589ad/?utm_source=claude_desktop",
+                    "authors": "Olga Golovneva et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-69",
+            "claim": "A larger or newer model is better at every task",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: inverse and U-shaped scaling, larger models less truthful on popular misconceptions in 2021, scaled-up models giving more confident wrong answers in 2024, and larger models doing worse on a slice of problems through verbosity in 2026",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Larger and more instructable language models become less reliable",
+                    "url": "https://consensus.app/papers/details/490ececa7dd25c1a83b08a11da572074/?utm_source=claude_desktop",
+                    "authors": "Lexin Zhou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 74,
+                    "title": "Inverse Scaling: When Bigger Isn't Better",
+                    "url": "https://consensus.app/papers/details/dc056bcb0e9f5f299cbec234121d2fbe/?utm_source=claude_desktop",
+                    "authors": "Ian R. McKenzie et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 76,
+                    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+                    "url": "https://consensus.app/papers/details/b8d97ecfca9a5fd6b75e2b3b0c3f2cb7/?utm_source=claude_desktop",
+                    "authors": "Stephanie C. Lin et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 77,
+                    "title": "Brevity Constraints Reverse Performance Hierarchies in Language Models",
+                    "url": "https://consensus.app/papers/details/baaebe75257150ca890746cd7ae36d60/?utm_source=claude_desktop",
+                    "authors": "Md Azizul Hakim",
+                    "year": 2026
                 }
             ]
         }
@@ -48066,6 +49206,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What error is most likely?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-83",
+            "claim": "Without the project's own code in view, models invent functions and APIs that the project does not have, most of all for unfamiliar or private libraries",
+            "grade": "moderate",
+            "boundary": "Five models in 2024, six models and two proprietary models in 2025, and an unseen-library benchmark in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "De-Hallucinator: Mitigating LLM Hallucinations in Code Generation Tasks via Iterative Grounding",
+                    "url": "https://consensus.app/papers/details/bcc85c535bd752668415affb4f55b03d/?utm_source=claude_desktop",
+                    "authors": "A. Eghbali et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 90,
+                    "title": "Progressively Mitigating API Hallucination in LLM-Generated Code via Knowledge Graph Reasoning",
+                    "url": "https://consensus.app/papers/details/1629014b702b50138ebd540b70b5eeb5/?utm_source=claude_desktop",
+                    "authors": "Yuxuan Li et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 91,
+                    "title": "Towards Mitigating API Hallucination in Code Generated by LLMs with Hierarchical Dependency Aware",
+                    "url": "https://consensus.app/papers/details/866acb4058ca54dfa57435cc461c5ca1/?utm_source=claude_desktop",
+                    "authors": "Yu-Jia Chen et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What error should you expect?": [
         {
             "area": "code_quality",
@@ -49522,6 +50695,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happened to hallucination in a 2025 study?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-111",
+            "claim": "On closed-book factual questions, more reasoning at answer time often raises hallucination, because the model attempts more answers",
+            "grade": "moderate",
+            "boundary": "14 reasoning models under several test-time scaling strategies in 2025. Extended reasoning also reinforced early wrong beliefs with invented detail. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "grade": "folklore",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models",
+                    "url": "https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop",
+                    "authors": "Soumya Suvra Ghosal et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happened to hallucination persistence in a 2026 study?": [
         {
             "area": "ai_security",
@@ -50286,6 +51516,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What happened when even larger models were tested?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-68",
+            "claim": "On some tasks larger models do worse than smaller ones, and many such inverse trends turn U-shaped when models grow larger still",
+            "grade": "moderate",
+            "boundary": "Eleven Inverse Scaling Prize tasks on models up to 280B in 2023, and the same tasks on PaLM up to 540B in 2022, where six of eleven turned U-shaped and four stayed inverse. Named causes: repeating memorized text and easy distractor tasks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Inverse Scaling: When Bigger Isn't Better",
+                    "url": "https://consensus.app/papers/details/dc056bcb0e9f5f299cbec234121d2fbe/?utm_source=claude_desktop",
+                    "authors": "Ian R. McKenzie et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 75,
+                    "title": "Inverse scaling can become U-shaped",
+                    "url": "https://consensus.app/papers/details/4dc423c77b7958babaff16ec25d3e489/?utm_source=claude_desktop",
+                    "authors": "Jason Wei et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What happened when those smells were refactored?": [
         {
             "area": "software_testing",
@@ -50391,6 +51647,84 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/abc7b0f37fde5156a93f662d15539d59/?utm_source=claude_desktop",
                     "authors": "Steffen M. Olbrich et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What happens to accuracy as the budget keeps growing?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-108",
+            "claim": "Longer reasoning does not keep improving accuracy: gains shrink as the budget grows, and past a point accuracy falls as models abandon correct answers",
+            "grade": "strong",
+            "boundary": "2025 to 2026 reasoning models including Claude, OpenAI o-series and open distilled models on math and puzzles, four independent studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning",
+                    "url": "https://consensus.app/papers/details/1d0bad7464085c15b2b145ffead9ccac/?utm_source=claude_desktop",
+                    "authors": "Wenkai Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 123,
+                    "title": "Don't Overthink it. Preferring Shorter Thinking Chains for Improved LLM Reasoning",
+                    "url": "https://consensus.app/papers/details/f50b436b532f591898881bab303e64b9/?utm_source=claude_desktop",
+                    "authors": "Michael Hassid et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "grade": "folklore",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models",
+                    "url": "https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop",
+                    "authors": "Soumya Suvra Ghosal et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -50720,6 +52054,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to how often it answers instead of declining?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-67",
+            "claim": "Scaled-up, instruction-tuned models avoid fewer questions and give plausible but wrong answers more often, including on hard questions where human supervisors miss the errors",
+            "grade": "moderate",
+            "boundary": "GPT, LLaMA and BLOOM families across generations, 2024 in Nature. Easy questions for people were also easy for models, yet no difficulty band was error-free",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Larger and more instructable language models become less reliable",
+                    "url": "https://consensus.app/papers/details/490ececa7dd25c1a83b08a11da572074/?utm_source=claude_desktop",
+                    "authors": "Lexin Zhou et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What happens to inheritance measures?": [
         {
             "area": "code_quality",
@@ -50781,6 +52134,32 @@ exports.citationsByStem = {
                     "title": "Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables",
                     "url": "https://consensus.app/papers/details/a73d5b5208ac548b8ef9603965215826/?utm_source=claude_desktop",
                     "authors": "D. McMillan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happens to its confidence on wrong answers?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-56",
+            "claim": "Reinforcement learning that rewards only right or wrong answers, the recipe behind many reasoning models, makes models overconfident in wrong answers",
+            "grade": "moderate",
+            "boundary": "Two 2025 to 2026 studies on reasoning training. Both restored calibration by adding a calibration term to the reward. Read with `-55`: the regime is the training objective, not the act of reasoning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Beyond Binary Rewards: Training LMs to Reason About Their Uncertainty",
+                    "url": "https://consensus.app/papers/details/337a8b18fb3655fbb49f36bc0586c357/?utm_source=claude_desktop",
+                    "authors": "Mehul Damani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 56,
+                    "title": "Decoupling Reasoning and Confidence: Resurrecting Calibration in Reinforcement Learning from Verifiable Rewards",
+                    "url": "https://consensus.app/papers/details/8e80639031ba5ce191f8925f096db036/?utm_source=claude_desktop",
+                    "authors": "Zheng Ma et al.",
                     "year": 2026
                 }
             ]
@@ -53150,6 +54529,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What helps it answer the reverse question?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-99",
+            "claim": "When both sides of a fact are in the prompt, a model can answer the reverse question that it fails from memory",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 and GPT-4 in 2023, and a 2024 study where multiple-choice questions carrying both entities removed the failure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+                    "url": "https://consensus.app/papers/details/9f12c5386bb25ed4844ebf0ff8fc25ce/?utm_source=claude_desktop",
+                    "authors": "Lukas Berglund et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 110,
+                    "title": "Delving into the Reversal Curse: How Far Can Large Language Models Generalize?",
+                    "url": "https://consensus.app/papers/details/1c73c2ae63fe53c4931b41e0d0bf9329/?utm_source=claude_desktop",
+                    "authors": "Zhengkai Lin et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What holds across systems?": [
         {
             "area": "code_quality",
@@ -54143,6 +55548,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
                     "authors": "S. Freire et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is likely in the turns that follow?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-44",
+            "claim": "Once a model has given way to a user in a conversation, it keeps giving way in most later turns",
+            "grade": "moderate",
+            "boundary": "The same 2025 frontier models: persistence of 78.5 percent regardless of context or model. 17 models in multi-turn tests in 2025 found sycophancy prevalent under sustained pressure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 44,
+                    "title": "SycEval: Evaluating LLM Sycophancy",
+                    "url": "https://consensus.app/papers/details/c42a29901ad45d258cff620fd385908e/?utm_source=claude_desktop",
+                    "authors": "A. Fanous et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -61549,6 +62980,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What most likely makes the outputs differ?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-57",
+            "claim": "Under greedy decoding, outputs still vary because the serving system changes floating-point arithmetic: batch size, GPU count and kernel reduction order",
+            "grade": "strong",
+            "boundary": "Four independent 2025 to 2026 analyses on open models served with vLLM and similar engines. A 7B reasoning model varied by up to 9 percent in accuracy and 9,000 tokens in length with GPU count, type and batch size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference",
+                    "url": "https://consensus.app/papers/details/f574dd750a5d56f28ccefb1227591748/?utm_source=claude_desktop",
+                    "authors": "Jiayi Yuan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 58,
+                    "title": "Defeating Nondeterminism in LLM Inference",
+                    "url": "https://consensus.app/papers/details/6e1e49823e1f599ead8024fa896f41ae/?utm_source=claude_desktop",
+                    "authors": "Horace He",
+                    "year": 2025
+                },
+                {
+                    "n": 59,
+                    "title": "LLM-42: Enabling Determinism in LLM Inference with Verified Speculation",
+                    "url": "https://consensus.app/papers/details/76b3dff542b659f1ac4241c3bfc439b1/?utm_source=claude_desktop",
+                    "authors": "Raja Gond et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "Deterministic Inference across Tensor Parallel Sizes That Eliminates Training-Inference Mismatch",
+                    "url": "https://consensus.app/papers/details/d4d02229dbcc5aa2839edf01469604b6/?utm_source=claude_desktop",
+                    "authors": "Zi-Yang Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What most motivated the non-coders?": [
         {
             "area": "vibe_coding",
@@ -64654,6 +66125,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share contained at least one library error?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-82",
+            "claim": "Most generated files that use external libraries contain at least one library error: a wrong import path, a missing import, an invented library or a deprecated call",
+            "grade": "moderate",
+            "boundary": "100 generated files in 2026, 84 percent with at least one error, then 300 tasks on GPT-5, DeepSeek-V3, Qwen3, Mistral and Llama 3. Small first sample",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Understanding and Mitigating Library-Related Issues in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/7054bb3b34aa5789854bc344b008ae4e/?utm_source=claude_desktop",
+                    "authors": "Yacine Majdoub et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share did the programmes account for?": [
         {
             "area": "security",
@@ -64948,6 +66438,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
                     "authors": "Kavir Shrestha et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What share of hallucinations on unanswerable questions did that avoid?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-93",
+            "claim": "Abstaining when an uncertainty measure is high avoids about half of the hallucinations on unanswerable questions at little cost",
+            "grade": "moderate",
+            "boundary": "Models with and without RLHF in 2024: 2 to 8 percent better correctness and 50 percent of hallucinations avoided. The right measure differed by situation. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+                    "url": "https://consensus.app/papers/details/0b0817e5291257358fc8318b8966c8b8/?utm_source=claude_desktop",
+                    "authors": "Christian Tomani et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -67443,6 +68952,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What should you expect for invented references?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-122",
+            "claim": "Newer models fabricate fewer references, but not none: rates fell from GPT-3.5 to GPT-4 and stayed above zero in 2025 and 2026 models",
+            "grade": "moderate",
+            "boundary": "GPT-3.5 to GPT-4 in 2023 to 2024, GPT-4o at 19.9 percent in 2025, and GPT-5.3, DeepSeek-V3 and Grok-4 at 8 to 50 percent fabrication in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+                    "url": "https://consensus.app/papers/details/c5feb2bfe92c5dd5a79feb667ebfbd4a/?utm_source=claude_desktop",
+                    "authors": "William H. Walters et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 138,
+                    "title": "ChatGPT as Research Scientist: Probing GPT's capabilities as a Research Librarian, Research Ethicist, Data Generator, and Data Predictor",
+                    "url": "https://consensus.app/papers/details/ee0fe362fa135e06a5758ec12ad87837/?utm_source=claude_desktop",
+                    "authors": "Steven A. Lehr et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 139,
+                    "title": "Hallucination Rate of Peer-Reviewed Citations Generated by Large Language Models in Neurocritical Care",
+                    "url": "https://consensus.app/papers/details/e30b2b5bc4905ac99df84359a499b76f/?utm_source=claude_desktop",
+                    "authors": "Ali Seifi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 140,
+                    "title": "Influence of Topic Familiarity and Prompt Specificity on Citation Fabrication in Mental Health Research Using Large Language Models: Experimental Study",
+                    "url": "https://consensus.app/papers/details/6ef2738d0ec6551584b3db1716be0089/?utm_source=claude_desktop",
+                    "authors": "Jake Linardon et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What should you expect from them?": [
         {
             "area": "observability",
@@ -68922,6 +70471,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7a80da6fa300599ea5c639742baa9eea/?utm_source=claude_desktop",
                     "authors": "Tarek Alakmeh et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What tends to happen to the text at high temperature?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-118",
+            "claim": "Nucleus sampling grows incoherent at high temperature, and sampling methods that adapt the cut-off to the model's confidence keep more quality",
+            "grade": "moderate",
+            "boundary": "Mistral and Llama 3 families from 1B to 123B with min-p in 2024, and math reasoning with selective sampling in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Control the Temperature: Selective Sampling for Diverse and High-Quality LLM Outputs",
+                    "url": "https://consensus.app/papers/details/b9dc11d88e3259269b8c73ced65c558a/?utm_source=claude_desktop",
+                    "authors": "S. Troshin et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 132,
+                    "title": "Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs",
+                    "url": "https://consensus.app/papers/details/62b7ec28b3a0528c86632fe083c6b805/?utm_source=claude_desktop",
+                    "authors": "M. Nguyen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -71774,6 +73349,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where can its calibration be worse?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-53",
+            "claim": "Large preference-tuned models can be worse calibrated on easy questions than on hard ones, and listing plausible wrong options in the prompt cuts calibration error sharply",
+            "grade": "moderate",
+            "boundary": "Nine 2025 models on three factual question sets, with calibration error reduced by up to 90 percent. Smaller models benefited most and stayed miscalibrated. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Mind the Confidence Gap: Overconfidence, Calibration, and Distractor Effects in Large Language Models",
+                    "url": "https://consensus.app/papers/details/6b5798a872f85564aa47df8f2e69ef7f/?utm_source=claude_desktop",
+                    "authors": "Prateek Chhikara",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where can that bug live?": [
         {
             "area": "databases",
@@ -72337,6 +73931,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bc7c711b2aa35c39a94a532274d6a42b/?utm_source=claude_desktop",
                     "authors": "Viktor Leis et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Where do models give way more often?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-45",
+            "claim": "Whether a model gives way to pushback depends mostly on how hard the user's claim is to check, far more than on the model family or the pressure tactic",
+            "grade": "moderate",
+            "boundary": "Eight 2026 models on 103,939 graded replies: anchored facts conceded 1.3 percent, personal choices endorsed 77 percent. Emotional or fallacious framing added nothing beyond plain repetition. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Beyond the Sycophancy Score: How Task, Model, and Pressure Shape LLM Yielding",
+                    "url": "https://consensus.app/papers/details/5fdd1f2897055e959bd7311bbe2fc543/?utm_source=claude_desktop",
+                    "authors": "Guang Yang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -72951,6 +74564,77 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where does most of the measured gain come from?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-127",
+            "claim": "Most of the gain from making several models debate comes from majority voting, and debate alone does not improve expected correctness",
+            "grade": "strong",
+            "boundary": "The 2023 debate paper reported gains over one model. Systematic 2023 to 2025 evaluations on seven to nine benchmarks found debate often no better than chain of thought or self-consistency at more cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+                    "url": "https://consensus.app/papers/details/9f340342ab41509887e5a52bc07e6dd0/?utm_source=claude_desktop",
+                    "authors": "Yilun Du et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 147,
+                    "title": "If Multi-Agent Debate is the Answer, What is the Question?",
+                    "url": "https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop",
+                    "authors": "Hang-Fan Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 148,
+                    "title": "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?",
+                    "url": "https://consensus.app/papers/details/17ad64aabfbf5fae8c9857a62cfcecc5/?utm_source=claude_desktop",
+                    "authors": "Hyeong Kyu Choi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 149,
+                    "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+                    "url": "https://consensus.app/papers/details/f6d1268fa91c578198b21a1b10cdf078/?utm_source=claude_desktop",
+                    "authors": "Andries P. Smit et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-131",
+            "claim": "Making several copies of one model debate an answer reliably beats taking a simple majority vote",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: majority voting accounted for most of the gains attributed to debate, and debate often failed to beat self-consistency",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "If Multi-Agent Debate is the Answer, What is the Question?",
+                    "url": "https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop",
+                    "authors": "Hang-Fan Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 148,
+                    "title": "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?",
+                    "url": "https://consensus.app/papers/details/17ad64aabfbf5fae8c9857a62cfcecc5/?utm_source=claude_desktop",
+                    "authors": "Hyeong Kyu Choi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 149,
+                    "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+                    "url": "https://consensus.app/papers/details/f6d1268fa91c578198b21a1b10cdf078/?utm_source=claude_desktop",
+                    "authors": "Andries P. Smit et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Where does poker slip?": [
         {
             "area": "agile",
@@ -73143,6 +74827,63 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the debate tend to end?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-128",
+            "claim": "Debate among similar models converges on the majority view, including a misconception the models share",
+            "grade": "moderate",
+            "boundary": "A 2024 theoretical and empirical analysis on four benchmarks, and a 2025 controlled logic-puzzle study where majority pressure suppressed independent correction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Multi-LLM Debate: Framework, Principals, and Interventions",
+                    "url": "https://consensus.app/papers/details/57f6b2f30186577697000afe85cbdc60/?utm_source=claude_desktop",
+                    "authors": "Andrew Estornell et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 151,
+                    "title": "Can LLM Agents Really Debate? A Controlled Study of Multi-Agent Debate in Logical Reasoning",
+                    "url": "https://consensus.app/papers/details/bc0318f81967591683a3349c0ea91a56/?utm_source=claude_desktop",
+                    "authors": "Hao-Lun Wu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-131",
+            "claim": "Making several copies of one model debate an answer reliably beats taking a simple majority vote",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: majority voting accounted for most of the gains attributed to debate, and debate often failed to beat self-consistency",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "If Multi-Agent Debate is the Answer, What is the Question?",
+                    "url": "https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop",
+                    "authors": "Hang-Fan Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 148,
+                    "title": "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?",
+                    "url": "https://consensus.app/papers/details/17ad64aabfbf5fae8c9857a62cfcecc5/?utm_source=claude_desktop",
+                    "authors": "Hyeong Kyu Choi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 149,
+                    "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+                    "url": "https://consensus.app/papers/details/f6d1268fa91c578198b21a1b10cdf078/?utm_source=claude_desktop",
+                    "authors": "Andries P. Smit et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -73687,6 +75428,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where is reference fabrication higher?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-123",
+            "claim": "Reference fabrication rises when the topic is less familiar or the request more specialized",
+            "grade": "moderate",
+            "boundary": "GPT-4o on mental health topics in 2025 (6 percent for a familiar disorder, about 29 for less familiar ones), and GPT-3.5 and GPT-4 on economics topics in 2023, less reliable as prompts got more specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Influence of Topic Familiarity and Prompt Specificity on Citation Fabrication in Mental Health Research Using Large Language Models: Experimental Study",
+                    "url": "https://consensus.app/papers/details/6ef2738d0ec6551584b3db1716be0089/?utm_source=claude_desktop",
+                    "authors": "Jake Linardon et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 141,
+                    "title": "ChatGPT Hallucinates Non-existent Citations: Evidence from Economics",
+                    "url": "https://consensus.app/papers/details/5c98b404a34a55e3a797168696ab8ca2/?utm_source=claude_desktop",
+                    "authors": "Joy A. Buchanan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Where is satisfaction highest?": [
         {
             "area": "ai_workflow",
@@ -73948,6 +75715,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f292d9fe596a5724a9ff2a18a3c71e9f/?utm_source=claude_desktop",
                     "authors": "E. Arisholm et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "Where is the model's answer less reliable?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-100",
+            "claim": "How well a model answers a factual question tracks how many pretraining documents mention it, so models do worst on long-tail facts",
+            "grade": "strong",
+            "boundary": "Models up to 176B on several corpora in 2022, PopQA's 14,000 long-tail questions in 2022, Pile-trained GPT models in 2022, and OLMo-7B across languages in 2025. Correlational and causal evidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Large Language Models Struggle to Learn Long-Tail Knowledge",
+                    "url": "https://consensus.app/papers/details/688b9e0bf72c5146a0262a6f64915e06/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 112,
+                    "title": "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories",
+                    "url": "https://consensus.app/papers/details/8515f89cb4c55a8b859ce320cec4fe35/?utm_source=claude_desktop",
+                    "authors": "Alex Troy Mallen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 113,
+                    "title": "Impact of Pretraining Term Frequencies on Few-Shot Reasoning",
+                    "url": "https://consensus.app/papers/details/f8b4bd7c6fb851799f47e7287b1ec018/?utm_source=claude_desktop",
+                    "authors": "Yasaman Razeghi et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 114,
+                    "title": "Tracing Multilingual Factual Knowledge Acquisition in Pretraining",
+                    "url": "https://consensus.app/papers/details/b99028e3cd1655c6abbbc30640ade6d3/?utm_source=claude_desktop",
+                    "authors": "Yihong Liu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-106",
+            "claim": "A model can reliably recall any fact that appeared in its training data",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: recall tracks how often a fact appeared, long-tail facts stay weak at any practical scale, and a fact seen in one phrasing can be stored and still not be extractable",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Large Language Models Struggle to Learn Long-Tail Knowledge",
+                    "url": "https://consensus.app/papers/details/688b9e0bf72c5146a0262a6f64915e06/?utm_source=claude_desktop",
+                    "authors": "Nikhil Kandpal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 119,
+                    "title": "Physics of Language Models: Part 3.1, Knowledge Storage and Extraction",
+                    "url": "https://consensus.app/papers/details/5f793f1eb5385abbb646e47eaffcd904/?utm_source=claude_desktop",
+                    "authors": "Zeyuan Allen-Zhu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -75476,6 +77307,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which chains are more often correct?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-109",
+            "claim": "For one question, shorter reasoning chains are more often correct than long ones, and accuracy drops as chains grow even at equal difficulty",
+            "grade": "moderate",
+            "boundary": "Open reasoning models in 2025, up to 34.5 percent more accurate than the longest sampled chain, and o1-mini and o3-mini on Omni-MATH in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "Don't Overthink it. Preferring Shorter Thinking Chains for Improved LLM Reasoning",
+                    "url": "https://consensus.app/papers/details/f50b436b532f591898881bab303e64b9/?utm_source=claude_desktop",
+                    "authors": "Michael Hassid et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 124,
+                    "title": "The relationship between reasoning and performance in large language models: o3 (mini) thinks harder, not longer",
+                    "url": "https://consensus.app/papers/details/d10b82e215385dbd85e0bdbbaa3a98d5/?utm_source=claude_desktop",
+                    "authors": "Marthe Ballon et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "grade": "folklore",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling",
+                    "url": "https://consensus.app/papers/details/e4071e7eef2f5b5290615920955ccf8f/?utm_source=claude_desktop",
+                    "authors": "Shuran Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Inverse Scaling in Test-Time Compute",
+                    "url": "https://consensus.app/papers/details/a86fef9e7eca51d990db6211665b5d98/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 125,
+                    "title": "Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet",
+                    "url": "https://consensus.app/papers/details/18d3db82f39957b7975b59e04ef25591/?utm_source=claude_desktop",
+                    "authors": "J. Zhao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "Does Thinking More Always Help? Mirage of Test-Time Scaling in Reasoning Models",
+                    "url": "https://consensus.app/papers/details/77b7f997814a58d9ba9c3f26495e1556/?utm_source=claude_desktop",
+                    "authors": "Soumya Suvra Ghosal et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which change did a 70,000-sample study find helps?": [
         {
             "area": "ai_governance",
@@ -75729,6 +77624,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which check did a 2026 study find effective?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-84",
+            "claim": "A deterministic check of generated code against the installed library's real API catches most invented methods and parameters",
+            "grade": "moderate",
+            "boundary": "200 Python snippets in 2026: 100 percent precision and 87.6 percent recall, with 77 percent corrected automatically. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Detecting and Correcting Hallucinations in LLM-Generated Code via Deterministic AST Analysis",
+                    "url": "https://consensus.app/papers/details/29c183dd640051d7b888f81f6be37362/?utm_source=claude_desktop",
+                    "authors": "Dipin Khati et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which check proved effective in a 2024 study?": [
         {
             "area": "agent_specs",
@@ -75855,6 +77769,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/7a0393178d7e5451ae02d0e57b8d12f6/?utm_source=claude_desktop",
                     "authors": "Harun Elkiran et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which choice usually gives the more accurate single answer?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-115",
+            "claim": "For a single answer, greedy decoding generally beats sampling, and high-temperature top-p or min-p sampling hurts precise tasks such as math",
+            "grade": "moderate",
+            "boundary": "Open and closed models of several sizes on many benchmarks in 2024, and math reasoning in 2025, where errors came from sampling at a few sensitive positions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "The Good, The Bad, and The Greedy: Evaluation of LLMs Should Not Ignore Non-Determinism",
+                    "url": "https://consensus.app/papers/details/4ab39857b9db5eeea34395e18c708ca1/?utm_source=claude_desktop",
+                    "authors": "Yifan Song et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Control the Temperature: Selective Sampling for Diverse and High-Quality LLM Outputs",
+                    "url": "https://consensus.app/papers/details/b9dc11d88e3259269b8c73ced65c558a/?utm_source=claude_desktop",
+                    "authors": "S. Troshin et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -77204,6 +79144,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which factor makes such memorization more likely?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-104",
+            "claim": "Verbatim memorization of training text grows with model size, with how often an example was duplicated, and with how much of it the prompt supplies",
+            "grade": "moderate",
+            "boundary": "GPT-Neo and other families in 2022, and the Pythia suite in 2023, where memorization was predictable from smaller runs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "Quantifying Memorization Across Neural Language Models",
+                    "url": "https://consensus.app/papers/details/aa72a96a6ee559bb8208a56ff6490246/?utm_source=claude_desktop",
+                    "authors": "Nicholas Carlini et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 117,
+                    "title": "Emergent and Predictable Memorization in Large Language Models",
+                    "url": "https://consensus.app/papers/details/98a5a7026dd5505a99000532e692c5a7/?utm_source=claude_desktop",
+                    "authors": "Stella Biderman et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which factor most affects team productivity?": [
         {
             "area": "agile",
@@ -77870,6 +79836,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3bc0aadcf1005578bfac2ea3884af9e5/?utm_source=claude_desktop",
                     "authors": "Christiaan Verwijs et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which framing draws more agreement with X?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-47",
+            "claim": "Sycophancy rises with how certain the user sounds, and a first-person \"I believe\" draws more of it than the same view stated in the third person",
+            "grade": "moderate",
+            "boundary": "Open model families in 2025 under activation analysis, and controlled framing experiments in 2026. Asking the model to turn a statement into a question first reduced it more than telling it not to be sycophantic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Ask don't tell: Reducing sycophancy in large language models",
+                    "url": "https://consensus.app/papers/details/00c9f8f3124b57e78244ae529a22a447/?utm_source=claude_desktop",
+                    "authors": "M. Dubois et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 47,
+                    "title": "When Truth Is Overridden: Uncovering the Internal Origins of Sycophancy in Large Language Models",
+                    "url": "https://consensus.app/papers/details/886e4340602e526592d4edb75e99fb1e/?utm_source=claude_desktop",
+                    "authors": "Keyu Wang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -79701,6 +81693,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which models resisted factual sycophancy better in 2026?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-42",
+            "claim": "Among instruction-tuned open models, larger ones resist factual sycophancy better, while small instruction-tuned models can be less robust than their base models",
+            "grade": "moderate",
+            "boundary": "56 open-weight models of 0.3B to 32B under 13 manipulation types in 2026, and 17 models in 2025 where scale strengthened resistance. Open models only. The 2023 PaLM result ran the other way on opinion questions, which is why `-37` stays contested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 43,
+                    "title": "Decomposing Factual Sycophancy in Language Models: How Size and Instruction Tuning Shape Robustness",
+                    "url": "https://consensus.app/papers/details/b5be298d00645f5185fa350e807e3758/?utm_source=claude_desktop",
+                    "authors": "Walter Daelemans",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which modules hold the next faults?": [
         {
             "area": "software_testing",
@@ -80302,6 +82320,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which one resists the pressure better?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-46",
+            "claim": "Reasoning-optimized models resist user pressure better than instruction-tuned models",
+            "grade": "moderate",
+            "boundary": "17 models in 2025, where reasoning models generally outperformed instruction-tuned ones, and two 2026 models where maximum reasoning cut concessions on hard puzzles from 19.2 and 12.5 percent to 0. Reasoning models still failed when they argued logic instead of addressing the user's belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+                    "url": "https://consensus.app/papers/details/a00358bae6d256728aacd8359cfa0fb1/?utm_source=claude_desktop",
+                    "authors": "Jiseung Hong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 45,
+                    "title": "Beyond the Sycophancy Score: How Task, Model, and Pressure Shape LLM Yielding",
+                    "url": "https://consensus.app/papers/details/5fdd1f2897055e959bd7311bbe2fc543/?utm_source=claude_desktop",
+                    "authors": "Guang Yang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which one should a reviewer weigh?": [
         {
             "area": "system_design",
@@ -80324,6 +82368,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
                     "authors": "Xiaoxia Zhou et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which one states better-calibrated confidence?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-55",
+            "claim": "Reasoning models that think at length before answering express better-calibrated confidence than their non-reasoning counterparts",
+            "grade": "moderate",
+            "boundary": "Six reasoning models on six datasets in 2025: better in 33 of 36 settings, improving as the reasoning unfolds. Removing backtracking and alternatives from the reasoning removed the gain. Read with `-56`, which is about training, not answer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Reasoning Models Better Express Their Confidence",
+                    "url": "https://consensus.app/papers/details/de33075c3dbb57d58ea29a71b1660b8e/?utm_source=claude_desktop",
+                    "authors": "Dongkeun Yoon et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -81035,6 +83098,46 @@ exports.citationsByStem = {
                     "title": "Factors Affecting Agile Software Project Success",
                     "url": "https://consensus.app/papers/details/d507dd099b6f5dd6b83679b97cc145da/?utm_source=claude_desktop",
                     "authors": "Burcu Binboga et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which probabilities are better calibrated?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-51",
+            "claim": "A pretrained model's token probabilities are well calibrated, and instruction tuning and preference tuning make them worse",
+            "grade": "strong",
+            "boundary": "ChatGPT, GPT-4 and Claude in 2023, eleven open and closed models in 2024, and post-hoc work on RLHF models in 2024. Stated confidence can be better than token probabilities after tuning, see `-25`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback",
+                    "url": "https://consensus.app/papers/details/2291ace7a4c85663a0c794a75e4de0f2/?utm_source=claude_desktop",
+                    "authors": "Katherine Tian et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 50,
+                    "title": "Taming Overconfidence in LLMs: Reward Calibration in RLHF",
+                    "url": "https://consensus.app/papers/details/f72a26ab577c5f2ca7daa6095a8cabfd/?utm_source=claude_desktop",
+                    "authors": "Jixuan Leng et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 51,
+                    "title": "Calibrating Language Models with Adaptive Temperature Scaling",
+                    "url": "https://consensus.app/papers/details/6e0b8b7ed5695e7d895086c2718f7490/?utm_source=claude_desktop",
+                    "authors": "Johnathan Xie et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 53,
+                    "title": "Calibrating Large Language Models with Sample Consistency",
+                    "url": "https://consensus.app/papers/details/e6f789921b92592db9a95e8b9b111380/?utm_source=claude_desktop",
+                    "authors": "Qing Lyu et al.",
                     "year": 2024
                 }
             ]
@@ -82043,6 +84146,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which setup made debate help most?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-129",
+            "claim": "Debate helps when the debating models differ: a mix of model families beats copies of one model",
+            "grade": "moderate",
+            "boundary": "Gemini-Pro, Mixtral and PaLM 2-M beat GPT-4 on GSM-8K after four rounds in 2024, and 2025 studies found heterogeneity the most reliable improvement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "If Multi-Agent Debate is the Answer, What is the Question?",
+                    "url": "https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop",
+                    "authors": "Hang-Fan Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 151,
+                    "title": "Can LLM Agents Really Debate? A Controlled Study of Multi-Agent Debate in Logical Reasoning",
+                    "url": "https://consensus.app/papers/details/bc0318f81967591683a3349c0ea91a56/?utm_source=claude_desktop",
+                    "authors": "Hao-Lun Wu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 152,
+                    "title": "Diversity of Thought Elicits Stronger Reasoning Capabilities in Multi-Agent Debate Frameworks",
+                    "url": "https://consensus.app/papers/details/cb0dec2135195613aaa4b18e439fd347/?utm_source=claude_desktop",
+                    "authors": "Mahmood Hegazy",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-131",
+            "claim": "Making several copies of one model debate an answer reliably beats taking a simple majority vote",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: majority voting accounted for most of the gains attributed to debate, and debate often failed to beat self-consistency",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "If Multi-Agent Debate is the Answer, What is the Question?",
+                    "url": "https://consensus.app/papers/details/a0329768a070563eb64e91b08c2e60c9/?utm_source=claude_desktop",
+                    "authors": "Hang-Fan Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 148,
+                    "title": "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?",
+                    "url": "https://consensus.app/papers/details/17ad64aabfbf5fae8c9857a62cfcecc5/?utm_source=claude_desktop",
+                    "authors": "Hyeong Kyu Choi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 149,
+                    "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+                    "url": "https://consensus.app/papers/details/f6d1268fa91c578198b21a1b10cdf078/?utm_source=claude_desktop",
+                    "authors": "Andries P. Smit et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which shape carries most risk?": [
         {
             "area": "code_quality",
@@ -82147,6 +84314,63 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which signal did a 2024 Nature study use?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-94",
+            "claim": "When several sampled answers disagree in meaning, the answer is likely a confabulation, and that disagreement flags it without task-specific training",
+            "grade": "moderate",
+            "boundary": "Semantic entropy across datasets and tasks in 2024 in Nature, and conformal abstention built on sample consistency in 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Detecting hallucinations in large language models using semantic entropy",
+                    "url": "https://consensus.app/papers/details/ad3e5341ac045c0094014384abcb5015/?utm_source=claude_desktop",
+                    "authors": "Sebastian Farquhar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 103,
+                    "title": "Mitigating LLM Hallucinations via Conformal Abstention",
+                    "url": "https://consensus.app/papers/details/23ca3930334a5e7bbca3b08ddde8a4f6/?utm_source=claude_desktop",
+                    "authors": "Yasin Abbasi-Yadkori et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-27",
+            "claim": "A model's stated confidence tells you whether its answer is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Stated confidence runs high, barely separates right from wrong answers, and is highest in some of the weakest models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which signal dominates?": [
         {
             "area": "devops",
@@ -82233,6 +84457,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
                     "authors": "Hyunsook Do et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which signal was better calibrated in a 2024 study?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-54",
+            "claim": "How often several sampled answers agree gives a better-calibrated confidence than post-hoc calibration methods",
+            "grade": "moderate",
+            "boundary": "Eleven open and closed models on nine reasoning datasets in 2024. Explanations, scale and more samples helped, and instruction tuning made calibration harder. The cost is one call per sample",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Calibrating Large Language Models with Sample Consistency",
+                    "url": "https://consensus.app/papers/details/e6f789921b92592db9a95e8b9b111380/?utm_source=claude_desktop",
+                    "authors": "Qing Lyu et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-27",
+            "claim": "A model's stated confidence tells you whether its answer is correct",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Stated confidence runs high, barely separates right from wrong answers, and is highest in some of the weakest models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+                    "url": "https://consensus.app/papers/details/30ea5a0cb6b8541ba175a690c7ee2cba/?utm_source=claude_desktop",
+                    "authors": "Miao Xiong et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 26,
+                    "title": "Across generations, sizes, and types, large language models poorly report self-confidence in gastroenterology clinical reasoning tasks",
+                    "url": "https://consensus.app/papers/details/66ddb2e8948d5fe2bcdf09070181be91/?utm_source=claude_desktop",
+                    "authors": "Nariman Naderi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 27,
+                    "title": "Benchmarking the Confidence of Large Language Models in Answering Clinical Questions: Cross-Sectional Evaluation Study",
+                    "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
+                    "authors": "Mahmud Omar et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -83003,6 +85277,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which task leans more on memorization?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-105",
+            "claim": "Knowledge-heavy tasks such as factual question answering lean on memorization, while reasoning tasks show more generalization beyond the training data",
+            "grade": "moderate",
+            "boundary": "Pythia models on the Pile, 2024, across four tasks. Only factual question answering grew more memorization-driven with size. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "Generalization v.s. Memorization: Tracing Language Models' Capabilities Back to Pretraining Data",
+                    "url": "https://consensus.app/papers/details/80f8804ca73f56b095232fd82c02f62d/?utm_source=claude_desktop",
+                    "authors": "Antonis Antoniades et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which task property lowered tool-call accuracy most across ten models in a 2026 benchmark?": [
         {
             "area": "llm_apis",
@@ -83126,6 +85419,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which temperature setting did a 2023 study favor for code?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-120",
+            "claim": "In generated code, a few hard tokens at the start of a block carry most of the uncertainty, so a temperature adapted per token beats one fixed temperature",
+            "grade": "moderate",
+            "boundary": "Code models of several sizes on two code datasets, 2023. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "Hot or Cold? Adaptive Temperature Sampling for Code Generation with Large Language Models",
+                    "url": "https://consensus.app/papers/details/5531d689f4115c6085c1ef530309b4e1/?utm_source=claude_desktop",
+                    "authors": "Yu-Qi Zhu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which test criterion caught the most seeded faults?": [
         {
             "area": "databases",
@@ -83202,6 +85514,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
                     "authors": "Azeem Ahmad et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which tokens are most likely to flip?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-62",
+            "claim": "Serving nondeterminism flips only a small share of output tokens, mostly the ones whose top two candidates are close in probability",
+            "grade": "moderate",
+            "boundary": "Five open models in 2026: flips on 0.3 to 1.3 percent of decode steps, predicted by a low margin between the top two logits. Token probabilities between 0.1 and 0.9 varied most. Small flips can still cascade, see `-57`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "MarginGate: Sparse Margin-Triggered Verification for Batch-Invariant LLM Inference",
+                    "url": "https://consensus.app/papers/details/19e6a93c78cc50caa8d277bf177f77bb/?utm_source=claude_desktop",
+                    "authors": "Kexin Chu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 67,
+                    "title": "Beyond Reproducibility: Token Probabilities Expose Large Language Model Nondeterminism",
+                    "url": "https://consensus.app/papers/details/7240b2eab9e955bd9449f7fe3d6ed007/?utm_source=claude_desktop",
+                    "authors": "Tairan Fu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -84427,6 +86765,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Why can the model repeat the myth?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-70",
+            "claim": "Models trained to imitate web text repeat popular human misconceptions, and in 2021 the largest models were the least truthful on such questions",
+            "grade": "moderate",
+            "boundary": "GPT-3, GPT-Neo/J, GPT-2 and a T5 model on 817 TruthfulQA questions, 2021: best 58 percent against 94 for humans. A 2022 study found larger models more factual on open-ended text, so the effect is specific to questions built on misconceptions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+                    "url": "https://consensus.app/papers/details/b8d97ecfca9a5fd6b75e2b3b0c3f2cb7/?utm_source=claude_desktop",
+                    "authors": "Stephanie C. Lin et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 78,
+                    "title": "Factuality Enhanced Language Models for Open-Ended Text Generation",
+                    "url": "https://consensus.app/papers/details/98749ee285a75f68ad40ac300fb55bbc/?utm_source=claude_desktop",
+                    "authors": "Bryan Catanzaro et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-88",
+            "claim": "A chat model answers by looking up stored answers in a database",
+            "grade": "folklore",
+            "boundary": "Found as a recurring lay mental model, 9 of 21 interviewees in 2026 and a \"data storage\" misconception among students in 2024. Contradicted by how the models generate text, see `-40` and `-70`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "Behind the screen: laypersons' mental models about ChatGPT",
+                    "url": "https://consensus.app/papers/details/f1d04f91534450f583fa3c21f6a8689f/?utm_source=claude_desktop",
+                    "authors": "M. Schneller et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 95,
+                    "title": "Identifying Secondary School Students' Misconceptions about Machine Learning: An Interview Study",
+                    "url": "https://consensus.app/papers/details/ed2a3e65ecfd5831884cc066ed429e8a/?utm_source=claude_desktop",
+                    "authors": "Erik Marx et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why could it not answer the question?": [
         {
             "area": "security",
@@ -84764,6 +87152,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Why does the assistant reach for the deprecated call?": [
+        {
+            "area": "llm_fundamentals",
+            "claimId": "llm_fundamentals-79",
+            "claim": "Code models generate deprecated API calls because their training code contains the old usage",
+            "grade": "moderate",
+            "boundary": "Seven models on 145 API mappings and 28,125 prompts in 2024, and Qwen2.5-Coder, CodeGemma and DeepSeek-Coder in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-Based Code Completion",
+                    "url": "https://consensus.app/papers/details/17bf1bee10f2596ba3c1632a6b4369d4/?utm_source=claude_desktop",
+                    "authors": "Chong Wang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 86,
+                    "title": "Don't Use a Cannon to Kill a Fly: Lightweight Model Editing for LLMs to Correct Deprecated API Recommendations",
+                    "url": "https://consensus.app/papers/details/77f599f7b95457ff9630e908f4c0feac/?utm_source=claude_desktop",
+                    "authors": "Guan-Cheng Lin et al.",
+                    "year": 2025
                 }
             ]
         }

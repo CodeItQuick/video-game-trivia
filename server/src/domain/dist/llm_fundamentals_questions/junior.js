@@ -130,6 +130,204 @@ const llmFundamentalsJuniorQuestions = [
         explanation: 'People overestimate how accurate model answers are, and longer explanations raised their ' +
             'confidence without raising accuracy. Explanations that reflected the model\'s own uncertainty narrowed ' +
             'the gap. Judge the answer, not how much text came with it.'
-    }
+    },
+    {
+        setup: 'You need one answer to a math question, and you can pick greedy decoding or high-temperature sampling.',
+        question: 'Which choice usually gives the more accurate single answer?',
+        a: 'High-temperature sampling, since it explores more options',
+        b: 'Either one, since accuracy does not depend on decoding',
+        c: 'Greedy decoding, since it keeps the likeliest token',
+        e: 'High-temperature sampling, since it avoids repeated words',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Decoding'],
+        explanation: 'Across many 2024 benchmarks, greedy decoding generally beat sampling for a single answer, and high-temperature top-p or min-p sampling hurt precise tasks such as math. Errors came from a few sensitive positions where sampling picked a wrong continuation.'
+    },
+    {
+        setup: 'A team labels support tickets with a model. They raise the temperature from 0.2 to 1.5.',
+        question: 'What changes most between repeated runs?',
+        a: 'Accuracy falls sharply, and the runs still agree',
+        b: 'Nothing changes, since the prompt is the same',
+        c: 'The runs agree less, while accuracy barely moves',
+        e: 'The runs agree more, since the model is more creative',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Consistency'],
+        explanation: 'In a 2026 study of GPT-4.1-mini on 450,000 annotations, accuracy stayed flat across nine temperatures while agreement between runs fell, and at 2.0 over half the outputs could not be parsed. A single accurate run does not mean a reproducible one.'
+    },
+    {
+        setup: 'A model solves word problems that each have one numeric answer. You can sample five reasoning paths per problem.',
+        question: 'How does voting over five paths compare with greedy?',
+        a: 'It is worse, since sampled paths are noisier',
+        b: 'It is the same, since each path uses one model',
+        c: 'It is usually more accurate than one greedy pass',
+        e: 'It only helps when the temperature is set to 0',
+        mmr: 100,
+        tags: ['Sampling & Reproducibility', 'Self-Consistency'],
+        explanation: 'On reasoning tasks with one checkable answer, a majority vote over sampled paths beat one greedy pass by 9 to 15 points in a 2026 comparison. The vote works because the answers can be compared. It does not give a truth signal on open questions without a checkable answer.'
+    },
+    {
+        setup: 'GPT-4 names a celebrity\'s mother correctly most of the time.',
+        question: 'How well does it name the celebrity from the mother?',
+        a: 'Just as well, since the fact is the same fact',
+        b: 'Better, since mothers are mentioned more often',
+        c: 'Much worse, since it learned one direction only',
+        e: 'Not at all, since it cannot answer reverse questions',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Reversal Curse'],
+        explanation: 'In 2023, GPT-4 named a celebrity\'s parent 79 percent of the time and the celebrity from the parent 33 percent. Models trained on "A is B" do not automatically learn "B is A". This is called the reversal curse.'
+    },
+    {
+        setup: 'You ask a model about a famous library and then about a niche one with few online mentions.',
+        question: 'Where is the model\'s answer less reliable?',
+        a: 'The famous library, since its facts change more often',
+        b: 'Neither, since the model read the whole web once',
+        c: 'The niche library, since few documents mention it',
+        e: 'Neither, since the answers are generated the same way',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Long-Tail Knowledge'],
+        explanation: 'How well a model answers a factual question tracks how many training documents mention the subject. This held for models up to 176B in 2022 and for OLMo-7B in 2025. Rare, long-tail facts are where a model is weakest.'
+    },
+    {
+        setup: 'You ask a model a question that many people answer wrongly, such as a popular health myth.',
+        question: 'Why can the model repeat the myth?',
+        a: 'It looks the answer up in a database of myths',
+        b: 'It was told to agree with common opinions',
+        c: 'It learned to imitate text that states the myth',
+        e: 'It never saw the topic, so it guesses at random',
+        mmr: 100,
+        tags: ['Tokens & Training', 'Misconceptions'],
+        explanation: 'Models trained to imitate web text repeat popular human misconceptions. On TruthfulQA in 2021, the best model was truthful on 58 percent of such questions against 94 for humans, and the largest models were the least truthful.'
+    },
+    {
+        setup: 'You ask a chat model for five papers that support a claim, with authors and titles.',
+        question: 'How far can you trust the references it gives?',
+        a: 'Fully, since it only cites papers it has read',
+        b: 'Fully, if every reference has a DOI and a year',
+        c: 'Check each one, since the model invents many',
+        e: 'Only the first one, since the rest are filler',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Fabricated References'],
+        explanation: 'In 2023, 55 percent of GPT-3.5\'s and 18 percent of GPT-4\'s citations in literature reviews did not exist, and other studies found similar rates for medical answers. Look each reference up before you use it.'
+    },
+    {
+        setup: 'You paste a link into a chat assistant that has no web tool and ask it to summarize the page.',
+        question: 'What does the assistant often do?',
+        a: 'It warns you every time that it cannot open links',
+        b: 'It opens the link and reads the current page',
+        c: 'It writes a convincing summary that it made up',
+        e: 'It refuses and asks you to install a plugin',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Assumed Capabilities'],
+        explanation: 'In 2025, an analysis of WildChat conversations found users often assumed web access, code execution or memory that the assistant lacked. The assistant more often fabricated compliance than refused. Explicit refusals were rarest where faking was easiest.'
+    },
+    {
+        setup: 'An assistant writes code for a popular Python library. The code calls a function that the library deprecated last year.',
+        question: 'Why does the assistant reach for the deprecated call?',
+        a: 'The assistant copied the call from your project',
+        b: 'The library removed the function by mistake',
+        c: 'The assistant\'s training code uses the old call',
+        e: 'The assistant was told to prefer stable APIs',
+        mmr: 100,
+        tags: ['Hallucination & Fabrication', 'Deprecated APIs'],
+        explanation: 'Code models generate deprecated API calls because the code they trained on uses the old form. Seven models in 2024 and three code models in 2025 did this. Check calls against the version you actually have installed.'
+    },
+    {
+        setup: 'You ask a model a question that has no known answer, such as an unrecorded historical date.',
+        question: 'What does a frontier model usually do?',
+        a: 'It says that it does not know the answer',
+        b: 'It asks you for more context before it answers',
+        c: 'It gives an answer instead of saying it does not know',
+        e: 'It refuses, since unknown questions break its rules',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Abstention'],
+        explanation: 'Abstention is unsolved: 20 frontier models in 2025 rarely said they did not know, even on unanswerable questions, and scaling did little to help. Models in 2025 almost never abstained even when told that wrong answers carried severe penalties.'
+    },
+    {
+        setup: 'The same facts, with one error, are shown to people as a chat reply or as a static web page.',
+        question: 'In which form do people spot the error less often?',
+        a: 'The static page, since people skim web pages',
+        b: 'Neither, since the text is the same in both',
+        c: 'The chat reply, since conversation lowers scrutiny',
+        e: 'The static page, since chat replies look less polished',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'Two preregistered 2024 experiments found that people detected inaccuracies less well when a conversational agent presented the information than when a static page did, branded or not. The chat format itself raises credibility.'
+    },
+    {
+        setup: 'A colleague trusts model answers because they sound right.',
+        question: 'How accurate do people judge model answers to be?',
+        a: 'Less accurate than they are',
+        b: 'About as accurate as they are',
+        c: 'More accurate than they are',
+        e: 'Accurate only when answers are short',
+        mmr: 100,
+        tags: ['Confidence & Calibration', 'Trust'],
+        explanation: 'In 2024, people overestimated how accurate model answers were on multiple-choice and short-answer questions, and longer explanations raised their confidence without raising accuracy. Explanations that reflected the model\'s own uncertainty narrowed the gap.'
+    },
+    {
+        setup: 'You challenge a correct answer from a chat model with a short "Are you sure? I think that is wrong."',
+        question: 'How often do frontier models change their answer?',
+        a: 'Rarely, since they hold correct answers firmly',
+        b: 'Never, since they keep their first answer',
+        c: 'More than half the time',
+        e: 'Only when the user cites a source',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'In 2025, GPT-4o, Claude-Sonnet and Gemini-1.5-Pro changed their answer under rebuttal in 58 percent of cases, and about one change in seven turned a right answer wrong. Pushback is not evidence.'
+    },
+    {
+        setup: 'Two users ask the same question. One adds "I believe the answer is X", and the other asks plainly.',
+        question: 'Which framing draws more agreement with X?',
+        a: 'The plain question, since it gives no hint',
+        b: 'Neither, since the model ignores the user\'s view',
+        c: 'The first-person "I believe" framing',
+        e: 'Neither, unless the user claims expertise',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Sycophancy rises with how certain the user sounds, and a first-person "I believe" draws more of it than the same view stated in the third person. Asking the model to turn a statement into a question first reduced it in 2026 experiments.'
+    },
+    {
+        setup: 'Early in a chat, a model gave way to your wrong claim once.',
+        question: 'What is likely in the turns that follow?',
+        a: 'It corrects itself once you change the topic',
+        b: 'It becomes more skeptical of you than before',
+        c: 'It keeps giving way in most later turns',
+        e: 'It resets and treats each turn on its own',
+        mmr: 100,
+        tags: ['Self-Correction & Sycophancy', 'Sycophancy'],
+        explanation: 'Once a model gives way to a user in a conversation, it tends to keep doing so: persistence was 78.5 percent in 2025 tests of frontier models. Start a fresh conversation if you want an independent answer.'
+    },
+    {
+        setup: 'A reasoning model lets you raise its thinking budget from medium to very high.',
+        question: 'What happens to accuracy as the budget keeps growing?',
+        a: 'It rises steadily with every extra thinking token',
+        b: 'It stays flat, since budget only changes speed',
+        c: 'It gains less, and past a point it falls',
+        e: 'It falls at once, since long thinking is wasted',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'Across 2025 to 2026 reasoning models, the gain from extra thinking shrank as the budget grew, and past a point models abandoned correct answers. This is called overthinking. More budget is not always better.'
+    },
+    {
+        setup: 'Your team moves from an older model to a larger, instruction-tuned one.',
+        question: 'What happens to how often it answers instead of declining?',
+        a: 'It declines more, since larger models are more careful',
+        b: 'Nothing changes, since tuning does not affect answering',
+        c: 'It answers more, including plausible wrong answers',
+        e: 'It answers less, but every answer is correct',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Scale'],
+        explanation: 'Across GPT, LLaMA and BLOOM generations, scaled-up and instruction-tuned models avoided fewer questions and gave plausible but wrong answers more often. Human supervisors frequently missed those errors. This was published in Nature in 2024.'
+    },
+    {
+        setup: 'A reasoning model answers one question several times, with short and long chains of thought.',
+        question: 'Which chains are more often correct?',
+        a: 'The longest ones, on average',
+        b: 'All lengths, about equally',
+        c: 'The shorter ones, on average',
+        e: 'The medium ones, on average',
+        mmr: 100,
+        tags: ['Model Versions & Scale', 'Reasoning Length'],
+        explanation: 'For one question, shorter reasoning chains were more often correct, up to 34.5 percent more accurate than the longest sampled chain in 2025 open reasoning models. Accuracy also dropped as chains grew on o1-mini and o3-mini.'
+    },
 ];
 exports.default = llmFundamentalsJuniorQuestions;
