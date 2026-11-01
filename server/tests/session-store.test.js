@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -7,8 +7,15 @@ const { SessionStore } = require('../src/session-store');
 describe('SessionStore', () => {
     let store;
 
+    // A session's age is read off the clock, so each test moves the clock.
     beforeEach(() => {
+        vi.useFakeTimers();
         store = new SessionStore({ ttl: 1000, cleanupInterval: 99_999_999 });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllEnvs();
     });
 
     describe('create / get / delete', () => {
@@ -43,10 +50,13 @@ describe('SessionStore', () => {
     describe('default TTL', () => {
         const EIGHT_HOURS = 28_800_000;
 
+        // With no ttl, the store reads SESSION_TTL_MS. Unset, the default holds.
+        beforeEach(() => vi.stubEnv('SESSION_TTL_MS', undefined));
+
         it('keeps a session that is not yet eight hours old', () => {
             const s = new SessionStore({ cleanupInterval: 99_999_999 });
             s.create('nearly', 'developer');
-            s.get('nearly').createdAt = Date.now() - (EIGHT_HOURS - 60_000);
+            vi.advanceTimersByTime(EIGHT_HOURS - 60_000);
             s.cleanup();
             expect(s.get('nearly')).toBeDefined();
         });
@@ -54,7 +64,7 @@ describe('SessionStore', () => {
         it('removes a session older than eight hours', () => {
             const s = new SessionStore({ cleanupInterval: 99_999_999 });
             s.create('ancient', 'developer');
-            s.get('ancient').createdAt = Date.now() - (EIGHT_HOURS + 60_000);
+            vi.advanceTimersByTime(EIGHT_HOURS + 60_000);
             s.cleanup();
             expect(s.get('ancient')).toBeUndefined();
         });
@@ -63,7 +73,7 @@ describe('SessionStore', () => {
     describe('cleanup()', () => {
         it('removes sessions older than the TTL', () => {
             store.create('old', 'developer');
-            store.get('old').createdAt = Date.now() - 1001; // expire it
+            vi.advanceTimersByTime(1001);
             store.cleanup();
             expect(store.get('old')).toBeUndefined();
         });
@@ -76,8 +86,8 @@ describe('SessionStore', () => {
 
         it('removes only expired sessions when both exist', () => {
             store.create('old', 'developer');
+            vi.advanceTimersByTime(1001);
             store.create('fresh', 'developer');
-            store.get('old').createdAt = Date.now() - 1001;
             store.cleanup();
             expect(store.get('old')).toBeUndefined();
             expect(store.get('fresh')).toBeDefined();
@@ -87,8 +97,8 @@ describe('SessionStore', () => {
             const mockLogger = { info: vi.fn() };
             const s = new SessionStore({ ttl: 1000, cleanupInterval: 99_999_999, logger: mockLogger });
             s.create('old', 'developer');
+            vi.advanceTimersByTime(1001);
             s.create('fresh', 'developer');
-            s.get('old').createdAt = Date.now() - 1001;
             s.cleanup();
             expect(mockLogger.info).toHaveBeenCalledWith(
                 '[session-cleanup] removed 1 expired sessions, 1 remaining'
