@@ -19,19 +19,20 @@ count. Two of them went wrong at first:
   Only the kernel, one behavior per test, survived (`84edef7`).
 - The first owning-layer entry held two judgments and was split (`665ea5c`).
 
-From now on, most heuristics come from the validator's judged sections, not
-from an idea.
+Now the heuristics come from the validator's judged sections.
 
-**Confirmed baseline:** `scripts/validate-heuristics.mjs` on 2026-11-02 found
-**0 of 15 judged sections with a heuristic**. The live repo has 0 warnings and
-7 info hits. A warning count of 0 does not mean that the hits were fixed. Two
-runs, two different shapes:
+**Confirmed baseline:** on 2026-11-02 the skill ran on all 15 sections.
 
-- `helper`: 34 past hits and 2 defects. The fixes moved most hits into
-  `support/`, which the validator does not scan (QUIZ-519). 71 are there
-  today.
-- `hookFlow`: 1 hit in all of history, a seed loop. No hook is in `support/`.
-  The verdict was "not yet", and the section joined the `helper` heuristic.
+- 9 sections have a heuristic, in 7 files. `hookFlow` joined the `helper`
+  file, and `longTest` joined `one-behavior-per-test.md`.
+- 6 sections are "not yet": `mockedOwn`, `reassigned`, `helperAmbient`,
+  `helperSleep`, `network` and `shared`. Three of them had 0 hits in all of
+  history.
+- The runs filed 14 tickets, QUIZ-518 to QUIZ-531. Most defects were in tests
+  that a fix had cleared from the report and kept.
+
+A warning count of 0 does not mean that the hits were fixed. The live repo has
+0 warnings.
 
 A heuristic file has six fields: Rule, Apply it, Backed in code, Evidence,
 Found by, and Why no script. `writing-tests/SKILL.md` defines them.
@@ -42,6 +43,7 @@ Found by, and Why no script. `writing-tests/SKILL.md` defines them.
 - "Turn this rule of thumb into a heuristic"
 - The validator reports a warning, and you cannot say which question decides it
 - `validate-heuristics.mjs` shows a section with "none yet"
+- A "not yet" section gets new hits
 
 Not for: adding or changing a validator section (that is `writing-tests`), or
 fixing the tests that a count finds (file them with `maintaining-the-backlog`).
@@ -56,7 +58,7 @@ fixing the tests that a count finds (file them with `maintaining-the-backlog`).
 | `scripts/validate-heuristics.mjs` | `.claude/skills/writing-tests/scripts/validate-tests.mjs` |
 
 A heuristic whose proxy is right on most hits is a validator section. Hand it
-to `writing-tests`.
+to `writing-tests`. The `collapsed` part of `weak` was right on 27 of 30.
 
 ## Scope
 
@@ -66,8 +68,9 @@ grades.
 **Out permanently:** the 12 failure sections. The script decides each hit, so
 no person decides anything.
 
-**Deferred:** heuristics for skills other than `writing-tests`. Deferred on
-2026-11-02 until this skill writes one heuristic from a validator section.
+**Deferred:** heuristics for skills other than `writing-tests`. The condition
+set on 2026-11-02, one heuristic from a validator section, is met. It stays
+deferred until a second skill has a validator with judged sections.
 
 ## Invariants
 
@@ -80,11 +83,12 @@ Check with `node .claude/skills/writing-test-heuristics/scripts/validate-heurist
   example `` `helper` ``. The script reads the key to find which sections have
   a heuristic. A key that the validator renames fails, so the link cannot rot.
 - **One judgment per file.** Two judgments in one file get one "Apply it"
-  question that fits neither (`665ea5c`).
+  question that fits neither (`665ea5c`). One key can hold two judgments: the
+  `weak` key holds weak matchers and collapsed booleans. Then two files can
+  name the same key.
 - **No heuristic without a real defect in "Found by".** If a count finds only
   driving steps, guards and false hits, the answer is "not yet". A section
-  that joins an existing heuristic needs no defect of its own, because that
-  file already has one.
+  that joins an existing heuristic needs no defect of its own.
 - **The rule stays in `writing-tests`. The question moves here.** The rule is
   what the script flags. The question decides each flagged hit. One copy of
   each, so they cannot drift apart.
@@ -92,7 +96,9 @@ Check with `node .claude/skills/writing-test-heuristics/scripts/validate-heurist
 ## Process
 
 Work **one section or one idea per invocation**. Two at a time share one
-classification pass, and the classes blur.
+classification pass, and the classes blur. Steps 1 to 6 only read, so
+separate sections can run in parallel sessions. Step 7 writes `jira.md` and
+`writing-tests/SKILL.md`, so it runs in one session, one section at a time.
 
 ### 1. Measure
 
@@ -104,10 +110,9 @@ Pick one section with "none yet". For an idea with no section, go to step 3.
 
 Read the files in `writing-tests/references/` first. A section can share a
 question with a heuristic that exists: `hookFlow` asks the `helper` question
-about the tests in a block, not the callers. Count it anyway. If the existing
-question decides every hit, the section joins that file in step 7.
+about the tests in a block, not the callers. Count it anyway.
 
-### 2. Read the rule
+### 2. Read the rule, and name the classes
 
 The section key appears in the CLI expected results, not in the case titles.
 Find the cases by the result key or by the `describe` heading:
@@ -117,128 +122,106 @@ grep -rn "{ <key>:" .claude/skills/writing-tests/scripts/e2e/
 grep -n "'<key>'" .claude/skills/writing-tests/scripts/e2e/validator-cli.mjs
 ```
 
-The cases show what the script flags and what it passes. Then find every place
-in `writing-tests/SKILL.md` that states the rule. For `helper` there were five,
-plus a comment in the validator.
-
 The pass cases carry no result key, so only the `describe` heading finds them.
+Then find every place in `writing-tests/SKILL.md` that states the rule.
 
-If the prose and the CLI cases disagree, the cases are the behavior. File the
-prose as a ticket (QUIZ-519 is the model), and classify against the cases.
+- If the prose and the CLI cases disagree, the cases are the behavior. File
+  the prose (QUIZ-519 is the model).
+- Read each warn case against the question that you expect. A warn case can
+  hold a second judgment (QUIZ-521).
 
-Also read each warn case against the question that you expect. A warn case can
-hold a second judgment. The `hookFlow` warn case
-`if (process.env.CI) store.seed(fixtures)` fails off CI, so it does not pass
-quietly. Its fault is a setup that depends on the machine (QUIZ-521).
+**Name the classes now**, from the cases, before you see a hit. Always include
+**false hit**: a call that only reads, or a duplicate report of one line
+(QUIZ-520). You may revise the classes once, after a first read of the hits.
+Record what you added.
 
 ### 3. Check the ledger
 
-Search for the words of the shape (for `hookFlow`: `beforeEach`, `setup`,
-`fixture`, `hook`), and also for `smell`, `heuristic` and `detector`:
+Read the claims that `writing-tests/SKILL.md` cites for this rule first:
 
 ```bash
-grep -n -i -E "<shape words>|smell|heuristic|detector" docs/research/practice/software_testing.md docs/research/practice/code_quality.md
+grep -n -o -E "software_testing-[0-9]+|code_quality-[0-9]+" .claude/skills/writing-tests/SKILL.md | sort -u
 ```
 
-- A claim grades the idea against: drop it, or keep only the part that the
-  claim does not touch.
-- A claim supports it: it belongs in the Invariants of `writing-tests`, not in
-  `references/`.
-- A claim grades the detector, not the idea: software_testing-59 says that
-  smell detectors misclassify over 70%. Put it in "Why no script". It does not
-  grade the heuristic.
-- No claim touches it: continue.
+Check that each cited claim says what the prose says. `SKILL.md:344` cited
+software_testing-19, which measures execution time, for body length
+(QUIZ-530). Then search for the words of the shape, and for `smell`,
+`heuristic` and `detector`, in `docs/research/practice/software_testing.md`
+and `docs/research/practice/code_quality.md`.
+
+Keep the rule apart from the question. A claim that backs the rule ends
+nothing: the rule is already an Invariant, and the question still decides the
+hits. Sort each claim that you find:
+
+- **Grades the idea against:** drop it, or keep only the part that the claim
+  does not touch.
+- **Backs the question:** it belongs in the Invariants of `writing-tests`, not
+  in `references/`.
+- **Backs or limits the rule:** put it in "Evidence". software_testing-99
+  limits `weak`: a partial check finds nearly as many failures as a full one.
+- **Grades the detector:** software_testing-59. Put it in "Why no script".
 
 ### 4. Collect the hits
 
-Live hits:
-
-```bash
-node .claude/skills/writing-tests/scripts/validate-tests.mjs --info
-```
-
-Past hits: a diff shows a helper move, not the line that the validator
-flagged. Run today's validator on a snapshot of each fix commit and its parent
-instead:
-
-```bash
-git archive <commit> domain/tests frontend/test server/tests e2e | tar -x -C <scratch dir>
-(cd <scratch dir> && node <repo>/.claude/skills/writing-tests/scripts/validate-tests.mjs)
-```
-
-Start from the parent of the earliest fix, and step forward. The drop between
-two snapshots names the commit that cleared each hit.
-
-On an old commit, `git archive` fails if one of the four folders did not exist
-then. Keep only the folders that `git cat-file -e <commit>:<folder>` finds.
-
-For each cleared hit, ask: did the fix remove the hit, or move it out of the
-scanned files? A move into `support/` clears the warning and keeps the code.
-
-Hits that the script exempts are out of the population, as the failure
-sections are, because the script decides them. Record their number. For
-`hookFlow`, 5 `process.env` restores were exempt.
-
-**If you find fewer than five hits, widen the search once:**
-
-- Snapshots from before the section existed. Today's validator reads them
-  correctly. Sample every 40th test commit.
-- The `support/` modules, copied into the scratchpad as spec files.
-
-Five is a choice, not a measure: a class table of one row cannot test a
-question. If the wider search still finds fewer than five, report the count
-and "not yet".
-
-For an idea with no section, write a scratch count in the scratchpad, not in
-the repo. Record the number of tests that it scanned and the number of hits.
+Follow `references/collecting-hits.md`. It covers live hits, snapshots of past
+commits, the ways that a fix clears a hit and keeps the code, when to widen a
+small count, and one probe for detector misses.
 
 ### 5. Classify the hits
-
-Name the classes before you read a hit, and always include **false hit**. A
-false hit is a call that only reads (8 of 19 in the one-behavior count were
-`JSON.parse(res.body)`), or a duplicate report of one line (QUIZ-520). You may
-revise the classes once, after a first read. Record what you added. The
-`helper` run added three classes this way.
 
 Classify each hit as it was before the fix, then check what the fix did. A
 cleared warning is not a fixed defect: `be5a2f5` cleared a quiet-return guard
 and kept the vacuous pass (QUIZ-518).
 
-**Read the callers, not only the flagged span.** The span alone hid a dead
-ternary and a `?? 0` that ends a loop. A quiet `return` in setup is a defect
-only when a caller asserts an absence, and only the caller shows that.
+**Read what decides the hit, not only the flagged span.** That is:
 
-The work scales with the number of helpers, not hits: 34 hits were 20 helpers
-and about 480 lines. For more than about ten hits, give a subagent the hit
-list, the flagged bodies, their callers, the snapshot path, and the classes.
-Tell it to be strict. Classify the same hits yourself, compare the two tables,
-and read every hit where they differ. In the `helper` run, the subagent found
-both defects and the first pass found neither.
+- the callers, for a helper
+- the tests in the block, for a hook
+- the production code that reads the value, for an environment variable
+- every use of the name, for a named literal
+- the test title, for an assert
+
+**The defect bar:** a hit is a defect when the assert cannot fail, when one
+path lets a test pass with less, or when the title names a property that no
+assert checks. "A realistic wrong value passes" is the warning's own target,
+not the bar. With that bar, two `weak` tables counted 39 defects and 3.
+
+Keep the class and the defect on two axes. A long body is a driving loop or an
+arrangement, and it can hold a defect that another question decides. File
+that defect against its own question, not against this section.
+
+**Two tables above ten hits.** Give a subagent the hit list, the bodies, what
+decides each hit, and the classes, in batches of about 30 hits. Tell it to be
+strict. Classify the same hits yourself, compare, and read every hit where the
+tables differ. At ten hits or fewer, one careful table is enough.
 
 ### 6. Stop
 
 Report the table of classes and counts, the proposed "Apply it" question, and
-the real defects, with whether each one survives at HEAD. **Do not write the
-heuristic file in this pass.** If there is no real defect, report "not yet"
-and stop.
+the real defects. **Do not write the heuristic file in this pass.** If there
+is no real defect, report "not yet" and stop.
 
-A past defect counts in "Found by" if it was real when the test ran. If it
-probably survives at HEAD, say so and file it in step 7.
+- A defect counts in "Found by" if a hit of this section exposes it, even when
+  another section also flags it. Name the defect that only this section
+  found, if there is one.
+- For each defect, say whether it survives at HEAD. If a read says "probably",
+  confirm it with a scratch mutant where that is cheap: the `namedLiteral` run
+  confirmed the CORS echo against `server/node_modules` (QUIZ-522).
 
 ### 7. Write (only when asked)
 
-- If the section joins a heuristic that exists, add its key to that file's
-  "Backed in code" and its count to "Why no script". Write no new file.
-- Otherwise write one file in `writing-tests/references/`, named for the rule.
-- Fill the six fields. "Backed in code" names the section key, or says
-  "nothing". "Why no script" gives the class table and what the script cannot
-  decide.
+- If the existing question decides every hit, add the section key to that
+  file's "Backed in code" and its count to "Why no script". Write no new file.
+- If it decides all hits but one, amend the existing question for that case
+  and join. `longTest` added "one act, two claims" to
+  `one-behavior-per-test.md`.
+- Otherwise write one file in `writing-tests/references/`, named for the rule,
+  with the six fields.
 - Move the deciding question out of `writing-tests/SKILL.md` into the file,
-  and leave a link where it was. For `helper`, it is in step 2 of that skill's
-  Process, "Classify each hit", not in an Invariant. For `hookFlow` there was
-  no question to move: the text says only "as in a helper".
-- File the real defects and any prose that disagrees with the CLI cases, with
-  `maintaining-the-backlog`. Do not fix them.
+  and leave a link where it was. If the text holds no question, there is
+  nothing to move.
+- File the real defects, the prose that disagrees, and the detector misses,
+  with `maintaining-the-backlog`. Do not fix them.
 
 ### 8. Validate and commit
 
@@ -259,20 +242,19 @@ Commit as `. d`. The heuristic changes no program behavior.
   wiring, not a copy". It was split a commit later (`665ea5c`).
 - **A count with no false-hit class.** Without it, 19 hits read as 19 defects.
   The real number was 3.
-- **Reading a warning count of 0 as "fixed".** The `helper` hits moved into
-  `support/`, which the validator does not scan. 71 are there today.
-- **Grepping the section key for its cases.** `grep -rn helper` matched about
-  40 lines in 6 files, with `helperAmbient`, `helperSleep` and `copied`. The
-  cases sit under their `describe` heading.
-- **Collecting past hits from diffs.** A diff shows a helper move, not the
-  flagged line. Snapshots of the fix commits gave the exact 34.
-- **Classifying a helper without its callers.** The first pass classed the
-  quiet-return guard by the helper alone, and missed both defects.
-- **Trusting one classification.** Compare two independent tables. Spot checks
-  assume that the subagent is the weaker reader, and in the `helper` run it
-  was the stronger one.
+- **Reading a warning count of 0 as "fixed".** The fixes moved, reshaped,
+  exempted or renamed the hits. 7 of the 14 tickets (QUIZ-518, QUIZ-522 to
+  QUIZ-527) were for defects that a fix had cleared from the report.
+- **Collecting past hits from diffs or samples.** A diff shows a helper move,
+  not the flagged line. A sample misses short hits. Snapshots of the commits
+  that `git log -G` finds give the exact count.
+- **Classifying a hit without what decides it.** The first pass read the
+  helper alone, and missed both `helper` defects. The first `environment` pass
+  read the tests alone, and missed the 401 that the route gives either way.
+- **A defect bar as wide as the warning.** "A wrong value passes" makes almost
+  every weak hit a defect, and the table says nothing.
 - **Promoting a low-precision proxy to a validator section.** A rule that is
   right 3 times in 19 trains the reader to skip the section.
-- **Fixing the tests that the count found.** QUIZ-517 and QUIZ-518 were filed,
+- **Fixing the tests that the count found.** QUIZ-517 to QUIZ-531 were filed,
   not fixed. The fix changes what the suite guarantees, so it gets its own
   diff.
