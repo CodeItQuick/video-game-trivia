@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '../src/questioners/folklore-questioner.js';
+import { drawTimes } from './support/sittings.js';
 
 /**
  * QUIZ-080. Nothing in this mode is authored: every claim and grade comes from
@@ -34,10 +35,10 @@ describe('the claims behind the folklore hunt', () => {
     it('draws the other three claims from the same area, so the subject cannot give it away', () => {
         const areaOf = new Map(gradedClaims().map(claim => [claim.claim, claim.area]));
 
-        for (const question of folkloreQuestions()) {
-            const areas = [0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)));
-            expect(new Set(areas).size).toBe(1);
-        }
+        const areasPerQuestion = folkloreQuestions().map(question =>
+            new Set([0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)))).size);
+
+        expect(areasPerQuestion).toEqual(areasPerQuestion.map(() => 1));
     });
 
     it('carries the sources of the supported claims into the reveal', () => {
@@ -123,7 +124,7 @@ describe('FolkloreQuestioner', () => {
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new FolkloreQuestioner();
-        for (let asked = 0; asked < folkloreQuestions().length; asked++) draw(questioner);
+        drawTimes(questioner, folkloreQuestions().length);
 
         expect(draw(questioner)).toEqual(['', '', '', '', '', '', '']);
     });

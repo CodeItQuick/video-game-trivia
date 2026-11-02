@@ -70,6 +70,14 @@ export function drawCategories(questioner: TieredQuestioner, count: number): str
     });
 }
 
+/** Draws `count` questions, returning the stem and the tier of each. */
+export function drawStemsAndCategories(questioner: TieredQuestioner, count: number) {
+    return Array.from({ length: count }, () => ({
+        stem: questioner.displayQuestionAndAnswers()[0],
+        category: questioner.getCurrentCategory(),
+    }));
+}
+
 /** Climbs by reporting `2` consecutive correct, `steps` times. */
 export function climb(questioner: TieredQuestioner, steps: number): string[] {
     return Array.from({ length: steps }, () => {

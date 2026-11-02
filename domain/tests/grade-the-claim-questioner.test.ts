@@ -5,6 +5,7 @@ import {
     creditFor,
     GRADE_LADDER,
 } from '../src/questioners/grade-the-claim-questioner.js';
+import { drawTimes } from './support/sittings.js';
 
 /**
  * QUIZ-081. One claim, and the player says how well the evidence supports it.
@@ -37,9 +38,11 @@ describe('the claims offered for grading', () => {
     it('offers only grades the rubric allows a player to pick', () => {
         const offered = new Set(['strong', 'moderate', 'contested', 'folklore']);
 
-        for (const question of gradeQuestions()) {
-            expect(offered.has(question.citations()[0]!.grade)).toBe(true);
-        }
+        const outside = gradeQuestions()
+            .map(question => question.citations()[0]!.grade)
+            .filter(grade => !offered.has(grade));
+
+        expect(outside).toEqual([]);
     });
 
     it('shows the claim itself as the setup, so the stem stays one sentence', () => {
@@ -57,10 +60,10 @@ describe('the claims offered for grading', () => {
     });
 
     it('offers four different grades, one of them the right one', () => {
-        for (const question of gradeQuestions().slice(0, 20)) {
-            const options = [0, 1, 2, 4].map(slot => question.answer(slot));
-            expect(new Set(options).size).toBe(4);
-        }
+        const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
+            new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
+
+        expect(gradesPerQuestion).toEqual(Array(20).fill(4));
     });
 });
 
@@ -123,7 +126,7 @@ describe('GradeTheClaimQuestioner', () => {
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new GradeTheClaimQuestioner();
-        for (let asked = 0; asked < gradeQuestions().length; asked++) draw(questioner);
+        drawTimes(questioner, gradeQuestions().length);
 
         expect(draw(questioner)).toEqual(['', '', '', '', '', '', '']);
     });

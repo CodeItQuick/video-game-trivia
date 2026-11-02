@@ -102,8 +102,6 @@ describe('the AI-Assisted Developer track, E24', () => {
 
 describe('roleTracks', () => {
     it('holds only sound tracks', () => {
-        for (const track of roleTracks) {
-            expect(trackProblems(track)).toEqual([]);
-        }
+        expect(roleTracks.map(trackProblems)).toEqual(roleTracks.map(() => []));
     });
 });

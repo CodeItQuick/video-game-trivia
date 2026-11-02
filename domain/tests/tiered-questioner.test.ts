@@ -8,6 +8,7 @@ import {
     correctAnswerSlotCounts,
     drawCategories,
     drawStems,
+    drawStemsAndCategories,
     fall,
     orderingTable,
     questionerWithNamedTiers,
@@ -445,11 +446,8 @@ describe('TieredQuestioner drawing every tier at random', () => {
         );
         questioner.drawEveryTierAtRandom();
 
-        for (let draw = 0; draw < 5; draw++) {
-            const [stem] = questioner.displayQuestionAndAnswers();
-            expect(stem).not.toBe('');
-            expect(questioner.getCurrentCategory()).toBe('hard');
-        }
+        expect(drawStemsAndCategories(questioner, 5))
+            .toEqual(Array(5).fill({ stem: expect.stringMatching(/./), category: 'hard' }));
     });
 
     it('answers a blank question only when the whole bank is spent', () => {
