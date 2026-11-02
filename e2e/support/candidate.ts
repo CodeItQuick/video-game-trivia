@@ -117,3 +117,41 @@ export async function playToGameOver(page: Page, quiz: Quiz) {
 
     await expect(gameOverBanner(page), `${quiz.id} never reached the results screen`).toBeVisible();
 }
+
+/**
+ * Counts the answers the app submits from now on, by its requests to
+ * `/api/answer-question`. Call it before the clicks and read the count after.
+ */
+export async function countAnswersSubmitted(page: Page) {
+    let submitted = 0;
+    await page.route('**/api/answer-question**', route => {
+        submitted++;
+        return route.continue();
+    });
+    return () => submitted;
+}
+
+/**
+ * Two clicks on the first option with nothing awaited between them, then a wait
+ * for the question to change. QUIZ-053.
+ *
+ * `dblclick` is one gesture. This is the candidate who clicks again because the
+ * first felt unresponsive, which is the case that actually happens.
+ */
+export async function doubleClickFirstOption(page: Page) {
+    const option = firstOption(page);
+    await expect(option).toBeVisible();
+    const firstQuestion = await questionHeading(page).textContent();
+
+    await option.click({ noWaitAfter: true });
+    await option.click({ force: true, noWaitAfter: true }).catch(() => {
+        // The guard disables the button, so Playwright may refuse the
+        // second click. That is the fix working, not a failure.
+    });
+
+    // Let the app settle on whichever question it landed on.
+    await expect(async () => {
+        const heading = await questionHeading(page).textContent();
+        expect(heading).not.toBe(firstQuestion);
+    }).toPass({ timeout: 15_000 });
+}

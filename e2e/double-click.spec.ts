@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { startBranch, firstOption } from './support/candidate';
+import { startBranch, firstOption, doubleClickFirstOption, countAnswersSubmitted } from './support/candidate';
 
 /**
  * QUIZ-053: a candidate double-clicking an answer must not answer twice.
@@ -27,36 +27,14 @@ const oneOfEachStyle = ['multiple-choice', 'likert']
 test.describe('a double-click answers one question', () => {
     for (const { branchId, quiz } of oneOfEachStyle) {
         test(`${quiz.id} ignores the second click`, async ({ page }) => {
-            let answersSubmitted = 0;
-            await page.route('**/api/answer-question**', route => {
-                answersSubmitted++;
-                return route.continue();
-            });
+            const answersSubmitted = await countAnswersSubmitted(page);
 
             await startBranch(page, branchId);
-
-            const option = firstOption(page);
-            await expect(option).toBeVisible();
-            const firstQuestion = await page.getByRole('heading', { level: 3 }).textContent();
-
-            // Two clicks with nothing awaited between them. `dblclick` is one
-            // gesture; this is the candidate who clicks again because the first
-            // felt unresponsive, which is the case that actually happens.
-            await option.click({ noWaitAfter: true });
-            await option.click({ force: true, noWaitAfter: true }).catch(() => {
-                // The guard disables the button, so Playwright may refuse the
-                // second click. That is the fix working, not a failure.
-            });
-
-            // Let the app settle on whichever question it landed on.
-            await expect(async () => {
-                const heading = await page.getByRole('heading', { level: 3 }).textContent();
-                expect(heading).not.toBe(firstQuestion);
-            }).toPass({ timeout: 15_000 });
+            await doubleClickFirstOption(page);
 
             expect(
-                answersSubmitted,
-                `${quiz.id}: a double-click submitted ${answersSubmitted} answers`,
+                answersSubmitted(),
+                `${quiz.id}: a double-click submitted ${answersSubmitted()} answers`,
             ).toBe(1);
         });
     }
