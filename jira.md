@@ -2049,6 +2049,26 @@ Warnings, where a local name hides the value:
 - `SITTING` stays where it is an input, for example in `WINDOWS = SITTING / FACTORS`
 - `node .claude/skills/writing-tests/scripts/validate-tests.mjs` exits 0
 
+### QUIZ-517 · Three domain tests check two behaviors each
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a count of assert-act-assert tests on 2026-11-02, for the
+`one-behavior-per-test.md` heuristic in `writing-tests`. The count found 19 of
+1,126 unit tests. 16 were guards, sequences or false hits.
+
+- `domain/tests/mbti-questioner.test.ts:25`: four guesses in one test.
+- `domain/tests/tiered-questioner.test.ts:161`: climbing and falling, on two
+  questioners.
+- `domain/tests/work-style-questioner.test.ts:70`: the answer count and the
+  padded display. This one is weak, because both facts say "five choices".
+
+**The cost:** in the MBTI test, a failure on guess 1 stops the test and hides
+guesses 2 and 3.
+
+**Acceptance Criteria:**
+- The MBTI guesses are one test each, parameterized outside the test body
+- Climbing and falling are two tests
+- The work-style case is split, or a comment says why it is one behavior
+
 ---
 
 ## E3 — Question Banks
@@ -22028,3 +22048,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
 | QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | Yes       |
 | QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
+| QUIZ-517 | Three domain tests check two behaviors each                                                                                   | E2 Tech Debt | P3 | No        |
