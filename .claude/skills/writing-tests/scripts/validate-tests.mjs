@@ -94,16 +94,22 @@ const SLEEPS = [
  * The restore counts only inside an `afterEach` or `afterAll`: at the end of a
  * test body it is skipped when an earlier assertion fails. An assignment to
  * `Math.random` controls the draw, and it leaks as a stub does until an
- * after-hook assigns the original back.
+ * after-hook assigns the original back. Jest's `replaceProperty` and every
+ * sinon fake return a handle with `restore()`, and `sinon.restore()` puts back
+ * all of the default sandbox's fakes, so Mocha files are read the same way.
  */
 const LEAKS = [
     { setup: /\b(?:vi|jest)\.useFakeTimers\s*\(/g, restore: /\b(?:vi|jest)\.useRealTimers\s*\(/, name: 'useFakeTimers()', needs: 'useRealTimers()' },
     { setup: /\b(?:vi|jest)\.spyOn\s*\(/g, restore: /\b(?:vi|jest)\.restoreAllMocks\s*\(|\.mockRestore\s*\(/, name: 'spyOn()', needs: 'restoreAllMocks() or mockRestore()' },
+    { setup: /\bjest\.replaceProperty\s*\(/g, restore: /\bjest\.restoreAllMocks\s*\(|\.restore\s*\(/, name: 'replaceProperty()', needs: 'restoreAllMocks() or restore()' },
+    { setup: /\bsinon\.useFakeTimers\s*\(/g, restore: /\.restore\s*\(/, name: 'sinon.useFakeTimers()', needs: 'clock.restore() or sinon.restore()' },
+    { setup: /\bsinon\.(?:stub|spy|replace)\s*\(/g, restore: /\.restore\s*\(/, name: 'sinon.stub(), spy() or replace()', needs: 'restore() or sinon.restore()' },
     { setup: /\bvi\.stubGlobal\s*\(/g, restore: /\bvi\.unstubAllGlobals\s*\(/, name: 'stubGlobal()', needs: 'unstubAllGlobals()' },
     { setup: /\bvi\.stubEnv\s*\(/g, restore: /\bvi\.unstubAllEnvs\s*\(/, name: 'stubEnv()', needs: 'unstubAllEnvs()' },
     { setup: /\bMath\.random\s*=(?!=)/g, restore: /\bMath\.random\s*=(?!=)/, name: 'Math.random = …', needs: 'Math.random = original' },
 ];
-const AFTER_HOOK = '(?<!\\.)\\b(?:afterEach|afterAll)\\s*\\(';
+/** Mocha names its after-hooks `after` and `afterEach`. A method call such as `context.after(` is not one. */
+const AFTER_HOOK = '(?<!\\.)\\b(?:after|afterEach|afterAll)\\s*\\(';
 const callOf = name => new RegExp(`(?<![.\\w$])${name}\\s*\\(`, 'g');
 
 /** An `if` whose whole statement is one `delete`: an after-hook putting back a value that was unset. */
@@ -537,7 +543,7 @@ export function checkFile(path, source, readImport = () => null) {
     // the hook, are already read by those scans.
     const hookFlow = [];
     const inside = (inner, outer) => inner.start > outer.start && inner.end < outer.end;
-    for (const span of testBodies(clean, '(?<!\\.)\\b(?:beforeEach|afterEach|beforeAll|afterAll)\\s*\\(')) {
+    for (const span of testBodies(clean, '(?<!\\.)\\b(?:before|after|beforeEach|afterEach|beforeAll|afterAll)\\s*\\(')) {
         if ([...helpers, ...tests].some(outer => inside(span, outer))) continue;
         for (const hit of hitsIn(clean, span, helpers.filter(inner => inside(inner, span)))) {
             // `if (ORIGINAL === undefined) delete process.env.X` restores an unset variable. It decides nothing.
@@ -563,7 +569,9 @@ const HELD_READ = new RegExp(`\\b(?:const|let)\\s+(\\w+)\\s*=\\s*await\\b[^;]*?\
 const PLAYWRIGHT =/['"]@playwright\/test['"]/;
 const FOCUSED = /\b(?:it|test|describe)(?:\s*\.\s*describe)?\s*\.\s*only\s*\(/g;
 const NETWORK_CALL = /\b(?:fetch|axios(?:\s*\.\s*\w+)?|https?\s*\.\s*(?:get|request))\s*\(\s*['"`]https?:\/\//g;
-const NETWORK_CONTROLLED = /stubGlobal\s*\(\s*['"]fetch|\b(?:vi|jest)\.mock\s*\(|\bmsw\b|\bnock\b/;
+const NETWORK_CONTROLLED = /stubGlobal\s*\(\s*['"]fetch|\b(?:sinon\.stub|jest\.spyOn)\s*\(\s*global(?:This)?\s*,\s*['"]fetch|\b(?:vi|jest)\.mock\s*\(|\bmsw\b|\bnock\b/;
+/** A file controls `process.env` with `vi.stubEnv`, Jest's `replaceProperty`, or a sinon stub of `env`. Read from the raw source, which keeps the `'env'` string. */
+const ENV_CONTROLLED = /\bstubEnv\b|\bjest\.replaceProperty\s*\(\s*process\b|\bsinon\.(?:stub|replace)\s*\(\s*process\s*,\s*['"]env['"]/g;
 const OWN_MODULE_MOCK = /\b(?:vi|jest)\.mock\s*\(\s*['"`]((?:\.{1,2}\/|\/|@\/)[^'"`]*)['"`]/g;
 
 /**
@@ -631,9 +639,9 @@ function flakeAndReadingFindings(path, source, clean, tests) {
         }
 
         // Warnings: an input the test does not control, and a test too long to read.
-        if (!/\bstubEnv\b/.test(clean)) {
+        if (![...source.matchAll(ENV_CONTROLLED)].some(live)) {
             for (const match of body.matchAll(/\bprocess\s*\.\s*env\b/g)) {
-                found.environment.push(`${at(span.start + match.index)}: process.env inside a test body; stub it with vi.stubEnv and unstub it in afterEach`);
+                found.environment.push(`${at(span.start + match.index)}: process.env inside a test body; stub it with your runner's env stub and restore it in an after-hook`);
             }
         }
         // Read the raw source: `stubGlobal('fetch'` names what it stubs in a string.

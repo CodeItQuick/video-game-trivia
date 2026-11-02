@@ -226,6 +226,26 @@ describe('1. An assertion that does not run on every pass', () => {
             });
         `, passes(1));
 
+        check('warns on an if in a Mocha before', spec`
+            before(() => {
+                if (process.env.CI) store.seed(fixtures);
+            });
+
+            it('lists the seeded results', () => {
+                expect(store.size).to.equal(3);
+            });
+        `, passes(1, { hookFlow: ['spec.test.ts:2: if in a test-file hook (hook starts line 1)'] }));
+
+        check('passes on an if that only deletes, in a Mocha after', spec`
+            after(() => {
+                if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
+            });
+
+            it('connects without a database', () => {
+                expect(connect(UNREACHABLE).status).to.equal('offline');
+            });
+        `, passes(1));
+
         check('passes on the same restore with braces', spec`
             afterEach(() => {
                 if (ORIGINAL_DATABASE_URL === undefined) {

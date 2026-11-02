@@ -45,6 +45,28 @@ describe('3. An input that the test does not control', () => {
             });
         `, passes(1));
 
+        check('passes with sinon fake timers, restored in an afterEach', spec`
+            let clock;
+            beforeEach(() => {
+                clock = sinon.useFakeTimers(new Date('2026-11-01'));
+            });
+            afterEach(() => clock.restore());
+
+            it('keeps a fresh session', () => {
+                session.createdAt = Date.now();
+                expect(store.cleanup()).to.deep.equal([]);
+            });
+        `, passes(1));
+
+        check('fails when sinon fakes the clock and nothing restores it', spec`
+            beforeEach(() => sinon.useFakeTimers(new Date('2026-11-01')));
+
+            it('keeps a fresh session', () => {
+                session.createdAt = Date.now();
+                expect(store.cleanup()).to.deep.equal([]);
+            });
+        `, fails(1, { leak: ['spec.test.ts:1: sinon.useFakeTimers() with no clock.restore() or sinon.restore() in an afterEach or afterAll'] }));
+
         check('warns on Date.now() in a helper, which moves the clock one function out', spec`
             const stamp = () => Date.now();
 
@@ -104,7 +126,7 @@ describe('3. An input that the test does not control', () => {
     });
 
     describe('the environment', () => {
-        const ENVIRONMENT = 'process.env inside a test body; stub it with vi.stubEnv and unstub it in afterEach';
+        const ENVIRONMENT = "process.env inside a test body; stub it with your runner's env stub and restore it in an after-hook";
 
         check('warns on a read of process.env, which differs between machines', spec`
             it('connects to the database', () => {
@@ -127,6 +149,42 @@ describe('3. An input that the test does not control', () => {
                 expect(process.env.DATABASE_URL).toBe('postgres://test');
             });
         `, passes(1));
+
+        check('passes when jest.replaceProperty replaces process.env and an afterEach restores it', spec`
+            afterEach(() => jest.restoreAllMocks());
+
+            it('reads the replaced URL', () => {
+                jest.replaceProperty(process, 'env', { DATABASE_URL: 'postgres://test' });
+                expect(process.env.DATABASE_URL).toBe('postgres://test');
+            });
+        `, passes(1));
+
+        check('passes when sinon stubs process.env and an afterEach restores it', spec`
+            afterEach(() => sinon.restore());
+
+            it('reads the stubbed URL', () => {
+                sinon.stub(process, 'env').value({ DATABASE_URL: 'postgres://test' });
+                expect(process.env.DATABASE_URL).to.equal('postgres://test');
+            });
+        `, passes(1));
+
+        check('warns when sinon stubs a process property other than env', spec`
+            afterEach(() => sinon.restore());
+
+            it('exits on a missing URL', () => {
+                const exit = sinon.stub(process, 'exit');
+                delete process.env.DATABASE_URL;
+                start();
+                sinon.assert.calledWith(exit, 1);
+            });
+        `, passes(1, { environment: [`spec.test.ts:5: ${ENVIRONMENT}`] }));
+
+        check('warns when the sinon stub of process.env is only in a comment', spec`
+            // sinon.stub(process, 'env') runs in the setup file.
+            it('connects to the database', () => {
+                expect(databaseUrl()).to.equal(process.env.DATABASE_URL);
+            });
+        `, passes(1, { environment: [`spec.test.ts:3: ${ENVIRONMENT}`] }));
 
         check('passes on process.env at module level, which no test body holds', spec`
             const URL = process.env.DATABASE_URL;
@@ -161,6 +219,36 @@ describe('3. An input that the test does not control', () => {
                 expect(response.status).toBe(200);
             });
         `, passes(1));
+
+        check('passes when sinon stubs global fetch, and an afterEach restores it', spec`
+            beforeEach(() => sinon.stub(global, 'fetch').resolves({ status: 200 }));
+            afterEach(() => sinon.restore());
+
+            it('loads the score', async () => {
+                const response = await fetch('https://api.example.com/score');
+                expect(response.status).to.equal(200);
+            });
+        `, passes(1));
+
+        check('passes when jest.spyOn replaces globalThis.fetch, and an afterEach restores it', spec`
+            beforeEach(() => jest.spyOn(globalThis, 'fetch').mockResolvedValue({ status: 200 }));
+            afterEach(() => jest.restoreAllMocks());
+
+            it('loads the score', async () => {
+                const response = await fetch('https://api.example.com/score');
+                expect(response.status).toBe(200);
+            });
+        `, passes(1));
+
+        check('warns when sinon stubs a client method, not the global fetch', spec`
+            beforeEach(() => sinon.stub(client, 'retry'));
+            afterEach(() => sinon.restore());
+
+            it('loads the score', async () => {
+                const response = await fetch('https://api.example.com/score');
+                expect(response.status).to.equal(200);
+            });
+        `, passes(1, { network: ['spec.test.ts:5: a real network call inside a test body'] }));
 
         check('passes on a relative URL, which names no host', spec`
             it('builds the score request', () => {

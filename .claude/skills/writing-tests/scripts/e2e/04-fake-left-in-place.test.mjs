@@ -183,6 +183,87 @@ describe('4. A fake, spy or stub left in place after the test', () => {
         `, passes(1));
     });
 
+    describe('a Jest replaced property', () => {
+        check('fails when nothing restores the property', spec`
+            it('reads the test database URL', () => {
+                jest.replaceProperty(config, 'databaseUrl', 'postgres://test');
+                expect(databaseUrl()).toBe('postgres://test');
+            });
+        `, fails(1, { leak: ['spec.test.ts:2: replaceProperty() with no restoreAllMocks() or restore() in an afterEach or afterAll'] }));
+
+        check('passes when an afterEach restores all mocks', spec`
+            afterEach(() => jest.restoreAllMocks());
+
+            it('reads the test database URL', () => {
+                jest.replaceProperty(config, 'databaseUrl', 'postgres://test');
+                expect(databaseUrl()).toBe('postgres://test');
+            });
+        `, passes(1));
+    });
+
+    describe('sinon fakes in a Mocha file', () => {
+        check('fails when nothing restores the stub', spec`
+            it('logs a failed save', () => {
+                const log = sinon.stub(console, 'error');
+                save(brokenSession);
+                sinon.assert.calledWith(log, 'save failed');
+            });
+        `, fails(1, { leak: ['spec.test.ts:2: sinon.stub(), spy() or replace() with no restore() or sinon.restore() in an afterEach or afterAll'] }));
+
+        check('fails when the stub is restored at the end of the test, where a failed assertion skips it', spec`
+            it('logs a failed save', () => {
+                const log = sinon.spy(console, 'error');
+                save(brokenSession);
+                sinon.assert.calledWith(log, 'save failed');
+                log.restore();
+            });
+        `, fails(1, { leak: ['spec.test.ts:2: sinon.stub(), spy() or replace() with no restore() or sinon.restore() in an afterEach or afterAll'] }));
+
+        check('passes when a Mocha afterEach restores the default sandbox', spec`
+            afterEach(() => sinon.restore());
+
+            it('logs a failed save', () => {
+                const log = sinon.spy(console, 'error');
+                save(brokenSession);
+                sinon.assert.calledWith(log, 'save failed');
+            });
+        `, passes(1));
+
+        check('passes when a Mocha after restores a replace from a before', spec`
+            before(() => sinon.replace(config, 'retries', 0));
+            after(() => sinon.restore());
+
+            it('gives up on the first failure', () => {
+                sinon.assert.notCalled(retry);
+            });
+        `, passes(1));
+
+        check('fails when nothing restores the fake clock', spec`
+            let clock;
+            beforeEach(() => {
+                clock = sinon.useFakeTimers();
+            });
+
+            it('expires the session', () => {
+                clock.tick(EIGHT_HOURS);
+                expect(store.size).to.equal(0);
+            });
+        `, fails(1, { leak: ['spec.test.ts:3: sinon.useFakeTimers() with no clock.restore() or sinon.restore() in an afterEach or afterAll'] }));
+
+        check('passes when an afterEach restores the fake clock', spec`
+            let clock;
+            beforeEach(() => {
+                clock = sinon.useFakeTimers();
+            });
+            afterEach(() => clock.restore());
+
+            it('expires the session', () => {
+                clock.tick(EIGHT_HOURS);
+                expect(store.size).to.equal(0);
+            });
+        `, passes(1));
+    });
+
     describe('a stub set up in a support helper', () => {
         const STUB_SCORE = code`
             export const stubScore = score => {
