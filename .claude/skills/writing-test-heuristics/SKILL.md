@@ -24,10 +24,14 @@ from an idea.
 
 **Confirmed baseline:** `scripts/validate-heuristics.mjs` on 2026-11-02 found
 **0 of 15 judged sections with a heuristic**. The live repo has 0 warnings and
-7 info hits. A warning count of 0 does not mean that the hits were fixed. The
-first run, on `helper`, found 34 past hits. The fixes moved most of them into
-`support/`, which the validator does not scan (QUIZ-519). 71 `helper` hits are
-there today.
+7 info hits. A warning count of 0 does not mean that the hits were fixed. Two
+runs, two different shapes:
+
+- `helper`: 34 past hits and 2 defects. The fixes moved most hits into
+  `support/`, which the validator does not scan (QUIZ-519). 71 are there
+  today.
+- `hookFlow`: 1 hit in all of history, a seed loop. No hook is in `support/`.
+  The verdict was "not yet", and the section joined the `helper` heuristic.
 
 A heuristic file has six fields: Rule, Apply it, Backed in code, Evidence,
 Found by, and Why no script. `writing-tests/SKILL.md` defines them.
@@ -78,7 +82,9 @@ Check with `node .claude/skills/writing-test-heuristics/scripts/validate-heurist
 - **One judgment per file.** Two judgments in one file get one "Apply it"
   question that fits neither (`665ea5c`).
 - **No heuristic without a real defect in "Found by".** If a count finds only
-  driving steps, guards and false hits, the answer is "not yet".
+  driving steps, guards and false hits, the answer is "not yet". A section
+  that joins an existing heuristic needs no defect of its own, because that
+  file already has one.
 - **The rule stays in `writing-tests`. The question moves here.** The rule is
   what the script flags. The question decides each flagged hit. One copy of
   each, so they cannot drift apart.
@@ -96,6 +102,11 @@ node .claude/skills/writing-test-heuristics/scripts/validate-heuristics.mjs
 
 Pick one section with "none yet". For an idea with no section, go to step 3.
 
+Read the files in `writing-tests/references/` first. A section can share a
+question with a heuristic that exists: `hookFlow` asks the `helper` question
+about the tests in a block, not the callers. Count it anyway. If the existing
+question decides every hit, the section joins that file in step 7.
+
 ### 2. Read the rule
 
 The section key appears in the CLI expected results, not in the case titles.
@@ -110,12 +121,20 @@ The cases show what the script flags and what it passes. Then find every place
 in `writing-tests/SKILL.md` that states the rule. For `helper` there were five,
 plus a comment in the validator.
 
+The pass cases carry no result key, so only the `describe` heading finds them.
+
 If the prose and the CLI cases disagree, the cases are the behavior. File the
 prose as a ticket (QUIZ-519 is the model), and classify against the cases.
 
+Also read each warn case against the question that you expect. A warn case can
+hold a second judgment. The `hookFlow` warn case
+`if (process.env.CI) store.seed(fixtures)` fails off CI, so it does not pass
+quietly. Its fault is a setup that depends on the machine (QUIZ-521).
+
 ### 3. Check the ledger
 
-Search for the shape words, and also for `smell`, `heuristic` and `detector`:
+Search for the words of the shape (for `hookFlow`: `beforeEach`, `setup`,
+`fixture`, `hook`), and also for `smell`, `heuristic` and `detector`:
 
 ```bash
 grep -n -i -E "<shape words>|smell|heuristic|detector" docs/research/practice/software_testing.md docs/research/practice/code_quality.md
@@ -150,8 +169,25 @@ git archive <commit> domain/tests frontend/test server/tests e2e | tar -x -C <sc
 Start from the parent of the earliest fix, and step forward. The drop between
 two snapshots names the commit that cleared each hit.
 
+On an old commit, `git archive` fails if one of the four folders did not exist
+then. Keep only the folders that `git cat-file -e <commit>:<folder>` finds.
+
 For each cleared hit, ask: did the fix remove the hit, or move it out of the
 scanned files? A move into `support/` clears the warning and keeps the code.
+
+Hits that the script exempts are out of the population, as the failure
+sections are, because the script decides them. Record their number. For
+`hookFlow`, 5 `process.env` restores were exempt.
+
+**If you find fewer than five hits, widen the search once:**
+
+- Snapshots from before the section existed. Today's validator reads them
+  correctly. Sample every 40th test commit.
+- The `support/` modules, copied into the scratchpad as spec files.
+
+Five is a choice, not a measure: a class table of one row cannot test a
+question. If the wider search still finds fewer than five, report the count
+and "not yet".
 
 For an idea with no section, write a scratch count in the scratchpad, not in
 the repo. Record the number of tests that it scanned and the number of hits.
@@ -191,13 +227,16 @@ probably survives at HEAD, say so and file it in step 7.
 
 ### 7. Write (only when asked)
 
-- Write one file in `writing-tests/references/`, named for the rule.
+- If the section joins a heuristic that exists, add its key to that file's
+  "Backed in code" and its count to "Why no script". Write no new file.
+- Otherwise write one file in `writing-tests/references/`, named for the rule.
 - Fill the six fields. "Backed in code" names the section key, or says
   "nothing". "Why no script" gives the class table and what the script cannot
   decide.
 - Move the deciding question out of `writing-tests/SKILL.md` into the file,
   and leave a link where it was. For `helper`, it is in step 2 of that skill's
-  Process, "Classify each hit", not in an Invariant.
+  Process, "Classify each hit", not in an Invariant. For `hookFlow` there was
+  no question to move: the text says only "as in a helper".
 - File the real defects and any prose that disagrees with the CLI cases, with
   `maintaining-the-backlog`. Do not fix them.
 

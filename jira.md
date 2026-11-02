@@ -2123,6 +2123,26 @@ duplicates.
 **Acceptance Criteria:**
 - A branch inside nested helpers is reported once, with a CLI case
 
+### QUIZ-521 · The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the second `writing-test-heuristics` run, on the `hookFlow`
+section, on 2026-11-02.
+
+The CLI case at
+`.claude/skills/writing-tests/scripts/e2e/01-assertion-does-not-run.test.mjs:200`
+warns on `if (process.env.CI) store.seed(fixtures);` in a `beforeEach`, with
+`expect(store.size).toBe(3)`. Off CI the test fails, so the branch does not
+let it pass quietly. Its fault is a setup that depends on the machine, which
+is the `environment` judgment.
+
+**The cost:** the example that defines the section teaches the wrong question.
+`references/control-flow-in-a-helper.md` decides `hookFlow` hits by whether a
+test still passes on the other path.
+
+**Acceptance Criteria:**
+- The warn case shows a hook branch that lets a test pass with less, or its
+  title names the machine dependence
+
 ---
 
 ## E3 — Question Banks
@@ -22106,3 +22126,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-518 | `sitQuestions` keeps going after a refused start                                                                              | E2 Tech Debt | P2 | No        |
 | QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt | P2 | No        |
 | QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt | P3 | No        |
+| QUIZ-521 | The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides                                           | E2 Tech Debt | P3 | No        |

@@ -10,7 +10,8 @@ assert something else, and still pass.
 helper assert less, or assert something else, and still pass? If yes, it is a
 defect. If no, it is a driving step, a default or a fake. Read the callers,
 not only the helper. A quiet `return` in setup is a yes when a caller asserts
-an absence.
+an absence. For a `beforeEach` or `beforeAll` hook, the callers are the tests
+in its block.
 
 **Example:** before `be5a2f5`, a setup helper in
 `server/tests/role-test-crediting.test.js` held:
@@ -26,7 +27,7 @@ is 0 when nothing ran, so the test passes with no setup.
 **Backed in code:** the `helper` warning in
 `.claude/skills/writing-tests/scripts/validate-tests.mjs` finds the
 candidates. It reads spec files only, so a helper in `support/` is not
-scanned (QUIZ-519).
+scanned (QUIZ-519). The `hookFlow` warning finds the same shape in a hook.
 
 **Evidence:** No graded claim covers the rule. software_testing-59 (moderate)
 grades the detector: heuristic smell tools misclassify over 70% of instances.
@@ -51,6 +52,11 @@ commits `08662ca^` to `be5a2f5`:
 | False hit: one ternary reported again for each nested helper (QUIZ-520) | 2 |
 | Defect | 2 |
 
-The script is right 2 times in 34. Only the callers show whether a path lets a
+`hookFlow` had 1 hit in all of history, at `server/tests/app.test.js:533`: a
+loop that seeds four sittings. Every test in its block asserts an exact id
+list, so the loop decides nothing. The script exempts 5 more hooks that only
+restore `process.env`.
+
+The script is right 2 times in 34 for `helper`. Only the callers show whether a path lets a
 test pass with less, and the script reads the helper alone. A first pass that
 read the helper alone missed both defects.
