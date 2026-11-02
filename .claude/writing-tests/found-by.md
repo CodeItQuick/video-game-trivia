@@ -17,7 +17,7 @@ Added on 2026-11-02.
 `'0s'`. A string is truthy, so the assert could not fail.
 
 **Backed in code:** the `weak` warning in
-`.claude/skills/writing-tests/scripts/validate-tests.mjs` finds eight weak
+`$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs` finds eight weak
 matcher shapes and a boolean collapsed by `every`, `some` or `has`. It does not
 flag `toBeTypeOf`, `expect.any(String)`, `expect.stringMatching(/./)` or
 `not.toHaveLength(0)` (QUIZ-529).
@@ -86,7 +86,7 @@ branches, not against backend-developer" then asserts that `own.size` is 0. It
 is 0 when nothing ran, so the test passes with no setup.
 
 **Backed in code:** the `helper` warning in
-`.claude/skills/writing-tests/scripts/validate-tests.mjs` finds the
+`$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs` finds the
 candidates. It reads spec files only, so a helper in `support/` is not
 scanned (QUIZ-519). The `hookFlow` warning finds the same shape in a hook.
 
@@ -231,7 +231,7 @@ Added on 2026-11-02.
 one to `branchOf`.
 
 **Backed in code:** the `sameName` warning in
-`.claude/skills/writing-tests/scripts/validate-tests.mjs` finds one function
+`$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs` finds one function
 name with two bodies in spec files. The `copied` failure finds identical
 bodies, but it misses a copy in `function` and arrow form, and a copy that
 differs only in types (QUIZ-529).

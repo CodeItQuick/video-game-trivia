@@ -8,6 +8,7 @@
 // look, not defects. sharpening-quiz-questions legitimately lacks some.
 
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
 const REQUIRED_SECTIONS = ['Overview', 'When to Use', 'Process', 'Common Mistakes'];
@@ -93,9 +94,11 @@ function validate(dir) {
   const scriptsDir = join(skillPath, 'scripts');
   const repoScripts = join(skillPath, '..', '..', '..', 'scripts');
   const named = new Map();
-  for (const m of body.matchAll(/(?:\.claude\/skills\/([\w.-]+)\/)?scripts\/([\w.-]+\.mjs)/g)) {
-    const [reference, owner, script] = m;
-    const dirs = owner ? [join(skillPath, '..', owner, 'scripts')] : [scriptsDir, repoScripts];
+  // `$HOME/.claude/skills/<owner>/` names a global skill, wherever this one lives.
+  for (const m of body.matchAll(/(\$HOME\/)?(?:\.claude\/skills\/([\w.-]+)\/)?scripts\/([\w.-]+\.mjs)/g)) {
+    const [reference, home, owner, script] = m;
+    const skills = home ? join(homedir(), '.claude', 'skills') : join(skillPath, '..');
+    const dirs = owner ? [join(skills, owner, 'scripts')] : [scriptsDir, repoScripts];
     named.set(reference, { dirs, script, local: !owner || owner === name });
   }
   for (const [reference, { dirs, script }] of named) {

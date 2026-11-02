@@ -154,6 +154,23 @@ The server and e2e load `server/src/domain/dist`. After a change in
 If you do not know whether the test or the production code is wrong, follow
 "Testing Tasks" in the root `CLAUDE.md`.
 
+## For `writing-test-heuristics`
+
+- **Backlog:** `jira.md`. File a ticket with the `maintaining-the-backlog`
+  skill, and check it with
+  `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
+- **Ledger:** `docs/research/practice/software_testing.md` and
+  `docs/research/practice/code_quality.md`. Rebuild `references/evidence.md`
+  from them with
+  `node .claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-tests docs/research/practice`.
+- **Test folders:** `domain/tests frontend/test server/tests e2e`.
+- **Skill validator:**
+  `node .claude/skills/writing-process-skills/scripts/validate-skill.mjs $HOME/.claude/skills/writing-tests`.
+
+The first full run, on 2026-11-02, filed QUIZ-517 to QUIZ-531. The two
+split heuristics are `84edef7` (one behavior per test) and `665ea5c` (the
+owning layer).
+
 ## Examples in this repository
 
 Each entry is the repository case behind a generic example in `SKILL.md`.

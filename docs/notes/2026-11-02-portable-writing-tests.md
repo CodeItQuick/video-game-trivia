@@ -105,8 +105,19 @@ Steps 1 to 8 become a skill for making any repository skill portable. By
 the house rule in `writing-process-skills`, a skill from one run is a draft.
 Its second run can be `verifying-tests` or `writing-test-heuristics`.
 
-## Open decisions
+## Decisions
 
-- Where the core lives.
-- Which test runners the target codebases use.
-- Whether `writing-test-heuristics` travels with the core.
+- The core lives in `$HOME/.claude/skills`, which is its own git repository.
+- The target runners are Vitest, Jest, Mocha with chai, and Playwright. So
+  step 7 ran.
+- `writing-test-heuristics` travels with the core. Its project facts (the
+  backlog, the ledger, the test folders, the skill validator) are in
+  `.claude/writing-tests/project.md`.
+
+## Status
+
+Steps 1 to 7 are done, and the core moved to `$HOME/.claude/skills`. The
+tie-breaking count in the core is 0. Step 8 needs a target codebase.
+
+One gap is known. The validator does not read a sinon sandbox as a setup, and
+its leak message still says "afterEach or afterAll".

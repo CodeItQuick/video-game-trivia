@@ -81,7 +81,7 @@ pass can still be unreachable because nothing registered it.
 |---|---|
 | Which tests a quiz needs | What shape those tests may be |
 | The factory test, the Statistics union, the e2e branch case | Every `expect` runs on every pass |
-| `scripts/validate-quiz.mjs` | `.claude/skills/writing-tests/scripts/validate-tests.mjs` |
+| `scripts/validate-quiz.mjs` | `$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs` |
 
 ## The seam with `maintaining-the-backlog`
 
