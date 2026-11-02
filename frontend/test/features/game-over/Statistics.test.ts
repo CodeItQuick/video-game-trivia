@@ -62,8 +62,7 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-const mountStatsAndFlush = async (options: MountOptions = {}, data?: Record<string, unknown>) => {
-  const stats = data ?? (options.questionerType === 'mbti' ? makeMBTIStats() : makeDevStats());
+const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<string, unknown> = makeDevStats()) => {
   mockFetchJson(stats);
   return mountAndFlush(Statistics, statisticsProps(options));
 };
@@ -184,13 +183,13 @@ describe('Statistics – close event', () => {
   it('emits close when the overlay backdrop is clicked', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
     await wrapper.find('#statistics-overlay').trigger('click');
-    expect(wrapper.emitted('close')).toBeTruthy();
+    expect(wrapper.emitted('close')).toEqual([[]]);
   });
 
   it('emits close when the ✕ close button is clicked', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
     await wrapper.find('#close-button').trigger('click');
-    expect(wrapper.emitted('close')).toBeTruthy();
+    expect(wrapper.emitted('close')).toEqual([[]]);
   });
 
   it('emits close exactly once per button click', async () => {
@@ -202,7 +201,7 @@ describe('Statistics – close event', () => {
   it('does not emit close when clicking inside the modal content', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
     await wrapper.find('#statistics-modal').trigger('click');
-    expect(wrapper.emitted('close')).toBeFalsy();
+    expect(wrapper.emitted('close')).toBeUndefined();
   });
 });
 

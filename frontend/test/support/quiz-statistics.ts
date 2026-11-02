@@ -1,3 +1,4 @@
+import { mount } from '@vue/test-utils';
 import type { Component } from 'vue';
 import type { StatisticsData } from '../../src/quizzes/statistics-types';
 
@@ -141,3 +142,10 @@ export const makeStats = (overrides: Partial<StatisticsData> = {}): StatisticsDa
 export const unknownDifficultyBreakdown = {
   legendary: { correct: 1, total: 1, percentage: 100 },
 } as StatisticsData['difficultyBreakdown'];
+
+/**
+ * Mounts a statistics panel on `makeStats`. Every panel takes the same `stats`
+ * prop, so the folklore, grade-the-claim and tiered specs mount them one way.
+ */
+export const mountStatistics = (component: Component, overrides: Partial<StatisticsData> = {}) =>
+  mount(component, { props: { stats: makeStats(overrides) } });

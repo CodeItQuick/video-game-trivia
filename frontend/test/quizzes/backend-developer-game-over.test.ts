@@ -1,7 +1,8 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
-import { setAuth0Hook, type Auth0Vue } from '../../src/auth';
+import { setAuth0Hook } from '../../src/auth';
+import { fakeAuth, LOGGED_OUT } from '../support/auth';
 
 /**
  * QUIZ-137. The end of the role test is the only moment the visitor has
@@ -10,14 +11,6 @@ import { setAuth0Hook, type Auth0Vue } from '../../src/auth';
  */
 const mountGameOver = (finalMmr = 2600) => mount(GameOver, { props: { finalMmr } });
 
-const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => ({
-  isAuthenticated: { value: false },
-  user: { value: undefined },
-  loginWithRedirect: vi.fn(),
-  logout: vi.fn(),
-  getAccessTokenSilently: vi.fn().mockResolvedValue('a-token'),
-  ...overrides,
-});
 
 afterEach(() => setAuth0Hook(null));
 
@@ -33,19 +26,19 @@ describe('the role test result', () => {
 
 describe('offering the account at the end of the role test', () => {
   it('asks a logged-out visitor to keep the result', () => {
-    setAuth0Hook(() => fakeAuth());
+    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
     expect(mountGameOver().find('#keep-result').exists()).toBe(true);
   });
 
   it('says what an account is for, not just that it exists', () => {
-    setAuth0Hook(() => fakeAuth());
+    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
     expect(mountGameOver().text()).toContain('carries your rating to any browser');
   });
 
   it('sends the visitor to Auth0 when they accept', async () => {
-    const auth = fakeAuth();
+    const auth = fakeAuth(LOGGED_OUT);
     setAuth0Hook(() => auth);
 
     await mountGameOver().find('#keep-result').trigger('click');
@@ -54,7 +47,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('takes no for an answer in one click', async () => {
-    setAuth0Hook(() => fakeAuth());
+    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
     const wrapper = mountGameOver();
 
     await wrapper.find('#decline-account').trigger('click');
@@ -63,7 +56,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('still shows the score after the prompt is declined', async () => {
-    setAuth0Hook(() => fakeAuth());
+    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
     const wrapper = mountGameOver(2600);
 
     await wrapper.find('#decline-account').trigger('click');
@@ -72,7 +65,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('never asks a player who is already logged in', () => {
-    setAuth0Hook(() => fakeAuth({ isAuthenticated: { value: true } }));
+    setAuth0Hook(() => fakeAuth());
 
     expect(mountGameOver().find('#keep-result').exists()).toBe(false);
   });

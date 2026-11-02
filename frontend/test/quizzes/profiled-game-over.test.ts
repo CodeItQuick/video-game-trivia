@@ -10,7 +10,7 @@ import { mountAndFlush } from '../support/mounting';
 // renders a result from the payload, so the spec is parameterised over what
 // each one asks for and what it must show.
 
-const mountGameOver = (component: (typeof profiledGameOvers)[number]['component']) =>
+const mountAndFetchProfile = (component: (typeof profiledGameOvers)[number]['component']) =>
   mountAndFlush(component, { sessionId: SESSION, hostAddress: HOST });
 
 afterEach(() => {
@@ -21,12 +21,12 @@ for (const quiz of profiledGameOvers) {
   describe(`${quiz.id} game over`, () => {
     it('names the quiz that was completed', async () => {
       mockFetchJson(quiz.profile);
-      expect((await mountGameOver(quiz.component)).text()).toContain(quiz.intro);
+      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.intro);
     });
 
     it('asks the server for this sitting by id', async () => {
       mockFetchJson(quiz.profile);
-      await mountGameOver(quiz.component);
+      await mountAndFetchProfile(quiz.component);
       expect(vi.mocked(fetch)).toHaveBeenCalledWith(
         `${HOST}/api/statistics?session_id=${SESSION}`,
       );
@@ -34,41 +34,41 @@ for (const quiz of profiledGameOvers) {
 
     it('fetches once on mount', async () => {
       mockFetchJson(quiz.profile);
-      await mountGameOver(quiz.component);
+      await mountAndFetchProfile(quiz.component);
       expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
     });
 
     for (const shown of quiz.showsOnSuccess) {
       it(`shows "${shown}" once the profile arrives`, async () => {
         mockFetchJson(quiz.profile);
-        expect((await mountGameOver(quiz.component)).text()).toContain(shown);
+        expect((await mountAndFetchProfile(quiz.component)).text()).toContain(shown);
       });
     }
 
     it('shows a placeholder rather than a result for an empty profile', async () => {
       mockFetchJson({});
-      expect((await mountGameOver(quiz.component)).text()).toContain(quiz.placeholder);
+      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.placeholder);
     });
 
     it('explains a failed request instead of showing an empty result', async () => {
       mockFetchRejected();
-      expect((await mountGameOver(quiz.component)).text()).toContain(quiz.errorMessage);
+      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.errorMessage);
     });
 
     it('treats a server error as a failed request', async () => {
       mockFetchStatus(500);
-      expect((await mountGameOver(quiz.component)).text()).toContain(quiz.errorMessage);
+      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.errorMessage);
     });
 
     it('hides the result panel while the error is showing', async () => {
       mockFetchRejected();
-      const wrapper = await mountGameOver(quiz.component);
+      const wrapper = await mountAndFetchProfile(quiz.component);
       expect(wrapper.text()).not.toContain(quiz.showsOnSuccess[0]);
     });
 
     it('retries the request when the retry button is pressed', async () => {
       mockFetchRejected();
-      const wrapper = await mountGameOver(quiz.component);
+      const wrapper = await mountAndFetchProfile(quiz.component);
       mockFetchJson(quiz.profile);
       await wrapper.find('button').trigger('click');
       await flushPromises();
@@ -77,7 +77,7 @@ for (const quiz of profiledGameOvers) {
 
     it('clears the error message on a successful retry', async () => {
       mockFetchRejected();
-      const wrapper = await mountGameOver(quiz.component);
+      const wrapper = await mountAndFetchProfile(quiz.component);
       mockFetchJson(quiz.profile);
       await wrapper.find('button').trigger('click');
       await flushPromises();

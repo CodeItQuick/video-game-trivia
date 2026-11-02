@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 import { HOST, SESSION } from '../../support/api';
-import { mockFetchHolding } from '../../support/fetch-stubs';
+import { mockFetchHolding, mockFetchSequence } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -70,19 +70,6 @@ const makeEndTurnResponse = (overrides: Record<string, unknown> = {}) => ({
   currentPlayerMMR: 2100,
   ...overrides,
 });
-
-// Set up fetch to return ask → answer → end-turn responses in sequence
-const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
-  let call = 0;
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockImplementation(() => {
-      const response = responses[call] ?? responses[responses.length - 1];
-      call++;
-      return Promise.resolve({ ok: true, json: () => Promise.resolve(response) });
-    }),
-  );
-};
 
 // Convenience: mount + flush the initial askQuestion call
 const mountGamePlayAndFlush = async (options: MountOptions = {}, askOverrides: Record<string, unknown> = {}) => {
@@ -272,8 +259,9 @@ describe('GamePlay – answerQuestion fetch', () => {
     group.vm.$emit('buttonClick', '2');
     await flushPromises();
 
+    // answerCount: 4, src/quizzes/developer/developer-quiz.definition.ts:16
     const buttons = group.props('buttons') as { disabled?: boolean }[];
-    expect(buttons.every(b => b.disabled)).toBe(true);
+    expect(buttons.map(b => b.disabled)).toEqual([true, true, true, true]);
 
     releaseAnswer();
     await flushPromises();
@@ -368,7 +356,7 @@ describe('GamePlay – gameOver event', () => {
 
   it('emits gameOver when the backend signals the game is over', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
-    expect(wrapper.emitted('gameOver')).toBeTruthy();
+    expect(wrapper.emitted('gameOver')).toEqual([[3500]]);
   });
 
   it('emits gameOver carrying the MMR alone, since there is no name', async () => {
@@ -393,7 +381,7 @@ describe('GamePlay – gameOver event', () => {
     await flushPromises();
     await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
     await flushPromises();
-    expect(wrapper.emitted('gameOver')).toBeFalsy();
+    expect(wrapper.emitted('gameOver')).toBeUndefined();
   });
 
   it('does not emit gameOver when gameOver field is missing from the response', async () => {
@@ -402,6 +390,6 @@ describe('GamePlay – gameOver event', () => {
     await flushPromises();
     await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
     await flushPromises();
-    expect(wrapper.emitted('gameOver')).toBeFalsy();
+    expect(wrapper.emitted('gameOver')).toBeUndefined();
   });
 });
