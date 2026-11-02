@@ -2023,9 +2023,11 @@ pass when the system is broken.
 - The validator runs on the repo and the counts go into the skill's baseline
 
 ### QUIZ-516 · Thirteen assertions read the expected value from a name, six of them from the code under test
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the literal-expected-value check added to `validate-tests.mjs`
 on 2026-11-02 (`dd2f776`). The validator exits 1 until this ticket is done.
+
+**Shipped:** 2026-11-02, `e73c205`. All 13 expected values are literals, with the source line in a comment where the value needs one. The factor-label test fixes the draw at 0, so its first factor is `communication`. `SITTING` and `DEV_ORIGIN` stay where they are inputs. The validator exits 0 with no warnings.
 
 Failures, where a wrong constant in `src` still passes:
 - `server/tests/drafted-topics.test.js:48` and `:77`: `MAX_DRAFTED_TAGS` from
@@ -22023,4 +22025,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
 | QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
 | QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | No        |
-| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | No        |
+| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
