@@ -117,6 +117,12 @@ describe('2. An assertion that checks too little', () => {
                 assert.equal(total, 3, 'total < cap');
             });
         `, passes(1));
+
+        check('fails on === with chai to.eq(true)', spec`
+            it('scores three', () => {
+                expect(score === 3).to.eq(true);
+            });
+        `, fails(1, { folded: ['spec.test.ts:2: comparison inside the assertion; compare with a matcher so a failure shows both values'] }));
     });
 
     describe('a boolean collapsed by every, some, has or a similar call', () => {
@@ -187,6 +193,31 @@ describe('2. An assertion that checks too little', () => {
         check('passes when the matcher is not a boolean one', spec`
             it('counts the matches', () => {
                 expect(answers.filter(answer => answer.has(1)).length).toBe(2);
+            });
+        `, passes(1));
+
+        // QUIZ-515: game.test.ts asserts with chai, and these six went unseen.
+        check('warns on some with chai to.eq(true)', spec`
+            it('logs the correct answer', () => {
+                expect(messages.some(message => message.includes('correct'))).to.eq(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.some')] }));
+
+        check('warns on every with chai to.be.true', spec`
+            it('fills every answer slot', () => {
+                expect(answers.every(answer => answer !== '')).to.be.true;
+            });
+        `, passes(1, { weak: [COLLAPSED('x.every')] }));
+
+        check('warns on some with chai to.not.equal(true)', spec`
+            it('logs no wrong answer', () => {
+                expect(messages.some(message => message.includes('incorrectly'))).to.not.equal(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.some')] }));
+
+        check('passes chai to.eq(false) on a value that is already a boolean', spec`
+            it('has no winner yet', () => {
+                expect(game.currentPlayerWon()).to.eq(false);
             });
         `, passes(1));
     });

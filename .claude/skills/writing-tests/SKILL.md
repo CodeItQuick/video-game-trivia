@@ -92,6 +92,10 @@ passes, because the code and the test read the same constant.
 | A SCREAMING_CASE name imported from the code under test, as the expected value | 6 in 3 files | failure |
 | A module-level `const` that names a literal, as the expected value | 7 in 2 files | warning |
 
+Later on 2026-11-02, QUIZ-515 taught the boolean checks chai. The collapsed
+boolean found 6 more, all in `domain/tests/game.test.ts`, which asserts with
+`.to.eq(true)`. The folded comparison found 0.
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
@@ -246,6 +250,7 @@ The validator reports at three levels:
   counts them as warnings. Each one is correct only where "it exists" is the
   whole contract. `expect(list.every(…)).toBe(true)` and `Array.isArray(…)`
   collapse a value to a boolean, so a failure reports `false` and hides it.
+  Chai counts the same: `.to.eq(true)`, `.to.equal(false)` and `.to.be.true`.
   Warning. `expect(list.filter(…)).toEqual([])` shows the value.
 - **The expected value is a literal.** Write `toBe(2)`, not `toBe(MAX_DRAFTED_TAGS)`.
   A SCREAMING_CASE name imported from the code under test, and read as the
@@ -556,3 +561,10 @@ and ask the user.
   line next to the literal: `toBe(2000); // Player.mmr, domain/src/player.ts:6`.
 - **Splitting a test into one assertion each.** That lowers what the suite
   detects (software_testing-97). Split by behavior.
+- **Finding an object with `includes`.** `includes`, `indexOf` and a `Set`
+  compare objects and arrays by reference, and each parsed JSON payload is a
+  new object. So `second.filter(q => first.includes(q))` is always `[]`, and
+  the test passes whatever the app does. Two "not asked again" tests did this
+  until QUIZ-513, and both failed when they compared the stem text. Map each
+  payload to a string or a number first. No script checks this: a regex cannot
+  tell an array of objects from an array of strings.

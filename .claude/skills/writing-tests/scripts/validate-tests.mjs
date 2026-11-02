@@ -244,7 +244,9 @@ function topLevel(argument) {
 }
 
 const COMPARISON = /===?|!==?|<=?|>=?/;
-const BOOLEAN_MATCHER = /^\s*\.\s*(?:not\s*\.\s*)?(?:(?:toBe|toEqual|toStrictEqual)\s*\(\s*(?:true|false)\s*\)|(?:toBeTruthy|toBeFalsy)\s*\(\s*\))/;
+// Vitest, then chai: `.to.eq(true)`, `.to.equal(false)`, `.to.be.true`. QUIZ-515
+// found six chai ones in game.test.ts that the Vitest half alone did not see.
+const BOOLEAN_MATCHER = /^\s*\.\s*(?:not\s*\.\s*)?(?:(?:toBe|toEqual|toStrictEqual)\s*\(\s*(?:true|false)\s*\)|(?:toBeTruthy|toBeFalsy)\s*\(\s*\))|^\s*\.\s*to\s*\.\s*(?:not\s*\.\s*)?(?:(?:be\s*\.\s*)?(?:eq|equal|equals|eql)\s*\(\s*(?:true|false)\s*\)|be\s*\.\s*(?:true|false)\b)/;
 
 /**
  * `expect(a === b).toBe(true)` and `assert(a === b)`: the comparison runs
