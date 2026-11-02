@@ -162,7 +162,7 @@ If you do not know whether the test or the production code is wrong, follow
 - **Ledger:** `docs/research/practice/software_testing.md` and
   `docs/research/practice/code_quality.md`. Rebuild `references/evidence.md`
   from them with
-  `node .claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-tests docs/research/practice`.
+  `node $HOME/.claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-tests docs/research/practice`.
 - **Test folders:** `domain/tests frontend/test server/tests e2e`.
 - **Skill validator:**
   `node .claude/skills/writing-process-skills/scripts/validate-skill.mjs $HOME/.claude/skills/writing-tests`.
