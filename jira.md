@@ -2022,6 +2022,29 @@ pass when the system is broken.
   validator reports it
 - The validator runs on the repo and the counts go into the skill's baseline
 
+### QUIZ-516 · Thirteen assertions read the expected value from a name, six of them from the code under test
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the literal-expected-value check added to `validate-tests.mjs`
+on 2026-11-02 (`dd2f776`). The validator exits 1 until this ticket is done.
+
+Failures, where a wrong constant in `src` still passes:
+- `server/tests/drafted-topics.test.js:48` and `:77`: `MAX_DRAFTED_TAGS` from
+  `player-questioner.js`, which is 2
+- `domain/tests/branch-rating.test.ts:44` and `:95`: `UNPLAYED` from `branch-rating.ts`
+- `domain/tests/work-style-questioner.test.ts:196` and `:205`:
+  `WORK_STYLE_FACTOR_LABELS` from `work-style-question.ts`
+
+Warnings, where a local name hides the value:
+- `domain/tests/work-style-questioner.test.ts:19`, `:20`, `:65`, `:107` and
+  `:121`: `SITTING`, which is 99
+- `server/tests/app.test.js:516` and `:520`: `DEV_ORIGIN`
+
+**Acceptance Criteria:**
+- Each expected value is a literal, with its source line in a comment where the
+  value needs a reason
+- `SITTING` stays where it is an input, for example in `WINDOWS = SITTING / FACTORS`
+- `node .claude/skills/writing-tests/scripts/validate-tests.mjs` exits 0
+
 ---
 
 ## E3 — Question Banks
@@ -22000,3 +22023,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
 | QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
 | QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | No        |
