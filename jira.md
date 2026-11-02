@@ -1968,8 +1968,10 @@ branch passes the suite.
 - The vacuous test and its comment are removed
 
 ### QUIZ-513 · Two "not asked again" tests compare questions by reference and never fail
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the weak-assertion fixes on 2026-11-02.
+
+**Shipped:** 2026-11-02, `b293c04`. The test claim was out of date: a wrong answer comes back by design (QUIZ-079). Both tests now fix the draw at 0, answer `RIGHT_ON_A_ZERO_DRAW` from `server/tests/support/sittings.js`, assert that all ten answers were right, and compare stems with `stemsOf`. Each one fails when the second sitting uses another player. The fix also made the two "not blank" checks in `role-test-crediting.test.js` read stems, not 7-item arrays.
 
 `server/tests/returning-player.test.js` "is not asked a question they have
 already answered" and `server/tests/role-test-crediting.test.js` "is not asked
@@ -21995,6 +21997,6 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
 | QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | No        |
+| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
 | QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
 | QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | No        |
