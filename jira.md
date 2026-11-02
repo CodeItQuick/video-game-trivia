@@ -2004,9 +2004,11 @@ the file header names as the worst, is not tested in a browser.
 - Or the header and the loop say that only multiple choice is covered
 
 ### QUIZ-515 · The test validator misses two shapes that make an assertion vacuous
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the warning fixes on 2026-11-02, after the validator reported
 0 warnings.
+
+**Shipped:** 2026-11-02, `bcf0af9`. The collapsed-boolean and folded-comparison checks read chai `.to.eq`, `.to.equal` and `.to.be.true`/`false`, with five new validator cases. The by-reference `includes` is a Common Mistakes entry in `writing-tests`, since a regex cannot tell objects from strings. The repo run found 6 collapsed booleans, all in `domain/tests/game.test.ts`, recorded in the skill baseline. They stay as warnings.
 
 - A chai boolean, `expect(messages.some(…)).to.eq(true)`, in
   `domain/tests/game.test.ts`. The validator flags `.some` and `.every` only
@@ -22024,5 +22026,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
 | QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
-| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | Yes       |
 | QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
