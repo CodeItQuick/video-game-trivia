@@ -25,8 +25,11 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const DEFAULT_PATHS = ['domain/tests', 'frontend/test', 'server/tests', 'e2e'];
-const TEST_FILE = /\.(test|spec)\.(ts|js|mjs)$/;
+/** A project lists its test roots here. Without it, the validator reads the working directory. */
+const CONFIG = join('.claude', 'writing-tests', 'config.json');
+/** Folders that hold built or installed code. A folder whose name starts with `.` is skipped too. */
+const SKIPPED = new Set(['node_modules', 'dist', 'build', 'coverage']);
+const TEST_FILE = /\.(test|spec)\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/;
 
 const BRANCHES = [
     { pattern: /\bif\s*\(/g, name: 'if' },
@@ -702,8 +705,14 @@ function testFilesUnder(path) {
     if (statSync(path).isFile()) return TEST_FILE.test(path) ? [path] : [];
 
     return readdirSync(path, { withFileTypes: true }).flatMap(entry =>
-        entry.name === 'node_modules' ? [] : testFilesUnder(join(path, entry.name)),
+        SKIPPED.has(entry.name) || entry.name.startsWith('.') ? [] : testFilesUnder(join(path, entry.name)),
     );
+}
+
+/** The roots in the project's config file, or the working directory. */
+function defaultRoots() {
+    if (!statSync(CONFIG, { throwIfNoEntry: false })) return ['.'];
+    return JSON.parse(readFileSync(CONFIG, 'utf8')).roots;
 }
 
 /**
@@ -860,7 +869,7 @@ export function main(argv) {
     // `--info` adds context lines for the file being edited. They never fail a run.
     const info = argv.includes('--info');
     const named = argv.slice(2).filter(argument => argument !== '--info');
-    const files = (named.length ? named : DEFAULT_PATHS).flatMap(testFilesUnder);
+    const files = (named.length ? named : defaultRoots()).flatMap(testFilesUnder);
 
     const merged = {};
     const definitions = new Map();

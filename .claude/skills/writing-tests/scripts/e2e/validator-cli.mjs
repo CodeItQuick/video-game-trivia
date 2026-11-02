@@ -30,7 +30,7 @@ export const spec = strings => ({ 'spec.test.ts': code(strings) });
  * `flags` go to the CLI before the folder, such as `--info`.
  * Returns its exit code and its report. The folder is removed after the test.
  */
-function validate(context, files, flags) {
+function validate(context, files, flags, paths) {
     const folder = mkdtempSync(join(tmpdir(), 'validate-tests-'));
     context.after(() => rmSync(folder, { recursive: true }));
     Object.entries(files).forEach(([name, source]) => {
@@ -38,7 +38,7 @@ function validate(context, files, flags) {
         writeFileSync(join(folder, name), source);
     });
 
-    const run = spawnSync(process.execPath, [VALIDATOR, ...flags, '.'], { cwd: folder, encoding: 'utf8' });
+    const run = spawnSync(process.execPath, [VALIDATOR, ...flags, ...paths], { cwd: folder, encoding: 'utf8' });
     return { status: run.status, report: run.stdout };
 }
 
@@ -88,6 +88,6 @@ export const passes = (files, findings = {}) => ({
 });
 
 /** One case: the validator's result on `files`, run with `flags`, is exactly `expected`. */
-export function check(title, files, expected, flags = []) {
-    it(title, context => assert.deepEqual(validate(context, files, flags), expected));
+export function check(title, files, expected, flags = [], paths = ['.']) {
+    it(title, context => assert.deepEqual(validate(context, files, flags, paths), expected));
 }

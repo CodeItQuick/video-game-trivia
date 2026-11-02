@@ -89,4 +89,40 @@ describe('7. What the validator reads as a test', () => {
             `,
         }, passes(0));
     });
+
+    describe('the files a run reads when no path is named', () => {
+        const branching = code`
+            it('scores an answer', () => {
+                if (answer.correct) expect(score).toBe(1);
+            });
+        `;
+        const NO_PATH = [];
+
+        check('reads every test file under the working directory', {
+            'src/score.test.ts': branching,
+            'test/score.spec.jsx': branching,
+        }, fails(2, {
+            controlFlow: [
+                'src/score.test.ts:2: if inside a test body (test starts line 1)',
+                'test/score.spec.jsx:2: if inside a test body (test starts line 1)',
+            ],
+        }), [], NO_PATH);
+
+        check('skips installed, built and hidden folders', {
+            'node_modules/lib/score.test.js': branching,
+            'dist/score.test.js': branching,
+            '.cache/score.test.js': branching,
+            'src/score.test.ts': code`
+                it('scores an answer', () => {
+                    expect(score).toBe(1);
+                });
+            `,
+        }, passes(1), [], NO_PATH);
+
+        check('reads only the roots in .claude/writing-tests/config.json', {
+            '.claude/writing-tests/config.json': '{ "roots": ["tests"] }\n',
+            'tests/score.test.ts': branching,
+            'scripts/score.test.ts': branching,
+        }, fails(1, { controlFlow: ['tests/score.test.ts:2: if inside a test body (test starts line 1)'] }), [], NO_PATH);
+    });
 });
