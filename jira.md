@@ -2143,6 +2143,179 @@ test still passes on the other path.
 - The warn case shows a hook branch that lets a test pass with less, or its
   title names the machine dependence
 
+### QUIZ-522 · The CORS test sends the origin that it expects back
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `namedLiteral` heuristic run on 2026-11-02.
+
+`allowedOrigin()` in `server/tests/app.test.js:484-492` sends
+`origin: DEV_ORIGIN`, and the dev tests expect that same origin back. If
+`server/src/app.js:41` becomes `origin: true`, `@fastify/cors` reflects any
+origin, and both tests still pass. The run checked this with a scratch mutant
+against `server/node_modules`, not with the repo suite. `e73c205` (QUIZ-516)
+made the expected side a literal and kept the input.
+
+**The cost:** CORS can open to every origin with no failing test.
+
+**Acceptance Criteria:**
+- A test sends an origin other than the dev origin and asserts that it is not
+  allowed
+
+### QUIZ-523 · Two claim tests pass with or without the tenant that they stub
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `environment` heuristic run on 2026-11-02.
+
+`server/tests/claim.test.js:164` "refuses a caller whose token does not
+verify" and `:202` "refuses a token that does not verify" stub a tenant and
+assert 401. With the tenant, a bad token gets 401 from `identity.refused`
+(`server/src/app.js:398`). Without it, the request gets 401 from
+`!tokens.configured` (`:405`). QUIZ-502's cost statement does not cover this.
+
+**The cost:** the token check can break, and both tests stay green.
+
+**Acceptance Criteria:**
+- Each test fails when the stub is removed, for example by asserting what
+  only a configured tenant returns
+
+### QUIZ-524 · No server test drives `DELETE /api/me` to success
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+`server/tests/claim.test.js:216` calls three `forget` methods itself (the
+`Promise.all` at `:226`). The route also calls `progress.forget`
+(`server/src/app.js:449`, added in `33059f4`), and the test does not. This is
+a copy of the wiring, not a check of it (`wiring-not-a-copy.md`).
+
+**The cost:** if the route drops a `forget`, no server test fails, and a
+deleted account keeps its data.
+
+**Acceptance Criteria:**
+- A test calls `DELETE /api/me` and asserts that each store forgets the player
+
+### QUIZ-525 · The motion e2e test runs the whole game twice for two behaviors
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+`e2e/motion.spec.ts:60` checks the staged entry, then reloads and replays the
+game for reduced motion (`:73-77`). It is now 19 lines, so the long-body
+warning does not see it.
+
+**The cost:** a failure in the first half hides the reduced-motion half, and
+the setup runs twice.
+
+**Acceptance Criteria:**
+- Staged entry and reduced motion are two tests
+
+### QUIZ-526 · Two MMR tests in `game.test.ts` pass with wrong gains
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+- `domain/tests/game.test.ts:305-322`: `midGain` is one Junior answer plus
+  one Mid answer, compared with one Junior answer. A flat 50 MMR a question
+  passes.
+- `:324-336`: the ranges overlap. If the code drops one Junior answer, the
+  gain is 185 to 245, and the assert allows 225 to 305.
+
+**The cost:** MMR by difficulty can break with no failing test.
+
+**Acceptance Criteria:**
+- Each test compares windows that a wrong rule cannot satisfy, with a fixed draw
+
+### QUIZ-527 · The leadership "never runs out" test misses blank stems
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `weak` heuristic run on 2026-11-02.
+
+`domain/tests/leadership-questioner.test.ts:15` reads the categories.
+`displayQuestionAndAnswers` sets `currentPole` before its empty-pool return
+(`domain/src/leadership-questioner.ts:117-122`), so a dry pool still gives a
+category. The stems can go blank and the test still passes.
+
+**The cost:** a sitting can run out of questions with no failing test.
+
+**Acceptance Criteria:**
+- The test asserts on the stems that it draws, not only the categories
+
+### QUIZ-528 · The quiz descriptions break the one-sentence rule of QUIZ-121
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `weak` heuristic run on 2026-11-02.
+
+QUIZ-121 asks for one sentence, and its Shipped note says that the test checks
+one sentence. The leadership, MBTI and work-style descriptions have two ("…
+There is no score and no right answer."). `e1230e1` retitled
+`frontend/test/quiz-registry/description.test.ts:13` to "ends as a sentence".
+
+**The cost:** the ticket and the data disagree, and no test decides which is
+right.
+
+**Acceptance Criteria:**
+- Either the rule allows the caveat sentence and QUIZ-121 says so, or the three
+  descriptions become one sentence and the test checks it
+
+### QUIZ-529 · The test validator misses shapes that the heuristic runs found
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the thirteen heuristic runs on 2026-11-02.
+
+Each gap lets a fix clear a warning and keep the weakness:
+
+- `weak`: `toBeTypeOf`, `expect.any(String)`, `expect.stringMatching(/./)` and
+  `not.toHaveLength(0)` are not flagged. Fixes used them at
+  `server/tests/belief-audit.test.js:45-50` and
+  `domain/tests/tiered-questioner.test.ts:451`. `toBeTruthy` on a collapsed
+  boolean is reported twice.
+- `copied`: `duplicatedHelpers` misses a copy in `function` and arrow form, and
+  a copy that differs only in types. The `sameNameHelpers` comment at
+  `validate-tests.mjs:828-834` cites a `sit` pair that no longer exists.
+- `held`: `HELD_READ` misses a derived name (`e2e/motion.spec.ts:14`, `:36`),
+  and the exemption accepts an awaited `expect` on a different element.
+- `network`: `NETWORK_CONTROLLED` matches `vi.mock(` or `msw` in a comment,
+  and `fetch(URL)` with a const passes.
+- `helperAmbient`: `${Date.now()}` in a template literal is not seen. It is
+  live at `server/tests/drafted-topics.test.js:135`, `:146` and `:155`.
+- `namedLiteral`: `LITERAL_CONST` reads only a `const` in column 0.
+- `longTest`: the 20-line count includes blank and comment lines. 10 of 11
+  past hits had 20 code lines or fewer.
+- `mockedOwn`: the message says "domain code" for a Vue component
+  (`validate-tests.mjs:564`, `:670-674`).
+
+**Acceptance Criteria:**
+- Each shape has a CLI case, and either a check or a line in `writing-tests`
+  that says why it stays unchecked
+
+### QUIZ-530 · `writing-tests` cites claims that do not say what its prose says
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `longTest` and `shared` heuristic runs on 2026-11-02.
+
+- `writing-tests/SKILL.md:344` cites software_testing-19 for long test bodies.
+  The claim measures execution time, not body lines.
+- `SKILL.md:341` cites software_testing-15 for shared state.
+- The third `shared` warn case, `total = add(0, 1)`, does not depend on test
+  order.
+
+**The cost:** an Invariant backed by a claim that does not say it reads as
+graded evidence, and it is not.
+
+**Acceptance Criteria:**
+- Each citation matches its claim, or the line names no claim
+
+### QUIZ-531 · Five test weaknesses that the heuristic runs read and did not run
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `helperSleep`, `longTest`, `weak` and `environment`
+heuristic runs on 2026-11-02. Each is from reading the code. No run confirms
+it.
+
+- `e2e/accessibility.spec.ts:89-96` passes on any click failure.
+- `e2e/support/candidate.ts:147`: `.catch(() => {})` hides a second click that
+  does not land. With `force: true`, Playwright skips the enabled check.
+- `server/tests/claim.test.js:92` "keeps the answer the account already had"
+  checks only that `wrongKeysFor(account)` is empty.
+- `server/tests/claim.test.js:179` depends on the machine's `AUTH0_*` values
+  since `unstubAllEnvs()` restores them.
+- `server/tests/app.test.js:465-561`: `buildAppWithNodeEnv` stores the string
+  `"undefined"` when `NODE_ENV` was unset.
+
+**Acceptance Criteria:**
+- Each item is confirmed with a run and filed or fixed, or closed as not a
+  defect
+
 ---
 
 ## E3 — Question Banks
@@ -22127,3 +22300,13 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt | P2 | No        |
 | QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt | P3 | No        |
 | QUIZ-521 | The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-522 | The CORS test sends the origin that it expects back                                                                           | E2 Tech Debt | P2 | No        |
+| QUIZ-523 | Two claim tests pass with or without the tenant that they stub                                                                | E2 Tech Debt | P2 | No        |
+| QUIZ-524 | No server test drives `DELETE /api/me` to success                                                                             | E2 Tech Debt | P2 | No        |
+| QUIZ-525 | The motion e2e test runs the whole game twice for two behaviors                                                               | E2 Tech Debt | P3 | No        |
+| QUIZ-526 | Two MMR tests in `game.test.ts` pass with wrong gains                                                                         | E2 Tech Debt | P2 | No        |
+| QUIZ-527 | The leadership "never runs out" test misses blank stems                                                                       | E2 Tech Debt | P2 | No        |
+| QUIZ-528 | The quiz descriptions break the one-sentence rule of QUIZ-121                                                                 | E2 Tech Debt | P3 | No        |
+| QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt | P3 | No        |
+| QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
