@@ -147,6 +147,40 @@ to `cbc15b7`:
 reads the variable shows whether the assert depends on it. A first pass that
 read the tests alone found no defect.
 
+## expected-value-is-not-a-formula.md
+
+Added on 2026-11-02.
+
+**Example:** `domain/tests/game.test.ts:641`, "rounds a share that does not
+divide evenly", reads `worth` from a random junior draw, MMR 40 to 60. It
+expects `Math.round(worth * 0.333)`, the formula at `domain/src/game.ts:95`.
+A `Math.floor` mutant passes on 19 of the 50 junior questions, and a
+`Math.ceil` mutant passes on the other 31.
+
+**Found by:** QUIZ-536, the rounding test above. It survives at HEAD. QUIZ-537
+holds two tests that check less than their titles, and a sibling test covers
+each:
+
+- `domain/tests/branch-rating.test.ts:19` says "six", and
+  `400 * THRESHOLD_TOP_TIER_QUESTIONS` passes for any value of the constant.
+  `:29` asserts the literal 2400.
+- `domain/tests/game.test.ts:819` says "as a gain", and no assert checks the
+  sign. `:628` checks a positive gain.
+
+Two relation defects lived only on the `sleak/frontend-audit` branch, at
+`5819a04`: `40 - gotRight` in `server/tests/returning-player.test.js:84`, and
+`first.questionsRemaining - gotRight` in
+`server/tests/role-test-crediting.test.js:150`. The draw was not seeded, so a
+sitting with ten wrong answers gave 0, and a server that never decrements
+passed. Neither reached main. HEAD asserts the literal 30 and a seeded
+`first.questionsRemaining - 10`.
+
+**Why no script:** 14 hits on 2026-11-02. 11 were live, and 3 came from
+snapshots of the 41 commits that `git log -G` found, from `2141338` to HEAD.
+The 2 false hits were `ordered[i - 1]?.factor` in
+`domain/tests/work-style-questioner.test.ts` before `f04de7a`, and the sort
+comparator at `domain/tests/game.test.ts:702`. QUIZ-538 holds them.
+
 ## expected-value-is-not-the-input.md
 
 Added on 2026-11-02.

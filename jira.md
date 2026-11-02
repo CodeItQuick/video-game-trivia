@@ -2461,6 +2461,64 @@ check for QUIZ-534.
 - Each shape is a counted check with CLI cases, or a written judgment in
   `SKILL.md`, decided against a count on at least one assert-style suite
 
+### QUIZ-536 · The partial-credit rounding test lets one wrong rounding pass on each run
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+`domain/tests/game.test.ts:641`, "rounds a share that does not divide
+evenly", reads `worth` from a random junior draw. It expects
+`Math.round(worth * 0.333)`, a copy of `domain/src/game.ts:95`. The junior
+bank prices its 50 questions at 40 to 60. A `Math.floor` mutant passes on 19
+of them, and a `Math.ceil` mutant passes on the other 31.
+
+**The cost:** the rounding of partial credit can break, and the test fails on
+some runs only.
+
+**Acceptance Criteria:**
+- The test fixes the question that it scores
+- Literal expected values tell `round` from both `floor` and `ceil`
+
+### QUIZ-537 · Two tests check less than their titles say
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+- `domain/tests/branch-rating.test.ts:19`, "asks six top-tier questions worth
+  of correct work", expects `400 * THRESHOLD_TOP_TIER_QUESTIONS`. It passes
+  for any value of the constant. `:29` asserts the literal 2400.
+- `domain/tests/game.test.ts:819`, "records partial credit as a gain",
+  compares the statistic with `mmrOf(game) - before`. No assert checks the
+  sign. `:628` checks a positive gain.
+
+**The cost:** small. A sibling test covers each gap, so no fault escapes the
+suite. Each test alone does not check its title.
+
+**Acceptance Criteria:**
+- Each test asserts the property that its title names, or the title names
+  what the test checks
+
+### QUIZ-538 · The `computed` warning flags an array index and a sort comparator
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+2 of 14 hits built no expected value:
+
+- `ordered[i - 1]?.factor` in `domain/tests/work-style-questioner.test.ts`,
+  before `f04de7a`: the arithmetic is an index.
+- `[...tags].sort((a, b) => recorded.indexOf(a) - recorded.indexOf(b))` at
+  `domain/tests/game.test.ts:702`: the arithmetic is in a comparator.
+
+The message also blanks a string literal. The hit at
+`domain/tests/branch-rating.test.ts:78` prints `label: ,` for
+`label: 'Staff'`.
+
+**The cost:** two false hits in fourteen, and a message that misquotes the
+code.
+
+**Acceptance Criteria:**
+- Arithmetic inside `[…]` or an arrow body does not count, with a CLI case
+  for each
+- The message quotes the expression with its strings
+
 ---
 
 ## E3 — Question Banks
@@ -22459,3 +22517,6 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | Yes       |
 | QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | Yes       |
 | QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | Yes       |
+| QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                      | E2 Tech Debt | P2 | No        |
+| QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
