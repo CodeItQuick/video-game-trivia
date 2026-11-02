@@ -533,7 +533,8 @@ Driving or deciding. Deciding hits are defects and get fixed. Driving hits move
 into a named helper, and the helper gets no `expect` that varies by iteration.
 A regex cannot tell the two apart: heuristic smell detectors misclassify over
 70% of instances (software_testing-59, moderate). The classification is the
-work, not the count.
+work, not the count. For a hit in a helper, the question that decides it is in
+`references/control-flow-in-a-helper.md`.
 
 ### 3. Stop
 
