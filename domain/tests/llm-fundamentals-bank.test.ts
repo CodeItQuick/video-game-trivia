@@ -4,6 +4,7 @@ import midQuestions from '../src/llm_fundamentals_questions/mid.js';
 import seniorQuestions from '../src/llm_fundamentals_questions/senior.js';
 import staffQuestions from '../src/llm_fundamentals_questions/staff.js';
 import { LLM_FUNDAMENTALS_CATEGORIES } from '../src/llm_fundamentals_questions/llm-fundamentals-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-346. The How LLMs Work bank is grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `LLMFundamentalsQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.

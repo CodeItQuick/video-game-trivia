@@ -4,6 +4,7 @@ import penetrationTesterQuestions from '../src/security_questions/penetration_te
 import securityEngineerQuestions from '../src/security_questions/security_engineer.js';
 import cisoQuestions from '../src/security_questions/ciso.js';
 import { SECURITY_CATEGORIES } from '../src/security_questions/security-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-283. The security bank is the eighth one grouped into subcategories
@@ -17,8 +18,6 @@ const bank = [
     ...securityEngineerQuestions,
     ...cisoQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `SecurityQuestioner` passes to `TieredQuestioner`, which is
 // easy, medium, hard, extreme. The file names are the rung names here.

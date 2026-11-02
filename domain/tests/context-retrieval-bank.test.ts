@@ -4,6 +4,7 @@ import midQuestions from '../src/context_retrieval_questions/mid.js';
 import seniorQuestions from '../src/context_retrieval_questions/senior.js';
 import staffQuestions from '../src/context_retrieval_questions/staff.js';
 import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context_retrieval_questions/context-retrieval-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-359. The topic picker reads the first tag of every question. A question
@@ -16,8 +17,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `ContextRetrievalQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.

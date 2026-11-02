@@ -4,6 +4,7 @@ import cleanCoderQuestions from '../src/code_quality_questions/clean_coder.js';
 import softwareCraftspersonQuestions from '../src/code_quality_questions/software_craftsperson.js';
 import principalEngineerQuestions from '../src/code_quality_questions/principal_engineer.js';
 import { CODE_QUALITY_CATEGORIES } from '../src/code_quality_questions/code-quality-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-211. The code quality bank is the fourth one grouped into subcategories
@@ -17,8 +18,6 @@ const bank = [
     ...softwareCraftspersonQuestions,
     ...principalEngineerQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `CodeQualityQuestioner` passes to `TieredQuestioner`, which is
 // easy, medium, hard, extreme. Here the file names happen to match the rung

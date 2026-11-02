@@ -4,6 +4,7 @@ import midQuestions from '../src/ai_code_review_questions/mid.js';
 import seniorQuestions from '../src/ai_code_review_questions/senior.js';
 import staffQuestions from '../src/ai_code_review_questions/staff.js';
 import { AI_CODE_REVIEW_CATEGORIES } from '../src/ai_code_review_questions/ai-code-review-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-398. The Reviewing AI-Generated Code bank is grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `AICodeReviewQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.

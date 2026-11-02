@@ -4,6 +4,7 @@ import midQuestions from '../src/llm_apis_questions/mid.js';
 import seniorQuestions from '../src/llm_apis_questions/senior.js';
 import staffQuestions from '../src/llm_apis_questions/staff.js';
 import { LLM_APIS_CATEGORIES } from '../src/llm_apis_questions/llm-apis-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-385. The Building on LLM APIs bank is grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `LLMApisQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.
