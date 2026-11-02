@@ -216,7 +216,8 @@ describe('Statistics.getNetMmr', () => {
         record(statistics, { correct: true, questionMmr: 250 });
         recordTimes(statistics, 3, { correct: false, questionMmr: 250 });
 
-        expect(statistics.getNetMmr()).toBeLessThan(0);
+        // One gain of 250 against three losses of 250: getNetMmr in src/statistics.ts.
+        expect(statistics.getNetMmr()).toBe(-500);
     });
 
     // getTotalMmrGained is the movement in the player's own MMR, which halves a

@@ -136,7 +136,8 @@ describe('WorkStyleQuestioner', () => {
     it('never returns zero partial credit, so every answer advances the game', () => {
         const questioner = new WorkStyleQuestioner();
         questioner.displayQuestionAndAnswers();
-        expect(questioner.answer(0).partialCredit).toBeGreaterThan(0);
+        // The lowest option weighs 1 of 5: answer() in src/questioners/work-style-questioner.ts.
+        expect(questioner.answer(0).partialCredit).toBe(0.2);
     });
 
     it('orders exactly five answer indices, 0 through 4', () => {
@@ -200,7 +201,7 @@ describe('WorkStyleQuestioner', () => {
         questioner.displayQuestionAndAnswers();
         const factor = questioner.getCurrentFactor();
 
-        expect(factor).toBeDefined();
+        expect(WORK_STYLE_FACTORS).toContain(factor);
         expect(questioner.getCurrentCategory()).toBe(WORK_STYLE_FACTOR_LABELS[factor!]);
         expect(questioner.displayCategory()).toContain('Work Style');
         expect(questioner.getCurrentQuestionTags()).toEqual([factor]);

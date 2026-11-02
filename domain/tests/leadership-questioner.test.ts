@@ -12,7 +12,7 @@ describe('LeadershipQuestioner', () => {
         const questioner = new LeadershipQuestioner();
         const categories = sitting(questioner, MOSTLY_AGREE);
         expect(categories).toHaveLength(24);
-        expect(categories.every(category => category !== '')).toBe(true);
+        expect(categories.filter(category => category === '')).toEqual([]);
     });
 
     it('splits a sitting evenly across the four dimensions', () => {

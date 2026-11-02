@@ -16,6 +16,7 @@ import {
     indicesOtherThan,
     lastCategoryLogged,
     mmrOf,
+    prompterOffering,
     questionerScoring,
     takeTurns,
 } from "./support/games.js";
@@ -236,10 +237,11 @@ describe('Questioner answer display', () => {
 describe('Game question details', () => {
     it('getLastQuestionDetails() exposes the explanation slot for the asked question', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(new Questioner(), consoleWrapper);
+        const questioner = new Questioner();
+        const game = new Game(questioner, consoleWrapper);
         game.add("Chet");
         game.askQuestion();
-        expect(typeof game.getLastQuestionDetails().explanation).to.eq('string');
+        expect(game.getLastQuestionDetails().explanation).to.eq(questioner.getCurrentQuestion()!.explanation());
     })
     it('getLastQuestionDetails() exposes a citations array even when the bank has none', () => {
         const consoleWrapper = new ConsoleWrapper();
@@ -495,9 +497,9 @@ describe('Game personality passthroughs', () => {
         game.askQuestion();
         game.answerQuestion(3);
 
-        const profile = game.getPersonalityScores();
-        expect(profile).not.toBeNull();
-        expect(Object.keys(profile as Record<string, number>)).toContain('EI');
+        // The first MBTI question is Extraversion, and Mostly Agree weighs 3:
+        // selectNextCategory and answerScores in mbti-questioner.ts.
+        expect(game.getPersonalityScores()).toEqual({ EI: 3, NS: 0, TF: 0, JP: 0 });
     });
 
     it('exposes a generic personality type for mbti', () => {
@@ -890,11 +892,6 @@ describe('GameRunner turn loop', () => {
     // The loop reads an answer from the prompter, then routes it to one of the
     // three scoring paths. The correct and wrong paths are exercised above
     // through Game; these two cover what only the loop decides.
-
-    /** A prompter that reads its answers in order, then offers none. */
-    function prompterOffering(answers: number[]) {
-        return { promptAnswer: () => answers.shift() ?? 0 };
-    }
 
     it('routes an answer worth partial credit to the partial credit path', async () => {
         const consoleWrapper = new ConsoleWrapper();

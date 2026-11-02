@@ -9,21 +9,21 @@ import {
 } from '../src/role-track.js';
 import type { Branch, RoleTrack } from '../src/role-track.js';
 
-const branch = (
+const branchOf = (
     id: string,
     questionerType: string | null = 'developer',
     dependsOn: string[] = [],
 ): Branch => ({ id, label: id, questionerType, dependsOn });
 
-const track = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test', branches });
+const trackWith = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test', branches });
 
 describe('trackProblems', () => {
     it('reports nothing for a track whose branches all name a registered questioner', () => {
-        expect(trackProblems(track([branch('one'), branch('two', 'concurrency', ['one'])]))).toEqual([]);
+        expect(trackProblems(trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]))).toEqual([]);
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
-        const problems = trackProblems(track([branch('databases', 'databses')]));
+        const problems = trackProblems(trackWith([branchOf('databases', 'databses')]));
 
         expect(problems).toEqual([
             'databases names questioner type databses, which no questioner answers to',
@@ -31,11 +31,11 @@ describe('trackProblems', () => {
     });
 
     it('accepts a branch with no bank yet, because null is not a typo', () => {
-        expect(trackProblems(track([branch('databases', null)]))).toEqual([]);
+        expect(trackProblems(trackWith([branchOf('databases', null)]))).toEqual([]);
     });
 
     it('reports a dependency on a branch outside the track', () => {
-        const problems = trackProblems(track([branch('security', 'security', ['api-design'])]));
+        const problems = trackProblems(trackWith([branchOf('security', 'security', ['api-design'])]));
 
         expect(problems).toEqual([
             'security depends on api-design, which is not a branch of this track',
@@ -43,7 +43,7 @@ describe('trackProblems', () => {
     });
 
     it('reports a branch that depends on itself', () => {
-        const problems = trackProblems(track([branch('concurrency', 'concurrency', ['concurrency'])]));
+        const problems = trackProblems(trackWith([branchOf('concurrency', 'concurrency', ['concurrency'])]));
 
         expect(problems).toContain('concurrency depends on itself');
     });
@@ -72,7 +72,10 @@ describe('backendDeveloperTrack', () => {
     });
 
     it('starts from a branch that depends on nothing', () => {
-        expect(backendDeveloperTrack.branches.some(branch => branch.dependsOn.length === 0)).toBe(true);
+        const roots = backendDeveloperTrack.branches.filter(branch => branch.dependsOn.length === 0);
+
+        // src/role-track.ts backendDeveloperTrack: two branches list no dependsOn.
+        expect(roots.map(branch => branch.id)).toEqual(['fundamentals', 'agile']);
     });
 });
 
@@ -96,7 +99,10 @@ describe('the AI-Assisted Developer track, E24', () => {
     });
 
     it('starts from a branch that depends on nothing', () => {
-        expect(aiAssistedDeveloperTrack.branches.some(branch => branch.dependsOn.length === 0)).toBe(true);
+        const roots = aiAssistedDeveloperTrack.branches.filter(branch => branch.dependsOn.length === 0);
+
+        // src/role-track.ts aiAssistedDeveloperTrack: two branches list no dependsOn.
+        expect(roots.map(branch => branch.id)).toEqual(['prompting', 'llm-fundamentals']);
     });
 });
 

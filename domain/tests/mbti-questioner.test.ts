@@ -18,7 +18,6 @@ describe('MBTI Questioner', () => {
 
         // The old version guarded the per-entry check with `question &&`, so a
         // missing question skipped it and the test still passed.
-        expect(question).toBeDefined();
         expect(question).toHaveLength(7); // question + 6 answers
         expect(question).not.toContain(undefined);
     });
@@ -47,54 +46,40 @@ describe('MBTI Questioner', () => {
         const questioner = new MBTIQuestioner();
         questioner.displayQuestionAndAnswers();
         questioner.answer(3);
-        const scores = questioner.getMBTIScores();
-        expect(scores).toBeDefined();
-        expect(scores.EI).toBeDefined();
-        expect(scores.NS).toBeDefined();
-        expect(scores.TF).toBeDefined();
-        expect(scores.JP).toBeDefined();
-        const totalScore = Math.abs(scores.EI) + Math.abs(scores.NS) + Math.abs(scores.TF) + Math.abs(scores.JP);
-        expect(totalScore).toBeGreaterThan(0);
+        // The first question is Extraversion (sign +1), and Mostly Agree weighs 3:
+        // mbti-questioner.ts selectNextCategory and answerScores.
+        expect(questioner.getMBTIScores()).toEqual({ EI: 3, NS: 0, TF: 0, JP: 0 });
     });
 
     it('should calculate MBTI personality type from scores', () => {
         const questioner = new MBTIQuestioner();
         playAnswering(questioner, 24, 2);
 
-        const mbtiType = questioner.calculateMBTIType();
-        expect(mbtiType).toBeDefined();
-        expect(mbtiType.length).toBe(4);
-        expect(mbtiType).toMatch(/^[EI][NS][TF][JP]$/);
+        // Slightly Agree with both poles of every pair cancels to zero, and a zero
+        // score reads as the positive pole: mbti-questioner.ts calculateMBTIType.
+        expect(questioner.calculateMBTIType()).toBe('ENTJ');
     });
 
     it('should provide category information', () => {
         const questioner = new MBTIQuestioner();
         questioner.displayQuestionAndAnswers();
-        const category = questioner.displayCategory();
-        expect(category).toContain('MBTI:');
-        expect(['Extraversion', 'Introversion', 'Sensing', 'Intuition', 'Thinking', 'Feeling', 'Judging', 'Perceiving']
-            .some(trait => category.includes(trait))).toBe(true);
+        // Every sitting opens on Extraversion: mbti-questioner.ts selectNextCategory.
+        expect(questioner.displayCategory()).toBe('MBTI: Extraversion');
     });
 
     it('should track current question details', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers();
-        const currentQuestion = questioner.getCurrentQuestion();
-        expect(currentQuestion).toBeDefined();
-        expect(currentQuestion?.message()).toBeDefined();
-        const mmr = questioner.getCurrentQuestionMmr();
-        expect(mmr).toBe(100);
-        const tags = questioner.getCurrentQuestionTags();
-        expect(tags.length).toBeGreaterThan(0);
+        const [stem] = questioner.displayQuestionAndAnswers();
+        expect(questioner.getCurrentQuestion()?.message()).toBe(stem);
+        expect(questioner.getCurrentQuestionMmr()).toBe(100);
+        // The first question comes from the Extraversion pool, keyed by its tag.
+        expect(questioner.getCurrentQuestionTags()).toContain('extraversion');
     });
 
     it('should provide answer ordering', () => {
         const questioner = new MBTIQuestioner();
         questioner.displayQuestionAndAnswers();
-        const ordering = questioner.getCurrentAnswerOrdering();
-        expect(ordering).toBeDefined();
-        expect(ordering.length).toBe(6); // Now 6 (for 6 answers)
-        expect(ordering).toEqual([0, 1, 2, 3, 4, 5]);
+        expect(questioner.getCurrentAnswerOrdering()).toEqual([0, 1, 2, 3, 4, 5]);
     });
 
     it('shows all four Likert labels and two empty slots', () => {

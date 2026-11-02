@@ -112,7 +112,7 @@ describe('TieredQuestioner', () => {
         const q = makeQuestioner();
         const result = q.displayQuestionAndAnswers();
         expect(result.length).toBe(7);
-        expect(result[0]).toBeTruthy();
+        expect(result[0]).toMatch(/^Question \d+\?$/); // a makeStubs stem
         expect(result[5]).toBe('');
         expect(result[6]).toBe('');
     });
@@ -253,7 +253,8 @@ describe('TieredQuestioner', () => {
         const key = citations.find(citation => citation.role === 'key');
         expect(key?.claimId).toBe('software_testing-17');
         expect(key?.grade).toBe('strong');
-        expect(key?.sources.length).toBeGreaterThan(0);
+        // The three sources src/generated/practice-citations.ts lists for that stem.
+        expect(key?.sources.map(source => source.n)).toEqual([18, 22, 23]);
     });
 
     it('getCurrentQuestion() reports no citations for a question outside any ledger', () => {
