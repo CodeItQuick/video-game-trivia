@@ -61,7 +61,8 @@ describe('Game turns', () => {
         await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
-        expect(messages.some(m => m.includes("correct answers"))).to.eq(true);
+        // displayMessages.ts:7. The counts and the MMR depend on the draw.
+        expect(messages.join('\n')).to.match(/\w+ now has \d+\/\d+ correct answers \(MMR: \d+\)/);
     });
 
     it('logs a player that joins, with their player number', () => {
@@ -531,7 +532,7 @@ describe('Game personality passthroughs', () => {
         // so the two extra slots are never populated.
         expect(details.answers).to.have.length(4);
         expect(details.questionText.length).to.be.greaterThan(0);
-        expect(details.answers.every(answer => answer !== '')).to.eq(true);
+        expect(details.answers.filter(answer => answer === '')).to.deep.equal([]);
     });
 
     it('points correctAnswerIndex at the answer the questioner scores as correct', () => {
@@ -671,7 +672,8 @@ describe('Game partial credit', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(consoleWrapper.getMessages().some(m => m.includes('Chet earned') && m.includes('50% credit'))).to.eq(true);
+        // game.ts:111. The MMR depends on the question drawn.
+        expect(consoleWrapper.getMessages().join('\n')).to.match(/Chet earned \d+ MMR \(50% credit\)\. Total MMR: \d+/);
     });
 });
 
@@ -901,8 +903,8 @@ describe('GameRunner turn loop', () => {
         await GameRunner.takeTurnsIn(game, prompterOffering([2]));
 
         const messages = consoleWrapper.getMessages();
-        expect(messages.some(m => m.includes('Question was partially answered correctly'))).to.eq(true);
-        expect(messages.some(m => m.includes('Question was incorrectly answered'))).to.eq(false);
+        expect(messages).to.include('Question was partially answered correctly');
+        expect(messages).to.not.include('Question was incorrectly answered');
     });
 
     it('stops the game when the prompter offers no answer', async () => {
@@ -923,7 +925,7 @@ describe('GameRunner turn loop', () => {
 
         await GameRunner.takeTurnsIn(game, prompterOffering([1]));
 
-        expect(consoleWrapper.getMessages().some(m => m.includes('Question was incorrectly answered'))).to.eq(true);
+        expect(consoleWrapper.getMessages()).to.include('Question was incorrectly answered');
         expect(mmrOf(game)).to.be.lessThan(before);
     });
 
