@@ -1950,6 +1950,23 @@ the server and the e2e specs are never linted. **The cost:** the lint step that
 - A `lint` script exists for each package, or one root script covers them
 - The first run's errors are filed or fixed, and its warnings are counted
 
+### QUIZ-512 · No route test reaches the null progress of a branch with no bank
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the control-flow fixes of the validator failures on 2026-11-02.
+
+`server/tests/track-rating.test.js` "carries no progress for a branch with no
+bank" filters the unbuilt branches and asserts on each one. Since QUIZ-127 every
+branch of the served track has a bank, so the list is empty and the test asserts
+nothing. The null at `server/src/app.js:554`, and the null rating above it, run
+in no route test. **The cost:** a change that sends progress for an unbuilt
+branch passes the suite.
+
+**Acceptance Criteria:**
+- A route test serves a track with one unbuilt branch, for example through an
+  injected track list
+- That test asserts `progress` and `rating` are `null` for the unbuilt branch
+- The vacuous test and its comment are removed
+
 ---
 
 ## E3 — Question Banks
@@ -21919,3 +21936,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
 | QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
+| QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
