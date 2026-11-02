@@ -196,7 +196,7 @@ describe('2. An assertion that checks too little', () => {
             });
         `, passes(1));
 
-        // QUIZ-515: game.test.ts asserts with chai, and these six went unseen.
+        // A chai suite asserts only in these forms, so the Vitest forms alone miss it.
         check('warns on some with chai to.eq(true)', spec`
             it('logs the correct answer', () => {
                 expect(messages.some(message => message.includes('correct'))).to.eq(true);

@@ -253,8 +253,8 @@ function topLevel(argument) {
 }
 
 const COMPARISON = /===?|!==?|<=?|>=?/;
-// Vitest, then chai: `.to.eq(true)`, `.to.equal(false)`, `.to.be.true`. QUIZ-515
-// found six chai ones in game.test.ts that the Vitest half alone did not see.
+// Vitest, then chai: `.to.eq(true)`, `.to.equal(false)`, `.to.be.true`. A chai
+// suite asserts only in the second form, so the Vitest half alone misses it.
 const BOOLEAN_MATCHER = /^\s*\.\s*(?:not\s*\.\s*)?(?:(?:toBe|toEqual|toStrictEqual)\s*\(\s*(?:true|false)\s*\)|(?:toBeTruthy|toBeFalsy)\s*\(\s*\))|^\s*\.\s*to\s*\.\s*(?:not\s*\.\s*)?(?:(?:be\s*\.\s*)?(?:eq|equal|equals|eql)\s*\(\s*(?:true|false)\s*\)|be\s*\.\s*(?:true|false)\b)/;
 
 /**
@@ -460,7 +460,7 @@ export function checkFile(path, source, readImport = () => null) {
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
     // The body follows the callback's `=>` or its parameter list. The first `{`
     // after `test(` is the wrong one: in `async ({ page }) => {` it is the
-    // destructured parameter, which hid every Playwright body until 2026-11-01.
+    // destructured parameter, which hides every Playwright body.
     // Not `.test(`, which is a regex call such as `/^Maps/.test(description)`.
     const tests = testBodies(clean, '(?<!\\.)\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
     // Both helper shapes, and an optional type annotation before the `=`.
@@ -532,14 +532,14 @@ export function checkFile(path, source, readImport = () => null) {
         for (const hit of hitsIn(clean, span, [])) {
             warnings.push(`${path}:${hit.line}: ${hit.name} in a test-file helper (helper starts line ${span.line})`);
         }
-        // `const stamp = () => Date.now()` called from a test hides the clock one function out (QUIZ-505).
+        // `const stamp = () => Date.now()` called from a test hides the clock one function out.
         for (const { name, line } of uncontrolledIn(span, AMBIENT)) helperAmbient.push(`${path}:${line}: ${name} in a test-file helper, and the file does not control it (helper starts line ${span.line})`);
         for (const { name, line } of uncontrolledIn(span, SLEEPS)) helperSleeps.push(`${path}:${line}: ${name} in a test-file helper (helper starts line ${span.line})`);
     }
 
     // A hook callback is neither a test nor a named helper, so neither scan
     // above reads it. A setup that branches decides what every test runs
-    // against (QUIZ-505). A hook inside a helper or a test, and a helper inside
+    // against. A hook inside a helper or a test, and a helper inside
     // the hook, are already read by those scans.
     const hookFlow = [];
     const inside = (inner, outer) => inner.start > outer.start && inner.end < outer.end;
@@ -577,8 +577,8 @@ const OWN_MODULE_MOCK = /\b(?:vi|jest)\.mock\s*\(\s*['"`]((?:\.{1,2}\/|\/|@\/)[^
 /**
  * Over this many lines, a test body is a warning. Test size is one of the two
  * flakiness factors with a strong measured effect (software_testing-84), and
- * long tests are the flakiest (-19). Set on 2026-11-01 just above the 99th
- * percentile of the repo's 1,144 test bodies: median 4 lines, p99 18, max 30.
+ * long tests are the flakiest (-19). Set just above the 99th percentile
+ * of one measured suite of 1,144 test bodies: median 4 lines, p99 18, max 30.
  */
 export const LONG_TEST_LINES = 20;
 
@@ -586,8 +586,8 @@ export const LONG_TEST_LINES = 20;
 const assignmentTo = name => new RegExp(`(?<![.\\w$])${name}\\s*(?:[-+*/%]?=(?![=>])|\\+\\+|--)|(?:\\+\\+|--)\\s*${name}\\b`, 'g');
 
 /**
- * The checks added on 2026-11-01 from the flakiness and readability claims in
- * docs/research/practice/software_testing.md. Failures are exact patterns,
+ * The checks from the flakiness and readability claims in
+ * references/evidence.md. Failures are exact patterns,
  * warnings are heuristics a reader judges, and info is context for the one
  * file being edited, printed only with `--info`.
  */
@@ -655,7 +655,7 @@ function flakeAndReadingFindings(path, source, clean, tests) {
         if (lines > LONG_TEST_LINES) found.longTests.push(`${path}:${span.line}: test body is ${lines} lines, over ${LONG_TEST_LINES}`);
 
         // Info: a let that the test reassigns. A `for (let i = 0; …; i++)` counter
-        // is loop state, and the `for` already fails as control flow (QUIZ-504).
+        // is loop state, and the `for` already fails as control flow.
         for (const declaration of body.matchAll(/(?<!\bfor\s*\(\s*)\blet\s+([A-Za-z_$][\w$]*)/g)) {
             // Read from just past the name, so the declaration's own `= …` cannot match.
             const after = body.slice(declaration.index + declaration[0].length);
@@ -784,10 +784,10 @@ const STRING_VALUE = /^(['"`])(?:\\.|(?!\1)[^\\$])*\1\s*;?$/;
  * whatever each file calls it.
  *
  * Only those two kinds are compared, because only they carry their meaning in
- * their own text. `const bank = [...juniorQuestions, ...]` reads the same in
- * six bank tests and names six different banks through the imports, and
+ * their own text. `const items = [...firstItems, ...]` reads the same in
+ * six tests and names six different lists through the imports, and
  * `createRequire(import.meta.url)` is boilerplate that never changes. Both
- * were in the name-matched report on 2026-11-01. `let` is per-file state.
+ * appeared in a name-matched report. `let` is per-file state.
  */
 export function definitionsIn(source) {
     const clean = blankNoise(source);
@@ -820,7 +820,7 @@ export function definitionsIn(source) {
  * The cost of a copy is the change that reaches one copy and not the other
  * (code_quality-48). Comparing names got that wrong both ways: it failed
  * boilerplate that never changes and helpers that share only a name, which
- * QUIZ-054 could clear only by renaming, and a rename cleared a real copy just
+ * only a rename could clear, and a rename cleared a real copy just
  * as well. Comparing bodies catches the renamed copy and lets the rest through.
  */
 export function duplicatedHelpers(byFile) {
@@ -845,8 +845,8 @@ export function duplicatedHelpers(byFile) {
  * One helper name with different bodies in two spec files.
  *
  * Not a copy, so not a failure. It can be a copy that already drifted:
- * `sit` in requeue.test.js and returning-player.test.js both start a sitting
- * through the API, with different parameters. Read both, and move them to
+ * two `signIn` helpers both start a session through the API, with
+ * different parameters. Read both, and move them to
  * support/ only if they must change together.
  */
 export function sameNameHelpers(byFile) {
