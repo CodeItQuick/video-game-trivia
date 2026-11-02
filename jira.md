@@ -2317,7 +2317,15 @@ it.
   defect
 
 ### QUIZ-532 · `writing-tests` still reads as a Vitest skill in a Jest codebase
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commits `30a8ed0` and
+`5d9fe6a`. SKILL.md names the Jest and sinon forms, a run command for each
+runner, and the `advanceTimersByTimeAsync` fix. Step 2 runs
+`validate-heuristics.mjs` for each section's question, and covers code under
+test in the test file. A second fresh read, on
+`test/cache/refreshAheadCache.test.js`, found none of these gaps. It found that
+step 2 gave no class for a failure, and `5d9fe6a` fixed that.
 **Discovered by:** the proof run of the portable `writing-tests` on
 `cacheing-strategies` (Jest 30, CommonJS, no overlay) on 2026-11-02. A fresh
 subagent followed `$HOME/.claude/skills/writing-tests/SKILL.md` on
@@ -22347,4 +22355,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt | P3 | No        |
 | QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
-| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | No        |
+| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
