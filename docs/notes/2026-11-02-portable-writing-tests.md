@@ -116,8 +116,14 @@ Its second run can be `verifying-tests` or `writing-test-heuristics`.
 
 ## Status
 
-Steps 1 to 7 are done, and the core moved to `$HOME/.claude/skills`. The
-tie-breaking count in the core is 0. Step 8 needs a target codebase.
+Steps 1 to 8 are done, and the core moved to `$HOME/.claude/skills`. The
+tie-breaking count in the core is 0.
+
+Step 8 ran read-only on `cacheing-strategies` (Jest 30, CommonJS, no overlay).
+The validator found all 31 test files, read the Jest forms, and reported 194
+hits. A sample of each failure section showed no false hit from Jest syntax.
+A fresh subagent then followed `SKILL.md` on one file. The gaps are in the
+prose, not the scripts, and QUIZ-532 holds them.
 
 One gap is known. The validator does not read a sinon sandbox as a setup, and
 its leak message still says "afterEach or afterAll".

@@ -2316,6 +2316,43 @@ it.
 - Each item is confirmed with a run and filed or fixed, or closed as not a
   defect
 
+### QUIZ-532 · `writing-tests` still reads as a Vitest skill in a Jest codebase
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the proof run of the portable `writing-tests` on
+`cacheing-strategies` (Jest 30, CommonJS, no overlay) on 2026-11-02. A fresh
+subagent followed `$HOME/.claude/skills/writing-tests/SKILL.md` on
+`test/cache/cacheAside.test.js`. The validator found all 31 test files and
+read the Jest forms. The prose is where the run stalled.
+
+- **Vitest-only prose.** SKILL.md:218-221 (restore), :241 (`vi.stubEnv`),
+  :253 (`vi.mock`), :278 (`vi.useFakeTimers`) and :381 (`vitest run`). The
+  validator already accepts `jest.replaceProperty`, `jest.mock` and
+  `jest.useFakeTimers`. The prose does not name them.
+- **Fake timers with an awaited timer.** Under fake timers, `await` on a real
+  `setTimeout` hangs unless the test calls `advanceTimersByTimeAsync`. The fix
+  table does not say so.
+- **Step 2 offers only "driving or deciding".** It points only to
+  `control-flow-in-a-helper.md`. The subagent found
+  `an-assert-that-can-fail.md` by grep. Step 2 has no map from a section key
+  to its heuristic file.
+- **Inline control flow that is the code under test.** `cacheAside.test.js`
+  writes the cache-aside logic in the test file, because `src` holds only a
+  `Map` wrapper. No class covers it, and "move it into a helper" fixes
+  nothing.
+- **`support/` stated as a fact.** SKILL.md:346 says that each test root has
+  one `support/` folder. This repository has none. The prose does not say to
+  make it with the first shared helper.
+- **Seam table against step 2.** SKILL.md:68-69 says that this skill reports
+  hits and the heuristics skill classifies them. Step 2 classifies.
+- **`has()` as a collapsed boolean.** In a cache, `has()` is the API under
+  test. 3 of the 5 `weak` hits in the file were false hits of this kind.
+
+**Acceptance Criteria:**
+- The SKILL.md prose names the Jest form beside each Vitest form
+- Step 2 sends each section key to its heuristic file
+- A second run on a Jest codebase, by a fresh reader, records no gap of these
+  kinds
+
 ---
 
 ## E3 — Question Banks
@@ -22310,3 +22347,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt | P3 | No        |
 | QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
+| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | No        |
