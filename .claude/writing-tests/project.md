@@ -79,6 +79,13 @@ Later on 2026-11-02, QUIZ-515 taught the boolean checks chai. The collapsed
 boolean found 6 more, all in `domain/tests/game.test.ts`, which asserts with
 `.to.eq(true)`. The folded comparison found 0.
 
+Later on 2026-11-02, QUIZ-535 added the `computed` warning. It found 11 hits
+here, not yet classified. Five copy a formula: `400 *
+THRESHOLD_TOP_TIER_QUESTIONS` in `branch-rating.test.ts`, two
+`Math.round(worth * …)` in `game.test.ts`, and two `2000 -
+FIRST_JUNIOR_DEV.mmr / 2` in `server/tests/app.test.js`. The rest relate two
+reads, echo an input, or sort by the actual value.
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 

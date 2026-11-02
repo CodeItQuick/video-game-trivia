@@ -2431,7 +2431,20 @@ run as QUIZ-533.
 - A fresh reader on an assert-style Mocha file records no gap of these kinds
 
 ### QUIZ-535 · `writing-tests` has no rule for loose equality or an expected value computed per row
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commit `c0d1465`.
+- **Computed expected value: a counted check.** The new `computed` warning has
+  6 CLI cases, and 348 tests pass. In three suites it found 35 hits, and 29
+  copied a formula. SKILL.md gives the deciding question and a parameter-row
+  example.
+- **Loose equality: a written judgment.** A copy of the built
+  `JavascriptKata` suite ran in the scratchpad with each of its 291
+  `assert.equal` calls changed to `strictEqual`. Both runs gave 317 passing
+  and 1 failing, so SKILL.md prefers `strictEqual` and adds no check.
+
+The one failing kata test, "can do battle" in `test_kata_3`, fails on both
+runs: it expects 0 hit points and gets -1.
 **Discovered by:** a fresh subagent that followed `writing-tests` on
 `JavascriptKata/test/folder_1/test_kata_11.spec.ts` on 2026-11-02, in the
 check for QUIZ-534.
@@ -22445,4 +22458,4 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
 | QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | Yes       |
 | QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | Yes       |
-| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | No        |
+| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | Yes       |
