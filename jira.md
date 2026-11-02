@@ -2361,6 +2361,59 @@ read the Jest forms. The prose is where the run stalled.
 - A second run on a Jest codebase, by a fresh reader, records no gap of these
   kinds
 
+### QUIZ-533 · The test validator does not read assert-style asserts or hook sleeps
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the proof run of the portable `writing-tests` on
+`JavascriptKata` (Mocha, chai `assert`, TypeScript) on 2026-11-02. The
+validator read the right 39 files and reported 0 hits at every level. Then a
+scratch spec, written outside that repository, showed what the 0 hides.
+
+- **A fixed sleep in a hook.** `beforeEach(function (done) { return
+  setTimeout(() => done(), delay); })` is in 38 specs there, and nothing
+  reports it. The hook scan reads control flow only.
+- **Weak chai `assert` forms.** `assert.isOk`, `assert.exists`,
+  `assert.isNotNull` and `assert.isArray` give no `weak` hit.
+- **A collapsed boolean in assert style.** `assert.isTrue(list.includes(1))`
+  gives no hit. `collapsedBooleans` reads `expect(` only.
+- **A folded comparison in assert style.** `assert.isTrue(a === b)`,
+  `assert.equal(a < b, true)` and `nodeAssert.ok(a < b)` give no hit. Only a
+  bare `assert(a < b)` fails.
+- **A weak `node:assert` form.** `nodeAssert.ok(a)` gives no hit.
+- **An imported constant as the expected value.** `assert.equal(count(),
+  MAX_UNITS)` gives no hit. `expect(count()).to.equal(MAX_UNITS)` fails.
+
+A 0 in an assert-style suite proves little until these are read. The probe
+files are in this session's scratchpad, and each item is one CLI case.
+
+**Acceptance Criteria:**
+- Each shape above has a failing case in its family file in
+  `$HOME/.claude/skills/writing-tests/scripts/e2e/`, and passes it
+- The run on `JavascriptKata` reports the 38 hook sleeps
+
+### QUIZ-534 · `writing-tests` says nothing about hooks or a suite that runs built output
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a fresh subagent that followed `writing-tests` on
+`JavascriptKata/test/folder_2/test_kata_3.spec.ts` on 2026-11-02, in the same
+run as QUIZ-533.
+
+- **A sleep in a hook.** "No fixed sleep" covers a test body and a helper.
+  It does not say what a sleep in a `beforeEach` is.
+- **A copied hook.** The copy rule covers named helpers and test bodies. The
+  same anonymous `beforeEach` is in 19 specs, and the skill does not say if
+  that counts.
+- **The run command for built output.** The skill gives `npx mocha <file>`.
+  There, the specs import `.js` paths that exist only under `dist/`. "Build
+  first" does not say to run the built file:
+  `npx mocha dist/test/folder_2/test_kata_3.spec.js`.
+- **Assert style in the prose.** The weak, collapsed and literal rules give
+  `expect` examples only. The reader of an assert-style suite does not know
+  that a 0 can be a blind spot.
+
+**Acceptance Criteria:**
+- The Invariants say what a hook may hold: control flow, sleeps and copies
+- "Running one file" covers a suite that runs its built output
+- A fresh reader on an assert-style Mocha file records no gap of these kinds
+
 ---
 
 ## E3 — Question Banks
@@ -22356,3 +22409,5 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
 | QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
+| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | No        |
+| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | No        |
