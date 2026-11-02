@@ -2069,6 +2069,60 @@ guesses 2 and 3.
 - Climbing and falling are two tests
 - The work-style case is split, or a comment says why it is one behavior
 
+### QUIZ-518 · `sitQuestions` keeps going after a refused start
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+Before `be5a2f5`, two setup helpers held `if (!body.gameInstanceMade) return body;`.
+A refused start returned quietly. `be5a2f5` moved the loop into
+`server/tests/support/sittings.js` `sitQuestions`, which does not check the
+start at all. A refused start sends `count` requests with
+`session_id=undefined`. This is from reading the code. No run of a refused
+start confirms it.
+
+**The cost:** a test that asserts an absence passes with no setup. Two use
+`sitQuestions` today: `server/tests/role-test-crediting.test.js:58` and
+`server/tests/returning-player.test.js:97`. The run's subagent named seven
+tests of this kind before `be5a2f5`.
+
+**Acceptance Criteria:**
+- A test shows what `sitQuestions` does after a refused start
+- `sitQuestions` fails on a refused start, or each absence test asserts the start
+
+### QUIZ-519 · The test validator does not scan `support/`, and `writing-tests` says it does
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+The validator reads `*.test` and `*.spec` files only. The CLI case "passes when
+the helper lives in support/, which is not a spec file" in
+`01-assertion-does-not-run.test.mjs:180` fixes that behavior.
+`writing-tests/SKILL.md:474` says the reverse: "The validator warns on control
+flow in helpers wherever they live". The `support/` modules, scanned as specs,
+give 71 `helper` hits in 16 files.
+
+**The cost:** the warning fixes on 2026-11-02 moved 34 hits into `support/`,
+and the report read 0. A cleared warning there reads as a fixed one.
+
+**Acceptance Criteria:**
+- `writing-tests/SKILL.md` and the CLI cases agree on whether `support/` is scanned
+- If `support/` is scanned, the 71 hits are counted in the skill's baseline
+
+### QUIZ-520 · The test validator reports one branch once for each nested helper
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+In `e2e/contrast.spec.ts` before `bdfdabe`, one ternary at line 14 sat inside
+helpers at lines 9, 11 and 12. The `helper` warning listed it three times.
+
+**The cost:** the hit count overstates the work. A count of 34 hits held 2
+duplicates.
+
+**Acceptance Criteria:**
+- A branch inside nested helpers is reported once, with a CLI case
+
 ---
 
 ## E3 — Question Banks
@@ -22049,3 +22103,6 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | Yes       |
 | QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
 | QUIZ-517 | Three domain tests check two behaviors each                                                                                   | E2 Tech Debt | P3 | No        |
+| QUIZ-518 | `sitQuestions` keeps going after a refused start                                                                              | E2 Tech Debt | P2 | No        |
+| QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt | P2 | No        |
+| QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt | P3 | No        |
