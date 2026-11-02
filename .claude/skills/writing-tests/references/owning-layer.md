@@ -1,10 +1,8 @@
 # Each behavior has one owning layer
 
-Added on 2026-11-02.
-
 **Rule:** Put all the cases for a behavior in the lowest layer that can
-observe it. The layers, from lowest to highest, are `domain/tests`,
-`server/tests`, `frontend/test` and `e2e`. The number of tests at each layer
+observe it. The layers, from lowest to highest, are unit, service or API,
+component or UI, and browser end-to-end. The number of tests at each layer
 follows from where the behaviors live. Do not aim for a shape.
 
 **Apply it:** Which is the lowest layer that can call the code and read the
@@ -14,20 +12,18 @@ layers above it add.
 **Backed in code:** nothing yet. Which layer can observe a behavior is a
 judgment about the code, not about the test text.
 
-**Example:** branch ratings.
+**Example:** order discounts.
 
-- `domain/tests/branch-rating.test.ts` owns the rating rules: every threshold,
-  and "no threshold means not started".
-- `server/tests` adds one case. The domain tests cannot see whether
-  `server/src/app.js:554` sends `null` for a branch with no bank. QUIZ-512
-  found that no route test reaches it.
-- `frontend/test` checks only that the page draws "Not started" from the
+- The unit tests own the discount rules: every threshold, and "no threshold
+  means no discount".
+- The service or API tests add one case. The unit tests cannot see whether the
+  route sends `null` for an order with no discount rule.
+- The component tests check only that the page draws "No discount" from the
   payload.
-- `e2e` adds nothing. No browser-only fact is involved.
+- The browser end-to-end tests add nothing. No browser-only fact is involved.
 
-**Evidence:** No graded claim supports or refutes the rule. The ledger
-`docs/research/practice/software_testing.md` grades the test shapes, and none
-of them passes:
+**Evidence:** No graded claim supports or refutes the rule. The ledger in
+`evidence.md` grades the test shapes, and none of them passes:
 
 - software_testing-44, folklore: "a suite must be mostly unit tests because
   the pyramid says so".
@@ -36,15 +32,18 @@ of them passes:
 - software_testing-43, unsupported: component tests find more defects than
   end-to-end tests.
 
-**Found by:** three gaps on 2026-11-02.
+**Found by:** three gaps in one repository.
 
-1. QUIZ-512: the domain owned "no bank means null progress", and no route test
+1. The unit layer owned a "no data means null" rule, and no route test
    checked the wiring.
-2. QUIZ-514: the frontend unit tests owned the double-click guard, and the e2e
-   test ran the browser timing for one answer style of two.
-3. The validator unit tests in `3e1d642` repeat cases that the CLI files in
-   `scripts/e2e/` already own. They add no defect that the CLI cases miss.
+2. The component tests owned a double-click guard, and the browser test ran
+   the timing for one input style of two.
+3. The unit tests of a validator repeated cases that its CLI tests already
+   owned. They added no defect that the CLI cases missed.
+
+This repository's instance is in `.claude/writing-tests/found-by.md`, where
+that file exists.
 
 **Why no script:** The cheapest proxy is a test title that appears in two
-packages. On 2026-11-02 it found 2 titles, both in `domain/tests` and
-`server/tests`. It catches none of the three gaps above, so it was rejected.
+packages. It found 2 titles, both in the unit and the service layers. It
+catches none of the three gaps above, so it was rejected.

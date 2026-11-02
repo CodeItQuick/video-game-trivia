@@ -1,7 +1,5 @@
 # A higher layer checks the wiring, not a copy of the cases
 
-Added on 2026-11-02. Split from `owning-layer.md`.
-
 **Rule:** A layer above the owning layer adds a test only for a fact that the
 owning layer cannot see. That fact is one of two kinds:
 
@@ -16,18 +14,21 @@ one case.
 
 **Backed in code:** three checks. None of them is a script yet.
 
-1. Every route in `server/src/app.js` has a server test. A text scan found 12
-   of 12 on 2026-11-02. No script runs it.
-2. Branch coverage on the route handlers. It catches QUIZ-512, because the
-   `null` branch at `server/src/app.js:554` runs in no test. This needs a test
-   run, so it belongs to `verifying-tests`.
+1. Every route has a service or API test. A text scan of the route
+   definitions can count this. No script runs it.
+2. Branch coverage on the route handlers. It catches a route that passes a
+   `null` result through, when that branch runs in no test. A test run with
+   coverage measures it.
 3. Mutation testing, per test. A test that kills no mutant that another test
-   misses is a copy. This needs a test run, so it belongs to `verifying-tests`.
+   misses is a copy. A test run with mutation testing measures it.
 
 **Evidence:** the same claims as `owning-layer.md`.
 
-**Found by:** QUIZ-512, QUIZ-514, and the validator unit tests in `3e1d642`,
-as listed in `owning-layer.md`.
+**Found by:** the three gaps that `owning-layer.md` lists: a route branch that
+no test reached, a browser test that ran the timing for one case of two, and
+unit tests that copied the CLI cases. This repository's instance is in
+`.claude/writing-tests/found-by.md`, where that file exists.
 
-**Why no script:** checks 2 and 3 are scripts, but not text scans. They stay
-here until `verifying-tests` ships them.
+**Why no script:** checks 2 and 3 are scripts, but not text scans. A test run,
+coverage or mutation, measures each one. They stay here until a script runs
+them.

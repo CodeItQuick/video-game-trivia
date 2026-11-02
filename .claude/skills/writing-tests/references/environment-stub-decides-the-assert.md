@@ -1,38 +1,46 @@
 # An environment stub must decide the assert
 
-Added on 2026-11-02.
-
 **Rule:** A test that sets an environment variable must fail when the
 variable has its other value. If the assert holds either way, the stub decides
 nothing, and the test checks less than its setup claims.
 
-**Apply it:** If the variable that this test sets had its other value, set or
-unset, would the test still pass? Read the code that reads the variable, not
+**Apply it:** Give the variable that this test sets its other value, set or
+unset. Does the test still pass? Read the code that reads the variable, not
 only the test. If yes, it is a defect. If no, the value is a controlled input:
 make sure that a hook puts it back.
 
-**Example:** `server/tests/claim.test.js` "refuses a caller whose token does
-not verify" stubs a tenant and asserts 401. With the tenant, a bad token gets
-401 from `identity.refused` (`server/src/app.js:398`). Without it, the same
-request gets 401 from `!tokens.configured` (`:405`). So the test passes if the
-stub is lost.
+**Example:** the code under test reads one variable:
 
-**Backed in code:** the `environment` warning in
-`.claude/skills/writing-tests/scripts/validate-tests.mjs` finds
-`process.env` in a test body. It exempts a whole file that calls `stubEnv`,
-so a stub that decides nothing does not show.
+```js
+function authorize(request) {
+  const issuer = process.env.AUTH_ISSUER;
+  if (!issuer) return 401;
+  if (!verify(request.token, issuer)) return 401;
+  return 200;
+}
+```
+
+The test "refuses a user whose token does not verify" stubs `AUTH_ISSUER` and
+asserts 401. With the stub, the bad token gets 401 from the `verify` check.
+Without it, the same request gets 401 from the `!issuer` check. So the test
+passes if the stub is lost.
+
+**Backed in code:** the `environment` warning in `scripts/validate-tests.mjs`
+finds `process.env` in a test body. It exempts a whole file that calls
+`stubEnv`, so a stub that decides nothing does not show.
 
 **Evidence:** software_testing-83 (strong) says that a test that reads the
 environment is non-deterministic. That claim backs the rule "no raw
 `process.env` in a test", which is an Invariant in `SKILL.md`. No claim grades
 this question. software_testing-59 (moderate) grades the detector.
 
-**Found by:** QUIZ-523. The two 401 tests in `server/tests/claim.test.js`.
-`cbc15b7` replaced each write with `vi.stubEnv` and fixed the leak, but it
-kept the asserts, so the defect survives at HEAD.
+**Found by:** two tests stubbed an identity variable and asserted 401. A later
+change restored the variable with a hook, but it kept the asserts, so the
+defect survived. This repository's instance is in
+`.claude/writing-tests/found-by.md`, where that file exists.
 
-**Why no script:** the past hits on 2026-11-02, from snapshots of `53ead59^`
-to `cbc15b7`:
+**Why no script:** the past hits, from snapshots across the fix commits in the
+source repository:
 
 | Class | Count |
 |---|---|

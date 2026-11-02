@@ -1,7 +1,5 @@
 # An assert must be able to fail
 
-Added on 2026-11-02.
-
 **Rule:** A weak matcher is correct only when presence, sign or range is the
 whole promise. Every other weak assert either checks less than the test knows,
 or it cannot fail at all.
@@ -12,16 +10,22 @@ the exact value. If an input comes from a random draw or the clock, control
 that input first, as "Fixing the shapes" in `SKILL.md` says. Then check the
 title: does an assert in the test check the property that the title names?
 
-**Example:** before `cede45e`, `e2e/motion.spec.ts:82` held
-`expect(s.animationName ?? s.duration).toBeTruthy()`. The object has the key
-`name`, not `animationName`, so `??` always gave `duration`, a string such as
-`'0s'`. A string is truthy, so the assert could not fail.
+**Example:** a test held this assert:
 
-**Backed in code:** the `weak` warning in
-`.claude/skills/writing-tests/scripts/validate-tests.mjs` finds eight weak
-matcher shapes and a boolean collapsed by `every`, `some` or `has`. It does not
-flag `toBeTypeOf`, `expect.any(String)`, `expect.stringMatching(/./)` or
-`not.toHaveLength(0)` (QUIZ-529).
+```js
+const order = { total: 0, status: 'open' };
+expect(order.amount ?? order.status).toBeTruthy();
+```
+
+The object has the key `total`, not `amount`, so `??` always gives `status`.
+`'open'` is a non-empty string. A non-empty string is truthy, so the assert
+cannot fail. `expect(order.total).toBe(0)` checks the promise.
+
+**Backed in code:** the `weak` warning in `scripts/validate-tests.mjs` finds
+eight weak matcher shapes and a boolean collapsed by `every`, `some` or `has`.
+It does not flag `toBeTypeOf`, `expect.any(String)`,
+`expect.stringMatching(/./)` or `not.toHaveLength(0)`. These shapes are known
+gaps in the detector.
 
 **Evidence:** software_testing-100 (moderate) says that written asserts observe
 less state than they can, and software_testing-97 (strong) says that more
@@ -30,13 +34,13 @@ check on part of the output finds nearly as many failures as a check on all of
 it. So a presence check stays where presence is the whole promise.
 software_testing-59 (moderate) grades the detector.
 
-**Found by:** QUIZ-527. `domain/tests/leadership-questioner.test.ts:15`,
-"never runs out of questions during a sitting", reads the categories. A dry
-pool still gives a category, so blank stems go unseen. It survives at HEAD.
-The count also found the `motion.spec.ts:82` assert above, and QUIZ-528.
+**Found by:** a test that a random pool never runs dry checked only that each
+draw had a category. An empty pool still gave a category, so blank items went
+unseen. This repository's instance is in `.claude/writing-tests/found-by.md`,
+where that file exists.
 
-**Why no script:** 114 distinct asserts on 2026-11-02, from snapshots of
-`85a3eb6` to `726cd91`:
+**Why no script:** 114 distinct asserts, from snapshots across the fix commits
+in the source repository:
 
 | Class | Count |
 |---|---|

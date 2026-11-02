@@ -23,10 +23,23 @@ const filesUnder = dir => readdirSync(dir).flatMap(name => {
     return /\.(md|mjs|js|ts)$/.test(name) ? [path] : [];
 });
 
-/** Each claim id cited in the skill, outside evidence.md, in first-seen order. */
+/**
+ * Each claim id cited in the skill, outside evidence.md, in first-seen order.
+ * Prose shortens a second id in one line: "software_testing-121 and -122", or
+ * "(-83)". A short `-<number>` after a space or `(` takes the area of the last
+ * full id on its line.
+ */
 export function citedIds(texts, areas) {
-    const pattern = new RegExp(`\\b(?:${areas.join('|')})-\\d+\\b`, 'g');
-    return [...new Set(texts.flatMap(text => text.match(pattern) ?? []))];
+    const pattern = new RegExp(`\\b(${areas.join('|')})-(\\d+)\\b|(?<=[\\s(])-(\\d+)\\b`, 'g');
+    const ids = [];
+    for (const line of texts.flatMap(text => text.split('\n'))) {
+        let area = null;
+        for (const [, full, number, short] of line.matchAll(pattern)) {
+            if (full) area = full;
+            if (area) ids.push(`${area}-${number ?? short}`);
+        }
+    }
+    return [...new Set(ids)];
 }
 
 /** The ledger row for `id`, as { id, claim, grade, boundary, sources: [numbers] }. */

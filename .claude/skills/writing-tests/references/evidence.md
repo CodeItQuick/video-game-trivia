@@ -144,6 +144,16 @@ Developers mock selectively and by architectural role: dependencies that make te
 - [Mock objects for testing java systems](https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop) (D. Spadini et al., 2018, 52 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9663-0)
 - [To Mock or Not to Mock? An Empirical Study on Mocking Practices](https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop) (D. Spadini et al., 2017, 30 citations, MSR 2017, DOI: 10.1109/msr.2017.61)
 
+### software_testing-34 (moderate)
+
+Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes
+
+**Boundary:** Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape
+
+**Sources:**
+
+- [Mock objects for testing java systems](https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop) (D. Spadini et al., 2018, 52 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9663-0)
+
 ### software_testing-36 (moderate)
 
 Test doubles can themselves introduce test smells and outright mistakes into test code
@@ -276,3 +286,13 @@ Identifiers made of words let developers find defects about 19% faster than sing
 **Sources:**
 
 - [Shorter identifier names take longer to comprehend](https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop) (Johannes C. Hofmeister et al., 2017, 138 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9621-x)
+
+### software_testing-122 (moderate)
+
+Longer descriptive identifier names help find semantic defects about 14% faster, the effect disappears when the defect is syntactic, and it appears for experienced developers rather than for less experienced ones
+
+**Boundary:** 88 Java developers in a web-based study; the benefit is specific to defects that require understanding the code rather than scanning it
+
+**Sources:**
+
+- [Descriptive Compound Identifier Names Improve Source Code Comprehension](https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop) (Andrea Schankin et al., 2018, 79 citations, 2018 IEEE/ACM 26th International Conference on Program Comprehension (ICPC), DOI: 10.1145/3196321.3196332)
