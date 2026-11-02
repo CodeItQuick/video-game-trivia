@@ -182,6 +182,13 @@ ledger grades came in:
   "Test names" below is house style, with no gate.
 - **One assertion per test.** software_testing-97 says the reverse. Split a
   test by behavior, never by assertion count.
+- **A test shape: pyramid, trophy, diamond or cone.** software_testing-44 grades
+  the pyramid prescription as folklore, and -43 is unsupported.
+
+**Heuristics, added on 2026-11-02.** A house rule that no claim grades, but
+that an observed failure supports, goes in `references/heuristics.md`, not in
+the Invariants. Each entry names its evidence status and the failures behind
+it. The first entry, H1, is about which layer owns a test.
 
 ## Invariants
 
@@ -471,7 +478,8 @@ existing test file, follow steps 1 to 4.
 
 ### Writing a new test
 
-1. Write the test in the shapes above.
+1. Decide which layer owns the behavior, with the heuristics in
+   `references/heuristics.md`. Write the test in the shapes above.
 2. Run the validator on that file, with `--info`:
    ```bash
    node .claude/skills/writing-tests/scripts/validate-tests.mjs --info <file>
