@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
 import { seededRandom } from './support/random.js';
-import { sitQuestions } from './support/sittings.js';
+import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.js';
 
 // The app reaches its stores through require, so an import here would build a
 // second in-memory store and read an empty one.
@@ -28,10 +28,10 @@ beforeEach(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-/** Sits the role test as this player, answering `count` questions. */
-async function sitRoleTest(playerId, count) {
-    const { start, asked } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count);
-    return { ...start, asked: asked.map(payload => payload.question) };
+/** Sits the role test as this player, answering `count` questions with `answerIndex`. */
+async function sitRoleTest(playerId, count, answerIndex = 1) {
+    const { start, asked, answers } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
+    return { ...start, asked: stemsOf(asked), answers };
 }
 
 /** The branches of the Backend Developer track that have a bank. */
@@ -147,12 +147,15 @@ describe('the tier a role sitting reaches', () => {
 });
 
 describe('a player who sits the role test twice', () => {
-    it('is not asked a question they already answered', async () => {
-        const first = await sitRoleTest(player, 10);
-        const second = await sitRoleTest(player, 10);
+    // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
+    // about right answers, and the draw is fixed so that every answer is right.
+    it('is not asked again a question they answered correctly', async () => {
+        vi.mocked(Math.random).mockReturnValue(0);
+        const first = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
+        const second = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        const repeated = second.asked.filter(stem => first.asked.includes(stem));
-        expect(repeated).toEqual([]);
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
     });
 
     it('does not filter one sitting by another player history', async () => {

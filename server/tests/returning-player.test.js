@@ -1,7 +1,7 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
-import { sitQuestions, sitUntilRecycled } from './support/sittings.js';
+import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, sitUntilRecycled, stemsOf } from './support/sittings.js';
 
 // The app reaches its stores through require, and this file is a module, so an
 // import here would build a second in-memory store and read an empty one.
@@ -27,6 +27,8 @@ beforeEach(async () => {
     player = `player-${nextPlayer}`;
 });
 
+afterEach(() => vi.restoreAllMocks());
+
 /** The start body, with the question, category and tags of each question asked. */
 const sittingSummary = ({ start, asked }) => ({
     ...start,
@@ -47,12 +49,17 @@ const sitAnonymously = async (questionerType, count) =>
     sittingSummary(await sitQuestions(handler.fastify, `questioner_type=${questionerType}`, count));
 
 describe('a player who comes back', () => {
-    it('is not asked a question they have already answered', async () => {
-        const first = await sitFor(player, 'frontend', 10);
-        const second = await sitFor(player, 'frontend', 10);
+    // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
+    // about right answers, and the draw is fixed so that every answer is right.
+    it('is not asked again a question they answered correctly', async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const query = `questioner_type=frontend&player_id=${player}`;
+        const first = await sitQuestions(handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
+        const second = await sitQuestions(handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        const repeated = second.asked.filter(stem => first.asked.includes(stem));
-        expect(repeated).toEqual([]);
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        const firstStems = stemsOf(first.asked);
+        expect(stemsOf(second.asked).filter(stem => firstStems.includes(stem))).toEqual([]);
     });
 
     // QUIZ-155. A spent branch comes round again rather than refusing. Under
