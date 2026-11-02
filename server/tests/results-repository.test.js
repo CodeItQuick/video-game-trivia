@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -7,10 +8,6 @@ const {
     PostgresResultsRepository,
     createResultsRepository
 } = require('../src/results-repository');
-
-// Resolves to https://api.0.0.1/sql, which the driver rejects before it opens a
-// socket, so an unreachable database costs the suite no network wait.
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 const SITTING = {
     sessionId: 'session-1',

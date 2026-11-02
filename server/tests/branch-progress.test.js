@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -7,10 +8,6 @@ const {
     InMemoryBranchProgress,
     PostgresBranchProgress
 } = require('../src/branch-progress');
-
-// Resolves to a host the driver rejects before it opens a socket, so an
-// unreachable database costs the suite no network wait.
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 const progressWithoutADatabase = () =>
     new PostgresBranchProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });

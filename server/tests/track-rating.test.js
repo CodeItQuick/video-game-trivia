@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+import { UNREACHABLE } from './support/database.js';
 
 /**
  * QUIZ-119. The tier a player reached is already stored per quiz. The track
@@ -8,8 +9,6 @@ import { readyApp } from './support/app.js';
  */
 const require = createRequire(import.meta.url);
 const { InMemoryPlayerTier, PostgresPlayerTier } = require('../src/player-tier');
-
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 const tierWithoutADatabase = () =>
     new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: { error: () => {} } });
