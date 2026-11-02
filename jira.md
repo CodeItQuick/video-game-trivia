@@ -2362,7 +2362,15 @@ read the Jest forms. The prose is where the run stalled.
   kinds
 
 ### QUIZ-533 · The test validator does not read assert-style asserts or hook sleeps
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commit `7001eb9`. 13 new
+CLI cases in families 02, 03 and 05, and 342 tests pass. The checks read
+chai `assert` and `node:assert` under any name that ends in `assert` or
+`Assert`, and a hook is read as a helper for clock reads and sleeps. The
+"every test asserts" check also counts `nodeAssert`, which was a false
+failure before. `JavascriptKata` reports its 38 hook sleeps.
+`trivia-dota-2` and `cacheing-strategies` report what they did before.
 **Discovered by:** the proof run of the portable `writing-tests` on
 `JavascriptKata` (Mocha, chai `assert`, TypeScript) on 2026-11-02. The
 validator read the right 39 files and reported 0 hits at every level. Then a
@@ -2391,7 +2399,15 @@ files are in this session's scratchpad, and each item is one CLI case.
 - The run on `JavascriptKata` reports the 38 hook sleeps
 
 ### QUIZ-534 · `writing-tests` says nothing about hooks or a suite that runs built output
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commits `7001eb9` and
+`4ca173c`. The Invariants read a hook as a helper, and say when a repeated
+hook is a copy. "Running one file" gives the built path of a spec. Step 1 says
+that a file with no hits still needs a read. A fresh read of
+`test/folder_1/test_kata_11.spec.ts` found none of these gaps. It found that a
+"none yet" sleep had no class and that the example dropped a subfolder, and
+`4ca173c` fixed both.
 **Discovered by:** a fresh subagent that followed `writing-tests` on
 `JavascriptKata/test/folder_2/test_kata_3.spec.ts` on 2026-11-02, in the same
 run as QUIZ-533.
@@ -2413,6 +2429,24 @@ run as QUIZ-533.
 - The Invariants say what a hook may hold: control flow, sleeps and copies
 - "Running one file" covers a suite that runs its built output
 - A fresh reader on an assert-style Mocha file records no gap of these kinds
+
+### QUIZ-535 · `writing-tests` has no rule for loose equality or an expected value computed per row
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a fresh subagent that followed `writing-tests` on
+`JavascriptKata/test/folder_1/test_kata_11.spec.ts` on 2026-11-02, in the
+check for QUIZ-534.
+
+- **Loose equality.** chai `assert.equal` and `node:assert` `equal` compare
+  with `==`, so `0` also matches `"0"` and `false`. The weak list names
+  neither, and `strictEqual` is not suggested.
+- **An expected value computed in a parameter row.** Line 57 there asserts
+  `assert.equal(totalCost, +amount * (1 - discount) * (1.08))`, the same
+  formula as the production code. The literal rule covers named constants
+  only, and "the test computing the answer it wants" shows a ternary only.
+
+**Acceptance Criteria:**
+- Each shape is a counted check with CLI cases, or a written judgment in
+  `SKILL.md`, decided against a count on at least one assert-style suite
 
 ---
 
@@ -22409,5 +22443,6 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
 | QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
-| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | No        |
-| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | No        |
+| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | Yes       |
+| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | Yes       |
+| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | No        |
