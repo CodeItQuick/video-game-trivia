@@ -45,7 +45,7 @@ describe('the topics a player drafts', () => {
 
         const sitting = await start(`&tags=${tooMany.map(encodeURIComponent).join(',')}`);
 
-        expect(sitting.draftedTags).toHaveLength(MAX_DRAFTED_TAGS);
+        expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
     });
 
     it('behave exactly as today when nothing is picked', async () => {
@@ -74,7 +74,7 @@ describe('the topics a quiz offers', () => {
         const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
         expect(tags.map(topic => topic.tag).sort()).toEqual([...new Set(bank.flatMap(question => question.tags()))].sort());
         expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
-        expect(maxTags).toBe(MAX_DRAFTED_TAGS);
+        expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
     });
 
     it('lists the most common topic first', async () => {

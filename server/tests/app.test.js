@@ -513,11 +513,11 @@ describe('boot', () => {
     });
 
     it('allows the dev frontend origin when NODE_ENV is dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnv('dev'))).toBe(DEV_ORIGIN);
+        expect(await allowedOrigin(buildAppWithNodeEnv('dev'))).toBe('http://localhost:5173');
     });
 
     it('tolerates whitespace around dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnv(' dev\n'))).toBe(DEV_ORIGIN);
+        expect(await allowedOrigin(buildAppWithNodeEnv(' dev\n'))).toBe('http://localhost:5173');
     });
 
     it('does not allow the dev frontend origin in production', async () => {
