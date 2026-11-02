@@ -32,18 +32,17 @@ describe('GET /api/track', () => {
     it('gives every branch the fields the page draws', async () => {
         const body = JSON.parse((await track()).body);
 
-        for (const branch of body.branches) {
-            expect(Object.keys(branch).sort())
-                .toEqual(['built', 'dependsOn', 'id', 'label', 'progress', 'questionerType', 'rating']);
-        }
+        const fields = ['built', 'dependsOn', 'id', 'label', 'progress', 'questionerType', 'rating'];
+
+        expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {
         const { branches } = JSON.parse((await track()).body);
 
-        for (const branch of branches) {
-            expect(branch.built, branch.id).toBe(branch.questionerType !== null);
-        }
+        const mismarked = branches.filter(branch => branch.built !== (branch.questionerType !== null));
+
+        expect(mismarked.map(branch => branch.id)).toEqual([]);
     });
 
     it('has a bank behind every branch as of QUIZ-127', async () => {
@@ -58,9 +57,9 @@ describe('GET /api/track', () => {
         const { branches } = JSON.parse((await track()).body);
         const ids = new Set(branches.map(branch => branch.id));
 
-        for (const branch of branches) {
-            for (const required of branch.dependsOn) expect(ids.has(required)).toBe(true);
-        }
+        const foreign = branches.flatMap(branch => branch.dependsOn).filter(required => !ids.has(required));
+
+        expect(foreign).toEqual([]);
     });
 
     it('answers 404 for a track that does not exist', async () => {

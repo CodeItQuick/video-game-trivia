@@ -5,16 +5,18 @@
  */
 const MAX_QUESTIONS = 200;
 
-export async function startSitting(app, questionerType) {
-    const startRes = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}` });
+/** Starts a sitting, sat by `playerId` when one is given. */
+export async function startSitting(app, questionerType, playerId) {
+    const player = playerId === undefined ? '' : `&player_id=${playerId}`;
+    const startRes = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}${player}` });
     const sessionId = JSON.parse(startRes.body).sessionId;
     // Game.askQuestion returns early without a player, so nothing gets scored.
     await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
     return sessionId;
 }
 
-export async function playToGameOver(app, questionerType) {
-    const sessionId = await startSitting(app, questionerType);
+export async function playToGameOver(app, questionerType, playerId) {
+    const sessionId = await startSitting(app, questionerType, playerId);
 
     for (let asked = 0; asked < MAX_QUESTIONS; asked++) {
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });

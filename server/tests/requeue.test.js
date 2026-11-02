@@ -1,5 +1,5 @@
 import { createRequire } from 'module';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
 
 /**
@@ -51,8 +51,8 @@ async function alreadyGotWrong(questions) {
     }
 }
 
-/** Starts a sitting for this player and asks `count` questions. */
-async function sit(count) {
+/** Starts a sitting for this player and asks `count` questions, each answered with `answerIndex`. */
+async function sit(count, answerIndex = 1) {
     const start = await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}&player_id=${player}` });
     const { sessionId } = JSON.parse(start.body);
 
@@ -62,19 +62,35 @@ async function sit(count) {
         const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
         // The payload's question is the stem followed by its answers.
         asked.push(JSON.parse(question.body).question[0]);
-        const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=${answerIndex}` });
         lastAnswer = JSON.parse(result.body);
     }
     return { sessionId, asked, lastAnswer };
 }
 
 describe('a question answered wrongly', () => {
-    it('is recorded as wrong, and a right answer is not', async () => {
-        const { lastAnswer } = await sit(1);
+    describe('with the draw fixed', () => {
+        // Math.random() at 0 picks the ordering [0,1,2,4] at
+        // tiered-questioner.ts:67, so the correct answer, original index 2,
+        // shows third: answer 3 is right and answer 1 is wrong.
+        const RIGHT = 3;
+        const WRONG = 1;
+        beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+        afterEach(() => vi.restoreAllMocks());
 
-        const queued = await answeredStore.wrongKeysFor(player, QUIZ);
+        it('is recorded as wrong', async () => {
+            const { lastAnswer } = await sit(1, WRONG);
 
-        expect(queued.size).toBe(lastAnswer.correctAnswer === true ? 0 : 1);
+            expect(lastAnswer.correctAnswer).toBe(false);
+            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(1);
+        });
+
+        it('is not recorded when the answer is right', async () => {
+            const { lastAnswer } = await sit(1, RIGHT);
+
+            expect(lastAnswer.correctAnswer).toBe(true);
+            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(0);
+        });
     });
 
     it('is asked again in the next sitting, ahead of the unseen ones', async () => {

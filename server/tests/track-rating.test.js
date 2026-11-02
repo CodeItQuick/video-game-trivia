@@ -129,9 +129,7 @@ describe('GET /api/track ratings', () => {
         // A branch with no bank rates null; that path is exercised in
         // domain/tests/branch-rating.test.ts, since this track has no such
         // branch left.
-        for (const branch of branches) {
-            expect(branch.rating, branch.id).not.toBeNull();
-        }
+        expect(branches.filter(branch => branch.rating === null).map(branch => branch.id)).toEqual([]);
     });
 
     it('rolls the branches up into one score for the role', async () => {
@@ -176,16 +174,17 @@ describe('GET /api/track ratings', () => {
     it('carries progress for every branch that has a bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        for (const branch of branches.filter(branch => branch.built)) {
-            expect(branch.progress, branch.id).toEqual({ progress: 0, complete: false });
-        }
+        const built = branches.filter(branch => branch.built);
+
+        expect(built.map(branch => branch.progress)).toEqual(built.map(() => ({ progress: 0, complete: false })));
     });
 
     it('carries no progress for a branch with no bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
         const unbuilt = branches.filter(branch => !branch.built);
 
-        for (const branch of unbuilt) expect(branch.progress, branch.id).toBeNull();
+        // Vacuous since QUIZ-127: this track has no unbuilt branch. QUIZ-512.
+        expect(unbuilt.filter(branch => branch.progress !== null)).toEqual([]);
     });
 
     it('reports progress on the branch a sitting actually answered', async () => {
@@ -223,8 +222,8 @@ describe('GET /api/track ratings', () => {
     it('rates every built branch as not started when no player is named', async () => {
         const branches = await branchesFor('');
 
-        for (const branch of branches.filter(branch => branch.built)) {
-            expect(branch.rating.level).toBe(0);
-        }
+        const built = branches.filter(branch => branch.built);
+
+        expect(built.map(branch => branch.rating.level)).toEqual(built.map(() => 0));
     });
 });
