@@ -150,6 +150,15 @@ consequence. Run this one first — it is a regex, not a test run.
 `adding-a-quiz` says a new quiz needs a factory test and a lobby-union update.
 This skill says what those tests may look like.
 
+## The seam with `writing-test-heuristics`
+
+| This skill | `writing-test-heuristics` |
+|---|---|
+| Is this test honestly written? | Which question decides each hit? |
+| Reads `references/*.md` before a new test | Writes `references/*.md` |
+| Reports hits | Counts and classifies hits |
+| `scripts/validate-tests.mjs` | `.claude/skills/writing-test-heuristics/scripts/validate-heuristics.mjs` |
+
 ## Scope
 
 **In:** the shape of a test in `domain/tests`, `frontend/test`, `server/tests`
@@ -198,7 +207,7 @@ fields:
   A rule without one is a preference, and it does not go in.
 - **Why no script:** what a script measured, or why a script cannot measure it.
 
-A heuristic leaves `references/` in one of two ways. If a ledger claim grades
+Use `writing-test-heuristics` to add one. A heuristic leaves `references/` in one of two ways. If a ledger claim grades
 it, move it to the Invariants. If a script can count it, move it to
 `scripts/validate-tests.mjs`.
 
