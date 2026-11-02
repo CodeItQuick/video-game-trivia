@@ -22,18 +22,16 @@ describe('every quiz resolves its own views', () => {
     expect(new Set(types).size, types.join(', ')).toBe(types.length);
   });
 
-  it('finds itself by its own questionerType, not the fallback', () => {
-    for (const quiz of quizRegistry) {
-      expect(quizDefinitionFor(quiz.questionerType).id, quiz.id).toBe(quiz.id);
-    }
-  });
+  for (const quiz of quizRegistry) {
+    it(`finds ${quiz.id} by its own questionerType, not the fallback`, () => {
+      expect(quizDefinitionFor(quiz.questionerType).id).toBe(quiz.id);
+    });
 
-  it('carries both result views, so neither renders the wrong one', () => {
-    for (const quiz of quizRegistry) {
-      expect(quiz.gameOverComponent, `${quiz.id} gameOverComponent`).toBeTruthy();
-      expect(quiz.statisticsComponent, `${quiz.id} statisticsComponent`).toBeTruthy();
-    }
-  });
+    it(`gives ${quiz.id} both result views, so neither renders the wrong one`, () => {
+      expect(quiz.gameOverComponent).toBeTruthy();
+      expect(quiz.statisticsComponent).toBeTruthy();
+    });
+  }
 
   it('falls back to the developer quiz only for a type nothing claims', () => {
     // The fallback itself is correct behaviour and stays. What must not happen

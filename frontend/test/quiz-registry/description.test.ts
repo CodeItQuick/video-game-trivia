@@ -7,12 +7,11 @@ import { quizRegistry } from '../../src/quiz-registry/quiz-registry';
  * a miss falls through to the developer entry.
  */
 describe('every quiz description', () => {
-  it('exists and is one sentence', () => {
-    for (const quiz of quizRegistry) {
-      expect(quiz.description, quiz.id).toBeTruthy();
-      expect(quiz.description.trim().endsWith('.'), quiz.id).toBe(true);
-    }
-  });
+  for (const quiz of quizRegistry) {
+    it(`exists and ends as a sentence for ${quiz.id}`, () => {
+      expect(quiz.description.trim()).toMatch(/^\S.*\.$/s);
+    });
+  }
 
   it('is distinct, so no two quizzes claim to measure the same thing', () => {
     const descriptions = quizRegistry.map(quiz => quiz.description);
@@ -20,18 +19,21 @@ describe('every quiz description', () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
-  it('names what the score measures rather than restating the label', () => {
-    for (const quiz of quizRegistry) {
-      expect(/^(Measures|Maps)\b/.test(quiz.description), quiz.id).toBe(true);
-    }
-  });
+  for (const quiz of quizRegistry) {
+    it(`names what the score of ${quiz.id} measures rather than restating the label`, () => {
+      expect(quiz.description).toMatch(/^(Measures|Maps)\b/);
+    });
+  }
 
-  it('says a survey has no score, so it cannot be read as a test', () => {
-    const surveys = quizRegistry.filter(quiz => quiz.answerStyle === 'likert');
+  const surveys = quizRegistry.filter(quiz => quiz.answerStyle === 'likert');
 
+  it('includes at least one survey', () => {
     expect(surveys).not.toHaveLength(0);
-    for (const survey of surveys) {
-      expect(survey.description, survey.id).toContain('no right answer');
-    }
   });
+
+  for (const survey of surveys) {
+    it(`says ${survey.id} has no score, so it cannot be read as a test`, () => {
+      expect(survey.description).toContain('no right answer');
+    });
+  }
 });
