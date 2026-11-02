@@ -1,6 +1,18 @@
+import { createRequire } from 'module';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { playToGameOver, startSitting } from './support/sittings.js';
 import { buildApp, buildHandler } from './support/app.js';
+import { answerQuestions, playTurns } from './support/turns.js';
+import { storeResults } from './support/results.js';
+
+const require = createRequire(import.meta.url);
+
+// The first question of each bank. A draw fixed at 0 asks it first.
+const FIRST_JUNIOR_DEV = require('../src/domain/dist/dev_questions/junior_dev.js').default[0];
+const FIRST_JUNIOR_TESTER = require('../src/domain/dist/software_testing_questions/junior_tester.js').default[0];
+
+// app.js:152 makes a session id with crypto.randomUUID().
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 describe('API endpoints', () => {
     let app;
@@ -14,14 +26,27 @@ describe('API endpoints', () => {
         sessionId = JSON.parse(res.body).sessionId;
     });
 
+    afterEach(() => vi.restoreAllMocks());
+
+    /**
+     * Starts a sitting with Math.random() at 0. The draw then picks the easy
+     * tier (tiered-questioner.ts:189), the tier's first question (:138) and the
+     * answer ordering [0,1,2,4] (:130), so the answers keep bank order and
+     * answer_idx=3 is the correct one.
+     */
+    async function startFixedSitting(questionerType) {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const res = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}` });
+        return JSON.parse(res.body).sessionId;
+    }
+
     describe('GET /api/', () => {
         it('returns 200 with a valid sessionId and developer questionerType by default', async () => {
             const res = await app.inject({ method: 'GET', url: '/api/' });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
             expect(body.gameInstanceMade).toBe(true);
-            expect(typeof body.sessionId).toBe('string');
-            expect(body.sessionId.length).toBeGreaterThan(0);
+            expect(body.sessionId).toMatch(UUID);
             expect(body.questionerType).toBe('developer');
         });
 
@@ -51,16 +76,18 @@ describe('API endpoints', () => {
         beforeEach(async () => {
         });
 
-        it('returns a non-empty question and category with the correct player name', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+        it('returns the drawn question and its category with the correct player name', async () => {
+            const fixedSessionId = await startFixedSitting('developer');
+
+            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
             expect(body.currentPlayer).toBe('player');
-            expect(typeof body.category).toBe('string');
-            expect(body.category.length).toBeGreaterThan(0);
-            expect(Array.isArray(body.question)).toBe(true);
-            expect(typeof body.question[0]).toBe('string');
-            expect(body.question[0].length).toBeGreaterThan(0);
+            // questioner.ts labels the easy tier.
+            expect(body.category).toBe('The category is Junior Developer');
+            // tiered-questioner.ts:143 answers the stem, four answers and two empty slots.
+            const { question, a, b, c, e } = FIRST_JUNIOR_DEV;
+            expect(body.question).toEqual([question, a, b, c, e, '', '']);
             expect(body.totalQuestionsAnswered).toBe(0);
             expect(body.totalQuestionsNeeded).toBe(10);
             expect(body.currentPlayerMMR).toBe(2000);
@@ -116,30 +143,27 @@ describe('API endpoints', () => {
                 const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
                 expect(JSON.parse(res.body).correctAnswer).toBe(false);
             });
-        });
 
-        it('returns a numeric MMR value after answering', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-            const body = JSON.parse(res.body);
-            expect(typeof body.currentPlayerMMR).toBe('number');
-            expect(body.currentPlayerMMR).toBeGreaterThan(0);
-        });
+            it('returns the MMR less half the question\'s worth after a wrong answer', async () => {
+                await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
 
-        // Answer order is shuffled per question, so whether answer_idx=1 is
-        // correct varies between runs. These assertions are the ones that hold
-        // either way: app.js builds questionReview for every answer, right or
-        // wrong. Anything that depends on correctness needs a fixed input, not
-        // a condition around the assertion.
-        it('returns questionReview with the question text and answers', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-            const body = JSON.parse(res.body);
+                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                // player.ts:34 deducts half the question's mmr from the starting 2000.
+                expect(JSON.parse(res.body).currentPlayerMMR).toBe(2000 - FIRST_JUNIOR_DEV.mmr / 2);
+            });
 
-            expect(typeof body.questionReview.questionText).toBe('string');
-            expect(body.questionReview.questionText.length).toBeGreaterThan(0);
-            expect(Array.isArray(body.questionReview.answers)).toBe(true);
-            expect(body.questionReview.answers.length).toBeGreaterThan(0);
-            expect(typeof body.questionReview.correctAnswerIndex).toBe('number');
-            expect(body.questionReview.userAnswerIndex).toBe(0);
+            it('returns questionReview with the question text and answers', async () => {
+                await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
+
+                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                expect(JSON.parse(res.body).questionReview).toMatchObject({
+                    questionText: FIRST_JUNIOR_DEV.question,
+                    answers: [FIRST_JUNIOR_DEV.a, FIRST_JUNIOR_DEV.b, FIRST_JUNIOR_DEV.c, FIRST_JUNIOR_DEV.e],
+                    // game.ts:173. The correct answer, original index 2, shows third.
+                    correctAnswerIndex: 2,
+                    userAnswerIndex: 0
+                });
+            });
         });
 
         it('returns an explanation on questionReview when the bank carries one', async () => {
@@ -148,16 +172,12 @@ describe('API endpoints', () => {
             // behind an `if` that was usually false, and would have failed the
             // moment the condition was removed. software_testing explains every
             // question.
-            const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=software-testing' });
-            const explainedSessionId = JSON.parse(startRes.body).sessionId;
+            const explainedSessionId = await startFixedSitting('software-testing');
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${explainedSessionId}` });
 
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${explainedSessionId}&answer_idx=1` });
-            const body = JSON.parse(res.body);
 
-            expect(body.questionReview).not.toBeNull();
-            expect(typeof body.questionReview.explanation).toBe('string');
-            expect(body.questionReview.explanation.length).toBeGreaterThan(0);
+            expect(JSON.parse(res.body).questionReview.explanation).toBe(FIRST_JUNIOR_TESTER.explanation);
         });
 
         it('returns a citations array on questionReview, empty for an unresearched bank', async () => {
@@ -167,8 +187,6 @@ describe('API endpoints', () => {
             // This session runs the developer bank, which is in no ledger. The
             // field must still be present: an absent array and an empty one
             // mean different things to the client.
-            expect(body.questionReview).not.toBeNull();
-            expect(Array.isArray(body.questionReview.citations)).toBe(true);
             expect(body.questionReview.citations).toEqual([]);
         });
 
@@ -192,7 +210,9 @@ describe('API endpoints', () => {
     });
 
     describe('GET /api/end-turn', () => {
+        // The fixed draw makes answer_idx=1 a wrong answer to the first junior question.
         beforeEach(async () => {
+            sessionId = await startFixedSitting('developer');
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
         });
@@ -203,8 +223,8 @@ describe('API endpoints', () => {
             const body = JSON.parse(res.body);
             expect(body.currentPlayer).toBe('player');
             expect(body.totalQuestionsAnswered).toBe(1);
-            expect(typeof body.currentPlayerMMR).toBe('number');
-            expect(body.currentPlayerMMR).toBeGreaterThan(0);
+            // player.ts:34 deducts half the question's mmr from the starting 2000.
+            expect(body.currentPlayerMMR).toBe(2000 - FIRST_JUNIOR_DEV.mmr / 2);
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
@@ -221,7 +241,9 @@ describe('API endpoints', () => {
     });
 
     describe('GET /api/statistics', () => {
+        // The fixed draw makes answer_idx=1 a wrong answer to the first junior question.
         beforeEach(async () => {
+            sessionId = await startFixedSitting('developer');
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
         });
@@ -239,11 +261,9 @@ describe('API endpoints', () => {
             expect(body.correctAnswers + body.incorrectAnswers).toBe(body.totalAttempts);
         });
 
-        it('returns an accuracyRate between 0 and 100', async () => {
+        it('returns an accuracyRate of 0 after one wrong answer', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            const body = JSON.parse(res.body);
-            expect(body.accuracyRate).toBeGreaterThanOrEqual(0);
-            expect(body.accuracyRate).toBeLessThanOrEqual(100);
+            expect(JSON.parse(res.body).accuracyRate).toBe(0);
         });
 
         it('returns developer questionerType for a developer session', async () => {
@@ -276,22 +296,8 @@ describe('API endpoints', () => {
             expect(JSON.parse(res.body).reviews).toEqual([]);
         });
 
-        /** Plays `count` questions and returns the stems in the order asked. */
-        async function answerQuestions(count) {
-            const stems = [];
-
-            for (let asked = 0; asked < count; asked++) {
-                const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-                stems.push(JSON.parse(question.body).question[0]);
-                await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-                await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
-            }
-
-            return stems;
-        }
-
         it('returns one review per answered question, in answer order', async () => {
-            const stems = await answerQuestions(3);
+            const stems = await playTurns(app, sessionId, 3, 1);
 
             const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
             const { reviews } = JSON.parse(res.body);
@@ -300,15 +306,19 @@ describe('API endpoints', () => {
         });
 
         it('returns a review carrying the answers and the answered index', async () => {
-            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=2` });
+            const fixedSessionId = await startFixedSitting('developer');
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
+            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=2` });
 
-            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${fixedSessionId}` });
             const [review] = JSON.parse(res.body).reviews;
-            // answer_idx is 1-based on the wire, 0-based in the review.
-            expect(review.userAnswerIndex).toBe(1);
-            expect(review.answers.length).toBeGreaterThan(0);
-            expect(typeof review.correctAnswerIndex).toBe('number');
+            expect(review).toMatchObject({
+                answers: [FIRST_JUNIOR_DEV.a, FIRST_JUNIOR_DEV.b, FIRST_JUNIOR_DEV.c, FIRST_JUNIOR_DEV.e],
+                // answer_idx is 1-based on the wire, 0-based in the review.
+                userAnswerIndex: 1,
+                // game.ts:173. The correct answer, original index 2, shows third.
+                correctAnswerIndex: 2
+            });
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
@@ -336,15 +346,7 @@ describe('API endpoints', () => {
 
         async function playFullSurvey() {
             const surveySessionId = await startSurvey();
-
-            for (let i = 0; i < 99; i++) {
-                await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
-                await app.inject({
-                    method: 'GET',
-                    url: `/api/answer-question?session_id=${surveySessionId}&answer_idx=${NEUTRAL_ANSWER_IDX}`
-                });
-            }
-
+            await answerQuestions(app, surveySessionId, 99, NEUTRAL_ANSWER_IDX);
             return surveySessionId;
         }
 
@@ -374,8 +376,9 @@ describe('API endpoints', () => {
             expect(Object.keys(body.personalityScores)).toHaveLength(9);
             expect(body.personalityScores.patience).toBe(50);
             expect(body.personalityScores['locus-of-control']).toBe(50);
-            expect(typeof body.personalityType).toBe('string');
-            expect(body.personalityType.length).toBeGreaterThan(0);
+            // Every factor ties at 50, and the strict > at work-style-questioner.ts:205
+            // keeps the first of WORK_STYLE_FACTORS, which is patience.
+            expect(body.personalityType).toBe('Patience');
         });
 
         it('does not award MMR for a survey', async () => {
@@ -408,7 +411,8 @@ describe('API endpoints', () => {
             // QUIZ-144. Nothing collects a name, so nothing is stored against
             // a finished sitting. The column keeps its older rows.
             expect(body.playerName).toBeNull();
-            expect(typeof body.completedAt).toBe('string');
+            // app.js:146 stamps it with new Date().toISOString().
+            expect(body.completedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
         });
 
         it('stores the same statistics the live session reports', async () => {
@@ -549,7 +553,7 @@ describe('GET /api/results', () => {
         const handler = buildHandler();
         app = handler.fastify;
         await app.ready();
-        for (const record of SITTINGS) await handler.resultsRepository.save(record);
+        await storeResults(handler.resultsRepository, SITTINGS);
     });
 
     afterEach(() => {
