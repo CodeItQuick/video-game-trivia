@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
 import { seededRandom } from './support/random.js';
+import { sitQuestions } from './support/sittings.js';
 
 // The app reaches its stores through require, so an import here would build a
 // second in-memory store and read an empty one.
@@ -27,25 +28,10 @@ beforeEach(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-async function sitRoleTest(playerId, count = 10) {
-    const app = handler.fastify;
-    const identity = playerId === null ? '' : `&player_id=${playerId}`;
-    const start = await app.inject({
-        method: 'GET',
-        url: `/api/?questioner_type=backend-developer${identity}`,
-    });
-    const body = JSON.parse(start.body);
-    if (!body.gameInstanceMade) return body;
-
-    const { sessionId } = body;
-
-    const asked = [];
-    for (let answeredSoFar = 0; answeredSoFar < count; answeredSoFar++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        asked.push(JSON.parse(question.body).question);
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-    }
-    return { ...body, asked, sessionId };
+/** Sits the role test as this player, answering `count` questions. */
+async function sitRoleTest(playerId, count) {
+    const { start, asked } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count);
+    return { ...start, asked: asked.map(payload => payload.question) };
 }
 
 /** The branches of the Backend Developer track that have a bank. */
@@ -56,9 +42,9 @@ function branchTypes() {
 
 describe('the role test starts at all', () => {
     it('makes a game instance for a visitor with no player id', async () => {
-        const sitting = await sitRoleTest(null, 0);
+        const { start } = await sitQuestions(handler.fastify, 'questioner_type=backend-developer', 0);
 
-        expect(sitting.gameInstanceMade).toBe(true);
+        expect(start.gameInstanceMade).toBe(true);
     });
 
     it('serves ten questions that are not blank', async () => {

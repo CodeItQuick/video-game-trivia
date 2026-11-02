@@ -113,6 +113,7 @@ describe('PostgresSessionSnapshots with the database down', () => {
 
         await store.save('session-1', 'opaque-snapshot');
 
-        expect(logged.some(message => message.startsWith('[sessions]'))).toBe(true);
+        // session-snapshots.js:53
+        expect(logged).toEqual([expect.stringMatching(/^\[sessions\] save fell back to memory: /)]);
     });
 });

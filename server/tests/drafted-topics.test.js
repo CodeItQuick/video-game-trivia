@@ -1,6 +1,7 @@
 import { createRequire } from 'module';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
+import { sitQuestions } from './support/sittings.js';
 
 /**
  * QUIZ-078. A player picks up to two topics and is asked only about those.
@@ -9,7 +10,7 @@ import { readyApp } from './support/app.js';
  * starts the sitting.
  */
 const require = createRequire(import.meta.url);
-const { MAX_DRAFTED_TAGS } = require('../src/player-questioner.js');
+const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software_testing_questions/testing-categories');
 
 const QUIZ = 'frontend';
@@ -22,27 +23,14 @@ beforeEach(async () => {
 const start = async (query) =>
     JSON.parse((await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` })).body);
 
-/** The tags of the questions a sitting actually asked. */
-async function tagsAsked(sessionId, count) {
-
-    const tags = [];
-    for (let answered = 0; answered < count; answered++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        tags.push(JSON.parse(question.body).tags);
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-    }
-    return tags;
-}
-
 describe('the topics a player drafts', () => {
     it('are the only topics they are asked about', async () => {
         const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
         const picked = tags[0].tag;
 
-        const sitting = await start(`&tags=${encodeURIComponent(picked)}`);
-        const asked = await tagsAsked(sitting.sessionId, 3);
+        const { asked } = await sitQuestions(app, `questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
 
-        expect(asked.every(questionTags => questionTags.includes(picked))).toBe(true);
+        expect(asked.map(question => question.tags).filter(questionTags => !questionTags.includes(picked))).toEqual([]);
     });
 
     it('are reported back, so a screen can show what is being asked', async () => {
@@ -82,8 +70,10 @@ describe('the topics a quiz offers', () => {
         const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         const { tags, maxTags } = JSON.parse(res.body);
-        expect(tags.length).toBeGreaterThan(0);
-        expect(tags[0].questions).toBeGreaterThan(0);
+        const bank = bankQuestions(QUIZ);
+        const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
+        expect(tags.map(topic => topic.tag).sort()).toEqual([...new Set(bank.flatMap(question => question.tags()))].sort());
+        expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
         expect(maxTags).toBe(MAX_DRAFTED_TAGS);
     });
 
@@ -126,31 +116,27 @@ describe('the topics a quiz offers', () => {
  * answered most of a topic could pick it and be refused after committing to it.
  */
 describe('the topics a returning player is offered', () => {
-    const offered = async (player) => {
-        const identity = player === null ? '' : `&player_id=${player}`;
+    /** The topics offered to an identity query; an empty one is a visitor with no GUID. */
+    const offered = async (identity) => {
         const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
         return JSON.parse(res.body);
     };
+    const anonymously = '';
+    const as = player => `&player_id=${player}`;
 
     /** Answers a whole sitting, so the player has ten questions behind them. */
-    const sit = async (player) => {
-        const { sessionId } = await start(`&player_id=${player}`);
-        for (let answeredSoFar = 0; answeredSoFar < 10; answeredSoFar++) {
-            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-        }
-    };
+    const sit = player => sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, 10);
 
     it('says how many questions a sitting asks, so a short topic can be shown as such', async () => {
-        expect((await offered(null)).questionsNeeded).toBe(10);
+        expect((await offered(anonymously)).questionsNeeded).toBe(10);
     });
 
     it('counts what the player can still be asked, not what the bank holds', async () => {
         const player = `tag-counts-${Date.now()}`;
-        const before = await offered(player);
+        const before = await offered(as(player));
 
         await sit(player);
-        const after = await offered(player);
+        const after = await offered(as(player));
 
         const total = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
         expect(total(after)).toBeLessThan(total(before));
@@ -158,18 +144,18 @@ describe('the topics a returning player is offered', () => {
 
     it('gives an anonymous player the whole-bank counts', async () => {
         const player = `tag-anon-${Date.now()}`;
-        const before = await offered(null);
+        const before = await offered(anonymously);
 
         await sit(player);
 
-        expect(await offered(null)).toEqual(before);
+        expect(await offered(anonymously)).toEqual(before);
     });
 
     it('still lists the most answerable topic first', async () => {
         const player = `tag-order-${Date.now()}`;
         await sit(player);
 
-        const counts = (await offered(player)).tags.map(topic => topic.questions);
+        const counts = (await offered(as(player))).tags.map(topic => topic.questions);
 
         expect([...counts].sort((first, next) => next - first)).toEqual(counts);
     });

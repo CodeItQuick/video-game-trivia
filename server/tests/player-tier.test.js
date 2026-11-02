@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { UNREACHABLE } from './support/database.js';
+import { tierWithoutADatabase } from './support/player-tier.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -9,13 +10,6 @@ const {
     createPlayerTier
 } = require('../src/player-tier');
 
-/** A Postgres store pointed at nothing, with its fallback logging silenced. */
-function tierWithoutADatabase() {
-    return new PostgresPlayerTier({
-        connectionString: UNREACHABLE,
-        logger: { error: () => {} }
-    });
-}
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -119,6 +113,7 @@ describe('PostgresPlayerTier with the database down', () => {
 
         await store.record('player-1', 'developer', 'hard');
 
-        expect(logged.some(message => message.startsWith('[tier]'))).toBe(true);
+        // player-tier.js:92
+        expect(logged).toEqual([expect.stringMatching(/^\[tier\] record fell back to memory: /)]);
     });
 });

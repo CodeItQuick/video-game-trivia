@@ -26,3 +26,39 @@ export async function playToGameOver(app, questionerType, playerId) {
 
     throw new Error(`${questionerType} did not finish within ${MAX_QUESTIONS} questions`);
 }
+
+/**
+ * Starts a sitting from the query of a start request, with no player name, and
+ * answers `count` questions with `answerIndex`. Answers the start body, every
+ * ask-question payload in order, and the last answer payload.
+ */
+export async function sitQuestions(app, query, count, answerIndex = 1) {
+    const startRes = await app.inject({ method: 'GET', url: `/api/?${query}` });
+    const start = JSON.parse(startRes.body);
+
+    const asked = [];
+    let lastAnswer = null;
+    for (let answered = 0; answered < count; answered++) {
+        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
+        asked.push(JSON.parse(question.body));
+        const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
+        lastAnswer = JSON.parse(result.body);
+    }
+    return { start, asked, lastAnswer };
+}
+
+const MAX_SITTINGS = 20;
+
+/**
+ * Sits ten-question sittings for `playerId` until the bank comes round again.
+ * How many that takes depends on the draw, so it is counted, not assumed.
+ * Answers the start body of the recycled sitting and the sittings before it.
+ */
+export async function sitUntilRecycled(app, questionerType, playerId) {
+    const query = `questioner_type=${questionerType}&player_id=${playerId}`;
+    for (let sittings = 0; sittings < MAX_SITTINGS; sittings++) {
+        const { start } = await sitQuestions(app, query, 10);
+        if (start.recycled) return { recycled: start, sittings };
+    }
+    throw new Error(`${questionerType} had not recycled after ${MAX_SITTINGS} sittings`);
+}

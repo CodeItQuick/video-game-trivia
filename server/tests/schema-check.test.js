@@ -115,7 +115,8 @@ describe('checkSchema', () => {
 
         const missing = await checkSchema({ sql: databaseHolding([]), logger });
 
-        expect(missing.length).toBeGreaterThan(0);
+        // An empty database lacks every expected column (schema-check.js:64).
+        expect(missing).toEqual(expectedColumns());
         expect(logger.lines).toHaveLength(1);
     });
 

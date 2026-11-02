@@ -166,7 +166,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
 
         await store.record('player-1', 'developer', 'q1');
 
-        expect(logged.some(message => message.startsWith('[answered]'))).toBe(true);
+        // answered-questions.js:159
+        expect(logged).toEqual([expect.stringMatching(/^\[answered\] record fell back to memory: /)]);
     });
 });
 

@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { UNREACHABLE } from './support/database.js';
+import { storeResults } from './support/results.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -92,8 +93,7 @@ const LATER = { ...SITTING, sessionId: 'session-2', playerName: 'Sam', questione
 /** An in-memory repository holding three sittings across three days. */
 async function threeSittings() {
     const repository = new InMemoryResultsRepository();
-    for (const sitting of [SITTING, EARLIER, LATER]) await repository.save(sitting);
-
+    await storeResults(repository, [SITTING, EARLIER, LATER]);
     return repository;
 }
 
@@ -200,7 +200,7 @@ const ANONYMOUS = { ...BY_ALICE, sessionId: 'session-anon', playerId: undefined,
 
 async function fourSittings() {
     const repository = new InMemoryResultsRepository();
-    for (const sitting of [BY_ALICE, ALSO_BY_ALICE, BY_BOB, ANONYMOUS]) await repository.save(sitting);
+    await storeResults(repository, [BY_ALICE, ALSO_BY_ALICE, BY_BOB, ANONYMOUS]);
     return repository;
 }
 

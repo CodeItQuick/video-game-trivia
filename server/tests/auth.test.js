@@ -24,7 +24,7 @@ beforeAll(async () => {
 
 const token = async ({
     subject = 'auth0|abc123',
-    key = null,
+    key = keys.privateKey,
     audience = AUDIENCE,
     issuer = ISSUER,
     expiresIn = '5m',
@@ -36,7 +36,7 @@ const token = async ({
         .setAudience(audience)
         .setIssuedAt()
         .setExpirationTime(expiresIn)
-        .sign(key ?? keys.privateKey);
+        .sign(key);
 
 /** A verifier that checks against the local key pair instead of a tenant. */
 const localVerifier = () =>
