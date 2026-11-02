@@ -295,6 +295,36 @@ test('one helper name with two bodies is a warning, not a copy', () => {
     assert.deepEqual(sameNameHelpers(files), ['sit: different bodies in 2 spec files — a.test.js, b.test.js']);
 });
 
+test('an expected value imported from src is reported, and one from support is not', () => {
+    const source = "import { LIMIT } from '../src/caps.js';\nimport { HOST } from './support/api';\n"
+        + inTest('expect(cap).toBe(LIMIT);\nexpect(url).toBe(HOST);');
+
+    assert.deepEqual(findingsOf(source).importedExpected, [
+        's.test.ts:4: LIMIT is imported from ../src/caps.js, the code under test; write the expected value as a literal',
+    ]);
+});
+
+test('a camelCase import is an object, so a toBe on it is an identity check', () => {
+    const source = "import { backendTrack } from '../src/role-track.js';\n" + inTest('expect(track).toBe(backendTrack);');
+
+    assert.deepEqual(findingsOf(source).importedExpected, []);
+});
+
+test('a local literal const is reported as the expected value, and an object const is not', () => {
+    const source = "const SITTING = 99;\nconst SAVED = { id: 1 };\n"
+        + inTest('expect(total).toBe(SITTING);\nexpect(read).toEqual(SAVED);');
+
+    assert.deepEqual(findingsOf(source).namedLiterals, [
+        's.test.ts:4: SITTING names a literal; write the literal as the expected value',
+    ]);
+});
+
+test('a chai boolean collapses a call the same way a Vitest one does', () => {
+    assert.deepEqual(findingsOf(inTest('expect(ids.some(id => id > 1)).to.eq(true);')).weak, [
+        's.test.ts:2: expect(x.some(…)) collapses to a boolean; compare the value with a matcher so a failure shows it',
+    ]);
+});
+
 /**
  * Runs `main` on a fresh folder that holds `files`, with the report silenced.
  * The test context restores `console.log` and removes the folder afterwards.

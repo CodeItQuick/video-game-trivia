@@ -215,6 +215,18 @@ describe('2. An assertion that checks too little', () => {
             });
         `, passes(1, { weak: [COLLAPSED('x.some')] }));
 
+        check('warns on has with chai to.be.false', spec`
+            it('drops the session', () => {
+                expect(sessions.has('abc')).to.be.false;
+            });
+        `, passes(1, { weak: [COLLAPSED('x.has')] }));
+
+        check('warns on every with chai to.eql(true)', spec`
+            it('fills every answer slot', () => {
+                expect(answers.every(answer => answer !== '')).to.eql(true);
+            });
+        `, passes(1, { weak: [COLLAPSED('x.every')] }));
+
         check('passes chai to.eq(false) on a value that is already a boolean', spec`
             it('has no winner yet', () => {
                 expect(game.currentPlayerWon()).to.eq(false);
@@ -411,5 +423,50 @@ describe('2. An assertion that checks too little', () => {
                 expect(questioner.totalQuestionsNeeded).toBe(99);
             });
         `, passes(1));
+
+        check('fails when the name comes through await import()', spec`
+            it('caps the drafted tags', async () => {
+                const { MAX_DRAFTED_TAGS } = await import('../src/player-questioner.js');
+                expect(maxTags).toBe(MAX_DRAFTED_TAGS);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: MAX_DRAFTED_TAGS is imported from ../src/player-questioner.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('fails under the alias the spec gives the import', spec`
+            import { MAX_DRAFTED_TAGS as TAG_CAP } from '../src/player-questioner.js';
+            it('caps the drafted tags', () => {
+                expect(maxTags).toBe(TAG_CAP);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: TAG_CAP is imported from ../src/player-questioner.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('passes an import inside a comment', spec`
+            // import { MAX_DRAFTED_TAGS } from '../src/player-questioner.js';
+            const MAX_DRAFTED_TAGS = readCap();
+            it('caps the drafted tags', () => {
+                expect(maxTags).toBe(MAX_DRAFTED_TAGS);
+            });
+        `, passes(1));
+
+        check('passes a literal const inside a block comment', spec`
+            /*
+            const SITTING = 99;
+            */
+            const SITTING = questionsIn(bank);
+            it('asks the whole sitting', () => {
+                expect(questioner.totalQuestionsNeeded).toBe(SITTING);
+            });
+        `, passes(1));
+
+        check('warns on a string const as well as a number', spec`
+            const DEV_ORIGIN = 'http://localhost:5173';
+            it('allows the dev origin', () => {
+                expect(allowedOrigin('dev')).toBe(DEV_ORIGIN);
+            });
+        `, passes(1, { namedLiteral: [
+            'spec.test.ts:3: DEV_ORIGIN names a literal; write the literal as the expected value',
+        ] }));
     });
 });
