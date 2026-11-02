@@ -289,4 +289,96 @@ describe('2. An assertion that checks too little', () => {
             });
         `, passes(1));
     });
+
+    // The expected value read from the code under test passes when that value
+    // is wrong: drafted-topics.test.js read MAX_DRAFTED_TAGS from
+    // player-questioner.js, so a 20 there would still pass.
+    describe('an expected value that is a name, not a literal', () => {
+        check('fails when the expected value is imported from the code under test', spec`
+            import { MAX_DRAFTED_TAGS } from '../src/player-questioner.js';
+            it('caps the drafted tags', () => {
+                expect(maxTags).toBe(MAX_DRAFTED_TAGS);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: MAX_DRAFTED_TAGS is imported from ../src/player-questioner.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('fails when the name comes through require', spec`
+            const { MAX_DRAFTED_TAGS } = require('../src/player-questioner.js');
+            it('drafts no more than the cap', () => {
+                expect(sitting.draftedTags).toHaveLength(MAX_DRAFTED_TAGS);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: MAX_DRAFTED_TAGS is imported from ../src/player-questioner.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('fails when the expected value is read off an imported table', spec`
+            import { FACTOR_LABELS } from '../src/work-style-question.js';
+            it('names the leading factor', () => {
+                expect(questioner.getPersonalityType()).toBe(FACTOR_LABELS['patience']);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: FACTOR_LABELS is imported from ../src/work-style-question.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('fails with chai eq', spec`
+            import { STARTING_MMR } from '../src/player.js';
+            it('starts a player at the starting MMR', () => {
+                expect(player.mmr).to.eq(STARTING_MMR);
+            });
+        `, fails(1, { importedExpected: [
+            'spec.test.ts:3: STARTING_MMR is imported from ../src/player.js, the code under test; write the expected value as a literal',
+        ] }));
+
+        check('passes an identity check on an imported object', spec`
+            import { trackById, backendDeveloperTrack } from '../src/role-track.js';
+            it('finds the backend developer track', () => {
+                expect(trackById('backend-developer')).toBe(backendDeveloperTrack);
+            });
+        `, passes(1));
+
+        check('passes a name from support, which is test code', spec`
+            import { HOST } from './support/api';
+            it('posts to the host', () => {
+                expect(url).toBe(HOST);
+            });
+        `, passes(1));
+
+        check('passes an imported name used as an input', spec`
+            import { MAX_DRAFTED_TAGS } from '../src/player-questioner.js';
+            it('refuses one tag over the cap', () => {
+                expect(draft(MAX_DRAFTED_TAGS + 1).statusCode).toBe(400);
+            });
+        `, passes(1));
+
+        check('warns when a local const only names the expected literal', spec`
+            const SITTING = 99;
+            it('asks the whole sitting', () => {
+                expect(questioner.totalQuestionsNeeded).toBe(SITTING);
+            });
+        `, passes(1, { namedLiteral: [
+            'spec.test.ts:3: SITTING names a literal; write the literal as the expected value',
+        ] }));
+
+        check('passes a local literal used as an input', spec`
+            const RIGHT_ON_A_ZERO_DRAW = 3;
+            it('marks the right answer correct', () => {
+                expect(answer(RIGHT_ON_A_ZERO_DRAW).correctAnswer).toBe(true);
+            });
+        `, passes(1));
+
+        check('passes an object the test saved and reads back', spec`
+            const SITTING = { sessionId: 'session-1', playerName: 'Evan' };
+            it('reads back a saved sitting', async () => {
+                await repository.save(SITTING);
+                expect(await repository.findById('session-1')).toEqual(SITTING);
+            });
+        `, passes(1));
+
+        check('passes the literal', spec`
+            it('asks the whole sitting', () => {
+                expect(questioner.totalQuestionsNeeded).toBe(99);
+            });
+        `, passes(1));
+    });
 });

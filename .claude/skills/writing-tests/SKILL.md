@@ -82,12 +82,22 @@ reassigned info fell from 12 to 3, because a `for (let …)` counter no longer
 counts. `exists()` with `toBe(true|false)` was measured and rejected: 55 hits,
 and most of them check which component a page renders.
 
+On 2026-11-02 the warnings and failures above were at 0, and one check came in
+at two levels. `drafted-topics.test.js` asserted `toBe(MAX_DRAFTED_TAGS)`, a
+constant imported from `player-questioner.js`. A wrong value there still
+passes, because the code and the test read the same constant.
+
+| Finding | Count | Kind |
+|---|---|---|
+| A SCREAMING_CASE name imported from the code under test, as the expected value | 6 in 3 files | failure |
+| A module-level `const` that names a literal, as the expected value | 7 in 2 files | warning |
+
 Assume that a test file has these until you measure it. They are the default
 shape here, not an exception.
 
-`HOST` is the clearest copy. `frontend/test/support/api.ts` exports it since
-QUIZ-054, and `claim-history.test.ts` and `delete-account.test.ts` still
-declare their own.
+`HOST` was the clearest copy. `frontend/test/support/api.ts` exported it from
+QUIZ-054, and `claim-history.test.ts` and `delete-account.test.ts` declared
+their own until 2026-11-02.
 
 **The distinction the count cannot make.** Control flow that *drives* the system
 is fine — answering 99 questions needs a loop. Control flow that *decides an
@@ -237,6 +247,16 @@ The validator reports at three levels:
   whole contract. `expect(list.every(…)).toBe(true)` and `Array.isArray(…)`
   collapse a value to a boolean, so a failure reports `false` and hides it.
   Warning. `expect(list.filter(…)).toEqual([])` shows the value.
+- **The expected value is a literal.** Write `toBe(2)`, not `toBe(MAX_DRAFTED_TAGS)`.
+  A SCREAMING_CASE name imported from the code under test, and read as the
+  expected value of `toBe`, `toEqual`, `toStrictEqual`, `toMatchObject`,
+  `toHaveLength`, `toContain` or chai `eq`, fails. If that constant is wrong,
+  the test still passes. A module-level `const` that only names a number,
+  string or boolean, read as the expected value, is a warning: it hides the
+  value from the reader. Put the reason in a comment beside the literal. Three
+  uses of a name stay legal: an input (`RIGHT_ON_A_ZERO_DRAW`), an object the
+  test saved and reads back, and a camelCase import checked by identity
+  (`toBe(backendDeveloperTrack)`).
 - **No ambient state inside a test.** `Date.now()`, `new Date()` and
   `Math.random()` fail unless the file controls them: fake timers for the
   clock, a spy on `Math.random` for the draw. software_testing-83 (strong),
@@ -376,8 +396,9 @@ House style, not an invariant: no graded claim covers test titles.
   `frontend/test/features/role-track/RoleTrack.test.ts` and
   `frontend/test/components/TagMasteryMap.test.ts`.
 - **Identifiers in a test are full words.** code_quality-23 (strong). A number
-  with a meaning gets a named constant that points at its source, as `SITTING`,
-  `FACTORS` and `WINDOWS` do in `domain/tests/work-style-questioner.test.ts`.
+  that the test passes in gets a named constant that points at its source, as
+  `FACTORS` and `WINDOWS` do in `domain/tests/work-style-questioner.test.ts`. A
+  number that the test expects stays a literal, with its source in a comment.
 - **Rename a file when you touch it, never in a sweep.** software_testing-24
   (moderate): smell rules are widely judged too strict.
 
@@ -532,6 +553,6 @@ and ask the user.
   the subject.
 - **Replacing a weak assertion with a guess.** An exact value that you did not
   read from the production code or a fixture is a new defect. Name the source
-  line next to the constant: `const STARTING_MMR = 2000; // Player.mmr, domain/src/player.ts:6`.
+  line next to the literal: `toBe(2000); // Player.mmr, domain/src/player.ts:6`.
 - **Splitting a test into one assertion each.** That lowers what the suite
   detects (software_testing-97). Split by behavior.

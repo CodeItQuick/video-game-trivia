@@ -303,6 +303,65 @@ function collapsedBooleans(source, span) {
 }
 
 /**
+ * A name a spec imports from the code under test: a relative path that does
+ * not go through `support/`. Static imports, `require` and `await import()`
+ * alike. Only SCREAMING_CASE names count. Those are values, while a camelCase
+ * import is an object that a `toBe` can check by identity.
+ */
+const PRODUCTION_IMPORT = /\bimport\s+(?:type\s+)?(?:\w+\s*,\s*)?\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]|\b(?:const|let|var)\s+\{([^{}]*)\}\s*=\s*(?:await\s+import|require)\s*\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g;
+const SCREAMING = /^[A-Z][A-Z0-9_]+$/;
+
+function productionValues(source, clean) {
+    const values = new Map();
+    // Read the raw source: blanking empties the path string.
+    for (const match of source.matchAll(PRODUCTION_IMPORT)) {
+        if (clean[match.index] === ' ') continue;
+        const [bindings, specifier] = match[1] === undefined ? [match[3], match[4]] : [match[1], match[2]];
+        if (/(?:^|\/)support(?:\/|$)/.test(specifier)) continue;
+        for (const binding of bindings.split(',').map(text => text.replace(/^type\s+/, '').trim()).filter(Boolean)) {
+            const [name, local = name] = binding.split(/\s+as\s+|\s*:\s*/);
+            if (SCREAMING.test(local)) values.set(local, specifier);
+        }
+    }
+    return values;
+}
+
+/** A module-level `const` that holds only a number, string, boolean or null literal. */
+const LITERAL_CONST = /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*(?:-?\d[\d_.]*(?:e-?\d+)?|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|true|false|null)\s*;?[ \t\r]*$/gm;
+
+function literalConsts(source, clean) {
+    return new Set([...source.matchAll(LITERAL_CONST)]
+        .filter(match => clean[match.index] !== ' ')
+        .map(match => match[1]));
+}
+
+/** The matchers whose argument is the expected value, Vitest and chai alike. */
+const EXPECTED_ARGUMENT = /\.\s*(?:toBe|toEqual|toStrictEqual|toMatchObject|toHaveLength|toContain|toContainEqual|eq|equal|equals|eql)\s*\(/g;
+/** A bare name, or a property or index read off one: `LIMIT`, `LABELS.patience`, `LABELS['patience']`. */
+const NAME_READ = /^\s*([A-Za-z_$][\w$]*)(?:\s*\.\s*[\w$]+|\s*\[\s*\])*\s*$/;
+
+/**
+ * Each expected value in `span` that is a name, not a literal. One imported
+ * from the code under test passes when that constant is wrong, since the code
+ * and the test read the same value. One bound to a local literal only hides
+ * the value from the reader. A name passed as an input, or an object that the
+ * test built and reads back, is not an expected value here and is not read.
+ */
+function namedExpectations(source, clean, span, imported, literals) {
+    const found = { imported: [], named: [] };
+    for (const match of clean.slice(span.start, span.end).matchAll(EXPECTED_ARGUMENT)) {
+        const open = span.start + match.index + match[0].length - 1;
+        const close = closingParen(clean, open);
+        if (close === -1) continue;
+        const name = topLevel(clean.slice(open + 1, close)).match(NAME_READ)?.[1];
+        const line = lineOf(clean, open);
+        if (imported.has(name)) found.imported.push({ line, name, from: imported.get(name) });
+        else if (literals.has(name)) found.named.push({ line, name });
+    }
+    return found;
+}
+
+/**
  * Whitespace reduced to what changes the meaning: a space between two words
  * stays one space, and a space next to punctuation goes. A string literal
  * keeps its punctuation and has its whitespace collapsed. Known ceiling: `a + +b`
@@ -368,6 +427,10 @@ export function checkFile(path, source, readImport = () => null) {
     const leaks = [];
     const helperAmbient = [];
     const helperSleeps = [];
+    const importedExpected = [];
+    const namedLiterals = [];
+    const productionNames = productionValues(source, clean);
+    const localLiterals = literalConsts(source, clean);
     const controlled = kind => kind && CONTROLS[kind].test(clean);
     /** Each AMBIENT or SLEEPS hit in `span` that the file does not control. */
     const uncontrolledIn = (span, checks) => checks.flatMap(({ pattern, name, exempt }) => {
@@ -418,6 +481,13 @@ export function checkFile(path, source, readImport = () => null) {
         if (!ASSERTS.test(body)) unasserted.push(`${path}:${span.line}: test has no assertion`);
         for (const line of foldedComparisons(clean, span)) {
             folded.push(`${path}:${line}: comparison inside the assertion; compare with a matcher so a failure shows both values`);
+        }
+        const expectations = namedExpectations(source, clean, span, productionNames, localLiterals);
+        for (const { line, name, from } of expectations.imported) {
+            importedExpected.push(`${path}:${line}: ${name} is imported from ${from}, the code under test; write the expected value as a literal`);
+        }
+        for (const { line, name } of expectations.named) {
+            namedLiterals.push(`${path}:${line}: ${name} names a literal; write the literal as the expected value`);
         }
         bodies.push({ at: `${path}:${span.line}`, body: normalisedBody(source, span) });
     }
@@ -471,7 +541,7 @@ export function checkFile(path, source, readImport = () => null) {
         }
     }
 
-    return { failures, warnings, hookFlow, helperAmbient, helperSleeps, weak, ambient, sleeps, unasserted, folded, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
+    return { failures, warnings, hookFlow, helperAmbient, helperSleeps, weak, namedLiterals, ambient, sleeps, unasserted, folded, importedExpected, bodies, leaks, ...flakeAndReadingFindings(path, source, clean, tests) };
 }
 
 /** Playwright matchers that retry until they pass, so each must be awaited. */
@@ -829,6 +899,7 @@ export function main(argv) {
     report('Warnings — fixed sleep in a helper', found('helperSleeps'));
     report('Warnings — one helper name, different bodies', sameNames);
     report('Warnings — weak assertion inside a test', weak);
+    report('Warnings — local name for a literal as the expected value', found('namedLiterals'));
     report('Warnings — process.env inside a test', found('environment'));
     report('Warnings — real network call inside a test', found('network'));
     report('Warnings — one-time read held in a variable, then asserted', found('held'));
@@ -841,13 +912,14 @@ export function main(argv) {
     report('Failures — fixed sleep inside a test', sleeps);
     report('Failures — test with no assertion', unasserted);
     report('Failures — comparison folded into a boolean assertion', folded);
+    report('Failures — expected value imported from the code under test', found('importedExpected'));
     report('Failures — same test body twice', twiceWritten);
     report('Failures — a fake, spy or stub left in place after the test', leaks);
     report('Failures — .only left in a file', found('focused'));
     report('Failures — async assertion with no await', found('unawaited'));
     report('Failures — one-time read inside an e2e assertion', found('unretried'));
 
-    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, twiceWritten, leaks, found('focused'), found('unawaited'), found('unretried')];
+    const failed = [failures, duplicates, ambient, sleeps, unasserted, folded, found('importedExpected'), twiceWritten, leaks, found('focused'), found('unawaited'), found('unretried')];
     if (failed.some(list => list.length)) return 1;
 
     console.log('\nNo test-body failure, and no copied helper or test.');
