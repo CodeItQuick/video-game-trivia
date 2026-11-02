@@ -186,9 +186,21 @@ ledger grades came in:
   the pyramid prescription as folklore, and -43 is unsupported.
 
 **Heuristics, added on 2026-11-02.** A house rule that no claim grades, but
-that an observed failure supports, goes in `references/heuristics.md`, not in
-the Invariants. Each entry names its evidence status and the failures behind
-it. The first entry, H1, is about which layer owns a test.
+that an observed failure supports, is a heuristic. It goes in `references/`,
+one file for each heuristic, not in the Invariants. Every file has these
+fields:
+
+- **Rule:** what to do.
+- **Apply it:** the question that decides one case.
+- **Backed in code:** the scripts that check it, or "nothing yet".
+- **Evidence:** the ledger claims that touch it, and their grades.
+- **Found by:** the failures in this repo that the rule would have prevented.
+  A rule without one is a preference, and it does not go in.
+- **Why no script:** what a script measured, or why a script cannot measure it.
+
+A heuristic leaves `references/` in one of two ways. If a ledger claim grades
+it, move it to the Invariants. If a script can count it, move it to
+`scripts/validate-tests.mjs`.
 
 ## Invariants
 
@@ -478,8 +490,8 @@ existing test file, follow steps 1 to 4.
 
 ### Writing a new test
 
-1. Decide which layer owns the behavior, with the heuristics in
-   `references/heuristics.md`. Write the test in the shapes above.
+1. Read the heuristics in `references/`, then decide which layer owns the
+   behavior. Write the test in the shapes above.
 2. Run the validator on that file, with `--info`:
    ```bash
    node .claude/skills/writing-tests/scripts/validate-tests.mjs --info <file>
