@@ -1967,6 +1967,59 @@ branch passes the suite.
 - That test asserts `progress` and `rating` are `null` for the unbuilt branch
 - The vacuous test and its comment are removed
 
+### QUIZ-513 · Two "not asked again" tests compare questions by reference and never fail
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the weak-assertion fixes on 2026-11-02.
+
+`server/tests/returning-player.test.js` "is not asked a question they have
+already answered" and `server/tests/role-test-crediting.test.js` "is not asked
+a question they already answered" filter the second sitting's questions with
+`first.asked.includes(...)`. Each entry is a freshly parsed array or object, so
+`includes` compares references and the result is always `[]`. Compared by stem
+text, both fail: `expected [ 'What does alt supply?', …(2) ] to deeply equal []`.
+
+**The cost:** the claim has had no test. Either the claim is out of date, because
+QUIZ-079 requeues a wrongly answered question and answer 1 is usually wrong, or
+the requeue reaches questions it must not. Decide which before the fix.
+
+**Acceptance Criteria:**
+- Both tests compare stems, not references
+- The draw is fixed, so the test knows which answers were right
+- Each test title states the behavior it checks: a right answer is not asked
+  again, or a wrong one is requeued
+
+### QUIZ-514 · The double-click e2e test never runs its likert case
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the warning fixes in `e2e/double-click.spec.ts` on 2026-11-02.
+
+`oneOfEachStyle` looks for one track branch per answer style. No branch on a
+served track resolves to a likert quiz, so the loop builds only the developer
+test. **The cost:** the second click on the 99-item work-style survey, the case
+the file header names as the worst, is not tested in a browser.
+
+**Acceptance Criteria:**
+- The likert case runs, through a track branch or a direct start
+- Or the header and the loop say that only multiple choice is covered
+
+### QUIZ-515 · The test validator misses two shapes that make an assertion vacuous
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the warning fixes on 2026-11-02, after the validator reported
+0 warnings.
+
+- A chai boolean, `expect(messages.some(…)).to.eq(true)`, in
+  `domain/tests/game.test.ts`. The validator flags `.some` and `.every` only
+  before a Vitest matcher.
+- A by-reference `includes` on parsed JSON, the QUIZ-513 shape.
+
+**The cost:** "0 warnings" reads as "every test checks a value", and both shapes
+pass when the system is broken.
+
+**Acceptance Criteria:**
+- The validator reports a `.some`, `.every` or `.has` folded into a chai `eq(true)`
+- `writing-tests` names the by-reference `includes` under Common Mistakes, or the
+  validator reports it
+- The validator runs on the repo and the counts go into the skill's baseline
+
 ---
 
 ## E3 — Question Banks
@@ -18270,6 +18323,11 @@ It failed once in a full domain run, then passed six times alone. **The cost:**
 a red domain suite that is not a product failure, which is the reason QUIZ-301
 exists for the e2e suite.
 
+**Seen again 2026-11-02**, once in five runs of `game.test.ts`, with
+`expected 'system_design-45' to match /^software_testing-\d+$/`. A `senior_tester`
+stem is also a system design stem, so the draw resolves to the other bank's
+claim. That is QUIZ-247, and the fix for this ticket likely waits on it.
+
 **Acceptance Criteria:**
 - The cause is found and written in the Shipped note, for example a citation
   lookup by stem that misses, or a draw that returns no question
@@ -21937,3 +21995,6 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
 | QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | No        |
+| QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
+| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | No        |
