@@ -4,6 +4,7 @@ import backendEngineerQuestions from '../src/databases_questions/backend_enginee
 import databaseEngineerQuestions from '../src/databases_questions/database_engineer.js';
 import principalDataEngineerQuestions from '../src/databases_questions/principal_data_engineer.js';
 import { DATABASES_CATEGORIES } from '../src/databases_questions/databases-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-268. The databases bank is the seventh one grouped into subcategories
@@ -17,8 +18,6 @@ const bank = [
     ...databaseEngineerQuestions,
     ...principalDataEngineerQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `DatabasesQuestioner` passes to `TieredQuestioner`, which is
 // easy, medium, hard, extreme. The file names are the rung names here.

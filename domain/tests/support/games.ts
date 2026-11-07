@@ -78,6 +78,14 @@ export async function takeTurns(game: Game, gameRunner: unknown, turns: number):
 }
 
 /**
+ * A prompter that reads its answers in order, then offers none. The 0 it falls
+ * back to is the answer that ends `GameRunner.takeTurnsIn`.
+ */
+export function prompterOffering(answers: number[]) {
+    return { promptAnswer: () => answers.shift() ?? 0 };
+}
+
+/**
  * A `Questioner` that scores every answer the same way.
  *
  * The real questioner shuffles its answers, so a test driving the prompt loop

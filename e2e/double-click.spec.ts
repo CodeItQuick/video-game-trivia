@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { trackBranches } from './support/quiz-catalog';
-import { startBranch, firstOption } from './support/candidate';
+import { startBranch, firstOption, doubleClickFirstOption, countAnswersSubmitted } from './support/candidate';
 
 /**
  * QUIZ-053: a candidate double-clicking an answer must not answer twice.
@@ -27,35 +27,14 @@ const oneOfEachStyle = ['multiple-choice', 'likert']
 test.describe('a double-click answers one question', () => {
     for (const { branchId, quiz } of oneOfEachStyle) {
         test(`${quiz.id} ignores the second click`, async ({ page }) => {
-            let answersSubmitted = 0;
-            page.on('request', request => {
-                if (request.url().includes('/api/answer-question')) answersSubmitted++;
-            });
+            const answersSubmitted = await countAnswersSubmitted(page);
 
             await startBranch(page, branchId);
-
-            const option = firstOption(page);
-            await expect(option).toBeVisible();
-            const firstQuestion = await page.getByRole('heading', { level: 3 }).textContent();
-
-            // Two clicks with nothing awaited between them. `dblclick` is one
-            // gesture; this is the candidate who clicks again because the first
-            // felt unresponsive, which is the case that actually happens.
-            await option.click({ noWaitAfter: true });
-            await option.click({ force: true, noWaitAfter: true }).catch(() => {
-                // The guard disables the button, so Playwright may refuse the
-                // second click. That is the fix working, not a failure.
-            });
-
-            // Let the app settle on whichever question it landed on.
-            await expect(async () => {
-                const heading = await page.getByRole('heading', { level: 3 }).textContent();
-                expect(heading).not.toBe(firstQuestion);
-            }).toPass({ timeout: 15_000 });
+            await doubleClickFirstOption(page);
 
             expect(
-                answersSubmitted,
-                `${quiz.id}: a double-click submitted ${answersSubmitted} answers`,
+                answersSubmitted(),
+                `${quiz.id}: a double-click submitted ${answersSubmitted()} answers`,
             ).toBe(1);
         });
     }
@@ -65,9 +44,12 @@ test('the answer buttons are disabled while an answer is in flight', async ({ pa
     const { branchId } = oneOfEachStyle[0]!;
     await startBranch(page, branchId);
 
-    // Hold the answer request open so the in-flight window is observable at all.
+    // Hold the answer request open until the assertion has run, so the
+    // in-flight window lasts as long as the test needs it.
+    let releaseAnswer: () => void = () => {};
+    const answerHeld = new Promise<void>(resolve => { releaseAnswer = resolve; });
     await page.route('**/api/answer-question**', async route => {
-        await new Promise(resolve => setTimeout(resolve, 1_500));
+        await answerHeld;
         await route.continue();
     });
 
@@ -76,4 +58,5 @@ test('the answer buttons are disabled while an answer is in flight', async ({ pa
     await option.click({ noWaitAfter: true });
 
     await expect(option).toBeDisabled();
+    releaseAnswer();
 });

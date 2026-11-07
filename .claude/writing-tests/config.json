@@ -1,0 +1,3 @@
+{
+    "roots": ["domain/tests", "frontend/test", "server/tests", "e2e"]
+}

@@ -107,7 +107,7 @@ of these does.
 | Do the tests verify anything? | Is this test honestly written? |
 | Coverage and mutation reports | The text of a test file |
 | Finds what is untested | Finds what is untestable-by-construction |
-| `scripts/weakest-covered.mjs`, Stryker | `.claude/skills/writing-tests/scripts/validate-tests.mjs` |
+| `scripts/weakest-covered.mjs`, Stryker | `$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs` |
 
 They meet at the vacuous test. `writing-tests` catches it by shape — an `if`
 around an `expect`. This skill catches it by consequence — a mutant nothing

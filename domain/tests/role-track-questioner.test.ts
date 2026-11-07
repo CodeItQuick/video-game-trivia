@@ -236,15 +236,20 @@ describe('the backend-developer sitting the factory builds', () => {
     it('builds each branch from a real bank', () => {
         const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
 
-        expect(questioner.branches().every(branch => branch.questioner instanceof TieredQuestioner)).toBe(true);
+        const notTiered = questioner.branches()
+            .filter(branch => !(branch.questioner instanceof TieredQuestioner))
+            .map(branch => branch.questionerType);
+
+        expect(notTiered).toEqual([]);
     });
 
     it('serves a question with a stem from one of its banks', () => {
-        const questioner = QuestionerFactory.create('backend-developer');
+        const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
 
         const [stem] = questioner.displayQuestionAndAnswers();
 
-        expect(stem.length).toBeGreaterThan(0);
+        // The first draw comes from the first branch of the shuffled rotation.
+        expect(stem).toBe(questioner.branches()[0]!.questioner.getCurrentQuestion()!.message());
     });
 
     it('serves ten questions without running dry', () => {

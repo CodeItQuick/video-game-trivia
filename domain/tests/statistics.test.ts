@@ -1,22 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Statistics } from '../src/statistics.js';
-
-// The five positional arguments of recordAttempt read as noise at every call
-// site, so each test names only the field it is about.
-const record = (
-    statistics: Statistics,
-    over: {
-        question?: string; category?: string; tags?: string[];
-        correct?: boolean; mmrChange?: number; questionMmr?: number;
-    } = {},
-) => statistics.recordAttempt(
-    over.question ?? 'A question',
-    over.category ?? 'junior',
-    over.tags ?? [],
-    over.correct ?? true,
-    over.mmrChange ?? 0,
-    over.questionMmr ?? 0,
-);
+import { record, recordTimes } from './support/statistics.js';
 
 describe('Statistics', () => {
     it('starts empty, with an accuracy of zero rather than a division by zero', () => {
@@ -208,10 +192,8 @@ describe('Statistics.getNetMmr', () => {
     it('scores an all-extreme sitting above an all-easy one', () => {
         const easy = new Statistics();
         const extreme = new Statistics();
-        for (let question = 0; question < 10; question++) {
-            record(easy, { correct: true, questionMmr: 100 });
-            record(extreme, { correct: true, questionMmr: 400 });
-        }
+        recordTimes(easy, 10, { correct: true, questionMmr: 100 });
+        recordTimes(extreme, 10, { correct: true, questionMmr: 400 });
 
         expect(easy.getNetMmr()).toBe(1000);
         expect(extreme.getNetMmr()).toBe(4000);
@@ -232,11 +214,10 @@ describe('Statistics.getNetMmr', () => {
     it('drifts negative for a player who answers one question in four', () => {
         const statistics = new Statistics();
         record(statistics, { correct: true, questionMmr: 250 });
-        for (let wrong = 0; wrong < 3; wrong++) {
-            record(statistics, { correct: false, questionMmr: 250 });
-        }
+        recordTimes(statistics, 3, { correct: false, questionMmr: 250 });
 
-        expect(statistics.getNetMmr()).toBeLessThan(0);
+        // One gain of 250 against three losses of 250: getNetMmr in src/statistics.ts.
+        expect(statistics.getNetMmr()).toBe(-500);
     });
 
     // getTotalMmrGained is the movement in the player's own MMR, which halves a

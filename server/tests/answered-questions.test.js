@@ -1,5 +1,6 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -7,12 +8,6 @@ const {
     PostgresAnsweredQuestions,
     createAnsweredQuestions
 } = require('../src/answered-questions');
-
-const ORIGINAL_DATABASE_URL = process.env.DATABASE_URL;
-
-// Resolves to https://api.0.0.1/sql, which the driver rejects before it opens a
-// socket, so an unreachable database costs the suite no network wait.
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 /** A Postgres store pointed at nothing, with its fallback logging silenced. */
 function answeredWithoutADatabase() {
@@ -22,10 +17,7 @@ function answeredWithoutADatabase() {
     });
 }
 
-afterEach(() => {
-    process.env.DATABASE_URL = ORIGINAL_DATABASE_URL;
-    if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
-});
+afterEach(() => vi.unstubAllEnvs());
 
 describe('InMemoryAnsweredQuestions', () => {
     it('reads back the keys a player was asked on a quiz', async () => {
@@ -103,13 +95,13 @@ describe('InMemoryAnsweredQuestions', () => {
 
 describe('createAnsweredQuestions', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        delete process.env.DATABASE_URL;
+        vi.stubEnv('DATABASE_URL', undefined);
 
         expect(createAnsweredQuestions()).toBeInstanceOf(InMemoryAnsweredQuestions);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
-        process.env.DATABASE_URL = UNREACHABLE;
+        vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
         expect(createAnsweredQuestions()).toBeInstanceOf(PostgresAnsweredQuestions);
     });
@@ -174,7 +166,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
 
         await store.record('player-1', 'developer', 'q1');
 
-        expect(logged.some(message => message.startsWith('[answered]'))).toBe(true);
+        // answered-questions.js:159
+        expect(logged).toEqual([expect.stringMatching(/^\[answered\] record fell back to memory: /)]);
     });
 });
 

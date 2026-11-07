@@ -4,6 +4,7 @@ import serviceOwnerQuestions from '../src/observability_questions/service_owner.
 import sreQuestions from '../src/observability_questions/sre.js';
 import principalSreQuestions from '../src/observability_questions/principal_sre.js';
 import { OBSERVABILITY_CATEGORIES } from '../src/observability_questions/observability-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-193. The observability bank is the third one grouped into subcategories
@@ -17,8 +18,6 @@ const bank = [
     ...sreQuestions,
     ...principalSreQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `ObservabilityQuestioner` passes to `TieredQuestioner`, which
 // is easy, medium, hard, extreme. Here the file names and the rung order agree,

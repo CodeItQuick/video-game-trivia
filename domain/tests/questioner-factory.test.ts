@@ -184,9 +184,10 @@ describe('QuestionerFactory', () => {
     });
 
     it('gives each of the four new banks a ten-question sitting', () => {
-        for (const type of ['databases', 'api-design', 'concurrency', 'observability']) {
-            expect(QuestionerFactory.create(type).totalQuestionsNeeded, type).toBe(10);
-        }
+        const sittingLengths = Object.fromEntries(['databases', 'api-design', 'concurrency', 'observability']
+            .map(type => [type, QuestionerFactory.create(type).totalQuestionsNeeded]));
+
+        expect(sittingLengths).toEqual({ databases: 10, 'api-design': 10, concurrency: 10, observability: 10 });
     });
 });
 

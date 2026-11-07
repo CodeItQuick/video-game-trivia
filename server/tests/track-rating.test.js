@@ -1,18 +1,15 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+import { tierWithoutADatabase } from './support/player-tier.js';
 
 /**
  * QUIZ-119. The tier a player reached is already stored per quiz. The track
  * reads it back, in one query rather than one per branch.
  */
 const require = createRequire(import.meta.url);
-const { InMemoryPlayerTier, PostgresPlayerTier } = require('../src/player-tier');
-
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
-
-const tierWithoutADatabase = () =>
-    new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: { error: () => {} } });
+const { InMemoryPlayerTier } = require('../src/player-tier');
+const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 describe('InMemoryPlayerTier.tiersFor', () => {
     it('reads every quiz the caller asks about in one answer', async () => {
@@ -60,9 +57,18 @@ describe('PostgresPlayerTier.tiersFor', () => {
 describe('GET /api/track ratings', () => {
     let app;
 
+    // Math.random() at 0 draws the first question of the easy tier and the
+    // ordering [0,1,2,4] at tiered-questioner.ts:130-150, so answer 3 is right
+    // and answer 1 is wrong.
+    const RIGHT = 3;
+    const WRONG = 1;
+
     beforeEach(async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         app = (await readyApp()).fastify;
     });
+
+    afterEach(() => vi.restoreAllMocks());
 
     const branchesFor = async (query) =>
         JSON.parse((await app.inject({ method: 'GET', url: `/api/track${query}` })).body).branches;
@@ -70,12 +76,12 @@ describe('GET /api/track ratings', () => {
     const find = (branches, id) => branches.find(branch => branch.id === id);
 
     /** Plays one question of a quiz, which is what puts a tier in the store. */
-    const sit = async (playerId, questionerType) => {
+    const sit = async (playerId, questionerType, answerIndex = WRONG) => {
         const start = JSON.parse((await app.inject({
             method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`
         })).body);
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=1` });
+        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
     };
 
     it('rates a branch the player has never sat as not started', async () => {
@@ -130,9 +136,7 @@ describe('GET /api/track ratings', () => {
         // A branch with no bank rates null; that path is exercised in
         // domain/tests/branch-rating.test.ts, since this track has no such
         // branch left.
-        for (const branch of branches) {
-            expect(branch.rating, branch.id).not.toBeNull();
-        }
+        expect(branches.filter(branch => branch.rating === null).map(branch => branch.id)).toEqual([]);
     });
 
     it('rolls the branches up into one score for the role', async () => {
@@ -155,9 +159,9 @@ describe('GET /api/track ratings', () => {
             method: 'GET', url: '/api/track?player_id=climber'
         })).body);
 
-        expect(body.rating.score).toBeGreaterThanOrEqual(0);
-        expect(body.rating.score).toBeLessThanOrEqual(100);
-        expect(body.rating.rateable).toBe(11);
+        // One wrong answer earns nothing, so the roll-up is zero over eleven
+        // thresholds (track-rating.ts:56).
+        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 11 });
     });
 
     // One sitting of one question cannot finish a branch: the threshold is six
@@ -177,29 +181,27 @@ describe('GET /api/track ratings', () => {
     it('carries progress for every branch that has a bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        for (const branch of branches.filter(branch => branch.built)) {
-            expect(branch.progress, branch.id).toEqual({ progress: 0, complete: false });
-        }
+        const built = branches.filter(branch => branch.built);
+
+        expect(built.map(branch => branch.progress)).toEqual(built.map(() => ({ progress: 0, complete: false })));
     });
 
     it('carries no progress for a branch with no bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
         const unbuilt = branches.filter(branch => !branch.built);
 
-        for (const branch of unbuilt) expect(branch.progress, branch.id).toBeNull();
+        // Vacuous since QUIZ-127: this track has no unbuilt branch. QUIZ-512.
+        expect(unbuilt.filter(branch => branch.progress !== null)).toEqual([]);
     });
 
     it('reports progress on the branch a sitting actually answered', async () => {
-        await sit('earner', 'concurrency');
+        await sit('earner', 'concurrency', RIGHT);
+        const [answered] = QuestionerFactory.create('concurrency').easy;
 
         const branches = await branchesFor('?player_id=earner');
 
-        // The guess lands on one of four answers, so this is the question's MMR
-        // when it was right and zero when it was wrong, floored. Either way it
-        // is a number, and the arithmetic behind it is pinned deterministically
-        // in branch-progress.test.js rather than guessed at here.
-        expect(find(branches, 'concurrency').progress.progress).toBeTypeOf('number');
-        expect(find(branches, 'concurrency').progress.progress).toBeGreaterThanOrEqual(0);
+        // A first right answer earns the question's MMR (branch-progress.js:41).
+        expect(find(branches, 'concurrency').progress).toEqual({ progress: answered.mmr(), complete: false });
     });
 
     it('leaves every other branch of the track at zero', async () => {
@@ -218,14 +220,15 @@ describe('GET /api/track ratings', () => {
 
         const branches = await branchesFor('?player_id=unlucky');
 
-        expect(find(branches, 'security').progress.progress).toBeGreaterThanOrEqual(0);
+        // Two wrong answers floor at zero (branch-progress.js:59).
+        expect(find(branches, 'security').progress).toEqual({ progress: 0, complete: false });
     });
 
     it('rates every built branch as not started when no player is named', async () => {
         const branches = await branchesFor('');
 
-        for (const branch of branches.filter(branch => branch.built)) {
-            expect(branch.rating.level).toBe(0);
-        }
+        const built = branches.filter(branch => branch.built);
+
+        expect(built.map(branch => branch.rating.level)).toEqual(built.map(() => 0));
     });
 });

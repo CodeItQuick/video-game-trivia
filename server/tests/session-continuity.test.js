@@ -1,5 +1,20 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+
+const require = createRequire(import.meta.url);
+const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
+
+afterEach(() => vi.restoreAllMocks());
+
+/**
+ * The first developer question as a draw at Math.random() 0 shows it: easy[0],
+ * in the answer ordering [0,1,2,4] (tiered-questioner.ts:130-150).
+ */
+function firstDeveloperQuestionDrawnAtZero() {
+    const [drawn] = QuestionerFactory.create('developer').easy;
+    return [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
+}
 
 // QUIZ-099. Each readyApp() stands for a second serverless instance: app.js and
 // the domain load again, so the new app has an empty SessionStore, while
@@ -8,6 +23,7 @@ import { readyApp } from './support/app.js';
 
 describe('a session served by a second instance', () => {
     it('asks a question against an instance that never made the session', async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         const first = await readyApp();
         const start = await first.fastify.inject({ method: 'GET', url: '/api/' });
         const { sessionId } = JSON.parse(start.body);
@@ -24,7 +40,7 @@ describe('a session served by a second instance', () => {
         });
 
         expect(asked.statusCode).toBe(200);
-        expect(JSON.parse(asked.body).question).toBeTruthy();
+        expect(JSON.parse(asked.body).question).toEqual(firstDeveloperQuestionDrawnAtZero());
     });
 
     it('carries the score into a third instance mid-quiz', async () => {

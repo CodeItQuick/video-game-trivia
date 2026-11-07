@@ -2,21 +2,14 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { defineComponent, h } from 'vue';
 import { useAuthSession, type AuthSession } from '../src/auth-session';
-import { setAuth0Hook, type Auth0Vue } from '../src/auth';
+import { setAuth0Hook } from '../src/auth';
+import { fakeAuth } from './support/auth';
 
 /**
  * QUIZ-134. A checkout with no tenant must run the site, so every function here
  * is safe to call with nothing configured and answers "no account" rather than
  * throwing.
  */
-const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => ({
-  isAuthenticated: { value: true },
-  user: { value: { name: 'Alice', email: 'alice@example.com' } },
-  loginWithRedirect: vi.fn(),
-  logout: vi.fn(),
-  getAccessTokenSilently: vi.fn().mockResolvedValue('a-token'),
-  ...overrides,
-});
 
 /** The composable reads the plugin off the active instance, so it needs one. */
 const sessionFrom = (): AuthSession => {
@@ -30,7 +23,10 @@ const sessionFrom = (): AuthSession => {
   return captured;
 };
 
-afterEach(() => setAuth0Hook(null));
+afterEach(() => {
+  setAuth0Hook(null);
+  vi.unstubAllGlobals();
+});
 
 describe('useAuthSession — with no tenant configured', () => {
   it('reports that no account is available', () => {

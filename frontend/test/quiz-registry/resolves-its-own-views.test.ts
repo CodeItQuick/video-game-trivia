@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { quizDefinitionFor, quizRegistry } from '../../src/quiz-registry/quiz-registry';
+import type { Component } from 'vue';
+import { quizDefinitionFor, quizRegistry, type QuizDefinition } from '../../src/quiz-registry/quiz-registry';
+
+// Each quiz folder holds one definition beside its own GameOver.vue and
+// Statistics.vue. The folder is found by the definition's id, because the id
+// and the folder name differ for `frontend` (frontend-specialisation).
+const definitions = import.meta.glob<Record<string, QuizDefinition>>('../../src/quizzes/*/*.definition.ts', { eager: true });
+const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,Statistics}.vue', { eager: true, import: 'default' });
+const folderOf = Object.fromEntries(Object.entries(definitions)
+  .map(([path, module]) => [Object.values(module)[0].id, path.slice(0, path.lastIndexOf('/'))]));
 
 /**
  * QUIZ-297. The check `lobby-smoke.spec.ts` used to make, without a browser.
@@ -22,18 +31,16 @@ describe('every quiz resolves its own views', () => {
     expect(new Set(types).size, types.join(', ')).toBe(types.length);
   });
 
-  it('finds itself by its own questionerType, not the fallback', () => {
-    for (const quiz of quizRegistry) {
-      expect(quizDefinitionFor(quiz.questionerType).id, quiz.id).toBe(quiz.id);
-    }
-  });
+  for (const quiz of quizRegistry) {
+    it(`finds ${quiz.id} by its own questionerType, not the fallback`, () => {
+      expect(quizDefinitionFor(quiz.questionerType).id).toBe(quiz.id);
+    });
 
-  it('carries both result views, so neither renders the wrong one', () => {
-    for (const quiz of quizRegistry) {
-      expect(quiz.gameOverComponent, `${quiz.id} gameOverComponent`).toBeTruthy();
-      expect(quiz.statisticsComponent, `${quiz.id} statisticsComponent`).toBeTruthy();
-    }
-  });
+    it(`gives ${quiz.id} both result views, so neither renders the wrong one`, () => {
+      expect(quiz.gameOverComponent).toBe(views[`${folderOf[quiz.id]}/GameOver.vue`]);
+      expect(quiz.statisticsComponent).toBe(views[`${folderOf[quiz.id]}/Statistics.vue`]);
+    });
+  }
 
   it('falls back to the developer quiz only for a type nothing claims', () => {
     // The fallback itself is correct behaviour and stays. What must not happen

@@ -1,6 +1,8 @@
 import { createRequire } from 'module';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
+import { recordWrongAnswers } from './support/answered-questions.js';
+import { sitQuestions } from './support/sittings.js';
 
 /**
  * QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
@@ -44,44 +46,49 @@ beforeEach(async () => {
 });
 
 /** Marks these questions as asked and answered wrongly, without playing. */
-async function alreadyGotWrong(questions) {
-    for (const question of questions) {
-        await answeredStore.record(player, QUIZ, questionKey(question));
-        await answeredStore.markAnswer(player, QUIZ, questionKey(question), false);
-    }
-}
+const alreadyGotWrong = questions =>
+    recordWrongAnswers(answeredStore, player, QUIZ, questions.map(questionKey));
 
-/** Starts a sitting for this player and asks `count` questions. */
-async function sit(count) {
-    const start = await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}&player_id=${player}` });
-    const { sessionId } = JSON.parse(start.body);
-
-    const asked = [];
-    let lastAnswer = null;
-    for (let answered = 0; answered < count; answered++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        // The payload's question is the stem followed by its answers.
-        asked.push(JSON.parse(question.body).question[0]);
-        const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-        lastAnswer = JSON.parse(result.body);
-    }
-    return { sessionId, asked, lastAnswer };
+/**
+ * Sits this quiz as this player, answering `count` questions with `answerIndex`.
+ * Answers the stems asked, in order, and the last answer payload.
+ */
+async function sitThisQuiz(count, answerIndex = 1) {
+    const { asked, lastAnswer } = await sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, count, answerIndex);
+    // The payload's question is the stem followed by its answers.
+    return { asked: asked.map(payload => payload.question[0]), lastAnswer };
 }
 
 describe('a question answered wrongly', () => {
-    it('is recorded as wrong, and a right answer is not', async () => {
-        const { lastAnswer } = await sit(1);
+    describe('with the draw fixed', () => {
+        // Math.random() at 0 picks the ordering [0,1,2,4] at
+        // tiered-questioner.ts:67, so the correct answer, original index 2,
+        // shows third: answer 3 is right and answer 1 is wrong.
+        const RIGHT = 3;
+        const WRONG = 1;
+        beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+        afterEach(() => vi.restoreAllMocks());
 
-        const queued = await answeredStore.wrongKeysFor(player, QUIZ);
+        it('is recorded as wrong', async () => {
+            const { lastAnswer } = await sitThisQuiz(1, WRONG);
 
-        expect(queued.size).toBe(lastAnswer.correctAnswer === true ? 0 : 1);
+            expect(lastAnswer.correctAnswer).toBe(false);
+            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(1);
+        });
+
+        it('is not recorded when the answer is right', async () => {
+            const { lastAnswer } = await sitThisQuiz(1, RIGHT);
+
+            expect(lastAnswer.correctAnswer).toBe(true);
+            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(0);
+        });
     });
 
     it('is asked again in the next sitting, ahead of the unseen ones', async () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        const { asked } = await sit(1);
+        const { asked } = await sitThisQuiz(1);
 
         expect(asked[0]).toBe(missed.message());
     });
@@ -99,7 +106,7 @@ describe('a question answered wrongly', () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        const { asked } = await sit(2);
+        const { asked } = await sitThisQuiz(2);
 
         // QUIZ-074 removes an answered question from the bank. This is the one
         // case where that exclusion must not apply.
@@ -110,7 +117,7 @@ describe('a question answered wrongly', () => {
         const missed = easyQuestions(REQUEUE_LIMIT + 2);
         await alreadyGotWrong(missed);
 
-        const { asked } = await sit(10);
+        const { asked } = await sitThisQuiz(10);
 
         const seenBefore = asked.filter(stem => missed.some(question => question.message() === stem));
         expect(seenBefore.length).toBeLessThanOrEqual(REQUEUE_LIMIT);

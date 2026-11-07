@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
 
@@ -25,8 +25,20 @@ beforeEach(async () => {
     account = `auth0|account-${nextPlayer}`;
 });
 
+afterEach(() => vi.unstubAllEnvs());
+
 const answeredStore = () => require('../src/answered-questions').createAnsweredQuestions();
 const tierStore = () => require('../src/player-tier').createPlayerTier();
+
+/** A finished security sitting, as the results repository stores one. */
+const securitySitting = (sessionId, playerId) => ({
+    sessionId,
+    questionerType: 'security',
+    playerName: 'Alice',
+    playerId,
+    completedAt: '2026-08-31T10:00:00.000Z',
+    statistics: {},
+});
 
 describe('moving a browser history onto an account', () => {
     it('moves the questions the browser answered', async () => {
@@ -77,7 +89,7 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(guid, account);
 
-        expect((await answered.wrongKeysFor(account, 'security')).has('shared')).toBe(false);
+        expect(await answered.wrongKeysFor(account, 'security')).toEqual(new Set());
     });
 
     it('moves the tiers the browser reached', async () => {
@@ -139,11 +151,6 @@ describe('moving a browser history onto an account', () => {
 });
 
 describe('the claim endpoint', () => {
-    afterEach(() => {
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
-    });
-
     it('refuses a caller with no token, because anyone could move any history', async () => {
         const response = await handler.fastify.inject({
             method: 'POST',
@@ -155,8 +162,8 @@ describe('the claim endpoint', () => {
     });
 
     it('refuses a caller whose token does not verify', async () => {
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = 'https://quiz.example.com/api';
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', 'https://quiz.example.com/api');
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -193,8 +200,8 @@ describe('wiping an account', () => {
     });
 
     it('refuses a token that does not verify', async () => {
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = 'https://quiz.example.com/api';
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', 'https://quiz.example.com/api');
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -203,8 +210,6 @@ describe('wiping an account', () => {
             headers: { authorization: 'Bearer not-a-jwt' },
         });
 
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
         expect(response.statusCode).toBe(401);
     });
 
@@ -216,14 +221,7 @@ describe('wiping an account', () => {
 
         await answered.record(account, 'security', 'key-1');
         await tiers.record(account, 'security', 'hard');
-        await results.save({
-            sessionId: 's-1',
-            questionerType: 'security',
-            playerName: 'Alice',
-            playerId: account,
-            completedAt: '2026-08-31T10:00:00.000Z',
-            statistics: {},
-        });
+        await results.save(securitySitting('s-1', account));
 
         await Promise.all([
             answered.forget(account),
@@ -239,18 +237,12 @@ describe('wiping an account', () => {
     it('leaves a sitting that belongs to nobody alone', async () => {
         const { InMemoryResultsRepository } = require('../src/results-repository');
         const results = new InMemoryResultsRepository();
-        await results.save({
-            sessionId: 's-anon',
-            questionerType: 'security',
-            playerName: 'Alice',
-            playerId: null,
-            completedAt: '2026-08-31T10:00:00.000Z',
-            statistics: {},
-        });
+        const anonymous = securitySitting('s-anon', null);
+        await results.save(anonymous);
 
         await results.forgetPlayer(account);
 
-        expect(await results.findById('s-anon')).not.toBeNull();
+        expect(await results.findById('s-anon')).toEqual(anonymous);
     });
 });
 

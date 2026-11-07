@@ -4,6 +4,7 @@ import sreQuestions from '../src/devops_questions/sre.js';
 import platformQuestions from '../src/devops_questions/platform.js';
 import staffQuestions from '../src/devops_questions/staff.js';
 import { DEVOPS_CATEGORIES } from '../src/devops_questions/devops-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-230. The DevOps bank is the fifth one grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...platformQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `DevOpsQuestioner` passes to `TieredQuestioner`, which is easy,
 // medium, hard, extreme. Here the file names happen to match the rung names,

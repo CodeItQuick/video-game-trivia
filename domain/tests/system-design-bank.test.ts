@@ -4,6 +4,7 @@ import principalQuestions from '../src/system_design_questions/principal.js';
 import staffQuestions from '../src/system_design_questions/staff.js';
 import distinguishedQuestions from '../src/system_design_questions/distinguished.js';
 import { SYSTEM_DESIGN_CATEGORIES } from '../src/system_design_questions/system-design-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-178. The architecture bank is the second one grouped into subcategories
@@ -17,8 +18,6 @@ const bank = [
     ...staffQuestions,
     ...distinguishedQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `SystemDesignQuestioner` passes to `TieredQuestioner`, which
 // is easy, medium, hard, extreme. It is not the order the files are named in.

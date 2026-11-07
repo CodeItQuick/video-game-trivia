@@ -6,7 +6,6 @@ import {
     thresholdFor,
     THRESHOLD_TOP_TIER_QUESTIONS,
     TOP_LEVEL,
-    UNPLAYED,
 } from '../src/branch-rating.js';
 
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
@@ -41,7 +40,7 @@ describe('thresholdFor', () => {
 
 describe('branchRating', () => {
     it('rates a branch the player has never been asked about as not started', () => {
-        expect(branchRating(0, THRESHOLD, false)).toEqual(UNPLAYED);
+        expect(branchRating(0, THRESHOLD, false)).toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
     /**
@@ -92,7 +91,7 @@ describe('branchRating', () => {
     // A bank whose threshold could not be worked out is not evidence about the
     // player, so it must not rate them at the bottom.
     it('rates a branch with no threshold as not started, not as Junior', () => {
-        expect(branchRating(500, 0, true)).toEqual(UNPLAYED);
+        expect(branchRating(500, 0, true)).toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
     it('climbs with progress, so a level can be compared across branches', () => {

@@ -1,12 +1,18 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { encodeSession, decodeSession } = require('../src/session-codec.js');
 const { SessionStore } = require('../src/session-store.js');
+const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 const { gzipSync, gunzipSync } = require('node:zlib');
 
 const silent = { info() {}, error() {} };
+
+// Math.random() at 0 draws the first question left in the tier
+// (tiered-questioner.ts:138), so every sitting here asks the same questions.
+beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+afterEach(() => vi.restoreAllMocks());
 
 /** A sitting that has a player, one asked question and one recorded answer. */
 function playedSession(questionerType) {
@@ -37,8 +43,9 @@ describe('session codec', () => {
         const restored = decodeSession(encodeSession(playedSession('developer')));
 
         const [category, question] = restored.game.askQuestion();
+        // The played sitting took easy[0], so the restored bank serves easy[1].
         expect(category).toBe('The category is Junior Developer');
-        expect(question[0].length).toBeGreaterThan(0);
+        expect(question[0]).toBe(QuestionerFactory.create('developer').easy[1].message());
         expect(restored.game.answerQuestion(0)).toHaveProperty('isCorrect');
     });
 
@@ -53,9 +60,11 @@ describe('session codec', () => {
     });
 
     it('restores a leadership sitting, which keeps its own pools', () => {
-        const restored = decodeSession(encodeSession(playedSession('leadership')));
+        const session = playedSession('leadership');
+        const restored = decodeSession(encodeSession(session));
 
-        expect(restored.game.askQuestion()[1][0].length).toBeGreaterThan(0);
+        // With the draw fixed, a restored pool serves the item the original serves next.
+        expect(restored.game.askQuestion()[1][0]).toBe(session.game.askQuestion()[1][0]);
     });
 });
 
@@ -77,6 +86,7 @@ describe('a snapshot taken against a bank that has since changed', () => {
     });
 
     it('keeps a sitting whose questions are all still in the bank', () => {
-        expect(decodeSession(encodeSession(playedSession('developer')))).not.toBeNull();
+        expect(decodeSession(encodeSession(playedSession('developer'))))
+            .toMatchObject({ questionerType: 'developer', reviews: [{ questionText: 'asked' }] });
     });
 });

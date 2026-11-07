@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '../src/questioners/folklore-questioner.js';
+import { drawTimes } from './support/sittings.js';
 
 /**
  * QUIZ-080. Nothing in this mode is authored: every claim and grade comes from
@@ -7,8 +8,6 @@ import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '
  * a fixture. A ledger that loses its folklore claims fails them, which is the
  * point.
  */
-const draw = (questioner: FolkloreQuestioner) => questioner.displayQuestionAndAnswers();
-
 describe('the claims behind the folklore hunt', () => {
     it('names each claim once, however many questions cite it', () => {
         const claims = gradedClaims();
@@ -17,10 +16,15 @@ describe('the claims behind the folklore hunt', () => {
     });
 
     it('builds one question per folklore claim that has supported company', () => {
-        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
+        // Company is three strong or moderate claims from the same area:
+        // SUPPORTED and SUPPORTED_PER_QUESTION in folklore-questioner.ts.
+        const supportedIn = (area: string) => gradedClaims()
+            .filter(claim => claim.area === area && ['strong', 'moderate'].includes(claim.grade)).length;
+        const withCompany = gradedClaims()
+            .filter(claim => claim.grade === 'folklore' && supportedIn(claim.area) >= 3);
 
-        expect(folkloreQuestions().length).toBeGreaterThan(0);
-        expect(folkloreQuestions().length).toBeLessThanOrEqual(folklore.length);
+        expect(folkloreQuestions().map(question => question.answer(2)))
+            .toEqual(withCompany.map(claim => claim.claim));
     });
 
     it('puts the unsupported claim in the answer slot the review reads as correct', () => {
@@ -28,23 +32,28 @@ describe('the claims behind the folklore hunt', () => {
             gradedClaims().filter(claim => claim.grade === 'folklore').map(claim => claim.claim),
         );
 
-        expect(folkloreQuestions().every(question => folkloreClaims.has(question.answer(2)))).toBe(true);
+        const notFolklore = folkloreQuestions()
+            .map(question => question.answer(2))
+            .filter(claim => !folkloreClaims.has(claim));
+
+        expect(notFolklore).toEqual([]);
     });
 
     it('draws the other three claims from the same area, so the subject cannot give it away', () => {
         const areaOf = new Map(gradedClaims().map(claim => [claim.claim, claim.area]));
 
-        for (const question of folkloreQuestions()) {
-            const areas = [0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)));
-            expect(new Set(areas).size).toBe(1);
-        }
+        const areasPerQuestion = folkloreQuestions().map(question =>
+            new Set([0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)))).size);
+
+        expect(areasPerQuestion).toEqual(areasPerQuestion.map(() => 1));
     });
 
     it('carries the sources of the supported claims into the reveal', () => {
         const question = folkloreQuestions()[0]!;
+        const [, ...supported] = question.citations();
 
-        expect(question.citations().filter(citation => citation.sources.length > 0).length)
-            .toBeGreaterThan(0);
+        expect(supported).toHaveLength(3);
+        expect(supported.filter(citation => citation.sources.length === 0)).toEqual([]);
         expect(question.explanation()).toContain('folklore');
     });
 
@@ -57,16 +66,17 @@ describe('FolkloreQuestioner', () => {
     it('asks a claim question with four answers', () => {
         const questioner = new FolkloreQuestioner();
 
-        const [stem, ...answers] = draw(questioner);
+        const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('does the research not support');
-        expect(answers.slice(0, 4).every(answer => answer.length > 0)).toBe(true);
+        expect(answers.slice(0, 4).filter(answer => answer === '')).toEqual([]);
+        expect(answers.slice(4)).toEqual(['', '']);
         expect(questioner.getAnswerCount()).toBe(4);
     });
 
     it('scores the unsupported claim as the right answer, wherever it landed', () => {
         const questioner = new FolkloreQuestioner();
-        draw(questioner);
+        questioner.displayQuestionAndAnswers();
 
         const folkloreSlot = questioner.getCurrentAnswerOrdering().indexOf(2);
 
@@ -80,7 +90,7 @@ describe('FolkloreQuestioner', () => {
         // The claim in slot 2 is the unsupported one. The three beside it are
         // decoys and may well be reused by another area-mate.
         const hunted = Array.from({ length: 10 }, () => {
-            draw(questioner);
+            questioner.displayQuestionAndAnswers();
             return questioner.getCurrentQuestion()!.answer(2);
         });
 
@@ -91,18 +101,18 @@ describe('FolkloreQuestioner', () => {
         const questioner = new FolkloreQuestioner();
 
         const areas = Array.from({ length: 10 }, () => {
-            draw(questioner);
+            questioner.displayQuestionAndAnswers();
             return questioner.getCurrentCategory();
         });
 
         // The stems differ only by area, and a repeated stem reads as the same
         // question asked twice.
-        expect(areas.some((area, index) => index > 0 && area === areas[index - 1])).toBe(false);
+        expect(areas.filter((area, index) => area === areas[index - 1])).toEqual([]);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {
         const questioner = new FolkloreQuestioner();
-        draw(questioner);
+        questioner.displayQuestionAndAnswers();
 
         expect(questioner.getCurrentCategory()).not.toBe('');
         expect(questioner.displayCategory()).toContain(questioner.getCurrentCategory());
@@ -123,8 +133,8 @@ describe('FolkloreQuestioner', () => {
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new FolkloreQuestioner();
-        for (let asked = 0; asked < folkloreQuestions().length; asked++) draw(questioner);
+        drawTimes(questioner, folkloreQuestions().length);
 
-        expect(draw(questioner)).toEqual(['', '', '', '', '', '', '']);
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
     });
 });

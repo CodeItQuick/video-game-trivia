@@ -16,6 +16,7 @@ import {
     indicesOtherThan,
     lastCategoryLogged,
     mmrOf,
+    prompterOffering,
     questionerScoring,
     takeTurns,
 } from "./support/games.js";
@@ -60,7 +61,8 @@ describe('Game turns', () => {
         await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
-        expect(messages.some(m => m.includes("correct answers"))).to.eq(true);
+        // displayMessages.ts:7. The counts and the MMR depend on the draw.
+        expect(messages.join('\n')).to.match(/\w+ now has \d+\/\d+ correct answers \(MMR: \d+\)/);
     });
 
     it('logs a player that joins, with their player number', () => {
@@ -236,10 +238,11 @@ describe('Questioner answer display', () => {
 describe('Game question details', () => {
     it('getLastQuestionDetails() exposes the explanation slot for the asked question', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(new Questioner(), consoleWrapper);
+        const questioner = new Questioner();
+        const game = new Game(questioner, consoleWrapper);
         game.add("Chet");
         game.askQuestion();
-        expect(typeof game.getLastQuestionDetails().explanation).to.eq('string');
+        expect(game.getLastQuestionDetails().explanation).to.eq(questioner.getCurrentQuestion()!.explanation());
     })
     it('getLastQuestionDetails() exposes a citations array even when the bank has none', () => {
         const consoleWrapper = new ConsoleWrapper();
@@ -495,9 +498,9 @@ describe('Game personality passthroughs', () => {
         game.askQuestion();
         game.answerQuestion(3);
 
-        const profile = game.getPersonalityScores();
-        expect(profile).not.toBeNull();
-        expect(Object.keys(profile as Record<string, number>)).toContain('EI');
+        // The first MBTI question is Extraversion, and Mostly Agree weighs 3:
+        // selectNextCategory and answerScores in mbti-questioner.ts.
+        expect(game.getPersonalityScores()).toEqual({ EI: 3, NS: 0, TF: 0, JP: 0 });
     });
 
     it('exposes a generic personality type for mbti', () => {
@@ -529,7 +532,7 @@ describe('Game personality passthroughs', () => {
         // so the two extra slots are never populated.
         expect(details.answers).to.have.length(4);
         expect(details.questionText.length).to.be.greaterThan(0);
-        expect(details.answers.every(answer => answer !== '')).to.eq(true);
+        expect(details.answers.filter(answer => answer === '')).to.deep.equal([]);
     });
 
     it('points correctAnswerIndex at the answer the questioner scores as correct', () => {
@@ -669,7 +672,8 @@ describe('Game partial credit', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(consoleWrapper.getMessages().some(m => m.includes('Chet earned') && m.includes('50% credit'))).to.eq(true);
+        // game.ts:111. The MMR depends on the question drawn.
+        expect(consoleWrapper.getMessages().join('\n')).to.match(/Chet earned \d+ MMR \(50% credit\)\. Total MMR: \d+/);
     });
 });
 
@@ -891,11 +895,6 @@ describe('GameRunner turn loop', () => {
     // three scoring paths. The correct and wrong paths are exercised above
     // through Game; these two cover what only the loop decides.
 
-    /** A prompter that reads its answers in order, then offers none. */
-    function prompterOffering(answers: number[]) {
-        return { promptAnswer: () => answers.shift() ?? 0 };
-    }
-
     it('routes an answer worth partial credit to the partial credit path', async () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(new WorkStyleQuestioner(), consoleWrapper);
@@ -904,8 +903,8 @@ describe('GameRunner turn loop', () => {
         await GameRunner.takeTurnsIn(game, prompterOffering([2]));
 
         const messages = consoleWrapper.getMessages();
-        expect(messages.some(m => m.includes('Question was partially answered correctly'))).to.eq(true);
-        expect(messages.some(m => m.includes('Question was incorrectly answered'))).to.eq(false);
+        expect(messages).to.include('Question was partially answered correctly');
+        expect(messages).to.not.include('Question was incorrectly answered');
     });
 
     it('stops the game when the prompter offers no answer', async () => {
@@ -926,7 +925,7 @@ describe('GameRunner turn loop', () => {
 
         await GameRunner.takeTurnsIn(game, prompterOffering([1]));
 
-        expect(consoleWrapper.getMessages().some(m => m.includes('Question was incorrectly answered'))).to.eq(true);
+        expect(consoleWrapper.getMessages()).to.include('Question was incorrectly answered');
         expect(mmrOf(game)).to.be.lessThan(before);
     });
 

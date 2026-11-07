@@ -12,6 +12,7 @@ const citation = (over: Partial<PracticeCitation>): PracticeCitation => ({
     grade: 'strong',
     role: 'key',
     sources: [],
+    boundary: '',
     ...over,
 });
 

@@ -4,6 +4,7 @@ import midQuestions from '../src/prompting_questions/mid.js';
 import seniorQuestions from '../src/prompting_questions/senior.js';
 import staffQuestions from '../src/prompting_questions/staff.js';
 import { PROMPTING_CATEGORIES } from '../src/prompting_questions/prompting-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-333. The Prompting bank is grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `PromptingQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.

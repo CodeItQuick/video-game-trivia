@@ -1,6 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+import { seededRandom } from './support/random.js';
+import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.js';
 
 // The app reaches its stores through require, so an import here would build a
 // second in-memory store and read an empty one.
@@ -15,31 +17,21 @@ let handler;
 let player;
 let nextPlayer = 0;
 
+// The sitting draws its banks and questions at random. A seeded draw repeats on
+// every run, so a count of branches cannot come up short by chance.
 beforeEach(async () => {
+    vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
     handler = await readyApp();
     nextPlayer++;
     player = `role-player-${nextPlayer}`;
 });
 
-async function sitRoleTest(playerId, count = 10) {
-    const app = handler.fastify;
-    const identity = playerId === null ? '' : `&player_id=${playerId}`;
-    const start = await app.inject({
-        method: 'GET',
-        url: `/api/?questioner_type=backend-developer${identity}`,
-    });
-    const body = JSON.parse(start.body);
-    if (!body.gameInstanceMade) return body;
+afterEach(() => vi.restoreAllMocks());
 
-    const { sessionId } = body;
-
-    const asked = [];
-    for (let answeredSoFar = 0; answeredSoFar < count; answeredSoFar++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        asked.push(JSON.parse(question.body).question);
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-    }
-    return { ...body, asked, sessionId };
+/** Sits the role test as this player, answering `count` questions with `answerIndex`. */
+async function sitRoleTest(playerId, count, answerIndex = 1) {
+    const { start, asked, answers } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
+    return { ...start, asked: stemsOf(asked), answers };
 }
 
 /** The branches of the Backend Developer track that have a bank. */
@@ -50,9 +42,9 @@ function branchTypes() {
 
 describe('the role test starts at all', () => {
     it('makes a game instance for a visitor with no player id', async () => {
-        const sitting = await sitRoleTest(null, 0);
+        const { start } = await sitQuestions(handler.fastify, 'questioner_type=backend-developer', 0);
 
-        expect(sitting.gameInstanceMade).toBe(true);
+        expect(start.gameInstanceMade).toBe(true);
     });
 
     it('serves ten questions that are not blank', async () => {
@@ -155,12 +147,15 @@ describe('the tier a role sitting reaches', () => {
 });
 
 describe('a player who sits the role test twice', () => {
-    it('is not asked a question they already answered', async () => {
-        const first = await sitRoleTest(player, 10);
-        const second = await sitRoleTest(player, 10);
+    // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
+    // about right answers, and the draw is fixed so that every answer is right.
+    it('is not asked again a question they answered correctly', async () => {
+        vi.mocked(Math.random).mockReturnValue(0);
+        const first = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
+        const second = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        const repeated = second.asked.filter(stem => first.asked.includes(stem));
-        expect(repeated).toEqual([]);
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
     });
 
     it('does not filter one sitting by another player history', async () => {
@@ -205,21 +200,7 @@ describe('a single-bank sitting is unchanged', () => {
 describe('a finished sitting', () => {
     it('records the player who sat it', async () => {
         const { playToGameOver } = await import('./support/sittings.js');
-        const app = handler.fastify;
-
-        const start = await app.inject({
-            method: 'GET',
-            url: `/api/?questioner_type=security&player_id=${player}`,
-        });
-        const { sessionId } = JSON.parse(start.body);
-        for (let asked = 0; asked < 30; asked++) {
-            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-            const res = await app.inject({
-                method: 'GET',
-                url: `/api/answer-question?session_id=${sessionId}&answer_idx=1`,
-            });
-            if (JSON.parse(res.body).gameOver) break;
-        }
+        const sessionId = await playToGameOver(handler.fastify, 'security', player);
 
         const stored = await handler.resultsRepository.findById(sessionId);
         expect(stored.playerId).toBe(player);

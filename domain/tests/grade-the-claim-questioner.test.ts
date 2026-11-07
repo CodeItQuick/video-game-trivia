@@ -5,13 +5,20 @@ import {
     creditFor,
     GRADE_LADDER,
 } from '../src/questioners/grade-the-claim-questioner.js';
+import { drawTimes } from './support/sittings.js';
 
 /**
  * QUIZ-081. One claim, and the player says how well the evidence supports it.
  * The claims are the real ones from the ledgers, so these tests read the
  * generated data rather than a fixture.
  */
-const draw = (questioner: GradeTheClaimQuestioner) => questioner.displayQuestionAndAnswers();
+/** GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32. */
+const GRADE_LABELS = [
+    'Strong: replicated, and the finding holds',
+    'Moderate: measured once or narrowly',
+    'Contested: the studies disagree',
+    'Folklore: widely repeated, never shown',
+];
 
 describe('grading a claim', () => {
     it('gives full credit for the grade the ledger gave', () => {
@@ -37,9 +44,11 @@ describe('the claims offered for grading', () => {
     it('offers only grades the rubric allows a player to pick', () => {
         const offered = new Set(['strong', 'moderate', 'contested', 'folklore']);
 
-        for (const question of gradeQuestions()) {
-            expect(offered.has(question.citations()[0]!.grade)).toBe(true);
-        }
+        const outside = gradeQuestions()
+            .map(question => question.citations()[0]!.grade)
+            .filter(grade => !offered.has(grade));
+
+        expect(outside).toEqual([]);
     });
 
     it('shows the claim itself as the setup, so the stem stays one sentence', () => {
@@ -57,10 +66,10 @@ describe('the claims offered for grading', () => {
     });
 
     it('offers four different grades, one of them the right one', () => {
-        for (const question of gradeQuestions().slice(0, 20)) {
-            const options = [0, 1, 2, 4].map(slot => question.answer(slot));
-            expect(new Set(options).size).toBe(4);
-        }
+        const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
+            new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
+
+        expect(gradesPerQuestion).toEqual(Array(20).fill(4));
     });
 });
 
@@ -68,15 +77,16 @@ describe('GradeTheClaimQuestioner', () => {
     it('asks about a claim with four grades to choose between', () => {
         const questioner = new GradeTheClaimQuestioner();
 
-        const [stem, ...answers] = draw(questioner);
+        const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('How well does the evidence support');
-        expect(answers.slice(0, 4).every(answer => answer.length > 0)).toBe(true);
+        expect([...answers.slice(0, 4)].sort()).toEqual([...GRADE_LABELS].sort());
+        expect(answers.slice(4)).toEqual(['', '']);
     });
 
     it('scores the ledger grade as right wherever it landed', () => {
         const questioner = new GradeTheClaimQuestioner();
-        draw(questioner);
+        questioner.displayQuestionAndAnswers();
 
         const rightSlot = questioner.getCurrentAnswerOrdering().indexOf(2);
 
@@ -88,7 +98,7 @@ describe('GradeTheClaimQuestioner', () => {
 
         // Some claim in the first ten has a neighbour among its options.
         const credits = Array.from({ length: 10 }, () => {
-            draw(questioner);
+            questioner.displayQuestionAndAnswers();
             return [0, 1, 2, 3].map(slot => questioner.answer(slot).partialCredit);
         }).flat();
 
@@ -99,18 +109,19 @@ describe('GradeTheClaimQuestioner', () => {
         const questioner = new GradeTheClaimQuestioner();
 
         const areas = Array.from({ length: 10 }, () => {
-            draw(questioner);
+            questioner.displayQuestionAndAnswers();
             return questioner.getCurrentCategory();
         });
 
-        expect(areas.some((area, index) => index > 0 && area === areas[index - 1])).toBe(false);
+        expect(areas.filter((area, index) => area === areas[index - 1])).toEqual([]);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {
         const questioner = new GradeTheClaimQuestioner();
-        draw(questioner);
+        const [stem] = questioner.displayQuestionAndAnswers();
 
-        expect(questioner.getCurrentCategory().length).toBeGreaterThan(0);
+        // The stem names the area too: gradeQuestion in grade-the-claim-questioner.ts.
+        expect(stem).toBe(`How well does the evidence support this ${questioner.getCurrentCategory()} claim?`);
     });
 
     it('climbs nothing, and reports no personality', () => {
@@ -123,8 +134,8 @@ describe('GradeTheClaimQuestioner', () => {
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new GradeTheClaimQuestioner();
-        for (let asked = 0; asked < gradeQuestions().length; asked++) draw(questioner);
+        drawTimes(questioner, gradeQuestions().length);
 
-        expect(draw(questioner)).toEqual(['', '', '', '', '', '', '']);
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
     });
 });

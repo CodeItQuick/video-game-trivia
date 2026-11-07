@@ -1,12 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { deleteAccount } from '../src/delete-account';
+import { HOST } from './support/api';
 
 /**
  * QUIZ-138. An account that cannot be deleted is a one-way door. This clears
  * what the browser holds once the server has deleted its side.
  */
-const HOST = 'http://host';
-
 const storedBrowser = () => {
   localStorage.setItem('quiz.playerId', 'guid-1');
   localStorage.setItem('quiz.claimedBy', 'guid-1');

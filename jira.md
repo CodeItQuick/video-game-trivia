@@ -1577,10 +1577,12 @@ fail on a valid draw.
 ---
 
 ### QUIZ-499 · Eighteen test bodies fail the checks that the test validator added on 2026-11-01
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the five new failure checks in
 `.claude/skills/writing-tests/scripts/validate-tests.mjs` on 2026-11-01, and
 the fix that makes the validator read an e2e test body at all.
+
+**Shipped:** 2026-11-01, `444c243`, `44170ca`, `08662ca`, `bdfdabe`, `83fbef2`, `872655a` and `cede45e`. The session-store tests age a session on fake timers. Every e2e sleep is a wait on a request, the dialog, the focus or a gate. The leaving question block is read by a MutationObserver in `e2e/support/styles.ts`, so its assertion runs on every pass. The `??` hits and the GamePlay stub moved to `support/`. The validator reports 0 ambient-state, 0 fixed-sleep and 0 held-read findings.
 
 The validator took the `{` of `async ({ page }) =>` as the test body, so it
 never checked an e2e test. With the body read, it reports:
@@ -1614,8 +1616,10 @@ code is broken. QUIZ-490 and QUIZ-497 are flakes that already cost runs.
 ---
 
 ### QUIZ-500 · Three frontend specs stub fetch and never unstub it
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the leak rule added to `validate-tests.mjs` on 2026-11-01.
+
+**Shipped:** 2026-11-01, `e0abd19`. Each of the three specs calls `vi.unstubAllGlobals()` in an `afterEach`. The validator reports 0 leak failures.
 
 `auth-session.test.ts:105` and `:117`, `features/game-over/Statistics.test.ts:163`
 and `features/gameplay/GamePlay.test.ts:74` and `:263` call `vi.stubGlobal` with
@@ -1662,9 +1666,11 @@ spacing rule found 0 repo hits. The leak check follows one level of import.
 ---
 
 ### QUIZ-502 · Six server specs set process.env inside a test and clean up at its end
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the `process.env` warning added to `validate-tests.mjs` on
 2026-11-01.
+
+**Shipped:** 2026-11-01, `cbc15b7`. The six specs set each value with `vi.stubEnv` and call `vi.unstubAllEnvs()` in an `afterEach`. The validator reports 0 `process.env` warnings.
 
 The validator warns 22 times, all in `server/tests`: `auth.test.js` 8,
 `claim.test.js` 6, and 2 each in `answered-questions`, `player-tier`,
@@ -1896,9 +1902,11 @@ answer key that the test does not control, so it moved to QUIZ-510.
 ---
 
 ### QUIZ-510 · Four suites depend on inputs that the code under test reads and the test does not control
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the audit of ten high-smell test files on 2026-11-01. The
 validator scans only test text, so it cannot see an input that `src/` reads.
+
+**Shipped:** 2026-11-01, `444c243`, `44170ca`, `41cce96` and `07dc19b`. The tiered and role-sitting tests spy on `Math.random` with `seededRandom()` from `support/random`, so each draw repeats. The default-TTL tests stub `SESSION_TTL_MS` unset. `app.test.js` fixes the draw at 0 and asserts `true` for the right answer and `false` for a wrong one.
 
 - `domain/tests/tiered-questioner.test.ts:393` and `:427` draw 20 to 40 times
   through `Math.random` at `domain/src/questioners/tiered-questioner.ts:130`,
@@ -1941,6 +1949,575 @@ the server and the e2e specs are never linted. **The cost:** the lint step that
 - `npx eslint` runs from the root, or each package carries its own config
 - A `lint` script exists for each package, or one root script covers them
 - The first run's errors are filed or fixed, and its warnings are counted
+
+### QUIZ-512 · No route test reaches the null progress of a branch with no bank
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the control-flow fixes of the validator failures on 2026-11-02.
+
+`server/tests/track-rating.test.js` "carries no progress for a branch with no
+bank" filters the unbuilt branches and asserts on each one. Since QUIZ-127 every
+branch of the served track has a bank, so the list is empty and the test asserts
+nothing. The null at `server/src/app.js:554`, and the null rating above it, run
+in no route test. **The cost:** a change that sends progress for an unbuilt
+branch passes the suite.
+
+**Acceptance Criteria:**
+- A route test serves a track with one unbuilt branch, for example through an
+  injected track list
+- That test asserts `progress` and `rating` are `null` for the unbuilt branch
+- The vacuous test and its comment are removed
+
+### QUIZ-513 · Two "not asked again" tests compare questions by reference and never fail
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the weak-assertion fixes on 2026-11-02.
+
+**Shipped:** 2026-11-02, `b293c04`. The test claim was out of date: a wrong answer comes back by design (QUIZ-079). Both tests now fix the draw at 0, answer `RIGHT_ON_A_ZERO_DRAW` from `server/tests/support/sittings.js`, assert that all ten answers were right, and compare stems with `stemsOf`. Each one fails when the second sitting uses another player. The fix also made the two "not blank" checks in `role-test-crediting.test.js` read stems, not 7-item arrays.
+
+`server/tests/returning-player.test.js` "is not asked a question they have
+already answered" and `server/tests/role-test-crediting.test.js` "is not asked
+a question they already answered" filter the second sitting's questions with
+`first.asked.includes(...)`. Each entry is a freshly parsed array or object, so
+`includes` compares references and the result is always `[]`. Compared by stem
+text, both fail: `expected [ 'What does alt supply?', …(2) ] to deeply equal []`.
+
+**The cost:** the claim has had no test. Either the claim is out of date, because
+QUIZ-079 requeues a wrongly answered question and answer 1 is usually wrong, or
+the requeue reaches questions it must not. Decide which before the fix.
+
+**Acceptance Criteria:**
+- Both tests compare stems, not references
+- The draw is fixed, so the test knows which answers were right
+- Each test title states the behavior it checks: a right answer is not asked
+  again, or a wrong one is requeued
+
+### QUIZ-514 · The double-click e2e test never runs its likert case
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the warning fixes in `e2e/double-click.spec.ts` on 2026-11-02.
+
+`oneOfEachStyle` looks for one track branch per answer style. No branch on a
+served track resolves to a likert quiz, so the loop builds only the developer
+test. **The cost:** the second click on the 99-item work-style survey, the case
+the file header names as the worst, is not tested in a browser.
+
+**Acceptance Criteria:**
+- The likert case runs, through a track branch or a direct start
+- Or the header and the loop say that only multiple choice is covered
+
+### QUIZ-515 · The test validator misses two shapes that make an assertion vacuous
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the warning fixes on 2026-11-02, after the validator reported
+0 warnings.
+
+**Shipped:** 2026-11-02, `bcf0af9`. The collapsed-boolean and folded-comparison checks read chai `.to.eq`, `.to.equal` and `.to.be.true`/`false`, with five new validator cases. The by-reference `includes` is a Common Mistakes entry in `writing-tests`, since a regex cannot tell objects from strings. The repo run found 6 collapsed booleans, all in `domain/tests/game.test.ts`, recorded in the skill baseline. They stay as warnings.
+
+- A chai boolean, `expect(messages.some(…)).to.eq(true)`, in
+  `domain/tests/game.test.ts`. The validator flags `.some` and `.every` only
+  before a Vitest matcher.
+- A by-reference `includes` on parsed JSON, the QUIZ-513 shape.
+
+**The cost:** "0 warnings" reads as "every test checks a value", and both shapes
+pass when the system is broken.
+
+**Acceptance Criteria:**
+- The validator reports a `.some`, `.every` or `.has` folded into a chai `eq(true)`
+- `writing-tests` names the by-reference `includes` under Common Mistakes, or the
+  validator reports it
+- The validator runs on the repo and the counts go into the skill's baseline
+
+### QUIZ-516 · Thirteen assertions read the expected value from a name, six of them from the code under test
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the literal-expected-value check added to `validate-tests.mjs`
+on 2026-11-02 (`dd2f776`). The validator exits 1 until this ticket is done.
+
+**Shipped:** 2026-11-02, `e73c205`. All 13 expected values are literals, with the source line in a comment where the value needs one. The factor-label test fixes the draw at 0, so its first factor is `communication`. `SITTING` and `DEV_ORIGIN` stay where they are inputs. The validator exits 0 with no warnings.
+
+Failures, where a wrong constant in `src` still passes:
+- `server/tests/drafted-topics.test.js:48` and `:77`: `MAX_DRAFTED_TAGS` from
+  `player-questioner.js`, which is 2
+- `domain/tests/branch-rating.test.ts:44` and `:95`: `UNPLAYED` from `branch-rating.ts`
+- `domain/tests/work-style-questioner.test.ts:196` and `:205`:
+  `WORK_STYLE_FACTOR_LABELS` from `work-style-question.ts`
+
+Warnings, where a local name hides the value:
+- `domain/tests/work-style-questioner.test.ts:19`, `:20`, `:65`, `:107` and
+  `:121`: `SITTING`, which is 99
+- `server/tests/app.test.js:516` and `:520`: `DEV_ORIGIN`
+
+**Acceptance Criteria:**
+- Each expected value is a literal, with its source line in a comment where the
+  value needs a reason
+- `SITTING` stays where it is an input, for example in `WINDOWS = SITTING / FACTORS`
+- `node .claude/skills/writing-tests/scripts/validate-tests.mjs` exits 0
+
+### QUIZ-517 · Three domain tests check two behaviors each
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a count of assert-act-assert tests on 2026-11-02, for the
+`one-behavior-per-test.md` heuristic in `writing-tests`. The count found 19 of
+1,126 unit tests. 16 were guards, sequences or false hits.
+
+- `domain/tests/mbti-questioner.test.ts:25`: four guesses in one test.
+- `domain/tests/tiered-questioner.test.ts:161`: climbing and falling, on two
+  questioners.
+- `domain/tests/work-style-questioner.test.ts:70`: the answer count and the
+  padded display. This one is weak, because both facts say "five choices".
+
+**The cost:** in the MBTI test, a failure on guess 1 stops the test and hides
+guesses 2 and 3.
+
+**Acceptance Criteria:**
+- The MBTI guesses are one test each, parameterized outside the test body
+- Climbing and falling are two tests
+- The work-style case is split, or a comment says why it is one behavior
+
+### QUIZ-518 · `sitQuestions` keeps going after a refused start
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+Before `be5a2f5`, two setup helpers held `if (!body.gameInstanceMade) return body;`.
+A refused start returned quietly. `be5a2f5` moved the loop into
+`server/tests/support/sittings.js` `sitQuestions`, which does not check the
+start at all. A refused start sends `count` requests with
+`session_id=undefined`. This is from reading the code. No run of a refused
+start confirms it.
+
+**The cost:** a test that asserts an absence passes with no setup. Two use
+`sitQuestions` today: `server/tests/role-test-crediting.test.js:58` and
+`server/tests/returning-player.test.js:97`. The run's subagent named seven
+tests of this kind before `be5a2f5`.
+
+**Acceptance Criteria:**
+- A test shows what `sitQuestions` does after a refused start
+- `sitQuestions` fails on a refused start, or each absence test asserts the start
+
+### QUIZ-519 · The test validator does not scan `support/`, and `writing-tests` says it does
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+The validator reads `*.test` and `*.spec` files only. The CLI case "passes when
+the helper lives in support/, which is not a spec file" in
+`01-assertion-does-not-run.test.mjs:180` fixes that behavior.
+`writing-tests/SKILL.md:474` says the reverse: "The validator warns on control
+flow in helpers wherever they live". The `support/` modules, scanned as specs,
+give 71 `helper` hits in 16 files.
+
+**The cost:** the warning fixes on 2026-11-02 moved 34 hits into `support/`,
+and the report read 0. A cleared warning there reads as a fixed one.
+
+**Acceptance Criteria:**
+- `writing-tests/SKILL.md` and the CLI cases agree on whether `support/` is scanned
+- If `support/` is scanned, the 71 hits are counted in the skill's baseline
+
+### QUIZ-520 · The test validator reports one branch once for each nested helper
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the first `writing-test-heuristics` run, on the `helper`
+section, on 2026-11-02.
+
+In `e2e/contrast.spec.ts` before `bdfdabe`, one ternary at line 14 sat inside
+helpers at lines 9, 11 and 12. The `helper` warning listed it three times.
+
+**The cost:** the hit count overstates the work. A count of 34 hits held 2
+duplicates.
+
+**Acceptance Criteria:**
+- A branch inside nested helpers is reported once, with a CLI case
+
+### QUIZ-521 · The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the second `writing-test-heuristics` run, on the `hookFlow`
+section, on 2026-11-02.
+
+The CLI case at
+`.claude/skills/writing-tests/scripts/e2e/01-assertion-does-not-run.test.mjs:200`
+warns on `if (process.env.CI) store.seed(fixtures);` in a `beforeEach`, with
+`expect(store.size).toBe(3)`. Off CI the test fails, so the branch does not
+let it pass quietly. Its fault is a setup that depends on the machine, which
+is the `environment` judgment.
+
+**The cost:** the example that defines the section teaches the wrong question.
+`references/control-flow-in-a-helper.md` decides `hookFlow` hits by whether a
+test still passes on the other path.
+
+**Acceptance Criteria:**
+- The warn case shows a hook branch that lets a test pass with less, or its
+  title names the machine dependence
+
+### QUIZ-522 · The CORS test sends the origin that it expects back
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `namedLiteral` heuristic run on 2026-11-02.
+
+`allowedOrigin()` in `server/tests/app.test.js:484-492` sends
+`origin: DEV_ORIGIN`, and the dev tests expect that same origin back. If
+`server/src/app.js:41` becomes `origin: true`, `@fastify/cors` reflects any
+origin, and both tests still pass. The run checked this with a scratch mutant
+against `server/node_modules`, not with the repo suite. `e73c205` (QUIZ-516)
+made the expected side a literal and kept the input.
+
+**The cost:** CORS can open to every origin with no failing test.
+
+**Acceptance Criteria:**
+- A test sends an origin other than the dev origin and asserts that it is not
+  allowed
+
+### QUIZ-523 · Two claim tests pass with or without the tenant that they stub
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `environment` heuristic run on 2026-11-02.
+
+`server/tests/claim.test.js:164` "refuses a caller whose token does not
+verify" and `:202` "refuses a token that does not verify" stub a tenant and
+assert 401. With the tenant, a bad token gets 401 from `identity.refused`
+(`server/src/app.js:398`). Without it, the request gets 401 from
+`!tokens.configured` (`:405`). QUIZ-502's cost statement does not cover this.
+
+**The cost:** the token check can break, and both tests stay green.
+
+**Acceptance Criteria:**
+- Each test fails when the stub is removed, for example by asserting what
+  only a configured tenant returns
+
+### QUIZ-524 · No server test drives `DELETE /api/me` to success
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+`server/tests/claim.test.js:216` calls three `forget` methods itself (the
+`Promise.all` at `:226`). The route also calls `progress.forget`
+(`server/src/app.js:449`, added in `33059f4`), and the test does not. This is
+a copy of the wiring, not a check of it (`wiring-not-a-copy.md`).
+
+**The cost:** if the route drops a `forget`, no server test fails, and a
+deleted account keeps its data.
+
+**Acceptance Criteria:**
+- A test calls `DELETE /api/me` and asserts that each store forgets the player
+
+### QUIZ-525 · The motion e2e test runs the whole game twice for two behaviors
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+`e2e/motion.spec.ts:60` checks the staged entry, then reloads and replays the
+game for reduced motion (`:73-77`). It is now 19 lines, so the long-body
+warning does not see it.
+
+**The cost:** a failure in the first half hides the reduced-motion half, and
+the setup runs twice.
+
+**Acceptance Criteria:**
+- Staged entry and reduced motion are two tests
+
+### QUIZ-526 · Two MMR tests in `game.test.ts` pass with wrong gains
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `longTest` heuristic run on 2026-11-02.
+
+- `domain/tests/game.test.ts:305-322`: `midGain` is one Junior answer plus
+  one Mid answer, compared with one Junior answer. A flat 50 MMR a question
+  passes.
+- `:324-336`: the ranges overlap. If the code drops one Junior answer, the
+  gain is 185 to 245, and the assert allows 225 to 305.
+
+**The cost:** MMR by difficulty can break with no failing test.
+
+**Acceptance Criteria:**
+- Each test compares windows that a wrong rule cannot satisfy, with a fixed draw
+
+### QUIZ-527 · The leadership "never runs out" test misses blank stems
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `weak` heuristic run on 2026-11-02.
+
+`domain/tests/leadership-questioner.test.ts:15` reads the categories.
+`displayQuestionAndAnswers` sets `currentPole` before its empty-pool return
+(`domain/src/leadership-questioner.ts:117-122`), so a dry pool still gives a
+category. The stems can go blank and the test still passes.
+
+**The cost:** a sitting can run out of questions with no failing test.
+
+**Acceptance Criteria:**
+- The test asserts on the stems that it draws, not only the categories
+
+### QUIZ-528 · The quiz descriptions break the one-sentence rule of QUIZ-121
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `weak` heuristic run on 2026-11-02.
+
+QUIZ-121 asks for one sentence, and its Shipped note says that the test checks
+one sentence. The leadership, MBTI and work-style descriptions have two ("…
+There is no score and no right answer."). `e1230e1` retitled
+`frontend/test/quiz-registry/description.test.ts:13` to "ends as a sentence".
+
+**The cost:** the ticket and the data disagree, and no test decides which is
+right.
+
+**Acceptance Criteria:**
+- Either the rule allows the caveat sentence and QUIZ-121 says so, or the three
+  descriptions become one sentence and the test checks it
+
+### QUIZ-529 · The test validator misses shapes that the heuristic runs found
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the thirteen heuristic runs on 2026-11-02.
+
+Each gap lets a fix clear a warning and keep the weakness:
+
+- `weak`: `toBeTypeOf`, `expect.any(String)`, `expect.stringMatching(/./)` and
+  `not.toHaveLength(0)` are not flagged. Fixes used them at
+  `server/tests/belief-audit.test.js:45-50` and
+  `domain/tests/tiered-questioner.test.ts:451`. `toBeTruthy` on a collapsed
+  boolean is reported twice.
+- `copied`: `duplicatedHelpers` misses a copy in `function` and arrow form, and
+  a copy that differs only in types. The `sameNameHelpers` comment at
+  `validate-tests.mjs:828-834` cites a `sit` pair that no longer exists.
+- `held`: `HELD_READ` misses a derived name (`e2e/motion.spec.ts:14`, `:36`),
+  and the exemption accepts an awaited `expect` on a different element.
+- `network`: `NETWORK_CONTROLLED` matches `vi.mock(` or `msw` in a comment,
+  and `fetch(URL)` with a const passes.
+- `helperAmbient`: `${Date.now()}` in a template literal is not seen. It is
+  live at `server/tests/drafted-topics.test.js:135`, `:146` and `:155`.
+- `namedLiteral`: `LITERAL_CONST` reads only a `const` in column 0.
+- `longTest`: the 20-line count includes blank and comment lines. 10 of 11
+  past hits had 20 code lines or fewer.
+- `mockedOwn`: the message says "domain code" for a Vue component
+  (`validate-tests.mjs:564`, `:670-674`).
+
+**Acceptance Criteria:**
+- Each shape has a CLI case, and either a check or a line in `writing-tests`
+  that says why it stays unchecked
+
+### QUIZ-530 · `writing-tests` cites claims that do not say what its prose says
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `longTest` and `shared` heuristic runs on 2026-11-02.
+
+- `writing-tests/SKILL.md:344` cites software_testing-19 for long test bodies.
+  The claim measures execution time, not body lines.
+- `SKILL.md:341` cites software_testing-15 for shared state.
+- The third `shared` warn case, `total = add(0, 1)`, does not depend on test
+  order.
+
+**The cost:** an Invariant backed by a claim that does not say it reads as
+graded evidence, and it is not.
+
+**Acceptance Criteria:**
+- Each citation matches its claim, or the line names no claim
+
+### QUIZ-531 · Five test weaknesses that the heuristic runs read and did not run
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `helperSleep`, `longTest`, `weak` and `environment`
+heuristic runs on 2026-11-02. Each is from reading the code. No run confirms
+it.
+
+- `e2e/accessibility.spec.ts:89-96` passes on any click failure.
+- `e2e/support/candidate.ts:147`: `.catch(() => {})` hides a second click that
+  does not land. With `force: true`, Playwright skips the enabled check.
+- `server/tests/claim.test.js:92` "keeps the answer the account already had"
+  checks only that `wrongKeysFor(account)` is empty.
+- `server/tests/claim.test.js:179` depends on the machine's `AUTH0_*` values
+  since `unstubAllEnvs()` restores them.
+- `server/tests/app.test.js:465-561`: `buildAppWithNodeEnv` stores the string
+  `"undefined"` when `NODE_ENV` was unset.
+
+**Acceptance Criteria:**
+- Each item is confirmed with a run and filed or fixed, or closed as not a
+  defect
+
+### QUIZ-532 · `writing-tests` still reads as a Vitest skill in a Jest codebase
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commits `30a8ed0` and
+`5d9fe6a`. SKILL.md names the Jest and sinon forms, a run command for each
+runner, and the `advanceTimersByTimeAsync` fix. Step 2 runs
+`validate-heuristics.mjs` for each section's question, and covers code under
+test in the test file. A second fresh read, on
+`test/cache/refreshAheadCache.test.js`, found none of these gaps. It found that
+step 2 gave no class for a failure, and `5d9fe6a` fixed that.
+**Discovered by:** the proof run of the portable `writing-tests` on
+`cacheing-strategies` (Jest 30, CommonJS, no overlay) on 2026-11-02. A fresh
+subagent followed `$HOME/.claude/skills/writing-tests/SKILL.md` on
+`test/cache/cacheAside.test.js`. The validator found all 31 test files and
+read the Jest forms. The prose is where the run stalled.
+
+- **Vitest-only prose.** SKILL.md:218-221 (restore), :241 (`vi.stubEnv`),
+  :253 (`vi.mock`), :278 (`vi.useFakeTimers`) and :381 (`vitest run`). The
+  validator already accepts `jest.replaceProperty`, `jest.mock` and
+  `jest.useFakeTimers`. The prose does not name them.
+- **Fake timers with an awaited timer.** Under fake timers, `await` on a real
+  `setTimeout` hangs unless the test calls `advanceTimersByTimeAsync`. The fix
+  table does not say so.
+- **Step 2 offers only "driving or deciding".** It points only to
+  `control-flow-in-a-helper.md`. The subagent found
+  `an-assert-that-can-fail.md` by grep. Step 2 has no map from a section key
+  to its heuristic file.
+- **Inline control flow that is the code under test.** `cacheAside.test.js`
+  writes the cache-aside logic in the test file, because `src` holds only a
+  `Map` wrapper. No class covers it, and "move it into a helper" fixes
+  nothing.
+- **`support/` stated as a fact.** SKILL.md:346 says that each test root has
+  one `support/` folder. This repository has none. The prose does not say to
+  make it with the first shared helper.
+- **Seam table against step 2.** SKILL.md:68-69 says that this skill reports
+  hits and the heuristics skill classifies them. Step 2 classifies.
+- **`has()` as a collapsed boolean.** In a cache, `has()` is the API under
+  test. 3 of the 5 `weak` hits in the file were false hits of this kind.
+
+**Acceptance Criteria:**
+- The SKILL.md prose names the Jest form beside each Vitest form
+- Step 2 sends each section key to its heuristic file
+- A second run on a Jest codebase, by a fresh reader, records no gap of these
+  kinds
+
+### QUIZ-533 · The test validator does not read assert-style asserts or hook sleeps
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commit `7001eb9`. 13 new
+CLI cases in families 02, 03 and 05, and 342 tests pass. The checks read
+chai `assert` and `node:assert` under any name that ends in `assert` or
+`Assert`, and a hook is read as a helper for clock reads and sleeps. The
+"every test asserts" check also counts `nodeAssert`, which was a false
+failure before. `JavascriptKata` reports its 38 hook sleeps.
+`trivia-dota-2` and `cacheing-strategies` report what they did before.
+**Discovered by:** the proof run of the portable `writing-tests` on
+`JavascriptKata` (Mocha, chai `assert`, TypeScript) on 2026-11-02. The
+validator read the right 39 files and reported 0 hits at every level. Then a
+scratch spec, written outside that repository, showed what the 0 hides.
+
+- **A fixed sleep in a hook.** `beforeEach(function (done) { return
+  setTimeout(() => done(), delay); })` is in 38 specs there, and nothing
+  reports it. The hook scan reads control flow only.
+- **Weak chai `assert` forms.** `assert.isOk`, `assert.exists`,
+  `assert.isNotNull` and `assert.isArray` give no `weak` hit.
+- **A collapsed boolean in assert style.** `assert.isTrue(list.includes(1))`
+  gives no hit. `collapsedBooleans` reads `expect(` only.
+- **A folded comparison in assert style.** `assert.isTrue(a === b)`,
+  `assert.equal(a < b, true)` and `nodeAssert.ok(a < b)` give no hit. Only a
+  bare `assert(a < b)` fails.
+- **A weak `node:assert` form.** `nodeAssert.ok(a)` gives no hit.
+- **An imported constant as the expected value.** `assert.equal(count(),
+  MAX_UNITS)` gives no hit. `expect(count()).to.equal(MAX_UNITS)` fails.
+
+A 0 in an assert-style suite proves little until these are read. The probe
+files are in this session's scratchpad, and each item is one CLI case.
+
+**Acceptance Criteria:**
+- Each shape above has a failing case in its family file in
+  `$HOME/.claude/skills/writing-tests/scripts/e2e/`, and passes it
+- The run on `JavascriptKata` reports the 38 hook sleeps
+
+### QUIZ-534 · `writing-tests` says nothing about hooks or a suite that runs built output
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commits `7001eb9` and
+`4ca173c`. The Invariants read a hook as a helper, and say when a repeated
+hook is a copy. "Running one file" gives the built path of a spec. Step 1 says
+that a file with no hits still needs a read. A fresh read of
+`test/folder_1/test_kata_11.spec.ts` found none of these gaps. It found that a
+"none yet" sleep had no class and that the example dropped a subfolder, and
+`4ca173c` fixed both.
+**Discovered by:** a fresh subagent that followed `writing-tests` on
+`JavascriptKata/test/folder_2/test_kata_3.spec.ts` on 2026-11-02, in the same
+run as QUIZ-533.
+
+- **A sleep in a hook.** "No fixed sleep" covers a test body and a helper.
+  It does not say what a sleep in a `beforeEach` is.
+- **A copied hook.** The copy rule covers named helpers and test bodies. The
+  same anonymous `beforeEach` is in 19 specs, and the skill does not say if
+  that counts.
+- **The run command for built output.** The skill gives `npx mocha <file>`.
+  There, the specs import `.js` paths that exist only under `dist/`. "Build
+  first" does not say to run the built file:
+  `npx mocha dist/test/folder_2/test_kata_3.spec.js`.
+- **Assert style in the prose.** The weak, collapsed and literal rules give
+  `expect` examples only. The reader of an assert-style suite does not know
+  that a 0 can be a blind spot.
+
+**Acceptance Criteria:**
+- The Invariants say what a hook may hold: control flow, sleeps and copies
+- "Running one file" covers a suite that runs its built output
+- A fresh reader on an assert-style Mocha file records no gap of these kinds
+
+### QUIZ-535 · `writing-tests` has no rule for loose equality or an expected value computed per row
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-02, in `$HOME/.claude/skills` commit `c0d1465`.
+- **Computed expected value: a counted check.** The new `computed` warning has
+  6 CLI cases, and 348 tests pass. In three suites it found 35 hits, and 29
+  copied a formula. SKILL.md gives the deciding question and a parameter-row
+  example.
+- **Loose equality: a written judgment.** A copy of the built
+  `JavascriptKata` suite ran in the scratchpad with each of its 291
+  `assert.equal` calls changed to `strictEqual`. Both runs gave 317 passing
+  and 1 failing, so SKILL.md prefers `strictEqual` and adds no check.
+
+The one failing kata test, "can do battle" in `test_kata_3`, fails on both
+runs: it expects 0 hit points and gets -1.
+**Discovered by:** a fresh subagent that followed `writing-tests` on
+`JavascriptKata/test/folder_1/test_kata_11.spec.ts` on 2026-11-02, in the
+check for QUIZ-534.
+
+- **Loose equality.** chai `assert.equal` and `node:assert` `equal` compare
+  with `==`, so `0` also matches `"0"` and `false`. The weak list names
+  neither, and `strictEqual` is not suggested.
+- **An expected value computed in a parameter row.** Line 57 there asserts
+  `assert.equal(totalCost, +amount * (1 - discount) * (1.08))`, the same
+  formula as the production code. The literal rule covers named constants
+  only, and "the test computing the answer it wants" shows a ternary only.
+
+**Acceptance Criteria:**
+- Each shape is a counted check with CLI cases, or a written judgment in
+  `SKILL.md`, decided against a count on at least one assert-style suite
+
+### QUIZ-536 · The partial-credit rounding test lets one wrong rounding pass on each run
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+`domain/tests/game.test.ts:641`, "rounds a share that does not divide
+evenly", reads `worth` from a random junior draw. It expects
+`Math.round(worth * 0.333)`, a copy of `domain/src/game.ts:95`. The junior
+bank prices its 50 questions at 40 to 60. A `Math.floor` mutant passes on 19
+of them, and a `Math.ceil` mutant passes on the other 31.
+
+**The cost:** the rounding of partial credit can break, and the test fails on
+some runs only.
+
+**Acceptance Criteria:**
+- The test fixes the question that it scores
+- Literal expected values tell `round` from both `floor` and `ceil`
+
+### QUIZ-537 · Two tests check less than their titles say
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+- `domain/tests/branch-rating.test.ts:19`, "asks six top-tier questions worth
+  of correct work", expects `400 * THRESHOLD_TOP_TIER_QUESTIONS`. It passes
+  for any value of the constant. `:29` asserts the literal 2400.
+- `domain/tests/game.test.ts:819`, "records partial credit as a gain",
+  compares the statistic with `mmrOf(game) - before`. No assert checks the
+  sign. `:628` checks a positive gain.
+
+**The cost:** small. A sibling test covers each gap, so no fault escapes the
+suite. Each test alone does not check its title.
+
+**Acceptance Criteria:**
+- Each test asserts the property that its title names, or the title names
+  what the test checks
+
+### QUIZ-538 · The `computed` warning flags an array index and a sort comparator
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the `computed` heuristic run on 2026-11-02.
+
+2 of 14 hits built no expected value:
+
+- `ordered[i - 1]?.factor` in `domain/tests/work-style-questioner.test.ts`,
+  before `f04de7a`: the arithmetic is an index.
+- `[...tags].sort((a, b) => recorded.indexOf(a) - recorded.indexOf(b))` at
+  `domain/tests/game.test.ts:702`: the arithmetic is in a comparator.
+
+The message also blanks a string literal. The hit at
+`domain/tests/branch-rating.test.ts:78` prints `label: ,` for
+`label: 'Staff'`.
+
+**The cost:** two false hits in fourteen, and a message that misquotes the
+code.
+
+**Acceptance Criteria:**
+- Arithmetic inside `[…]` or an arrow body does not count, with a CLI case
+  for each
+- The message quotes the expression with its strings
 
 ---
 
@@ -18245,6 +18822,11 @@ It failed once in a full domain run, then passed six times alone. **The cost:**
 a red domain suite that is not a product failure, which is the reason QUIZ-301
 exists for the e2e suite.
 
+**Seen again 2026-11-02**, once in five runs of `game.test.ts`, with
+`expected 'system_design-45' to match /^software_testing-\d+$/`. A `senior_tester`
+stem is also a system design stem, so the draw resolves to the other bank's
+claim. That is QUIZ-247, and the fix for this ticket likely waits on it.
+
 **Acceptance Criteria:**
 - The cause is found and written in the Shipped note, for example a citation
   lookup by stem that misses, or a draw that returns no question
@@ -21898,10 +22480,10 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
 | QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
-| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | Yes       |
+| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | Yes       |
 | QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
-| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | No        |
+| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | Yes       |
 | QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | Yes       |
 | QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | Yes       |
@@ -21909,5 +22491,32 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | Yes       |
 | QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | Yes       |
 | QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
-| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
 | QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
+| QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
+| QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
+| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | Yes       |
+| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
+| QUIZ-517 | Three domain tests check two behaviors each                                                                                   | E2 Tech Debt | P3 | No        |
+| QUIZ-518 | `sitQuestions` keeps going after a refused start                                                                              | E2 Tech Debt | P2 | No        |
+| QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt | P2 | No        |
+| QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt | P3 | No        |
+| QUIZ-521 | The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides                                           | E2 Tech Debt | P3 | No        |
+| QUIZ-522 | The CORS test sends the origin that it expects back                                                                           | E2 Tech Debt | P2 | No        |
+| QUIZ-523 | Two claim tests pass with or without the tenant that they stub                                                                | E2 Tech Debt | P2 | No        |
+| QUIZ-524 | No server test drives `DELETE /api/me` to success                                                                             | E2 Tech Debt | P2 | No        |
+| QUIZ-525 | The motion e2e test runs the whole game twice for two behaviors                                                               | E2 Tech Debt | P3 | No        |
+| QUIZ-526 | Two MMR tests in `game.test.ts` pass with wrong gains                                                                         | E2 Tech Debt | P2 | No        |
+| QUIZ-527 | The leadership "never runs out" test misses blank stems                                                                       | E2 Tech Debt | P2 | No        |
+| QUIZ-528 | The quiz descriptions break the one-sentence rule of QUIZ-121                                                                 | E2 Tech Debt | P3 | No        |
+| QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt | P3 | No        |
+| QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
+| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
+| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | Yes       |
+| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | Yes       |
+| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | Yes       |
+| QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                      | E2 Tech Debt | P2 | No        |
+| QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
+| QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |

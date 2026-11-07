@@ -1,5 +1,7 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
+import { storeResults } from './support/results.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -7,12 +9,6 @@ const {
     PostgresResultsRepository,
     createResultsRepository
 } = require('../src/results-repository');
-
-const ORIGINAL_DATABASE_URL = process.env.DATABASE_URL;
-
-// Resolves to https://api.0.0.1/sql, which the driver rejects before it opens a
-// socket, so an unreachable database costs the suite no network wait.
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 const SITTING = {
     sessionId: 'session-1',
@@ -30,10 +26,7 @@ function repositoryWithoutADatabase() {
     });
 }
 
-afterEach(() => {
-    process.env.DATABASE_URL = ORIGINAL_DATABASE_URL;
-    if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
-});
+afterEach(() => vi.unstubAllEnvs());
 
 describe('InMemoryResultsRepository', () => {
     it('reads back a saved sitting by its session id', async () => {
@@ -62,13 +55,13 @@ describe('InMemoryResultsRepository', () => {
 
 describe('createResultsRepository', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        delete process.env.DATABASE_URL;
+        vi.stubEnv('DATABASE_URL', undefined);
 
         expect(createResultsRepository()).toBeInstanceOf(InMemoryResultsRepository);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
-        process.env.DATABASE_URL = UNREACHABLE;
+        vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
         expect(createResultsRepository()).toBeInstanceOf(PostgresResultsRepository);
     });
@@ -100,8 +93,7 @@ const LATER = { ...SITTING, sessionId: 'session-2', playerName: 'Sam', questione
 /** An in-memory repository holding three sittings across three days. */
 async function threeSittings() {
     const repository = new InMemoryResultsRepository();
-    for (const sitting of [SITTING, EARLIER, LATER]) await repository.save(sitting);
-
+    await storeResults(repository, [SITTING, EARLIER, LATER]);
     return repository;
 }
 
@@ -208,7 +200,7 @@ const ANONYMOUS = { ...BY_ALICE, sessionId: 'session-anon', playerId: undefined,
 
 async function fourSittings() {
     const repository = new InMemoryResultsRepository();
-    for (const sitting of [BY_ALICE, ALSO_BY_ALICE, BY_BOB, ANONYMOUS]) await repository.save(sitting);
+    await storeResults(repository, [BY_ALICE, ALSO_BY_ALICE, BY_BOB, ANONYMOUS]);
     return repository;
 }
 

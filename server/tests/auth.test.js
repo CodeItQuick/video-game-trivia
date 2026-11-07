@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { SignJWT, generateKeyPair, jwtVerify } from 'jose';
 import { createTokenVerifier, resolvePlayer, bearerToken } from '../src/auth.js';
 
@@ -24,7 +24,7 @@ beforeAll(async () => {
 
 const token = async ({
     subject = 'auth0|abc123',
-    key = null,
+    key = keys.privateKey,
     audience = AUDIENCE,
     issuer = ISSUER,
     expiresIn = '5m',
@@ -36,7 +36,7 @@ const token = async ({
         .setAudience(audience)
         .setIssuedAt()
         .setExpirationTime(expiresIn)
-        .sign(key ?? keys.privateKey);
+        .sign(key);
 
 /** A verifier that checks against the local key pair instead of a tenant. */
 const localVerifier = () =>
@@ -200,10 +200,12 @@ describe('a server with no tenant configured', () => {
 // ---------------------------------------------------------------------------
 
 describe('the routes that read a player id', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
     it('refuses a bad token on /api/ rather than serving the anonymous path', async () => {
         const { readyApp } = await import('./support/app.js');
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = AUDIENCE;
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', AUDIENCE);
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -212,15 +214,13 @@ describe('the routes that read a player id', () => {
             headers: { authorization: 'Bearer not-a-jwt' },
         });
 
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
         expect(response.statusCode).toBe(401);
     });
 
     it('refuses a bad token on /api/track as well', async () => {
         const { readyApp } = await import('./support/app.js');
-        process.env.AUTH0_DOMAIN = 'tenant.example.com';
-        process.env.AUTH0_AUDIENCE = AUDIENCE;
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.example.com');
+        vi.stubEnv('AUTH0_AUDIENCE', AUDIENCE);
         const { fastify } = await readyApp();
 
         const response = await fastify.inject({
@@ -229,8 +229,6 @@ describe('the routes that read a player id', () => {
             headers: { authorization: 'Bearer not-a-jwt' },
         });
 
-        delete process.env.AUTH0_DOMAIN;
-        delete process.env.AUTH0_AUDIENCE;
         expect(response.statusCode).toBe(401);
     });
 

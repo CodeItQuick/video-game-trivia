@@ -1,5 +1,6 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -7,12 +8,6 @@ const {
     PostgresSessionSnapshots,
     createSessionSnapshots
 } = require('../src/session-snapshots');
-
-const ORIGINAL_DATABASE_URL = process.env.DATABASE_URL;
-
-// Resolves to https://api.0.0.1/sql, which the driver rejects before it opens a
-// socket, so an unreachable database costs the suite no network wait.
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
 /** A Postgres store pointed at nothing, with its fallback logging silenced. */
 function snapshotsWithoutADatabase() {
@@ -22,10 +17,7 @@ function snapshotsWithoutADatabase() {
     });
 }
 
-afterEach(() => {
-    process.env.DATABASE_URL = ORIGINAL_DATABASE_URL;
-    if (ORIGINAL_DATABASE_URL === undefined) delete process.env.DATABASE_URL;
-});
+afterEach(() => vi.unstubAllEnvs());
 
 describe('InMemorySessionSnapshots', () => {
     it('reads back a saved snapshot by its session id', async () => {
@@ -69,13 +61,13 @@ describe('InMemorySessionSnapshots', () => {
 
 describe('createSessionSnapshots', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        delete process.env.DATABASE_URL;
+        vi.stubEnv('DATABASE_URL', undefined);
 
         expect(createSessionSnapshots()).toBeInstanceOf(InMemorySessionSnapshots);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
-        process.env.DATABASE_URL = UNREACHABLE;
+        vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
         expect(createSessionSnapshots()).toBeInstanceOf(PostgresSessionSnapshots);
     });
@@ -121,6 +113,7 @@ describe('PostgresSessionSnapshots with the database down', () => {
 
         await store.save('session-1', 'opaque-snapshot');
 
-        expect(logged.some(message => message.startsWith('[sessions]'))).toBe(true);
+        // session-snapshots.js:53
+        expect(logged).toEqual([expect.stringMatching(/^\[sessions\] save fell back to memory: /)]);
     });
 });

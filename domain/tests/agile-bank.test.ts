@@ -4,6 +4,7 @@ import scrumMasterQuestions from '../src/agile_questions/scrum_master.js';
 import agileCoachQuestions from '../src/agile_questions/agile_coach.js';
 import enterpriseCoachQuestions from '../src/agile_questions/enterprise_coach.js';
 import { AGILE_CATEGORIES } from '../src/agile_questions/agile-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
@@ -17,8 +18,6 @@ const bank = [
     ...agileCoachQuestions,
     ...enterpriseCoachQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `AgileQuestioner` passes to `TieredQuestioner`, which is easy,
 // medium, hard, extreme. The file names are the rung names here.

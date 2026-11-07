@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
-import { mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 
 /**
@@ -17,7 +17,7 @@ const UNPLAYED = rating(0, 'Not started', 0, 0);
 const branch = (
   id: string,
   label: string,
-  questionerType: string | null,
+  questionerType: string,
   dependsOn: string[] = [],
   reached = UNPLAYED,
 ) => ({
@@ -25,11 +25,20 @@ const branch = (
   label,
   questionerType,
   dependsOn,
-  built: questionerType !== null,
-  rating: questionerType === null ? null : reached,
-  progress: questionerType === null
-    ? null
-    : { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
+  built: true,
+  rating: reached,
+  progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
+});
+
+/** A branch whose quiz is not built yet: no questioner, so no rating and no progress. */
+const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => ({
+  id,
+  label,
+  questionerType: null,
+  dependsOn,
+  built: false,
+  rating: null,
+  progress: null,
 });
 
 const TRACK = {
@@ -39,7 +48,7 @@ const TRACK = {
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
     branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals'], rating(3, 'Senior', 1500)),
-    branch('databases', 'Databases & SQL', null, ['fundamentals']),
+    unbuiltBranch('databases', 'Databases & SQL', ['fundamentals']),
     branch('system-design', 'System Design', 'system-design', ['concurrency', 'databases'], UNPLAYED),
   ],
 };
@@ -388,18 +397,17 @@ describe('RoleTrack – the 10-question role test', () => {
         branch('fundamentals', 'Fundamentals', 'developer'),
         branch(CONVERTED, 'Software Testing', CONVERTED, ['fundamentals']),
         branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
-        branch('databases', 'Databases & SQL', null, ['fundamentals']),
+        unbuiltBranch('databases', 'Databases & SQL', ['fundamentals']),
       ],
     };
 
-    const withTopics = () => vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({
-      ok: true,
-      json: () => Promise.resolve(
-        url.includes('/api/track') ? TOPIC_TRACK
-          : url.includes('/api/tags') ? { tags: [{ tag: 'Flakiness & Reliability', questions: 20 }], maxTags: 2, questionsNeeded: 10 }
-            : { gameInstanceMade: true, sessionId: 'sitting-10' },
-      ),
-    })));
+    const withTopics = () => mockFetchByPath(
+      {
+        '/api/track': TOPIC_TRACK,
+        '/api/tags': { tags: [{ tag: 'Flakiness & Reliability', questions: 20 }], maxTags: 2, questionsNeeded: 10 },
+      },
+      { gameInstanceMade: true, sessionId: 'sitting-10' },
+    );
 
     it('offers one on a branch whose bank has categories', async () => {
       withTopics();

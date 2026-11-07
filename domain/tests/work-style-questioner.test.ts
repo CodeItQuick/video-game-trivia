@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { interleaveByFactor, WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
 import { workStyleBank } from '../src/work_style_questions/index.js';
-import { WORK_STYLE_FACTORS, WORK_STYLE_FACTOR_LABELS } from '../src/work_style_questions/work-style-question.js';
+import { WORK_STYLE_FACTORS } from '../src/work_style_questions/work-style-question.js';
 import { factorsPerWindow, adjacentRepeatsAcross, distinctOrderings } from "./support/interleaving.js";
 import {
     everyFactorAt, playSitting, favourTheFactor, opposeTheFactor, neutral,
@@ -16,8 +16,8 @@ const WINDOWS = SITTING / FACTORS;
 describe('interleaveByFactor', () => {
     it('preserves all 99 bank questions', () => {
         const ordered = interleaveByFactor(workStyleBank);
-        expect(ordered).toHaveLength(SITTING);
-        expect(new Set(ordered.map(q => q.question)).size).toBe(SITTING);
+        expect(ordered).toHaveLength(99);
+        expect(new Set(ordered.map(q => q.question)).size).toBe(99);
     });
 
     it('orders only questions that exist in the bank', () => {
@@ -61,8 +61,10 @@ describe('interleaveByFactor', () => {
 });
 
 describe('WorkStyleQuestioner', () => {
+    afterEach(() => vi.restoreAllMocks());
+
     it('needs 99 questions to complete a sitting', () => {
-        expect(new WorkStyleQuestioner().totalQuestionsNeeded).toBe(SITTING);
+        expect(new WorkStyleQuestioner().totalQuestionsNeeded).toBe(99);
     });
 
     it('offers five Likert choices', () => {
@@ -104,7 +106,7 @@ describe('WorkStyleQuestioner', () => {
         const questioner = new WorkStyleQuestioner();
         const shown = playSitting(questioner, neutral);
 
-        expect(new Set(shown).size).toBe(SITTING);
+        expect(new Set(shown).size).toBe(99);
         expect(questioner.displayQuestionAndAnswers()[0]).toBe('');
     });
 
@@ -118,7 +120,7 @@ describe('WorkStyleQuestioner', () => {
         const second = questioner.displayQuestionAndAnswers()[0];
 
         expect(first).not.toBe(second);
-        expect(questioner.getDrawnQuestionTexts()).toHaveLength(SITTING);
+        expect(questioner.getDrawnQuestionTexts()).toHaveLength(99);
         expect(questioner.getDrawnQuestionTexts()[0]).toBe(first);
         expect(questioner.getDrawnQuestionTexts()[1]).toBe(second);
     });
@@ -136,7 +138,8 @@ describe('WorkStyleQuestioner', () => {
     it('never returns zero partial credit, so every answer advances the game', () => {
         const questioner = new WorkStyleQuestioner();
         questioner.displayQuestionAndAnswers();
-        expect(questioner.answer(0).partialCredit).toBeGreaterThan(0);
+        // The lowest option weighs 1 of 5: answer() in src/questioners/work-style-questioner.ts.
+        expect(questioner.answer(0).partialCredit).toBe(0.2);
     });
 
     it('orders exactly five answer indices, 0 through 4', () => {
@@ -192,18 +195,20 @@ describe('WorkStyleQuestioner', () => {
         const questioner = new WorkStyleQuestioner();
         playSitting(questioner, favourPatienceOnly);
 
-        expect(questioner.getPersonalityType()).toBe(WORK_STYLE_FACTOR_LABELS['patience']);
+        expect(questioner.getPersonalityType()).toBe('Patience'); // work-style-question.ts:32
     });
 
     it('reports the current factor label as the statistics category', () => {
+        // Math.random() at 0 puts communication first in the shuffled factor
+        // order. Its label is in work-style-question.ts:33.
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         const questioner = new WorkStyleQuestioner();
         questioner.displayQuestionAndAnswers();
-        const factor = questioner.getCurrentFactor();
 
-        expect(factor).toBeDefined();
-        expect(questioner.getCurrentCategory()).toBe(WORK_STYLE_FACTOR_LABELS[factor!]);
+        expect(questioner.getCurrentFactor()).toBe('communication');
+        expect(questioner.getCurrentCategory()).toBe('Good Communication Skills');
         expect(questioner.displayCategory()).toContain('Work Style');
-        expect(questioner.getCurrentQuestionTags()).toEqual([factor]);
+        expect(questioner.getCurrentQuestionTags()).toEqual(['communication']);
     });
 
     it('asks the same questions every sitting, in a different order', () => {

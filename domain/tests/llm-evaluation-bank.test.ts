@@ -4,6 +4,7 @@ import midQuestions from '../src/llm_evaluation_questions/mid.js';
 import seniorQuestions from '../src/llm_evaluation_questions/senior.js';
 import staffQuestions from '../src/llm_evaluation_questions/staff.js';
 import { LLM_EVALUATION_CATEGORIES } from '../src/llm_evaluation_questions/llm-evaluation-categories.js';
+import { categoryOf } from './support/categories.js';
 
 /**
  * QUIZ-372. The topic picker reads the first tag of every question. A question
@@ -16,8 +17,6 @@ const bank = [
     ...seniorQuestions,
     ...staffQuestions,
 ];
-
-const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
 // The rung order `LLMEvaluationQuestioner` passes to `TieredQuestioner`,
 // which is easy, medium, hard, extreme. The file names are the rung names.
