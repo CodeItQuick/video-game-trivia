@@ -22276,7 +22276,8 @@ chunk does not include Mermaid.
 **Commit:** `! F Draw the flow lesson graphic with Mermaid`
 
 ### QUIZ-540 · Find a branch's lessons from the track page
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `LessonList.vue` at `?lessons=<area>`, `GET /api/lessons?area=`, `lessonCount` on each `/api/track` branch, and the "Lessons" link in `RoleTrack.vue`. Commit `cec2026`.
 **Depends on:** QUIZ-539
 **Model:** sonnet
 
@@ -22993,7 +22994,7 @@ batch decides the same questions again.
 | QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
 | QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | Yes |
-| QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | No |
+| QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | Yes |
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
