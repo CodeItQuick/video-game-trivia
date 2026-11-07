@@ -1,0 +1,58 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
+const props = defineProps<{
+  hostAddress: string;
+  area: string;
+}>();
+
+type Claim = { claimId: string; claim: string; boundary: string };
+type Listing = { claims: Claim[]; trackId: string | null };
+
+const listing = ref<Listing | null>(null);
+const loading = ref(true);
+const error = ref<string | null>(null);
+
+const load = async () => {
+  loading.value = true;
+  error.value = null;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/folklore?area=${encodeURIComponent(props.area)}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    listing.value = await response.json();
+  } catch {
+    error.value = 'Failed to load the folklore.';
+  } finally {
+    loading.value = false;
+  }
+};
+
+onMounted(load);
+
+const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
+</script>
+
+<template>
+  <section class="folklore-list">
+    <p v-if="loading">Loading the folklore…</p>
+
+    <div v-else-if="!listing" class="error-banner" role="alert">
+      <span>{{ error }}</span>
+      <button type="button" class="error-dismiss" @click="load">Try again</button>
+    </div>
+
+    <template v-else>
+      <h1 class="text-2xl font-semibold mb-4">Folklore</h1>
+      <p v-if="listing.claims.length === 0" class="folklore-empty mb-4">No folklore recorded</p>
+      <ul v-else class="space-y-4 mb-4">
+        <li v-for="item in listing.claims" :key="item.claimId">
+          <p class="folklore-claim font-semibold">{{ item.claim }}</p>
+          <p class="folklore-boundary text-sm">{{ item.boundary }}</p>
+        </li>
+      </ul>
+      <a :href="backHref()" class="text-sage underline folklore-back">
+        {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
+      </a>
+    </template>
+  </section>
+</template>

@@ -46,3 +46,30 @@ describe('GET /api/lessons?area=', () => {
         expect(JSON.parse(response.body)).toEqual({ lessons: [], branchId: null, trackId: null });
     });
 });
+
+describe('GET /api/folklore', () => {
+    it('serves the 8 folklore claims of agent_specs and the track', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=agent_specs' });
+        const body = JSON.parse(response.body);
+
+        expect(body.claims).toHaveLength(8);
+        expect(body.claims[0].claimId).toBe('agent_specs-08');
+        expect(body.trackId).toBe('ai-assisted-developer');
+    });
+
+    it('serves no claims for an area outside the AI track', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=security' });
+
+        expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
+    });
+});
+
+describe('GET /api/track folkloreCount', () => {
+    it('counts the folklore claims on an AI branch and none on a backend branch', async () => {
+        const ai = JSON.parse((await app.inject({ method: 'GET', url: '/api/track?track=ai-assisted-developer' })).body);
+        const backend = JSON.parse((await app.inject({ method: 'GET', url: '/api/track?track=backend-developer' })).body);
+
+        expect(ai.branches.find(b => b.id === 'agentic-coding').folkloreCount).toBe(14);
+        expect(backend.branches.map(b => b.folkloreCount)).toEqual(Array(11).fill(0));
+    });
+});

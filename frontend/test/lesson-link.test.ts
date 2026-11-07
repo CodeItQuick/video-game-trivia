@@ -24,3 +24,13 @@ describe('lessonLinkFromLocation list', () => {
     expect(lessonLinkFromLocation('?lesson=a&lessons=b')).toEqual({ kind: 'lesson', id: 'a' });
   });
 });
+
+describe('lessonLinkFromLocation folklore', () => {
+  it('reads the area a folklore link names', () => {
+    expect(lessonLinkFromLocation('?folklore=agent_specs')).toEqual({ kind: 'folklore', area: 'agent_specs' });
+  });
+
+  it('answers none for an empty folklore param', () => {
+    expect(lessonLinkFromLocation('?folklore=')).toEqual({ kind: 'none' });
+  });
+});

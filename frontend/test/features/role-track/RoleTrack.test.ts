@@ -27,6 +27,7 @@ const branch = (
   dependsOn,
   built: true,
   lessonCount: 0,
+  folkloreCount: 0,
   rating: reached,
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
@@ -39,6 +40,7 @@ const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => (
   dependsOn,
   built: false,
   lessonCount: 0,
+  folkloreCount: 0,
   rating: null,
   progress: null,
 });
@@ -474,5 +476,21 @@ describe('RoleTrack – the 10-question role test', () => {
       expect(wrapper.find('#topics-toggle-backend-developer').exists()).toBe(false);
       expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
     });
+  });
+});
+
+describe('RoleTrack folklore link', () => {
+  it('links to the folklore of a branch that has some', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), folkloreCount: 14 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#folklore-branch-agentic-coding').attributes('href')).toBe('?folklore=agentic_coding');
+  });
+
+  it('shows no link on a branch without folklore', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#folklore-branch-fundamentals').exists()).toBe(false);
   });
 });

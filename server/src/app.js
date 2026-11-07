@@ -30,6 +30,7 @@ const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
 const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
+const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
@@ -539,6 +540,8 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
         lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
+        // QUIZ-492. Lets the track page offer a Folklore link only where a folklore claim exists.
+        folkloreCount: folkloreFor(areaOf(branch.id)).length,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
@@ -593,6 +596,14 @@ fastify.get('/api/lessons', async function (request, reply) {
         branchId: branch?.id ?? null,
         trackId: track?.id ?? null
     });
+})
+/**
+ * QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
+ */
+fastify.get('/api/folklore', async function (request, reply) {
+    const area = String(request.query.area ?? '');
+    const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
+    reply.send({ claims: folkloreFor(area), trackId: track?.id ?? null });
 })
 /**
  * QUIZ-541. The lessons for each claim id. It names no player, so it needs no token.

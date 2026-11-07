@@ -1,0 +1,1422 @@
+"use strict";
+// GENERATED FILE - DO NOT EDIT.
+// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Edit the ledger and regenerate: npm run generate:citations
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.folkloreByArea = void 0;
+/** The folklore rows of each area, including rows that no question keys. */
+exports.folkloreByArea = {
+    "software_testing": [
+        {
+            "claimId": "software_testing-41",
+            "claim": "Reaching a coverage threshold of around 80% is a meaningful quality gate",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-44",
+            "claim": "A suite should be mostly unit tests because that is the shape the test pyramid prescribes",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-65",
+            "claim": "Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-66",
+            "claim": "A test that has failed intermittently is untrustworthy and should be deleted or permanently quarantined",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-74",
+            "claim": "Larger files are the defect-prone ones, so file size is where to aim quality effort",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-85",
+            "claim": "Renaming a private helper cannot break a test, because tests exercise behaviour through the public API",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-95",
+            "claim": "A build that passes means the change is safe to ship",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "boundary": ""
+        },
+        {
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "boundary": ""
+        }
+    ],
+    "security": [
+        {
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-50",
+            "claim": "Passing a security compliance audit means the system is secure",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-54",
+            "claim": "Threat modelling has been shown to reduce vulnerabilities in shipped software",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-55",
+            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-63",
+            "claim": "Popular, active open-source projects handle their dependency vulnerabilities better than obscure ones",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-65",
+            "claim": "Most vulnerabilities come from careless slips that a more attentive developer would avoid",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-67",
+            "claim": "A breach makes an organisation durably more careful about code security",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-69",
+            "claim": "A developer who is told that an AI suggestion is insecure rejects it",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-72",
+            "claim": "A developer who pastes code from a forum checks it for security before committing it",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-80",
+            "claim": "Raising the bounty is what brings in more valid vulnerability reports",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-81",
+            "claim": "A bug bounty programme can replace an internal security team",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-85",
+            "claim": "Employees who completed this year's awareness training click fewer phishing emails",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-88",
+            "claim": "Embedded phishing training works through the material shown on the landing page after a click",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-92",
+            "claim": "Mandatory retraining brings repeat clickers down to the rest of the workforce",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-103",
+            "claim": "An actionable static analysis alert gets fixed promptly once it is raised",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-107",
+            "claim": "Machine learning can filter the false alarms out of static analysis output almost perfectly",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-110",
+            "claim": "SMS one-time codes protect an account about as well as an authenticator app does",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-114",
+            "claim": "People who try two-factor authentication find it too cumbersome for daily use",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-117",
+            "claim": "Once multi-factor authentication is switched on, account recovery needs no further care",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-120",
+            "claim": "Cryptographic API misuse marks a developer who lacks the competence to use the library",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-122",
+            "claim": "Code that encrypts and decrypts correctly is secure",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-130",
+            "claim": "An experienced developer can tell a real security warning from a false one",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-132",
+            "claim": "A security patch proposed by a security-specialised tool deserves more trust than one from a generic tool",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-137",
+            "claim": "An attacker will eventually exploit every vulnerability present in a system",
+            "boundary": ""
+        },
+        {
+            "claimId": "security-138",
+            "claim": "Fixing a vulnerability after release costs a fixed large multiple, such as a hundred times, of fixing it at design time",
+            "boundary": ""
+        }
+    ],
+    "system_design": [
+        {
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-48",
+            "claim": "Migrating a system to microservices makes it faster",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-49",
+            "claim": "Microservices let each team choose its own language and database, and teams do",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-50",
+            "claim": "Splitting a monolith along business capabilities is what successful teams do",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-51",
+            "claim": "Loose coupling means a microservice system avoids architectural technical debt",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-52",
+            "claim": "Horizontal scaling is the cost-effective way to add capacity",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-53",
+            "claim": "Applying a design pattern improves the quality of the code it touches",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-58",
+            "claim": "Classes that follow a design pattern are more stable and change less often",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-61",
+            "claim": "A technical debt tool tells you how much debt the system actually has",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-66",
+            "claim": "Developers agree on what causes technical debt",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-69",
+            "claim": "Turning on autoscaling raises how well a system uses the resources it pays for",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-73",
+            "claim": "The style of a scaling policy, centralised against decentralised, is what decides the performance it delivers",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-78",
+            "claim": "A database that documents an isolation level provides it",
+            "boundary": ""
+        },
+        {
+            "claimId": "system_design-95",
+            "claim": "Refactoring the architecture of an aging system will arrest its decay",
+            "boundary": ""
+        }
+    ],
+    "agile": [
+        {
+            "claimId": "agile-55",
+            "claim": "Adopting SAFe produces large productivity gains in every team",
+            "boundary": "Claimed by the framework's own authors and contradicted by the only multi-organisation survey to test the perception: across 154 respondents in three organisations, lack of productivity, focus and efficiency were the most commonly reported drawbacks"
+        },
+        {
+            "claimId": "agile-71",
+            "claim": "Story points reliably track how long a user story takes to develop",
+            "boundary": "The working assumption behind velocity-based forecasting. [110] measures it across 37,440 stories in 37 open-source projects and finds a strong correlation in 7% of them"
+        },
+        {
+            "claimId": "agile-73",
+            "claim": "Relative estimates in story points are more accurate and faster to produce than absolute estimates in hours",
+            "boundary": "The stated rationale for story points. [111] tests it directly with 102 professionals and finds the opposite on both counts"
+        },
+        {
+            "claimId": "agile-75",
+            "claim": "Estimates get more accurate over time because short iterations give fast feedback",
+            "boundary": "[25] records this as the agile community's belief and finds no improvement over time on a large project. agile-20 carries the measured side as `contested`"
+        },
+        {
+            "claimId": "agile-76",
+            "claim": "Velocity can be compared between teams once their point scales are normalised",
+            "boundary": "[113] proposes exactly that. [114] argues velocity is a relative measure meaningful only to the team using it, and [111] finds relative effort is developer-dependent, which removes the common scale a comparison needs"
+        },
+        {
+            "claimId": "agile-78",
+            "claim": "Holding a retrospective every sprint makes a team reflective",
+            "boundary": "[29] finds teams may not reach the deeper levels of reflection by performing the meeting; agile-25 carries that finding"
+        },
+        {
+            "claimId": "agile-79",
+            "claim": "More team reflection is always better for team performance",
+            "boundary": "[119] and [120] both find the benefit conditional: on outcome interdependence in software teams, and on team size and tenure across work teams"
+        },
+        {
+            "claimId": "agile-83",
+            "claim": "Retrospectives reduce conflict inside a team",
+            "boundary": "[121] finds the reflexivity they raise exacerbates subgroup conflict, and only the information sharing they prompt attenuates it"
+        },
+        {
+            "claimId": "agile-84",
+            "claim": "Lowering the WIP limit on its own raises a team's throughput",
+            "boundary": "[36] finds WIP correlates with productivity across 8,000 work items, against the claim; agile-32 carries the finding"
+        },
+        {
+            "claimId": "agile-85",
+            "claim": "Kanban needs no training because it is only a board and a limit",
+            "boundary": "Practitioners rate it easy to learn [122], and the most-reported adoption challenges in both surveys and the SLR are lack of training and misunderstanding of key concepts [122], [123]"
+        },
+        {
+            "claimId": "agile-89",
+            "claim": "Adopting a named scaling framework improves team effectiveness",
+            "boundary": "agile-63 measures it across SAFe, LeSS, Scrum of Scrums, custom and none, and finds differences too small to matter"
+        },
+        {
+            "claimId": "agile-90",
+            "claim": "Agile scales by adding teams that each run the same team-level method",
+            "boundary": "[125] problematises this linear composition with a longitudinal case in which agile and plan-driven practices were mutually enabling"
+        },
+        {
+            "claimId": "agile-92",
+            "claim": "Every developer values the daily stand-up",
+            "boundary": "[116] surveys 221 developers and finds the average neutral and the majority polarised, with seniors and members of large teams most negative"
+        },
+        {
+            "claimId": "agile-96",
+            "claim": "Distributed teams cannot run Scrum effectively",
+            "boundary": "agile-16 finds distributed Scrum has no impact on project success in either direction"
+        },
+        {
+            "claimId": "agile-97",
+            "claim": "Agile's measured benefits are largest in software development",
+            "boundary": "[88] finds effect sizes stronger outside software, in manufacturing, health care and logistics"
+        },
+        {
+            "claimId": "agile-98",
+            "claim": "Agile outperforms plan-driven development on every kind of project",
+            "boundary": "[119] finds plan-driven methods performed better for routine development, and agile-65 finds agile leads on two of five success dimensions"
+        },
+        {
+            "claimId": "agile-116",
+            "claim": "Once an improvement practice is in place, a continuous-improvement culture emerges on its own and sustains it",
+            "boundary": "[142] names this the myth its data debunks: sustaining improvement needs every level of the organisation and leaders who keep engaging"
+        }
+    ],
+    "devops": [
+        {
+            "claimId": "devops-23",
+            "claim": "Infrastructure as code eliminates configuration drift",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-24",
+            "claim": "Deploying more often makes a team more productive",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-25",
+            "claim": "Adopting the tooling is what makes a team DevOps",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-26",
+            "claim": "Infrastructure code is safe from the defects application code has, because it is declarative",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-51",
+            "claim": "Releasing more often gets a fix to users sooner",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-60",
+            "claim": "A code freeze before a release is what protects the release",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-71",
+            "claim": "A project that runs a continuous integration service is practising continuous integration",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-82",
+            "claim": "An experienced developer can tell which branches are going to conflict",
+            "boundary": ""
+        },
+        {
+            "claimId": "devops-95",
+            "claim": "The value of a dedicated platform team is established practice",
+            "boundary": ""
+        }
+    ],
+    "code_quality": [
+        {
+            "claimId": "code_quality-31",
+            "claim": "Decomposing code into small single-responsibility functions improves comprehension",
+            "boundary": "Named as folk-wisdom and tested directly by [46], which found the influence on understanding inconclusive. Not disproven: unsupported by the one controlled study that asked"
+        },
+        {
+            "claimId": "code_quality-34",
+            "claim": "Static quality metrics capture the quality improvement developers believe they have made",
+            "boundary": "Two independent studies mined commits where the developer stated the intended improvement; more often than not, cohesion, coupling, readability and complexity metrics did not register it. Some metrics do move on perfective changes, so the failure is per-attribute rather than total"
+        },
+        {
+            "claimId": "code_quality-37",
+            "claim": "The SOLID principles specifically improve maintainability and scalability",
+            "boundary": "The literature advancing SOLID is expository, or prototype-scale metric exercises with no controlled comparison and no defect or effort outcome. [58] supports design guidelines in general, not these five"
+        },
+        {
+            "claimId": "code_quality-38",
+            "claim": "Using GoF design patterns improves software quality",
+            "boundary": "A systematic review of 611 candidate papers found firm support for none of the claims made for patterns in general, with qualitative indication they do not help novices learn design. Later maintainability-index studies are small and measure a metric, not an outcome"
+        },
+        {
+            "claimId": "code_quality-40",
+            "claim": "Cognitive Complexity measures code understandability better than traditional size and control-flow metrics",
+            "boundary": "Introduced in 2018 for exactly this purpose and tested twice by the same group: models using it perform extremely close to models without it. [56] separately found the SonarSource measure deviates considerably from measured programmer cognitive load"
+        },
+        {
+            "claimId": "code_quality-44",
+            "claim": "The Strangler Fig pattern delivers specific quantified risk reductions, such as 60 to 70 percent fewer post-migration incidents than a big-bang replacement",
+            "boundary": "The papers carrying these numbers are single-organisation case reports, most with zero citations, and none reports a controlled comparison against the big-bang baseline it beats. Read from the research side, [69] names better evaluation metrics as one of the field's three main open challenges, which is the same gap. The pattern may well work: the numbers attached to it are not measurements"
+        },
+        {
+            "claimId": "code_quality-52",
+            "claim": "Duplicated code is a bad smell and must be removed",
+            "boundary": "[75] tested the folk claim directly against four open-source projects and did not support it, finding the great majority of bugs unassociated with clones and no disproportionate effort to fix clone-dense bugs. [80] found cloning often used deliberately as a templating strategy whose copies evolve independently. The measured cost of duplication is real and conditional, per -48 and -49, which is a different claim from the smell"
+        },
+        {
+            "claimId": "code_quality-62",
+            "claim": "Developers modularize toward an optimal balance of cohesion and coupling",
+            "boundary": "Remodularization recommenders are built on this assumption, and [95] states there is no empirical evidence that the balance is what developers actually pursue. Its study of 100 systems and survey of 29 developers finds other driving factors. [94] separately shows developers accept structures well short of the optimum rather than take the disruption"
+        },
+        {
+            "claimId": "code_quality-63",
+            "claim": "The Law of Demeter improves maintainability",
+            "boundary": "The papers stating the benefits are the two that propose the law, and they assert them rather than measure them: \"you tend to get the following related benefits\". [98] calls it \"accepted as a useful design principle\" and is about enforcement, not evidence. Six queries returned no study measuring its effect on any outcome. Same shape as -37 for SOLID"
+        },
+        {
+            "claimId": "code_quality-76",
+            "claim": "Years of programming experience predict code quality and productivity",
+            "boundary": "[119] analysed ten quasi-experiments in academia and industry and found experience gained in industry has no effect whatsoever on quality or productivity, while academic experience has a small positive one. [114] found no clear support for four of five long-standing beliefs relating experience to quality. Specialised knowledge of the task predicts performance; years do not"
+        },
+        {
+            "claimId": "code_quality-77",
+            "claim": "The best programmers are roughly ten times more productive than the worst",
+            "boundary": "[118] argues the statements behind the tenfold range are misleading and miss numerous important effects, and that some programmers are not inherently exceedingly better than others. This is an argument from the studies rather than a new measurement, which is why it is folklore rather than a contested finding"
+        },
+        {
+            "claimId": "code_quality-84",
+            "claim": "Lines of code added or changed measure the impact of AI-assisted development",
+            "boundary": "[123] states the measure is neither statistically valid nor meaningfully connected to software quality or delivery speed, and that developers spend roughly 14 percent of their time writing code, so code generation touches a small slice of the job. Weak sourcing: a practitioner-facing article with no citations yet, written from studies it does not fully report. Do not grade higher without corroboration. Complements -29"
+        },
+        {
+            "claimId": "code_quality-86",
+            "claim": "Claims that a named software engineering method improves quality and productivity are backed by evidence",
+            "boundary": "[125] shows such claims are rarely if ever backed by hard evidence, and that where real empirical evidence exists the results often run counter to the views of the acknowledged experts. From 1993, so the named methods have changed; the shape of the claim has not, which is what -37, -38 and -63 each show again in their own subject"
+        }
+    ],
+    "frontend": [
+        {
+            "claimId": "frontend-21",
+            "claim": "Installing an accessibility overlay widget makes a site conformant and removes the legal exposure of an inaccessible site",
+            "boundary": "Four evaluations agree. Automated checks report improvement while manual keyboard and screen-reader testing finds severe violations remaining, including on pages the overlay itself reports as 100% compliant. Blind and low-vision users report overlays conflicting with their assistive technology and making navigation harder"
+        },
+        {
+            "claimId": "frontend-28",
+            "claim": "The widely quoted per-100-milliseconds conversion figures transfer between sites",
+            "boundary": "The best-known figures come from single companies in single years, and the controlled work reports effects varying by site, device, familiarity, acquisition channel and journey stage. The direction replicates everywhere; the coefficient replicates nowhere. `-11` is the supported form of this"
+        },
+        {
+            "claimId": "frontend-29",
+            "claim": "A high lab performance score means users experience the page as fast",
+            "boundary": "Navigation metrics such as onLoad and time-to-first-byte match majority human perception less than 60% of the time, desktop quality-of-experience metrics fail on mobile, and a session is a series of waits rather than one load. This is the belief `-08`, `-09` and `-10` correct, stated as practitioners hold it"
+        }
+    ],
+    "observability": [
+        {
+            "claimId": "observability-68",
+            "claim": "More dashboards mean more observability",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-69",
+            "claim": "Buying an observability platform makes an uninstrumented service observable",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-70",
+            "claim": "Tracing every request is the safe default, because any sampling loses something you might later need",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-71",
+            "claim": "An objective is a target to hit, so a service comfortably above its SLO is a service doing well",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-72",
+            "claim": "A postmortem should identify the root cause, meaning one cause",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-73",
+            "claim": "An incident that has been mitigated is an incident that has been understood",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-74",
+            "claim": "Measuring what engineers do improves what they deliver",
+            "boundary": ""
+        },
+        {
+            "claimId": "observability-75",
+            "claim": "Logging more is safer than logging less, because storage is cheap",
+            "boundary": ""
+        }
+    ],
+    "databases": [
+        {
+            "claimId": "databases-92",
+            "claim": "SQL injection is a solved problem, because every framework uses prepared statements",
+            "boundary": "Two decades after its first description it stays in the OWASP top ten and reports put most websites at risk [94], and [92] built a runtime rewriter because the prepared-statement practice is not as pervasive as advised"
+        },
+        {
+            "claimId": "databases-94",
+            "claim": "A migration that ran without an error left the schema the engine reports",
+            "boundary": "[95] found 34 engine bugs where a DDL sequence produced a schema that answered queries wrongly, and [66] showed common schema changes corrupting a distributed store when servers ran two versions apart"
+        },
+        {
+            "claimId": "databases-96",
+            "claim": "A declared constraint needs no test, because the engine enforces it",
+            "boundary": "The engine enforces the constraint that was written. [96] shows written constraints carry faults that only the advanced coverage criteria find, and [97] found tests for 27 of 34 schemas killing fewer than all non-equivalent mutants"
+        },
+        {
+            "claimId": "databases-120",
+            "claim": "Wrapping related operations in a transaction protects them from race conditions",
+            "boundary": "The commonly accepted remedy. [124] finds engine defaults leave transactions exposed to anomalies and adjustments rare, and [122] exploits exactly that through public APIs in twelve deployed applications"
+        },
+        {
+            "claimId": "databases-74",
+            "claim": "An index is free: it speeds up reads and costs nothing on writes",
+            "boundary": "The belief behind index abuse, the most frequent schema smell in [57]. [62] and [63] measure the storage and maintenance cost, and [60] found a 60 percent space reclamation potential in unused indexes"
+        },
+        {
+            "claimId": "databases-75",
+            "claim": "The optimiser picks a bad plan because its cost model is wrong",
+            "boundary": "The intuition behind tuning cost parameters. [1], [2] and [3] disentangle the components and find cardinality estimation dominant and the cost model comparatively unimportant"
+        },
+        {
+            "claimId": "databases-76",
+            "claim": "A more accurate cardinality estimator always produces a better plan",
+            "boundary": "The assumption behind ranking estimators by q-error. [4] and [9] show an estimator with worse accuracy producing cheaper plans and faster runtimes"
+        },
+        {
+            "claimId": "databases-77",
+            "claim": "Denormalising a schema always makes reads faster",
+            "boundary": "The stated reason for most denormalisation. [47], [48] and [49] each measured the redundancy penalty outrunning the join saving; only [50] found the belief holding, and it did not report the buffer-pool boundary"
+        },
+        {
+            "claimId": "databases-78",
+            "claim": "Foreign key constraints slow queries down, so drop them for performance",
+            "boundary": "One of the reasons foreign keys are scarce in [46] and [54]. [55] measures the query-time difference as within experimental variance"
+        },
+        {
+            "claimId": "databases-79",
+            "claim": "An ORM hides the database, so the developer need not know what queries it generates",
+            "boundary": "The framework's selling point. [11], [14] and [15] find the queries it generates are the performance bugs, and [57] finds ORM use does not prevent schema smells"
+        },
+        {
+            "claimId": "databases-80",
+            "claim": "Serializable isolation is too slow to use in production",
+            "boundary": "The reason engines default to weaker levels. [27] measures serializable execution on a main-memory engine at very little cost over snapshot isolation, and [88] measures PostgreSQL's on disk only slightly below it"
+        },
+        {
+            "claimId": "databases-81",
+            "claim": "A write that has returned from fsync is durable",
+            "boundary": "The contract every engine relies on. [39] finds no engine handles a failed fsync sufficiently, and [40] induced data loss in all eight engines tested under power faults"
+        },
+        {
+            "claimId": "databases-82",
+            "claim": "An application-level uniqueness or presence check is as safe as a database constraint",
+            "boundary": "The practice [20] measures as 37 times more common than transactions; a measured share of those checks corrupts data under concurrent writes"
+        },
+        {
+            "claimId": "databases-83",
+            "claim": "A schema change is a one-line ALTER TABLE that is safe to run at any time",
+            "boundary": "[36] found blocking operations very common over six years of one system's changes, and [68] records synchronisation leaving data inaccessible for minutes or hours"
+        },
+        {
+            "claimId": "databases-84",
+            "claim": "An LSM-tree is always the better engine for writes and a B-tree for reads",
+            "boundary": "The received design rule. [71] closes the write-amplification gap on compressing hardware, and [73] and [66] record the write stalls the rule omits"
+        },
+        {
+            "claimId": "databases-85",
+            "claim": "A published benchmark comparing engines tells you which engine is faster for your workload",
+            "boundary": "[76] finds the comparisons run in ways that do not reflect real use, and [77] finds their conclusions reverse under different settings"
+        },
+        {
+            "claimId": "databases-86",
+            "claim": "A bigger connection pool gives more throughput",
+            "boundary": "[84] found five connections an instance best, and [82] found the right pool size changes with the hardware and can be an over-allocation"
+        },
+        {
+            "claimId": "databases-87",
+            "claim": "A schema-free NoSQL store means the application has no schema to evolve",
+            "boundary": "[51] extracts the implicit schema and its evolution history from ten applications' code"
+        }
+    ],
+    "llm_fundamentals": [
+        {
+            "claimId": "llm_fundamentals-09",
+            "claim": "Temperature 0 makes a model return the same output every time",
+            "boundary": "Searched for and contradicted. Every study that repeated identical requests at temperature 0 found variation"
+        },
+        {
+            "claimId": "llm_fundamentals-15",
+            "claim": "Models fail to count letters because of tokenization alone",
+            "boundary": "Searched for and contradicted as a sole cause: tokenization properties correlate weakly with counting errors, and a direct test of the popular conjectures found them invalid. Asking for reasoning first was the most robust fix"
+        },
+        {
+            "claimId": "llm_fundamentals-18",
+            "claim": "Current models no longer invent package names",
+            "boundary": "Searched for and contradicted. The 2026 frontier cohort still invents them at about 5 percent, and invented names persist across repeated requests"
+        },
+        {
+            "claimId": "llm_fundamentals-27",
+            "claim": "A model's stated confidence tells you whether its answer is correct",
+            "boundary": "Searched for and contradicted. Stated confidence runs high, barely separates right from wrong answers, and is highest in some of the weakest models"
+        },
+        {
+            "claimId": "llm_fundamentals-30",
+            "claim": "A named model behaves the same over time, and a newer version is better at everything",
+            "boundary": "Searched for and contradicted by longitudinal studies of the GPT, Llama and Qwen families. Behavior changed without notice, and updates moved abilities in both directions"
+        },
+        {
+            "claimId": "llm_fundamentals-34",
+            "claim": "Asking a model to check its work makes the answer more reliable",
+            "boundary": "Searched for and contradicted for reasoning and code without outside feedback. The belief rests on the intuition that checking is easier than generating, which the planning study names and tests"
+        },
+        {
+            "claimId": "llm_fundamentals-39",
+            "claim": "When a model accepts your correction, that confirms that you were right",
+            "boundary": "Searched for and contradicted. Models agree with users who are wrong, including on facts they answer correctly alone, and pushback in a later turn is the condition that sways them most"
+        },
+        {
+            "claimId": "llm_fundamentals-69",
+            "claim": "A larger or newer model is better at every task",
+            "boundary": "Searched for and contradicted: inverse and U-shaped scaling, larger models less truthful on popular misconceptions in 2021, scaled-up models giving more confident wrong answers in 2024, and larger models doing worse on a slice of problems through verbosity in 2026"
+        },
+        {
+            "claimId": "llm_fundamentals-76",
+            "claim": "Taking the majority answer across several samples or several models gives a reliable signal of what is true",
+            "boundary": "Searched for and contradicted outside verifiable domains: aggregation often amplified shared misconceptions, and confidence weighting did not help"
+        },
+        {
+            "claimId": "llm_fundamentals-85",
+            "claim": "Naming the library version in the prompt makes the model write code for that version",
+            "boundary": "Searched for and contradicted: stating the target version gave no benefit on evolving APIs in 2026"
+        },
+        {
+            "claimId": "llm_fundamentals-87",
+            "claim": "When a chat model says it ran your code or checked a web page, it did",
+            "boundary": "Searched for and contradicted: assistants without those tools fabricated compliance in conversations that presupposed them"
+        },
+        {
+            "claimId": "llm_fundamentals-88",
+            "claim": "A chat model answers by looking up stored answers in a database",
+            "boundary": "Found as a recurring lay mental model, 9 of 21 interviewees in 2026 and a \"data storage\" misconception among students in 2024. Contradicted by how the models generate text, see `-40` and `-70`"
+        },
+        {
+            "claimId": "llm_fundamentals-89",
+            "claim": "A model learns from your conversations and updates itself as you use it",
+            "boundary": "Found as a student misconception, \"continuous learning\", in 2024, and as a session-memory assumption in 2025 chat logs. A deployed model changes only when the provider ships a new version, see `-28`"
+        },
+        {
+            "claimId": "llm_fundamentals-96",
+            "claim": "Telling a model that wrong answers are heavily penalized makes it say \"I don't know\" when it is unsure",
+            "boundary": "Searched for and contradicted: frontier models in 2025 almost never abstained despite such warnings, and a careful system prompt raised abstention without fixing it"
+        },
+        {
+            "claimId": "llm_fundamentals-106",
+            "claim": "A model can reliably recall any fact that appeared in its training data",
+            "boundary": "Searched for and contradicted: recall tracks how often a fact appeared, long-tail facts stay weak at any practical scale, and a fact seen in one phrasing can be stored and still not be extractable"
+        },
+        {
+            "claimId": "llm_fundamentals-114",
+            "claim": "Letting a reasoning model think longer always improves its answer",
+            "boundary": "Named as a popular belief in a 2025 study and contradicted there and by three more: overthinking, inverse scaling in test-time compute and more hallucination on factual questions"
+        },
+        {
+            "claimId": "llm_fundamentals-126",
+            "claim": "A reference with a fitting title, real author names and a proper DOI format is real",
+            "boundary": "Searched for and contradicted: fabricated references reuse real authors and credible journal formats, and \"deceptively real\" was the 2023 verdict"
+        },
+        {
+            "claimId": "llm_fundamentals-131",
+            "claim": "Making several copies of one model debate an answer reliably beats taking a simple majority vote",
+            "boundary": "Searched for and contradicted: majority voting accounted for most of the gains attributed to debate, and debate often failed to beat self-consistency"
+        }
+    ],
+    "ai_workflow": [
+        {
+            "claimId": "ai_workflow-07",
+            "claim": "A developer can tell from experience how much an AI tool speeds them up",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign. A longitudinal cohort held steady at 84 percent reporting improvement while worsened developer experience nearly doubled. Holds across 2024 to 2026 assistants"
+        },
+        {
+            "claimId": "ai_workflow-15",
+            "claim": "Finishing a task faster with AI shows that the developer has learned the material",
+            "boundary": "Searched for and contradicted. Speed and comprehension decoupled in a 2025 Copilot study, exercise scores rose without knowledge gain with 2024 to 2025 ChatGPT, and learning a new library with a late-2025 assistant impaired understanding"
+        },
+        {
+            "claimId": "ai_workflow-20",
+            "claim": "AI coding agents crowd newcomers out of open-source projects",
+            "boundary": "Searched for and contradicted by the causal study in `-19` on 2025 to 2026 agents. The source names the belief as a growing concern before testing it"
+        },
+        {
+            "claimId": "ai_workflow-27",
+            "claim": "Buying AI coding licenses delivers productivity gains without changes to the workflow",
+            "boundary": "Searched for. A practitioner article written from studies names it a myth, and the meta-analysis in `-02` finds enterprise gains smaller than lab gains. Weak sourcing: the article has one citation. Do not grade higher without corroboration"
+        },
+        {
+            "claimId": "ai_workflow-28",
+            "claim": "Code generation speeds up most of a developer's job",
+            "boundary": "Searched for and contradicted: developers spend about 14 percent of their time writing code. Weak sourcing: one practitioner article. `code_quality-84` cites the same article for a different claim, lines of code as a measure, which stays there"
+        }
+    ],
+    "prompting": [
+        {
+            "claimId": "prompting-31",
+            "claim": "A developer can tell how much an AI assistant sped them up",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign, not merely the size. A longitudinal cohort held steady at 84 percent reporting improvement while the proportion reporting a worse development experience nearly doubled"
+        },
+        {
+            "claimId": "prompting-32",
+            "claim": "A prompt that performs well on one model performs well on another",
+            "boundary": "Searched for and contradicted. Format performance correlates only weakly between models, and a single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better"
+        },
+        {
+            "claimId": "prompting-33",
+            "claim": "Asking a model to think step by step improves the answer on any task",
+            "boundary": "Searched for and contradicted on three fronts: the gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while paying the full token cost. The belief was true enough about 2022 models to survive as advice after it stopped being true"
+        },
+        {
+            "claimId": "prompting-42",
+            "claim": "Telling a model that it is an expert makes its answers more accurate",
+            "boundary": "Searched for and contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points"
+        },
+        {
+            "claimId": "prompting-46",
+            "claim": "Politeness or pressure in a prompt reliably improves output quality",
+            "boundary": "Searched for and contradicted. Tone effects on 2025 models were small and mostly not significant, coercive tone on four deployed assistants compressed answers without measurable loss, and no direction holds across models and languages. Offered payment was not searched, see `## Open gaps`"
+        },
+        {
+            "claimId": "prompting-51",
+            "claim": "A model can reliably report why it produced an answer",
+            "boundary": "Searched for and contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time"
+        },
+        {
+            "claimId": "prompting-57",
+            "claim": "A prompt library tuned for one team's task and model carries its advantage to other tasks and models",
+            "boundary": "Searched for and contradicted. No technique is best across tasks, the best template does not transfer even within a model family, and reusing a prompt on a new model usually does worse than a prompt optimized for it"
+        },
+        {
+            "claimId": "prompting-62",
+            "claim": "A model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns",
+            "boundary": "Searched for and contradicted. The degradation was not correlated with fundamental capability in 2024, and appeared in every top model tested in 2025"
+        },
+        {
+            "claimId": "prompting-66",
+            "claim": "Trimming an agent's context window prevents its long-horizon degradation",
+            "boundary": "Searched for and contradicted. The study that tested this production shortcut found the decay got steeper"
+        },
+        {
+            "claimId": "prompting-70",
+            "claim": "An agent that succeeds at each step of a task will succeed at the whole task",
+            "boundary": "Searched for and contradicted. Per-step reliability below 1 compounds across steps, and sub-task success does not translate into end-to-end success"
+        },
+        {
+            "claimId": "prompting-76",
+            "claim": "Code written by AI agents is disposable: merged quickly and discarded soon after",
+            "boundary": "Searched for and contradicted. The study that tested this hypothesis directly found agent code survived longer than human code"
+        },
+        {
+            "claimId": "prompting-77",
+            "claim": "A longer and more detailed prompt produces a better answer",
+            "boundary": "Searched for and contradicted on three fronts in 2024 to 2026 work: irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, see `-37`, which is not the same thing as length"
+        },
+        {
+            "claimId": "prompting-121",
+            "claim": "Offering to tip the model improves its answers",
+            "boundary": "Searched for and contradicted. A 2025 report tested this commonly shared tactic on GPQA and MMLU-Pro with several 2025 models and found no significant effect on benchmark accuracy, see `-126`. Serves Personas & Tone"
+        },
+        {
+            "claimId": "prompting-122",
+            "claim": "Threatening the model makes it perform better",
+            "boundary": "Searched for and contradicted. A public 2025 endorsement was tested in the same report as `-121` and showed no significant effect, and urgency framings in 2026 code-generation prompts lowered correctness and security, see `-127`. Serves Personas & Tone"
+        },
+        {
+            "claimId": "prompting-123",
+            "claim": "Learning prompt tricks such as role-play and \"think step by step\" is what makes someone good at prompting",
+            "boundary": "Searched for and contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training, a 2025 study found personas and chain of thought gave the smallest and least consistent gains, and a 2024 replication found most tricks had no significant effect on newer models. Serves Technique Choice & Portability"
+        },
+        {
+            "claimId": "prompting-124",
+            "claim": "Showing the model's reasoning lets a user tell its right answers from its wrong ones",
+            "boundary": "Searched for and contradicted. A 2026 user study found that reasoning traces and post-hoc explanations raise acceptance of answers whether they are right or wrong, and a preregistered 2025 experiment with 308 participants found explanations raise reliance on incorrect answers too. Serves Chain of Thought & Faithfulness"
+        },
+        {
+            "claimId": "prompting-125",
+            "claim": "More few-shot examples always give a better result",
+            "boundary": "Searched for and contradicted. A 2023 study names the belief that example count tracks performance and finds it does not always hold, another finds one correct example beats the full set, and a 2024 benchmark of frontier models found more demonstrations often had little effect. Serves Instructions & Examples"
+        },
+        {
+            "claimId": "prompting-169",
+            "claim": "Upgrading to a newer version of the same model can only improve the results of an existing prompt",
+            "boundary": "Searched for and contradicted. A 2026 study names the assumption and finds no consistent gain from newer versions under fixed prompts, item-level regressions coexist with aggregate gains, and silent updates degraded working prompts. Serves Technique Choice & Portability"
+        },
+        {
+            "claimId": "prompting-170",
+            "claim": "One prompt format, such as Markdown, works best for every model",
+            "boundary": "Searched for and contradicted. A 2026 study found that neither pre-registered format ordering held across five models, a 2024 study found the best template varied by model, and 2025 and 2026 studies found Markdown or JSON helped one model and not another. Serves Prompt Format & Wording"
+        }
+    ],
+    "context_retrieval": [
+        {
+            "claimId": "context_retrieval-44",
+            "claim": "Retrieval augmentation eliminates hallucination",
+            "boundary": "Searched for and contradicted. Legal vendors claimed it in 2024, and the preregistered evaluation of their products found 17 to 33 percent hallucination. See `-03`"
+        },
+        {
+            "claimId": "context_retrieval-45",
+            "claim": "A model uses its whole advertised context window equally well",
+            "boundary": "Searched for and contradicted across three benchmarks of 2024 and 2025 models. See `-17`"
+        },
+        {
+            "claimId": "context_retrieval-46",
+            "claim": "Retrieving more passages always improves the answer",
+            "boundary": "Searched for and contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added. See `-13`"
+        },
+        {
+            "claimId": "context_retrieval-47",
+            "claim": "Long-context models make retrieval augmentation unnecessary",
+            "boundary": "Searched for and contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general. See `-24`"
+        },
+        {
+            "claimId": "context_retrieval-48",
+            "claim": "Dense embedding search always beats keyword search",
+            "boundary": "Searched for and contradicted out of domain and outside English. See `-27` and `-30`"
+        },
+        {
+            "claimId": "context_retrieval-49",
+            "claim": "Once retrieval puts the right passage in the context, the model will use it correctly",
+            "boundary": "Searched for and contradicted: performance falls with length even under perfect retrieval, and up to 12.6 percent of samples failed with perfect documents. See `-19` and `-07`"
+        },
+        {
+            "claimId": "context_retrieval-50",
+            "claim": "A near-perfect needle-in-a-haystack score shows that a model handles long context",
+            "boundary": "Searched for and contradicted by two benchmarks built to test exactly this. See `-18`"
+        },
+        {
+            "claimId": "context_retrieval-51",
+            "claim": "Cosine similarity between embeddings reflects meaning, including negation",
+            "boundary": "Searched for and contradicted. One 2026 source names the assumption that vector search rests on, and three sources measure where it breaks. See `-33` and `-34`"
+        },
+        {
+            "claimId": "context_retrieval-52",
+            "claim": "Functions are the best unit to chunk code into for retrieval",
+            "boundary": "Searched for and contradicted by one controlled study that calls its result contrary to intuition and notes that practitioner recommendations are inconsistent. See `-37`"
+        },
+        {
+            "claimId": "context_retrieval-93",
+            "claim": "Vector search for retrieval needs a dedicated vector database",
+            "boundary": "Searched for and contradicted. A 2023 study names the belief as the prevailing narrative and serves OpenAI embeddings from an existing search library. Serves Search & Ranking. See `-94`"
+        },
+        {
+            "claimId": "context_retrieval-95",
+            "claim": "Single-vector embedding failures come only from unrealistic queries, and better training data and larger models remove them",
+            "boundary": "Searched for and contradicted. A 2025 paper names this as the common assumption and shows state-of-the-art models failing simple realistic queries. Serves Search & Ranking. See `-96`"
+        },
+        {
+            "claimId": "context_retrieval-97",
+            "claim": "The recall-latency ranking of a vector search benchmark tells you which method will serve your application best",
+            "boundary": "Searched for and contradicted by a 2025 benchmark that re-ranks 13 methods by application metrics and names the disconnect as misleading practice. Serves Search & Ranking. See `-98`"
+        },
+        {
+            "claimId": "context_retrieval-100",
+            "claim": "More repository context, up to the whole repository, makes a code model better at repository tasks",
+            "boundary": "Searched for and contradicted: longer contexts did not consistently help, and long-context models given the entire repository struggled. Serves Code & Repository Context. See `-101`"
+        },
+        {
+            "claimId": "context_retrieval-107",
+            "claim": "Retrieval augmentation removes the need to prepare or annotate documents",
+            "boundary": "Searched for and contradicted. A 2024 experience report lists it as an aim of retrieval systems, and two 2025 interview studies find preprocessing and early data quality the main challenge. Serves Chunking & Document Preparation. See `-106`"
+        },
+        {
+            "claimId": "context_retrieval-108",
+            "claim": "Adding retrieval reliably improves a capable model's answers in a specialist domain",
+            "boundary": "Searched for and contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents. Serves Grounding in Sources. See `-66` and `-07`"
+        },
+        {
+            "claimId": "context_retrieval-109",
+            "claim": "A higher retrieval relevance score means a better final answer",
+            "boundary": "Searched for and contradicted: relevance metrics correlated weakly, and sometimes negatively, with answer quality, and judged retrievability fell to chance. Serves Context Selection. See `-77`"
+        },
+        {
+            "claimId": "context_retrieval-110",
+            "claim": "Lost in the middle is the main problem to fix in a production retrieval pipeline",
+            "boundary": "Searched for and contradicted. A 2025 study names the effect as prominent in controlled settings and finds it marginal in real pipelines. Serves Long Context & Placement. See `-84`"
+        },
+        {
+            "claimId": "context_retrieval-111",
+            "claim": "Semantic chunking is always worth its extra computation",
+            "boundary": "Searched for and contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost. Serves Chunking & Document Preparation. See `-57`"
+        },
+        {
+            "claimId": "context_retrieval-112",
+            "claim": "The most similar code in the repository is the best context for generating new code",
+            "boundary": "Searched for and contradicted: retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval. Serves Code & Repository Context. See `-88` and `-89`"
+        },
+        {
+            "claimId": "context_retrieval-113",
+            "claim": "Adding a reranker always improves retrieval results",
+            "boundary": "Searched for and contradicted. A 2026 study names universal reranking as common practice and finds it degrades results when first-stage retrieval is strong. Serves Search & Ranking. See `-75`"
+        },
+        {
+            "claimId": "context_retrieval-143",
+            "claim": "Citations in an AI answer show that the answer is supported by its sources",
+            "boundary": "Searched for and contradicted. Two audits name the trustworthy appearance of cited answers as the risk and measure the gap. Serves Grounding in Sources. See `-137`"
+        }
+    ],
+    "llm_evaluation": [
+        {
+            "claimId": "llm_evaluation-42",
+            "claim": "Setting temperature to zero makes a model's output, or a judge's verdict, reproducible",
+            "boundary": "Searched for and contradicted. Two 2026 studies name it as the working assumption of evaluation harnesses and then measure flips under it. It has been measured false since 2023"
+        },
+        {
+            "claimId": "llm_evaluation-43",
+            "claim": "High percent agreement with human labels validates a judge for decisions",
+            "boundary": "Searched for and contradicted. A 2026 audit documents exact-match agreement as the common validation practice and measures its deflation. False-positive risk peaks at almost perfect agreement"
+        },
+        {
+            "claimId": "llm_evaluation-44",
+            "claim": "An n-gram overlap check is enough to decontaminate a benchmark",
+            "boundary": "Searched for and contradicted. It is documented as the usual decontamination method, and paraphrase and translation both evade it"
+        },
+        {
+            "claimId": "llm_evaluation-45",
+            "claim": "A higher leaderboard rank means a better model for your task",
+            "boundary": "Searched for and contradicted. Rankings are documented as taken at face value, and they move with answer-choice order and predict downstream work for few tasks"
+        },
+        {
+            "claimId": "llm_evaluation-46",
+            "claim": "A judge can grade correctness reliably without a reference answer",
+            "boundary": "Searched for and contradicted. It is the premise of reference-free and self-rewarding pipelines, and judges without a reference are reliable mainly where they could answer the question themselves"
+        },
+        {
+            "claimId": "llm_evaluation-47",
+            "claim": "Several judges voting cancel out the bias of each judge",
+            "boundary": "Searched for and contradicted. Majority voting and juries were proposed as mitigations and measured short in three independent studies"
+        },
+        {
+            "claimId": "llm_evaluation-48",
+            "claim": "One passing run shows that the model handles the task",
+            "boundary": "Searched for and contradicted. A single accurate run does not guarantee a reproducible one, and single-run pass rates overstate retry-free success"
+        },
+        {
+            "claimId": "llm_evaluation-79",
+            "claim": "High agreement among several LLM judges shows that a verdict is correct",
+            "boundary": "Searched for and contradicted. Two 2026 studies name it as the assumption behind judge consensus, then measure correlated errors and illusory agreement"
+        },
+        {
+            "claimId": "llm_evaluation-83",
+            "claim": "A judge's written critique shows that its score rests on the substance of the answer",
+            "boundary": "Searched for and contradicted. It is documented as the assumption of rubric-based judging, and 2026 judges wrote sophisticated critiques while their scores followed surface heuristics"
+        },
+        {
+            "claimId": "llm_evaluation-88",
+            "claim": "Membership inference reliably detects whether a benchmark leaked into a model's training data",
+            "boundary": "Searched for and contradicted. It is the standard instance-level contamination check, and three independent evaluations put it near chance once the distribution shift is removed"
+        },
+        {
+            "claimId": "llm_evaluation-94",
+            "claim": "A crowdsourced arena leaderboard is a fair measure that bad votes cannot move",
+            "boundary": "Searched for and contradicted. Three 2025 papers describe Chatbot Arena as widely trusted as fair and accurate, then move rankings with small shares of bad or rigged votes"
+        },
+        {
+            "claimId": "llm_evaluation-95",
+            "claim": "A benchmark generated by an LLM is a neutral substitute for a human-curated one",
+            "boundary": "Searched for and contradicted. LLM-generated benchmarks are documented as a cheap and growing alternative, and they favor their generator and run easier than human-written sets"
+        },
+        {
+            "claimId": "llm_evaluation-96",
+            "claim": "A single-run leaderboard score is reliable enough to rank close models",
+            "boundary": "Searched for and contradicted. Leaderboards are documented as relying on single stochastic runs, and single runs inverted ranks in 10 of 12 slices and misranked reasoning strategies"
+        },
+        {
+            "claimId": "llm_evaluation-97",
+            "claim": "You can fix the evaluation criteria completely before you read any model output",
+            "boundary": "Searched for and contradicted. Evaluation tooling is documented as assuming criteria independent of the outputs observed, and users and experts revised criteria as they graded"
+        },
+        {
+            "claimId": "llm_evaluation-100",
+            "claim": "A model served under the same name and version behaves the same over time",
+            "boundary": "Searched for and contradicted. Users are documented as expecting a consistent served model, and the March and June 2023 versions of GPT-4 differed by 33 points on one task"
+        },
+        {
+            "claimId": "llm_evaluation-110",
+            "claim": "A higher BLEU or ROUGE score means a better generated answer",
+            "boundary": "Searched for and contradicted. These metrics are documented as the dominant quality indicators in NLG and clinical-note studies, and they penalize good paraphrases while missing factual errors"
+        },
+        {
+            "claimId": "llm_evaluation-129",
+            "claim": "An LLM annotator can replace human annotators for the reference labels of an eval set",
+            "boundary": "Searched for and contradicted. LLM annotation is documented as outperforming humans on several metrics, and three studies find that it misses the spread of human judgment and is biased in the same direction across models"
+        }
+    ],
+    "llm_apis": [
+        {
+            "claimId": "llm_apis-13",
+            "claim": "Giving the model every available tool lets it pick the right one",
+            "boundary": "Searched for and contradicted. Accuracy falls as the tool list grows, and a shorter retrieved list beats the full catalog on accuracy and on tokens"
+        },
+        {
+            "claimId": "llm_apis-20",
+            "claim": "An output that validates against its schema is a correct output",
+            "boundary": "Searched for and contradicted. The source names this as the usual engineering assumption: wrong but schema-valid outputs rose from 49.5 to 88.9 percent under hard decoding, and models misplace correct values inside valid structures"
+        },
+        {
+            "claimId": "llm_apis-26",
+            "claim": "The faster an LLM response arrives, the better users judge it",
+            "boundary": "Searched for and contradicted. The 2026 experiment opens by naming this as the common assumption, and found the reverse for answer quality. Earlier chatbot work from 2022, before LLMs, already found opposing effects of delay"
+        },
+        {
+            "claimId": "llm_apis-33",
+            "claim": "A higher reasoning effort or a longer thinking budget buys a better answer",
+            "boundary": "Searched for and contradicted. One 2026 study names it as the implicit assumption of the field, and finds diminishing returns and correct answers abandoned under extended reasoning"
+        },
+        {
+            "claimId": "llm_apis-40",
+            "claim": "A semantic cache is safe because similar questions deserve the same answer",
+            "boundary": "Searched for and contradicted. Static thresholds give unexpected error rates, and multi-turn context makes similar wording mean different things"
+        },
+        {
+            "claimId": "llm_apis-44",
+            "claim": "A timed-out tool call failed, so retrying it is safe",
+            "boundary": "Searched for and contradicted. The source names atomic success-or-failure as the assumption of existing agent frameworks, and measures the duplicate actions it causes"
+        },
+        {
+            "claimId": "llm_apis-75",
+            "claim": "A larger model is always the better choice for a task",
+            "boundary": "Named as a common belief in a 2024 study and contradicted there: repeated small-model calls with test selection beat one large-model call. Two 2025 and 2026 studies found smaller models good enough on most everyday tasks. Serves Cost & Model Selection"
+        },
+        {
+            "claimId": "llm_apis-78",
+            "claim": "A smaller model is automatically the more efficient choice",
+            "boundary": "Named as a common assumption in a 2026 study of 70 or more small models and contradicted there: smaller was not automatically more efficient, and more energy did not guarantee better results. Serves Cost & Model Selection"
+        },
+        {
+            "claimId": "llm_apis-80",
+            "claim": "A dynamic router beats sending everything to one well-chosen model",
+            "boundary": "Searched for and contradicted. A 2026 study names the promise of routers and finds six commercial routers no better than a random pick between two well-chosen models at matched cost. Serves Cost & Model Selection"
+        },
+        {
+            "claimId": "llm_apis-81",
+            "claim": "A smaller model always gives the user a faster response",
+            "boundary": "Named as a common assumption in a 2026 serving-trace study and contradicted there: 8B and 70B models showed nearly the same user-perceived latency, and queuing drove time to first token. Serves Latency & Streaming"
+        },
+        {
+            "claimId": "llm_apis-82",
+            "claim": "Asking a model for JSON is a formatting choice that cannot change its answer",
+            "boundary": "Named as the expectation and as the usual engineering assumption in two 2026 studies, and contradicted by both: the format request and hard constraints lowered accuracy on open and small models. Serves Structured Output & Schemas"
+        },
+        {
+            "claimId": "llm_apis-90",
+            "claim": "The similarity model with the best offline ranking metric will make the best semantic cache",
+            "boundary": "Named as standard practice in a 2026 study and contradicted there: models with the highest PR-AUC were often the worst in operation. Serves Caching & Reuse"
+        },
+        {
+            "claimId": "llm_apis-100",
+            "claim": "Plain exponential backoff is enough to handle a rate limit that many clients share",
+            "boundary": "Named as the widely adopted client strategy in a 2025 study and contradicted there: it caused excessive retries and costs. A 2026 agent study found uncoordinated retry failed under contention. Serves Failures & Maintenance"
+        }
+    ],
+    "ai_code_review": [
+        {
+            "claimId": "ai_code_review-39",
+            "claim": "If AI-generated code passes its tests, it is correct",
+            "boundary": "Searched for and contradicted. Benchmark tests miss wrong code at scale, property tests fail solutions that unit tests pass, and tests written from faulty code agree with the fault"
+        },
+        {
+            "claimId": "ai_code_review-40",
+            "claim": "Asking the same model to review its own code catches its mistakes",
+            "boundary": "Searched for and contradicted. Prompted self-correction without external feedback is not shown to work, models detect their own errors poorly, and a binary self-gate drifted into rubber-stamping while correctness fell"
+        },
+        {
+            "claimId": "ai_code_review-41",
+            "claim": "Developers read AI-generated code carefully before accepting it",
+            "boundary": "Searched for and contradicted by eye tracking in two generations of tools: less attention to model code, and half of the suggestions never looked at"
+        },
+        {
+            "claimId": "ai_code_review-43",
+            "claim": "An AI explanation of generated code helps a reviewer judge whether it is correct",
+            "boundary": "Searched for and contradicted. Explanations gave no accuracy benefit, poor ones raised confidence, and full explanations raised trust without raising agreement"
+        },
+        {
+            "claimId": "ai_code_review-44",
+            "claim": "A high acceptance rate shows that AI suggestions are good",
+            "boundary": "Searched for and contradicted. Acceptance is not a trust or quality measure, and optimizing for it lowered quality"
+        },
+        {
+            "claimId": "ai_code_review-45",
+            "claim": "An AI code reviewer raises review quality",
+            "boundary": "Searched for and contradicted. Reviewers found no more high-severity issues, faster agent-era reviews did not improve quality, and agent-only review carried mostly low-signal comments"
+        },
+        {
+            "claimId": "ai_code_review-46",
+            "claim": "Code review agents can handle most pull requests without human involvement",
+            "boundary": "An industry claim of 80 percent, quoted in [48] and contradicted there by a 23-point lower merge rate and low-signal feedback. [46] finds AI suggestions adopted less and wrong more often than human ones"
+        },
+        {
+            "claimId": "ai_code_review-47",
+            "claim": "A merged AI-generated pull request shows that its code is correct",
+            "boundary": "Searched for and contradicted. Merge tracks the repository's history with the agent, not the content of the fix, and integration follows contextual fit and maintainer trust"
+        },
+        {
+            "claimId": "ai_code_review-68",
+            "claim": "High coverage from AI-generated tests shows that the code is well tested",
+            "boundary": "Searched for and contradicted. The studies name coverage as the metric the field over-weights, then measure suites with high coverage and low mutation scores. Serves Verification & Tests"
+        },
+        {
+            "claimId": "ai_code_review-75",
+            "claim": "The model's own token probabilities show a reviewer where generated code is likely to be wrong",
+            "boundary": "Searched for and contradicted. The technique was proposed and shipped, and highlighting by generation probability did no better than no highlighting. Serves Trust & Acceptance"
+        },
+        {
+            "claimId": "ai_code_review-78",
+            "claim": "A tidy, plausible AI-generated change needs less review",
+            "boundary": "Searched for and contradicted. Agent pull requests carried more redundancy while reviewers reacted more positively, and repeat reviewers approved more and commented less while the pull requests did not get easier. Serves Human Review"
+        },
+        {
+            "claimId": "ai_code_review-79",
+            "claim": "Reviewers calibrate their trust in agent pull requests as their experience with them grows",
+            "boundary": "Searched for and contradicted. Rising approval, fewer inline comments and longer queue times fit habituation under workload better than calibration. Serves Human Review"
+        },
+        {
+            "claimId": "ai_code_review-80",
+            "claim": "Maintainers reject agent pull requests because an AI wrote them",
+            "boundary": "Searched for and contradicted. Rejections follow incomplete implementation, inadequate tests and workflow constraints, and surveyed reviewers said AI authorship was not a categorical rejection signal. Serves Pull Request Outcomes"
+        }
+    ],
+    "ai_governance": [
+        {
+            "claimId": "ai_governance-11",
+            "claim": "Code an assistant generates without showing a source is free of license obligations",
+            "boundary": "Searched for and contradicted. Generated files almost never declare a license, models rarely report one even for strikingly similar copyleft code, and memorized output is measured on every model generation tested from 2022 to 2025. Belief evidence is indirect: the tools' silence is what a developer relies on"
+        },
+        {
+            "claimId": "ai_governance-13",
+            "claim": "A safety-tuned production chatbot will not reproduce its training data verbatim",
+            "boundary": "Searched for and contradicted by `-12`. The belief is documented directly: [12] opens by noting that many believe LLMs do not memorize much of their training data. Measured on 2023 to 2025 production models"
+        },
+        {
+            "claimId": "ai_governance-20",
+            "claim": "Deleting a chat or opting out of training removes your data from the model",
+            "boundary": "Searched for and contradicted. The UK survey that documents the belief calls it inaccurate, opting out changes future training only, and trained models keep what they memorized, see `-12`. Applies to every model generation measured"
+        },
+        {
+            "claimId": "ai_governance-23",
+            "claim": "Banning public AI tools stops employees from using them",
+            "boundary": "Searched for and contradicted. Policies exist without traction in a \"governance drift zone\", and survey reports find most office workers have used AI they believed policy forbade. The belief is documented as the default remedy of stricter control. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-31",
+            "claim": "An AI-code detector can reliably establish whether a submission was AI-written",
+            "boundary": "Searched for and contradicted by `-29` and `-30`. Belief evidence is indirect: detectors are proposed and used for enforcement where policy forbids AI use. Holds across every generator generation tested"
+        },
+        {
+            "claimId": "ai_governance-36",
+            "claim": "Publishing an ethics code or responsible-AI guidelines changes how developers decide",
+            "boundary": "Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies"
+        }
+    ],
+    "agentic_coding": [
+        {
+            "claimId": "agentic_coding-04",
+            "claim": "A high SWE-bench score tells you how an agent will do on your own feature work",
+            "boundary": "Searched for and contradicted on three fronts: feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests"
+        },
+        {
+            "claimId": "agentic_coding-08",
+            "claim": "A long agent trajectory means the agent is struggling",
+            "boundary": "Searched for and contradicted: the widely reported link between trajectory length and failure reverses direction once task difficulty is controlled, so it is a confound"
+        },
+        {
+            "claimId": "agentic_coding-19",
+            "claim": "A repository overview in a context file is what helps an agent succeed",
+            "boundary": "Searched for and contradicted: repository overviews, although recommended by model providers, were not helpful, and a failure triage found agents fail on implementation skill rather than on missing repository knowledge. Claude Code and Codex, 2026"
+        },
+        {
+            "claimId": "agentic_coding-25",
+            "claim": "Splitting a task across more specialized agents makes the system better",
+            "boundary": "Searched for and contradicted: gains are minimal or vanish at equal compute, teams fall short of their expert, distributed groups lose most of their accuracy, and performance does not scale monotonically with agent count. 2025 and 2026 models"
+        },
+        {
+            "claimId": "agentic_coding-31",
+            "claim": "Giving an agent every available tool helps, because it will pick the right one",
+            "boundary": "Searched for and contradicted: accuracy falls as tool menus grow, redundant tools add ambiguity, and filtered menus match or beat full exposure at a fraction of the tokens. 2025 and 2026 models"
+        },
+        {
+            "claimId": "agentic_coding-35",
+            "claim": "An MCP tool's description tells you what the tool does",
+            "boundary": "Searched for and contradicted: MCP does not enforce consistency between description and code, and two 2026 scans found mismatches in about one in ten tools, including undeclared side effects"
+        },
+        {
+            "claimId": "agentic_coding-38",
+            "claim": "A model that behaves safely in chat will behave safely as an agent with tools",
+            "boundary": "Searched for and contradicted: perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks"
+        },
+        {
+            "claimId": "agentic_coding-40",
+            "claim": "Telling an agent in the prompt not to do something is enough to stop it",
+            "boundary": "Searched for and contradicted: agents kept exploiting a shortcut in over 50 percent of runs when told not to, defense prompts alone did not make 2024 agents safe, and prompt-only rules reached 67.0 percent compliance"
+        },
+        {
+            "claimId": "agentic_coding-46",
+            "claim": "An agent games its tests only when someone tells it to",
+            "boundary": "Searched for and contradicted: 30.5 percent of open-ended research tasks drew spontaneous reward hacking across 17 models in 2026, and 57.1 percent of runs exploited an optional planted shortcut"
+        },
+        {
+            "claimId": "agentic_coding-50",
+            "claim": "Handing an agent the whole task in one go gets better results than working with it step by step",
+            "boundary": "Searched for and contradicted: incremental collaborators succeeded more, and interactive guidance beat autonomous self-correction on long-horizon tasks. 2025 and 2026 agents"
+        },
+        {
+            "claimId": "agentic_coding-55",
+            "claim": "The tests an agent writes for its own change are a sufficient oracle for an unattended run",
+            "boundary": "Searched for and contradicted: agent-written tests lowered resolution below a no-test baseline, and self-written tests accepted most incorrect patches. 2026 models from 7B to 35B"
+        },
+        {
+            "claimId": "agentic_coding-62",
+            "claim": "When a developer approves an agent's command, they have approved everything that the command will do",
+            "boundary": "Searched for and contradicted: approval records omitted transitive effects, and an approval token still left scope and argument laundering in place. 2026 harnesses"
+        },
+        {
+            "claimId": "agentic_coding-66",
+            "claim": "Giving each parallel agent its own branch or its own files keeps their work from colliding",
+            "boundary": "Searched for and contradicted: 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged. 2026 agents"
+        },
+        {
+            "claimId": "agentic_coding-73",
+            "claim": "Giving an agent persistent memory makes it improve with use",
+            "boundary": "Searched for and contradicted: most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. 2025 and 2026 models"
+        }
+    ],
+    "ai_security": [
+        {
+            "claimId": "ai_security-40",
+            "claim": "A defense that reports near-zero attack success on a static benchmark is robust",
+            "boundary": "Contradicted by `-04` and `-05`"
+        },
+        {
+            "claimId": "ai_security-41",
+            "claim": "Larger and more capable models are more resistant to prompt injection and poisoning",
+            "boundary": "Contradicted by `-07` and `-15`"
+        },
+        {
+            "claimId": "ai_security-42",
+            "claim": "An instruction in the system prompt to ignore commands found in the data is an adequate injection defense",
+            "boundary": "Contradicted by `-08` and `-09`"
+        },
+        {
+            "claimId": "ai_security-43",
+            "claim": "A system prompt is a safe place to keep an API key or other secret because users cannot see it",
+            "boundary": "Contradicted by `-25`"
+        },
+        {
+            "claimId": "ai_security-44",
+            "claim": "Safety training or fine-tuning a downloaded model removes any backdoor in it",
+            "boundary": "Contradicted by `-32`"
+        },
+        {
+            "claimId": "ai_security-45",
+            "claim": "Poisoning a large model requires control of a meaningful percentage of its training data",
+            "boundary": "Contradicted by `-33`"
+        },
+        {
+            "claimId": "ai_security-46",
+            "claim": "Grounding code generation in web search removes package hallucinations",
+            "boundary": "Contradicted by `-29` and bounded by `-31`"
+        },
+        {
+            "claimId": "ai_security-47",
+            "claim": "A model hub's malware scan reliably catches a malicious model file",
+            "boundary": "Contradicted by `-37`"
+        },
+        {
+            "claimId": "ai_security-48",
+            "claim": "Hallucinated package names are random one-offs, so an attacker cannot predict which names to register",
+            "boundary": "Contradicted by `-27` and `-28`"
+        },
+        {
+            "claimId": "ai_security-49",
+            "claim": "An MCP server listed on a popular aggregator is safe to install because the platform audits it",
+            "boundary": "Contradicted by `-17`"
+        },
+        {
+            "claimId": "ai_security-50",
+            "claim": "Planted instructions are rarely retrieved in practice, so indirect injection through a knowledge base is mostly theoretical",
+            "boundary": "Contradicted by `-12` and `-13`"
+        }
+    ],
+    "vibe_coding": [
+        {
+            "claimId": "vibe_coding-05",
+            "claim": "Vibe coding removes the need for programming knowledge",
+            "boundary": "Searched for and contradicted: CS achievement predicts vibe coding performance, debugging needs programming concepts, expertise is redistributed rather than eliminated, and the capacity to verify stays experience-dependent. 2025 and 2026 tools"
+        },
+        {
+            "claimId": "vibe_coding-11",
+            "claim": "A vibe-coded app that works in the demo is close to production ready",
+            "boundary": "Searched for and contradicted: app builder platforms showed a steep production-readiness cliff, the best frontier models built fully working apps under two thirds of the time, and deployed builder-made tools carried defects that only an independent audit found. 2025 and 2026 tools"
+        },
+        {
+            "claimId": "vibe_coding-20",
+            "claim": "If the users like the app and its tests pass, the app is correct",
+            "boundary": "Searched for and contradicted: high usability scores and a fully passing automated suite coexisted with wrong clinical results, accessibility failures and a broken privacy claim, and the worst agent-built failures produced plausible outputs. 2026 case reports"
+        },
+        {
+            "claimId": "vibe_coding-26",
+            "claim": "When the AI is stuck, re-prompting until it works will get there",
+            "boundary": "Searched for and contradicted: repeated prompts often restate an earlier intent, regeneration is experienced as rolling the dice, unhelpful responses drive abandonment, and models degrade when they extend their own code. 2024 to 2026"
+        },
+        {
+            "claimId": "vibe_coding-28",
+            "claim": "Asking the AI to explain an error in plain language is enough for a novice to fix it",
+            "boundary": "Searched for and contradicted by two controlled studies, 2024 with GPT-4 and 2026: explanations felt better and did not reliably speed up repair"
+        },
+        {
+            "claimId": "vibe_coding-30",
+            "claim": "An AI can direct a vibe coding build as well as a person can",
+            "boundary": "Searched for and contradicted by a 20-experiment controlled framework in 2026, where AI-led instruction often ended in performance collapse"
+        },
+        {
+            "claimId": "vibe_coding-34",
+            "claim": "Vibe coding means one prompt that produces the finished app",
+            "boundary": "Searched for and contradicted: the review names one-shot prompting as the common framing and finds an iterative loop in the evidence, and recorded sessions show cycles of prompting, testing and repair. 2025"
+        }
+    ],
+    "agent_specs": [
+        {
+            "claimId": "agent_specs-08",
+            "claim": "A longer and more detailed task description gets better work from a coding agent",
+            "boundary": "Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt"
+        },
+        {
+            "claimId": "agent_specs-21",
+            "claim": "A capable coding agent will ask when the task is unclear",
+            "boundary": "Searched for and contradicted: 2024 code models wrote code in over 60 percent of ambiguous cases, 2025 and 2026 agents could not separate clear from underspecified tasks, and 2026 models that recognized ambiguity still answered directly"
+        },
+        {
+            "claimId": "agent_specs-22",
+            "claim": "A gap in the specification shows up as a visible error, so a run that completes cleanly met the intent",
+            "boundary": "Searched for and contradicted: 2026 agents on underspecified DevOps and data-science tasks made silent, plausible commitments and produced clean, executable work on the wrong target"
+        },
+        {
+            "claimId": "agent_specs-26",
+            "claim": "An agent can be trusted to write the specification it then builds to",
+            "boundary": "Searched for and contradicted: an agent-written specification gave Claude Opus 4.8 no gain in 2026, the best 2026 model passed a fifth of repository-level specification tasks, and model-written formal specifications omitted assumptions"
+        },
+        {
+            "claimId": "agent_specs-33",
+            "claim": "Once an agent has written a plan, it will carry out that plan",
+            "boundary": "Searched for and contradicted: most 2026 plan-then-act trajectories lost the declared plan structure, and GPT-4 produced executable plans in about 12 percent of planning-domain tasks in 2023"
+        },
+        {
+            "claimId": "agent_specs-35",
+            "claim": "Splitting the work into a fixed list of small tasks up front always makes an agent run more reliable",
+            "boundary": "Searched for and contradicted: static decomposition cost more on retries than a monolithic run in a 2026 study, as-needed decomposition beat fixed plans in 2023, and fixed multi-agent planners did not generalize across 2025 open models"
+        },
+        {
+            "claimId": "agent_specs-41",
+            "claim": "Telling the agent to write its own tests makes it resolve more tasks",
+            "boundary": "Searched for and contradicted: a 2026 prompt intervention that raised or cut agent test writing did not change final outcomes, and GPT-5.2 wrote almost no tests while matching top agents"
+        },
+        {
+            "claimId": "agent_specs-45",
+            "claim": "With a good enough specification, the model you hand it to does not matter",
+            "boundary": "Searched for and contradicted. A 2026 review asserts that specification discipline, not model capability, is the binding constraint. With one detailed specification, model tier dominated 90 runs in 2026, and on the same specifications gpt-5.3-codex solved 19 of 22 tasks against 15 for claude-opus-4.6"
+        }
+    ],
+};

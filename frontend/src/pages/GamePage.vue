@@ -12,7 +12,7 @@ import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link
 
 const props = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list';
+type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -27,14 +27,16 @@ const trackLink = trackFromLocation(window.location.search);
 const lessonLink = lessonLinkFromLocation(window.location.search);
 const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
 const requestedLessonArea: string | null = lessonLink.kind === 'list' ? lessonLink.area : null;
+const requestedFolkloreArea: string | null = lessonLink.kind === 'folklore' ? lessonLink.area : null;
+const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
 const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
 const requestedTrack: string | null =
-  requestedLesson || requestedLessonArea ? null
+  requestedLesson || requestedLessonArea || requestedFolkloreArea ? null
   : trackLink.kind === 'track' ? trackLink.id
   : trackLink.kind === 'none' ? DEFAULT_TRACK.id
   : null;
-const homePage: HomePage = requestedLesson ? 'lesson' : requestedLessonArea ? 'lesson-list' : requestedTrack ? 'role-track' : 'not-found';
+const homePage: HomePage = requestedLesson ? 'lesson' : requestedLessonArea ? 'lesson-list' : requestedFolkloreArea ? 'folklore' : requestedTrack ? 'role-track' : 'not-found';
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -169,6 +171,10 @@ const handleBackToGame = () => {
         </div>
 
         <!-- QUIZ-308. A broken link says it is broken. -->
+        <!-- QUIZ-492. The folklore of one area. -->
+        <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
+          <FolkloreList :host-address="props.hostAddress" :area="requestedFolkloreArea" />
+        </div>
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
           <p class="mb-4">This link names a track that does not exist.</p>

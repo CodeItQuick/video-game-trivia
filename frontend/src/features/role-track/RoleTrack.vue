@@ -117,6 +117,12 @@
               class="branch__lessons"
               :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
             >Lessons</a>
+            <a
+              v-if="branch.folkloreCount > 0"
+              :id="`folklore-branch-${branch.id}`"
+              class="branch__lessons"
+              :href="`?folklore=${branch.id.replace(/-/g, '_')}`"
+            >Folklore</a>
           </li>
         </ul>
       </div>
@@ -159,6 +165,8 @@ interface TrackBranch {
   built: boolean;
   /** How many lessons teach this branch. QUIZ-540. */
   lessonCount: number;
+  /** How many folklore claims the ledger holds for this branch. QUIZ-492. */
+  folkloreCount: number;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
   /** Null on a branch with no bank. QUIZ-150. */
