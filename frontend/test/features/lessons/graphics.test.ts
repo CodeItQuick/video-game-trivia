@@ -4,8 +4,13 @@ import { mount } from '@vue/test-utils';
 import GraphicView from '../../../src/features/lessons/graphics/GraphicView.vue';
 import ToggleGraphic from '../../../src/features/lessons/graphics/ToggleGraphic.vue';
 import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vue';
+import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue';
+import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
 import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
 import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
+
+const mermaidRender = vi.hoisted(() => vi.fn());
+vi.mock('mermaid', () => ({ default: { initialize: vi.fn(), render: mermaidRender } }));
 
 vi.mock('vue-chartjs', () => ({
   Bar: {
@@ -104,11 +109,51 @@ describe('BarsGraphic', () => {
   });
 });
 
+const FLOW = {
+  kind: 'flow' as const,
+  nodes: [{ id: 'task', label: 'Task' }, { id: 'filter', label: 'The "filter"' }],
+  edges: [{ from: 'task', to: 'filter' }],
+  highlight: 'filter',
+};
+
+describe('mermaidSource', () => {
+  it('maps ids to short names, escapes quotes and styles the highlight', () => {
+    expect(mermaidSource(FLOW)).toBe(
+      'flowchart LR\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
+    );
+  });
+
+  it('writes an edge label', () => {
+    const source = mermaidSource({ ...FLOW, edges: [{ from: 'task', to: 'filter', label: 'Yes' }] });
+    expect(source).toContain('  n0 -->|"Yes"| n1');
+  });
+
+  it('throws for an edge to an unknown node', () => {
+    expect(() => mermaidSource({ ...FLOW, edges: [{ from: 'task', to: 'missing' }] })).toThrow('missing');
+  });
+});
+
+describe('FlowGraphic', () => {
+  it('shows the alt text and each label when Mermaid fails', async () => {
+    mermaidRender.mockRejectedValue(new Error('render failed'));
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Flow alt text'));
+    expect(wrapper.findAll('li').map(item => item.text())).toEqual(['Task', 'The "filter"']);
+  });
+
+  it('puts the SVG in a scrolling container with the alt label', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    expect(wrapper.classes()).toContain('overflow-x-auto');
+    expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
+  });
+});
+
 describe('GraphicView', () => {
-  it('keeps the alt text for a kind that is not drawn yet', () => {
-    const wrapper = mount(GraphicView, {
-      props: { graphic: { kind: 'flow', nodes: [], edges: [] }, alt: 'Flow alt text' },
-    });
-    expect(wrapper.text()).toBe('Flow alt text');
+  it('draws a flow graphic with FlowGraphic', () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg></svg>' });
+    const wrapper = mount(GraphicView, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    expect(wrapper.findComponent(FlowGraphic).exists()).toBe(true);
   });
 });
