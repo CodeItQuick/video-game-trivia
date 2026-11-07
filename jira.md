@@ -22186,7 +22186,8 @@ kind keeps the `alt` paragraph.
 **Commit:** `! F Draw the toggle and table lesson graphics`
 
 ### QUIZ-545 · Draw the bars graphic with Chart.js
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `BarsGraphic.vue` and `bar-chart-config.ts`, with `chart.js` and `vue-chartjs`. Commit `974fe45`. Chart.js is in the lazy `LessonPage` chunk at 58.94 kB gzip. The main chunk is 66.58 kB gzip.
 **Depends on:** QUIZ-544
 **Model:** sonnet
 
@@ -22996,7 +22997,7 @@ batch decides the same questions again.
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
 | QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
-| QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | No |
+| QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | Yes |
 | QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
