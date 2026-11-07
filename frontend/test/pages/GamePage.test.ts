@@ -14,6 +14,16 @@ vi.mock('../../src/features/role-track/RoleTrack.vue', () => ({
   },
 }));
 
+// GamePage loads this one with defineAsyncComponent, which reads `__esModule`.
+vi.mock('../../src/features/lessons/LessonPage.vue', () => ({
+  __esModule: true,
+  default: {
+    name: 'LessonPage',
+    props: ['hostAddress', 'lessonId'],
+    template: '<div data-testid="lesson-page" />',
+  },
+}));
+
 vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
@@ -96,6 +106,17 @@ describe('GamePage - initial state', () => {
   it('opens the track the URL names', () => {
     const wrapper = mountMain('?track=ai-assisted-developer');
     expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('ai-assisted-developer');
+  });
+});
+
+describe('GamePage - lesson link', () => {
+  it('shows LessonPage and not RoleTrack for ?lesson=', async () => {
+    const wrapper = mountMain('?lesson=tool-selection');
+    await vi.dynamicImportSettled();
+    await flushPromises();
+
+    expect(wrapper.find('[data-testid="lesson-page"]').exists()).toBe(true);
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
   });
 });
 

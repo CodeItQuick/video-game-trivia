@@ -1,0 +1,23 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { readyApp } from './support/app.js';
+
+/** QUIZ-539. A lesson is served from the domain build, with no player or token. */
+let app;
+
+beforeEach(async () => {
+    app = (await readyApp()).fastify;
+});
+
+describe('GET /api/lessons/:id', () => {
+    it('serves the tool selection lesson with its question count', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+
+        expect(JSON.parse(response.body).questionCount).toBe(1);
+    });
+
+    it('answers 404 for a lesson that does not exist', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
+
+        expect(response.statusCode).toBe(404);
+    });
+});

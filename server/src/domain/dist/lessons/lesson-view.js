@@ -1,0 +1,42 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.claimsById = claimsById;
+exports.areaOf = areaOf;
+exports.buildLessonView = buildLessonView;
+/** The first citation seen for each claim id. */
+function claimsById(citations) {
+    const byId = new Map();
+    for (const stemCitations of Object.values(citations)) {
+        for (const citation of stemCitations) {
+            if (!byId.has(citation.claimId))
+                byId.set(citation.claimId, citation);
+        }
+    }
+    return byId;
+}
+/** A branch id uses '-', a ledger area uses '_'. */
+function areaOf(branchId) {
+    return branchId.replaceAll('-', '_');
+}
+function buildLessonView(lesson, citations, tracks) {
+    const byId = claimsById(citations);
+    const claims = lesson.claimIds.flatMap(claimId => {
+        const found = byId.get(claimId);
+        return found
+            ? [{ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources }]
+            : [];
+    });
+    // A stem counts once, and only when a listed claim carries the lesson's area.
+    const questionCount = Object.values(citations).filter(stemCitations => stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)).length;
+    let branchId = null;
+    let trackId = null;
+    for (const track of tracks) {
+        const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
+        if (branch) {
+            branchId = branch.id;
+            trackId = track.id;
+            break;
+        }
+    }
+    return { ...lesson, claims, questionCount, branchId, trackId };
+}

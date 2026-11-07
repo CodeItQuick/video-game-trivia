@@ -27,7 +27,10 @@ const { questionKey } = require('./question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
-const { trackById } = require('./domain/dist/role-track');
+const { trackById, roleTracks } = require('./domain/dist/role-track');
+const { allLessons } = require('./domain/dist/lessons/index');
+const { buildLessonView } = require('./domain/dist/lessons/lesson-view');
+const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
@@ -574,6 +577,18 @@ fastify.get('/api/track', async function (request, reply) {
         })),
         branches
     });
+})
+/**
+ * QUIZ-539. A lesson with its claims, grades and sources, and how many
+ * questions the claims key. It names no player, so it needs no token.
+ */
+fastify.get('/api/lessons/:id', async function (request, reply) {
+    const lesson = allLessons.find(candidate => candidate.id === request.params.id);
+    if (!lesson) {
+        reply.code(404).send({ error: 'Lesson not available' });
+        return;
+    }
+    reply.send(buildLessonView(lesson, citationsByStem, roleTracks));
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

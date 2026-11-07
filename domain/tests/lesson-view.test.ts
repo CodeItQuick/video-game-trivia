@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest';
+import { areaOf, buildLessonView } from '../src/lessons/lesson-view.js';
+import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { citationsByStem } from '../src/generated/practice-citations.js';
+import type { PracticeCitation } from '../src/generated/practice-citations.js';
+import { roleTracks } from '../src/role-track.js';
+import type { Lesson } from '../src/lessons/lesson.js';
+
+const citation = (claimId: string, area: string): PracticeCitation => ({
+    area,
+    claimId,
+    claim: `Claim ${claimId}`,
+    grade: 'strong',
+    boundary: '',
+    role: 'key',
+    sources: [],
+});
+
+const lessonOf = (area: string, claimIds: string[]): Lesson => ({ ...toolSelection, area, claimIds });
+
+describe('buildLessonView question count', () => {
+    it('counts a stem once when it lists two of the claims', () => {
+        const citations = { 'Stem one?': [citation('a-1', 'a'), citation('a-2', 'a')] };
+
+        expect(buildLessonView(lessonOf('a', ['a-1', 'a-2']), citations, []).questionCount).toBe(1);
+    });
+
+    it('skips a stem whose listed claim has another area', () => {
+        const citations = { 'Stem one?': [citation('a-1', 'b')] };
+
+        expect(buildLessonView(lessonOf('a', ['a-1']), citations, []).questionCount).toBe(0);
+    });
+});
+
+describe('areaOf', () => {
+    it('turns each dash into an underscore', () => {
+        expect(areaOf('agentic-coding')).toBe('agentic_coding');
+    });
+});
+
+describe('buildLessonView branch', () => {
+    it('gives null ids when the area has no branch', () => {
+        const view = buildLessonView(lessonOf('no_such_area', []), {}, roleTracks);
+
+        expect({ branchId: view.branchId, trackId: view.trackId }).toEqual({ branchId: null, trackId: null });
+    });
+
+    it('finds the branch and track of the tool selection lesson on real data', () => {
+        const view = buildLessonView(toolSelection, citationsByStem, roleTracks);
+
+        expect({ questionCount: view.questionCount, branchId: view.branchId, trackId: view.trackId })
+            .toEqual({ questionCount: 1, branchId: 'agentic-coding', trackId: 'ai-assisted-developer' });
+    });
+});

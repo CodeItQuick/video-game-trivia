@@ -1,17 +1,18 @@
 <script setup lang="ts">
 
-import {ref} from "vue";
+import {defineAsyncComponent, ref} from "vue";
 import Navbar from '../components/Navbar.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
+import { lessonLinkFromLocation } from '../lesson-link';
 import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found';
+type HomePage = 'role-track' | 'not-found' | 'lesson';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -22,11 +23,16 @@ type HomePage = 'role-track' | 'not-found';
  * An id nothing recognises opens a not-found screen rather than a guess.
  */
 const trackLink = trackFromLocation(window.location.search);
+// QUIZ-539. A lesson link wins over the track param and opens no track.
+const lessonLink = lessonLinkFromLocation(window.location.search);
+const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
+const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
 const requestedTrack: string | null =
-  trackLink.kind === 'track' ? trackLink.id
+  requestedLesson ? null
+  : trackLink.kind === 'track' ? trackLink.id
   : trackLink.kind === 'none' ? DEFAULT_TRACK.id
   : null;
-const homePage: HomePage = requestedTrack ? 'role-track' : 'not-found';
+const homePage: HomePage = requestedLesson ? 'lesson' : requestedTrack ? 'role-track' : 'not-found';
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -148,6 +154,11 @@ const handleBackToGame = () => {
             :track-id="requestedTrack"
             @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
           />
+        </div>
+
+        <!-- QUIZ-539. A lesson is read outside any sitting. -->
+        <div v-else-if="currentPage === 'lesson' && requestedLesson">
+          <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" />
         </div>
 
         <!-- QUIZ-308. A broken link says it is broken. -->
