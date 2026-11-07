@@ -22436,13 +22436,13 @@ batch decides the same questions again.
 
 ### QUIZ-548 · The citation check can report stale after a Windows checkout
 **Type:** Bug | **Priority:** P3
-**Discovered by:** the QUIZ-539 implementer on 2026-11-07, who reported that  in  failed on a clean tree with "practice-citations.ts is stale". Running  gave no content diff, and the check then passed.  is true here, so the suspected cause is line endings. I did not reproduce it.
+**Discovered by:** the QUIZ-539 implementer on 2026-11-07, who reported that `npm run build` in `domain/` failed on a clean tree with "practice-citations.ts is stale". Running `npm run generate:citations` gave no content diff, and the check then passed. `core.autocrlf` is true here, so the suspected cause is line endings. I did not reproduce it.
 
 **Cost:** a clean build fails with a message about content that did not change.
 
 **Acceptance Criteria:**
 - The cause is confirmed from a fresh checkout
--  compares content with no effect from line endings, if that is the cause
+- `generate-citations.mjs --check` compares content with no effect from line endings, if that is the cause
 
 ---
 
