@@ -56,7 +56,7 @@
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E38 | Study Material | Give a player something to learn from before a sitting, generated from the ledgers that key the questions |
+| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions |
 
 ---
 
@@ -21921,18 +21921,29 @@ the claim, the grade, the boundary and the sources for each question it keys.
 the evidence after each answer. A player sees it only after a wrong answer, and
 one question at a time.
 
-**The pages are generated, never written by a model.** QUIZ-489 found that no
-script checks that a key is true. Model-written prose adds a second layer that
-nothing checks. A page that only rearranges ledger rows is as true as the ledger.
+**Changed 2026-11-07: lessons replace the generated pages.** This epic first said
+"The pages are generated, never written by a model", because QUIZ-489 found that
+no script checks that a key is true. The user then asked for pages that teach a
+mechanism, with graphics and practical steps, and ledger rows cannot give those.
+A model can draft a lesson, and the user reads each batch before it ships. The
+design is `docs/notes/2026-11-07-lesson-format.md`, and the build plan is
+`docs/superpowers/plans/2026-11-07-lesson-pages.md`.
 
-**An open risk.** A study page shows the keyed claims, so it makes the questions
-easier to memorize. This widens the consequence that E16 accepted for a
-practised learner. The user decides whether to accept it before QUIZ-491 ships.
+**The risk is accepted.** A lesson teaches the keyed claims, so a score measures
+study as well as prior knowledge. The user accepted this on 2026-11-07. A lesson
+never shows question text, and a sitting never shows a lesson.
 
 ---
 
 ### QUIZ-491 · Generate a study page for each category of a ledger-backed bank
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ⏭️ Skipped
+
+**Skipped 2026-11-07, before any work started.** QUIZ-539 to QUIZ-542 replace it with
+lessons, because generated rows cannot give a mechanism, graphics or practical
+steps. Two study pages for each branch would be two routes to the same claims.
+Revisit if the user cannot read each lesson batch, because a generated page needs
+no reader.
+
 **Discovered by:** a planning question on 2026-11-01 about learning material for
 the AI-Assisted Developer track.
 
@@ -21975,6 +21986,86 @@ that list, because the ledgers grade folklore to supply distractors.
 - The page is generated from the ledger, and no text comes from anywhere else
 - An area with no `folklore` row shows no link
 - Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+---
+
+### QUIZ-539 · Read a lesson at its own link
+**Type:** Feature | **Priority:** P3
+**Discovered by:** a design session on 2026-11-07 about teaching a concept before
+its question, which started from the tool selection question in Agents & Tool Use.
+
+**Value alone:** `?lesson=tool-selection` opens a lesson that teaches why a short
+tool list helps an agent, with its evidence. The cost without it: a player sees
+the evidence only after a sitting, one question at a time.
+
+**Acceptance Criteria:**
+- Lessons are typed data in `domain/src/lessons/`, with claim ids and no markup
+- The domain build fails on each condition in the "What a script can check"
+  section of the design note
+- `GET /api/lessons/:id` serves the lesson with its claims, grades, sources and
+  question count, and an unknown id gives 404
+- The page draws `bars` with Chart.js and `toggle` with `reka-ui`
+- An `apply` step with no claim shows "Ungraded advice"
+- A failed load of Chart.js still gives the `alt` text
+- An unknown `?lesson=` shows not found
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+### QUIZ-540 · Find a branch's lessons from the track page
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-539
+**Discovered by:** a design session on 2026-11-07 about teaching a concept before
+its question, which started from the tool selection question in Agents & Tool Use.
+
+**Value alone:** a player on the track page can open the list of lessons for a
+branch, with no shared link. The cost without it: a lesson exists only for a
+person who has its URL.
+
+**Acceptance Criteria:**
+- A branch with a lesson shows a "Lessons" link, and a branch with none does not
+- `?lessons=<area>` lists each lesson with its question count
+- The count includes only stems of the area of the lesson
+- A lesson links back to its track, including on the first page load
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+
+### QUIZ-541 · Link a question review to its lessons
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-539
+**Discovered by:** a design session on 2026-11-07 about teaching a concept before
+its question, which started from the tool selection question in Agents & Tool Use.
+
+**Value alone:** a player who reviews a wrong answer can open the lesson for that
+claim. The cost without it: a lesson does not reach the player at the moment that
+it helps most.
+
+**Acceptance Criteria:**
+- `QuestionEvidence.vue` shows one link for each lesson that lists a claim of that
+  question, and no link if no lesson lists one
+- A link opens a new tab, so that the results stay open
+- A failed `/api/lesson-index` request still renders each review with no error
+- Tests and build pass in `frontend/` and `server/`
+
+**Known limit:** QUIZ-247 applies. A stem that two banks share can link to the
+lesson of the other bank.
+
+### QUIZ-542 · Write the first lesson batch and extract its skill
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-539
+**Discovered by:** a design session on 2026-11-07 about teaching a concept before
+its question, which started from the tool selection question in Agents & Tool Use.
+
+**Value alone:** Agents & Tool Use has three lessons that the user has read, and
+the `writing-a-lesson` skill makes every later lesson repeatable. The cost without
+it: a skill written before a run records an imagined process, which
+`writing-process-skills` forbids.
+
+**Acceptance Criteria:**
+- Three `agentic-coding` lessons use `toggle` or `bars`, `flow` and `table`
+- `flow` draws with Mermaid, in a container that scrolls at 375 px, and a failed
+  load still gives the labels and the `alt` text
+- A decision log records each point where the author stopped to decide
+- The user read the batch before it ships
+- `.claude/skills/writing-a-lesson/` passes `validate-skill.mjs`
+- `CONTEXT.md` defines a lesson and states the accepted risk
 
 ---
 
@@ -22472,7 +22563,7 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | Yes       |
 | QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |
-| QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | No |
+| QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | Skipped |
 | QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | No |
 | QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
 | QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
@@ -22520,3 +22611,7 @@ that list, because the ledgers grade folklore to supply distractors.
 | QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                      | E2 Tech Debt | P2 | No        |
 | QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
 | QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
+| QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | No |
+| QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | No |
+| QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
+| QUIZ-542 | Write the first lesson batch and extract its skill | E38 Study Material | P3 | No |
