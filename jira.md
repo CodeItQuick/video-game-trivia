@@ -22099,7 +22099,8 @@ it. The cost without it: a player sees evidence only after a sitting.
 **Commit:** `! F Serve a lesson and read it at its own link`
 
 ### QUIZ-543 · Reject an invalid lesson at build
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `domain/src/lessons/lesson-check.ts` and `scripts/check-lessons.mjs`, run at the end of the domain build. Commit `4069075`. The first build reported 39 `agentic_coding` claims with no lesson.
 **Depends on:** QUIZ-539
 **Model:** sonnet
 
@@ -22992,7 +22993,7 @@ batch decides the same questions again.
 | QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | No |
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
-| QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | No |
+| QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
 | QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | No |
 | QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | No |
 | QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
