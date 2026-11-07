@@ -21990,7 +21990,8 @@ that declare no categories yet get pages when their depth epic declares them.
 ---
 
 ### QUIZ-492 · Show the folklore an area's distractors encode
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `f97c685`. `?folklore=<area>` lists the folklore rows of an AI area, with the claim and the boundary text, and shows no question text. `scripts/generate-citations.mjs` now also writes `domain/src/generated/folklore-claims.ts` from the ledgers, because `citationsByStem` omits rows that no question keys, for example 5 of the 14 rows in `agentic_coding`. `--check` covers the new file. `/api/track` gives `folkloreCount`, and all 12 AI branches show the link. The ledgers record no structured contradicting claim, so the page shows only the boundary text. QUIZ-549 holds that gap.
 **Discovered by:** a planning question on 2026-11-01 about learning material for
 the AI-Assisted Developer track.
 
@@ -22449,6 +22450,17 @@ batch decides the same questions again.
 **Acceptance Criteria:**
 - The cause is confirmed from a fresh checkout
 - `generate-citations.mjs --check` compares content with no effect from line endings, if that is the cause
+
+### QUIZ-549 · Record the claim that contradicts a folklore row
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the QUIZ-492 implementer and its task reviewer on 2026-11-07. QUIZ-492 asks for the claim that contradicts a folklore row "where the ledger records one", and no ledger records one in a form that a script can read. Only 2 of 274 rows name a claim id, and they name it in prose.
+
+**Value alone:** the folklore page links a myth to the graded claim that contradicts it. The cost without it: a reader sees that a belief is folklore, and must read the boundary text to learn what the evidence says.
+
+**Acceptance Criteria:**
+- A ledger row can name its contradicting claim in a column that `parseLedger` reads
+- The generator rejects a name that is not a `strong` or `moderate` claim
+- The folklore page shows the named claim, and a row with no name shows only its boundary text
 
 ---
 
@@ -22947,7 +22959,7 @@ batch decides the same questions again.
 | QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | Yes       |
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |
 | QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | Skipped |
-| QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | No |
+| QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | Yes |
 | QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
 | QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
 | QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
@@ -23004,3 +23016,4 @@ batch decides the same questions again.
 | QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | Yes |
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
+| QUIZ-549 | Record the claim that contradicts a folklore row | E38 Study Material | P3 | No |
