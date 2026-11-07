@@ -1,8 +1,27 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
 import GraphicView from '../../../src/features/lessons/graphics/GraphicView.vue';
 import ToggleGraphic from '../../../src/features/lessons/graphics/ToggleGraphic.vue';
 import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vue';
+import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
+import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
+
+vi.mock('vue-chartjs', () => ({
+  Bar: {
+    setup() {
+      throw new Error('canvas failed');
+    },
+  },
+}));
+
+const BARS = {
+  kind: 'bars' as const,
+  claimId: 'c1',
+  unit: '%',
+  bars: [{ label: 'Without', value: 13.62 }, { label: 'With', value: 43.13 }],
+};
+const COLORS = { bar: '#7a9', text: '#555' };
 
 const names = (count: number, prefix: string) =>
   Array.from({ length: count }, (_, index) => ({ name: `${prefix}${index}` }));
@@ -60,11 +79,36 @@ describe('TableGraphic', () => {
   });
 });
 
+describe('barChartConfig', () => {
+  it('maps the bars to one dataset', () => {
+    const { data } = barChartConfig(BARS, COLORS);
+    expect(data.labels).toEqual(['Without', 'With']);
+    expect(data.datasets[0].data).toEqual([13.62, 43.13]);
+  });
+
+  it('starts the value axis at zero and sizes to the container', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.x.min).toBe(0);
+    expect(options.responsive).toBe(true);
+    expect(options.indexAxis).toBe('y');
+  });
+});
+
+describe('BarsGraphic', () => {
+  it('shows the alt text, the values and the note when the chart fails', async () => {
+    const wrapper = mount(BarsGraphic, { props: { graphic: { ...BARS, note: 'Measured on 40 runs.' }, alt: 'Bars alt text' } });
+    await nextTick();
+    expect(wrapper.text()).toContain('Bars alt text');
+    expect(wrapper.text()).toContain('13.62');
+    expect(wrapper.text()).toContain('Measured on 40 runs.');
+  });
+});
+
 describe('GraphicView', () => {
   it('keeps the alt text for a kind that is not drawn yet', () => {
     const wrapper = mount(GraphicView, {
-      props: { graphic: { kind: 'bars', claimId: 'c', unit: '%', bars: [] }, alt: 'Bars alt text' },
+      props: { graphic: { kind: 'flow', nodes: [], edges: [] }, alt: 'Flow alt text' },
     });
-    expect(wrapper.text()).toBe('Bars alt text');
+    expect(wrapper.text()).toBe('Flow alt text');
   });
 });
