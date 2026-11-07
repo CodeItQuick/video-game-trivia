@@ -4,6 +4,7 @@ exports.claimsById = claimsById;
 exports.areaOf = areaOf;
 exports.buildLessonView = buildLessonView;
 exports.lessonSummaries = lessonSummaries;
+exports.lessonIndex = lessonIndex;
 exports.lessonCountFor = lessonCountFor;
 /** The first citation seen for each claim id. */
 function claimsById(citations) {
@@ -51,6 +52,16 @@ function lessonSummaries(lessons, area, citations) {
         title: lesson.title,
         questionCount: buildLessonView(lesson, citations, []).questionCount,
     }));
+}
+/** The lessons that teach each claim, in lesson order. */
+function lessonIndex(lessons) {
+    const index = {};
+    for (const lesson of lessons) {
+        for (const claimId of lesson.claimIds) {
+            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+        }
+    }
+    return index;
 }
 function lessonCountFor(lessons, area) {
     return lessons.filter(lesson => lesson.area === area).length;

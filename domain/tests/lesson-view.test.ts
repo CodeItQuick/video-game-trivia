@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { areaOf, buildLessonView, lessonCountFor, lessonSummaries } from '../src/lessons/lesson-view.js';
+import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic_coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -58,6 +58,18 @@ describe('lessonSummaries', () => {
         expect(lessonSummaries([toolSelection], 'agentic_coding', citationsByStem))
             .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1 }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
+    });
+});
+
+describe('lessonIndex', () => {
+    it('lists both lessons of a shared claim, in lesson order', () => {
+        const first = { ...toolSelection, id: 'first', title: 'First', claimIds: ['a-1'] };
+        const second = { ...toolSelection, id: 'second', title: 'Second', claimIds: ['a-1', 'a-2'] };
+
+        expect(lessonIndex([first, second])).toEqual({
+            'a-1': [{ id: 'first', title: 'First' }, { id: 'second', title: 'Second' }],
+            'a-2': [{ id: 'second', title: 'Second' }],
+        });
     });
 });
 

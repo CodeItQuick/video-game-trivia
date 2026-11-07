@@ -22,6 +22,15 @@ describe('GET /api/lessons/:id', () => {
     });
 });
 
+describe('GET /api/lesson-index', () => {
+    it('lists the lessons that teach a claim', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lesson-index' });
+
+        expect(JSON.parse(response.body)['agentic_coding-26'])
+            .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool' }]);
+    });
+});
+
 describe('GET /api/lessons?area=', () => {
     it('lists the lessons of the area with the track that owns it', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });

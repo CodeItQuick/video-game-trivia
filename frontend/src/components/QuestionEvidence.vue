@@ -2,10 +2,21 @@
 import { computed } from 'vue';
 import type { QuestionReviewData } from './question-review-types';
 import { gradeClass } from './grade-class';
+import type { LessonIndex } from '../features/lessons/lesson-types';
 
 const props = defineProps<{
   review: QuestionReviewData;
+  lessonIndex?: LessonIndex;
 }>();
+
+// One entry per lesson, however many claims of the review it teaches.
+const lessons = computed(() => {
+  const byId = new Map<string, { id: string; title: string }>();
+  for (const citation of props.review.citations ?? []) {
+    for (const lesson of props.lessonIndex?.[citation.claimId] ?? []) byId.set(lesson.id, lesson);
+  }
+  return [...byId.values()];
+});
 
 const keyCitations = computed(() =>
   (props.review.citations ?? []).filter(citation => citation.role === 'key')
@@ -54,6 +65,20 @@ const folkloreCitations = computed(() =>
         </span>
       </div>
       <p class="italic">{{ citation.claim }}</p>
+    </div>
+
+    <div v-if="lessons.length" class="mt-4">
+      <h5 class="text-sm font-semibold mb-1">Learn more</h5>
+      <ul class="space-y-1">
+        <li v-for="lesson in lessons" :key="lesson.id" class="text-sm">
+          <a
+            :href="`?lesson=${lesson.id}`"
+            class="underline hover:no-underline"
+            target="_blank"
+            rel="noopener"
+          >{{ lesson.title }}</a>
+        </li>
+      </ul>
     </div>
   </div>
 </template>

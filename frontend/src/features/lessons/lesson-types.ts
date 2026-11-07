@@ -16,6 +16,9 @@ export type LessonClaim = {
   sources: CitationSource[];
 };
 
+// Claim id to the lessons that teach it. From /api/lesson-index.
+export type LessonIndex = Record<string, { id: string; title: string }[]>;
+
 export type LessonView = {
   id: string;
   area: string;

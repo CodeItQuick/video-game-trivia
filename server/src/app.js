@@ -29,7 +29,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView, lessonSummaries, lessonCountFor, areaOf } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
@@ -593,6 +593,12 @@ fastify.get('/api/lessons', async function (request, reply) {
         branchId: branch?.id ?? null,
         trackId: track?.id ?? null
     });
+})
+/**
+ * QUIZ-541. The lessons for each claim id. It names no player, so it needs no token.
+ */
+fastify.get('/api/lesson-index', async function (request, reply) {
+    reply.send(lessonIndex(allLessons));
 })
 /**
  * QUIZ-539. A lesson with its claims, grades and sources, and how many

@@ -76,6 +76,17 @@ export function lessonSummaries(lessons: readonly Lesson[], area: string, citati
         }));
 }
 
+/** The lessons that teach each claim, in lesson order. */
+export function lessonIndex(lessons: readonly Lesson[]): Record<string, { id: string; title: string }[]> {
+    const index: Record<string, { id: string; title: string }[]> = {};
+    for (const lesson of lessons) {
+        for (const claimId of lesson.claimIds) {
+            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+        }
+    }
+    return index;
+}
+
 export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
     return lessons.filter(lesson => lesson.area === area).length;
 }
