@@ -22149,7 +22149,8 @@ The build prints the line for `agentic_coding`.
 **Commit:** `! F Fail the domain build on an invalid lesson`
 
 ### QUIZ-544 · Draw the toggle and table graphics
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ToggleGraphic.vue` with `reka-ui` and `TableGraphic.vue` in `frontend/src/features/lessons/graphics/`, selected by `GraphicView.vue`. Commit `be4820c`.
 **Depends on:** QUIZ-539
 **Model:** sonnet
 
@@ -22994,7 +22995,7 @@ batch decides the same questions again.
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
-| QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | No |
+| QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
 | QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | No |
 | QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
