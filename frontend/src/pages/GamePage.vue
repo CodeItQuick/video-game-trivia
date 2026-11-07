@@ -12,7 +12,7 @@ import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link
 
 const props = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found' | 'lesson';
+type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -26,13 +26,15 @@ const trackLink = trackFromLocation(window.location.search);
 // QUIZ-539. A lesson link wins over the track param and opens no track.
 const lessonLink = lessonLinkFromLocation(window.location.search);
 const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
+const requestedLessonArea: string | null = lessonLink.kind === 'list' ? lessonLink.area : null;
+const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
 const requestedTrack: string | null =
-  requestedLesson ? null
+  requestedLesson || requestedLessonArea ? null
   : trackLink.kind === 'track' ? trackLink.id
   : trackLink.kind === 'none' ? DEFAULT_TRACK.id
   : null;
-const homePage: HomePage = requestedLesson ? 'lesson' : requestedTrack ? 'role-track' : 'not-found';
+const homePage: HomePage = requestedLesson ? 'lesson' : requestedLessonArea ? 'lesson-list' : requestedTrack ? 'role-track' : 'not-found';
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -159,6 +161,11 @@ const handleBackToGame = () => {
         <!-- QUIZ-539. A lesson is read outside any sitting. -->
         <div v-else-if="currentPage === 'lesson' && requestedLesson">
           <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" />
+        </div>
+
+        <!-- QUIZ-540. The lessons of one branch. -->
+        <div v-else-if="currentPage === 'lesson-list' && requestedLessonArea">
+          <LessonList :host-address="props.hostAddress" :area="requestedLessonArea" />
         </div>
 
         <!-- QUIZ-308. A broken link says it is broken. -->

@@ -3,6 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.claimsById = claimsById;
 exports.areaOf = areaOf;
 exports.buildLessonView = buildLessonView;
+exports.lessonSummaries = lessonSummaries;
+exports.lessonCountFor = lessonCountFor;
 /** The first citation seen for each claim id. */
 function claimsById(citations) {
     const byId = new Map();
@@ -39,4 +41,17 @@ function buildLessonView(lesson, citations, tracks) {
         }
     }
     return { ...lesson, claims, questionCount, branchId, trackId };
+}
+/** The lessons of one area, as list rows. Reuses the view's question count. */
+function lessonSummaries(lessons, area, citations) {
+    return lessons
+        .filter(lesson => lesson.area === area)
+        .map(lesson => ({
+        id: lesson.id,
+        title: lesson.title,
+        questionCount: buildLessonView(lesson, citations, []).questionCount,
+    }));
+}
+function lessonCountFor(lessons, area) {
+    return lessons.filter(lesson => lesson.area === area).length;
 }

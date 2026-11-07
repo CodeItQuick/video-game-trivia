@@ -21,3 +21,19 @@ describe('GET /api/lessons/:id', () => {
         expect(response.statusCode).toBe(404);
     });
 });
+
+describe('GET /api/lessons?area=', () => {
+    it('lists the lessons of the area with the track that owns it', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
+        const body = JSON.parse(response.body);
+
+        expect({ count: body.lessons.length, questionCount: body.lessons[0].questionCount, trackId: body.trackId })
+            .toEqual({ count: 1, questionCount: 1, trackId: 'ai-assisted-developer' });
+    });
+
+    it('gives an empty list and nulls for an unknown area', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=nope' });
+
+        expect(JSON.parse(response.body)).toEqual({ lessons: [], branchId: null, trackId: null });
+    });
+});

@@ -62,3 +62,20 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
 
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
+
+export type LessonSummary = { id: string; title: string; questionCount: number };
+
+/** The lessons of one area, as list rows. Reuses the view's question count. */
+export function lessonSummaries(lessons: readonly Lesson[], area: string, citations: Citations): LessonSummary[] {
+    return lessons
+        .filter(lesson => lesson.area === area)
+        .map(lesson => ({
+            id: lesson.id,
+            title: lesson.title,
+            questionCount: buildLessonView(lesson, citations, []).questionCount,
+        }));
+}
+
+export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
+    return lessons.filter(lesson => lesson.area === area).length;
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { areaOf, buildLessonView } from '../src/lessons/lesson-view.js';
+import { areaOf, buildLessonView, lessonCountFor, lessonSummaries } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic_coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -50,5 +50,22 @@ describe('buildLessonView branch', () => {
 
         expect({ questionCount: view.questionCount, branchId: view.branchId, trackId: view.trackId })
             .toEqual({ questionCount: 1, branchId: 'agentic-coding', trackId: 'ai-assisted-developer' });
+    });
+});
+
+describe('lessonSummaries', () => {
+    it('lists only the lessons of the area', () => {
+        expect(lessonSummaries([toolSelection], 'agentic_coding', citationsByStem))
+            .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1 }]);
+        expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
+    });
+});
+
+describe('lessonCountFor', () => {
+    it('counts the lessons of one area', () => {
+        expect({
+            agentic: lessonCountFor([toolSelection], 'agentic_coding'),
+            prompting: lessonCountFor([toolSelection], 'prompting'),
+        }).toEqual({ agentic: 1, prompting: 0 });
     });
 });

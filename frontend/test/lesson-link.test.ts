@@ -14,3 +14,13 @@ describe('lessonLinkFromLocation', () => {
     expect(lessonLinkFromLocation('')).toEqual({ kind: 'none' });
   });
 });
+
+describe('lessonLinkFromLocation list', () => {
+  it('reads the area a list link names', () => {
+    expect(lessonLinkFromLocation('?lessons=agentic_coding')).toEqual({ kind: 'list', area: 'agentic_coding' });
+  });
+
+  it('lets a lesson win over a list', () => {
+    expect(lessonLinkFromLocation('?lesson=a&lessons=b')).toEqual({ kind: 'lesson', id: 'a' });
+  });
+});

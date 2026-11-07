@@ -32,7 +32,7 @@ describe('GET /api/track', () => {
     it('gives every branch the fields the page draws', async () => {
         const body = JSON.parse((await track()).body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'progress', 'questionerType', 'rating'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'progress', 'questionerType', 'rating'];
 
         expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
     });
@@ -67,5 +67,15 @@ describe('GET /api/track', () => {
 
         expect(response.statusCode).toBe(404);
         expect(JSON.parse(response.body)).toEqual({ error: 'Track not available' });
+    });
+});
+
+describe('GET /api/track lessonCount', () => {
+    it('counts the lessons of a branch on the AI track', async () => {
+        const { branches } = JSON.parse((await track('?track=ai-assisted-developer')).body);
+        const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
+
+        expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] })
+            .toEqual({ agentic: 1, prompting: 0 });
     });
 });

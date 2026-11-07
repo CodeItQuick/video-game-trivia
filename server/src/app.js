@@ -29,7 +29,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf } = require('./domain/dist/lessons/lesson-view');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
@@ -537,6 +537,8 @@ fastify.get('/api/track', async function (request, reply) {
         questionerType: branch.questionerType,
         dependsOn: branch.dependsOn,
         built: branch.questionerType !== null,
+        // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
+        lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
@@ -576,6 +578,20 @@ fastify.get('/api/track', async function (request, reply) {
             complete: branch.progress?.complete ?? false
         })),
         branches
+    });
+})
+/**
+ * QUIZ-540. The lessons of one area, and the branch and track they belong to.
+ * An unknown area gives an empty list and nulls.
+ */
+fastify.get('/api/lessons', async function (request, reply) {
+    const area = String(request.query.area ?? '');
+    const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
+    const branch = track?.branches.find(b => areaOf(b.id) === area);
+    reply.send({
+        lessons: lessonSummaries(allLessons, area, citationsByStem),
+        branchId: branch?.id ?? null,
+        trackId: track?.id ?? null
     });
 })
 /**

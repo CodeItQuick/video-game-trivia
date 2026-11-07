@@ -110,6 +110,13 @@
             >
               {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
             </button>
+            <!-- QUIZ-540. The area is the branch id with '_' for '-'. -->
+            <a
+              v-if="branch.lessonCount > 0"
+              :id="`lessons-branch-${branch.id}`"
+              class="branch__lessons"
+              :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
+            >Lessons</a>
           </li>
         </ul>
       </div>
@@ -150,6 +157,8 @@ interface TrackBranch {
   questionerType: string | null;
   dependsOn: string[];
   built: boolean;
+  /** How many lessons teach this branch. QUIZ-540. */
+  lessonCount: number;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
   /** Null on a branch with no bank. QUIZ-150. */
@@ -569,6 +578,14 @@ const levels = computed<TrackBranch[][]>(() => {
 .branch__start:disabled {
   cursor: not-allowed;
   opacity: 0.8;
+}
+
+.branch__lessons {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-align: center;
 }
 
 @media (max-width: 640px) {
