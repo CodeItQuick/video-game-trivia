@@ -22327,7 +22327,8 @@ shared link. The cost without it: a lesson exists only for a person who has its 
 **Commit:** `! F List a branch's lessons from the track page`
 
 ### QUIZ-541 · Link a question review to its lessons
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `GET /api/lesson-index`, fetched by `QuestionHistory.vue` and shown under "Learn more" in `QuestionEvidence.vue`. Commit `4decf02`. A failed index request shows no error.
 **Depends on:** QUIZ-539
 **Model:** sonnet
 
@@ -22995,7 +22996,7 @@ batch decides the same questions again.
 | QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
 | QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | Yes |
 | QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | Yes |
-| QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
+| QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | Yes |
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
 | QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
