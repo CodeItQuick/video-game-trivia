@@ -22010,7 +22010,8 @@ that list, because the ledgers grade folklore to supply distractors.
 ---
 
 ### QUIZ-539 · Read a lesson at its own link
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** Domain lesson data and `GET /api/lessons/:id` in `domain/src/lessons/` and `server/src/app.js`, with `frontend/src/features/lessons/LessonPage.vue` at `?lesson=<id>`. Commit `8fe64c6`. Graphics show `alt` text until QUIZ-544 to QUIZ-546.
 **Model:** sonnet
 
 **Value alone:** `?lesson=tool-selection` opens a lesson with its text, claims, grades,
@@ -22432,6 +22433,16 @@ batch decides the same questions again.
 - Report a failure with its output. Do not repeat the cycle.
 
 **Commit:** `^ d Add the writing-a-lesson skill`
+
+### QUIZ-548 · The citation check can report stale after a Windows checkout
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the QUIZ-539 implementer on 2026-11-07, who reported that  in  failed on a clean tree with "practice-citations.ts is stale". Running  gave no content diff, and the check then passed.  is true here, so the suspected cause is line endings. I did not reproduce it.
+
+**Cost:** a clean build fails with a message about content that did not change.
+
+**Acceptance Criteria:**
+- The cause is confirmed from a fresh checkout
+-  compares content with no effect from line endings, if that is the cause
 
 ---
 
@@ -22977,7 +22988,7 @@ batch decides the same questions again.
 | QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                      | E2 Tech Debt | P2 | No        |
 | QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
 | QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | No |
+| QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | Yes |
 | QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | No |
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
 | QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
@@ -22986,3 +22997,4 @@ batch decides the same questions again.
 | QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | No |
 | QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
+| QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
