@@ -22232,7 +22232,8 @@ Chart.js.
 **Commit:** `! F Draw the bars lesson graphic with Chart.js`
 
 ### QUIZ-546 · Draw the flow graphic with Mermaid
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `FlowGraphic.vue` and `mermaid-source.ts`, with `mermaid`. Commit `4fac307`. Mermaid is in its own lazy chunk, and the main chunk has no Mermaid string. The fit at 375 px is unchecked until QUIZ-542.
 **Depends on:** QUIZ-544
 **Model:** sonnet
 
@@ -22998,6 +22999,6 @@ batch decides the same questions again.
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
 | QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
 | QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | Yes |
-| QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
+| QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | Yes |
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
