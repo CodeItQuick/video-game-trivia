@@ -21926,19 +21926,39 @@ one question at a time.
 no script checks that a key is true. The user then asked for pages that teach a
 mechanism, with graphics and practical steps, and ledger rows cannot give those.
 A model can draft a lesson, and the user reads each batch before it ships. The
-design is `docs/notes/2026-11-07-lesson-format.md`, and the build plan is
-`docs/superpowers/plans/2026-11-07-lesson-pages.md`.
+design is `docs/notes/2026-11-07-lesson-format.md`, and each ticket below is its own
+brief.
 
 **The risk is accepted.** A lesson teaches the keyed claims, so a score measures
 study as well as prior knowledge. The user accepted this on 2026-11-07. A lesson
 never shows question text, and a sitting never shows a lesson.
+
+**Rules for every E38 ticket.** Each dispatch includes this block. One ticket is one
+subagent task, and the ticket is the whole brief.
+
+- A lesson never shows question text, and a sitting never shows a lesson.
+- A lesson stores claim ids, not question references. A lesson stores no HTML, SVG,
+  Mermaid text or image.
+- The limit is 400 words for each lesson. One lesson teaches one mechanism.
+- Each `strong` or `moderate` claim in a bank belongs to one lesson of that bank.
+- A lesson teaches only `strong` and `moderate` claims as fact. It labels `contested`
+  claims as disagreement. It uses `folklore` only in `myth`. It does not use
+  `unsupported` or `retired` claims.
+- The question count includes only stems with the same `area` as the lesson.
+- Do not edit `server/src/domain/dist` by hand. Build `domain/`, and commit the output.
+- Write the production code first, then the tests. Load `writing-tests` before each
+  test file. Expected values are literals.
+- Commit summaries use Arlo's notation. A feature over 8 lines takes `!`. End each
+  message with the attribution line. Do not push.
+- Read `docs/notes/2026-11-07-lesson-format.md` if a ticket does not answer a question.
+
 
 ---
 
 ### QUIZ-491 · Generate a study page for each category of a ledger-backed bank
 **Type:** Feature | **Priority:** P3 | **Status:** ⏭️ Skipped
 
-**Skipped 2026-11-07, before any work started.** QUIZ-539 to QUIZ-542 replace it with
+**Skipped 2026-11-07, before any work started.** QUIZ-539 to QUIZ-547 replace it with
 lessons, because generated rows cannot give a mechanism, graphics or practical
 steps. Two study pages for each branch would be two routes to the same claims.
 Revisit if the user cannot read each lesson batch, because a generated page needs
@@ -21991,81 +22011,427 @@ that list, because the ledgers grade folklore to supply distractors.
 
 ### QUIZ-539 · Read a lesson at its own link
 **Type:** Feature | **Priority:** P3
-**Discovered by:** a design session on 2026-11-07 about teaching a concept before
-its question, which started from the tool selection question in Agents & Tool Use.
+**Model:** sonnet
 
-**Value alone:** `?lesson=tool-selection` opens a lesson that teaches why a short
-tool list helps an agent, with its evidence. The cost without it: a player sees
-the evidence only after a sitting, one question at a time.
+**Value alone:** `?lesson=tool-selection` opens a lesson with its text, claims, grades,
+sources and question count. Each graphic shows its `alt` text until a later ticket draws
+it. The cost without it: a player sees evidence only after a sitting.
 
-**Acceptance Criteria:**
-- Lessons are typed data in `domain/src/lessons/`, with claim ids and no markup
-- The domain build fails on each condition in the "What a script can check"
-  section of the design note
-- `GET /api/lessons/:id` serves the lesson with its claims, grades, sources and
-  question count, and an unknown id gives 404
-- The page draws `bars` with Chart.js and `toggle` with `reka-ui`
-- An `apply` step with no claim shows "Ungraded advice"
-- A failed load of Chart.js still gives the `alt` text
-- An unknown `?lesson=` shows not found
-- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+**Create:**
+- `domain/src/lessons/lesson.ts`: `Graphic` and `Lesson`, with the shapes in the
+  "The schema" section of the design note.
+- `domain/src/lessons/agentic_coding.ts`: `export const toolSelection: Lesson`, copied
+  from the design note. The first `toggle` state has 80 items with invented tool names,
+  and exactly 7 items marked `warn`. The second has 5 items, and 1 item marked `good`.
+- `domain/src/lessons/index.ts`: `export const allLessons: readonly Lesson[] = [toolSelection]`.
+- `domain/src/lessons/lesson-view.ts`, with these exports:
+  - `type Citations = Readonly<Record<string, PracticeCitation[]>>`
+  - `claimsById(citations: Citations): Map<string, PracticeCitation>`
+  - `areaOf(branchId: string): string`, which replaces each `-` with `_`.
+  - `buildLessonView(lesson: Lesson, citations: Citations, tracks: readonly RoleTrack[]): LessonView`
+  - `LessonView` is `Lesson` plus these fields:
+    - `claims: { claimId; claim; grade; boundary; sources }[]`, in `claimIds` order
+    - `questionCount: number`
+    - `branchId: string | null`
+    - `trackId: string | null`
+- `frontend/src/lesson-link.ts`:
+  - `type LessonLink = { kind: 'none' } | { kind: 'lesson'; id: string }`
+  - `lessonLinkFromLocation(search: string): LessonLink`, with the pattern of
+    `trackFromLocation`. It never throws, and an empty param gives `none`.
+- `frontend/src/features/lessons/lesson-types.ts`: copies of `Graphic` and `LessonView`,
+  as `question-review-types.ts` copies the domain shapes.
+- `frontend/src/features/lessons/graphics/GraphicView.vue`: props `graphic`, `alt`. For
+  now it shows `alt` in a paragraph, and later tickets add each kind.
+- `frontend/src/features/lessons/LessonPage.vue`: props `hostAddress`, `lessonId`.
+- `frontend/src/components/grade-class.ts`: move `gradeClass` from `QuestionEvidence.vue`
+  with no change to its values, and import it from both components.
+
+**Modify:**
+- `server/src/app.js`: require `allLessons` and `buildLessonView`. After the
+  `/api/track` route, add `GET /api/lessons/:id`. It gives the `LessonView`, or 404 with
+  `{ error: 'Lesson not available' }`. It needs no player id and no token.
+- `frontend/src/pages/GamePage.vue`:
+  - Add `'lesson'` to `HomePage`.
+  - If `lessonLinkFromLocation` does not give `none`, `requestedTrack` is `null` and
+    `homePage` is `'lesson'`. A navbar click then goes to `?track=<id>`.
+  - Load `LessonPage` with `defineAsyncComponent`.
+
+**Behavior of `LessonPage`:**
+- Draw in order: `title`, `idea`, `show`, `why`, `evidence`, `myth`, `apply`, sources.
+- If `show.illustrative` is true, show the label "Example".
+- For each claim, show its grade with `gradeClass`, and its source links.
+- If a claim is `contested`, show the label "The evidence disagrees".
+- If an `apply` step has no `claimId`, show the label "Ungraded advice".
+- Show "1 question" or "N questions".
+- If `trackId` is not null, show a link to `?track=<trackId>`. If it is null, link to `/`.
+- On a 404, show "Lesson not found" and a link to `/`, with no lesson content.
+- On another failure, show an error with "Try again", as `RoleTrack.vue` does.
+
+**Tests:**
+- `domain/tests/lessons.test.ts`:
+  - `allLessons.map(l => l.id)` equals `['tool-selection']`.
+  - The first state has 80 items and 7 `warn` items. The second has 5 items.
+- `domain/tests/lesson-view.test.ts`, with a small citation fixture:
+  - A stem with two listed claims counts once.
+  - A stem whose listed claim has another `area` does not count.
+  - `areaOf('agentic-coding')` is `'agentic_coding'`.
+  - An area with no branch gives `branchId` and `trackId` of `null`.
+  - On real data, `buildLessonView(toolSelection, citationsByStem, roleTracks)` gives
+    `questionCount` 1, `branchId` `'agentic-coding'`, `trackId` `'ai-assisted-developer'`.
+- `server/tests/lessons.test.js`, with `readyApp`:
+  - `/api/lessons/tool-selection` gives `questionCount` 1.
+  - `/api/lessons/nope` gives status 404.
+- `frontend/test/lesson-link.test.ts`:
+  - `?lesson=tool-selection` gives `{ kind: 'lesson', id: 'tool-selection' }`.
+  - `?lesson=` and `''` give `{ kind: 'none' }`.
+- `frontend/test/features/lessons/LessonPage.test.ts`, with `test/support/fetch-stubs.ts`:
+  - A fixture with one claim-free step shows "Ungraded advice" once.
+  - A `contested` claim shows "The evidence disagrees".
+  - The page shows "1 question" and a link to `?track=ai-assisted-developer`.
+  - A 404 shows "Lesson not found" and no idea text.
+- `frontend/test/pages/GamePage.test.ts`: add a stub for `LessonPage`. With
+  `?lesson=tool-selection`, it shows `LessonPage`, and not `RoleTrack`.
+
+**Run:** the named tests in each package. Then `npm run build` in `domain/` and in
+`frontend/`, and `npm run lint:domain`.
+
+**Commit:** `! F Serve a lesson and read it at its own link`
+
+### QUIZ-543 · Reject an invalid lesson at build
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-539
+**Model:** sonnet
+
+**Value alone:** the domain build fails on a lesson that breaks the design rules, and it
+reports the claims that have no lesson. The cost without it: nothing enforces the grade
+rules, and a lesson can show a question stem.
+
+**Create:** `domain/src/lessons/lesson-check.ts`, `scripts/check-lessons.mjs`.
+
+**Modify:** `domain/package.json`. The `build` script ends with
+`&& node ../scripts/check-lessons.mjs`.
+
+**`lessonProblems(lessons: readonly Lesson[], citations: Citations): string[]`** returns
+exactly these messages:
+
+| Condition | Message |
+|-----------|---------|
+| A `claimIds` entry is not in `citations` | `<id>: unknown claim <claimId>` |
+| A claim in a graphic, a myth or an `apply` step is not in `claimIds` | `<id>: <claimId> is used but not in claimIds` |
+| The `myth` claim is not `folklore` | `<id>: myth <claimId> is not folklore` |
+| A `folklore` claim in `claimIds` is not the `myth` claim | `<id>: folklore claim <claimId> is not the myth` |
+| A claim in `claimIds` is `retired` or `unsupported` | `<id>: claim <claimId> is <grade>` |
+| `String(value)` of a `bars` value is not in the text of its claim | `<id>: bars value <value> is not in the text of <claimId>` |
+| Any string in the lesson contains a key of `citations` | `<id>: text contains the question stem "<stem>"` |
+| `idea`, `why`, `evidence` text, `myth` text and `apply` text exceed 400 words | `<id>: <n> words, over the limit of 400` |
+| A claim with `area === lesson.area` is in two lessons of that area | `<id>: claim <claimId> is also in <otherId>` |
+
+**`claimsWithoutLesson(lessons, citations, area): string[]`** returns the sorted `strong`
+and `moderate` claim ids of that area that key a question and are in no lesson.
+
+**`scripts/check-lessons.mjs`:**
+- Use `createRequire` to load `server/src/domain/dist/lessons/lesson-check.js`,
+  `lessons/index.js` and `generated/practice-citations.js`.
+- Print each problem, and exit with 1 if a problem exists.
+- For each area with a lesson, print `<area>: <n> claims have no lesson`.
+
+**Tests:** `domain/tests/lesson-check.test.ts`:
+- One passing fixture gives `[]`.
+- One changed fixture for each row of the table gives its exact message.
+- `claimsWithoutLesson` leaves out `folklore` claims, other areas, and claims in a lesson.
+- `lessonProblems(allLessons, citationsByStem)` equals `[]`.
+
+**Run:** `npx vitest run tests/lesson-check.test.ts`, then `npm run build`, in `domain/`.
+The build prints the line for `agentic_coding`.
+
+**Commit:** `! F Fail the domain build on an invalid lesson`
+
+### QUIZ-544 · Draw the toggle and table graphics
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-539
+**Model:** sonnet
+
+**Value alone:** the tool selection lesson shows the 80 and 5 tool toggle. The cost
+without it: the reader gets a sentence where the design needs a demonstration.
+
+**Create** in `frontend/src/features/lessons/graphics/`: `ToggleGraphic.vue`, `TableGraphic.vue`.
+
+**Modify:** `GraphicView.vue`. It selects a component by `graphic.kind`, and any other
+kind keeps the `alt` paragraph.
+
+**Behavior:**
+- `ToggleGraphic` uses `ToggleGroupRoot` and `ToggleGroupItem` from `reka-ui`, in `single`
+  mode. This is the first use of `reka-ui` in `src`.
+- It shows `prompt`, one control for each state, each item of the open state, and the
+  caption of that state. The first state opens first.
+- A reader cannot close all the states. An empty value keeps the current state.
+- A `warn` item and a `good` item use different colors and a text mark, because color
+  alone does not carry meaning.
+- `TableGraphic` uses a native `table`, with `th scope="col"`. It sits in a container with
+  `overflow-x-auto`.
+
+**Tests:** `frontend/test/features/lessons/graphics.test.ts`:
+- `ToggleGraphic` with the 80 and 5 fixture shows 80 items. A click on the second control
+  shows 5 items and the second caption.
+- A second click on the open control still shows 5 items.
+- `TableGraphic` shows each header and each cell, and its wrapper has `overflow-x-auto`.
+- `GraphicView` with `kind: 'bars'` still shows the `alt` text.
+
+**Run:** `npx vitest run --environment jsdom test/features/lessons/graphics.test.ts` in
+`frontend/`, then `npm run build`.
+
+**Commit:** `! F Draw the toggle and table lesson graphics`
+
+### QUIZ-545 · Draw the bars graphic with Chart.js
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-544
+**Model:** sonnet
+
+**Value alone:** the lesson shows its measured result as a chart. The cost without it: the
+reader must compare numbers in a sentence.
+
+**Modify:** `frontend/package.json`. Run `npm install chart.js vue-chartjs` in `frontend/`.
+Modify `GraphicView.vue` to draw `bars`.
+
+**Create** in `frontend/src/features/lessons/graphics/`: `bar-chart-config.ts`, `BarsGraphic.vue`.
+
+**`barChartConfig(graphic, colors: { bar: string; text: string }): { data; options }`:**
+- `data.labels` are the bar labels.
+- `data.datasets` has one dataset: `label` is `unit`, `data` holds the values, and
+  `backgroundColor` is `colors.bar`.
+- `options.indexAxis` is `'y'`, so that long labels fit at phone width.
+- `options.responsive` is `true`, and `options.maintainAspectRatio` is `false`.
+- `options.scales.x.min` is `0`. A truncated axis is not allowed.
+- `options.plugins.legend.display` is `false`.
+
+**`BarsGraphic.vue`:**
+- Register only `BarController`, `BarElement`, `CategoryScale`, `LinearScale` and `Tooltip`.
+- Read `--color-sage` and `--color-text-secondary` with `getComputedStyle`.
+- Give the canvas `role="img"` and `aria-label` with the `alt` text.
+- Set the wrapper height from the number of bars, with 48 px for each bar.
+- Show `graphic.note` below the chart if it exists.
+- If the chart fails, use `onErrorCaptured` to show the `alt` text and each label and value.
+
+**Tests:** add to `graphics.test.ts`:
+- For the 13.62 and 43.13 fixture, `barChartConfig(...).data.datasets[0].data` equals
+  `[13.62, 43.13]`.
+- `options.scales.x.min` is `0`, and `options.responsive` is `true`.
+- With a stub of `vue-chartjs` `Bar` that throws, `BarsGraphic` shows the `alt` text and
+  `13.62`.
+
+A canvas does not draw in `jsdom`, so the tests target the function and the fallback.
+
+**Run:** the named test file, then `npm run build` in `frontend/`. Report the size of the
+lesson chunk from the build output, and confirm that the main chunk does not include
+Chart.js.
+
+**Commit:** `! F Draw the bars lesson graphic with Chart.js`
+
+### QUIZ-546 · Draw the flow graphic with Mermaid
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-544
+**Model:** sonnet
+
+**Value alone:** a lesson can show a pipeline with branches. The cost without it: QUIZ-542
+cannot use a `flow` graphic.
+
+**Modify:** `frontend/package.json`. Run `npm install mermaid` in `frontend/`. Modify
+`GraphicView.vue` to draw `flow`.
+
+**Create** in `frontend/src/features/lessons/graphics/`: `mermaid-source.ts`, `FlowGraphic.vue`.
+
+**`mermaidSource(graphic): string`:**
+- Map each node id to `n0`, `n1` and so on, so that an author id cannot break the syntax.
+- Replace `"` in a label with `#quot;`.
+- A node line is `  n0["Label"]`. An edge line is `  n0 --> n1`, or `  n0 -->|"Label"| n1`.
+- If `highlight` exists, end with `  style n1 stroke-width:3px`.
+- An edge that names an unknown node throws an `Error`. The domain check does not cover
+  this, so the function must not build a wrong diagram.
+
+**`FlowGraphic.vue`:**
+- Import `mermaid` with a dynamic `import()` in `onMounted`.
+- Call `initialize` with `startOnLoad: false`, `securityLevel: 'strict'`, and
+  `themeVariables` from `--color-sage` and `--color-text-secondary`.
+- Put the rendered SVG in a container with `overflow-x-auto`.
+- Give the container `role="img"` and `aria-label` with the `alt` text.
+- If the import or the render fails, show the `alt` text and the labels in an ordered list.
+
+**Tests:** add to `graphics.test.ts`:
+- For nodes `task` "Task" and `filter` `The "filter"`, an edge `task` to `filter`, and
+  highlight `filter`, `mermaidSource` equals
+  `'flowchart LR\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px'`.
+- An edge label gives `  n0 -->|"Yes"| n1`.
+- An edge to an unknown node throws.
+- With a mocked `mermaid` that rejects, `FlowGraphic` shows each label and the `alt` text.
+- With a mocked `mermaid` that resolves, the SVG container has `overflow-x-auto`.
+
+**Run:** the named test file, then `npm run build` in `frontend/`. Confirm that the main
+chunk does not include Mermaid.
+
+**Commit:** `! F Draw the flow lesson graphic with Mermaid`
 
 ### QUIZ-540 · Find a branch's lessons from the track page
 **Type:** Feature | **Priority:** P3
 **Depends on:** QUIZ-539
-**Discovered by:** a design session on 2026-11-07 about teaching a concept before
-its question, which started from the tool selection question in Agents & Tool Use.
+**Model:** sonnet
 
-**Value alone:** a player on the track page can open the list of lessons for a
-branch, with no shared link. The cost without it: a lesson exists only for a
-person who has its URL.
+**Value alone:** a player on the track page can open the lessons for a branch, with no
+shared link. The cost without it: a lesson exists only for a person who has its URL.
 
-**Acceptance Criteria:**
-- A branch with a lesson shows a "Lessons" link, and a branch with none does not
-- `?lessons=<area>` lists each lesson with its question count
-- The count includes only stems of the area of the lesson
-- A lesson links back to its track, including on the first page load
-- Tests, build and linter pass in `domain/`, `frontend/` and `server/`
+**Modify:**
+- `domain/src/lessons/lesson-view.ts`:
+  - `lessonSummaries(lessons, area, citations): { id; title; questionCount }[]`
+  - `lessonCountFor(lessons, area): number`
+- `server/src/app.js`:
+  - Add `GET /api/lessons?area=<area>`, registered before `/api/lessons/:id`. It gives
+    `{ lessons, branchId, trackId }`. An unknown area gives an empty list, and nulls.
+  - In the `/api/track` branch map, add `lessonCount: lessonCountFor(allLessons, areaOf(branch.id))`.
+- `frontend/src/lesson-link.ts`: add `{ kind: 'list'; area: string }`, read from
+  `?lessons=`. `?lesson=` wins over `?lessons=`.
+- `frontend/src/pages/GamePage.vue`: add `'lesson-list'`, and load `LessonList` with
+  `defineAsyncComponent`.
+- `frontend/src/features/role-track/RoleTrack.vue`: add `lessonCount` to the branch type.
+  If `branch.lessonCount > 0`, show a link with the text "Lessons" and the id
+  `lessons-branch-<id>` to `?lessons=<area>`. The link is beside the start button.
+
+**Create:** `frontend/src/features/lessons/LessonList.vue`, with props `hostAddress`, `area`.
+- Each lesson title links to `?lesson=<id>`, and shows "1 question" or "N questions".
+- A link goes back to `?track=<trackId>`, or to `/` if it is null.
+- An empty list shows "No lessons yet", and the link back.
+- A failed request shows an error with "Try again".
+
+**Tests:**
+- `domain/tests/lesson-view.test.ts`: `lessonSummaries` lists only the area. `lessonCountFor`
+  gives 1 for `agentic_coding` and 0 for `prompting`.
+- `server/tests/lessons.test.js`: `?area=agentic_coding` gives one lesson with
+  `questionCount` 1 and `trackId` `'ai-assisted-developer'`. `?area=nope` gives `lessons: []`.
+- `server/tests/role-track.test.js`: on the AI track, the `agentic-coding` branch has
+  `lessonCount` 1, and the `prompting` branch has 0.
+- `frontend/test/lesson-link.test.ts`: `?lessons=agentic_coding` gives the `list` kind.
+  `?lesson=a&lessons=b` gives the `lesson` kind.
+- `frontend/test/features/lessons/LessonList.test.ts`: the title link, the count text, the
+  empty list, and the back link.
+- `frontend/test/features/role-track/RoleTrack.test.ts`: `lessonCount: 1` shows the link
+  with href `?lessons=agentic_coding`. `lessonCount: 0` shows no link.
+- `frontend/test/pages/GamePage.test.ts`: `?lessons=agentic_coding` shows `LessonList`.
+
+**Run:** the named tests. Then `npm run build` in `domain/` and in `frontend/`, and
+`npm run lint:domain`.
+
+**Commit:** `! F List a branch's lessons from the track page`
 
 ### QUIZ-541 · Link a question review to its lessons
 **Type:** Feature | **Priority:** P3
 **Depends on:** QUIZ-539
-**Discovered by:** a design session on 2026-11-07 about teaching a concept before
-its question, which started from the tool selection question in Agents & Tool Use.
+**Model:** sonnet
 
-**Value alone:** a player who reviews a wrong answer can open the lesson for that
-claim. The cost without it: a lesson does not reach the player at the moment that
-it helps most.
+**Value alone:** a player who reviews a wrong answer can open the lesson for that claim.
+The cost without it: a lesson does not reach the player when it helps most.
+
+**Modify:**
+- `domain/src/lessons/lesson-view.ts`: `lessonIndex(lessons): Record<string, { id: string; title: string }[]>`,
+  keyed by claim id.
+- `server/src/app.js`: add `GET /api/lesson-index`, which gives that result. Register it as
+  a static route. It needs no player id and no token.
+- `frontend/src/features/lessons/lesson-types.ts`: add `LessonIndex`.
+- `frontend/src/features/game-over/QuestionHistory.vue`: fetch the index in a request
+  separate from the history request. If it fails, the index stays `{}`, and the screen
+  shows no error. Pass it to `QuestionReview`.
+- `frontend/src/components/QuestionReview.vue`: add the optional prop `lessonIndex`, and
+  pass it to both `QuestionEvidence` uses.
+- `frontend/src/components/QuestionEvidence.vue`: add the optional prop `lessonIndex`.
+  Collect the lessons for the claims of the review, with no duplicate ids. Under the
+  heading "Learn more", show one link for each lesson to `?lesson=<id>`, with
+  `target="_blank"` and `rel="noopener"`.
+
+**Known limit:** QUIZ-247 applies. A stem that two banks share can link to the lesson of
+the other bank. Do not fix that here.
+
+**Tests:**
+- `domain/tests/lesson-view.test.ts`: for two lessons that share a claim, `lessonIndex`
+  gives both, in lesson order.
+- `server/tests/lessons.test.js`: `/api/lesson-index` gives
+  `[{ id: 'tool-selection', title: 'How an agent chooses a tool' }]` for `agentic_coding-26`.
+- `frontend/test/components/QuestionEvidence.test.ts`:
+  - A claim in two lessons shows two links.
+  - Two claims of one lesson show one link.
+  - A claim in no lesson shows no "Learn more" heading.
+  - No `lessonIndex` prop shows no heading.
+- `frontend/test/features/game-over/QuestionHistory.test.ts`: with `/api/lesson-index`
+  rejected, each review renders and no error shows.
+
+**Run:** the named tests. Then `npm run build` in `domain/` and in `frontend/`.
+
+**Commit:** `! F Link a question review to its lessons`
+
+### QUIZ-542 · Write the first lesson batch
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-543, QUIZ-545, QUIZ-546, QUIZ-540, QUIZ-541
+**Model:** opus
+
+**Value alone:** Agents & Tool Use has three lessons that the user read. The cost without
+it: no run exists to extract a skill from.
+
+**Modify:** `domain/src/lessons/agentic_coding.ts`, `domain/src/lessons/index.ts`.
+
+**Create:** `docs/notes/2026-11-07-lesson-decision-log.md`.
+
+**Steps:**
+1. Get the candidates from the `check-lessons.mjs` output and the ledger
+   `docs/research/practice/agentic_coding.md`.
+2. Choose `strong` or `moderate` claims for two different mechanisms. Neither mechanism
+   is tool selection.
+3. Write one lesson with a `flow` graphic as `show`, and one with a `table` graphic.
+4. Write one log line each time you stop to decide: the question, the choice, and the
+   reason. Do not tidy the log. QUIZ-547 uses it as evidence.
+5. Read each claim row and its boundary before you write text. A lesson must not state
+   more than its claim states.
+6. Build `domain/`, start the app, and look at the three lessons at desktop width and at
+   375 px. Take a screenshot of each.
+7. **Stop.** Report the lessons and the screenshots to the controller. The controller asks
+   the user to read the batch.
+8. Apply the user's changes, and log each one.
 
 **Acceptance Criteria:**
-- `QuestionEvidence.vue` shows one link for each lesson that lists a claim of that
-  question, and no link if no lesson lists one
-- A link opens a new tab, so that the results stay open
-- A failed `/api/lesson-index` request still renders each review with no error
-- Tests and build pass in `frontend/` and `server/`
+- `npm run build` in `domain/` exits 0, so `lessonProblems` is empty.
+- Each graphic draws at both widths, and the page does not scroll sideways at 375 px.
+- The user said that the batch can ship.
+- The log has a line for each decision.
 
-**Known limit:** QUIZ-247 applies. A stem that two banks share can link to the
-lesson of the other bank.
+**Commit:** `! C Add two agentic coding lessons`
 
-### QUIZ-542 · Write the first lesson batch and extract its skill
-**Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-539
-**Discovered by:** a design session on 2026-11-07 about teaching a concept before
-its question, which started from the tool selection question in Agents & Tool Use.
+### QUIZ-547 · Extract the writing-a-lesson skill and close the first batch
+**Type:** Process | **Priority:** P3
+**Depends on:** QUIZ-542
+**Model:** opus
 
-**Value alone:** Agents & Tool Use has three lessons that the user has read, and
-the `writing-a-lesson` skill makes every later lesson repeatable. The cost without
-it: a skill written before a run records an imagined process, which
-`writing-process-skills` forbids.
+**Value alone:** every later lesson has a repeatable process. The cost without it: each
+batch decides the same questions again.
+
+**Create:** `.claude/skills/writing-a-lesson/SKILL.md`.
+
+**Modify:** `CONTEXT.md`, `NOW.md`, `jira.md`.
+
+**Steps:**
+1. Load `writing-process-skills`. Write the skill from the QUIZ-542 diff and its log, not
+   from memory.
+2. Open the invariants with `node scripts/check-lessons.mjs`.
+3. Include the mapping table from "Building lessons through a skill" in the design note.
+4. Include the stop for the user's read as a required step.
+5. Add a measuring script only if the log shows a need that `check-lessons.mjs` does not
+   cover.
+6. In `CONTEXT.md`, define "Lesson", and state that a score measures study as well as
+   prior knowledge, because a player can read a lesson before a sitting.
+7. In `NOW.md`, remove the E38 pointer or point it at the next batch.
 
 **Acceptance Criteria:**
-- Three `agentic-coding` lessons use `toggle` or `bars`, `flow` and `table`
-- `flow` draws with Mermaid, in a container that scrolls at 375 px, and a failed
-  load still gives the labels and the `alt` text
-- A decision log records each point where the author stopped to decide
-- The user read the batch before it ships
-- `.claude/skills/writing-a-lesson/` passes `validate-skill.mjs`
-- `CONTEXT.md` defines a lesson and states the accepted risk
+- `node .claude/skills/writing-process-skills/scripts/validate-skill.mjs .claude/skills/writing-a-lesson` exits 0.
+- `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs` exits 0.
+- `npm test` and `npm run lint:domain` pass at the repo root.
+- `npm run build` passes in `domain/` and in `frontend/`.
+- Report a failure with its output. Do not repeat the cycle.
+
+**Commit:** `^ d Add the writing-a-lesson skill`
 
 ---
 
@@ -22614,4 +22980,9 @@ it: a skill written before a run records an imagined process, which
 | QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | No |
 | QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | No |
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | No |
-| QUIZ-542 | Write the first lesson batch and extract its skill | E38 Study Material | P3 | No |
+| QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
+| QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | No |
+| QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | No |
+| QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | No |
+| QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | No |
+| QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
