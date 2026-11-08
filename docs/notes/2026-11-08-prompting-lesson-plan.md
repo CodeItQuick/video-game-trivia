@@ -60,8 +60,8 @@ it writes, and it can move a claim to another lesson of the plan.
 | 31 | Technique Choice & Portability | Prompts do not travel between models | -15, -56, -139, -140 | -32 |
 | 32 | Technique Choice & Portability | A model upgrade breaks prompts | -164, -166, -167, -168 | -169 |
 | 33 | Technique Choice & Portability | Prompting or fine-tuning | -11, -188, -189, -190, -192 | |
-| 34 | Technique Choice & Portability | Machine-written prompts | -12, -133, -137, -138, -193 | |
-| 35 | Technique Choice & Portability | What makes someone good at prompting | -29, -132, -134, -135, -136 | -123 |
+| 34 | Technique Choice & Portability | Machine-written prompts | -12, -137, -138, -193 | |
+| 35 | Technique Choice & Portability | What makes someone good at prompting | -29, -132, -133, -134, -135, -136 | -123 |
 
 Four folklore rows get no lesson: `-31`, `-57`, `-66` and `-76` overlap a
 chosen myth or an excluded claim, and the schema holds one myth a lesson.

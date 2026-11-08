@@ -16,5 +16,5 @@ exports.allLessons = [
     prompting_js_1.promptsForCode, prompting_js_1.whatExpertPersonaDoes, prompting_js_1.whenPersonaHurts, prompting_js_1.personaWordingSimulatedPeople, prompting_js_1.politenessAndTone,
     prompting_js_1.emotionTipsThreats, prompting_js_1.pressureAndAuthority, prompting_js_1.lostAcrossTurns, prompting_js_1.instructionsFadeOverTurns,
     prompting_js_1.feedbackTopicsStaleRequirements, prompting_js_1.agentDriftLongRuns, prompting_js_1.retrievalHandoffsBranches, prompting_js_1.promptingTechniquesAge,
-    prompting_js_1.promptsDoNotTravel, prompting_js_1.modelUpgradeBreaksPrompts, prompting_js_1.promptingOrFineTuning,
+    prompting_js_1.promptsDoNotTravel, prompting_js_1.modelUpgradeBreaksPrompts, prompting_js_1.promptingOrFineTuning, prompting_js_1.machineWrittenPrompts, prompting_js_1.goodAtPrompting,
 ];

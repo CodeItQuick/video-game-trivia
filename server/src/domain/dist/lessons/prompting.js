@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.promptingOrFineTuning = exports.modelUpgradeBreaksPrompts = exports.promptsDoNotTravel = exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
+exports.goodAtPrompting = exports.machineWrittenPrompts = exports.promptingOrFineTuning = exports.modelUpgradeBreaksPrompts = exports.promptsDoNotTravel = exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
 exports.whenChainOfThoughtHelps = {
     id: 'when-chain-of-thought-helps',
     area: 'prompting',
@@ -1776,4 +1776,114 @@ exports.promptingOrFineTuning = {
         { text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' },
     ],
     close: 'In a study published in 2023, the best fine-tuned model beat the best-prompted GPT-4 on code generation, and the result reversed for comment generation. For structured outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost in 2025 and 2026. In 2024, careful prompting on Yi-34B set the open-model state of the art on medical benchmarks, and that row ties the outcome to the task. Few-shot parameter-efficient fine-tuning beat in-context learning on T0-based models in 2022, and on Gemma 3 and MedGemma in 2026 medical fine-tuning gained more when paired with self-consistency. This lesson does not cover prompts that a machine writes, because the next lesson covers that.',
+};
+exports.machineWrittenPrompts = {
+    id: 'machine-written-prompts',
+    area: 'prompting',
+    title: 'Machine-written prompts',
+    claimIds: ['prompting-12', 'prompting-137', 'prompting-138', 'prompting-193'],
+    headings: {
+        idea: 'Let the Machine Write It',
+        show: 'Four Rows on Who Writes the Prompt',
+        why: 'What Each Row Compared',
+        evidence: 'How Firm This Is',
+        apply: 'Before You Hand Over the Pen',
+        close: 'The Short Version',
+    },
+    idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. A thought creeps in: could a machine do this rewording for you, and could it do it better? That is a fair question to ask before you spend a second afternoon. This lesson looks at four rows that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt.',
+    show: {
+        illustrative: false,
+        alt: 'On 2022 models, instructions that a model generated and selected matched or beat human-written ones on 19 of 24 tasks. Automatically optimized prompts can beat human-engineered ones by up to 25 percent on BIG-Bench Hard. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. On GatorTron clinical models in 2023, soft vector prompts beat prompts written by people, but a frozen model needs billions of parameters to compete.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was compared', 'What the row found', 'Models and year'],
+            rows: [
+                ['Instructions that a model generated and selected, against human-written ones', 'Matched or beat the human-written instructions on 19 of 24 tasks', '2022 models on classic NLP tasks'],
+                ['Automatically optimized prompts, against human-engineered ones', 'Can beat them, by up to 25 percent on BIG-Bench Hard, and the winning prompts often look eccentric or ungrammatical', 'GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer'],
+                ['Optimized prompts, against expert-written prompts, on linguistic tasks', 'Mostly not significantly different, and which won depended on the task and the model', 'Five model configurations, 2026'],
+                ['Prompts learned by the machine as soft vectors, against prompts written by people', 'The learned prompts beat the written ones, but a frozen model needs billions of parameters to compete', 'GatorTron clinical models up to 8.9B parameters, 2023'],
+            ],
+        },
+    },
+    why: [
+        'What counts as a machine-written prompt here? In each of these rows, a model or an optimizer produces the prompt, and no person writes it. Three rows compare that prompt with one that people wrote. The fourth row compares prompts that the machine learned as soft vectors with prompts that people wrote. Each finding keeps the models and the year of its own row.',
+        'Start with the earliest row. On 2022 models and classic NLP tasks, a language model generated and selected its own instructions. Those instructions matched or beat human-written ones on 19 of 24 tasks. The row says that the handcrafting is automatable, not that the prompt stops mattering. The row names no model, only the year of its models.',
+        'Can an optimizer beat a prompt that a person engineered? The row says that automatically optimized prompts can beat human-engineered ones, by up to 25 percent on BIG-Bench Hard. The winning prompts often look eccentric or ungrammatical. The row rests on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer. The gibberish prompts of that optimizer still transferred.',
+        'Does the machine always win? In 2026, five model configurations were tested on translation, terminology insertion and quality assessment. On these linguistic tasks, optimized prompts and expert-written prompts were mostly not significantly different. Which one won depended on the task and the model. The optimizer used labeled data, and the experts did not.',
+        'What about a prompt that the machine learns as soft vectors? In 2023, GatorTron clinical models of up to 8.9B parameters were tested on concept and relation extraction. Prompts learned by the machine as soft vectors beat prompts written by people. But a frozen model needed billions of parameters to compete.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The rows measured different models and tasks, from 2022 models on classic NLP tasks to five model configurations on linguistic tasks in 2026. The instruction row names no model, so this lesson gives the year of its models. The linguistic row found mostly no significant difference, so the rows do not all point the same way.',
+        },
+    ],
+    applyIntro: 'So should you let a machine write your prompts? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models and tasks, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect that a language model can generate and select its own instructions, as 2022 models matched or beat human-written ones on 19 of 24 classic NLP tasks.', claimId: 'prompting-12' },
+        { text: 'Expect that automatically optimized prompts can beat human-engineered ones, and that the winning prompts often look eccentric or ungrammatical, as on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer.', claimId: 'prompting-137' },
+        { text: 'On linguistic tasks, expect optimized and expert-written prompts to be mostly not significantly different, and expect which one wins to depend on the task and the model, as on five model configurations in 2026.', claimId: 'prompting-138' },
+        { text: 'Expect prompts learned by the machine as soft vectors to beat prompts written by people, but expect a frozen model to need billions of parameters to compete, as on GatorTron clinical models in 2023.', claimId: 'prompting-193' },
+        { text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' },
+    ],
+    close: 'On 2022 models, a language model generated and selected its own instructions, and they matched or beat human-written ones on 19 of 24 tasks. The row on automatically optimized prompts, which covers GPT-3.5 and Alpaca in 2023 and three 7B to 70B models in 2024, says that they can beat human-engineered ones by up to 25 percent on BIG-Bench Hard. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. On GatorTron clinical models in 2023, soft vector prompts beat prompts written by people, but a frozen model needed billions of parameters to compete. This lesson does not cover what makes a person good at prompting, because the next lesson covers that.',
+};
+exports.goodAtPrompting = {
+    id: 'what-makes-someone-good-at-prompting',
+    area: 'prompting',
+    title: 'What makes someone good at prompting',
+    claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29', 'prompting-123'],
+    headings: {
+        idea: 'Two People, One Model',
+        show: 'Six Rows on the People Who Write Prompts',
+        why: 'What Each Row Found',
+        evidence: 'How Firm This Is',
+        apply: 'Getting Better at It',
+        close: 'The Short Version',
+    },
+    idea: 'Say two people sit down with the same model and the same task, and one of them gets far better answers. Is it a bag of tricks, a gift, or something you can learn? This lesson looks at six rows on the people who write prompts, from studies in 2023, 2024 and 2025 and a review of papers from 2022 to 2024. The named models are GPT-3 in 2023 and ChatGPT in 2024. The previous lesson asked whether a machine writes better prompts, and this one asks what helps a person write good ones.',
+    show: {
+        illustrative: false,
+        alt: 'Training in clear requirements improved prompts far more than training in tricks in 2024. A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought in 2025. Better-structured prompts got better answers from ChatGPT in 2024. Developers who wrote dozens of prompts still struggled to predict the model in 2024. Only 21.9 percent of prompt changes in 243 repositories had an explained commit in 2024. 61 percent of 114 medical prompt-design papers had no non-prompt baseline.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was studied', 'What the row found', 'People, models and year'],
+            rows: [
+                ['Training in clear, complete requirements, against training in prompting tricks', 'Requirements training improved prompts far more', '30 novices in a randomized experiment, 2024'],
+                ['A systematic search over definitions, instructions and examples, against personas, chain of thought or explanations', 'The search improved agreement with human coders much more', 'Several models, 2025'],
+                ['How well people structure their prompts', 'Better-structured prompts got better answers', 'Students using ChatGPT, 2024'],
+                ['Developers who have written dozens of prompts', 'They still struggle to form a reliable mental model of how the model will respond', '20 prompt developers, 2024, and non-experts with GPT-3, 2023'],
+                ['How prompts inside software are managed', 'Ad hoc: only 21.9 percent of prompt changes are explained in a commit message, and prompts are rarely reused', '243 GitHub repositories in 2024, and a 2025 survey of 74 software professionals'],
+                ['Prompt-design studies in a review of 114 papers', '61 percent report no comparison against a non-prompt approach', 'Medical domain, 2022 to 2024'],
+            ],
+        },
+    },
+    why: [
+        'Start with training. In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
+        'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
+        'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
+        'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The row names no model for the 2024 interviews, so this lesson gives their year.',
+        'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The row also rests on a 2025 survey of 74 software professionals, and it names no model.',
+        'What about the studies behind the advice? The row says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The row is a statement about the evidence base, and it names no model.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all six findings moderate. Only the ChatGPT row and the 2023 GPT-3 study name a model. So this lesson gives the year of each other study, and the review of 114 papers covers the medical domain only.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-123',
+        heading: 'The Myth of the Prompt Trick',
+        text: 'The belief goes like this: learning prompt tricks such as role-play and "think step by step" is what makes someone good at prompting. The ledger searched for this belief and found it contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training. A 2025 study found that personas and chain of thought gave the smallest and least consistent gains. A 2024 replication found that most tricks had no significant effect on newer models.',
+    },
+    applyIntro: 'So how do you get better at prompting? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other people and models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Train people to write clear, complete requirements rather than prompting tricks, as that gave 20 percent gains against 1 percent in a 2024 randomized experiment with 30 novices.', claimId: 'prompting-132' },
+        { text: 'Search systematically over definitions, instructions and examples, as that improved agreement with human coders much more than personas, chain of thought or explanations in a 2025 study on several models.', claimId: 'prompting-133' },
+        { text: 'Expect better-structured prompts to get better answers, as prompting skill predicted output quality among students using ChatGPT in 2024.', claimId: 'prompting-134' },
+        { text: 'Expect developers who have written dozens of prompts to still struggle to form a reliable mental model of how the model will respond, as in interviews with 20 prompt developers in 2024.', claimId: 'prompting-135' },
+        { text: 'Expect prompts inside software to be managed ad hoc, as only 21.9 percent of 1,262 prompt changes in 243 GitHub repositories in 2024 were explained in a commit message.', claimId: 'prompting-136' },
+        { text: 'Expect prompt-design studies to frequently report no comparison against a non-prompt approach, as 61 percent did in a review of 114 medical-domain papers from 2022 to 2024.', claimId: 'prompting-29' },
+        { text: 'When you change a prompt in your code, say why in the commit message.' },
+    ],
+    close: 'In a 2024 randomized experiment, training in clear, complete requirements improved prompts far more than training in prompting tricks. In a 2025 study, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas and chain of thought did. Among students using ChatGPT in 2024, better-structured prompts got better answers. In 2024, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond, and prompts in 243 GitHub repositories were managed ad hoc. This lesson does not cover how much an AI assistant speeds up a developer.',
 };

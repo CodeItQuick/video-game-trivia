@@ -14,7 +14,7 @@ import {
     whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone, emotionTipsThreats,
     pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns, feedbackTopicsStaleRequirements,
     agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge, promptsDoNotTravel,
-    modelUpgradeBreaksPrompts, promptingOrFineTuning,
+    modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -30,5 +30,5 @@ export const allLessons: readonly Lesson[] = [
     promptsForCode, whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone,
     emotionTipsThreats, pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns,
     feedbackTopicsStaleRequirements, agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge,
-    promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning,
+    promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
 ];
