@@ -58,6 +58,7 @@
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
+| E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. |
 
 ---
 
@@ -23572,6 +23573,100 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ---
 
+## E40 — Lesson Cards
+
+Filed on 2026-11-08, after E39. The user asked for the page with the lessons
+on it to look better, with a boilerplate card for each lesson.
+
+**The page.** `frontend/src/features/lessons/LessonList.vue` draws each lesson
+as a link and a question count on one line. Prompting has 35 lessons, so the
+page is a list of 35 lines with no break between them. The summary that the
+server sends is `{ id, title, questionCount }` (`LessonSummary` in
+`domain/src/lessons/lesson-view.ts`), so a card can show only these fields
+until QUIZ-582 and QUIZ-583 add more.
+
+**The card.** `frontend/src/components/SimpleCard.vue` is the boilerplate card
+that the app already has. Use its `content` slot and set `showReadMore` to
+false. Its own title and "Read more" links call `preventDefault`, so they do
+not open a lesson. Its gray and blue classes do not match the sage links of the
+lesson pages, so each ticket checks the look at 1280 px and at 375 px.
+
+**Order.** QUIZ-581 ships alone and changes the look. QUIZ-582 and QUIZ-583
+each add one field to the summary and one line to the card, and either can go
+first.
+
+**Value:** a player can scan the lessons of a branch and choose one, in place of
+reading a list of 35 links.
+
+---
+
+### QUIZ-581 · Show each lesson on the lesson list as a card
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-08, after E39 put 35 lessons on the Prompting list.
+
+Replace each list line in `LessonList.vue` with a `SimpleCard`. The card holds
+the title as a link to `?lesson=<id>` and the question count under it. The
+cards stack in one column at 375 px and sit in two columns from the `sm`
+breakpoint, inside the `max-w-3xl mx-auto` column of QUIZ-578. The empty state,
+the error banner and the back link do not change.
+
+**Value alone:** the lesson list reads as a set of cards, with no domain or
+server change.
+
+**Acceptance Criteria:**
+- Each lesson is one card, and its title links to `?lesson=<id>`
+- A click on the title opens the lesson, so the card does not use the `SimpleCard` title prop
+- The question count stays in the singular and the plural
+- At 375 px the cards stack in one column with no sideways scroll
+- At 1280 px the cards sit in two columns inside the centered column
+- The tests in `frontend/test/features/lessons/LessonList.test.ts` pass, with a new test for the card
+
+**Commit:** `! F Show each lesson on the lesson list as a card`
+
+---
+
+### QUIZ-582 · Give each lesson card its opening sentence
+**Type:** Feature | **Priority:** P4
+**Depends on:** QUIZ-581
+**Discovered by:** planning E40 on 2026-11-08. A card with only a title does not say what the lesson teaches.
+
+Add `opening` to `LessonSummary`: the first sentence of the lesson's `idea`
+paragraph. `lessonSummaries` in `domain/src/lessons/lesson-view.ts` sets it,
+with the sentence rule of `sentenceCount` in `lesson-check.ts`. The card shows
+it under the title.
+
+**Value alone:** a player can tell what a lesson is about before opening it.
+
+**Acceptance Criteria:**
+- `lessonSummaries` returns the first sentence of `idea` as `opening`, and a domain test checks one literal
+- The card shows the sentence under the title
+- The opening of a lesson is the opening framing, so it states no finding without its row; check five cards against their lessons
+- The page has no sideways scroll at 375 px
+
+**Commit:** `! F Give each lesson card its opening sentence`
+
+---
+
+### QUIZ-583 · Show the read time on each lesson card
+**Type:** Feature | **Priority:** P4
+**Depends on:** QUIZ-581
+**Discovered by:** planning E40 on 2026-11-08. A lesson holds 600 to 900 words, and the card does not say so.
+
+Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
+200, rounded up. The card shows "4 min read" beside the question count.
+
+**Value alone:** a player can see how long a lesson takes before a sitting.
+
+**Acceptance Criteria:**
+- `lessonSummaries` returns `minutes`, and a domain test checks one literal for a lesson of known length
+- The word count comes from the same function that the build check uses, so the two cannot disagree
+- The card shows the read time beside the question count
+- The page has no sideways scroll at 375 px
+
+**Commit:** `! F Show the read time on each lesson card`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24156,3 +24251,6 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |
+| QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | No        |
+| QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | No        |
+| QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | No        |
