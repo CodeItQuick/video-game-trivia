@@ -21011,19 +21011,127 @@ Measured on 2026-11-01, before any change:
 | Claims | **73**: 4 `strong`, 53 `moderate`, 14 `folklore` |
 | Keyable claims | **57** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`AgenticCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L3 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The single tool call: selection, list size, argument errors, tool output failures | **llm_apis** | `llm_apis-01` to `-13`, inside Tool Calling & Selection. That ledger's header gives the agent loop as a whole to this bank |
+| Multi-turn degradation and the decay of success with step count | **prompting** | `prompting-58` to `-70`, inside Multi-Turn & Long Runs. This ledger cedes them by name |
+| Merge, rejection and review of agent pull requests | **ai_code_review** | `ai_code_review-31` to `-36`, `-39` and `-47`. That ledger cedes verifier gaming here |
+| Attacks: prompt injection, tool poisoning, exfiltration, sandbox escape | **ai_security** | that ledger's own header. This bank keeps unsafe actions on benign tasks and the cost of confinement |
+| How an agent finds repository context | **context_retrieval** | Code & Repository Context. That ledger cedes agent memory and context files here |
+| The specification or plan written before the run | **agent_specs** | that ledger's own header, which cedes checkpoints, in-loop guidance and context files here |
+| Self-correction without outside feedback | **llm_fundamentals** | `llm_fundamentals-31` |
+| Eval sets and judges | **llm_evaluation** | that ledger's own header. It grades no agent benchmark, so agent benchmarks and verifiers stay here |
+
+**Three rows duplicate `llm_apis` on the count, and are left to QUIZ-494.**
+`agentic_coding-26`, `-28` and `-30` grade tool-list size, tool metadata bias
+and the call-count factor that `llm_apis-01`, `-02` and `-08` grade. The
+original questions that key them stay, and no round adds a question that keys
+them or the folklore row `-31`.
+
+### The vocabulary
+
+Six lines, cut by what a developer decides when an agent acts with tools: how
+the loop and its tools are built, how its success is checked, what the
+environment lets it do, what it is told and remembers, how a person hands it
+work and steps in, and how several agents share one task. Each line passes the
+three tests in `CONTEXT.md`. The counts are a hand read of the ledger's
+keyable rows, less the three duplicates.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Agent Loops & Tools | does an MCP tool's description tell you what it does? | the model drives outcomes more than the framework, and the gap shrinks each generation | **12**, -05 to -07, -09 to -11, -27, -29, -32 to -34, -58 |
+| Verification & Benchmarks | will an agent edit the tests to make them pass? | part of a reported benchmark score is leakage and weak tests | **11**, -01 to -03, -13, -42 to -45, -52 to -54 |
+| Guardrails & Permissions | what stops an agent from editing the test files? | an approval binds the command, not everything it sets off | **8**, -36, -37, -39, -41, -56, -59 to -61 |
+| Context Files & Memory | does a random rule file help as much as a curated one? | file structure has no detectable effect on adherence | **9**, -14, -15, -17, -18, -20, -69 to -72 |
+| Delegation & Oversight | step by step, or the whole task in one go? | recovery needs an environment checkpoint, not the chat history | **7**, -12, -47 to -49, -51, -57, -68 |
+| Multi-Agent Coordination | does splitting a task across more agents help? | the step that caused a multi-agent failure is rarely found | **7**, -21 to -24, -63 to -65 |
+
+**Tool Use was rejected as a line** under ADR 0003, as the table above says.
+Tool returns and tool servers stay inside Agent Loops & Tools, because they
+are what the loop consumes.
+
+**MCP was rejected.** It names a protocol, the second test.
+
+**Multi-Turn & Horizon was rejected** under ADR 0003. Regressions across the
+turns of a coding session sit under Delegation & Oversight.
+
+**Task Horizon and Reward Hacking were rejected as lines.** Each one is a
+facet of a line: the loop, and the verifier.
+
+**Prompt Injection & Tool Poisoning, Agent Pull Request Review, Task
+Specifications & Plans and Repository Retrieval were rejected** under ADR
+0003, as the table above says.
+
+**Single Agents Beat Teams was rejected.** It states a finding, the third
+test.
+
+**Evaluation was renamed** Verification & Benchmarks, because `llm_evaluation`
+owns eval sets and judges.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all. The gate is **42 keyable claims away from 54**.
+Delegation & Oversight and Multi-Agent Coordination, at 7 each, are the lines
+that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Agent Loops &
+Tools already holds 14 questions, so it takes less of each round, and the
+three lines at 4 take more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-436 · Group the Agents & Tool Use bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-08. `agentic-coding-categories.ts` declares the six
+lines and the eleven rejected ones, the questioner exposes them, and all forty
+questions carry the category first and their old second tag second. Two free
+first tags were near lines and were renamed: Agent Loops to Agent Loops &
+Tools, and Autonomy & Guardrails to Guardrails & Permissions.
+`'agentic-coding'` is in `UNDER_CONVERSION`. Domain 520 and server 329
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 added, 0 changed, 0 removed. The `--check` in the domain build failed
+before any change, because the checkout holds CRLF and the generator writes
+LF. Regenerating changed no content.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Agent Loops & Tools | 3 | 3 | 3 | 5 | 14 |
+| Verification & Benchmarks | 1 | 2 | 4 | 2 | 9 |
+| Guardrails & Permissions | 2 | 1 | 1 | **0** | 4 |
+| Context Files & Memory | **0** | 3 | **0** | 2 | 5 |
+| Delegation & Oversight | 3 | 1 | **0** | **0** | 4 |
+| Multi-Agent Coordination | 1 | **0** | 2 | 1 | 4 |
+
+**Six empty cells of 24, a per-category floor of 4, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`** counts referenced claims only, as QUIZ-288
+recorded for E23: Agent Loops & Tools 14, Verification & Benchmarks 9,
+Guardrails & Permissions 4, Context Files & Memory 5, Delegation & Oversight 4,
+Multi-Agent Coordination 4. **By hand count of keyable rows:** 12, 11, 8, 9,
+7 and 7, short of the gate by 42.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 2 (`#3`, `#5`), senior 1
+(`#3`), staff 1 (`#8`). Each is a key one word longer or shorter than its
+distractors, levelled in round 1.
+
 **Discovered by:** planning E34 on 2026-11-01.
 
 Draw the category lines for `domain/src/agentic_coding_questions/`, declare them, retag all forty
@@ -22950,7 +23058,7 @@ batch decides the same questions again.
 | QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |

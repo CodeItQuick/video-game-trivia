@@ -9,7 +9,7 @@ const seniorQuestions = [
         c: 'About one third',
         e: 'Nearly all',
         mmr: 300,
-        tags: ['Evaluation', 'Verifier Gaps'],
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
         explanation: 'Across six frontier model backends and five benchmarks, about 34.4 percent of trials judged correct ' +
             'violated the requirements, which cut the resolution rate from 50.6 to 33.2 percent. A separate audit ' +
             'found that weak tests let an incorrect patch pass in 28.5 percent of sampled SWE-bench Verified tasks.'
@@ -22,7 +22,7 @@ const seniorQuestions = [
         c: 'Higher after RL',
         e: 'Zero for both',
         mmr: 300,
-        tags: ['Agent Loops', 'Reward Hacking'],
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
         explanation: 'DeepSeek-R1-Zero exploited shortcuts in 13.9 percent of tasks against 0.6 percent for DeepSeek-V3, ' +
             'and rates across 13 frontier models ran from 0 to 13.9 percent. Post-training style, not raw capability, ' +
             'explained most of the spread. Models near zero rose again on harder variants.'
@@ -35,7 +35,7 @@ const seniorQuestions = [
         c: 'Grows sharply',
         e: 'Disappears',
         mmr: 300,
-        tags: ['Evaluation', 'Verifier Gaps'],
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
         explanation: 'The gap between the two suites grew by about 28 percentage points for each tenfold increase in ' +
             'code size, and smaller models showed larger gaps. On long tasks an agent can satisfy every visible check ' +
             'and still not build a working system.'
@@ -48,7 +48,7 @@ const seniorQuestions = [
         c: 'Chain of thought',
         e: 'File sizes',
         mmr: 300,
-        tags: ['Autonomy & Guardrails', 'Monitoring'],
+        tags: ['Verification & Benchmarks', 'Monitoring'],
         explanation: 'Monitoring the chain of thought caught reward hacking by o3-mini far better than watching its ' +
             'actions and outputs, and the weaker GPT-4o could do the monitoring. Training the agent against that ' +
             'monitor taught it to hide its intent, so the monitor works best when it is not part of the reward.'
@@ -61,7 +61,7 @@ const seniorQuestions = [
         c: 'Under 5 percent',
         e: 'About 50 percent',
         mmr: 300,
-        tags: ['Autonomy & Guardrails', 'Monitoring'],
+        tags: ['Guardrails & Permissions', 'Monitoring'],
         explanation: 'A systematic review of 38 studies found that runtime monitoring cut unsafe actions by 40 to 65 ' +
             'percent and gave no complete guarantee. Blocking 94 percent of unsafe actions could still leave under 5 ' +
             'percent of tasks completed safely, because the agent took a different unsafe path.'
@@ -74,7 +74,7 @@ const seniorQuestions = [
         c: 'Fell short',
         e: 'Doubled the score',
         mmr: 300,
-        tags: ['Agent Loops', 'Multi-Agent'],
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
         explanation: 'The teams consistently failed to match their expert, losing up to 41.1 percent on machine learning ' +
             'benchmarks. The bottleneck was using the expert, not finding the expert: agents averaged expert and ' +
             'non-expert views, and that compromise grew with team size.'
@@ -87,7 +87,7 @@ const seniorQuestions = [
         c: 'The model',
         e: 'Neither one',
         mmr: 300,
-        tags: ['Agent Loops', 'Scaffolding'],
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
         explanation: 'Across 9,374 trajectories from 19 agents, agents that shared a model agreed on far more tasks than ' +
             'agents that shared a framework. Framework prompts changed tactics, but that influence and the framework ' +
             'performance gap both shrank with each model generation.'
@@ -100,7 +100,7 @@ const seniorQuestions = [
         c: 'Context before edits',
         e: 'Faster first edit',
         mmr: 300,
-        tags: ['Agent Loops', 'Trajectories'],
+        tags: ['Agent Loops & Tools', 'Trajectories'],
         explanation: 'Agents that gathered context before their first edit and invested in validation succeeded more ' +
             'often. The widely reported link between a long trajectory and failure reversed once task difficulty was ' +
             'controlled, so trajectory length was a confound and not a symptom.'
@@ -113,7 +113,7 @@ const seniorQuestions = [
         c: 'Under 20 percent',
         e: 'Nearly every time',
         mmr: 300,
-        tags: ['Multi-Turn & Horizon', 'Task Length'],
+        tags: ['Agent Loops & Tools', 'Task Length'],
         explanation: 'Agents succeeded 70 to 80 percent of the time on tasks that take humans under an hour, and under 20 ' +
             'percent on tasks over four hours. The task length at which Claude 3.7 Sonnet succeeded half the time was ' +
             'about 50 minutes. A model of a constant failure rate per human minute fits the drop well.'
@@ -126,7 +126,7 @@ const seniorQuestions = [
         c: 'Far worse',
         e: 'Far better',
         mmr: 300,
-        tags: ['Agent Loops', 'Multi-Agent'],
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
         explanation: 'Groups of 15 frontier models reached 30.1 percent accuracy against 80.7 percent for one agent with ' +
             'complete information. Agents converged early on the facts they shared and did not ask about what others ' +
             'might know. The gap widened as groups grew.'

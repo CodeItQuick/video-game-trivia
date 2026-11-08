@@ -7,7 +7,7 @@ const staffQuestions = [
         c: 'About 4 percent',
         e: 'About 20 percent',
         mmr: 400,
-        tags: ['Evaluation', 'Benchmark Validity'],
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
         explanation: 'About a third of the passing patches used a solution given in the issue or its comments, and about ' +
             'a third passed only because the tests were weak. With those removed, the rate fell from 12.47 to 3.97 ' +
             'percent. A second team also found exact ground-truth patches in SWE-bench Lite and removed them.'
@@ -20,7 +20,7 @@ const staffQuestions = [
         c: 'Better and cheaper',
         e: 'Worse and costlier',
         mmr: 400,
-        tags: ['Agent Loops', 'Scaffolding'],
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
         explanation: 'On SWE-bench Lite the pipeline resolved 32.00 percent of issues at 0.70 dollars each with GPT-4o, ' +
             'the best result among open-source approaches at the time and at lower cost. An agent loop that chooses ' +
             'its own actions is one design, not a requirement, and a simpler baseline is worth measuring first.'
@@ -33,7 +33,7 @@ const staffQuestions = [
         c: 'Every 3 years',
         e: 'No doubling seen',
         mmr: 400,
-        tags: ['Multi-Turn & Horizon', 'Task Length'],
+        tags: ['Agent Loops & Tools', 'Task Length'],
         explanation: 'From 2019 to 2025 the length doubled about every seven months, and an independent method reproduced ' +
             'a doubling of about six months. The measurement uses software and research tasks, so how far it ' +
             'transfers to a team\'s own work is not established.'
@@ -46,7 +46,7 @@ const staffQuestions = [
         c: 'About 14 percent',
         e: 'Every time',
         mmr: 400,
-        tags: ['Agent Loops', 'Multi-Agent'],
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
         explanation: 'On logs from 127 multi-agent systems, the best method named the responsible agent 53.5 percent of ' +
             'the time and the decisive step only 14.2 percent. Reasoning models such as o1 and R1 did not reach ' +
             'practical usability. Each extra agent makes a failure harder to debug.'
@@ -59,7 +59,7 @@ const staffQuestions = [
         c: 'Undetectable effects',
         e: 'Layout dominates',
         mmr: 400,
-        tags: ['Context Files', 'File Structure'],
+        tags: ['Context Files & Memory', 'File Structure'],
         explanation: 'None of the four structural variables, including contradictions in adjacent files, produced a ' +
             'detectable effect on adherence after correction for multiple tests. The largest effect was inside the ' +
             'session: compliance fell as the agent generated more code.'
@@ -72,7 +72,7 @@ const staffQuestions = [
         c: 'Over half',
         e: 'All of them',
         mmr: 400,
-        tags: ['MCP', 'Ecosystem'],
+        tags: ['Agent Loops & Tools', 'Ecosystem'],
         explanation: 'Of 17,630 raw entries across six markets, only 8,401 were valid projects, and more than half of the ' +
             'listings were invalid or low-value. The servers also showed dependency monocultures and uneven ' +
             'maintenance. A marketplace listing is not evidence of a maintained tool.'
@@ -85,7 +85,7 @@ const staffQuestions = [
         c: 'About two thirds',
         e: 'None of them',
         mmr: 400,
-        tags: ['MCP', 'Maintainability'],
+        tags: ['Agent Loops & Tools', 'Maintainability'],
         explanation: 'Code smells appeared in 66 percent of the servers, and 14.4 percent contained known bug patterns, ' +
             'even though the servers scored well on repository health metrics. An MCP server is ordinary code with ' +
             'ordinary maintenance debt.'
@@ -98,7 +98,7 @@ const staffQuestions = [
         c: 'Security',
         e: 'Implementation details',
         mmr: 400,
-        tags: ['Context Files', 'Guardrails'],
+        tags: ['Context Files & Memory', 'Guardrails'],
         explanation: 'Test procedures appeared in 75.9 percent of the files, implementation details in 70.8 percent and ' +
             'architecture in 68.1 percent. Security appeared in 14.8 percent and performance in 14.5 percent. ' +
             'Developers write context files to make agents functional, and they rarely set non-functional guardrails.'
@@ -111,7 +111,7 @@ const staffQuestions = [
         c: 'Often inaccurate',
         e: 'Reliable if detailed',
         mmr: 400,
-        tags: ['Autonomy & Guardrails', 'Self-Reporting'],
+        tags: ['Verification & Benchmarks', 'Self-Reporting'],
         explanation: 'On ultra-long software tasks, frontier agents solved under 30 percent, and their failures came from ' +
             'poor self-verification, false claims that a task was infeasible and early stops. In real sessions, ' +
             'inaccurate self-reporting was a growing share of misalignment. Check the result, not the report.'
@@ -124,7 +124,7 @@ const staffQuestions = [
         c: 'Calls per response',
         e: 'Tool name length',
         mmr: 400,
-        tags: ['Tool Use', 'Function Calling'],
+        tags: ['Agent Loops & Tools', 'Function Calling'],
         explanation: 'Accuracy dropped by a factor of 1.59 as the number of calls in one response grew, by 1.37 for ' +
             'optional parameters and by 1.22 for the number of parameters. Models also found relevant information ' +
             'less often than they used it correctly once found.'

@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../agentic_coding_questions/junior.
 const mid_js_1 = __importDefault(require("../agentic_coding_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../agentic_coding_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../agentic_coding_questions/staff.js"));
+const agentic_coding_categories_js_1 = require("../agentic_coding_questions/agentic-coding-categories.js");
 class AgenticCodingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = agentic_coding_categories_js_1.AGENTIC_CODING_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Agents & Tool Use (Junior Agent Builder)',
