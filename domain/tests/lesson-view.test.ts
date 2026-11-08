@@ -56,7 +56,13 @@ describe('buildLessonView branch', () => {
 describe('lessonSummaries', () => {
     it('lists only the lessons of the area', () => {
         expect(lessonSummaries([toolSelection], 'agentic_coding', citationsByStem))
-            .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1 }]);
+            .toEqual([{
+                id: 'tool-selection',
+                title: 'How an agent chooses a tool',
+                questionCount: 1,
+                opening: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them?',
+                minutes: 4,
+            }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
     });
 });
@@ -79,5 +85,22 @@ describe('lessonCountFor', () => {
             agentic: lessonCountFor([toolSelection], 'agentic_coding'),
             prompting: lessonCountFor([toolSelection], 'prompting'),
         }).toEqual({ agentic: 1, prompting: 0 });
+    });
+});
+
+describe('lessonSummaries read time', () => {
+    // 201 words at 200 a minute rounds up to 2.
+    it('rounds the minutes up', () => {
+        const lesson = { ...toolSelection, idea: Array(201).fill('word').join(' '), why: [], evidence: [], myth: undefined, applyIntro: '', apply: [], close: '' };
+
+        expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
+    });
+});
+
+describe('lessonSummaries opening', () => {
+    it('keeps a sentence whole across et al.', () => {
+        const lesson = { ...toolSelection, idea: 'Smith et al. found it. It held.' };
+
+        expect(lessonSummaries([lesson], 'agentic_coding', {})[0].opening).toBe('Smith et al. found it.');
     });
 });

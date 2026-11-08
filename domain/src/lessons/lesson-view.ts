@@ -1,6 +1,7 @@
 import type { PracticeCitation } from '../generated/practice-citations.js';
 import type { RoleTrack } from '../role-track.js';
 import type { Lesson } from './lesson.js';
+import { readMinutes, sentencesOf } from './lesson-text.js';
 
 export type Citations = Readonly<Record<string, PracticeCitation[]>>;
 
@@ -63,7 +64,8 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
 
-export type LessonSummary = { id: string; title: string; questionCount: number };
+/** `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583). */
+export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number };
 
 /** The lessons of one area, as list rows. Reuses the view's question count. */
 export function lessonSummaries(lessons: readonly Lesson[], area: string, citations: Citations): LessonSummary[] {
@@ -73,6 +75,8 @@ export function lessonSummaries(lessons: readonly Lesson[], area: string, citati
             id: lesson.id,
             title: lesson.title,
             questionCount: buildLessonView(lesson, citations, []).questionCount,
+            opening: sentencesOf(lesson.idea)[0],
+            minutes: readMinutes(lesson),
         }));
 }
 

@@ -1,5 +1,8 @@
 import type { Graphic, Lesson } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
+import { lessonWordCount, paragraphsOf, sentenceCount } from './lesson-text.js';
+
+export { sentenceCount };
 
 /** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 const MIN_WORDS = 600;
@@ -7,40 +10,10 @@ const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
 
-/** A sentence ending that is not one: the period of a known abbreviation. */
-const ABBREVIATION_END = /\b(?:et al|e\.g|i\.e|vs)\.$/;
-
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
     if (value && typeof value === 'object') return Object.values(value).flatMap(stringsIn);
     return [];
-}
-
-function wordCount(texts: string[]): number {
-    return texts.join(' ').split(/\s+/).filter(Boolean).length;
-}
-
-/**
- * The rule: a sentence ends at `.`, `?` or `!`, with any closing quote or
- * bracket, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
- * stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
- */
-export function sentenceCount(paragraph: string): number {
-    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]*)\s+/).filter(Boolean);
-    const falseEnds = pieces.slice(0, -1).filter(piece => ABBREVIATION_END.test(piece)).length;
-    return pieces.length - falseEnds;
-}
-
-/** The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs. */
-function paragraphsOf(lesson: Lesson): string[] {
-    return [
-        lesson.idea,
-        ...lesson.why,
-        ...lesson.evidence.map(e => e.text),
-        ...(lesson.myth ? [lesson.myth.text] : []),
-        lesson.applyIntro,
-        lesson.close,
-    ];
 }
 
 function firstWords(paragraph: string): string {
@@ -108,7 +81,7 @@ export function lessonProblems(lessons: readonly Lesson[], citations: Citations)
             }
         }
 
-        const words = wordCount([...paragraphsOf(lesson), ...lesson.apply.map(step => step.text)]);
+        const words = lessonWordCount(lesson);
         if (words < MIN_WORDS || words > MAX_WORDS) {
             problems.push(`${id}: ${words} words, outside ${MIN_WORDS} to ${MAX_WORDS}`);
         }
