@@ -1315,6 +1315,21 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
             "claimId": "agentic_coding-104",
             "claim": "Adding a skill to an agent can only help, because the agent ignores a skill that does not apply",
             "boundary": "Searched for and contradicted: a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added. 2026 agents. Serves Context Files & Memory"
+        },
+        {
+            "claimId": "agentic_coding-135",
+            "claim": "An agent that scores well working alone will also work well with a developer in the loop",
+            "boundary": "Searched for and contradicted: the interactive version of single-turn tasks halved the solve rate, and user edits to the shared workspace cut the resolve rate. Frontier coding agents of 2026. Serves Delegation & Oversight"
+        },
+        {
+            "claimId": "agentic_coding-142",
+            "claim": "In a multi-agent team, a role is a slot that any agent competent at the role can fill",
+            "boundary": "Searched for and contradicted: the replacement study names this view and found every replacement short of the original member, and a coding agent that took over without context did far more work. 2026 agents. Serves Multi-Agent Coordination"
+        },
+        {
+            "claimId": "agentic_coding-146",
+            "claim": "Cutting the tokens that a coding agent reads cuts what the agent costs",
+            "boundary": "Searched for and contradicted: both studies name the assumption, and the largest compression raised billed cost, while content compression saved about 2 percent of the cached prefix per turn. 2026 agents. Serves Agent Loops & Tools"
         }
     ],
     "ai_security": [

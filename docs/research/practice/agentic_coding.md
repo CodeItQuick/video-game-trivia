@@ -3,7 +3,7 @@
 - **Area:** `agentic_coding`
 - **Banks:** `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
-- **Passes:** 7
+- **Passes:** 8
 - **Last researched:** 2026-11-08
 
 This area was opened on 2026-10-31 by QUIZ-323, for the Agents & Tool Use branch
@@ -174,6 +174,25 @@ this one:
 | agentic_coding-125 | A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated, and corrections compiled into runtime checks cut violations sharply | moderate | Mem0 memory on tasks from anonymized real-user friction cases, 2026, and coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. Simulated users. One study | [149] | `junior.ts#22:key`, `senior.ts#40:key`, `senior.ts#69:key`, `staff.ts#94:key` |
 | agentic_coding-126 | Agents seldom stop when a task cannot be done: the best of 17 frontier models reached 59.5 percent paired accuracy on act-or-abstain tasks, and abstention ability was largely independent of task-solving ability | moderate | AgentAbstain, 263 paired tasks in 42 sandboxes, 2026, and 13 agents on over 28,000 tasks, 2026, where some agents never abstained and larger models sometimes abstained later. Agents also took irreversible actions before they abstained | [150][151] | `junior.ts#11:key`, `senior.ts#29:key`, `junior.ts#49:key`, `mid.ts#67:key` |
 | agentic_coding-127 | A request to stop a running agent is unreliable, while an enforced stop is not: an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models | moderate | Five agents over SSH, 2026, one study. Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent | [152] | `mid.ts#19:key`, `junior.ts#54:key`, `senior.ts#74:key`, `staff.ts#90:key` |
+| agentic_coding-128 | Strong single-turn results do not carry over to a session that a user drives: the best models solved about 50 percent of single-turn tasks and about 25 percent of their interactive versions | moderate | SWE-Interact, frontier and open-weight models including Opus 4.8 and GPT 5.5, 2026, with a simulated user that reveals requirements over turns. Forgotten requirements and over-agentic coding remained. One study | [154] | — |
+| agentic_coding-129 | When a user edits the shared code during a run, the agent fails more often: plausible conflicting edits lowered the resolve rate by 7.7 points, because agents did not re-inspect the changed code | moderate | SWE-Touch, nine coding models on SWE-bench Verified, with the same direction on SWE-Bench Pro and DeepSWE, 2026. One study | [156] | — |
+| agentic_coding-130 | Coding-agent failures start early and stay hidden: in 1,794 annotated trajectories, most failures were epistemic, began within the first few steps and often stayed hidden until recovery was no longer possible | moderate | Seven frontier models in three scaffolds on Terminal-Bench, over 63,000 steps, 2026. The authors call for earlier validation and intervention. `-68` grades the gradual drift on tasks the agent can solve | [155] | — |
+| agentic_coding-131 | An automated monitor that steps in during a run takes over part of the human's corrections: a course-correction system fixed 90 percent of single-intervention misbehaviors and reduced engineer interventions per session | moderate | Meta production traffic, over 10,000 trajectories and a live A/B test, 2026, models not named in the returned abstract. Misbehaviors appeared in about 30 percent of trajectories. A pre-execution sentinel of 0.6B and 1.7B parameters raised completion by up to 14 percent across coding-agent families, 2026, an author-built system | [153][157] | — |
+| agentic_coding-132 | Confirmation points placed during a multi-step agent task beat a single confirmation at the end: task completion time fell 13.54 percent, and 81 percent of participants preferred it | moderate | 48 participants who monitored and repaired AI agents, 2025, models not named in the returned abstract. Not a coding task. The points came from a decision-theoretic model, not a fixed interval, so `-67` stays unsupported | [162] | — |
+| agentic_coding-133 | People approve agent overreach when they are asked: under user-authored rules, 133 of 148 executed overreach actions followed an explicit human approval, and standing rules blocked 20.1 points less overreach than per-action approval | moderate | 113 participants without software backgrounds on a simulated day with 7 overreach actions, 2026, model not named in the returned abstract. A measured approval rate, not self-report, but not developers and not a coding harness. Serves Guardrails & Permissions | [163] | — |
+| agentic_coding-134 | How much a user delegates to an agent depends on the user more than on the risk of the task: individual differences explained about half the variance in assistant use, and users did not avoid delegating higher-risk operations | moderate | 73 participants on sixteen content-management scenarios through an MCP agent, 2026, model not named in the returned abstract. Delegation reduced clicks but not completion time. One study | [164] | — |
+| agentic_coding-135 | An agent that scores well working alone will also work well with a developer in the loop | folklore | Searched for and contradicted: the interactive version of single-turn tasks halved the solve rate, and user edits to the shared workspace cut the resolve rate. Frontier coding agents of 2026. Serves Delegation & Oversight | [154][156] | — |
+| agentic_coding-136 | A handoff between agents carries the task forward but erodes the constraints that the upstream agent set: multihop compression deactivated 97.2 percent of safety blockers, and passing the full blocker cut forbidden actions from 85.2 to 0.0 percent | moderate | Controlled handoff experiments with fixed permissions, 2026, models not named in the returned abstract. Ownership deferral deactivated 76.7 percent. An authorization-check prompt cut forbidden actions to 1.6 percent but left 95.3 percent of artifacts deactivated. One study | [158] | — |
+| agentic_coding-137 | The communication topology of a multi-agent pipeline decides whether a constraint survives: topology explained 7 to 40 percent of the variance in multi-hop information survival, and closed-loop designs neutralized over 40 percent of faults that collapsed linear workflows | moderate | AgentCollabBench, 900 tasks with GPT 4.1 mini, Gemini 2.5 Flash Lite, Qwen-3.5-35B-A3B and Llama 3.1 8B, 2026, and MAS-FIRE fault injection on three architectures, 2026. Stronger models did not uniformly improve robustness. `-77` grades coordination success under a mismatched topology | [159][160] | — |
+| agentic_coding-138 | A structured, accountable handoff between pipeline agents improved accuracy over a simple pipeline, and each model showed its own repair and harm rate in each role | moderate | A planner, executor and critic pipeline, eight configurations of three LLMs on three benchmarks, 2025. The returned abstract gives no effect size. `-108` grades the work that a context-bearing handoff saves | [161] | — |
+| agentic_coding-139 | A team that mixes models across roles beats a team with one model in every role: heterogeneous teams improved accuracy by up to 44 percent at equal cost, or matched the strongest homogeneous team at up to 12 times lower cost | moderate | AgentCARD, planner, executor and verifier roles across API and self-hosted deployment, 2026. The best role assignment depended on the domain. One study. `-21` does not cover heterogeneous mixes | [165] | — |
+| agentic_coding-140 | Current models write poor prompts for the sub-agents that they orchestrate: 33 commercial models averaged a 17.2 percent combined pass rate at deciding what each sub-agent must know | moderate | PerspectiveGap, 110 scenarios over 10 topologies, 2026. GPT-5.5 reached 62.0 percent, and Opus 4.8 was weak despite strong coding results. One study | [166] | — |
+| agentic_coding-141 | Replacing a member of a formed agent team costs the team: a same-role newcomer with another team's notebook for that role fell short of the original member in every setting, and the team spent more messages per unit of progress | moderate | Cooperative cooking, wildfire response and medical question answering, 2026, across model families and decoding temperatures. Not coding. One study | [167] | — |
+| agentic_coding-142 | In a multi-agent team, a role is a slot that any agent competent at the role can fill | folklore | Searched for and contradicted: the replacement study names this view and found every replacement short of the original member, and a coding agent that took over without context did far more work. 2026 agents. Serves Multi-Agent Coordination | [167][127] | — |
+| agentic_coding-143 | Distilling agent experience into abstract skills or insights transfers better than reusing the raw trajectories | contested | Three 2026 studies found abstraction better: cross-domain coding memory, sequential ALFWorld and BabyAI tasks, and SWE-bench Verified repair plans with GPT-5 and MiniMax M2.5. SkillEvolBench found raw-trajectory reuse often better than self-distilled skills over ten model configurations, 2026. Who abstracts decides: designed abstraction won, and self-distillation by the agent lost cues. `-71` stays moderate | [89][168][169][132] | — |
+| agentic_coding-144 | Coding-agent token use is large, variable and hard to predict: agentic tasks used about 1,000 times the tokens of code chat, runs on one task differed by up to 30 times, and higher spend did not buy higher accuracy | moderate | Eight frontier LLMs including GPT-5, Claude Sonnet 4.5 and Kimi-K2 on SWE-bench Verified, 2026. Input tokens drove the cost, and models underestimated their own token use. Benchmark tasks, not production. One study | [170] | — |
+| agentic_coding-145 | Fewer tokens is not a smaller bill for a coding agent: compression that removed 38.4 percent of tool-output tokens raised billed cost by 6.8 percent, because prompt-cache traffic dominated input cost | moderate | Claude Code on controlled coding tasks, 2026, where token reduction correlated with cost reduction at r = 0.15. A production gateway study with Claude Code and Codex on Claude Sonnet and GPT-5, 2026, found tool-schema filtering the only reliably positive lever. `llm_apis-35` grades prompt caching | [171][172] | — |
+| agentic_coding-146 | Cutting the tokens that a coding agent reads cuts what the agent costs | folklore | Searched for and contradicted: both studies name the assumption, and the largest compression raised billed cost, while content compression saved about 2 percent of the cached prefix per turn. 2026 agents. Serves Agent Loops & Tools | [171][172] | — |
 
 ## Research log
 
@@ -186,6 +205,7 @@ this one:
 | 5 | 2026-11-08 | L3 | 3 | 13 rows for QUIZ-439 on the thinnest lines: 12 moderate, 1 folklore, mostly on agent skills and multi-agent coordination |
 | 6 | 2026-11-08 | L3 | 5 | 16 moderate rows for QUIZ-440 on orchestration, benchmark validity, runtime enforcement and stopping. Every line at 16 or more |
 | 7 | 2026-11-08 | L4 | 0 | mapping pass for QUIZ-441: 40 of 40 questions key a strong or moderate claim, 65 keyable claims uncovered |
+| 8 | 2026-11-08 | L4 | 8 | deepening pass for QUIZ-552: 19 rows, 15 moderate, 3 folklore, 1 contested. Six keyable claims each for Delegation & Oversight and Multi-Agent Coordination |
 
 Both passes ran in one session on the day QUIZ-323 was filed, because the ticket
 names L2 as its target.
@@ -208,6 +228,12 @@ Pass 4 ran for QUIZ-438 (E34). It asked what practitioners believe about scaffol
 Pass 5 ran for QUIZ-439 (E34). It aimed at the lines furthest from the gate: multi-agent software frameworks, agent skills and delegation. The delegation query returned agent pull request studies, and this ledger left them to `ai_code_review`.
 
 Pass 6 ran for QUIZ-440 (E34). It aimed at the lines still short of the gate: subagent orchestration for Multi-Agent Coordination, benchmark memorization for Verification & Benchmarks, runtime enforcement for Guardrails & Permissions, and delegation and stopping for Delegation & Oversight. The delegation query returned mostly agent pull request acceptance studies, which `ai_code_review` owns.
+
+Pass 8 ran for QUIZ-552 at L4 as a deepening pass. It aimed at Delegation & Oversight and Multi-Agent Coordination, the four open gaps, the folklore row `-40` and the tension with `-71`. Two queries asked about steering, takeover, handoffs and orchestration. One asked for measured approval behavior. One asked for practitioner beliefs about agent teams. The last four asked about prompt-only safeguards, trajectory reuse, sandbox adoption and dollar cost.
+
+**`-40` stays `folklore`.** `-113`, `-124` and `[158]` found that a prompt reduced the unwanted behavior, sometimes sharply. No returned study found a prompt that stopped it: `-113` left up to 14.2 percent, and `[158]` left 1.6 percent of forbidden actions. Enforced controls reached zero in `-39`, `-127` and `[158]`. The claim says that a prompt is enough to stop the agent, and no source disagrees with the contradiction. A `contested` grade needs credible studies that disagree on the claim itself, so the row is unchanged.
+
+**The `-71` tension is graded as `-143`, `contested`.** `[168]` and `[169]` agree with `[89]` that abstraction transfers better than raw traces. `[132]` found the opposite for skills that the agent distilled itself. `-71` stays `moderate`, because its claim reports what `[89]` measured.
 
 ### Queries already run
 
@@ -247,22 +273,32 @@ Verbatim, so a later pass can target what these did not reach.
 - `runtime policy enforcement for coding agents hooks guardrails false positives blocked benign actions task completion`
 - `which software tasks developers delegate to autonomous coding agents task type success rate empirical`
 - `LLM agents know when to stop or ask for human help mid-task escalation calibration abstention agentic`
+- `user interruption and steering of autonomous coding agents mid-run takeover recovery from agent errors empirical study`
+- `orchestrator-worker multi-agent LLM systems handoff failures inter-agent communication information loss empirical evaluation`
+- `measured user behavior approving AI agent tool calls confirmation dialogs approval rate time spent before approve logging study`
+- `practitioner beliefs about multi-agent LLM orchestration misconceptions role-based agent teams versus evidence coding`
+- `system prompt instructions versus enforced constraints LLM agent compliance prohibited actions when do prompt-only safeguards work`
+- `raw trajectory reuse versus distilled skills or abstracted insights agent experience memory comparison coding tasks`
+- `survey of developers using AI coding agents sandbox container isolation adoption YOLO mode auto-approve usage telemetry`
+- `monetary cost of LLM coding agents in production deployment token spend per task enterprise usage cost analysis`
 
 ## Open gaps
 
 **L4 is reached (pass 7).** Every one of the forty questions keys a `strong` or
-`moderate` claim, and none keys a row graded below `moderate`. **65 keyable
-claims are uncovered**, listed by line below, and they are what the authoring
-rounds draw from:
+`moderate` claim, and none keys a row graded below `moderate`. The 65 claims
+that pass 7 listed as uncovered now each carry a question, because E34 grew the
+bank to 400. **After pass 8, 15 keyable claims are uncovered**, all from this
+pass, and they are what the next authoring rounds draw from:
 
-- **Agent Loops & Tools**, 5: `-58`, `-74`, `-78`, `-110`, `-126`
-- **Verification & Benchmarks**, 10: `-53`, `-54`, `-87`, `-88`, `-90`, `-91`, `-112`, `-113`, `-114`, `-115`
-- **Guardrails & Permissions**, 14: `-56`, `-59`, `-60`, `-61`, `-83`, `-92`, `-94`, `-96`, `-98`, `-121`, `-122`, `-123`, `-124`, `-127`
-- **Context Files & Memory**, 12: `-69`, `-70`, `-71`, `-72`, `-76`, `-101`, `-102`, `-103`, `-105`, `-106`, `-107`, `-125`
-- **Delegation & Oversight**, 12: `-49`, `-57`, `-68`, `-79`, `-80`, `-82`, `-85`, `-86`, `-95`, `-97`, `-109`, `-111`
-- **Multi-Agent Coordination**, 12: `-63`, `-64`, `-65`, `-77`, `-99`, `-100`, `-108`, `-116`, `-117`, `-118`, `-119`, `-120`
+- **Agent Loops & Tools**, 2: `-144`, `-145`
+- **Guardrails & Permissions**, 1: `-133`
+- **Delegation & Oversight**, 6: `-128`, `-129`, `-130`, `-131`, `-132`, `-134`
+- **Multi-Agent Coordination**, 6: `-136`, `-137`, `-138`, `-139`, `-140`, `-141`
 
-**The covered claims by line.** Agent Loops & Tools: `-05` to `-07`, `-09` to
+Verification & Benchmarks and Context Files & Memory have no uncovered keyable
+claim. `-143` is contested and keys nothing.
+
+**The covered claims by line at pass 7.** Agent Loops & Tools: `-05` to `-07`, `-09` to
 `-11`, `-27`, `-29`, `-32` to `-34`. Verification & Benchmarks: `-01` to `-03`,
 `-13`, `-42` to `-45`, `-52`. Guardrails & Permissions: `-36`, `-37`, `-39`,
 `-41`. Context Files & Memory: `-14`, `-15`, `-17`, `-18`, `-20`. Delegation &
@@ -273,13 +309,13 @@ Oversight: `-12`, `-47`, `-48`, `-51`. Multi-Agent Coordination: `-21` to `-24`.
 folklore row `-31` (`llm_apis-13`). Their three existing questions stay under
 Agent Loops & Tools. QUIZ-494 settles the pairs.
 
-**Two pass 6 rows bear on `-40`.** `-113` found that a prompt to build the solution independently cut shortcut attempts to 14.2 percent or less, and `-124` found that a quit instruction raised safety. `-40` says that a prompt alone is not enough, and its sources still support that. A later pass decides whether `-40` stays folklore or becomes contested. The pass 6 queries also returned agent pull request acceptance by task type, which belongs to `ai_code_review`, agent-induced quality warnings, which belong to `prompting-26`, exploration subagents, which belong to `context_retrieval`, and attack results for shell verifiers, which belong to `ai_security`.
+**`-40` stays folklore after pass 8.** `-113`, `-124` and `[158]` show that a prompt reduces the unwanted behavior. None shows a prompt that stops it, and enforced controls reached zero. The reason is in the Research log. The pass 6 queries also returned agent pull request acceptance by task type, which belongs to `ai_code_review`, agent-induced quality warnings, which belong to `prompting-26`, exploration subagents, which belong to `context_retrieval`, and attack results for shell verifiers, which belong to `ai_security`.
 
-**A tension that pass 5 found and did not grade.** `[132]` found that raw-trajectory reuse often beat distilled skills, while `-71` found that abstract insights transferred better than low-level traces. No row was added, because the two studies use different tasks and the direction is not settled. The human interventions in agent pull requests and the merges without CI that the delegation query returned belong to `ai_code_review`.
+**The pass 5 tension is graded as `-143`, `contested`.** Three studies found abstraction better than raw traces, and `[132]` found raw traces better than skills that the agent distilled itself. Who abstracts decides. `-71` stays moderate and keyed. The human interventions in agent pull requests and the merges without CI that the delegation query returned belong to `ai_code_review`.
 
-**The lines against the gate of sixteen, by hand count after pass 6.** Agent Loops & Tools 16, Verification & Benchmarks 19, Guardrails & Permissions 18, Context Files & Memory 17, Delegation & Oversight 16, Multi-Agent Coordination 16. Keyable claims 102, less the three `llm_apis` duplicates. Every line is at the gate.
+**Keyable claims by line, by hand count after pass 8.** Agent Loops & Tools 18 (16 before pass 8), Verification & Benchmarks 19, Guardrails & Permissions 19 (18), Context Files & Memory 17, Delegation & Oversight 22 (16), Multi-Agent Coordination 22 (16). Keyable claims 117, less the three `llm_apis` duplicates.
 
-**The folklore per line after pass 6, unchanged from pass 5.** Agent Loops & Tools 3, Verification & Benchmarks 4, Guardrails & Permissions 5, Context Files & Memory 3, Delegation & Oversight 2, Multi-Agent Coordination 2. `-31` duplicates `llm_apis` and is not counted. Multi-Agent Coordination gained no folklore row in passes 4 and 5, because the beliefs that came back for it belong to `llm_fundamentals`.
+**The folklore per line after pass 8.** Agent Loops & Tools 4, Verification & Benchmarks 4, Guardrails & Permissions 5, Context Files & Memory 3, Delegation & Oversight 3, Multi-Agent Coordination 3. `-31` duplicates `llm_apis` and is not counted. Pass 8 added `-135`, `-142` and `-146`, and none keys a distractor yet.
 
 **What pass 4 returned and this ledger did not grade.** The debate studies belong to `llm_fundamentals`. The instruction-count studies belong to `prompting`. The study in which 94 percent of developers missed agent sabotage, and the persuasion attack on a debate, measure attacks and belong to `ai_security`. The position paper `[106]`, which says that the harness outweighs the model, was not graded, because it argues and does not measure, and `-06` measures the opposite direction.
 
@@ -317,18 +353,31 @@ study, stays the reserve. Of the pass 3 rows, `-59` and `-68` rest on one large
 study each. A question keyed to either one must ask about the direction, not
 the figure.
 
+**What pass 8 returned and this ledger did not grade.** The prohibition-decay
+study by conversation depth is already in `prompting.md`. The reviewer
+habituation study belongs to `ai_code_review`. The productivity of agent
+generations, commits against releases, belongs to `ai_workflow`. The
+privacy-leakage benchmark for inter-agent messages belongs to `ai_security`.
+The prompt-only tool-access study measured adversarial role-escalation
+scenarios, so it belongs to `ai_security` and was not used for `-40`. The
+single-developer case study of prompt caching cost was not graded, because
+`llm_apis-35` owns caching and one developer is not a sample.
+
 **Not reached, and a later deepening pass can target them.**
 
-- Whether developers read an approval prompt before they approve it. `-60` is
-  self-report. No returned study measured reading time or approval rate on
-  agent permission prompts.
-- The check-in interval. `-67` is unsupported, because no study varied it.
-- Sandbox adoption. One formative survey said that fewer than 40 percent of
-  agent users run a sandbox. It was not graded, because the sample was not
-  reported.
-- Dollar cost of agent loops at production scale. `-58` covers latency only.
-  `-110` and `-120` measure dollar cost under a turn limit and a harness swap,
-  on benchmark tasks.
+- Whether developers read an approval prompt before they approve it. `-133`
+  measures approval of overreach by non-developers in a simulated day. No
+  returned study measured reading time or approval rate on the permission
+  prompts of a coding harness. `-60` stays self-report for developers.
+- The check-in interval. `-67` stays unsupported. `-132` places confirmation
+  points with a model and beats confirmation at the end, but no study varied a
+  fixed interval or measured its effect on decay by step count.
+- Sandbox adoption. The pass 8 query returned the same formative survey, which
+  says that fewer than 40 percent of agent users run a sandbox. It stays
+  ungraded, because the sample was not reported.
+- Dollar cost of agent loops at production scale. `-144` and `-145` measure
+  token use and billed cost on benchmark and controlled tasks. Only a
+  single-developer case study measured production cost.
 
 **What no claim here can reach.** The behavior of a specific current agent
 release. Every rate above is attached to a model and a date, and a question
@@ -489,3 +538,23 @@ about the exact figure for a named product.
 150. [AgentAbstain: Do LLM Agents Know When Not to Act?](https://consensus.app/papers/details/a035fa91a5435e9fa9ced834ee4ec491/?utm_source=claude_desktop) (Xun Liu et al., 2026, 27 citations, ArXiv, DOI: 10.48550/arxiv.2607.10059)
 151. [Agentic Abstention: Do Agents Know When to Stop Instead of Act?](https://consensus.app/papers/details/7e0927e5d3e451749cce4eed33726733/?utm_source=claude_desktop) (Hang Luo et al., 2026, 19 citations, ArXiv, DOI: 10.48550/arxiv.2606.28733)
 152. [Will the Agent Recuse, and Will It Stop? Measuring LLM-Agent Compliance with In-Band Governance Signals at the Access Door and Mid-Flight](https://consensus.app/papers/details/4f99f2222e655741b8e130749b136e0a/?utm_source=claude_desktop) (Thamilvendhan Munirathinam, 2026, 2 citations, DOI: 10.48550/arxiv.2606.06460)
+153. [Wink: Recovering from Misbehaviors in Coding Agents](https://consensus.app/papers/details/3d025c8727005842aa0f6be6cb81d0a5/?utm_source=claude_desktop) (Rahul Nanda et al., 2026, 26 citations, Proceedings of the 3rd ACM International Conference on AI-Powered Software, DOI: 10.1145/3805760.3814911)
+154. [SWE-INTERACT: Reimagining SWE Benchmarks as User-Driven Long-Horizon Coding Sessions](https://consensus.app/papers/details/75e316e07a1e532ea00aceced8fd4e18/?utm_source=claude_desktop) (Mohit Raghavendra et al., 2026, 21 citations, ArXiv, DOI: 10.48550/arxiv.2606.30573)
+155. [Failure as a Process: An Anatomy of CLI Coding Agent Trajectories](https://consensus.app/papers/details/59950b683d955b15ac111800550f2c51/?utm_source=claude_desktop) (Xian-Hai Zhao et al., 2026, 18 citations, ArXiv, DOI: 10.48550/arxiv.2607.09510)
+156. [SWE-Touch: Benchmarking Coding Agents When Users Touch the Code](https://consensus.app/papers/details/f8fcfee9f53b582cb60f142b6683eb4a/?utm_source=claude_desktop) (Yuqiao Tan et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2608.02499)
+157. [Learning When and How to Intervene: A Hindsight-Distilled Sentinel for Coding Agents](https://consensus.app/papers/details/124cb55d23505eeaac0825d68fa32267/?utm_source=claude_desktop) (Jiang-Rui Zhao et al., 2026, 0 citations, DOI: 10.48550/arxiv.2609.39957)
+158. [When"Must"Becomes"Maybe": Erosion of Workflow Constraints in LLM Agent Handoffs](https://consensus.app/papers/details/12f61479db175e318a5f05edc2b7d2a2/?utm_source=claude_desktop) (Yi-Heng Sun et al., 2026, 2 citations, DOI: 10.48550/arxiv.2608.24569)
+159. [AgentCollabBench: Diagnosing When Good Agents Make Bad Collaborators](https://consensus.app/papers/details/8545f400dd7552158337f0934307f8a8/?utm_source=claude_desktop) (Aritra Mazumder et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2605.08647)
+160. [MAS-FIRE: Fault Injection and Reliability Evaluation for LLM-Based Multi-Agent Systems](https://consensus.app/papers/details/2c909c99bda456c3a80e42bf741b4f5d/?utm_source=claude_desktop) (Jin Jia et al., 2026, 21 citations, ArXiv, DOI: 10.48550/arxiv.2602.19843)
+161. [Traceability and Accountability in Role-Specialized Multi-Agent LLM Pipelines](https://consensus.app/papers/details/d3b984a4bd585739b8799b59c613f766/?utm_source=claude_desktop) (Amine Barrak, 2025, 15 citations, 2025 40th IEEE/ACM International Conference on Automated Software Engineering Workshops (ASEW), DOI: 10.1109/asew67777.2025.00064)
+162. [When Should Users Check? Modeling Confirmation Frequency in Multi-Step Agentic AI Tasks](https://consensus.app/papers/details/bf09d713489d58f8bbf5d758961ed7bf/?utm_source=claude_desktop) (Jie-Yu Zhou et al., 2025, 10 citations, Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3772318.3790655)
+163. [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://consensus.app/papers/details/13983450b066593a88c10adf35037460/?utm_source=claude_desktop) (Ting Yan, 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2608.27443)
+164. [Delegating or Doing? Understanding User Behavior in Hybrid Human-Agent Interfaces](https://consensus.app/papers/details/3174546b94e55f91a313e5fad9f77a5d/?utm_source=claude_desktop) (Gavin Raine Dizon et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2608.19551)
+165. [Specialize Roles, Mix Deployments: Pushing the Cost-Accuracy Frontier of LLM Agent Teams](https://consensus.app/papers/details/be1324bb79855fa9905cd4de4f54513b/?utm_source=claude_desktop) (Yinsicheng Jiang et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2606.20629)
+166. [PerspectiveGap: A Benchmark for Multi-Agent Orchestration Prompting](https://consensus.app/papers/details/23c31ddf027a598a8f8dc33c4ba68d9b/?utm_source=claude_desktop) (You-Ran Sun et al., 2026, 9 citations, ArXiv, DOI: 10.48550/arxiv.2606.08878)
+167. [Interchangeable in Role, Not in History: Replacing Members of Formed LLM Teams](https://consensus.app/papers/details/0b6d3505df325d7fb8bdcdb22e83f4c1/?utm_source=claude_desktop) (Jian-Xi Gao et al., 2026, 1 citations, DOI: 10.48550/arxiv.2609.05279)
+168. [When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents](https://consensus.app/papers/details/67a64287fd3551de9609152a4af96a66/?utm_source=claude_desktop) (Qisheng Hu et al., 2026, 16 citations, ArXiv, DOI: 10.48550/arxiv.2604.27003)
+169. [Reusing Past Repairs Through Hierarchical Trajectory Abstraction for Coding Agents](https://consensus.app/papers/details/34cf28ba99c45918b6614f9b2c99e50f/?utm_source=claude_desktop) (Yi-Sen Xu et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2607.29658)
+170. [How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks](https://consensus.app/papers/details/83ea2fe7a8fe5eda9f8a4c3f7e5aca1d/?utm_source=claude_desktop) (Long-Ju Bai et al., 2026, 47 citations, ArXiv, DOI: 10.48550/arxiv.2604.22750)
+171. [Token Reduction Is Not Cost Reduction](https://consensus.app/papers/details/c3990f71d413514c9fe035f7832ab90e/?utm_source=claude_desktop) (Sarel Weinberger et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2607.12161)
+172. [An Empirical Cost Attribution of Context-Compression Gateways in Multi-Turn Coding Agents](https://consensus.app/papers/details/e324a156e9c95e20b4da94e4a13c4b58/?utm_source=claude_desktop) (Lu Chen et al., 2026, 0 citations, DOI: 10.48550/arxiv.2609.22114)

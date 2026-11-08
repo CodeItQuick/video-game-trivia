@@ -21566,7 +21566,26 @@ its ceiling, which is where the next pass on this bank starts.
 ---
 
 ### QUIZ-552 · Research the next Agents & Tool Use pass before the bank grows past 400
-**Type:** Research | **Priority:** P3
+**Type:** Research | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-08 as pass 8. Eight queries, 20 sources (`[153]` to
+`[172]`), 19 rows (`-128` to `-146`): 15 moderate, 3 folklore and 1 contested.
+Delegation & Oversight went from 16 to 22 keyable claims (`-128` to `-132`,
+`-134`), and Multi-Agent Coordination from 16 to 22 (`-136` to `-141`). Agent
+Loops & Tools went from 16 to 18 (`-144`, `-145`), and Guardrails & Permissions
+from 18 to 19 (`-133`). The folklore rows are `-135`, `-142` and `-146`. **`-40`
+stays folklore.** `-113`, `-124` and `[158]` found that a prompt reduced the
+behavior, but no study found a prompt that stopped it, and enforced controls
+reached zero. **The `-71` tension is graded as `-143`, contested.** Three
+studies found abstraction better, `[132]` found raw traces better than
+self-distilled skills, and `-71` stays moderate. Of the four gaps, only the
+permission-prompt gap moved: `-133` measures approval of overreach by
+non-developers. `-67` stays unsupported, the sandbox survey stays ungraded, and
+production-scale dollar cost stays open. No other ledger was edited. The skips
+went to `## Open gaps`: prohibition decay to `prompting`, reviewer habituation
+to `ai_code_review`, agent productivity to `ai_workflow`, and inter-agent
+leakage and adversarial tool access to `ai_security`. Keyable claims 117.
+`folklore.test.ts` now expects 23 agentic_coding folklore claims, with the
+three new rows unkeyed. Rate 1.9 keyable claims a query.
 **Discovered by:** closing E34 on 2026-11-08, when `claim-usage.mjs` reported nine claims at the ceiling of five.
 
 Delegation & Oversight holds seven claims at the ceiling and 13 free slots.
@@ -23458,4 +23477,4 @@ batch decides the same questions again.
 | QUIZ-549 | Record the claim that contradicts a folklore row                                                                              | E38 Study Material                           | P3 | Skipped   |
 | QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
-| QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | No        |
+| QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
