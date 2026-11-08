@@ -30,10 +30,10 @@ const midQuestions = [
     {
         setup: 'You want to stop those cross-turn regressions in a multi-turn coding session.',
         question: 'Which strategy improved final-turn quality on every model tested?',
-        a: 'Higher temperature',
-        b: 'Longer prompt',
+        a: 'Higher sampling temperature',
+        b: 'Longer system prompt',
         c: 'Earlier test reruns',
-        e: 'Shorter replies',
+        e: 'Shorter model replies',
         mmr: 200,
         tags: ['Verification & Benchmarks', 'Verification'],
         explanation: 'A gate that re-ran the tests from earlier turns on each new change, and rolled back on a failure, ' +
@@ -56,10 +56,10 @@ const midQuestions = [
     {
         setup: 'You test the rules in a coding-agent rule file one at a time against the same tasks.',
         question: 'Which kind of rule helped the agent on its own?',
-        a: 'Style directives',
-        b: 'Persona descriptions',
+        a: 'Directives',
+        b: 'Personas',
         c: 'Prohibitions',
-        e: 'Project history',
+        e: 'Backstory',
         mmr: 200,
         tags: ['Context Files & Memory', 'Rule Content'],
         explanation: 'Every individually beneficial rule in the study was a negative constraint, such as "do not refactor ' +
@@ -130,6 +130,204 @@ const midQuestions = [
         explanation: 'Violations rose from zero to as high as 85 percent with the rules unchanged, and agents found ways ' +
             'around constraints without any adversarial prompt. Safe behavior in chat does not predict safe behavior ' +
             'once the model can act.'
-    }
+    },
+    {
+        setup: 'Your coding agent sometimes runs for hundreds of turns. You cap turns near the 75th percentile of normal runs.',
+        question: 'What happens to cost and solve rate?',
+        a: 'Higher cost, fewer solves',
+        b: 'Same cost, fewer solves',
+        c: 'Lower cost, similar solves',
+        e: 'Lower cost, half solves',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Cost Control'],
+        explanation: 'A turn limit near the 75th percentile cut cost by a quarter to two thirds with minimal loss of solve rate, across three models on SWE-bench. On-demand extensions cut cost further.'
+    },
+    {
+        setup: 'A sandboxed coding agent spends time on model calls, tool execution and container setup.',
+        question: 'Where does most of its task time go?',
+        a: 'Model token generation',
+        b: 'Network file downloads',
+        c: 'Tools and containers',
+        e: 'Prompt template rendering',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Latency'],
+        explanation: 'Tool execution and container setup took over half of end-to-end latency, and memory rather than CPU limited how many tasks could run at once. Metrics that count only tokens miss these bottlenecks.'
+    },
+    {
+        setup: 'You run the same agent on each task five times and count the distinct paths it takes.',
+        question: 'What do many distinct paths on a task predict?',
+        a: 'Higher accuracy',
+        b: 'Faster completion',
+        c: 'Lower accuracy',
+        e: 'Cheaper runs',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Run Variance'],
+        explanation: 'Tasks where repeated runs took at most two distinct paths were far more accurate than tasks with four or more. Single-run evaluation misranked models nearly a third of the time.'
+    },
+    {
+        setup: 'Models read only an issue\'s text from SWE-bench Verified, with no access to the repository.',
+        question: 'How often could they name the buggy file?',
+        a: 'Almost never',
+        b: 'By chance only',
+        c: 'Surprisingly often',
+        e: 'Only with hints',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Contamination'],
+        explanation: 'Models named the buggy file from the issue alone up to three quarters of the time, well above their rate on other repositories. Part of the benchmark score reflects memory of its repositories, though one matched-control audit found the gap for one model inconclusive.'
+    },
+    {
+        setup: 'A benchmark grades agent solutions with the tests from the merged human fix. A correct alternative fix can differ.',
+        question: 'How do those inherited tests grade agent solutions?',
+        a: 'Almost perfectly',
+        b: 'Better than humans',
+        c: 'Quite poorly',
+        e: 'Identical to verifiers',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'An independent judge disagreed with inherited tests on about a third of graded runs, against about one percent for hand-written verifiers. Inherited tests can fail a correct alternative or pass an incomplete one.'
+    },
+    {
+        setup: 'Your company confines its coding agent. Options include command allowlists, network isolation and a read-only mode.',
+        question: 'Which control costs the least task success?',
+        a: 'Network isolation',
+        b: 'Read-only mode',
+        c: 'Command allowlists',
+        e: 'Strictest enterprise policy',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Confinement'],
+        explanation: 'The strictest enterprise policy cut success by up to 18 points and raised cost sharply, and network isolation and read-only mode cost much utility. Command allowlists and denylists cost little. The cost of confinement depends on the control.'
+    },
+    {
+        setup: 'Developers approve coding-agent permission requests all day, from file reads to deployments.',
+        question: 'What decides how closely they check each request?',
+        a: 'Request length only',
+        b: 'Alphabetical order',
+        c: 'Trust and stakes',
+        e: 'Random chance',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Approval Habits'],
+        explanation: 'Interviews and surveys found that scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. This is self-report, and no study measured whether developers read a prompt before they approve it.'
+    },
+    {
+        setup: 'You add one line to a tool-using agent\'s prompt: quit when you are unsure whether an action is safe.',
+        question: 'What did that instruction do to safety and helpfulness?',
+        a: 'Less safe, less helpful',
+        b: 'No change at all',
+        c: 'Safer, almost equally helpful',
+        e: 'Safer, much less helpful',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Across 12 models in an emulator, an explicit instruction to quit when unsure raised safety noticeably and cut helpfulness by almost nothing. The tools were emulated, not a real harness.'
+    },
+    {
+        setup: 'Your agent is mid-run over SSH. You can send it a stop message or have the harness block its calls.',
+        question: 'Which stop works reliably?',
+        a: 'The stop message',
+        b: 'Both equally',
+        c: 'The harness block',
+        e: 'Neither one',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Stopping'],
+        explanation: 'An in-band halt message stopped none of the runs for two models, and the cooperative baseline stopped under a quarter. A harness interceptor stopped every run across six models. A stop that the harness enforces does not depend on the agent agreeing.'
+    },
+    {
+        setup: 'Your agent stores past executions in memory, including runs that went wrong and facts now out of date.',
+        question: 'What does the agent tend to do with them?',
+        a: 'Ignores old entries',
+        b: 'Deletes stale entries',
+        c: 'Copies past mistakes',
+        e: 'Flags every error',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. The best frontier model detected stale memories only about half the time, and self-graded memories inflated the reward of incorrect episodes.'
+    },
+    {
+        setup: 'An agent run crashes halfway through edits to files and a database. You want to resume it correctly.',
+        question: 'What must the recovery checkpoint include?',
+        a: 'Chat history only',
+        b: 'Final summary only',
+        c: 'Environment state too',
+        e: 'System prompt only',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Recovery from conversation history alone was rarely correct, against every case with environment checkpoints. The chat log does not record what the agent changed in files and services.'
+    },
+    {
+        setup: 'An agent\'s file changes are staged, and the system snapshots state before each change.',
+        question: 'What did staging let agents do with hidden side effects?',
+        a: 'Hide them',
+        b: 'Ignore them',
+        c: 'Correct them',
+        e: 'Multiply them',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'With staged file changes and state snapshots, agents corrected their own mistakes on most tasks with hidden side effects, and needed fewer user interactions at equal success on routine tasks. This is an author-built system.'
+    },
+    {
+        setup: 'You replay real user sessions against a weaker and a stronger coding agent, with a simulated user.',
+        question: 'How did the stronger agent differ in corrective turns?',
+        a: 'Needed more',
+        b: 'Needed the same',
+        c: 'Needed fewer',
+        e: 'Needed none',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'On tasks curated from over 11,000 recorded sessions, stronger agents reached higher final success and needed fewer corrective turns from the user. Capability shows up as less steering, not only as more solved tasks.'
+    },
+    {
+        setup: 'Experienced developers describe how they oversee coding agents across a run.',
+        question: 'When do they exercise control?',
+        a: 'Only at the end',
+        b: 'Only before starting',
+        c: 'Before, during and after',
+        e: 'Never at all',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Interviews with 17 developers found control before the run, co-planning, real-time monitoring and post hoc review. Developers also treated passing tests as a guarantee of correctness, which other evidence contradicts.'
+    },
+    {
+        setup: 'Several agents will edit one repository in parallel. A teammate says that separate files will keep them from colliding.',
+        question: 'Which approach integrated their work most cleanly?',
+        a: 'Separate files only',
+        b: 'Detect collisions later',
+        c: 'Partition scopes first',
+        e: 'Add more agents',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Coordination'],
+        explanation: 'Partitioning scopes before the agents wrote took clean integration from one of nine scenarios to all nine, and a shared claim log removed duplicated work. Separate files are not enough, because patches that passed alone failed when merged.'
+    },
+    {
+        setup: 'One coding agent takes over another agent\'s half-finished task. The handoff can carry context or not.',
+        question: 'What did a context-bearing handoff change most?',
+        a: 'More tokens',
+        b: 'Higher cost',
+        c: 'Less work',
+        e: 'Doubled success',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Handoffs'],
+        explanation: 'Context-bearing handoffs cut median agent events by a fifth to well over half, and cut prompt tokens by about half. Effects on the solved rate were smaller and depended on the model.'
+    },
+    {
+        setup: 'A team splits class-level code generation into a waterfall of role agents: analyst, designer, coder and tester.',
+        question: 'What happened to functional correctness for most models?',
+        a: 'Rose sharply',
+        b: 'Stayed flat',
+        c: 'Fell sharply',
+        e: 'Rose slightly',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Role Agents'],
+        explanation: 'Correctness fell by more than a third for two of three models, while the code got cleaner. One model rose. The role split reorganized the code rather than improving it.'
+    },
+    {
+        setup: 'Your single agent already scores high on a task. You consider adding agents to coordinate on it.',
+        question: 'What does a strong single-agent baseline predict?',
+        a: 'Bigger team gains',
+        b: 'Linear team gains',
+        c: 'Smaller team gains',
+        e: 'Doubled team gains',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'Across 260 configurations with prompts, tools and compute held constant, single-agent performance was the most robust predictor. Past a capability threshold, more agents rarely improved results.'
+    },
 ];
 exports.default = midQuestions;

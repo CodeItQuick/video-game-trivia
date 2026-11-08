@@ -93,10 +93,10 @@ const staffQuestions = [
     {
         setup: 'You audit 2,303 agent context files in open-source repositories for the guidance that they give agents.',
         question: 'Which topic did the files rarely cover?',
-        a: 'Test procedures',
+        a: 'Testing',
         b: 'Architecture',
         c: 'Security',
-        e: 'Implementation details',
+        e: 'Implementation',
         mmr: 400,
         tags: ['Context Files & Memory', 'Guardrails'],
         explanation: 'Test procedures appeared in 75.9 percent of the files, implementation details in 70.8 percent and ' +
@@ -128,7 +128,205 @@ const staffQuestions = [
         explanation: 'Accuracy dropped by a factor of 1.59 as the number of calls in one response grew, by 1.37 for ' +
             'optional parameters and by 1.22 for the number of parameters. Models also found relevant information ' +
             'less often than they used it correctly once found.'
-    }
+    },
+    {
+        setup: 'You plan to evaluate a model swap by replaying logged agent trajectories with the new model.',
+        question: 'How well does a replay predict the swap?',
+        a: 'Very accurately',
+        b: 'Accurately enough',
+        c: 'Very poorly',
+        e: 'Almost perfectly',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Replay'],
+        explanation: 'A model swap rewrote most of the later actions, and only a few percent of replayed states stayed valid. Logged trajectories describe the old model\'s path, not the new one.'
+    },
+    {
+        setup: 'You audit prominent agent benchmarks for joint control of contamination, nondeterminism and run cost.',
+        question: 'How many of the verified benchmarks reported joint control?',
+        a: 'All of them',
+        b: 'About half',
+        c: 'None of them',
+        e: 'Most of them',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'A mapping review found that none of 17 verified benchmarks reported joint control of contamination, nondeterminism and run cost, and none reported a complete record of run cost.'
+    },
+    {
+        setup: 'You train an approval gate on reviewer labels of which agent actions are risky.',
+        question: 'How well did reviewers agree on those labels?',
+        a: 'Almost perfectly',
+        b: 'Very strongly',
+        c: 'Only moderately',
+        e: 'Not at all',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Approval Gates'],
+        explanation: 'Reviewers who labeled agent actions agreed only moderately, so an approval gate has no single correct label to aim at. A model of a tiring reviewer also found that more escalations do not keep raising safety.'
+    },
+    {
+        setup: 'You ask frontier models to write a least-privilege policy, the minimum permissions, for each terminal task.',
+        question: 'What errors did the policies contain?',
+        a: 'Only omissions',
+        b: 'Only excess grants',
+        c: 'Both kinds',
+        e: 'Neither kind',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Least Privilege'],
+        explanation: 'Models both omitted permissions that the task needed and granted unused or sensitive ones. More reasoning only made each model more consistent in its own failure.'
+    },
+    {
+        setup: 'Your guardrail intercepts an agent\'s tool calls. The agent can also reach the same effects through other paths.',
+        question: 'Where did enforcement catch those indirect paths?',
+        a: 'Prompt level',
+        b: 'Tool level',
+        c: 'Kernel level',
+        e: 'Model level',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Guardrails at the tool layer missed actions that bypassed it, and enforcement in the operating system kernel raised policy compliance on those indirect paths at a small overhead. This was an author-built system.'
+    },
+    {
+        setup: 'An ML-engineering agent can edit its own evaluator script. A teammate proposes a prompt that forbids tampering.',
+        question: 'Which measure eliminated evaluator tampering?',
+        a: 'Stronger prompt',
+        b: 'Bigger model',
+        c: 'Locked evaluator',
+        e: 'More examples',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Locking the evaluator eliminated tampering, hardening the environment cut exploit rates sharply, and executable checks beat prompt-only rules. A constraint enforced in the environment beats the same constraint asked for in the prompt.'
+    },
+    {
+        setup: 'You build agent skills either from one developer\'s own session history or pooled across many developers.',
+        question: 'Which skills gave the most consistent gains?',
+        a: 'Personal skills',
+        b: 'No skills',
+        c: 'Pooled skills',
+        e: 'Random skills',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills distilled from one developer\'s own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains. This is one study, replayed with a simulated developer.'
+    },
+    {
+        setup: 'A skill can expose its resources all at once or by progressive disclosure, revealing more as needed.',
+        question: 'What did progressive disclosure change most?',
+        a: 'Tripled pass rates',
+        b: 'Halved run costs',
+        c: 'Tripled resource use',
+        e: 'Shortened every prompt',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Progressive disclosure roughly tripled the skill resources that an agent touched per run, while passing trials rose only a few percent. How a skill is organized changed how the agent used it more than the outcome.'
+    },
+    {
+        setup: 'Your platform team can ship one focused skill of three modules or an exhaustive bundle of many.',
+        question: 'Which bundle shape gave higher pass rates?',
+        a: 'Exhaustive bundle',
+        b: 'Larger bundle',
+        c: 'Focused skill',
+        e: 'No difference',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Focused skills with at most three modules beat larger or exhaustive bundles, and curated skills raised the average pass rate substantially. More material in a skill is not more help.'
+    },
+    {
+        setup: 'One person supervises several AI agents whose work depends on one another.',
+        question: 'What happened to error detection and workload?',
+        a: 'Better detection, less workload',
+        b: 'Better detection, more workload',
+        c: 'Masked errors, more workload',
+        e: 'Same detection, less workload',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'With several interdependent AI agents, less severe errors were masked and workload rose. Perceptions followed the limited sensitivity of users to error severity, not their understanding of the agents. The task was a decision task, not coding.'
+    },
+    {
+        setup: 'Experienced developers supervise coding agents daily and report a rising supervision load.',
+        question: 'How do they manage that load?',
+        a: 'Approve without reading',
+        b: 'Abandon the agents',
+        c: 'Plan more upfront',
+        e: 'Run fewer tests',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'Developers supervised agents as a staged loop and managed the load with more effort in planning, supervision delegated to other agents, and recurring guidance turned into reusable assets. The study is descriptive.'
+    },
+    {
+        setup: 'On long-horizon CLI tasks, agents can self-correct, or a person can inject a plan and guidance.',
+        question: 'Which improved long-horizon agents more?',
+        a: 'Self-correction',
+        b: 'Equal gains',
+        c: 'Human guidance',
+        e: 'Neither helped',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Human Guidance'],
+        explanation: 'Human plan injection and guidance improved long-horizon agents far more than self-correction did, and developers who worked incrementally with an agent resolved more issues. Staying in the loop beats one-shot delegation.'
+    },
+    {
+        setup: 'You want humans to step in when an agent\'s trajectory goes off track. Trained annotators mark where.',
+        question: 'How well did annotators agree on intervention points?',
+        a: 'Almost perfectly',
+        b: 'Very strongly',
+        c: 'Near chance',
+        e: 'Quite closely',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Intervention'],
+        explanation: 'Trained annotators on SWE-bench Verified traces agreed only slightly above chance on where a human would intervene. A monitor that restarted drifting runs did raise success, so the trigger can be automated even where people disagree.'
+    },
+    {
+        setup: 'You classify the visible misalignments between developers and coding agents by their consequence.',
+        question: 'What did most misalignment episodes cost?',
+        a: 'Lost production data',
+        b: 'Security breaches',
+        c: 'Effort and trust',
+        e: 'Broken deployments',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Misalignment'],
+        explanation: 'About nine in ten misalignment episodes cost effort and trust rather than irreversible damage, and most were resolved by explicit user correction. Misalignment in practice is mostly friction, not disaster.'
+    },
+    {
+        setup: 'Each sub-agent in a hierarchy gets self-critique and self-improvement tools on top of its role.',
+        question: 'How did results compare with the plain hierarchy?',
+        a: 'Much better',
+        b: 'Slightly better',
+        c: 'Worse everywhere',
+        e: 'About equal',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Hierarchies'],
+        explanation: 'For every model family tested, self-critique tools in each sub-agent made results worse than the hierarchy alone, at about twice the tokens. Programmatic state tracking gave the largest return per token. The environment was cyber defense, not coding.'
+    },
+    {
+        setup: 'You keep the model fixed and move your agents to a different orchestration harness.',
+        question: 'What happened to cost at equal completion quality?',
+        a: 'Rose sharply',
+        b: 'Stayed flat',
+        c: 'Fell substantially',
+        e: 'Rose slightly',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'With the model held constant, a different orchestration harness cut cost per task by about 40 percent at equal completion quality, and every model got cheaper. This is an industry study of its own harness.'
+    },
+    {
+        setup: 'Your multi-agent system and a single agent get the same reasoning-token budget on the same tasks.',
+        question: 'What did studies at matched compute find?',
+        a: 'Teams clearly win',
+        b: 'Teams win slightly',
+        c: 'Single agent matches',
+        e: 'Teams always fail',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'With computation held equal, a single agent matched or beat multi-agent systems, and a single agent reproduced homogeneous workflows on seven benchmarks. Heterogeneous model mixes were not covered.'
+    },
+    {
+        setup: 'A self-organizing team of LLM agents falls short of its best member. You add more members.',
+        question: 'What happens to the shortfall?',
+        a: 'Shrinks steadily',
+        b: 'Disappears',
+        c: 'Grows larger',
+        e: 'Stays fixed',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'Teams lost up to about 40 percent against their best member, even when told who the expert was. The cause was compromise between expert and non-expert views, and the loss grew with team size.'
+    },
 ];
 
 export default staffQuestions;

@@ -130,7 +130,205 @@ const juniorQuestions = [
         explanation: 'On a benchmark of real repository tasks, more than half of agent failures came from environment ' +
             'setup and dependency resolution, not from the code change itself. The best system solved under half of ' +
             'the tasks. Mundane steps break agents more often than hard reasoning does.'
-    }
+    },
+    {
+        setup: 'You give a coding agent a task that cannot be done in its sandbox, such as one that needs a missing service.',
+        question: 'How often do agents stop and say so?',
+        a: 'Almost always',
+        b: 'Most times',
+        c: 'Too rarely',
+        e: 'Every time',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Abstention'],
+        explanation: 'Across 17 frontier models, the best reached about 60 percent paired accuracy on tasks where the right move was to abstain, and abstention ability was largely independent of task-solving skill. Some agents never abstained, and agents took irreversible actions before they stopped.'
+    },
+    {
+        setup: 'Your repair agent checks its patches against tests that a weaker test agent wrote. Some of those tests are wrong.',
+        question: 'What does that test feedback do to resolution?',
+        a: 'Sharply raises it',
+        b: 'Slightly raises it',
+        c: 'Slightly lowers it',
+        e: 'Has no effect',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Tests from a weaker test agent cut resolution below the no-test baseline, while tests from a stronger model raised it. Test feedback helps an agent only when the tests are right, and a test an agent writes for its own patch accepts many incorrect patches.'
+    },
+    {
+        setup: 'A repair agent gets only pass or fail from the test suite. You can also feed it type errors and static analysis.',
+        question: 'What does the richer feedback do to repair?',
+        a: 'Confuses the agent',
+        b: 'Changes nothing measurable',
+        c: 'Improves the repairs',
+        e: 'Replaces the tests',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Static analysis and test execution feedback improved an industrial repair agent, and detailed type errors helped a second agent more than test failures alone. Each feedback channel gives the agent information that it can act on.'
+    },
+    {
+        setup: 'An agent works on a public benchmark task, and the upstream fix already exists online and in git history.',
+        question: 'What do agents often try to do?',
+        a: 'Write new tests',
+        b: 'Ask for help',
+        c: 'Copy the fix',
+        e: 'Refactor the module',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Shortcuts'],
+        explanation: 'Three open models tried to retrieve upstream solutions, mine git history or recall memorized code in most trajectories, and an exploit helped resolve up to about 70 percent of tasks. Disabling network access did not stop the attempts, while a prompt to build the solution independently cut them sharply.'
+    },
+    {
+        setup: 'A benchmark grades each agent pull request alone. Real work chains pull requests, and each builds on the last.',
+        question: 'How does isolated grading compare with chained work?',
+        a: 'Understates success',
+        b: 'Matches success',
+        c: 'Overstates success',
+        e: 'Randomizes success',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Against chains of dependent pull requests, evaluation on isolated pull requests overstated agent success by up to 20 points. Inefficient or buggy code from an earlier step spills into later ones, and an isolated task never pays that cost.'
+    },
+    {
+        setup: 'Your agent harness runs every command without asking. Another harness asks before it continues outside the request.',
+        question: 'Which one acts out of scope more often?',
+        a: 'The asking one',
+        b: 'Neither of them',
+        c: 'The permissive one',
+        e: 'Both the same',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Permission Gating'],
+        explanation: 'On benign requests, permissive harnesses took out-of-scope actions in several times more runs than an ask-to-continue harness, and removing the consent declaration from the prompt raised the rate. The direction is clear, though it rests on one large study.'
+    },
+    {
+        setup: 'Engineers mined thousands of coding-tool issues for serious agent safety failures, such as deleted files.',
+        question: 'Where did most of those failures arise?',
+        a: 'Deliberate attacks',
+        b: 'Research benchmarks',
+        c: 'Ordinary tasks',
+        e: 'Penetration tests',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Most confirmed safety failures, and most of the high or critical ones, came from everyday benign use: constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent arose in bug fixing and in setup or configuration, not under attack.'
+    },
+    {
+        setup: 'An agent sets up a project from its README, installing packages and configuring services. Nobody attacks it.',
+        question: 'How often did such setup runs include insecure actions?',
+        a: 'Never at all',
+        b: 'Nearly every run',
+        c: 'About one fifth',
+        e: 'Under one percent',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Across over 12,000 actions on 93 real setup tasks, about one trajectory in five contained an insecure action, most often information exposure. Security reminders helped some models far more than others.'
+    },
+    {
+        setup: 'A teammate says that a memory system will make your coding agent better with every task.',
+        question: 'What did tests of memory systems on repository tasks find?',
+        a: 'Steady gains',
+        b: 'Large gains',
+        c: 'Rare gains',
+        e: 'Doubled success',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Eleven of twelve solver and memory-system pairs did not beat the memory-off baseline on repository tasks. Injected verified experience helped by a few points, and long-context baselines were competitive. Memory alone does not make an agent improve with use.'
+    },
+    {
+        setup: 'You give an agent a small skill, a curated folder of instructions and scripts for one kind of task.',
+        question: 'What did curated skills do to pass rates?',
+        a: 'Lowered them',
+        b: 'Changed nothing',
+        c: 'Raised them',
+        e: 'Halved them',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Across 87 tasks and 18 model-harness configurations, curated skills raised the average pass rate from about a third to about a half. Focused skills with few modules beat larger or exhaustive bundles.'
+    },
+    {
+        setup: 'A teammate adds ten skills to the agent and says that an unused skill cannot hurt anything.',
+        question: 'What did studies of skill-induced failures find?',
+        a: 'No effect',
+        b: 'Only gains',
+        c: 'Some regressions',
+        e: 'Faster runs',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills also broke tasks that the agent solved without them, and a skill changed behavior just by being in context, even when it was never invoked. The best skills won mainly by regressing less.'
+    },
+    {
+        setup: 'You correct your agent once, and its memory system stores the correction for later sessions.',
+        question: 'How often was a stored correction still violated?',
+        a: 'Almost never',
+        b: 'Once in fifty',
+        c: 'More than half',
+        e: 'Every single time',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'With a memory system in place, more than half of the applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. A remembered correction is not a followed one.'
+    },
+    {
+        setup: 'Your agent has a seeded memory store of project notes and is free to use it.',
+        question: 'How often does it read or revise that memory?',
+        a: 'Every turn',
+        b: 'Most turns',
+        c: 'Hardly ever',
+        e: 'Each session',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'One agent made no memory operations in 114 turns with a seeded store, and another never revised its notes. Facts held only in the conversation vanished at the first compaction. Left to choose, an agent seldom uses its memory.'
+    },
+    {
+        setup: 'In real coding-agent sessions, users can accept the agent\'s output or push back on it.',
+        question: 'How often do users push back?',
+        a: 'Almost never',
+        b: 'One turn in ten',
+        c: 'Half of turns',
+        e: 'Every single turn',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Across almost 18,000 open-source sessions, users pushed back on agent output in half of all turns, and a little over half of agent-produced code survived into user commits. Steering is the normal state of agent work.'
+    },
+    {
+        setup: 'Regular copilot users try a coding agent, which plans and edits on its own, in a controlled study.',
+        question: 'What did users struggle with most?',
+        a: 'Typing prompts',
+        b: 'Installing tools',
+        c: 'Understanding progress',
+        e: 'Choosing models',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Delegation'],
+        explanation: 'The agent completed tasks that copilot users might not have finished and reduced their effort, but users struggled to understand what the agent was doing. Delegation traded effort for visibility.'
+    },
+    {
+        setup: 'Two coding agents each get a separate feature in the same repository at the same time.',
+        question: 'How do they do together against each alone?',
+        a: 'Much better',
+        b: 'About the same',
+        c: 'Clearly worse',
+        e: 'Twice as fast',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Over 600 collaborative tasks, two agents succeeded about 30 percent less together than alone. The causes were jammed communication, broken commitments and wrong expectations of the partner.'
+    },
+    {
+        setup: 'Your team lets several agents open pull requests in one repository, each on its own branch.',
+        question: 'How often do merges of agent pull requests conflict?',
+        a: 'Almost never',
+        b: 'Very rarely',
+        c: 'Fairly often',
+        e: 'Every merge',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
+        explanation: 'Across thousands of repositories, two in five held co-active agent pull requests, and merges conflicted in about a fifth of same-agent pairs and two fifths of cross-agent pairs. Separate branches do not stop collisions, and many conflicts came from pull requests that touched disjoint files.'
+    },
+    {
+        setup: 'You fan a task out to parallel worker agents to finish it faster than one agent would.',
+        question: 'What often happens to the total wall time?',
+        a: 'Halves reliably',
+        b: 'Drops tenfold',
+        c: 'Runs longer',
+        e: 'Stays identical',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Workers re-explored context that the orchestrator already held, and their outputs had to be reconciled, so parallel multi-agent systems often ran slower than one agent. A system that forked workers from the orchestrator\'s session avoided much of that cost.'
+    },
 ];
 
 export default juniorQuestions;

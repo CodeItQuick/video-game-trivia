@@ -21316,8 +21316,47 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-442 · Grow the Agents & Tool Use bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-437, QUIZ-441
+
+**Shipped:** 2026-11-08. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 18. Server 329 passing and the domain linter reports 0 errors.
+Domain 526 of 527 passing. The one failure is in `domain/tests/folklore.test.ts`,
+which pins 14 `agentic_coding` folklore claims. It was red before this diff,
+because commit `411016b` regenerated the folklore file with 20 rows and left
+the test at 14.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Agent Loops & Tools | 4 | 5 | 5 | 5 | 19 |
+| Verification & Benchmarks | 5 | 5 | 5 | 4 | 19 |
+| Guardrails & Permissions | 5 | 5 | 5 | 4 | 19 |
+| Context Files & Memory | 5 | 4 | 4 | 5 | 18 |
+| Delegation & Oversight | 5 | 5 | 4 | 5 | 19 |
+| Multi-Agent Coordination | 4 | 4 | 5 | 5 | 18 |
+
+**Zero empty cells of 24, floor 18, tier spread 1.00x.** Every line is past
+ten, so QUIZ-443 can run. Every one of the 65 uncovered keyable claims now
+carries at least one question, and `claim-usage.mjs` reports zero at the
+ceiling in every line. Seven questions key a claim a second time: `-39`, `-47`,
+`-48`, `-68`, `-101`, `-21` and `-22`. **13 new questions record a folklore
+distractor**, so 18 of the 20 folklore rows now serve a question. `-19` and
+`-55` serve none. No new question keys `-26`, `-28`, `-30` or `-31`, the rows
+that duplicate `llm_apis`. Questions keyed to `-59` and `-68` ask about the
+direction, not the figure.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget, the length rule, the opening shape of `c`, the colon rule and
+the stem's uniqueness before the append. The append refused nothing. QUIZ-296
+fired again: each tier file's tenth question ended without a comma and was
+fixed after the append. The four answers that QUIZ-436 flagged for length were
+levelled in place, with no key and no stem touched: mid `#3` and `#5`, senior
+`#3` and staff `#8`. Each now has distractors of the key's word count. Length,
+friction and parallelism read 0 on all 112 questions, and no file holds an em
+or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -23143,7 +23182,7 @@ batch decides the same questions again.
 | QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | Yes       |
-| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
