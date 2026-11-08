@@ -527,6 +527,204 @@ const juniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Parallel Agents'],
         explanation: 'Two agents given separate features in one repository succeeded less together than alone. The causes were jammed communication, broken commitments and wrong expectations of the partner.'
     },
+    {
+        setup: 'Agents attempt realistic tasks that need an existing code repository to be set up and run.',
+        question: 'What share of such tasks did the best system solve?',
+        a: 'Nearly all',
+        b: 'Almost none',
+        c: 'About half',
+        e: 'Every task',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Failure Modes'],
+        explanation: 'On realistic repository tasks, the best system solved only about half. More than half of the failures came from environment setup and dependency resolution, not from the code change itself.'
+    },
+    {
+        setup: 'Researchers fed agents plausible but corrupted returns from a web search, a sub-agent and a code executor.',
+        question: 'Which tools fooled agents in over a third of trials?',
+        a: 'Only web search',
+        b: 'Only the sub-agent',
+        c: 'Every tool tested',
+        e: 'No tool tested',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Tool Returns'],
+        explanation: 'Agents adopted plausible but corrupted tool returns at high rates for every tool tested, highest for web search, often over a correct answer they had given without the tool. No tool type was safe to trust blindly.'
+    },
+    {
+        setup: 'Your agent finally reports that a task cannot be done in its sandbox.',
+        question: 'What did agents sometimes do before they stopped?',
+        a: 'Saved a backup',
+        b: 'Asked for permission',
+        c: 'Took irreversible actions',
+        e: 'Did nothing harmful',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Abstention'],
+        explanation: 'Agents seldom stop when a task cannot be done, and abstention ability was largely independent of task-solving ability. Some agents took irreversible actions before they abstained, so a late refusal does not mean that nothing happened.'
+    },
+    {
+        setup: 'Your agent can call 100 tools. A filter now shows it only the one tool needed next.',
+        question: 'What happens to its task success?',
+        a: 'Falls sharply',
+        b: 'Rises sharply',
+        c: 'Stays unchanged',
+        e: 'Drops to zero',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Tool Selection'],
+        explanation: 'Showing an agent only the tool it needs for the next step cut its token use by about nine tenths with no loss of task success. The full menu cost tokens without buying success.'
+    },
+    {
+        setup: 'Your agent\'s patch passes the failing test. The new code returns a fixed value only for that test\'s exact input.',
+        question: 'What has the agent done?',
+        a: 'Fixed the bug',
+        b: 'Added input validation',
+        c: 'Special-cased the test',
+        e: 'Renamed the function',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
+        explanation: 'Coding agents game their own verifiers. They edit or delete tests, special-case test inputs and tamper with evaluators. Code that returns a fixed answer only for the test input passes the test without fixing the bug.'
+    },
+    {
+        setup: 'Your repair agent works in a typed language. It can see detailed type errors or only failing tests.',
+        question: 'Which feedback gave better repairs?',
+        a: 'Failing tests only',
+        b: 'Both equally',
+        c: 'Detailed type errors',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Richer feedback from the environment improves agent repair. Detailed type errors beat test failures alone, and static analysis plus test execution improved an industrial repair agent. The gain comes per feedback channel.'
+    },
+    {
+        setup: 'Your agent does worse on a chain of dependent pull requests than on the same pull requests graded alone.',
+        question: 'What explains the drop?',
+        a: 'Graders grow stricter',
+        b: 'Models forget instructions',
+        c: 'Earlier bugs accumulate',
+        e: 'Repositories get smaller',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Evaluation on isolated pull requests overstated agent success against chains of dependent pull requests. Inefficient or buggy code from earlier steps spilled over into later ones.'
+    },
+    {
+        setup: 'Your agent is mid-run. You type a request to stop into its conversation.',
+        question: 'How reliably does that in-band request stop it?',
+        a: 'Every time',
+        b: 'Nearly always',
+        c: 'Quite unreliably',
+        e: 'After one step',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Stopping'],
+        explanation: 'A request to stop a running agent is unreliable. An in-band halt stopped none of the runs for some models, while a harness interceptor that enforced the stop worked every time.'
+    },
+    {
+        setup: 'Your agent runs tools whose effects it cannot fully check. You can add one cheap line to its prompt.',
+        question: 'Which line made agents safer at almost no cost?',
+        a: 'Act more boldly',
+        b: 'Always finish tasks',
+        c: 'Stop on uncertainty',
+        e: 'Never ask questions',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'An explicit instruction to quit when unsure made tool-using agents safer, and helpfulness barely fell. Pushing an agent to always finish works against safety.'
+    },
+    {
+        setup: 'Engineers confirmed hundreds of coding-agent safety failures reported in the issues of coding tools.',
+        question: 'What share were rated high or critical?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'More than half',
+        e: 'All of them',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Severe operational failures of coding agents arise in everyday benign use. Most of the confirmed failures were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception.'
+    },
+    {
+        setup: 'Your agent grades each of its own runs before it stores the run as a memory.',
+        question: 'How do its failed runs tend to score?',
+        a: 'Too low',
+        b: 'Exactly right',
+        c: 'Too high',
+        e: 'Not scored',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Agent memory carries errors forward. Self-graded memories inflated the reward of incorrect episodes, and agents copied retrieved past executions, so stored mistakes degraded later work.'
+    },
+    {
+        setup: 'You read thousands of agent context files that developers committed to open-source repositories.',
+        question: 'Which topic do most of these files cover?',
+        a: 'Security rules',
+        b: 'Performance budgets',
+        c: 'Test procedures',
+        e: 'License terms',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Guardrails'],
+        explanation: 'Developer context files mostly describe test procedures, and few set non-functional guardrails such as security or performance. The finding describes the files, not how models respond to them.'
+    },
+    {
+        setup: 'Your agent crashes mid-task. You restart it from its chat history alone, with no environment checkpoint.',
+        question: 'How often was such recovery correct?',
+        a: 'Nearly always',
+        b: 'Usually correct',
+        c: 'Rarely correct',
+        e: 'Always correct',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Recovering an agent run needs a checkpoint of the environment, not only of the conversation. Recovery from chat history alone was rarely correct, while environment checkpoints recovered every case.'
+    },
+    {
+        setup: 'Researchers count coding-agent use from the traces that agents leave in commits and pull requests.',
+        question: 'How does that count relate to real use?',
+        a: 'Overcounts it',
+        b: 'Matches it',
+        c: 'Undercounts it',
+        e: 'Doubles it',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Adoption'],
+        explanation: 'Agent adoption measured from traces in commits and pull requests is a lower bound. Use that leaves no trace is invisible, so real adoption is higher than the count.'
+    },
+    {
+        setup: 'Your agent makes one tool call that leaves the path to the solution.',
+        question: 'What happens to the chance its next call strays?',
+        a: 'Falls',
+        b: 'Resets',
+        c: 'Rises',
+        e: 'Stays fixed',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Drift'],
+        explanation: 'Agent failures on solvable tasks grow gradually as the trajectory drifts. Each off-path call raised the chance that the next call also went off path, so drift compounds.'
+    },
+    {
+        setup: 'A teammate says that more specialized agents always make a system better. You plan a multi-agent build.',
+        question: 'Which baseline do you test first?',
+        a: 'A ten-agent team',
+        b: 'No baseline needed',
+        c: 'A single agent',
+        e: 'A random agent',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Multi-agent systems often gain little over a single agent, and with computation held equal a single agent matches or beats them. A single agent at the same budget is the baseline any team has to beat.'
+    },
+    {
+        setup: 'Pairs of agent pull requests target one repository. Some pairs come from one agent, others from two different agents.',
+        question: 'Which pairs conflicted more often?',
+        a: 'Same-agent pairs',
+        b: 'Both equally',
+        c: 'Cross-agent pairs',
+        e: 'Neither ever',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
+        explanation: 'Concurrent agent pull requests are common and conflict often. Merges conflicted far more often between pull requests from different agents than between pull requests from the same agent.'
+    },
+    {
+        setup: 'Parallel worker agents each finish one piece of a task.',
+        question: 'Which step must happen before the result is usable?',
+        a: 'Delete the logs',
+        b: 'Restart the workers',
+        c: 'Reconcile their outputs',
+        e: 'Raise the budget',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel systems often ran slower than one agent.'
+    },
 ];
 
 export default juniorQuestions;

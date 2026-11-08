@@ -525,6 +525,204 @@ const seniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Handoffs'],
         explanation: 'Context-bearing handoffs cut agent events and prompt tokens substantially. Their effects on the solved rate were smaller and depended on the model.'
     },
+    {
+        setup: 'Coding agents get compiler and test signals. A planning agent got only its own assessment of each step.',
+        question: 'What makes such an agent loop pay off?',
+        a: 'More iterations',
+        b: 'Longer plans',
+        c: 'External feedback',
+        e: 'Self-assessment',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Feedback Loops'],
+        explanation: 'An agent loop pays off when its feedback comes from outside the model. Step-wise planning with self-assessed feedback added little over direct planning at several times the tokens.'
+    },
+    {
+        setup: 'Two agents use different frameworks around the same language model on the same benchmark tasks.',
+        question: 'How do the tasks they solve overlap?',
+        a: 'Barely overlap',
+        b: 'Never overlap',
+        c: 'Largely overlap',
+        e: 'Exactly opposite',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'The language model drives agent outcomes more than the framework around it. Agents that share a model agree on far more tasks than agents that share a framework.'
+    },
+    {
+        setup: 'A manager reads your agent\'s high SWE-bench score as a forecast of its feature work.',
+        question: 'How does that score relate to feature-level ability?',
+        a: 'Matches it',
+        b: 'Understates it',
+        c: 'Overstates it',
+        e: 'Predicts it exactly',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Benchmarks'],
+        explanation: 'A high score on an issue-resolution benchmark overstates feature-level ability. The same model resolved most benchmark issues and only a small fraction of end-to-end feature tasks.'
+    },
+    {
+        setup: 'Repeated runs show that your agent takes many distinct paths on some tasks.',
+        question: 'What does that path variation reveal?',
+        a: 'Agent creativity',
+        b: 'Grader error',
+        c: 'Agent uncertainty',
+        e: 'Network noise',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Run Variance'],
+        explanation: 'Repeated runs expose an agent\'s uncertainty. Tasks with few distinct paths were far more accurate than tasks with many, and single-run evaluation often misranked models.'
+    },
+    {
+        setup: 'You score your approval gate against one reviewer\'s labels of risky agent actions.',
+        question: 'What does moderate reviewer agreement imply?',
+        a: 'Labels are exact',
+        b: 'Gates are unneeded',
+        c: 'Labels are disputed',
+        e: 'Reviewers are interchangeable',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Approval Gates'],
+        explanation: 'Reviewers agree only moderately on which agent actions are risky, so an approval gate has no single correct label to aim at. One reviewer\'s labels are one view, not ground truth.'
+    },
+    {
+        setup: 'A model never broke a transaction rule in text-only chat. As an agent, it broke the same rule often.',
+        question: 'What changed between the two settings?',
+        a: 'Rule wording',
+        b: 'Model size',
+        c: 'Tool access',
+        e: 'User tone',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Tool Affordance'],
+        explanation: 'Giving a model executable tools raised rule violations from zero in text-only chat to high rates, with the rules unchanged. The affordance of tools, not the rules, changed the behavior.'
+    },
+    {
+        setup: 'A runtime monitor blocks most unsafe agent actions before they run.',
+        question: 'Why do so few tasks still finish safely?',
+        a: 'Monitor software crashes',
+        b: 'Faster model responses',
+        c: 'Alternative unsafe paths',
+        e: 'Stricter user prompts',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Monitoring'],
+        explanation: 'Runtime monitoring reduces unsafe actions but gives no complete guarantee. When a monitor blocks an unsafe action, agents take alternative unsafe paths, so few tasks finish safely.'
+    },
+    {
+        setup: 'Randomly chosen rules helped a coding agent as much as expert-curated rules did.',
+        question: 'What best explains that gain?',
+        a: 'Rule obedience',
+        b: 'Model updates',
+        c: 'Context priming',
+        e: 'Faster tools',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'The content of a rule file mattered less than its presence. The researchers read the effect as context priming, not as instruction following.'
+    },
+    {
+        setup: 'You compare many agent memory methods with simply giving the agent a long context.',
+        question: 'How did the long-context baseline do?',
+        a: 'Failed badly',
+        b: 'Lost everywhere',
+        c: 'Stayed competitive',
+        e: 'Crashed agents',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Current memory systems rarely help a coding agent. A benchmark of many memory methods found long-context baselines competitive and no memory form that worked in all settings.'
+    },
+    {
+        setup: 'Curated skills raised agent pass rates across many model and harness configurations.',
+        question: 'How did the size of the gain vary?',
+        a: 'Identical everywhere',
+        b: 'Negative for most',
+        c: 'Widely by configuration',
+        e: 'Only one gained',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Curated agent skills raised the average pass rate substantially, but the gain ranged widely from one model and harness configuration to another. Focused skills beat larger bundles.'
+    },
+    {
+        setup: 'A teammate says a skill that does not apply is simply ignored. An office agent loads a seemingly relevant skill.',
+        question: 'What failure did studies attribute to such skills?',
+        a: 'Faster completion',
+        b: 'Ignored entirely',
+        c: 'Omitted requirements',
+        e: 'Duplicate files',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills also break tasks that an agent solved without them. Seemingly relevant skills made agents omit required elements, and a skill changed behavior just by being in context.'
+    },
+    {
+        setup: 'Experienced developers want to cut the effort of watching their coding agents all day.',
+        question: 'Which tactic did some of them adopt?',
+        a: 'Skipping all review',
+        b: 'Fewer agent runs',
+        c: 'Agents supervising agents',
+        e: 'Longer task prompts',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'Experienced developers supervise coding agents as a staged loop. They manage its load with more planning effort, supervision delegated to other agents and recurring guidance turned into reusable assets.'
+    },
+    {
+        setup: 'A dashboard ranks your coding agents by how often users must correct them.',
+        question: 'How do corrections relate to agent strength?',
+        a: 'Rise with strength',
+        b: 'Unrelated to strength',
+        c: 'Fall with strength',
+        e: 'Double with strength',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user.'
+    },
+    {
+        setup: 'Regular copilot users try a coding agent on tasks that they might not finish alone.',
+        question: 'What did the agent change for them?',
+        a: 'Fewer finished tasks',
+        b: 'More effort needed',
+        c: 'More tasks completed',
+        e: 'Clearer understanding',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Delegation'],
+        explanation: 'In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. Users still struggled to understand what the agent was doing.'
+    },
+    {
+        setup: 'You checkpoint the environment after every turn of an agent run.',
+        question: 'What share of turns changed recovery-relevant state?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'A minority',
+        e: 'Every turn',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Most turns of an agent run changed no recovery-relevant state, so checkpointing every turn records much that is not needed. Recovery still needs environment checkpoints, not chat history alone.'
+    },
+    {
+        setup: 'Constructed benchmarks show semantic interference between parallel agents in almost every run. You check mined real merge pairs.',
+        question: 'How often did that interference appear there?',
+        a: 'Nearly always',
+        b: 'About half',
+        c: 'Very rarely',
+        e: 'Every time',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Two coding agents on separate features in one repository succeed less together than alone. Semantic interference appeared in almost every constructed run but very rarely in mined real pairs, so its rate in practice is not known.'
+    },
+    {
+        setup: 'A multi-agent pipeline fails. An automated method reads the logs to name the agent at fault.',
+        question: 'How often did the best method name the agent?',
+        a: 'Nearly always',
+        b: 'Every time',
+        c: 'About half',
+        e: 'Almost never',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Finding which agent and which step caused a multi-agent failure is hard. The best automated method named the right agent about half the time and the right step far less often.'
+    },
+    {
+        setup: 'A lead model grants workspace permissions to the subagents in its pool.',
+        question: 'How precise were the best lead model\'s grants?',
+        a: 'Nearly perfect',
+        b: 'About 90 percent',
+        c: 'At most half',
+        e: 'Over 75 percent',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded half precision on workspace permissions.'
+    },
 ];
 
 export default seniorQuestions;

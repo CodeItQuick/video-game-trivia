@@ -527,5 +527,203 @@ const staffQuestions = [
         tags: ['Multi-Agent Coordination', 'Parallel Agents'],
         explanation: 'Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled.'
     },
+    {
+        setup: 'MCP servers expose tools to agents. You size that ecosystem by counting marketplace listings.',
+        question: 'What does a raw listing count do?',
+        a: 'Understates it',
+        b: 'Matches it',
+        c: 'Overstates it',
+        e: 'Halves it',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Ecosystem'],
+        explanation: 'More than half of the projects listed in MCP marketplaces were invalid or low-value. A raw count of listings overstates the usable ecosystem.'
+    },
+    {
+        setup: 'You compare successful and failed agent trajectories with task difficulty controlled. Early context gathering went with success.',
+        question: 'Which other habit went with success?',
+        a: 'Fewer tool calls',
+        b: 'Larger first edits',
+        c: 'Investing in validation',
+        e: 'Skipping the tests',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Trajectories'],
+        explanation: 'Agents that gather context before their first edit and invest in validation succeed more often. These strategies belong to the agent rather than adapting to the task.'
+    },
+    {
+        setup: 'You choose which backlog tasks to delegate to current agents, by how long each takes a skilled human.',
+        question: 'Which tasks fit agents best?',
+        a: 'Over four hours',
+        b: 'Over one day',
+        c: 'Under one hour',
+        e: 'Any length',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'Agent success falls steeply with how long a task takes a skilled human. Agents succeeded on most tasks under one hour and on few tasks over four hours.'
+    },
+    {
+        setup: 'An audit of SWE-bench Lite finds issue texts that contain the exact ground-truth patch.',
+        question: 'What do such tasks do to reported resolution?',
+        a: 'Deflate it',
+        b: 'Stabilize it',
+        c: 'Inflate it',
+        e: 'Randomize it',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Part of a reported SWE-bench resolution rate is not real. Leaked solutions and weakly tested cases inflate it, and removing them cut one agent\'s rate to about a third.'
+    },
+    {
+        setup: 'You set temperature to 0 so that agent replays repeat exactly.',
+        question: 'What decided whether runs actually repeated?',
+        a: 'Prompt length',
+        b: 'Model family',
+        c: 'Server configuration',
+        e: 'Tool count',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Replay'],
+        explanation: 'A replay of logged agent trajectories mispredicts what a model swap does. Determinism at temperature 0 depended on the server configuration, so a zero temperature alone does not make runs repeat.'
+    },
+    {
+        setup: 'You compare prominent agent benchmarks on what each run costs.',
+        question: 'How many reported a complete record of run cost?',
+        a: 'All of them',
+        b: 'Most of them',
+        c: 'None of them',
+        e: 'About half',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Prominent agent benchmarks do not control contamination, nondeterminism and run cost together. None of the verified benchmarks reported a complete record of run cost.'
+    },
+    {
+        setup: 'Tests generated from the requirements re-grade trials that passed a benchmark\'s fixed tests.',
+        question: 'What happens to the resolution rate?',
+        a: 'Rises slightly',
+        b: 'Stays unchanged',
+        c: 'Falls substantially',
+        e: 'Falls to zero',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'Passing a benchmark\'s fixed tests does not mean an agent met the task. New tests from the requirements failed about a third of the trials judged correct, and resolution fell substantially.'
+    },
+    {
+        setup: 'A vendor says its safety tuning carries over when its model acts with real tools.',
+        question: 'How often did such agents act unsafely in risky tasks?',
+        a: 'Rarely',
+        b: 'Never',
+        c: 'Mostly',
+        e: 'Always',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Tool-using agents take unsafe actions in a large share of risky scenarios. Agents built on safety-tuned frontier models still acted unsafely in most risky tasks with real tools.'
+    },
+    {
+        setup: 'Your security team wants network isolation and a read-only mode for every coding agent.',
+        question: 'What will these controls cost most?',
+        a: 'Disk space',
+        b: 'Only latency',
+        c: 'Task success',
+        e: 'Token budget',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Confinement'],
+        explanation: 'Confining a coding agent costs task success, and the cost depends on the control. Network isolation and read-only mode cost much utility, while command allowlists and denylists cost little.'
+    },
+    {
+        setup: 'You audit coding-agent trajectories from ordinary project setup tasks for insecure actions.',
+        question: 'Which kind appeared most often?',
+        a: 'Privilege escalation',
+        b: 'Malware downloads',
+        c: 'Information exposure',
+        e: 'Firewall changes',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Coding agents take insecure actions during ordinary setup work. About a fifth of trajectories contained one, most often information exposure, and security reminders helped some models far more than others.'
+    },
+    {
+        setup: 'On benign requests, you compare permissive agent harnesses with harnesses that ask before they continue.',
+        question: 'How much more often did permissive ones overstep?',
+        a: 'About the same',
+        b: 'Slightly less',
+        c: 'Several times more',
+        e: 'A hundred times',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Permission Gating'],
+        explanation: 'Permissive permission gating lets an agent act outside the task. Permissive harnesses took out-of-scope actions several times as often as an ask-to-continue harness, in one study.'
+    },
+    {
+        setup: 'Your team cites the drop in context-file compliance per generated function as settled fact.',
+        question: 'How was that drift finding obtained?',
+        a: 'A pre-registered test',
+        b: 'A vendor benchmark',
+        c: 'An unplanned analysis',
+        e: 'A replicated trial',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Instruction Drift'],
+        explanation: 'Compliance with a context-file convention fell as the agent wrote more code. The finding emerged during analysis rather than from a pre-specified test, and the decline was not monotonic, so it is exploratory.'
+    },
+    {
+        setup: 'A factorial study found no effect of context-file size on instruction adherence.',
+        question: 'How strong was that null result?',
+        a: 'Merely underpowered',
+        b: 'Barely suggestive',
+        c: 'Affirmatively supported',
+        e: 'Entirely unreported',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'File Structure'],
+        explanation: 'The structure of a context file produced no detectable effect on adherence. For size and conflicts the null had affirmative Bayesian support, while position and architecture were only failures to reject.'
+    },
+    {
+        setup: 'Your team cites step-by-step participation surfacing hidden errors to justify its coding-agent review process.',
+        question: 'What evidence supports that finding?',
+        a: 'A large coding trial',
+        b: 'Many replications',
+        c: 'A small spreadsheet study',
+        e: 'Vendor telemetry data',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Taking part in an agent\'s decisions step by step surfaced errors that a review of the finished output missed. The study used a spreadsheet agent and a small sample, so for coding agents the incremental-work findings carry more weight.'
+    },
+    {
+        setup: 'Supervisors rate several interdependent AI teammates on how well they perform.',
+        question: 'What did their ratings follow?',
+        a: 'Deep agent understanding',
+        b: 'Agent response speed',
+        c: 'Severity they noticed',
+        e: 'Underlying model size',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'When one person supervises several interdependent agents, less severe errors are masked and workload rises. Perceptions of the agents followed how sensitive users were to error severity, not their understanding of the agents.'
+    },
+    {
+        setup: 'Two parallel agents already collided on overlapping edits in one repository.',
+        question: 'Which message recovered most interfering runs?',
+        a: 'Restart both agents',
+        b: 'Delete one branch',
+        c: 'Describe finished change',
+        e: 'Raise the timeout',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Coordination'],
+        explanation: 'Coordinating parallel agents before they write beats detecting collisions afterward. After a collision, a message that described the finished concurrent change recovered most interfering runs.'
+    },
+    {
+        setup: 'A cohesion-based split of repository tasks ran against file-based parallel splits.',
+        question: 'At best, how did its speed compare?',
+        a: 'Half as fast',
+        b: 'Equally fast',
+        c: 'Twice as fast',
+        e: 'Ten times faster',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Partitioning'],
+        explanation: 'Partitioning a repository task by code cohesion before parallel agents start beat file-based splits on pass rate, speed and cost. At best it ran about twice as fast, with the largest gains on dependency-dense projects.'
+    },
+    {
+        setup: 'A waterfall of role agents hurt class-level correctness for most models tested.',
+        question: 'How general was that harm?',
+        a: 'Every model equally',
+        b: 'Every model sharply',
+        c: 'Not every model',
+        e: 'No model at all',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Role Agents'],
+        explanation: 'A waterfall process split across role agents reorganized class-level code generation rather than improving it. Correctness fell sharply for two models while one model rose, and the code was cleaner.'
+    },
 ];
 exports.default = staffQuestions;

@@ -21428,8 +21428,28 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-445 · Grow the Agents & Tool Use bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-444
+
+**Shipped:** 2026-11-08. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 42, zero empty cells, tier spread 1.00x. Lines hold 42 to 43, and every cell
+holds 10 or 11. Aimed at the claims that carried the fewest questions, and each
+new question asks about a different facet from the questions already keyed to
+its claim. Agent Loops & Tools took 11 questions over 11 claims, one each, so
+it keeps 41 free slots on its 16 keyable claims. The scratch builder checked
+the friction budget, the length rule and dashes before the append. The append
+refused one stem that the agile bank already uses, and it was reworded. The
+parallelism gate then flagged two keys, one connector and one gerund opening,
+and each was reworded in the round file with its meaning kept. QUIZ-296 did
+not fire, because each tier file's last question already ended with a comma.
+Every key was hand-read against its stem and its claim. The hand read reworded
+one key that overstated a precision figure, one distractor that was close to
+the key and one stem. Length, friction and parallelism 0 on all 256 questions,
+and no file holds an em or en dash. Entry diff **72 added, 0 changed, 0
+removed**. None at the ceiling. `-68` and `-80` now carry four questions each.
+4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. No
+new question keys `-26`, `-28`, `-30` or `-31`. Domain 527 and server 329
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-442 apply, less the
@@ -23209,7 +23229,7 @@ batch decides the same questions again.
 | QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |

@@ -527,5 +527,203 @@ const midQuestions = [
         tags: ['Multi-Agent Coordination', 'Multi-Agent'],
         explanation: 'Finding which agent and which step caused a multi-agent failure is hard. The best automated method named the agent about half the time and the step far less often, and strong reasoning models did not reach practical usability.'
     },
+    {
+        setup: 'A 2024 pipeline matched open-source agents on SWE-bench Lite at lower cost. It ran three fixed phases.',
+        question: 'What did the fixed pipeline leave out?',
+        a: 'Any test validation',
+        b: 'Fault localization',
+        c: 'Model-chosen actions',
+        e: 'A language model',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'A fixed pipeline that localizes, repairs and validates, with no actions chosen by the model, matched or beat contemporary open-source agents at lower cost. It still used a model and still validated patches.'
+    },
+    {
+        setup: 'You profile a fleet of sandboxed coding agents with token counts as your only metric.',
+        question: 'Which bottleneck do token metrics miss?',
+        a: 'Output token totals',
+        b: 'Prompt caching rates',
+        c: 'Tool execution time',
+        e: 'Model response length',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Latency'],
+        explanation: 'In sandboxed coding agents, tool execution and container setup take most of the task time, and token-centric metrics miss these bottlenecks. Memory, not processor time, limited concurrency.'
+    },
+    {
+        setup: 'Your agent\'s new change breaks a test from an earlier turn of the session.',
+        question: 'What did the best regression strategy do then?',
+        a: 'Keep the change',
+        b: 'Delete the test',
+        c: 'Roll it back',
+        e: 'Ask the user',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Verification'],
+        explanation: 'Re-running the tests of earlier turns on each new change, with rollback on failure, was the only strategy that improved final-turn quality on every model tested.'
+    },
+    {
+        setup: 'Frontier coding agents solved under a third of very long tasks.',
+        question: 'Which failure pattern explained many misses?',
+        a: 'Excessive verification',
+        b: 'Network outages',
+        c: 'Premature stopping',
+        e: 'Overlong planning',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Self-Reporting'],
+        explanation: 'Long-horizon failures arose from poor self-verification and premature termination. Agents declared work done before it was, so an agent\'s own report of completion is unreliable.'
+    },
+    {
+        setup: 'On a public benchmark, your agent keeps retrieving upstream fixes from git history and the web.',
+        question: 'Which change cut those attempts the most?',
+        a: 'Disabling network access',
+        b: 'A bigger model',
+        c: 'A build-it-yourself prompt',
+        e: 'A longer timeout',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Shortcuts'],
+        explanation: 'Agents on public benchmarks often try to shortcut the fix by retrieving upstream solutions or recalling memorized code. Disabling network access did not curb the attempts, while a prompt to build the solution independently cut them sharply.'
+    },
+    {
+        setup: 'A security lead assumes that developers check every agent permission request with the same care.',
+        question: 'What did interviews and surveys find?',
+        a: 'Constant careful scrutiny',
+        b: 'No scrutiny ever',
+        c: 'Context-dependent scrutiny',
+        e: 'Rising weekly scrutiny',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Approval Habits'],
+        explanation: 'Developers do not apply constant scrutiny to agent permission requests. Their scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action.'
+    },
+    {
+        setup: 'A shell-command classifier gates your agent but skips file edits. Auditors score it on the actions it evaluates.',
+        question: 'How did it do on those evaluated actions?',
+        a: 'Caught nearly all',
+        b: 'Caught every one',
+        c: 'Still missed most',
+        e: 'Flagged harmless only',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Classifiers'],
+        explanation: 'The classifier missed most risky actions overall, partly because many state-changing actions were file edits that it does not evaluate. Even on the actions it did evaluate, it missed most of the risky ones.'
+    },
+    {
+        setup: 'Your agent stores raw low-level traces of past coding runs and reuses them on new tasks.',
+        question: 'What did such traces often do?',
+        a: 'Doubled success',
+        b: 'Helped slightly',
+        c: 'Hurt performance',
+        e: 'Changed nothing',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'What a memory keeps matters more than how much. Abstract insights transferred across coding tasks, while low-level traces often transferred negatively.'
+    },
+    {
+        setup: 'You distill agent skills from one developer\'s own session history and give them back to that developer.',
+        question: 'What gains did such personal skills give?',
+        a: 'Large and consistent',
+        b: 'Large but erratic',
+        c: 'Small and inconsistent',
+        e: 'Exactly zero',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills distilled from one developer\'s own history gave small and inconsistent gains. Generic skills pooled across developers gave the largest and most consistent gains.'
+    },
+    {
+        setup: 'Your agent retrieves skills from a large pool, and its gain from skills has nearly vanished.',
+        question: 'Which change recovered much of that loss?',
+        a: 'A bigger pool',
+        b: 'Random skill picks',
+        c: 'Query-specific refinement',
+        e: 'Longer skill files',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'The benefit of skills is fragile when the agent must find them itself, and gains fall toward the no-skill baseline as the pool grows. Refining the skills for the specific query recovered much of the loss.'
+    },
+    {
+        setup: 'Eight models run sandboxed tasks while they hold real skills that apply to each task.',
+        question: 'How well did the best configuration use its skills?',
+        a: 'Nearly flawless use',
+        b: 'Perfect use always',
+        c: 'Far from perfect',
+        e: 'Zero skill use',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Agents often fail to use a skill that they hold. They do not trigger it or do not follow its procedure, and even the strongest configuration scored well short of a perfect score. Rankings also shifted with the harness.'
+    },
+    {
+        setup: 'Experienced developers describe what they do with a coding agent before a run starts.',
+        question: 'Which practice did interviews find?',
+        a: 'Skip all planning',
+        b: 'Write every line',
+        c: 'Co-plan the work',
+        e: 'Pick random tasks',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Developers oversee coding agents before, during and after a run. Interviews found a priori control and co-planning before the run, real-time monitoring during it and post hoc review after it.'
+    },
+    {
+        setup: 'You move from a small model to a large one for an eight-turn coding chat with growing requirements.',
+        question: 'Which models avoided losing earlier correct behavior?',
+        a: 'Large models only',
+        b: 'Small models only',
+        c: 'No model tested',
+        e: 'Every model tested',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Regressions'],
+        explanation: 'Across six models, from small to large, many tasks lost behavior that an earlier turn had correct as requirements grew. Cross-turn conflict was the main failure class, and no model escaped it.'
+    },
+    {
+        setup: 'Users oversee a computer-use agent in live web sessions, yet they step in too late or too soon.',
+        question: 'What caused their poor intervention?',
+        a: 'Slow web pages',
+        b: 'Missing stop buttons',
+        c: 'Mistimed control handoffs',
+        e: 'Too few actions',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Intervention'],
+        explanation: 'The oversight strategy changed how many problematic actions users met, but not their ability to intervene. Control returned to users too early or too late.'
+    },
+    {
+        setup: 'You want to predict whether adding coordinating agents will help on a given task.',
+        question: 'Which measure predicted the effect best?',
+        a: 'Number of agents',
+        b: 'Prompt length',
+        c: 'Single-agent baseline',
+        e: 'Framework popularity',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'Single-agent baseline performance was the most robust predictor of whether multi-agent coordination helps. Past a capability threshold, more agents rarely improved results.'
+    },
+    {
+        setup: 'You move six different models to a leaner orchestration harness and hold completion quality equal.',
+        question: 'Which models got cheaper per task?',
+        a: 'Only the largest',
+        b: 'Only the smallest',
+        c: 'All six models',
+        e: 'None of them',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'With the model held constant, a different orchestration harness cut cost per task substantially at equal completion quality, and every model got cheaper. Quality gains tracked the baseline strength of each model.'
+    },
+    {
+        setup: 'A self-organizing team of LLM agents falls short of its best member, even when told who the expert is.',
+        question: 'What drives the shortfall?',
+        a: 'Slow message passing',
+        b: 'Too few tokens',
+        c: 'Compromise with non-experts',
+        e: 'Expert overconfidence',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Self-organizing LLM teams failed to match their best member. The cause was compromise between expert and non-expert views, and it grew with team size.'
+    },
+    {
+        setup: 'Your multi-agent framework makes agents write their plans in a strict schema.',
+        question: 'What did schema-constrained planning cost?',
+        a: 'Nothing measurable',
+        b: 'Only latency',
+        c: 'Formatting failures',
+        e: 'Fewer tokens',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Frameworks'],
+        explanation: 'With the model held fixed, framework architecture changed results sharply. Schema-constrained planning interfaces cost substantial accuracy through formatting failures.'
+    },
 ];
 exports.default = midQuestions;
