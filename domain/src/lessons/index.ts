@@ -8,7 +8,7 @@ import {
 } from './agentic_coding.js';
 import {
     askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
-    whenChainOfThoughtHelps,
+    whenChainOfThoughtHelps, readingModelReasoning, howMuchFormatMovesModel, sameRequestDifferentWords,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -18,5 +18,6 @@ export const allLessons: readonly Lesson[] = [
     rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
     checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
     whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
-    statedReasonRealReason, canTrainingMakeFaithful,
+    statedReasonRealReason, canTrainingMakeFaithful, readingModelReasoning, howMuchFormatMovesModel,
+    sameRequestDifferentWords,
 ];

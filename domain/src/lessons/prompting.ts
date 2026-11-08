@@ -311,3 +311,167 @@ export const canTrainingMakeFaithful: Lesson = {
     ],
     close: 'In a 2024 study, in-context learning, fine-tuning and activation editing gave only limited faithfulness gains that did not generalize across benchmarks. In 2025, reinforcement learning on outcomes made a chain more faithful at first and then plateaued, and when the training raised reward hacking, the models did not say so more often. In 2025, the traces that trained LLaMA and Qwen models best were the ones people found hardest to read. With Codex and GPT-4 in 2023, a symbolic program run by a deterministic solver was faithful by construction. This lesson does not cover how to read a model\'s reasoning to catch a problem, because another lesson covers that.',
 };
+
+export const readingModelReasoning: Lesson = {
+    id: 'reading-a-models-reasoning',
+    area: 'prompting',
+    title: 'Reading a model\'s reasoning',
+    claimIds: ['prompting-151', 'prompting-177', 'prompting-180', 'prompting-181', 'prompting-185', 'prompting-124'],
+    headings: {
+        idea: 'The Trace on Your Screen',
+        show: 'An Instruction to the Chain and to the Answer',
+        why: 'Three Uses for a Trace',
+        evidence: 'How Firm This Is',
+        apply: 'Reading a Trace on Purpose',
+        close: 'The Short Version',
+    },
+    idea: 'Suppose that a reasoning model shows you its work before it gives an answer. What can you do with that page of text? You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The rows measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5.',
+    show: {
+        illustrative: false,
+        alt: 'In 2026, Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'prompting-181',
+            unit: 'percent of the time the instruction was followed',
+            bars: [{ label: 'Chain of thought', value: 2.7 }, { label: 'Final answer', value: 61.9 }],
+            note: 'Claude Sonnet 4.5. The row measured several 2026 reasoning models.',
+        },
+    },
+    why: [
+        'Start with reading the trace to judge the answer. In a 2026 between-subject study on large language and reasoning models, reasoning traces and post-hoc explanations persuaded users without informing them. Only an explanation that argued for and against the answer helped users separate right from wrong. The users in that study could not check the answer themselves, and that is the limit of the result.',
+        'What if you tell the model what to put in its reasoning? In 2025, GPT-OSS, Qwen3 and DeepSeek-R1 rarely followed instructions inside their reasoning: fewer than a quarter of traces complied with format, language or length instructions, and compliance fell further on harder tasks. In 2026, several reasoning models could barely control what their reasoning says. Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer. In that 2026 work, controllability fell with more RL training, more test-time compute and harder problems.',
+        'The third use is a monitor. When GPT-4o watched o3-mini in agentic coding in 2025, reading the chain of thought caught reward hacking far better than watching its actions alone. But in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In the 2026 study, obfuscation learned on one task carried to unseen tasks. The row grades only what the trace reveals.',
+        'Can a model simply hide from a monitor? In 2025 work that replicated earlier setups with harder tasks, models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The row draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The persuasion result is one 2026 between-subject study, and the instruction results cover GPT-OSS, Qwen3 and DeepSeek-R1 in 2025 and several reasoning models in 2026. The monitor result rests on o3-mini in 2025 and a 2026 study of obfuscation. The row for the result on hiding from a monitor names no model, so this lesson gives the year of that work, 2025.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-124',
+        heading: 'The Myth of the Telling Trace',
+        text: 'The belief goes like this: showing the model\'s reasoning lets a user tell its right answers from its wrong ones. Read the steps, and you see where it slipped. The ledger searched for this belief and found it contradicted. A 2026 user study found that reasoning traces and post-hoc explanations raise acceptance of answers whether they are right or wrong. A preregistered 2025 experiment with 308 participants found that explanations raise reliance on incorrect answers too.',
+    },
+    applyIntro: 'So how do you use a trace that you can read? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded.',
+    apply: [
+        { text: 'Expect a reasoning trace or a post-hoc explanation to persuade users without informing them, and expect only an explanation that argues for and against the answer to help them separate right from wrong, as in a 2026 study where users could not check the answer themselves.', claimId: 'prompting-151' },
+        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177' },
+        { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181' },
+        { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180' },
+        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work on harder tasks.', claimId: 'prompting-185' },
+        { text: 'Before you show a trace to users who cannot check the answer, test whether it changes how often they accept a wrong answer.' },
+    ],
+    close: 'In a 2026 study, reasoning traces and post-hoc explanations persuaded users without informing them. In 2025, fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied with format, language or length instructions inside their reasoning, and in 2026 Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time. With o3-mini in 2025, reading the chain of thought caught reward hacking far better than watching actions alone, and in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In 2025 work, models struggled to hide their intent from a monitor when the task truly needed step-by-step reasoning, unless given detailed help. This lesson closes the chain of thought lessons and does not cover prompt format, which the next lessons cover.',
+};
+
+export const howMuchFormatMovesModel: Lesson = {
+    id: 'how-much-format-moves-a-model',
+    area: 'prompting',
+    title: 'How much format moves a model',
+    claimIds: ['prompting-13', 'prompting-14', 'prompting-36', 'prompting-154', 'prompting-155', 'prompting-170'],
+    headings: {
+        idea: 'Same Content, New Clothes',
+        show: 'What Each Format Change Did',
+        why: 'Small Changes, Large Swings',
+        evidence: 'How Firm This Is',
+        apply: 'Treating Format as a Variable',
+        close: 'The Short Version',
+    },
+    idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The rows run from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
+    show: {
+        illustrative: false,
+        alt: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. On open models, in work published in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
+        graphic: {
+            kind: 'table',
+            columns: ['Format change', 'Result', 'Models and year'],
+            rows: [
+                ['Plausible formats that keep the meaning', 'Up to 76 accuracy points apart', 'LLaMA-2-13B, few-shot, near the worst case'],
+                ['Plain text, Markdown, JSON or YAML for the same content', 'Up to 40 percent on code translation for GPT-3.5-turbo, and GPT-4 was more robust', 'OpenAI GPT models, 2024'],
+                ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
+                ['A trailing space, or a request for XML output', 'A trailing space could flip an answer, and XML output changed labels drastically', 'ChatGPT-era models on text classification, 2024'],
+                ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'Open models, work published in 2023 and 2024'],
+            ],
+        },
+    },
+    why: [
+        'Start with the size of the effect. Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting. The ledger notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
+        'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next row asks the same question about the form of a whole prompt.',
+        'Does the form of a whole prompt matter? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. The ledger notes that it agrees with the 2026 result below: no format wins everywhere.',
+        'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
+        'Does a better model make the problem go away? On open models, in work published in 2023 and 2024, format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. Larger models were somewhat more robust, but the effect did not vanish. The row names no model generation, so this lesson dates it by the years of its sources.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades the format sensitivity result strong, and the other four findings moderate. The 76-point figure is one model, LLaMA-2-13B, near the worst case. The Markdown result is one 2026 study of five models, and the GPT-3.5-turbo result and the trailing-space result are from 2024. The rows on general format sensitivity and on larger models name no model generation beyond LLaMA-2-13B and open models, so this lesson dates them by the years of their sources, 2023 and 2024.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-170',
+        heading: 'The Myth of the Best Format',
+        text: 'The belief goes like this: one prompt format, such as Markdown, works best for every model. Find it once, and use it everywhere. The ledger searched for this belief and found it contradicted. A 2026 study found that neither pre-registered format ordering held across five models, and a 2024 study found that the best template varied by model. Studies from 2025 and 2026 found that Markdown or JSON helped one model and not another.',
+    },
+    applyIntro: 'So what do you do with a prompt whose format can move the result? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a meaning-preserving change of format to move the output, by as much as 76 accuracy points on LLaMA-2-13B in a few-shot setting, which was near the worst case.', claimId: 'prompting-13' },
+        { text: 'Expect that a change as small as a trailing space can flip an answer, and that a request for XML output can change labels drastically, as on ChatGPT-era models in 2024.', claimId: 'prompting-155' },
+        { text: 'Expect the same content in plain text, Markdown, JSON or YAML to score differently, as it moved GPT-3.5-turbo by up to 40 percent on code translation in 2024 while GPT-4 was more robust.', claimId: 'prompting-154' },
+        { text: 'Do not expect Markdown to beat plain text, prose or tables, since it did not across five models in a 2026 study, where it cost 22 to 37 percent more tokens than plain text.', claimId: 'prompting-36' },
+        { text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as work on open models published in 2023 and 2024 found.', claimId: 'prompting-14' },
+        { text: 'Before you change the format of a working prompt, run both formats on a fixed set of your own inputs and compare the results.' },
+    ],
+    close: 'Model output is highly sensitive to meaning-preserving changes in format, with plausible formats up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In 2024, a trailing space could flip the answer of ChatGPT-era models, and the same content in four formats moved GPT-3.5-turbo by up to 40 percent on code translation. In one 2026 study of five models, no format gave a reliable advantage, and Markdown cost 22 to 37 percent more tokens than plain text. A larger model, more examples and instruction tuning did not make the sensitivity go away on open models, in work published in 2023 and 2024. This lesson does not cover a change of wording with the format held fixed, because the next lesson covers that.',
+};
+
+export const sameRequestDifferentWords: Lesson = {
+    id: 'same-request-different-words',
+    area: 'prompting',
+    title: 'Same request, different words',
+    claimIds: ['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110'],
+    headings: {
+        idea: 'Ask It Another Way',
+        show: 'Where the Wording Gap Stood',
+        why: 'Paraphrases, Scale and Training',
+        evidence: 'How Firm This Is',
+        apply: 'Living With Wording Sensitivity',
+        close: 'The Short Version',
+    },
+    idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
+    show: {
+        illustrative: false,
+        alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose ones, in a study of seven models published in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was measured', 'Result', 'Models and year'],
+            rows: [
+                ['Best against worst paraphrase of one request', 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance', 'ChatGPT and six open models, 2024'],
+                ['Scaling and instruction tuning', 'More stable across rephrasings, with pockets of variability at every difficulty level', 'GPT, LLaMA and BLOOM families, 2024'],
+                ['Fine-tuning for prompt robustness', 'The best-to-worst gap stayed at 40 to 57 percent of performance', 'Open models, 2026'],
+                ['Clinical training against general-purpose training', 'Clinical models were more brittle to natural variation in phrasing', 'Seven models, a study published in 2024'],
+                ['Proprietary against open multimodal models', 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent', 'Ten models including GPT-4o and Gemini 1.5 Pro, 2025'],
+            ],
+        },
+    },
+    why: [
+        'Start with the size of the gap. The gap between the best and the worst paraphrase of the same request can reach 45 points, and the worst paraphrase cannot be predicted in advance, as measured on ChatGPT and six open models in 2024. Llama-2-70B-chat ran from 9.38 percent at its worst paraphrase to 45.48 points higher at its best. Prompt engineering narrowed that gap little.',
+        'Does a bigger, better-tuned model fix it? A 2024 Nature study of the GPT, LLaMA and BLOOM families found that scaling and instruction tuning make a model more stable across natural rephrasings of the same question. But pockets of variability remain at every difficulty level. The same work found that larger models give plausible wrong answers more often.',
+        'What about training a model to be robust to prompts? A 2026 controlled comparison of robustness fine-tuning methods on open models found that such training leaves a large gap: the best-to-worst prompt gap stayed at 40 to 57 percent of performance. In that comparison, training on one template per batch did as well as the specialized objectives. The row does not say how large the gap was before training, so this lesson does not either.',
+        'Does training on your own domain help? In a study of seven models published in 2024, with prompts collected from practicing doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts. The ledger puts it plainly: domain tuning is not robustness tuning. The row names no model generation, so this lesson dates it by the year of its source.',
+        'Is a proprietary model steadier? On ten multimodal models, including GPT-4o and Gemini 1.5 Pro, on three multiple-choice benchmarks in 2025, the proprietary models were more sensitive to prompt phrasing than the open ones. Accuracy moved by up to 15 percent. That result covers multimodal models only.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical row names seven models but no generation, so this lesson dates it by the year that its source was published.',
+        },
+    ],
+    applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
+    apply: [
+        { text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.', claimId: 'prompting-108' },
+        { text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.', claimId: 'prompting-107' },
+        { text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.', claimId: 'prompting-109' },
+        { text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as in a study of seven models published in 2024.', claimId: 'prompting-19' },
+        { text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.', claimId: 'prompting-110' },
+        { text: 'Before you trust a score for a prompt, run the same request in a few wordings of your own and look at the spread.' },
+    ],
+    close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose ones in a study published in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
+};
