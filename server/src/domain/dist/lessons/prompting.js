@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
+exports.promptingOrFineTuning = exports.modelUpgradeBreaksPrompts = exports.promptsDoNotTravel = exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
 exports.whenChainOfThoughtHelps = {
     id: 'when-chain-of-thought-helps',
     area: 'prompting',
@@ -1610,4 +1610,170 @@ exports.promptingTechniquesAge = {
         { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
     ],
     close: 'In a study published in 2024, prompting techniques developed for earlier models gave reduced or negative benefit on advanced models, while techniques that supply execution feedback or precise task guidance kept their benefit. In 2024, chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test on five models, and in 2026 techniques aged differently for GPT and Qwen models. Three evaluations published in 2024 and 2025 found no technique best across tasks and models, and on forecasting in 2025 most prompt variants gave negligible gains. This lesson does not cover how one prompt carries from one model to another, because the next lesson covers that.',
+};
+exports.promptsDoNotTravel = {
+    id: 'prompts-do-not-travel-between-models',
+    area: 'prompting',
+    title: 'Prompts do not travel between models',
+    claimIds: ['prompting-15', 'prompting-56', 'prompting-139', 'prompting-140', 'prompting-32'],
+    headings: {
+        idea: 'The Prompt You Tuned Last Week',
+        show: 'Four Rows on Moving a Prompt',
+        why: 'What Happens When a Prompt Moves',
+        evidence: 'How Firm This Is',
+        apply: 'Moving a Prompt to Another Model',
+        close: 'The Short Version',
+    },
+    idea: 'Say you spent a week on a prompt for one model, and it finally does what you want. Now you want to try a second model, and the easy plan is to paste in the same prompt and compare. Does the prompt bring its advantage along for the ride? This lesson looks at four rows on one prompt across more than one model, from a study published in 2023, 21 models in 2024 and a 2025 study, a 2026 study, and seven models in 2025. The previous lesson looked at how techniques age, and this one keeps the prompt and changes the model.',
+    show: {
+        illustrative: false,
+        alt: 'Format performance correlated only weakly between models in a study published in 2023. Across 21 models in 2024, the best prompt template did not transfer, even within a model family. In a 2026 study, optimizing the prompt for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task, and an automated search gained 9.21 points on average.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was compared', 'What the row found', 'Models and year'],
+            rows: [
+                ['Prompt formats across models', 'Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another', 'The row names no model; source published in 2023'],
+                ['Prompt templates across setups', 'The best template does not transfer between setups, or even between models of the same family', '21 models from 770M to 70B parameters in 2024, and a 2025 study'],
+                ['A prompt optimized separately for each model, against a static shared template', 'Which model ranks best changes', 'Academic and internal industry benchmarks; the row names no model; a 2026 study'],
+                ['An automated search over patterns and examples', 'The best pattern differs by model and task, and the search gained 9.21 points on average and up to 67.5', 'Seven models from 3B to 70B parameters on three tasks, 2025'],
+            ],
+        },
+    },
+    why: [
+        'What does it mean for a prompt to travel? Here it means that you keep the wording of a prompt and change the model under it. The four rows below each look at that move from a different side. Each finding keeps the models and the year of its own row.',
+        'Start with format. In a study published in 2023, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. The row names no model, so this lesson gives the year that the study was published.',
+        'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
+        'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The row names no model, so this lesson gives the year of the study.',
+        'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The template result covers 21 models from 770M to 70B parameters in 2024 and a 2025 study, and the pattern result covers seven models from 3B to 70B parameters in 2025. The format row and the ranking row name no model. So this lesson gives the year that the format study was published, and the year of the ranking study.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-32',
+        heading: 'The Myth of the Portable Prompt',
+        text: 'The belief goes like this: a prompt that performs well on one model performs well on another. The ledger searched for this belief and found it contradicted. Format performance correlates only weakly between models. A single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better.',
+    },
+    applyIntro: 'So what do you do when a prompt has to move to another model? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a prompt tuned on one model not to carry its advantage to another, as format performance correlated only weakly between models in a study published in 2023.', claimId: 'prompting-15' },
+        { text: 'Expect the best prompt template not to transfer between models, even models of the same family, as across 21 models from 770M to 70B parameters in 2024.', claimId: 'prompting-56' },
+        { text: 'Expect a prompt optimized separately for each model to change which model ranks best, against a static shared template, as in a 2026 study.', claimId: 'prompting-139' },
+        { text: 'Expect the best prompting pattern to differ by model and task, as an automated search over patterns and examples gained 9.21 points on average on seven models in 2025.', claimId: 'prompting-140' },
+        { text: 'When you move a prompt to another model, test it on your own task before you compare the two models.' },
+    ],
+    close: 'In a study published in 2023, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. Across 21 models in 2024, the best prompt template did not transfer between setups, or even between models of the same family. In a 2026 study, optimizing the prompt separately for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task. This lesson does not cover what a model upgrade does to a prompt, because the next lesson covers that.',
+};
+exports.modelUpgradeBreaksPrompts = {
+    id: 'a-model-upgrade-breaks-prompts',
+    area: 'prompting',
+    title: 'A model upgrade breaks prompts',
+    claimIds: ['prompting-164', 'prompting-166', 'prompting-167', 'prompting-168', 'prompting-169'],
+    headings: {
+        idea: 'The Upgrade That Scored Higher',
+        show: 'What an Aggregate Score Hides',
+        why: 'What an Upgrade Does to a Prompt',
+        evidence: 'How Firm This Is',
+        apply: 'Getting Through an Upgrade',
+        close: 'The Short Version',
+    },
+    idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. Is that bad luck, or is it part of what an upgrade does? This lesson looks at four rows on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model.',
+    show: {
+        illustrative: false,
+        alt: 'A model upgrade that gained 7.3 points in aggregate still broke items that used to work: up to 8.3 percent of items reliably regressed.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'up', label: 'A model upgrade' },
+                { id: 'agg', label: 'The aggregate score gained 7.3 points' },
+                { id: 'items', label: 'Up to 8.3 percent of items reliably regressed' },
+            ],
+            edges: [
+                { from: 'up', to: 'agg', label: 'Scored in aggregate' },
+                { from: 'up', to: 'items', label: 'Scored item by item' },
+            ],
+            highlight: 'items',
+        },
+    },
+    why: [
+        'What counts as an upgrade here? It is a newer version of a model that you already use, such as Llama 1 to Llama 2, or one GPT version to the next. The prompt stays the same, and the model under it changes. Each finding below keeps the models and the year of its own row.',
+        'Start with the score. A model upgrade that raises the aggregate score still breaks items that used to work. The row gives an upgrade that gained 7.3 points, on which up to 8.3 percent of items reliably regressed. Four independent studies back the row: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026.',
+        'What about an update that you did not choose? Silent updates to a hosted model can make a working prompt worse. A structured migration of the prompt can recover the lost reliability. The row rests on a 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades. The row names no model for the 2023 case study, so this lesson gives its year.',
+        'Does generated code break too? In 2025, update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o showed that upgrading a model brings its own regressions in generated code. GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Correctness, performance and error handling were the most regression-prone areas.',
+        'So how do you catch the breaks? A 2024 user study looked at a regression-testing tool for model migration. Testing a prompt against the old and new model side by side found about twice as many migration errors as checking outputs by hand. The row names no model, so this lesson gives the year of the study.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades the item-regression finding strong, on four independent studies. It grades the other three findings moderate. The code result covers CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and the silent-update result rests on two case studies from 2023 and 2025. The side-by-side testing result comes from a 2024 user study, and its row names no model.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-169',
+        heading: 'The Myth of the Free Upgrade',
+        text: 'The belief goes like this: upgrading to a newer version of the same model can only improve the results of an existing prompt. The ledger searched for this belief and found it contradicted. A 2026 study names the assumption, and finds no consistent gain from newer versions under fixed prompts. Item-level regressions coexist with aggregate gains, and silent updates degraded working prompts.',
+    },
+    applyIntro: 'So what do you do when the model under your prompt gets an upgrade? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a model upgrade that raises the aggregate score to still break items that used to work, as four independent studies from 2024 and 2026 found.', claimId: 'prompting-164' },
+        { text: 'If a silent update to a hosted model makes a working prompt worse, migrate the prompt in a structured way, as case studies from 2023 and 2025 found that this can recover the lost reliability.', claimId: 'prompting-166' },
+        { text: 'Expect a model upgrade to bring its own regressions in generated code, most in correctness, performance and error handling, as in update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o in 2025.', claimId: 'prompting-167' },
+        { text: 'Test a prompt against the old and new model side by side, as that found about twice as many migration errors as checking outputs by hand in a 2024 user study.', claimId: 'prompting-168' },
+        { text: 'Keep a fixed set of your own requests, and compare each one on the old and new model, not only the total.' },
+    ],
+    close: 'A model upgrade that raises the aggregate score still breaks items that used to work, and four independent studies from 2024 and 2026 back that. Silent updates to a hosted model can make a working prompt worse, and a structured migration of the prompt can recover the lost reliability. In 2025, GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. In a 2024 user study, side-by-side testing against the old and new model found about twice as many migration errors as checking outputs by hand. This lesson does not cover the choice between prompting and fine-tuning, because the next lesson covers that.',
+};
+exports.promptingOrFineTuning = {
+    id: 'prompting-or-fine-tuning',
+    area: 'prompting',
+    title: 'Prompting or fine-tuning',
+    claimIds: ['prompting-11', 'prompting-188', 'prompting-189', 'prompting-190', 'prompting-192'],
+    headings: {
+        idea: 'Train It or Ask It Better',
+        show: 'Five Rows, Five Setups',
+        why: 'What Each Row Compared',
+        evidence: 'How Firm This Is',
+        apply: 'Choosing Between Them',
+        close: 'The Short Version',
+    },
+    idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. Which voice is right? This lesson looks at five rows that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The rows do not all point the same way, so each one keeps its own task, models and year.',
+    show: {
+        illustrative: false,
+        alt: 'For code generation, the best fine-tuned model beat the best-prompted GPT-4, and for comment generation the result reversed. A fine-tuned small model matched or beat prompted GPT-4o on structured outputs and classification. Careful prompting on Yi-34B set the open-model state of the art on medical benchmarks in 2024. Few-shot parameter-efficient fine-tuning beat in-context learning on T0-based models in 2022. Medical fine-tuning gained more when paired with self-consistency on Gemma 3 and MedGemma in 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was compared', 'What the row found', 'Models and year'],
+            rows: [
+                ['Prompting against fine-tuning, on three software engineering tasks', 'For code generation, the best fine-tuned model beat the best-prompted GPT-4 by 16.6 to 28.3 BLEU points, and for comment generation the result reversed', 'GPT-4 against 18 fine-tuned models; source published in 2023'],
+                ['A fine-tuned small model against a prompted frontier model, on structured outputs and fixed-label classification', 'The fine-tuned small model matched or beat the prompted frontier model at far lower cost', 'GPT-4o in 2025, and GPT-4o and Claude Sonnet 4.5 in 2026'],
+                ['Few-shot examples, chain of thought and self-consistency on an open model, against open models fine-tuned for medicine', 'Careful prompting set the open-model state of the art, at 72.6 percent on MedQA', 'Yi-34B, 2024'],
+                ['Few-shot parameter-efficient fine-tuning against few-shot in-context learning, on unseen tasks', 'Fine-tuning beat in-context learning on accuracy, at a much lower inference cost', 'T0-based models, 2022'],
+                ['Medical fine-tuning, alone and paired with self-consistency', 'A gain of 4.6 points alone, and 15.7 points with self-consistency', 'Gemma 3 and MedGemma, 1B to 27B, 2026'],
+            ],
+        },
+    },
+    why: [
+        'What do the two words mean here? Prompting changes only the input that a model reads, and fine-tuning changes the model itself with more training. Four rows below set one against the other, and one row uses both at once. Each finding keeps the task, the models and the year of its own row.',
+        'Start with software engineering. A study published in 2023 put the best-prompted GPT-4 against 18 fine-tuned models on three software engineering tasks. For code generation, the best fine-tuned model beat it by 16.6 to 28.3 BLEU points. For comment generation the result reversed, so the direction is task-dependent. The row names GPT-4 but no year, so this lesson gives the year that the study was published.',
+        'What about structured output? For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost. On low-code JSON workflows in 2025, a fine-tuned small model beat prompted GPT-4o by 10 percent. In 2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost.',
+        'Does prompting ever come out ahead? In 2024, an open 34B model, Yi-34B, used few-shot examples, chain of thought and self-consistency on medical benchmarks. That careful prompting alone set the open-model state of the art, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. The row says that this result shows that the GPT-4 comparison and the structured-output comparison above turn on the task.',
+        'And on unseen tasks with only a few examples? In 2022, T0-based models were tested on unseen tasks, including the RAFT benchmark. Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy, at a much lower inference cost. That result covers T0-based models only.',
+        'Do you have to pick one? On Gemma 3 and MedGemma models from 1B to 27B in 2026, techniques combined. Medical fine-tuning gained 4.6 points alone, and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The rows measured different tasks and models, from T0-based models in 2022 to Gemma 3 and MedGemma in 2026. The GPT-4 row and the Yi-34B row point in different directions, and the Yi-34B row ties the difference to the task. The GPT-4 row names no year, so this lesson gives the year that its study was published.',
+        },
+    ],
+    applyIntro: 'So which do you reach for when a prompt stops improving? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models and tasks, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Do not expect prompting a frontier model to reliably beat fine-tuning a smaller model, as the best fine-tuned model beat the best-prompted GPT-4 on code generation in a study published in 2023, while comment generation reversed.', claimId: 'prompting-11' },
+        { text: 'For structured, domain-specific outputs or fixed-label classification, expect a fine-tuned small model to match or beat a prompted frontier model at far lower cost, as against GPT-4o in 2025 and GPT-4o and Claude Sonnet 4.5 in 2026.', claimId: 'prompting-188' },
+        { text: 'Expect that careful prompting alone can beat fine-tuned models, as few-shot examples, chain of thought and self-consistency on Yi-34B did on medical benchmarks in 2024.', claimId: 'prompting-189' },
+        { text: 'Expect few-shot parameter-efficient fine-tuning to beat few-shot in-context learning on accuracy at a much lower inference cost, as on T0-based models in 2022.', claimId: 'prompting-190' },
+        { text: 'Expect that techniques can combine, as medical fine-tuning gained 4.6 points alone and 15.7 points with self-consistency on Gemma 3 and MedGemma models in 2026.', claimId: 'prompting-192' },
+        { text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' },
+    ],
+    close: 'In a study published in 2023, the best fine-tuned model beat the best-prompted GPT-4 on code generation, and the result reversed for comment generation. For structured outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost in 2025 and 2026. In 2024, careful prompting on Yi-34B set the open-model state of the art on medical benchmarks, and that row ties the outcome to the task. Few-shot parameter-efficient fine-tuning beat in-context learning on T0-based models in 2022, and on Gemma 3 and MedGemma in 2026 medical fine-tuning gained more when paired with self-consistency. This lesson does not cover prompts that a machine writes, because the next lesson covers that.',
 };
