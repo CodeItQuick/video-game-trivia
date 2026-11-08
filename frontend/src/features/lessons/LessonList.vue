@@ -34,7 +34,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
 </script>
 
 <template>
-  <section class="lesson-list">
+  <section class="lesson-list max-w-3xl mx-auto">
     <p v-if="loading">Loading the lessons…</p>
 
     <div v-else-if="!listing" class="error-banner" role="alert">
@@ -48,7 +48,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
       <ul v-else class="space-y-2 mb-4">
         <li v-for="lesson in listing.lessons" :key="lesson.id">
           <a :href="`?lesson=${lesson.id}`" class="text-sage underline lesson-list-title">{{ lesson.title }}</a>
-          <span class="lesson-list-count text-sm"> {{ questionLabel(lesson.questionCount) }}</span>
+          <span class="lesson-list-count text-sm ml-2">{{ questionLabel(lesson.questionCount) }}</span>
         </li>
       </ul>
       <a :href="backHref()" class="text-sage underline lesson-back">
