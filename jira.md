@@ -57,7 +57,7 @@
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
-| E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use |
+| E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 
 ---
 
@@ -23201,6 +23201,8 @@ of it, and a wider flow loses nodes with no error.
 
 ## E39 — Prompting Lessons
 
+**E39 is complete, 2026-11-08.** Prompting has 35 lessons. Only the eight claims held for QUIZ-493 and ADR 0003 have no lesson. QUIZ-565 to QUIZ-576 wrote them in twelve batches, and the coordinator read each flagged sentence against its claim row. The runs added 15 gaps to `writing-a-lesson`, most on how to date a finding whose row names no model. They also found two lesson list defects, QUIZ-577 and QUIZ-578, and sixteen ledger rows with no model, QUIZ-579. All three are fixed. QUIZ-580 holds the last such row, `-130`, whose source text could not be fetched.
+
 Filed on 2026-11-08, after E38 finished the Agents & Tool Use lessons. The user
 asked for a plan to write lessons for the Prompting bank.
 
@@ -23540,7 +23542,8 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 ---
 
 ### QUIZ-579 · Name the model generation on the prompting rows that lack one
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `4a2bdd3`. Sixteen prompting boundaries now name the models that their sources measured, each confirmed from a fetched paper or abstract: -02 to -06, -09, -10, -14 to -17, -19, -30, -49, -50 and -185. -49 says what its source gives, RLHF-tuned dialog models from 810M to 175B parameters. The lessons name these models in place of a publication year. `validate-ledger.mjs` passes, and `citation-entry-diff.mjs --area prompting` reads 0 added, 40 changed and 0 removed, all on boundary lines. Domain 527/527, server 329/329, lint 0 (log entries 326 and 327). -130 is unchanged, because its source text could not be fetched, and QUIZ-580 holds it.
 **Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. QUIZ-569 found `-17`, which says only "open models". QUIZ-570 found `-30`, which says only "eight models". QUIZ-572 found `-130`, which gives a year and no model. QUIZ-574 found `-09` and `-10`, which give neither, and QUIZ-575 found `-15`. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
 
 **The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
@@ -23552,6 +23555,19 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 - `validate-ledger.mjs` passes for `prompting.md`
 - `citation-entry-diff.mjs --area prompting` reads 0 removed
 - Any lesson sentence that gives a publication year for these rows is updated to the model generation
+
+---
+
+### QUIZ-580 · Name the models behind prompting-130
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-579 on 2026-11-08. `prompting-130` (polite prompts mainly change the style of the answer) gives a year and no model. Its source [137] names no model in the Consensus abstract, and the IEEE and DOI pages returned empty, so QUIZ-579 left the row unchanged. The lesson `politeness-and-tone` dates the finding as a 2025 study.
+
+**Value alone:** the last prompting row without a model generation gets one, or a recorded reason why the source names none.
+
+**Acceptance Criteria:**
+- The `-130` boundary names the models from the full text of [137], or says that the source names none
+- `validate-ledger.mjs` passes for `prompting.md`
+- `citation-entry-diff.mjs --area prompting` reads 0 removed
 
 ---
 
@@ -24137,4 +24153,5 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
-| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | No        |
