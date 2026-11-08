@@ -22464,7 +22464,10 @@ batch decides the same questions again.
 - Ten full server runs pass in a row
 
 ### QUIZ-549 · Record the claim that contradicts a folklore row
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ⏭️ Skipped
+
+**Skipped 2026-11-08, before any work started.** The user removed the Folklore link from the track page, so no player reaches the folklore page. The `?folklore=` route and its API stay. Revisit when a page links to the folklore page again.
+
 **Discovered by:** the QUIZ-492 implementer and its task reviewer on 2026-11-07. QUIZ-492 asks for the claim that contradicts a folklore row "where the ledger records one", and no ledger records one in a form that a script can read. Only 2 of 274 rows name a claim id, and they name it in prose.
 
 **Value alone:** the folklore page links a myth to the graded claim that contradicts it. The cost without it: a reader sees that a belief is folklore, and must read the boundary text to learn what the evidence says.
@@ -22509,556 +22512,556 @@ batch decides the same questions again.
 
 ## Summary Table
 
-| ID | Title                                                                                                                         | Epic | Priority | Complete? |
-|----|-------------------------------------------------------------------------------------------------------------------------------|------|----------|-----------|
-| QUIZ-001 | Fix `accuracyRate` contract mismatch                                                                                          | E1 Bug Fixes | P0 | Yes       |
-| QUIZ-002 | Remove dead board-game movement code                                                                                          | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-003 | Handle fetch errors on the frontend                                                                                           | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files                                                                          | E1 Bug Fixes | P2 | Yes       |
-| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue`                                                                  | E2 Tech Debt | P1 | Yes       |
-| QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind                                                                    | E2 Tech Debt | P2 | Yes       |
-| QUIZ-007 | Add server-side session TTL / cleanup                                                                                         | E2 Tech Debt | P2 | Yes       |
-| QUIZ-008 | Clean up dead code in `game-runner.ts`                                                                                        | E2 Tech Debt | P3 | Yes       |
-| QUIZ-009 | Extract questioner factory from `game.ts`                                                                                     | E2 Tech Debt | P3 | Yes       |
-| QUIZ-010 | Author System Design question bank                                                                                            | E3 Question Banks | P1 | Yes       |
-| QUIZ-011 | Author DevOps & Cloud question bank                                                                                           | E3 Question Banks | P1 | Yes       |
-| QUIZ-012 | Author Agile & Team Practices question bank                                                                                   | E3 Question Banks | P2 | Yes       |
-| QUIZ-013 | Author Security Awareness question bank                                                                                       | E3 Question Banks | P2 | Yes       |
-| QUIZ-014 | Author Data Structures & Algorithms question bank                                                                             | E3 Question Banks | P2 | Yes       |
-| QUIZ-015 | Author Frontend Specialisation question bank                                                                                  | E3 Question Banks | P2 | Yes       |
-| QUIZ-016 | Author Code Quality & Clean Code question bank                                                                                | E3 Question Banks | P3 | Yes       |
-| QUIZ-017 | Author Leadership & Communication Style question bank                                                                         | E3 Question Banks | P2 | Yes       |
-| QUIZ-018 | Build System Design Quiz                                                                                                      | E4 New Quizzes | P1 | Yes       |
-| QUIZ-019 | Build DevOps & Cloud Quiz                                                                                                     | E4 New Quizzes | P1 | Yes       |
-| QUIZ-020 | Build Agile & Team Practices Quiz                                                                                             | E4 New Quizzes | P2 | Yes       |
-| QUIZ-021 | Build Security Awareness Quiz                                                                                                 | E4 New Quizzes | P2 | Yes       |
-| QUIZ-022 | Build Data Structures & Algorithms Quiz                                                                                       | E4 New Quizzes | P2 | Yes       |
-| QUIZ-023 | Build Frontend Specialisation Quiz                                                                                            | E4 New Quizzes | P2 | Yes       |
-| QUIZ-024 | Build Code Quality & Clean Code Quiz                                                                                          | E4 New Quizzes | P3 | Yes       |
-| QUIZ-025 | Build Leadership & Communication Style Quiz                                                                                   | E4 New Quizzes | P2 | Yes       |
-| QUIZ-026 | Design and implement session result storage                                                                                   | E5 Persistence | P0 | Yes       |
-| QUIZ-027 | Choose and integrate a persistence layer                                                                                      | E5 Persistence | P0 | Yes       |
-| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint                                                                                    | E5 Persistence | P0 | Skipped   |
-| QUIZ-029 | Add `GET /api/results` list endpoint                                                                                          | E5 Persistence | P1 | Yes       |
-| QUIZ-030 | Add quiz selection description / preview                                                                                      | E6 Candidate UX | P1 | No        |
-| QUIZ-031 | Show a per-question timer                                                                                                     | E6 Candidate UX | P1 | No        |
-| QUIZ-032 | Add shareable results link on Game Over screen                                                                                | E6 Candidate UX | P0 | No        |
-| QUIZ-033 | Collect candidate name and email before quiz                                                                                  | E6 Candidate UX | P1 | Skipped   |
-| QUIZ-034 | Prevent back-navigation and refresh mid-quiz                                                                                  | E6 Candidate UX | P2 | No        |
-| QUIZ-035 | Implement simple API key authentication for HR endpoints                                                                      | E7 HR Dashboard | P0 | No        |
-| QUIZ-036 | Build HR results dashboard page                                                                                               | E7 HR Dashboard | P1 | No        |
-| QUIZ-037 | Add cohort comparison view to the dashboard                                                                                   | E7 HR Dashboard | P2 | No        |
-| QUIZ-038 | Add aggregate statistics per quiz type                                                                                        | E7 HR Dashboard | P3 | No        |
-| QUIZ-039 | Move question answers out of client-side response                                                                             | E8 Anti-Cheat | P1 | No        |
-| QUIZ-040 | Add server-side per-question time enforcement                                                                                 | E8 Anti-Cheat | P2 | No        |
-| QUIZ-041 | Implement User Profile page with real data                                                                                    | E9 User Profile | P2 | No        |
-| QUIZ-042 | Add MMR trend chart to User Profile                                                                                           | E9 User Profile | P3 | No        |
-| QUIZ-043 | Add environment config for API host addresses                                                                                 | E10 Infrastructure | P1 | No        |
-| QUIZ-044 | Set up CI pipeline with test and build gates                                                                                  | E10 Infrastructure | P1 | Skipped   |
-| QUIZ-045 | Add database migration tooling                                                                                                | E10 Infrastructure | P1 | No        |
-| QUIZ-046 | Add production-ready logging and error tracking                                                                               | E10 Infrastructure | P2 | No        |
-| QUIZ-047 | Author Software Testing Practices self-assessment bank                                                                        | E3 Question Banks | P2 | Yes       |
-| QUIZ-048 | Build Software Testing Practices Quiz                                                                                         | E4 New Quizzes | P2 | Yes       |
-| QUIZ-049 | Author Work Style & Character Traits question bank (99)                                                                       | E3 Question Banks | P2 | Yes       |
-| QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting)                                                                   | E4 New Quizzes | P2 | Yes       |
-| QUIZ-051 | Make the personality payload generic instead of per-quiz                                                                      | E2 Tech Debt | P2 | Yes       |
-| QUIZ-052 | Add Playwright end-to-end tests against the dev servers                                                                       | E10 Infrastructure | P1 | Yes       |
-| QUIZ-053 | Ignore a second answer click while the first is in flight                                                                     | E8 Anti-Cheat | P1 | Yes       |
-| QUIZ-054 | Extract the duplicated frontend test helpers into support/                                                                    | E2 Tech Debt | P2 | Yes       |
-| QUIZ-055 | Extract the server test harness into support/                                                                                 | E2 Tech Debt | P3 | Yes       |
-| QUIZ-056 | Wire up the coverage and mutation commands                                                                                    | E2 Tech Debt | P2 | Yes       |
-| QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner                                                    | E2 Tech Debt | P3 | Yes       |
-| QUIZ-058 | Delete the unused d and f answers from the tiered banks                                                                       | E2 Tech Debt | P2 | Yes       |
-| QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners                                                         | E2 Tech Debt | P2 | Yes       |
-| QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner                                                               | E2 Tech Debt | P3 | Yes       |
-| QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset                                                                       | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export                                                                      | E1 Bug Fixes | P2 | Yes       |
-| QUIZ-063 | Bring the Security Awareness bank up to standard                                                                              | E3 Question Banks | P1 | Yes       |
-| QUIZ-064 | Bring the System Design bank up to standard                                                                                   | E3 Question Banks | P1 | Yes       |
-| QUIZ-065 | Bring the Agile & Team Practices bank up to standard                                                                          | E3 Question Banks | P2 | Yes       |
-| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard                                                                    | E3 Question Banks | P2 | Yes       |
-| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard                                                                       | E3 Question Banks | P2 | Yes       |
-| QUIZ-068 | Bring the DevOps & Cloud bank up to standard                                                                                  | E3 Question Banks | P2 | Yes       |
-| QUIZ-069 | Enable evidence citations for Frontend Specialisation                                                                         | E3 Question Banks | P2 | Yes       |
-| QUIZ-070 | Enable evidence citations for Agile & Team Practices                                                                          | E3 Question Banks | P2 | Yes       |
-| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers                                                           | E3 Question Banks | P3 | Yes       |
-| QUIZ-072 | Bring the developer bank up to standard                                                                                       | E3 Question Banks | P2 | Yes       |
-| QUIZ-073 | Auto-advance every quiz and drop the per-question review                                                                      | E1 Bug Fixes | P0 | Yes       |
-| QUIZ-074 | Stop re-asking questions a player has already answered                                                                        | E11 Replayability | P0 | Yes       |
-| QUIZ-075 | Resume a player at the tier they reached                                                                                      | E11 Replayability | P1 | Yes       |
-| QUIZ-076 | Show a per-tag mastery map with the gaps visible                                                                              | E11 Replayability | P0 | Yes       |
-| QUIZ-077 | Rank a score against an anonymous cohort histogram                                                                            | E11 Replayability | P0 | Yes       |
-| QUIZ-078 | Let a player draft the topics they are asked about                                                                            | E11 Replayability | P2 | Yes       |
-| QUIZ-079 | Requeue the questions a player got wrong                                                                                      | E11 Replayability | P1 | Yes       |
-| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode                                                                     | E11 Replayability | P2 | Yes       |
-| QUIZ-081 | Add the grade-the-claim mode                                                                                                  | E11 Replayability | P3 | Yes       |
-| QUIZ-082 | Show a belief audit at the end of a run                                                                                       | E11 Replayability | P2 | Yes       |
-| QUIZ-083 | Author the first book-based question bank                                                                                     | E3 Question Banks | P2 | Yes       |
-| QUIZ-084 | Open a prompting evidence ledger at L1                                                                                        | E3 Question Banks | P2 | Yes       |
-| QUIZ-085 | Surface newly released banks so a drop is a reason to return                                                                  | E11 Replayability | P2 | Yes       |
-| QUIZ-110 | Key a finished result to the player who sat it                                                                                | E11 Replayability | P2 | Yes       |
-| QUIZ-086 | Expire a completed certification after a fixed period                                                                         | E11 Replayability | P3 | No        |
-| QUIZ-087 | Let a buyer assign a re-test to a group                                                                                       | E11 Replayability | P3 | No        |
-| QUIZ-088 | Give a player a result they can use outside the site                                                                          | E11 Replayability | P3 | No        |
-| QUIZ-114 | Close out the frontend interface audit                                                                                        | Frontend | P3 | No        |
-| QUIZ-117 | Chase the intermittent failure in the full e2e run                                                                            | Frontend | P3 | No        |
-| QUIZ-115 | Ease the result modals open                                                                                                   | Frontend | P3 | No        |
-| QUIZ-116 | Ease the topic picker open                                                                                                    | Frontend | P4 | No        |
-| QUIZ-112 | Give the two result modals one theme                                                                                          | Frontend | P3 | No        |
-| QUIZ-113 | Add a guard against Tailwind utilities that no longer exist                                                                   | Frontend | P3 | No        |
-| QUIZ-089 | Serve a licensed vendor the banks over a keyed API                                                                            | E12 Bank Licensing | P2 | No        |
-| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section                                                                     | E2 Tech Debt | P2 | Yes       |
-| QUIZ-091 | Make the answer buttons taller and easier to hit                                                                              | E6 Candidate Experience | P1 | No        |
-| QUIZ-092 | Open a security evidence ledger and take it to L2                                                                             | E3 Question Banks | P1 | Yes       |
-| QUIZ-093 | Open a DSA evidence ledger and take it to L2                                                                                  | E3 Question Banks | P2 | Yes       |
-| QUIZ-094 | Open a system design evidence ledger and take it to L2                                                                        | E3 Question Banks | P1 | Yes       |
-| QUIZ-095 | Enable agile citations, which are recorded but unreachable                                                                    | E3 Question Banks | P1 | Yes       |
-| QUIZ-096 | Grade the code quality ledger at L2                                                                                           | E3 Question Banks | P2 | Yes       |
-| QUIZ-097 | Grade the frontend ledger at L2                                                                                               | E3 Question Banks | P2 | Yes       |
-| QUIZ-098 | Convert the Frontend bank to key its ledger                                                                                   | E3 Question Banks | P3 | Yes       |
-| QUIZ-099 | Entering a name slowly 404s, because the session is gone                                                                      | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard                                                                              | E3 Question Banks | P2 | Yes       |
-| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard                                                                           | E3 Question Banks | P3 | Yes       |
-| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard                                                                              | E3 Question Banks | P3 | Yes       |
-| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard                                                                               | E3 Question Banks | P3 | Yes       |
-| QUIZ-104 | Rehome the CSP question into the security bank                                                                                | E3 Question Banks | P3 | Skipped   |
-| QUIZ-105 | Make the Clean Code bank reachable by a player                                                                                | E3 Question Banks | P2 | Yes       |
-| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random                                                                       | E1 Bug Fixes | P2 | Yes       |
-| QUIZ-107 | Shrink the session snapshot, which carries every unasked question                                                             | E2 Tech Debt | P2 | Yes       |
-| QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed                                                                   | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-109 | The work-style e2e run times out about two runs in five                                                                       | E1 Bug Fixes | P2 | No        |
-| QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts`                                                    | E2 Tech Debt | P3 | Yes       |
-| QUIZ-118 | Draw the Backend Developer track as a readable page                                                                           | E13 Role Tracks | P1 | Yes       |
-| QUIZ-119 | Put the tier a player reached on every branch node                                                                            | E13 Role Tracks | P1 | Yes       |
-| QUIZ-120 | Start a quiz from a track node and come back to it                                                                            | E13 Role Tracks | P1 | Yes       |
-| QUIZ-121 | Give each quiz a sentence saying what it measures                                                                             | E13 Role Tracks | P2 | Yes       |
-| QUIZ-122 | Roll the branches up into one Backend Developer rating                                                                        | E13 Role Tracks | P2 | Yes       |
-| QUIZ-123 | Put a cohort percentile beside each branch rating                                                                             | E13 Role Tracks | P3 | Yes       |
-| QUIZ-124 | Author the Databases and SQL bank                                                                                             | E13 Role Tracks | P2 | Yes       |
-| QUIZ-125 | Author the APIs and HTTP bank                                                                                                 | E13 Role Tracks | P2 | Yes       |
-| QUIZ-126 | Author the Concurrency bank                                                                                                   | E13 Role Tracks | P3 | Yes       |
-| QUIZ-127 | Author the Observability bank                                                                                                 | E13 Role Tracks | P3 | Yes       |
-| QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone                                                                   | E13 Role Tracks | P3 | Yes       |
-| QUIZ-129 | Make a track linkable                                                                                                         | E13 Role Tracks | P4 | Yes       |
-| QUIZ-130 | `npm run build` in `domain` fails on stale citations                                                                          | E2 Tech Debt | P2 | No        |
-| QUIZ-131 | Ask for a name once, and keep it                                                                                              | E14 Accounts | P1 | Yes       |
-| QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank                                                              | E14 Accounts | P1 | Yes       |
-| QUIZ-133 | Credit each sampler answer to the bank it came from                                                                           | E14 Accounts | P1 | Yes       |
-| QUIZ-134 | Log in and out with Auth0                                                                                                     | E14 Accounts | P1 | Yes       |
-| QUIZ-135 | Take the player id from the verified token                                                                                    | E14 Accounts | P0 | Yes       |
-| QUIZ-136 | Claim an anonymous history into the account                                                                                   | E14 Accounts | P2 | Yes       |
-| QUIZ-137 | Offer the account at the end of the role test                                                                                 | E14 Accounts | P2 | Yes       |
-| QUIZ-138 | Wipe an account and everything keyed to it                                                                                    | E14 Accounts | P2 | Yes       |
-| QUIZ-139 | Decide whether anything about a user is stored locally                                                                        | E14 Accounts | P3 | Yes       |
-| QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js`                                                                   | E2 Tech Debt | P3 | Yes       |
-| QUIZ-141 | A rejected session reads as "failed to load the track"                                                                        | E1 Bug Fixes | P2 | No        |
-| QUIZ-142 | An unapplied migration loses data silently                                                                                    | E2 Tech Debt | P1 | Yes       |
-| QUIZ-143 | Serve the frontend as static output instead of through Fastify                                                                | E10 Infrastructure | P2 | Yes       |
-| QUIZ-144 | Stop asking for a name at all                                                                                                 | E6 Candidate Experience | P2 | Yes       |
-| QUIZ-145 | A branch card promises a hit target it does not have                                                                          | E6 Candidate Experience | P3 | No        |
-| QUIZ-146 | The spine draws a ladder over a dependency graph                                                                              | E13 Role Tracks | P3 | Yes       |
-| QUIZ-147 | Nested radii are not concentric on either card                                                                                | E2 Tech Debt | P4 | No        |
-| QUIZ-148 | A dashed border means two different things                                                                                    | E2 Tech Debt | P4 | No        |
-| QUIZ-149 | Score a sitting by net MMR                                                                                                    | E13 Role Tracks | P2 | Yes       |
-| QUIZ-150 | Store net progress per branch                                                                                                 | E13 Role Tracks | P2 | Yes       |
-| QUIZ-151 | Rate a branch from its progress toward the threshold                                                                          | E13 Role Tracks | P2 | Yes       |
-| QUIZ-152 | Complete a branch, and score the role from progress                                                                           | E13 Role Tracks | P2 | Yes       |
-| QUIZ-153 | Draw a branch sitting at random across the four tiers                                                                         | E13 Role Tracks | P2 | Yes       |
-| QUIZ-154 | The role test writes a tier it can never read back                                                                            | E13 Role Tracks | P3 | Yes       |
-| QUIZ-155 | Recycle an exhausted branch instead of stranding the player                                                                   | E13 Role Tracks | P2 | Yes       |
-| QUIZ-156 | Stop comparing players to each other                                                                                          | E13 Role Tracks | P3 | Yes       |
-| QUIZ-157 | Drop the unused score_histogram table                                                                                         | E13 Role Tracks | P4 | Yes       |
-| QUIZ-158 | Offer only the topics that can fill a sitting                                                                                 | E15 Topic Selection | P2 | Yes       |
-| QUIZ-159 | Regroup the Testing tags into six categories                                                                                  | E15 Topic Selection | P2 | Yes       |
-| QUIZ-160 | Grow the Testing bank to twenty questions a category                                                                          | E15 Topic Selection | P2 | Yes       |
-| QUIZ-161 | Cut the topic pick limit from three to two                                                                                    | E15 Topic Selection | P3 | Yes       |
-| QUIZ-162 | Offer the topic picker on a track branch                                                                                      | E15 Topic Selection | P2 | Yes       |
-| QUIZ-163 | Decide what a drafted pick does once it runs dry                                                                              | E15 Topic Selection | P4 | Yes       |
-| QUIZ-164 | Decide whether every question must key a claim                                                                                | E16 Bank Depth | P1 | Yes       |
-| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many                                                            | E16 Bank Depth | P2 | Yes       |
-| QUIZ-166 | Hold the four tiers level                                                                                                     | E16 Bank Depth | P2 | Yes       |
-| QUIZ-167 | Report the questions that ask the same thing twice                                                                            | E16 Bank Depth | P2 | Yes       |
-| QUIZ-168 | Harvest the folklore the distractors need                                                                                     | E16 Bank Depth | P2 | Yes       |
-| QUIZ-169 | Evidence for what the bank already tests without a claim                                                                      | E16 Bank Depth | P2 | Yes       |
-| QUIZ-170 | Evidence for the categories the budget reports thinnest                                                                       | E16 Bank Depth | P2 | Yes       |
-| QUIZ-171 | Grow the bank, round 1 of four                                                                                                | E16 Bank Depth | P2 | Yes       |
-| QUIZ-172 | Grow the bank, round 2 of four                                                                                                | E16 Bank Depth | P2 | Yes       |
-| QUIZ-173 | Grow the bank, round 3 of four                                                                                                | E16 Bank Depth | P2 | Yes       |
-| QUIZ-174 | Grow the bank, round 4 of four                                                                                                | E16 Bank Depth | P2 | Yes       |
-| QUIZ-175 | Let a ledger hold more than ninety-nine claims                                                                                | E16 Bank Depth | P3 | Yes       |
-| QUIZ-176 | Build a bank once per request, not three times                                                                                | E16 Bank Depth | P3 | Yes       |
-| QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation                                                                           | E16 Bank Depth | P1 | Yes       |
-| QUIZ-178 | Group the architecture bank into five categories                                                                              | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor                                                            | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-180 | Take the architecture ledger to L3                                                                                            | E17 Architecture Bank Depth | P1 | Yes       |
-| QUIZ-181 | Harvest the folklore the architecture distractors need                                                                        | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-182 | Evidence for the two thinnest architecture categories                                                                         | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-183 | Grow the architecture bank, round 1 of five                                                                                   | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-184 | Grow the architecture bank, round 2 of five                                                                                   | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-185 | Grow the architecture bank, round 3 of five                                                                                   | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-186 | Grow the architecture bank, round 4 of five                                                                                   | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-187 | Offer architecture topics in the picker                                                                                       | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-188 | Map the architecture ledger to the bank at L4                                                                                 | E17 Architecture Bank Depth | P1 | Yes       |
-| QUIZ-189 | Evidence for the remaining three architecture categories                                                                      | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-190 | Grow the architecture bank, round 5 of five                                                                                   | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-191 | Check that the deployed bundle matches the frontend source                                                                    | E10 Infrastructure | P2 | No        |
-| QUIZ-192 | Group the observability bank into six categories                                                                              | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor                                                           | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-194 | Open an observability evidence ledger and take it to L2                                                                       | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-195 | Take the observability ledger to L3                                                                                           | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations                                                      | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-197 | Harvest the folklore the observability distractors need                                                                       | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-198 | Evidence for the three thinnest observability categories                                                                      | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-199 | Evidence for the remaining three observability categories                                                                     | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-200 | Map the observability ledger to the bank at L4                                                                                | E18 Observability Bank Depth | P1 | Skipped   |
-| QUIZ-201 | Grow the observability bank, round 1 of five                                                                                  | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-202 | Grow the observability bank, round 2 of five                                                                                  | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-203 | Grow the observability bank, round 3 of five                                                                                  | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-204 | Grow the observability bank, round 4 of five                                                                                  | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-205 | Grow the observability bank, round 5 of five                                                                                  | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-206 | Offer observability topics in the picker                                                                                      | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-207 | Write the bank-conversion skill before a third bank is converted                                                              | E2 Tech Debt | P1 | Yes       |
-| QUIZ-208 | Rewrite the fourteen observability questions that key nothing                                                                 | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-209 | The observability answers are guessable from their length                                                                     | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-210 | Group the code quality bank into five categories                                                                              | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor                                                            | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-212 | Take the code quality ledger to L3                                                                                            | E19 Code Quality Bank Depth | P1 | Yes       |
-| QUIZ-213 | Rewrite the four legacy-code questions that key nothing                                                                       | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-214 | Harvest the folklore the code quality distractors need                                                                        | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-215 | Evidence for the three thinnest code quality categories                                                                       | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-216 | Evidence for the remaining two code quality categories                                                                        | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-217 | Map the code quality ledger to the bank at L4                                                                                 | E19 Code Quality Bank Depth | P1 | Yes       |
-| QUIZ-218 | Grow the code quality bank, round 1 of five                                                                                   | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-219 | Grow the code quality bank, round 2 of five                                                                                   | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-220 | Grow the code quality bank, round 3 of five                                                                                   | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-221 | Grow the code quality bank, round 4 of five                                                                                   | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-222 | Grow the code quality bank, round 5 of five                                                                                   | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-223 | Offer code quality topics in the picker                                                                                       | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line                                                    | E2 Tech Debt | P3 | Yes       |
-| QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes                                                                  | E2 Tech Debt | P2 | Yes       |
-| QUIZ-226 | An inserted question silently reassigns every later citation in its file                                                      | E2 Tech Debt | P1 | No        |
-| QUIZ-227 | Five code quality answers are guessable from their length                                                                     | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed                                                      | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-229 | Group the DevOps bank into five categories                                                                                    | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor                                                                  | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-231 | Bring the rookie  tier into the DevOps ledger                                                                                 | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile                                                                 | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-233 | Take the DevOps ledger to L3                                                                                                  | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-234 | Harvest the folklore the DevOps distractors need                                                                              | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-235 | Evidence for Release & Change Control                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-236 | Evidence for Environments & Reproducibility                                                                                   | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-237 | Take the three stocked lines to the gate                                                                                      | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-238 | Map the DevOps ledger to the bank at L4                                                                                       | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank                                                             | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-240 | Grow the DevOps bank, round 1 of five                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-241 | Offer DevOps topics in the picker                                                                                             | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-242 | Grow the DevOps bank, round 2 of five                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-243 | Grow the DevOps bank, round 3 of five                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-244 | Grow the DevOps bank, round 4 of five                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-245 | Grow the DevOps bank, round 5 of five                                                                                         | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-246 | Four DevOps answers are guessable from their length                                                                           | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence                                                        | E2 Tech Debt | P1 | No        |
-| QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank                                                                       | E2 Tech Debt | P3 | No        |
-| QUIZ-265 | Land the authoring-round scripts in a skill                                                                                   | E2 Tech Debt | P2 | Yes       |
-| QUIZ-249 | Group the agile bank into six categories                                                                                      | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-250 | Six agile answers are guessable from their length                                                                             | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor                                                                   | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-252 | Rewrite the four DORA questions in place                                                                                      | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-253 | Harvest the folklore the agile distractors need                                                                               | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-254 | Evidence for Estimation & Planning                                                                                            | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-255 | Evidence for Retrospectives & Improvement                                                                                     | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-256 | Evidence for Flow & Work-in-Progress                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-257 | Take Outcomes, Scaling and Teams to the gate                                                                                  | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-258 | Map the agile ledger to the bank                                                                                              | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-259 | Grow the agile bank, round 1 of five                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-260 | Offer agile topics in the picker                                                                                              | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-261 | Grow the agile bank, round 2 of five                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-262 | Grow the agile bank, round 3 of five                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-263 | Grow the agile bank, round 4 of five                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-264 | Grow the agile bank, round 5 of five                                                                                          | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-266 | Open a databases evidence ledger and take it to L2                                                                            | E22 Databases Bank Depth | P1 | Yes       |
-| QUIZ-267 | Group the databases bank into six categories                                                                                  | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor                                                               | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-269 | Thirty-three databases answers are guessable from their length                                                                | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-270 | Take the databases ledger to L3                                                                                               | E22 Databases Bank Depth | P1 | Yes       |
-| QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations                                                          | E22 Databases Bank Depth | P1 | Skipped   |
-| QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | Yes       |
-| QUIZ-273 | Harvest the folklore the databases distractors need                                                                           | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-274 | Evidence for the three thinnest databases categories                                                                          | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-275 | Take the remaining databases categories to the gate                                                                           | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-276 | Grow the databases bank, round 1 of five                                                                                      | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-277 | Offer databases topics in the picker                                                                                          | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-278 | Grow the databases bank, round 2 of five                                                                                      | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-279 | Grow the databases bank, round 3 of five                                                                                      | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-280 | Grow the databases bank, round 4 of five                                                                                      | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-281 | Grow the databases bank, round 5 of five                                                                                      | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-282 | Group the security bank into six categories                                                                                   | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-283 | Hold the security tiers level and ratchet a per-category floor                                                                | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-284 | Nine security answers are guessable from their length                                                                         | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-285 | Take the security ledger to L3                                                                                                | E23 Security Bank Depth | P1 | Yes       |
-| QUIZ-286 | Harvest the folklore the security distractors need                                                                            | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-287 | Evidence for the three thinnest security categories                                                                           | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-288 | Take the remaining security categories to the gate                                                                            | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-289 | Map the security ledger to the bank at L4                                                                                     | E23 Security Bank Depth | P1 | Yes       |
-| QUIZ-290 | Grow the security bank, round 1 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-291 | Offer the six security topics in the picker                                                                                   | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-292 | Grow the security bank, round 2 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-293 | Grow the security bank, round 3 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-294 | Grow the security bank, round 4 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-295 | Grow the security bank, round 5 of five                                                                                       | E23 Security Bank Depth | P2 | Yes       |
-| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt | P2 | No        |
-| QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks | P1 | Yes       |
-| QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks | P1 | Yes       |
-| QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt | P2 | Yes       |
-| QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks | P2 | Yes       |
-| QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt | P3 | No        |
-| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks | P3 | Yes       |
-| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks | P3 | Yes       |
-| QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt | P3 | No        |
-| QUIZ-305 | Take the prompting ledger to L2                                                                                               | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-306 | Open an AI-Assisted Developer track with a prompting branch                                                                   | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-307 | Let a player choose a track at `/`                                                                                            | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-308 | An unknown `?track=` id shows not found instead of the default track                                                          | E24 AI-Assisted Developer Track | P3 | Yes       |
-| QUIZ-309 | Open a How LLMs Work evidence ledger at L2                                                                                    | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-310 | Add the How LLMs Work branch to the AI-Assisted Developer track                                                               | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-311 | Open a Context & Retrieval evidence ledger at L2                                                                              | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-312 | Add the Context & Retrieval branch to the AI-Assisted Developer track                                                         | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-313 | Open a Evaluating LLM Output evidence ledger at L2                                                                            | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-314 | Add the Evaluating LLM Output branch to the AI-Assisted Developer track                                                       | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-315 | Open a Building on LLM APIs evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-316 | Add the Building on LLM APIs branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-317 | Open a Reviewing AI-Generated Code evidence ledger at L2                                                                      | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-318 | Add the Reviewing AI-Generated Code branch to the AI-Assisted Developer track                                                 | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-319 | Open a AI-Assisted Workflow evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-320 | Add the AI-Assisted Workflow branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-321 | Open a Responsible AI evidence ledger at L2                                                                                   | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-322 | Add the Responsible AI branch to the AI-Assisted Developer track                                                              | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-323 | Open a Agents & Tool Use evidence ledger at L2                                                                                | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-324 | Add the Agents & Tool Use branch to the AI-Assisted Developer track                                                           | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-325 | Open a AI Security evidence ledger at L2                                                                                      | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-326 | Add the AI Security branch to the AI-Assisted Developer track                                                                 | E24 AI-Assisted Developer Track | P2 | Yes       |
-| QUIZ-327 | Open a Vibe Coding evidence ledger at L2                                                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-328 | Add the Vibe Coding branch to the AI-Assisted Developer track                                                                 | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding     | P2 | Yes       |
-| QUIZ-332 | Group the Prompting bank into categories                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-333 | Hold the Prompting tiers level and ratchet a per-category floor                                                               | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-334 | Take the Prompting ledger to L3                                                                                               | E26 Prompting Bank Depth        | P1 | Yes       |
-| QUIZ-335 | Harvest the folklore the Prompting distractors need                                                                           | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-336 | Evidence for the thinnest Prompting categories                                                                                | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-337 | Take the remaining Prompting categories to the gate                                                                           | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-338 | Map the Prompting ledger to the bank at L4                                                                                    | E26 Prompting Bank Depth        | P1 | Yes       |
-| QUIZ-339 | Grow the Prompting bank, round 1 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-340 | Offer the Prompting topics in the picker                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-341 | Grow the Prompting bank, round 2 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth        | P2 | Yes       |
-| QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth    | P1 | Yes       |
-| QUIZ-348 | Harvest the folklore the How LLMs Work distractors need                                                                       | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-349 | Evidence for the thinnest How LLMs Work categories                                                                            | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-350 | Take the remaining How LLMs Work categories to the gate                                                                       | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-351 | Map the How LLMs Work ledger to the bank at L4                                                                                | E27 How LLMs Work Bank Depth    | P1 | Yes       |
-| QUIZ-352 | Grow the How LLMs Work bank, round 1 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-353 | Offer the How LLMs Work topics in the picker                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-354 | Grow the How LLMs Work bank, round 2 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-355 | Grow the How LLMs Work bank, round 3 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-356 | Grow the How LLMs Work bank, round 4 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-357 | Grow the How LLMs Work bank, round 5 of five                                                                                  | E27 How LLMs Work Bank Depth    | P2 | Yes       |
-| QUIZ-358 | Group the Context & Retrieval bank into categories                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-359 | Hold the Context & Retrieval tiers level and ratchet a per-category floor                                                     | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-360 | Take the Context & Retrieval ledger to L3                                                                                     | E28 Context & Retrieval Bank Depth | P1 | Yes       |
-| QUIZ-361 | Harvest the folklore the Context & Retrieval distractors need                                                                 | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-362 | Evidence for the thinnest Context & Retrieval categories                                                                      | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-363 | Take the remaining Context & Retrieval categories to the gate                                                                 | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-364 | Map the Context & Retrieval ledger to the bank at L4                                                                          | E28 Context & Retrieval Bank Depth | P1 | Yes       |
-| QUIZ-365 | Grow the Context & Retrieval bank, round 1 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-366 | Offer the Context & Retrieval topics in the picker                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-367 | Grow the Context & Retrieval bank, round 2 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth | P1 | Yes       |
-| QUIZ-374 | Harvest the folklore the Evaluating LLM Output distractors need                                                               | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-375 | Evidence for the thinnest Evaluating LLM Output categories                                                                    | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-376 | Take the remaining Evaluating LLM Output categories to the gate                                                               | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-377 | Map the Evaluating LLM Output ledger to the bank at L4                                                                        | E29 Evaluating LLM Output Bank Depth | P1 | Yes       |
-| QUIZ-378 | Grow the Evaluating LLM Output bank, round 1 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-379 | Offer the Evaluating LLM Output topics in the picker                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-380 | Grow the Evaluating LLM Output bank, round 2 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-381 | Grow the Evaluating LLM Output bank, round 3 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-382 | Grow the Evaluating LLM Output bank, round 4 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-383 | Grow the Evaluating LLM Output bank, round 5 of five                                                                          | E29 Evaluating LLM Output Bank Depth | P2 | Yes       |
-| QUIZ-384 | Group the Building on LLM APIs bank into categories                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-385 | Hold the Building on LLM APIs tiers level and ratchet a per-category floor                                                    | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-386 | Take the Building on LLM APIs ledger to L3                                                                                    | E30 Building on LLM APIs Bank Depth | P1 | Yes       |
-| QUIZ-387 | Harvest the folklore the Building on LLM APIs distractors need                                                                | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-388 | Evidence for the thinnest Building on LLM APIs categories                                                                     | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-389 | Take the remaining Building on LLM APIs categories to the gate                                                                | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-390 | Map the Building on LLM APIs ledger to the bank at L4                                                                         | E30 Building on LLM APIs Bank Depth | P1 | Yes       |
-| QUIZ-391 | Grow the Building on LLM APIs bank, round 1 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-392 | Offer the Building on LLM APIs topics in the picker                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-393 | Grow the Building on LLM APIs bank, round 2 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-394 | Grow the Building on LLM APIs bank, round 3 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-395 | Grow the Building on LLM APIs bank, round 4 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-396 | Grow the Building on LLM APIs bank, round 5 of five                                                                           | E30 Building on LLM APIs Bank Depth | P2 | Yes       |
-| QUIZ-397 | Group the Reviewing AI-Generated Code bank into categories                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-398 | Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor                                             | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-399 | Take the Reviewing AI-Generated Code ledger to L3                                                                             | E31 Reviewing AI-Generated Code Bank Depth | P1 | Yes       |
-| QUIZ-400 | Harvest the folklore the Reviewing AI-Generated Code distractors need                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-401 | Evidence for the thinnest Reviewing AI-Generated Code categories                                                              | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-402 | Take the remaining Reviewing AI-Generated Code categories to the gate                                                         | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-403 | Map the Reviewing AI-Generated Code ledger to the bank at L4                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P1 | Yes       |
-| QUIZ-404 | Grow the Reviewing AI-Generated Code bank, round 1 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-405 | Offer the Reviewing AI-Generated Code topics in the picker                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-406 | Grow the Reviewing AI-Generated Code bank, round 2 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth | P2 | Yes       |
-| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth | P1 | No        |
-| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth | P1 | No        |
-| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth | P2 | No        |
-| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth   | P1 | No        |
-| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth   | P1 | No        |
-| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth   | P2 | No        |
-| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth | P1 | No        |
-| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth | P2 | No        |
-| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth      | P1 | No        |
-| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth      | P1 | No        |
-| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth      | P2 | No        |
-| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth      | P1 | No        |
-| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth      | P1 | No        |
-| QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth      | P2 | No        |
-| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth | P1 | No        |
-| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth | P1 | No        |
-| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth | P2 | No        |
-| QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth | P3 | Yes       |
-| QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth | P2 | Yes       |
-| QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth | P3 | No        |
-| QUIZ-491 | Generate a study page for each category of a ledger-backed bank | E38 Study Material | P3 | Skipped |
-| QUIZ-492 | Show the folklore an area's distractors encode | E38 Study Material | P3 | Yes |
-| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth | P2 | No        |
-| QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
-| QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
-| QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth | P3 | No        |
-| QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt | P3 | No        |
-| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt | P3 | Yes       |
-| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt | P3 | Yes       |
-| QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt | P3 | Yes       |
-| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt | P3 | Yes       |
-| QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt | P3 | Yes       |
-| QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt | P3 | Yes       |
-| QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt | P3 | Yes       |
-| QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt | P3 | Yes       |
-| QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt | P3 | Yes       |
-| QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt | P3 | Yes       |
-| QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt | P2 | Yes       |
-| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt | P3 | Yes       |
-| QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt | P3 | No        |
-| QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt | P2 | Yes       |
-| QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt | P3 | No        |
-| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt | P3 | Yes       |
-| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt | P2 | Yes       |
-| QUIZ-517 | Three domain tests check two behaviors each                                                                                   | E2 Tech Debt | P3 | No        |
-| QUIZ-518 | `sitQuestions` keeps going after a refused start                                                                              | E2 Tech Debt | P2 | No        |
-| QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt | P2 | No        |
-| QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt | P3 | No        |
-| QUIZ-521 | The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides                                           | E2 Tech Debt | P3 | No        |
-| QUIZ-522 | The CORS test sends the origin that it expects back                                                                           | E2 Tech Debt | P2 | No        |
-| QUIZ-523 | Two claim tests pass with or without the tenant that they stub                                                                | E2 Tech Debt | P2 | No        |
-| QUIZ-524 | No server test drives `DELETE /api/me` to success                                                                             | E2 Tech Debt | P2 | No        |
-| QUIZ-525 | The motion e2e test runs the whole game twice for two behaviors                                                               | E2 Tech Debt | P3 | No        |
-| QUIZ-526 | Two MMR tests in `game.test.ts` pass with wrong gains                                                                         | E2 Tech Debt | P2 | No        |
-| QUIZ-527 | The leadership "never runs out" test misses blank stems                                                                       | E2 Tech Debt | P2 | No        |
-| QUIZ-528 | The quiz descriptions break the one-sentence rule of QUIZ-121                                                                 | E2 Tech Debt | P3 | No        |
-| QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt | P3 | No        |
-| QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt | P3 | No        |
-| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                          | E2 Tech Debt | P3 | Yes       |
-| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                         | E2 Tech Debt | P3 | Yes       |
-| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                         | E2 Tech Debt | P3 | Yes       |
-| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                          | E2 Tech Debt | P3 | Yes       |
-| QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                      | E2 Tech Debt | P2 | No        |
-| QUIZ-537 | Two tests check less than their titles say                                                                     | E2 Tech Debt | P3 | No        |
-| QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                              | E2 Tech Debt | P3 | No        |
-| QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | Yes |
-| QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | Yes |
-| QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | Yes |
-| QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | Yes |
-| QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
-| QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
-| QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | Yes |
-| QUIZ-546 | Draw the flow graphic with Mermaid | E38 Study Material | P3 | Yes |
-| QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
-| QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
-| QUIZ-549 | Record the claim that contradicts a folklore row | E38 Study Material | P3 | No |
-| QUIZ-550 | Read a lesson as a short article in the author's voice | E38 Study Material | P3 | Yes |
-| QUIZ-551 | A session test fails at random in a full server run | E2 Tech Debt | P3 | No |
+| ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
+|----|-------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|----------|-----------|
+| QUIZ-001 | Fix `accuracyRate` contract mismatch                                                                                          | E1 Bug Fixes                                 | P0 | Yes       |
+| QUIZ-002 | Remove dead board-game movement code                                                                                          | E1 Bug Fixes                                 | P1 | Yes       |
+| QUIZ-003 | Handle fetch errors on the frontend                                                                                           | E1 Bug Fixes                                 | P1 | Yes       |
+| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files                                                                          | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue`                                                                  | E2 Tech Debt                                 | P1 | Yes       |
+| QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind                                                                    | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-007 | Add server-side session TTL / cleanup                                                                                         | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-008 | Clean up dead code in `game-runner.ts`                                                                                        | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-009 | Extract questioner factory from `game.ts`                                                                                     | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-010 | Author System Design question bank                                                                                            | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-011 | Author DevOps & Cloud question bank                                                                                           | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-012 | Author Agile & Team Practices question bank                                                                                   | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-013 | Author Security Awareness question bank                                                                                       | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-014 | Author Data Structures & Algorithms question bank                                                                             | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-015 | Author Frontend Specialisation question bank                                                                                  | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-016 | Author Code Quality & Clean Code question bank                                                                                | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-017 | Author Leadership & Communication Style question bank                                                                         | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-018 | Build System Design Quiz                                                                                                      | E4 New Quizzes                               | P1 | Yes       |
+| QUIZ-019 | Build DevOps & Cloud Quiz                                                                                                     | E4 New Quizzes                               | P1 | Yes       |
+| QUIZ-020 | Build Agile & Team Practices Quiz                                                                                             | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-021 | Build Security Awareness Quiz                                                                                                 | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-022 | Build Data Structures & Algorithms Quiz                                                                                       | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-023 | Build Frontend Specialisation Quiz                                                                                            | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-024 | Build Code Quality & Clean Code Quiz                                                                                          | E4 New Quizzes                               | P3 | Yes       |
+| QUIZ-025 | Build Leadership & Communication Style Quiz                                                                                   | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-026 | Design and implement session result storage                                                                                   | E5 Persistence                               | P0 | Yes       |
+| QUIZ-027 | Choose and integrate a persistence layer                                                                                      | E5 Persistence                               | P0 | Yes       |
+| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint                                                                                    | E5 Persistence                               | P0 | Skipped   |
+| QUIZ-029 | Add `GET /api/results` list endpoint                                                                                          | E5 Persistence                               | P1 | Yes       |
+| QUIZ-030 | Add quiz selection description / preview                                                                                      | E6 Candidate UX                              | P1 | No        |
+| QUIZ-031 | Show a per-question timer                                                                                                     | E6 Candidate UX                              | P1 | No        |
+| QUIZ-032 | Add shareable results link on Game Over screen                                                                                | E6 Candidate UX                              | P0 | No        |
+| QUIZ-033 | Collect candidate name and email before quiz                                                                                  | E6 Candidate UX                              | P1 | Skipped   |
+| QUIZ-034 | Prevent back-navigation and refresh mid-quiz                                                                                  | E6 Candidate UX                              | P2 | No        |
+| QUIZ-035 | Implement simple API key authentication for HR endpoints                                                                      | E7 HR Dashboard                              | P0 | No        |
+| QUIZ-036 | Build HR results dashboard page                                                                                               | E7 HR Dashboard                              | P1 | No        |
+| QUIZ-037 | Add cohort comparison view to the dashboard                                                                                   | E7 HR Dashboard                              | P2 | No        |
+| QUIZ-038 | Add aggregate statistics per quiz type                                                                                        | E7 HR Dashboard                              | P3 | No        |
+| QUIZ-039 | Move question answers out of client-side response                                                                             | E8 Anti-Cheat                                | P1 | No        |
+| QUIZ-040 | Add server-side per-question time enforcement                                                                                 | E8 Anti-Cheat                                | P2 | No        |
+| QUIZ-041 | Implement User Profile page with real data                                                                                    | E9 User Profile                              | P2 | No        |
+| QUIZ-042 | Add MMR trend chart to User Profile                                                                                           | E9 User Profile                              | P3 | No        |
+| QUIZ-043 | Add environment config for API host addresses                                                                                 | E10 Infrastructure                           | P1 | No        |
+| QUIZ-044 | Set up CI pipeline with test and build gates                                                                                  | E10 Infrastructure                           | P1 | Skipped   |
+| QUIZ-045 | Add database migration tooling                                                                                                | E10 Infrastructure                           | P1 | No        |
+| QUIZ-046 | Add production-ready logging and error tracking                                                                               | E10 Infrastructure                           | P2 | No        |
+| QUIZ-047 | Author Software Testing Practices self-assessment bank                                                                        | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-048 | Build Software Testing Practices Quiz                                                                                         | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-049 | Author Work Style & Character Traits question bank (99)                                                                       | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting)                                                                   | E4 New Quizzes                               | P2 | Yes       |
+| QUIZ-051 | Make the personality payload generic instead of per-quiz                                                                      | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-052 | Add Playwright end-to-end tests against the dev servers                                                                       | E10 Infrastructure                           | P1 | Yes       |
+| QUIZ-053 | Ignore a second answer click while the first is in flight                                                                     | E8 Anti-Cheat                                | P1 | Yes       |
+| QUIZ-054 | Extract the duplicated frontend test helpers into support/                                                                    | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-055 | Extract the server test harness into support/                                                                                 | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-056 | Wire up the coverage and mutation commands                                                                                    | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner                                                    | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-058 | Delete the unused d and f answers from the tiered banks                                                                       | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners                                                         | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner                                                               | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset                                                                       | E1 Bug Fixes                                 | P1 | Yes       |
+| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export                                                                      | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-063 | Bring the Security Awareness bank up to standard                                                                              | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-064 | Bring the System Design bank up to standard                                                                                   | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-065 | Bring the Agile & Team Practices bank up to standard                                                                          | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard                                                                    | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard                                                                       | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-068 | Bring the DevOps & Cloud bank up to standard                                                                                  | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-069 | Enable evidence citations for Frontend Specialisation                                                                         | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-070 | Enable evidence citations for Agile & Team Practices                                                                          | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers                                                           | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-072 | Bring the developer bank up to standard                                                                                       | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-073 | Auto-advance every quiz and drop the per-question review                                                                      | E1 Bug Fixes                                 | P0 | Yes       |
+| QUIZ-074 | Stop re-asking questions a player has already answered                                                                        | E11 Replayability                            | P0 | Yes       |
+| QUIZ-075 | Resume a player at the tier they reached                                                                                      | E11 Replayability                            | P1 | Yes       |
+| QUIZ-076 | Show a per-tag mastery map with the gaps visible                                                                              | E11 Replayability                            | P0 | Yes       |
+| QUIZ-077 | Rank a score against an anonymous cohort histogram                                                                            | E11 Replayability                            | P0 | Yes       |
+| QUIZ-078 | Let a player draft the topics they are asked about                                                                            | E11 Replayability                            | P2 | Yes       |
+| QUIZ-079 | Requeue the questions a player got wrong                                                                                      | E11 Replayability                            | P1 | Yes       |
+| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode                                                                     | E11 Replayability                            | P2 | Yes       |
+| QUIZ-081 | Add the grade-the-claim mode                                                                                                  | E11 Replayability                            | P3 | Yes       |
+| QUIZ-082 | Show a belief audit at the end of a run                                                                                       | E11 Replayability                            | P2 | Yes       |
+| QUIZ-083 | Author the first book-based question bank                                                                                     | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-084 | Open a prompting evidence ledger at L1                                                                                        | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-085 | Surface newly released banks so a drop is a reason to return                                                                  | E11 Replayability                            | P2 | Yes       |
+| QUIZ-110 | Key a finished result to the player who sat it                                                                                | E11 Replayability                            | P2 | Yes       |
+| QUIZ-086 | Expire a completed certification after a fixed period                                                                         | E11 Replayability                            | P3 | No        |
+| QUIZ-087 | Let a buyer assign a re-test to a group                                                                                       | E11 Replayability                            | P3 | No        |
+| QUIZ-088 | Give a player a result they can use outside the site                                                                          | E11 Replayability                            | P3 | No        |
+| QUIZ-114 | Close out the frontend interface audit                                                                                        | Frontend                                     | P3 | No        |
+| QUIZ-117 | Chase the intermittent failure in the full e2e run                                                                            | Frontend                                     | P3 | No        |
+| QUIZ-115 | Ease the result modals open                                                                                                   | Frontend                                     | P3 | No        |
+| QUIZ-116 | Ease the topic picker open                                                                                                    | Frontend                                     | P4 | No        |
+| QUIZ-112 | Give the two result modals one theme                                                                                          | Frontend                                     | P3 | No        |
+| QUIZ-113 | Add a guard against Tailwind utilities that no longer exist                                                                   | Frontend                                     | P3 | No        |
+| QUIZ-089 | Serve a licensed vendor the banks over a keyed API                                                                            | E12 Bank Licensing                           | P2 | No        |
+| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section                                                                     | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-091 | Make the answer buttons taller and easier to hit                                                                              | E6 Candidate Experience                      | P1 | No        |
+| QUIZ-092 | Open a security evidence ledger and take it to L2                                                                             | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-093 | Open a DSA evidence ledger and take it to L2                                                                                  | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-094 | Open a system design evidence ledger and take it to L2                                                                        | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-095 | Enable agile citations, which are recorded but unreachable                                                                    | E3 Question Banks                            | P1 | Yes       |
+| QUIZ-096 | Grade the code quality ledger at L2                                                                                           | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-097 | Grade the frontend ledger at L2                                                                                               | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-098 | Convert the Frontend bank to key its ledger                                                                                   | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-099 | Entering a name slowly 404s, because the session is gone                                                                      | E1 Bug Fixes                                 | P1 | Yes       |
+| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard                                                                              | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard                                                                           | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard                                                                              | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard                                                                               | E3 Question Banks                            | P3 | Yes       |
+| QUIZ-104 | Rehome the CSP question into the security bank                                                                                | E3 Question Banks                            | P3 | Skipped   |
+| QUIZ-105 | Make the Clean Code bank reachable by a player                                                                                | E3 Question Banks                            | P2 | Yes       |
+| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random                                                                       | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-107 | Shrink the session snapshot, which carries every unasked question                                                             | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed                                                                   | E1 Bug Fixes                                 | P1 | Yes       |
+| QUIZ-109 | The work-style e2e run times out about two runs in five                                                                       | E1 Bug Fixes                                 | P2 | No        |
+| QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts`                                                    | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-118 | Draw the Backend Developer track as a readable page                                                                           | E13 Role Tracks                              | P1 | Yes       |
+| QUIZ-119 | Put the tier a player reached on every branch node                                                                            | E13 Role Tracks                              | P1 | Yes       |
+| QUIZ-120 | Start a quiz from a track node and come back to it                                                                            | E13 Role Tracks                              | P1 | Yes       |
+| QUIZ-121 | Give each quiz a sentence saying what it measures                                                                             | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-122 | Roll the branches up into one Backend Developer rating                                                                        | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-123 | Put a cohort percentile beside each branch rating                                                                             | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-124 | Author the Databases and SQL bank                                                                                             | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-125 | Author the APIs and HTTP bank                                                                                                 | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-126 | Author the Concurrency bank                                                                                                   | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-127 | Author the Observability bank                                                                                                 | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone                                                                   | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-129 | Make a track linkable                                                                                                         | E13 Role Tracks                              | P4 | Yes       |
+| QUIZ-130 | `npm run build` in `domain` fails on stale citations                                                                          | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-131 | Ask for a name once, and keep it                                                                                              | E14 Accounts                                 | P1 | Yes       |
+| QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank                                                              | E14 Accounts                                 | P1 | Yes       |
+| QUIZ-133 | Credit each sampler answer to the bank it came from                                                                           | E14 Accounts                                 | P1 | Yes       |
+| QUIZ-134 | Log in and out with Auth0                                                                                                     | E14 Accounts                                 | P1 | Yes       |
+| QUIZ-135 | Take the player id from the verified token                                                                                    | E14 Accounts                                 | P0 | Yes       |
+| QUIZ-136 | Claim an anonymous history into the account                                                                                   | E14 Accounts                                 | P2 | Yes       |
+| QUIZ-137 | Offer the account at the end of the role test                                                                                 | E14 Accounts                                 | P2 | Yes       |
+| QUIZ-138 | Wipe an account and everything keyed to it                                                                                    | E14 Accounts                                 | P2 | Yes       |
+| QUIZ-139 | Decide whether anything about a user is stored locally                                                                        | E14 Accounts                                 | P3 | Yes       |
+| QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js`                                                                   | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-141 | A rejected session reads as "failed to load the track"                                                                        | E1 Bug Fixes                                 | P2 | No        |
+| QUIZ-142 | An unapplied migration loses data silently                                                                                    | E2 Tech Debt                                 | P1 | Yes       |
+| QUIZ-143 | Serve the frontend as static output instead of through Fastify                                                                | E10 Infrastructure                           | P2 | Yes       |
+| QUIZ-144 | Stop asking for a name at all                                                                                                 | E6 Candidate Experience                      | P2 | Yes       |
+| QUIZ-145 | A branch card promises a hit target it does not have                                                                          | E6 Candidate Experience                      | P3 | No        |
+| QUIZ-146 | The spine draws a ladder over a dependency graph                                                                              | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-147 | Nested radii are not concentric on either card                                                                                | E2 Tech Debt                                 | P4 | No        |
+| QUIZ-148 | A dashed border means two different things                                                                                    | E2 Tech Debt                                 | P4 | No        |
+| QUIZ-149 | Score a sitting by net MMR                                                                                                    | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-150 | Store net progress per branch                                                                                                 | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-151 | Rate a branch from its progress toward the threshold                                                                          | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-152 | Complete a branch, and score the role from progress                                                                           | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-153 | Draw a branch sitting at random across the four tiers                                                                         | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-154 | The role test writes a tier it can never read back                                                                            | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-155 | Recycle an exhausted branch instead of stranding the player                                                                   | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-156 | Stop comparing players to each other                                                                                          | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-157 | Drop the unused score_histogram table                                                                                         | E13 Role Tracks                              | P4 | Yes       |
+| QUIZ-158 | Offer only the topics that can fill a sitting                                                                                 | E15 Topic Selection                          | P2 | Yes       |
+| QUIZ-159 | Regroup the Testing tags into six categories                                                                                  | E15 Topic Selection                          | P2 | Yes       |
+| QUIZ-160 | Grow the Testing bank to twenty questions a category                                                                          | E15 Topic Selection                          | P2 | Yes       |
+| QUIZ-161 | Cut the topic pick limit from three to two                                                                                    | E15 Topic Selection                          | P3 | Yes       |
+| QUIZ-162 | Offer the topic picker on a track branch                                                                                      | E15 Topic Selection                          | P2 | Yes       |
+| QUIZ-163 | Decide what a drafted pick does once it runs dry                                                                              | E15 Topic Selection                          | P4 | Yes       |
+| QUIZ-164 | Decide whether every question must key a claim                                                                                | E16 Bank Depth                               | P1 | Yes       |
+| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many                                                            | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-166 | Hold the four tiers level                                                                                                     | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-167 | Report the questions that ask the same thing twice                                                                            | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-168 | Harvest the folklore the distractors need                                                                                     | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-169 | Evidence for what the bank already tests without a claim                                                                      | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-170 | Evidence for the categories the budget reports thinnest                                                                       | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-171 | Grow the bank, round 1 of four                                                                                                | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-172 | Grow the bank, round 2 of four                                                                                                | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-173 | Grow the bank, round 3 of four                                                                                                | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-174 | Grow the bank, round 4 of four                                                                                                | E16 Bank Depth                               | P2 | Yes       |
+| QUIZ-175 | Let a ledger hold more than ninety-nine claims                                                                                | E16 Bank Depth                               | P3 | Yes       |
+| QUIZ-176 | Build a bank once per request, not three times                                                                                | E16 Bank Depth                               | P3 | Yes       |
+| QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation                                                                           | E16 Bank Depth                               | P1 | Yes       |
+| QUIZ-178 | Group the architecture bank into five categories                                                                              | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor                                                            | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-180 | Take the architecture ledger to L3                                                                                            | E17 Architecture Bank Depth                  | P1 | Yes       |
+| QUIZ-181 | Harvest the folklore the architecture distractors need                                                                        | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-182 | Evidence for the two thinnest architecture categories                                                                         | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-183 | Grow the architecture bank, round 1 of five                                                                                   | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-184 | Grow the architecture bank, round 2 of five                                                                                   | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-185 | Grow the architecture bank, round 3 of five                                                                                   | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-186 | Grow the architecture bank, round 4 of five                                                                                   | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-187 | Offer architecture topics in the picker                                                                                       | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-188 | Map the architecture ledger to the bank at L4                                                                                 | E17 Architecture Bank Depth                  | P1 | Yes       |
+| QUIZ-189 | Evidence for the remaining three architecture categories                                                                      | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-190 | Grow the architecture bank, round 5 of five                                                                                   | E17 Architecture Bank Depth                  | P2 | Yes       |
+| QUIZ-191 | Check that the deployed bundle matches the frontend source                                                                    | E10 Infrastructure                           | P2 | No        |
+| QUIZ-192 | Group the observability bank into six categories                                                                              | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor                                                           | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-194 | Open an observability evidence ledger and take it to L2                                                                       | E18 Observability Bank Depth                 | P1 | Yes       |
+| QUIZ-195 | Take the observability ledger to L3                                                                                           | E18 Observability Bank Depth                 | P1 | Yes       |
+| QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations                                                      | E18 Observability Bank Depth                 | P1 | Yes       |
+| QUIZ-197 | Harvest the folklore the observability distractors need                                                                       | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-198 | Evidence for the three thinnest observability categories                                                                      | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-199 | Evidence for the remaining three observability categories                                                                     | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-200 | Map the observability ledger to the bank at L4                                                                                | E18 Observability Bank Depth                 | P1 | Skipped   |
+| QUIZ-201 | Grow the observability bank, round 1 of five                                                                                  | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-202 | Grow the observability bank, round 2 of five                                                                                  | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-203 | Grow the observability bank, round 3 of five                                                                                  | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-204 | Grow the observability bank, round 4 of five                                                                                  | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-205 | Grow the observability bank, round 5 of five                                                                                  | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-206 | Offer observability topics in the picker                                                                                      | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-207 | Write the bank-conversion skill before a third bank is converted                                                              | E2 Tech Debt                                 | P1 | Yes       |
+| QUIZ-208 | Rewrite the fourteen observability questions that key nothing                                                                 | E18 Observability Bank Depth                 | P2 | Yes       |
+| QUIZ-209 | The observability answers are guessable from their length                                                                     | E18 Observability Bank Depth                 | P1 | Yes       |
+| QUIZ-210 | Group the code quality bank into five categories                                                                              | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor                                                            | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-212 | Take the code quality ledger to L3                                                                                            | E19 Code Quality Bank Depth                  | P1 | Yes       |
+| QUIZ-213 | Rewrite the four legacy-code questions that key nothing                                                                       | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-214 | Harvest the folklore the code quality distractors need                                                                        | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-215 | Evidence for the three thinnest code quality categories                                                                       | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-216 | Evidence for the remaining two code quality categories                                                                        | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-217 | Map the code quality ledger to the bank at L4                                                                                 | E19 Code Quality Bank Depth                  | P1 | Yes       |
+| QUIZ-218 | Grow the code quality bank, round 1 of five                                                                                   | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-219 | Grow the code quality bank, round 2 of five                                                                                   | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-220 | Grow the code quality bank, round 3 of five                                                                                   | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-221 | Grow the code quality bank, round 4 of five                                                                                   | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-222 | Grow the code quality bank, round 5 of five                                                                                   | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-223 | Offer code quality topics in the picker                                                                                       | E19 Code Quality Bank Depth                  | P2 | Yes       |
+| QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line                                                    | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes                                                                  | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-226 | An inserted question silently reassigns every later citation in its file                                                      | E2 Tech Debt                                 | P1 | No        |
+| QUIZ-227 | Five code quality answers are guessable from their length                                                                     | E19 Code Quality Bank Depth                  | P2 | No        |
+| QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed                                                      | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-229 | Group the DevOps bank into five categories                                                                                    | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor                                                                  | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-231 | Bring the rookie  tier into the DevOps ledger                                                                                 | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile                                                                 | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-233 | Take the DevOps ledger to L3                                                                                                  | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-234 | Harvest the folklore the DevOps distractors need                                                                              | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-235 | Evidence for Release & Change Control                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-236 | Evidence for Environments & Reproducibility                                                                                   | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-237 | Take the three stocked lines to the gate                                                                                      | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-238 | Map the DevOps ledger to the bank at L4                                                                                       | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank                                                             | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-240 | Grow the DevOps bank, round 1 of five                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-241 | Offer DevOps topics in the picker                                                                                             | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-242 | Grow the DevOps bank, round 2 of five                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-243 | Grow the DevOps bank, round 3 of five                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-244 | Grow the DevOps bank, round 4 of five                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-245 | Grow the DevOps bank, round 5 of five                                                                                         | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-246 | Four DevOps answers are guessable from their length                                                                           | E20 DevOps Bank Depth                        | P2 | Yes       |
+| QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence                                                        | E2 Tech Debt                                 | P1 | No        |
+| QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank                                                                       | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-265 | Land the authoring-round scripts in a skill                                                                                   | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-249 | Group the agile bank into six categories                                                                                      | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-250 | Six agile answers are guessable from their length                                                                             | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor                                                                   | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-252 | Rewrite the four DORA questions in place                                                                                      | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-253 | Harvest the folklore the agile distractors need                                                                               | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-254 | Evidence for Estimation & Planning                                                                                            | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-255 | Evidence for Retrospectives & Improvement                                                                                     | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-256 | Evidence for Flow & Work-in-Progress                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-257 | Take Outcomes, Scaling and Teams to the gate                                                                                  | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-258 | Map the agile ledger to the bank                                                                                              | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-259 | Grow the agile bank, round 1 of five                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-260 | Offer agile topics in the picker                                                                                              | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-261 | Grow the agile bank, round 2 of five                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-262 | Grow the agile bank, round 3 of five                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-263 | Grow the agile bank, round 4 of five                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-264 | Grow the agile bank, round 5 of five                                                                                          | E21 Agile Bank Depth                         | P2 | Yes       |
+| QUIZ-266 | Open a databases evidence ledger and take it to L2                                                                            | E22 Databases Bank Depth                     | P1 | Yes       |
+| QUIZ-267 | Group the databases bank into six categories                                                                                  | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor                                                               | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-269 | Thirty-three databases answers are guessable from their length                                                                | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-270 | Take the databases ledger to L3                                                                                               | E22 Databases Bank Depth                     | P1 | Yes       |
+| QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations                                                          | E22 Databases Bank Depth                     | P1 | Skipped   |
+| QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth                     | P1 | Yes       |
+| QUIZ-273 | Harvest the folklore the databases distractors need                                                                           | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-274 | Evidence for the three thinnest databases categories                                                                          | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-275 | Take the remaining databases categories to the gate                                                                           | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-276 | Grow the databases bank, round 1 of five                                                                                      | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-277 | Offer databases topics in the picker                                                                                          | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-278 | Grow the databases bank, round 2 of five                                                                                      | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-279 | Grow the databases bank, round 3 of five                                                                                      | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-280 | Grow the databases bank, round 4 of five                                                                                      | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-281 | Grow the databases bank, round 5 of five                                                                                      | E22 Databases Bank Depth                     | P2 | Yes       |
+| QUIZ-282 | Group the security bank into six categories                                                                                   | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-283 | Hold the security tiers level and ratchet a per-category floor                                                                | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-284 | Nine security answers are guessable from their length                                                                         | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-285 | Take the security ledger to L3                                                                                                | E23 Security Bank Depth                      | P1 | Yes       |
+| QUIZ-286 | Harvest the folklore the security distractors need                                                                            | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-287 | Evidence for the three thinnest security categories                                                                           | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-288 | Take the remaining security categories to the gate                                                                            | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-289 | Map the security ledger to the bank at L4                                                                                     | E23 Security Bank Depth                      | P1 | Yes       |
+| QUIZ-290 | Grow the security bank, round 1 of five                                                                                       | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-291 | Offer the six security topics in the picker                                                                                   | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-292 | Grow the security bank, round 2 of five                                                                                       | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-293 | Grow the security bank, round 3 of five                                                                                       | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-294 | Grow the security bank, round 4 of five                                                                                       | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-295 | Grow the security bank, round 5 of five                                                                                       | E23 Security Bank Depth                      | P2 | Yes       |
+| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-297 | The tests reach a quiz through the tracks, not through the lobby                                                              | E13 Role Tracks                              | P1 | Yes       |
+| QUIZ-298 | The app opens on the Backend Developer track                                                                                  | E13 Role Tracks                              | P1 | Yes       |
+| QUIZ-299 | Delete the unreachable lobby                                                                                                  | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-300 | Three quizzes are unplaced                                                                                                    | E13 Role Tracks                              | P2 | Yes       |
+| QUIZ-301 | Two specs still wait on a question heading that can repeat                                                                    | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-302 | Delete the Clean Code bank                                                                                                    | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-303 | Delete the Data Structures & Algorithms bank                                                                                  | E13 Role Tracks                              | P3 | Yes       |
+| QUIZ-304 | The landmark e2e test reads the page before it renders                                                                        | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-305 | Take the prompting ledger to L2                                                                                               | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-306 | Open an AI-Assisted Developer track with a prompting branch                                                                   | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-307 | Let a player choose a track at `/`                                                                                            | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-308 | An unknown `?track=` id shows not found instead of the default track                                                          | E24 AI-Assisted Developer Track              | P3 | Yes       |
+| QUIZ-309 | Open a How LLMs Work evidence ledger at L2                                                                                    | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-310 | Add the How LLMs Work branch to the AI-Assisted Developer track                                                               | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-311 | Open a Context & Retrieval evidence ledger at L2                                                                              | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-312 | Add the Context & Retrieval branch to the AI-Assisted Developer track                                                         | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-313 | Open a Evaluating LLM Output evidence ledger at L2                                                                            | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-314 | Add the Evaluating LLM Output branch to the AI-Assisted Developer track                                                       | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-315 | Open a Building on LLM APIs evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-316 | Add the Building on LLM APIs branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-317 | Open a Reviewing AI-Generated Code evidence ledger at L2                                                                      | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-318 | Add the Reviewing AI-Generated Code branch to the AI-Assisted Developer track                                                 | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-319 | Open a AI-Assisted Workflow evidence ledger at L2                                                                             | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-320 | Add the AI-Assisted Workflow branch to the AI-Assisted Developer track                                                        | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-321 | Open a Responsible AI evidence ledger at L2                                                                                   | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-322 | Add the Responsible AI branch to the AI-Assisted Developer track                                                              | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-323 | Open a Agents & Tool Use evidence ledger at L2                                                                                | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-324 | Add the Agents & Tool Use branch to the AI-Assisted Developer track                                                           | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-325 | Open a AI Security evidence ledger at L2                                                                                      | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-326 | Add the AI Security branch to the AI-Assisted Developer track                                                                 | E24 AI-Assisted Developer Track              | P2 | Yes       |
+| QUIZ-327 | Open a Vibe Coding evidence ledger at L2                                                                                      | E25 Vibe and Agentic Coding                  | P2 | Yes       |
+| QUIZ-328 | Add the Vibe Coding branch to the AI-Assisted Developer track                                                                 | E25 Vibe and Agentic Coding                  | P2 | Yes       |
+| QUIZ-329 | Open an Agent Specs & Planning evidence ledger at L2                                                                          | E25 Vibe and Agentic Coding                  | P2 | Yes       |
+| QUIZ-330 | Add the Agent Specs & Planning branch to the AI-Assisted Developer track                                                      | E25 Vibe and Agentic Coding                  | P2 | Yes       |
+| QUIZ-331 | Take the agentic coding ledger to L3 on harnesses and unattended runs                                                         | E25 Vibe and Agentic Coding                  | P2 | Yes       |
+| QUIZ-332 | Group the Prompting bank into categories                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-333 | Hold the Prompting tiers level and ratchet a per-category floor                                                               | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-334 | Take the Prompting ledger to L3                                                                                               | E26 Prompting Bank Depth                     | P1 | Yes       |
+| QUIZ-335 | Harvest the folklore the Prompting distractors need                                                                           | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-336 | Evidence for the thinnest Prompting categories                                                                                | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-337 | Take the remaining Prompting categories to the gate                                                                           | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-338 | Map the Prompting ledger to the bank at L4                                                                                    | E26 Prompting Bank Depth                     | P1 | Yes       |
+| QUIZ-339 | Grow the Prompting bank, round 1 of five                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-340 | Offer the Prompting topics in the picker                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-341 | Grow the Prompting bank, round 2 of five                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-342 | Grow the Prompting bank, round 3 of five                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-343 | Grow the Prompting bank, round 4 of five                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-344 | Grow the Prompting bank, round 5 of five                                                                                      | E26 Prompting Bank Depth                     | P2 | Yes       |
+| QUIZ-345 | Group the How LLMs Work bank into categories                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-346 | Hold the How LLMs Work tiers level and ratchet a per-category floor                                                           | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-347 | Take the How LLMs Work ledger to L3                                                                                           | E27 How LLMs Work Bank Depth                 | P1 | Yes       |
+| QUIZ-348 | Harvest the folklore the How LLMs Work distractors need                                                                       | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-349 | Evidence for the thinnest How LLMs Work categories                                                                            | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-350 | Take the remaining How LLMs Work categories to the gate                                                                       | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-351 | Map the How LLMs Work ledger to the bank at L4                                                                                | E27 How LLMs Work Bank Depth                 | P1 | Yes       |
+| QUIZ-352 | Grow the How LLMs Work bank, round 1 of five                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-353 | Offer the How LLMs Work topics in the picker                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-354 | Grow the How LLMs Work bank, round 2 of five                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-355 | Grow the How LLMs Work bank, round 3 of five                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-356 | Grow the How LLMs Work bank, round 4 of five                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-357 | Grow the How LLMs Work bank, round 5 of five                                                                                  | E27 How LLMs Work Bank Depth                 | P2 | Yes       |
+| QUIZ-358 | Group the Context & Retrieval bank into categories                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-359 | Hold the Context & Retrieval tiers level and ratchet a per-category floor                                                     | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-360 | Take the Context & Retrieval ledger to L3                                                                                     | E28 Context & Retrieval Bank Depth           | P1 | Yes       |
+| QUIZ-361 | Harvest the folklore the Context & Retrieval distractors need                                                                 | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-362 | Evidence for the thinnest Context & Retrieval categories                                                                      | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-363 | Take the remaining Context & Retrieval categories to the gate                                                                 | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-364 | Map the Context & Retrieval ledger to the bank at L4                                                                          | E28 Context & Retrieval Bank Depth           | P1 | Yes       |
+| QUIZ-365 | Grow the Context & Retrieval bank, round 1 of five                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-366 | Offer the Context & Retrieval topics in the picker                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-367 | Grow the Context & Retrieval bank, round 2 of five                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-368 | Grow the Context & Retrieval bank, round 3 of five                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-369 | Grow the Context & Retrieval bank, round 4 of five                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-370 | Grow the Context & Retrieval bank, round 5 of five                                                                            | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-371 | Group the Evaluating LLM Output bank into categories                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-372 | Hold the Evaluating LLM Output tiers level and ratchet a per-category floor                                                   | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-373 | Take the Evaluating LLM Output ledger to L3                                                                                   | E29 Evaluating LLM Output Bank Depth         | P1 | Yes       |
+| QUIZ-374 | Harvest the folklore the Evaluating LLM Output distractors need                                                               | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-375 | Evidence for the thinnest Evaluating LLM Output categories                                                                    | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-376 | Take the remaining Evaluating LLM Output categories to the gate                                                               | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-377 | Map the Evaluating LLM Output ledger to the bank at L4                                                                        | E29 Evaluating LLM Output Bank Depth         | P1 | Yes       |
+| QUIZ-378 | Grow the Evaluating LLM Output bank, round 1 of five                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-379 | Offer the Evaluating LLM Output topics in the picker                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-380 | Grow the Evaluating LLM Output bank, round 2 of five                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-381 | Grow the Evaluating LLM Output bank, round 3 of five                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-382 | Grow the Evaluating LLM Output bank, round 4 of five                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-383 | Grow the Evaluating LLM Output bank, round 5 of five                                                                          | E29 Evaluating LLM Output Bank Depth         | P2 | Yes       |
+| QUIZ-384 | Group the Building on LLM APIs bank into categories                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-385 | Hold the Building on LLM APIs tiers level and ratchet a per-category floor                                                    | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-386 | Take the Building on LLM APIs ledger to L3                                                                                    | E30 Building on LLM APIs Bank Depth          | P1 | Yes       |
+| QUIZ-387 | Harvest the folklore the Building on LLM APIs distractors need                                                                | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-388 | Evidence for the thinnest Building on LLM APIs categories                                                                     | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-389 | Take the remaining Building on LLM APIs categories to the gate                                                                | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-390 | Map the Building on LLM APIs ledger to the bank at L4                                                                         | E30 Building on LLM APIs Bank Depth          | P1 | Yes       |
+| QUIZ-391 | Grow the Building on LLM APIs bank, round 1 of five                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-392 | Offer the Building on LLM APIs topics in the picker                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-393 | Grow the Building on LLM APIs bank, round 2 of five                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-394 | Grow the Building on LLM APIs bank, round 3 of five                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-395 | Grow the Building on LLM APIs bank, round 4 of five                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-396 | Grow the Building on LLM APIs bank, round 5 of five                                                                           | E30 Building on LLM APIs Bank Depth          | P2 | Yes       |
+| QUIZ-397 | Group the Reviewing AI-Generated Code bank into categories                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-398 | Hold the Reviewing AI-Generated Code tiers level and ratchet a per-category floor                                             | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-399 | Take the Reviewing AI-Generated Code ledger to L3                                                                             | E31 Reviewing AI-Generated Code Bank Depth   | P1 | Yes       |
+| QUIZ-400 | Harvest the folklore the Reviewing AI-Generated Code distractors need                                                         | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-401 | Evidence for the thinnest Reviewing AI-Generated Code categories                                                              | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-402 | Take the remaining Reviewing AI-Generated Code categories to the gate                                                         | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-403 | Map the Reviewing AI-Generated Code ledger to the bank at L4                                                                  | E31 Reviewing AI-Generated Code Bank Depth   | P1 | Yes       |
+| QUIZ-404 | Grow the Reviewing AI-Generated Code bank, round 1 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-405 | Offer the Reviewing AI-Generated Code topics in the picker                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-406 | Grow the Reviewing AI-Generated Code bank, round 2 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
+| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
+| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
+| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
+| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
+| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | No        |
+| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
+| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | No        |
+| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |
+| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
+| QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
+| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
+| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth           | P3 | Yes       |
+| QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
+| QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth           | P3 | No        |
+| QUIZ-491 | Generate a study page for each category of a ledger-backed bank                                                               | E38 Study Material                           | P3 | Skipped   |
+| QUIZ-492 | Show the folklore an area's distractors encode                                                                                | E38 Study Material                           | P3 | Yes       |
+| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
+| QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
+| QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
+| QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
+| QUIZ-497 | The grade-the-claim questioner test exceeds the test timeout                                                                  | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
+| QUIZ-498 | The Staff Developer MMR test caps the gain below the highest Staff question                                                   | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-499 | Eighteen test bodies fail the checks that the test validator added on 2026-11-01                                              | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-500 | Three frontend specs stub fetch and never unstub it                                                                           | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-501 | Four shapes pass the test validator that its rules mean to catch                                                              | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-502 | Six server specs set process.env inside a test and clean up at its end                                                        | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-503 | The test validator does not see a boolean collapsed by every, some or has                                                     | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-504 | The test validator reads a for-loop counter as a variable reassigned inside a test                                            | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-505 | The test validator does not scan hook callbacks, or helpers for ambient state                                                 | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-506 | Three weak-assertion shapes pass the test validator                                                                           | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-507 | The leak check does not follow a helper loaded with await import()                                                            | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-508 | Two e2e shapes read the page once and escape the validator                                                                    | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-509 | Four tests pass without checking what their titles claim                                                                      | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-510 | Four suites depend on inputs that the code under test reads and the test does not control                                     | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-511 | The root ESLint config does not load, so only the domain is linted                                                            | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-512 | No route test reaches the null progress of a branch with no bank                                                              | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-513 | Two "not asked again" tests compare questions by reference and never fail                                                     | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-514 | The double-click e2e test never runs its likert case                                                                          | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-515 | The test validator misses two shapes that make an assertion vacuous                                                           | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-516 | Thirteen assertions read the expected value from a name, six of them from the code under test                                 | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-517 | Three domain tests check two behaviors each                                                                                   | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-518 | `sitQuestions` keeps going after a refused start                                                                              | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-519 | The test validator does not scan `support/`, and `writing-tests` says it does                                                 | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-520 | The test validator reports one branch once for each nested helper                                                             | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-521 | The `hookFlow` warn case shows a machine-dependent setup, not a branch that decides                                           | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-522 | The CORS test sends the origin that it expects back                                                                           | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-523 | Two claim tests pass with or without the tenant that they stub                                                                | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-524 | No server test drives `DELETE /api/me` to success                                                                             | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-525 | The motion e2e test runs the whole game twice for two behaviors                                                               | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-526 | Two MMR tests in `game.test.ts` pass with wrong gains                                                                         | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-527 | The leadership "never runs out" test misses blank stems                                                                       | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-528 | The quiz descriptions break the one-sentence rule of QUIZ-121                                                                 | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-529 | The test validator misses shapes that the heuristic runs found                                                                | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-530 | `writing-tests` cites claims that do not say what its prose says                                                              | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-531 | Five test weaknesses that the heuristic runs read and did not run                                                             | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-532 | `writing-tests` still reads as a Vitest skill in a Jest codebase                                                              | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-533 | The test validator does not read assert-style asserts or hook sleeps                                                          | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-534 | `writing-tests` says nothing about hooks or a suite that runs built output                                                    | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-535 | `writing-tests` has no rule for loose equality or an expected value computed per row                                          | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-536 | The partial-credit rounding test lets one wrong rounding pass on each run                                                     | E2 Tech Debt                                 | P2 | No        |
+| QUIZ-537 | Two tests check less than their titles say                                                                                    | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-538 | The `computed` warning flags an array index and a sort comparator                                                             | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-539 | Read a lesson at its own link                                                                                                 | E38 Study Material                           | P3 | Yes       |
+| QUIZ-540 | Find a branch's lessons from the track page                                                                                   | E38 Study Material                           | P3 | Yes       |
+| QUIZ-541 | Link a question review to its lessons                                                                                         | E38 Study Material                           | P3 | Yes       |
+| QUIZ-542 | Write the first lesson batch                                                                                                  | E38 Study Material                           | P3 | Yes       |
+| QUIZ-543 | Reject an invalid lesson at build                                                                                             | E38 Study Material                           | P3 | Yes       |
+| QUIZ-544 | Draw the toggle and table graphics                                                                                            | E38 Study Material                           | P3 | Yes       |
+| QUIZ-545 | Draw the bars graphic with Chart.js                                                                                           | E38 Study Material                           | P3 | Yes       |
+| QUIZ-546 | Draw the flow graphic with Mermaid                                                                                            | E38 Study Material                           | P3 | Yes       |
+| QUIZ-547 | Extract the writing-a-lesson skill and close the first batch                                                                  | E38 Study Material                           | P3 | No        |
+| QUIZ-548 | The citation check can report stale after a Windows checkout                                                                  | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-549 | Record the claim that contradicts a folklore row                                                                              | E38 Study Material                           | P3 | Skipped   |
+| QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
+| QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
