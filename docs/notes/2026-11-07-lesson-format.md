@@ -1,6 +1,6 @@
 # Draft: the format of a lesson page
 
-Status: approved on 2026-11-07. Nothing is built. A line that says "you decided" or
+Status: approved on 2026-11-07. Built in E38, QUIZ-539 to QUIZ-547. A line that says "you decided" or
 "Decided" records a direct answer. The rest are proposals that you approved with the
 whole document.
 
@@ -66,7 +66,7 @@ component draws each `kind`. This gives four results:
 
 - Each graphic follows the app theme, including dark mode.
 - A fix to one component repairs every lesson.
-- The page does not need `v-html`.
+- The page uses `v-html` only for the SVG that Mermaid renders, with `securityLevel: 'strict'`.
 - A script can read each number and each label.
 
 ## The fixed page
@@ -375,6 +375,5 @@ each has my recommendation.
 
 ## Open items
 
-- The route and the data path to the page. The frontend has no router, and
-  `frontend/src/track-link.ts` reads `?track=` from the URL. I recommend `?lesson=`
-  in the same way. The data path needs a check.
+- Closed: the route is `?lesson=`, read by `frontend/src/lesson-link.ts`. The data
+  path is `GET /api/lessons/:id` (QUIZ-539).
