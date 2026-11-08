@@ -37,7 +37,7 @@ describe('GET /api/lessons?area=', () => {
         const body = JSON.parse(response.body);
 
         expect({ count: body.lessons.length, questionCount: body.lessons[0].questionCount, trackId: body.trackId })
-            .toEqual({ count: 24, questionCount: 1, trackId: 'ai-assisted-developer' });
+            .toEqual({ count: 26, questionCount: 1, trackId: 'ai-assisted-developer' });
     });
 
     it('gives an empty list and nulls for an unknown area', async () => {

@@ -76,6 +76,6 @@ describe('GET /api/track lessonCount', () => {
         const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] })
-            .toEqual({ agentic: 24, prompting: 0 });
+            .toEqual({ agentic: 26, prompting: 0 });
     });
 });

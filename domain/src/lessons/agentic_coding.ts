@@ -1382,3 +1382,103 @@ export const parallelAgentsOneRepo: Lesson = {
     ],
     close: 'Two coding agents given separate features in one repository succeeded less together than alone, about 30 percent less on average. Concurrent agent pull requests were common, and their merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. Coordinating parallel agents before they write beat detecting collisions afterward, and a partition by code cohesion beat file-based splits. This lesson does not cover what orchestration costs or when a team of agents helps, because other lessons cover those.',
 };
+
+export const whatOrchestrationCosts: Lesson = {
+    id: 'what-orchestration-costs',
+    area: 'agentic_coding',
+    title: 'What orchestration costs',
+    claimIds: ['agentic_coding-77', 'agentic_coding-117', 'agentic_coding-119', 'agentic_coding-120'],
+    headings: {
+        idea: 'The Part Around the Model',
+        show: 'Four Orchestration Choices',
+        why: 'Where the Cost Comes From',
+        evidence: 'What the Studies Measured',
+        apply: 'Paying Only for What Helps',
+        close: 'The Short Version',
+    },
+    idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task by 41 percent at equal completion quality.',
+    show: {
+        illustrative: false,
+        alt: 'A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Parallel multi-agent systems often ran slower than one agent. Self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens. A different harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality.',
+        graphic: {
+            kind: 'table',
+            columns: ['Orchestration choice', 'Result'],
+            rows: [
+                ['A mismatched communication topology, with the model held fixed', 'Coordination success fell from above 90 to below 30 percent'],
+                ['Parallel agents, against one agent', 'Often slower than one agent'],
+                ['Self-critique and self-improvement tools for each sub-agent in a hierarchy', 'Worse than the hierarchy alone, up to 3.4 times worse, at 1.8 to 2.7 times the tokens'],
+                ['A different orchestration harness, with the model held constant', '41 percent lower cost per task and 38 percent fewer tokens, at equal completion quality'],
+            ],
+        },
+    },
+    why: [
+        'Start with the architecture itself. Nine multi-agent frameworks ran on one fixed language model in MAFBench, in 2026. A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Orchestration also raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures. The abstract does not name the model, so we cannot say which model generation this covers.',
+        "Why would more workers run slower? Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel multi-agent systems often ran slower than one agent. That cost decomposition is the authors' own, from one 2026 study. Their author-built system, which forked workers from the orchestrator's session, reached 2.6 times the wall-time speed of Claude Code.",
+        'The third finding is about what each sub-agent carries. Self-critique and self-improvement tools given to each sub-agent in a hierarchy made results worse than the hierarchy alone, for every model family. Results were up to 3.4 times worse, at 1.8 to 2.7 times the tokens. That was six models from five families over 3,475 episodes in the CybORG CAGE-2 cyber-defense environment, in 2026, and not coding. In that study, programmatic state tracking gave the largest return per token.',
+        'The last finding is about the harness as a whole. With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
+        'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate, and each finding cites one source. The result on parallel agents is one study, and its cost decomposition is the authors\' own. The result on self-critique tools comes from cyber defense, not coding, and the harness result is an industry study of its own harness.',
+        },
+    ],
+    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no row names one.',
+    apply: [
+        { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77' },
+        { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117' },
+        { text: 'Measure results and tokens before you give each sub-agent in a hierarchy self-critique or self-improvement tools.', claimId: 'agentic_coding-119' },
+        { text: 'Compare orchestration harnesses on cost per task and tokens, with the model held constant.', claimId: 'agentic_coding-120' },
+        { text: 'Record the cost and the result of each run for each orchestration setup that you try.' },
+    ],
+    close: 'With the model held fixed, the architecture of a multi-agent framework changed its results sharply, and a mismatched topology dropped coordination success from above 90 to below 30 percent. Parallel agents often ran slower than one agent, and self-critique tools for each sub-agent made a hierarchy worse at more tokens. A different orchestration harness cut cost per task by 41 percent at equal completion quality. This lesson does not cover when a team of agents helps, because another lesson covers that.',
+};
+
+export const teamOfAgentsHelps: Lesson = {
+    id: 'when-a-team-of-agents-helps',
+    area: 'agentic_coding',
+    title: 'When a team of agents helps',
+    claimIds: ['agentic_coding-24', 'agentic_coding-99', 'agentic_coding-100', 'agentic_coding-108', 'agentic_coding-118'],
+    headings: {
+        idea: 'Before You Hire More Agents',
+        show: 'Tracing a Failure Back',
+        why: 'What Decides Whether a Team Helps',
+        evidence: 'What the Studies Measured',
+        apply: 'Deciding on a Team',
+        close: 'The Short Version',
+    },
+    idea: 'So you have a working agent, and someone suggests turning it into a team. When does that help, and what does it take to run one? The studies behind this lesson look at five parts of that question. The stronger the single agent, the less multi-agent coordination helps, and past a capability threshold more agents rarely improved results. When a team does fail, finding which agent and which step caused the failure is hard.',
+    show: {
+        illustrative: false,
+        alt: 'The best automated method identified the agent that caused a multi-agent failure 53.5 percent of the time, and the step 14.2 percent of the time.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-24',
+            unit: 'percent of the time identified',
+            bars: [{ label: 'Which agent', value: 53.5 }, { label: 'Which step', value: 14.2 }],
+            note: 'Best automated method, logs from 127 multi-agent systems, 2025.',
+        },
+    },
+    why: [
+        'Start with the agent that you already have. The stronger the single agent, the less multi-agent coordination helps. Single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results. That was 260 configurations over six benchmarks, five architectures and three LLM families in 2026, with prompts, tools and compute held constant. The threshold predicted the effect in 94 percent of the SWE-bench Verified and Terminal-Bench validation configurations.',
+        'What happens when the team follows a waterfall process? A waterfall process split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner. Semantic and validation errors grew while missing code fell. The third model, Claude-3.5-Haiku, rose 9.5 percent on the same 100 ClassEval tasks in 2025.',
+        "Handoffs between agents are the next part. A coding agent that takes over another agent's half-done task does far less work when the handoff carries context. Context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent. That was 724 takeover runs per successor model over 181 handoff points, with three successor models, in 2026. Effects on the solved rate were smaller and model-dependent.",
+        'Then there is the lead model that manages the team. A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
+        'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The result on the lead model is one study, and the other four findings each cite one source. The waterfall result covers class-level code generation on three models from 2025, and the threshold result held prompts, tools and compute constant.',
+        },
+    ],
+    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no row gives a number.',
+    apply: [
+        { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99' },
+        { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100' },
+        { text: "Pass context in the handoff when one coding agent takes over another agent's half-done task.", claimId: 'agentic_coding-108' },
+        { text: 'Check how a lead model grants privileges to its subagents, not only what it perceives.', claimId: 'agentic_coding-118' },
+        { text: 'Do not rely on an automated method alone to find the step that caused a multi-agent failure, since the best one found it 14.2 percent of the time.', claimId: 'agentic_coding-24' },
+        { text: 'Log which agent took each step, so that you can trace a failure back by hand.' },
+    ],
+    close: 'The stronger the single agent, the less multi-agent coordination helped, and past a capability threshold more agents rarely improved results. A waterfall split across role agents reorganized class-level code generation rather than improving it, and handoffs that carried context cut the work of the agent that took over. A lead model was limited more by how it granted privileges than by what it perceived, and the best automated method identified the step behind a team failure 14.2 percent of the time. This lesson does not cover how a group of agents compares with one agent at equal computation, because another lesson covers that.',
+};
