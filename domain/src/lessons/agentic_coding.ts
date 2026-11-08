@@ -1224,3 +1224,161 @@ export const whoCatchesMisalignment: Lesson = {
     ],
     close: 'Most visible misalignment with a coding agent was resolved by the developer, and 91.49 percent of resolutions needed explicit user correction. Users pushed back on agent output in half of all turns, and 59 percent of agent-produced code survived into user commits. Developers oversaw agents before, during and after a run, and they used passing tests as a guarantee of correctness. Experienced developers supervised agents as a staged loop. This lesson does not cover how to check a plan before a run or how to recover a run that drifted, because other lessons cover those.',
 };
+
+export const checkingPlanSteppingIn: Lesson = {
+    id: 'checking-a-plan-and-stepping-in',
+    area: 'agentic_coding',
+    title: 'Checking a plan and stepping in',
+    claimIds: ['agentic_coding-79', 'agentic_coding-80', 'agentic_coding-86', 'agentic_coding-81'],
+    headings: {
+        idea: 'The Signed-Off Plan',
+        show: 'Three Studies of Oversight',
+        why: 'What the Users Met',
+        evidence: 'What the Studies Measured',
+        apply: 'Checking and Stepping In',
+        close: 'The Short Version',
+    },
+    idea: "Have you ever read an agent's plan, nodded along, and clicked approve before the kettle boiled? This lesson asks what that approval does, and what happens when we try to step in once the run starts. The studies behind it look closely at that nod. Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution. With a computer-use agent, the oversight strategy changed how many problematic actions users met but not their ability to intervene.",
+    show: {
+        illustrative: false,
+        alt: 'Users of a plan-then-execute agent trusted plausible but flawed plans. The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene. When one person supervised several AI agents that depend on one another, less severe errors were masked and workload rose.',
+        graphic: {
+            kind: 'table',
+            columns: ['Study', 'Setting', 'Finding'],
+            rows: [
+                ['Plan-then-execute agent', '248 participants, six daily-assistant tasks, 2025', 'Users trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution'],
+                ['Computer-use agent', '48 participants, 192 live web sessions, 2026', 'The oversight strategy changed how many problematic actions users met, not their ability to intervene'],
+                ['Several dependent AI agents', '80 participants, a decision task, 2026', 'Less severe errors were masked, and workload rose'],
+            ],
+        },
+    },
+    why: [
+        "Start with the plan. Users of a plan-then-execute agent trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution. That was 248 participants on six daily-assistant tasks of different risk, in 2025, with a model that the abstract does not name. The plan was the agent's own, not a specification that the user wrote.",
+        'So in that study, a good plan alone was not enough. What about stepping in once the run starts? The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. That was 48 participants in 192 live web sessions, in 2026.',
+        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and the ledger notes that.',
+        'Then there is the case of one person and many agents. When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises. That was a mixed-methods study with 80 participants and AI teammates in a decision task, in 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents.',
+        'Notice where these studies were run. The plan study used daily-assistant tasks, the oversight study used live web sessions, and the third study used a decision task. None of the three watched a coding agent, so this lesson does not say that the same results hold for one.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. Each one comes from a single study: 248 participants in 2025, 48 participants in 192 sessions in 2026, and 80 participants in 2026. None of the three tasks was a coding task.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-81',
+        heading: 'The Myth of the Approved Plan',
+        text: "The belief is that approving an agent's plan before the run keeps the run safe. It is a tidy belief, because one approval feels like one decision made well. The evidence contradicts it. Plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans, with 2025 and 2026 agents.",
+    },
+    applyIntro: 'So how do we check a plan and step in? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says when to take back control, because no row gives a right moment.',
+    apply: [
+        { text: 'Do not take a plausible plan for a sound one, since users trusted plausible but flawed plans.', claimId: 'agentic_coding-79' },
+        { text: 'Stay involved in the execution after you approve a plan, since the agent did well only with a high-quality plan and the user involved in the execution.', claimId: 'agentic_coding-79' },
+        { text: 'Expect a change of oversight strategy to change how many problematic actions you meet, not your ability to intervene.', claimId: 'agentic_coding-80' },
+        { text: 'Expect less severe errors to be masked and your workload to rise when you supervise several agents that depend on one another.', claimId: 'agentic_coding-86' },
+        { text: 'Ask of each agent action whether it is safe, not only whether it is correct.' },
+    ],
+    close: 'Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution. The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. When one person supervised several AI agents that depend on one another, less severe errors were masked and workload rose. None of the three studies used a coding agent. This lesson does not cover how to recover a run that drifted, because another lesson covers that.',
+};
+
+export const recoveringDriftedRun: Lesson = {
+    id: 'recovering-a-run-that-drifted',
+    area: 'agentic_coding',
+    title: 'Recovering a run that drifted',
+    claimIds: ['agentic_coding-57', 'agentic_coding-68', 'agentic_coding-95'],
+    headings: {
+        idea: 'The Run That Wandered Off',
+        show: 'Chat History Against Checkpoints',
+        why: 'Drift, Restart and Undo',
+        evidence: 'What the Studies Measured',
+        apply: 'Getting a Run Back',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Recovery needs a checkpoint of the environment, not only of the conversation, and staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
+    show: {
+        illustrative: false,
+        alt: 'Recovery of an agent run from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-57',
+            unit: 'percent of cases correct',
+            bars: [{ label: 'Chat history', value: 8 }, { label: 'Env checkpoints', value: 100 }],
+            note: '2026-generation agents on shell and code-repair workloads.',
+        },
+    },
+    why: [
+        'Start with how a run goes wrong. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each.',
+        'So what helps a run that has started to drift? A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The ledger row does not say how that monitor spotted the drift, so this lesson does not say either.',
+        "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
+        'Then there is the recovery itself. Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
+        'The last finding is about the files themselves. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
+        'Put the three findings together, and notice what they leave out. None of them compares a restart with a rollback, and none says how far back a checkpoint must go. So this lesson does not rank the ways to recover a run.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The drift result comes from 22 frontier models on 108 tool-use tasks, and the result on checkpoints rests on two 2026 studies. The result on staged changes and snapshots comes from YoloFS, an author-built system of 2026.',
+        },
+    ],
+    applyIntro: 'So how do we get a run back? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a point at which to step in, because the annotators did not agree on one.',
+    apply: [
+        { text: 'Take checkpoints of the environment, not only of the conversation, when you plan to recover an agent run.', claimId: 'agentic_coding-57' },
+        { text: 'Watch for a run that drifts from the solution path, since failures on tasks the agent can solve grow gradually with that drift.', claimId: 'agentic_coding-68' },
+        { text: 'Try a monitor that restarts drifting runs at mid-trajectory, since one raised their success by 8.8 points.', claimId: 'agentic_coding-68' },
+        { text: 'Give an agent staged file changes and state snapshots, which let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.', claimId: 'agentic_coding-95' },
+        { text: 'Before a long run, note which files and services the agent can change, so that you know what a checkpoint must cover.' },
+    ],
+    close: 'Agent failures on tasks the agent can solve grew gradually as the trajectory drifted, and a monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. Recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. This lesson does not cover how to check a plan before a run, because another lesson covers that.',
+};
+
+export const parallelAgentsOneRepo: Lesson = {
+    id: 'parallel-agents-in-one-repository',
+    area: 'agentic_coding',
+    title: 'Parallel agents in one repository',
+    claimIds: ['agentic_coding-63', 'agentic_coding-64', 'agentic_coding-65', 'agentic_coding-116', 'agentic_coding-66'],
+    headings: {
+        idea: 'Two Agents, One Codebase',
+        show: 'How Often Merges Conflicted',
+        why: 'Collisions and How to Avoid Them',
+        evidence: 'What the Studies Measured',
+        apply: 'Running Agents Side by Side',
+        close: 'The Short Version',
+    },
+    idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
+    show: {
+        illustrative: false,
+        alt: 'Merges of concurrent agent pull requests conflicted in 19.8 percent of same-agent pairs and 41.7 percent of cross-agent pairs.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-64',
+            unit: 'percent of pairs whose merge conflicted',
+            bars: [{ label: 'Same-agent', value: 19.8 }, { label: 'Cross-agent', value: 41.7 }],
+            note: 'Textual conflicts only, 2025 to 2026 agents.',
+        },
+    },
+    why: [
+        'Start with the headline. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. That was over 600 collaborative tasks in 12 libraries with 2026 frontier agents. The causes were jammed communication, broken commitments and wrong expectations of the partner.',
+        'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
+        'Textual conflicts were counted at a larger scale. Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests. Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. That was 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents.',
+        'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
+        'How the work is split matters too. A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The result on agents that succeed less together rests on one benchmark, and the conflict counts rest on two sets of pull requests. The results on coordination up front and on partition by cohesion come from author-built systems, and the coordination scenarios were few.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-66',
+        heading: 'The Myth of Separate Files',
+        text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
+    },
+    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no row gives a number.',
+    apply: [
+        { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63' },
+        { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64' },
+        { text: 'Partition the scopes of parallel agents before they write, rather than detecting collisions afterward.', claimId: 'agentic_coding-65' },
+        { text: 'Keep a shared claim log for parallel agents, since one cut duplicated work from 78 to 0 percent.', claimId: 'agentic_coding-65' },
+        { text: 'Split a repository task by code cohesion rather than by file before parallel agents start.', claimId: 'agentic_coding-116' },
+        { text: 'Merge the work of parallel agents one change at a time, and run the tests after each merge.' },
+    ],
+    close: 'Two coding agents given separate features in one repository succeeded less together than alone, about 30 percent less on average. Concurrent agent pull requests were common, and their merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. Coordinating parallel agents before they write beat detecting collisions afterward, and a partition by code cohesion beat file-based splits. This lesson does not cover what orchestration costs or when a team of agents helps, because other lessons cover those.',
+};

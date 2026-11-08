@@ -3,7 +3,8 @@ import {
     agentLoopCost, agentMemoryKeeps, agentSaysDone, agentsActUnsafely, auditingAgentBenchmark, benchmarkScoreHides,
     enforceDoNotAsk, gamingTheVerifier, groupOfAgents, laterTurnBreaks, monitorsAndConfinement, rulesFadeInSession,
     toolReturnsAndServerClaims, toolSelection, whatApprovalCovers, whatDrivesAgentResult, whatRuleFileDoes, whyAgentsFail,
-    howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
+    howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment, checkingPlanSteppingIn, recoveringDriftedRun,
+    parallelAgentsOneRepo,
 } from './agentic_coding.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -11,4 +12,5 @@ export const allLessons: readonly Lesson[] = [
     toolReturnsAndServerClaims, benchmarkScoreHides, auditingAgentBenchmark, gamingTheVerifier, agentSaysDone,
     agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers, whatRuleFileDoes,
     rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
+    checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo,
 ];
