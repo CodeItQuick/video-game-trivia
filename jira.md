@@ -22494,6 +22494,16 @@ batch decides the same questions again.
 
 **Assumptions to confirm at the read:** "one more graphic similar to the table" means one more `table` in each lesson. The `apply` list is exempt from the paragraph rule.
 
+### QUIZ-551 · A session test fails at random in a full server run
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the QUIZ-550 implementer on 2026-11-08, and seen before in E28 on 2026-11-01. Neither run filed a ticket.
+
+`server/tests/session-continuity.test.js` "asks a question against an instance that never made the session" failed once in a full server run, and passed 3 of 3 runs alone. E28 saw it fail on a timeout under load. **The cost:** a red server suite that is not a product failure, the same cost as QUIZ-490 in the domain suite.
+
+**Acceptance Criteria:**
+- The cause is known: a timeout, shared state, or the order of the tests
+- Ten full server runs pass in a row
+
 ---
 
 ## Summary Table
@@ -23050,3 +23060,4 @@ batch decides the same questions again.
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
 | QUIZ-549 | Record the claim that contradicts a folklore row | E38 Study Material | P3 | No |
 | QUIZ-550 | Read a lesson as a short article in the author's voice | E38 Study Material | P3 | No |
+| QUIZ-551 | A session test fails at random in a full server run | E2 Tech Debt | P3 | No |
