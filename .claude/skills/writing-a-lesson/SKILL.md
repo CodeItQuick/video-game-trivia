@@ -155,7 +155,8 @@ A `myth` is optional. Use a `folklore` claim only if its boundary contradicts th
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
 plan names two, use the one whose boundary names a study of the lesson claims,
 and log the other one as dropped (log entry 50). If both boundaries do, use the
-myth that is the direct negation of a lesson claim (log entry 98).
+myth that is the direct negation of a lesson claim (log entry 98). A folklore
+row is free for a myth if the plan gives it to no lesson (log entry 215).
 
 Move a claim to another lesson of the plan instead of a drop when the move lets
 it serve that lesson's mechanism or myth. Log the move, and update the plan
