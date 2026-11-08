@@ -5,5 +5,5 @@ const agentic_coding_js_1 = require("./agentic_coding.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
-    agentic_coding_js_1.agentsActUnsafely,
+    agentic_coding_js_1.agentsActUnsafely, agentic_coding_js_1.enforceDoNotAsk, agentic_coding_js_1.monitorsAndConfinement, agentic_coding_js_1.whatApprovalCovers,
 ];

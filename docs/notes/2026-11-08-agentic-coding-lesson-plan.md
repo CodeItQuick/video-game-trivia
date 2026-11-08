@@ -39,7 +39,7 @@ to another lesson of the plan.
 | 9 | Guardrails & Permissions | How often agents act unsafely | -36, -37, -94, -98 | -38 |
 | 10 | Guardrails & Permissions | Enforce it, do not ask for it | -39, -122, -124, -127 | -40 |
 | 11 | Guardrails & Permissions | Monitors, confinement and their cost | -41, -56, -92, -121, -123 | -93 |
-| 12 | Guardrails & Permissions | What an approval covers | -59, -60, -61, -83, -96 | -62, -84 |
+| 12 | Guardrails & Permissions | What an approval covers | -59, -60, -61, -83, -96 | -62 |
 | 13 | Context Files & Memory | What a rule file does | -17, -18, -20 | -19 |
 | 14 | Context Files & Memory | Why rules fade inside a session | -14, -15, -125 | |
 | 15 | Context Files & Memory | What agent memory keeps | -69, -70, -71, -72, -76 | -73 |
