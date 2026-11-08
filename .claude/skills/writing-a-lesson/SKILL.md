@@ -126,6 +126,12 @@ name against the ledger file name before you conclude that the bank is done.
 The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
+If the area has no lesson yet, the first batch adds three things: a new
+`domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
+and entries in `domain/src/lessons/index.ts`, and the per-area count literal in
+`server/tests/role-track.test.js`. Check that `areaOf` of the branch id gives the
+area, so that the branch lists its lessons (log entry 161).
+
 ### 2. Choose one mechanism for each lesson
 
 Group the claims that explain one mechanism. Leave out a claim that answers a
@@ -176,6 +182,10 @@ rules from the log:
 - Say "one study" only where the boundary says so. The Sources column counts
   sources, not studies of one finding, so a source count is no study count
   (log entries 148 and 156).
+- If the ledger requires a model generation and a row names none, date the
+  finding by the year that its source was published ("a study published in
+  2024"), never as "a 2024 model". Say in the evidence paragraph that the row
+  names no model, and file the row as a ledger defect (log entry 164).
 
 ### 4. Write the lesson in the blog voice
 
@@ -231,6 +241,10 @@ It can serve an old build. Start `server/src/app.js` on another port from a
 script, and send the Playwright calls for port 3000 to that port (log entry 64).
 `app.js` loads the domain build once at start, so restart that server after each
 rebuild (log entry 81).
+
+If no frontend runs on 5173, start Vite on another port. The server allows only
+the 5173 origin, so the Playwright route must rewrite the CORS header of each
+API response (log entry 172).
 
 `BarsGraphic` wraps a bar label at 15 characters, so a long label draws whole at
 375 px. Before QUIZ-562 it clipped on the left (log entry 80).
