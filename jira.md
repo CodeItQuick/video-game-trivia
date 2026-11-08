@@ -52,7 +52,7 @@
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -21011,6 +21011,20 @@ Measured on 2026-11-01, before any change:
 | Claims | **73**: 4 `strong`, 53 `moderate`, 14 `folklore` |
 | Keyable claims | **57** |
 
+**E34 is complete, 2026-11-08.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 127 rows at L4, with
+105 keyable, 20 folklore and 1 contested. It started at 57 keyable and 14
+folklore, and three research passes ran 14 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **3.81 questions a
+claim** over 105 keyed claims. 39 of the 360 new questions record a folklore
+distractor. All three sharpening gates read 0 on all 400 questions. Two
+reviewers read every key against its claim, and the review fixed 14 questions
+in place, one of them a wrong key from E24. Nine claims sit at the ceiling of
+five. **Delegation & Oversight is nearest its ceiling**, with seven claims
+spent and 13 free slots. It is where the next pass on this bank starts, and it
+needs research first. `-26`, `-28` and `-30` duplicate `llm_apis` and
+are left to QUIZ-494.
+
 The tier order is junior, mid, senior, staff, which is the order
 `AgenticCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard
 and extreme. The ledger sits at L3 and its claims spread over every candidate
@@ -21512,8 +21526,36 @@ Guardrails & Permissions 23, Multi-Agent Coordination 14, Verification &
 Benchmarks 28. 6 questions record a folklore distractor: `-04`, `-38`, `-75`,
 `-81`, `-89` and `-104`. No new question keys `-26`, `-28`, `-30` or `-31`.
 Domain 527 and server 329 passing, and the domain linter reports 0 errors.
-`NOW.md`, the E34 completion paragraph and the E34 row in the epics table are
-left to the coordinator.
+
+**The full review read all 400 questions** against the keyed claim and its
+boundary. Two read-only reviewers took two tiers each. It found one wrong key
+from E24: staff `#3` keyed "Every 3 years" against a doubling of six to seven
+months, and it now keys "Every 7 months". Seven more questions were rewritten
+in place, with no index moved:
+
+- mid `#2`, whose key "Half or more" missed the 43 percent end, now "Over two
+  fifths"
+- mid `#68`, whose stem read more into the claim, now asks which kind of rule
+  hurt
+- staff `#2`, whose key "Better and cheaper" overstated "matched or beat",
+  now "Matched and cheaper"
+- staff `#96`, whose key was an inference, now asks what share of turns
+  changed state
+- senior `#23`, whose stem said "more oversight" where the claim compares
+  strategies
+- junior `#11`, whose option b "Most times" was defensible, and mid `#3`,
+  whose setup did not stand alone
+
+Six explanations lost a figure or a cause that the claim does not state:
+junior `#77` and `#92`, mid `#81`, senior `#10`, and staff `#13` and
+`#23`. Three near-repeats on one claim inside a tier stay, because each asks
+a different facet: junior `#10` and `#31`, mid `#17` and `#52`, and staff
+`#59` and `#71`. The reviewers also flagged explanations of the original
+forty that state more than the claim text. Those stay, because the reviewers
+read the claim text and not the sources. Entry diff against round 5 reads
+**3 added, 0 changed, 3 removed**, the three reworded stems. Length, friction
+and parallelism read 0 on all 400 questions. Domain 527 and server 329
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E34 row
