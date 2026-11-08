@@ -23201,7 +23201,7 @@ of it, and a wider flow loses nodes with no error.
 
 ## E39 — Prompting Lessons
 
-**E39 is complete, 2026-11-08.** Prompting has 35 lessons. Only the eight claims held for QUIZ-493 and ADR 0003 have no lesson. QUIZ-565 to QUIZ-576 wrote them in twelve batches, and the coordinator read each flagged sentence against its claim row. The runs added 15 gaps to `writing-a-lesson`, most on how to date a finding whose row names no model. They also found two lesson list defects, QUIZ-577 and QUIZ-578, and sixteen ledger rows with no model, QUIZ-579. All three are fixed. QUIZ-580 holds the last such row, `-130`, whose source text could not be fetched.
+**E39 is complete, 2026-11-08.** Prompting has 35 lessons. Only the eight claims held for QUIZ-493 and ADR 0003 have no lesson. QUIZ-565 to QUIZ-576 wrote them in twelve batches, and the coordinator read each flagged sentence against its claim row. The runs added 15 gaps to `writing-a-lesson`, most on how to date a finding whose row names no model. They also found two lesson list defects, QUIZ-577 and QUIZ-578, and sixteen ledger rows with no model, QUIZ-579. All three are fixed. QUIZ-580 named the model behind the last such row, `-130`, from a paper that cites its source.
 
 Filed on 2026-11-08, after E38 finished the Agents & Tool Use lessons. The user
 asked for a plan to write lessons for the Prompting bank.
@@ -23559,7 +23559,8 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 ---
 
 ### QUIZ-580 · Name the models behind prompting-130
-**Type:** Tech Debt | **Priority:** P4
+**Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commit `fe35506`. The `-130` boundary names DistilGPT2, from a 2026 paper that cites the study (arXiv 2604.16275, section II), because the primary text could not be fetched. The boundary says where the model name comes from. `politeness-and-tone` names DistilGPT2 and says that the result covers it only. `validate-ledger.mjs` passes, and `citation-entry-diff.mjs --area prompting` reads 0 added, 3 changed and 0 removed, all on the boundary of the three questions that key `-130` (log entries 328 and 329).
 **Discovered by:** QUIZ-579 on 2026-11-08. `prompting-130` (polite prompts mainly change the style of the answer) gives a year and no model. Its source [137] names no model in the Consensus abstract, and the IEEE and DOI pages returned empty, so QUIZ-579 left the row unchanged. The lesson `politeness-and-tone` dates the finding as a 2025 study.
 
 **Value alone:** the last prompting row without a model generation gets one, or a recorded reason why the source names none.
@@ -24154,4 +24155,4 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | No        |
+| QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |
