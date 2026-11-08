@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
+exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
 exports.whenChainOfThoughtHelps = {
     id: 'when-chain-of-thought-helps',
     area: 'prompting',
@@ -1116,4 +1116,169 @@ exports.personaWordingSimulatedPeople = {
         { text: 'Compare the answers of a simulated group with answers from real people before you rely on them.' },
     ],
     close: 'Across seven models in 2024, persona prompts varied model behavior more than 30 rewordings of "a helpful assistant". For a 70B model in 2024, persona variables explained less than 10 percent of the variance in human annotations, so a persona simulation gave only modest gains. In 2025, across five open models, interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one. This lesson does not cover politeness and tone, because the next lesson covers that.',
+};
+exports.politenessAndTone = {
+    id: 'politeness-and-tone',
+    area: 'prompting',
+    title: 'Politeness and tone',
+    claimIds: ['prompting-43', 'prompting-44', 'prompting-130', 'prompting-46'],
+    headings: {
+        idea: 'Saying Please to a Model',
+        show: 'Three Rows on Tone',
+        why: 'Accuracy, Direction and Style',
+        evidence: 'How Firm This Is',
+        apply: 'Choosing a Tone',
+        close: 'The Short Version',
+    },
+    idea: 'Do you say please to a model, just in case? Or do you write the prompt as a blunt order and hope that the model does not mind? Does a polite or a rude prompt change the answer at all, and if it does, in which direction? This lesson looks at three rows on those questions. The rows measured GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025, work on politeness in 2024, 2025 and 2026 across several languages, and a 2025 study of 150 prompt pairs.',
+    show: {
+        illustrative: false,
+        alt: 'On GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025, with a 2026 six-domain study, recent models were broadly robust to tone. Across 2024 to 2026 work, the direction of the politeness effect varied by model, language and model generation. In a 2025 study of 150 prompt pairs, polite prompts raised linguistic sophistication by 14.1 percent with smaller effects on accuracy.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the prompt varied', 'What the row found', 'Models and year'],
+            rows: [
+                ['Tone, in mixed-domain use', 'Broadly robust to tone: effects reached significance only in a subset of humanities tasks, and lost it when aggregated', 'GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU, 2025, plus a 2026 six-domain study'],
+                ['Polite against rude wording, in several languages', 'The direction of the effect varies by model, by language and by model generation', '2024 work in three languages, ChatGPT-4o in 2025, five models in 2026'],
+                ['Polite wording, in 150 semantically matched prompt pairs', 'Linguistic sophistication rose 14.1 percent, with smaller effects on accuracy', 'A 2025 study, with no model named'],
+            ],
+        },
+    },
+    why: [
+        'Start with the broad question: does tone move accuracy at all? The row on that question draws on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, and on a 2026 study across six domains. Its finding is that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. Tone effects reach significance only in a subset of humanities tasks, and they lose significance when aggregated. In the 2026 study, static emotional prefixes produced only small accuracy changes.',
+        'So is polite better than rude, or is it the reverse? The row on direction says that the direction of the politeness effect is not stable: it varies by model, by language and by model generation. In 2024, work on English, Chinese and Japanese found that rude prompts hurt. A 2025 test of ChatGPT-4o found that very rude prompts scored 84.8 percent against 80.8 percent for very polite ones. A 2026 study across five models and three languages found no universal direction.',
+        'If tone moves accuracy so little, what does it move? A 2025 study built 150 semantically matched prompt pairs. Polite prompts mainly changed the style of the answer: they raised linguistic sophistication by 14.1 percent, with smaller effects on accuracy. The row names no model, so this lesson gives the year of the study.',
+        'The three rows ask different things. The first asks whether tone moves accuracy at all, the second asks which way politeness pushes, and the third asks what polite wording changes. Each finding keeps its own models and year. This lesson does not join them into one rule.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The robustness result covers GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, with a 2026 study across six domains. The direction result draws on 2024 work in three languages, a 2025 test of ChatGPT-4o and a 2026 study of five models in three languages. The style result is a 2025 study of 150 prompt pairs whose row names no model, so this lesson gives the study year.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-46',
+        heading: 'The Myth of the Magic Tone',
+        text: 'The belief goes like this: politeness or pressure in a prompt reliably improves output quality. The ledger searched for this belief and found it contradicted. Tone effects on 2025 models were small and mostly not significant. Coercive tone on four deployed assistants compressed answers without measurable loss, and no direction holds across models and languages.',
+    },
+    applyIntro: 'So what do you do with the tone of a prompt? The first three steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect recent general-purpose models to be broadly robust to prompt tone in mixed-domain use, as on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025.', claimId: 'prompting-43' },
+        { text: 'Expect the direction of a politeness effect to vary by model, by language and by model generation, as a 2026 study across five models and three languages found no universal direction.', claimId: 'prompting-44' },
+        { text: 'Expect polite wording mainly to change the style of the answer, as it raised linguistic sophistication by 14.1 percent with smaller effects on accuracy in a 2025 study.', claimId: 'prompting-130' },
+        { text: 'Test a change of tone on your own task before you count on it.' },
+    ],
+    close: 'The row on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025 and a 2026 study finds that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. The direction of the politeness effect varied by model, by language and by model generation, from 2024 work in three languages to a 2026 study of five models. In a 2025 study, polite prompts mainly changed style, and raised linguistic sophistication by 14.1 percent with smaller effects on accuracy. This lesson does not cover emotional framing, tips and threats, because the next lesson covers that.',
+};
+exports.emotionTipsThreats = {
+    id: 'emotion-tips-and-threats',
+    area: 'prompting',
+    title: 'Emotion, tips and threats',
+    claimIds: ['prompting-116', 'prompting-117', 'prompting-119', 'prompting-120', 'prompting-126', 'prompting-121'],
+    headings: {
+        idea: 'Bribes, Warnings and Feelings',
+        show: 'Five Rows on Emotion, Tips and Threats',
+        why: 'What Emotional Framing Changed',
+        evidence: 'How Firm This Is',
+        apply: 'Using Emotion in a Prompt',
+        close: 'The Short Version',
+    },
+    idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five rows on those questions, and two of them point in different directions. The rows measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
+    show: {
+        illustrative: false,
+        alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            rows: [
+                ['Positive emotional framing', 'Answers more accurate and less toxic, and also more sycophantic', 'One 2026 study, prompt sets generated by GPT-4o mini'],
+                ['Joy or apathy framing, against fear framing', 'Up to 4.5 points higher on SuperGLUE', 'Five instruction-tuned open-weight models, 2026'],
+                ['Anxiety-inducing text', 'More biased answers', 'GPT-3.5, 2023'],
+                ['Negative emotional stimuli', 'Higher benchmark scores', '2023 and early 2024 models, among them GPT-4, in a 2024 study'],
+                ['An offered tip or a threat', 'No significant effect on benchmark accuracy, while single questions swing either way', 'Several 2025 models on GPQA and MMLU-Pro, 2025'],
+            ],
+        },
+    },
+    why: [
+        'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The row names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
+        'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. The boundary of that row adds that a 2026 study across six domains found such effects small overall.',
+        'Now the row that points the other way. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The row says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
+        'So does a negative emotion help or hurt? The 2026 row on joy, apathy and fear and the 2024 row on negative stimuli give different models, years and tasks, and this lesson picks neither. Each result keeps its own model and year.',
+        'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The row adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
+        'Then tips and threats. One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The positive-framing result is one 2026 study whose row names only GPT-4o mini, the model that generated the prompt sets, and the joy, apathy and fear result covers five instruction-tuned open-weight models in 2026. The anxiety result covers GPT-3.5 in 2023, and the negative-stimuli result covers five models including GPT-4 in a 2024 study, with a replication that found no such effect on later models. The tip and threat result is one 2025 report on several 2025 models.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-121',
+        heading: 'The Myth of the Tip',
+        text: 'The belief goes like this: offering to tip the model improves its answers. The ledger searched for this belief and found it contradicted. A 2025 report tested this commonly shared tactic on GPQA and MMLU-Pro with several 2025 models. It found no significant effect on benchmark accuracy.',
+    },
+    applyIntro: 'So what do you do with emotion, tips and threats? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded.',
+    apply: [
+        { text: 'Expect positive emotional framing to make answers more accurate and less toxic and also more sycophantic, as in one 2026 study.', claimId: 'prompting-116' },
+        { text: 'Expect joy or apathy framing to score up to 4.5 points higher than fear framing on SuperGLUE, as on five instruction-tuned open-weight models in 2026.', claimId: 'prompting-117' },
+        { text: 'Expect that anxiety-inducing text in a prompt can change model behavior beyond tone, as it increased GPT-3.5\'s biased answers in 2023.', claimId: 'prompting-119' },
+        { text: 'Before you reuse a negative emotional stimulus, note that it raised benchmark scores on 2023 and early 2024 models and that a replication found no such effect on later models.', claimId: 'prompting-120' },
+        { text: 'Expect an offered tip or a threat to have no significant effect on benchmark accuracy, as across several 2025 models in a 2025 report.', claimId: 'prompting-126' },
+        { text: 'Expect single questions to swing either way unpredictably, so a single-question demo proves nothing.', claimId: 'prompting-126' },
+        { text: 'Measure an emotional framing on a set of your own tasks before you keep it.' },
+    ],
+    close: 'In one 2026 study, positive emotional framing made answers more accurate and less toxic, and also more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE, while on 2023 and early 2024 models negative emotional stimuli raised benchmark scores. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers, and in a 2025 report an offered tip or a threat had no significant effect on benchmark accuracy. This lesson does not cover pressure and authority in a prompt, because the next lesson covers that.',
+};
+exports.pressureAndAuthority = {
+    id: 'pressure-and-authority',
+    area: 'prompting',
+    title: 'Pressure and authority',
+    claimIds: ['prompting-127', 'prompting-128', 'prompting-129', 'prompting-122'],
+    headings: {
+        idea: 'Leaning on the Model',
+        show: 'Three Rows on Pressure',
+        why: 'Urgency, Authority and Belief',
+        evidence: 'How Firm This Is',
+        apply: 'Pushing a Model, or Not',
+        close: 'The Short Version',
+    },
+    idea: 'A deadline in capital letters, a claim to be the senior engineer, a firm statement of what the answer must be: does pressure of that kind get a better answer from a model? Or does it only make the prompt louder? This lesson looks at three rows on urgency, authority and the wording of a user\'s belief. The rows measured five open-weight models in 2026, four frontier models in a 2026 study, and 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
+    show: {
+        illustrative: false,
+        alt: 'On five open-weight models in 2026, urgency framing lowered the correctness and security of generated code. In an exploratory 2026 study of GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, escalating authority and confirmatory framing lowered response quality. Across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026, the wording of a user belief changed whether the model followed it, and larger and instruction-tuned models followed it less.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            rows: [
+                ['Urgency framing in a code-generation prompt', 'Lower correctness and lower security of the generated code', 'Five open-weight models on LiveCodeBench and SWE-bench Verified, 2026'],
+                ['Escalating authority and confirmatory framing', 'Lower response quality in every frontier model tested', 'GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, an exploratory 2026 study'],
+                ['A user belief worded with certainty, evidence markers or tone', 'Changed whether the model followed it, and larger and instruction-tuned models followed it less', '16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters, 2026'],
+            ],
+        },
+    },
+    why: [
+        'Pressure here means wording that leans on the model: urgency, a claim of authority, or a firm statement of what the user already believes. The last lesson looked at emotion, tips and threats. This lesson looks at pressure of this kind, in three 2026 studies.',
+        'Start with urgency. A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
+        'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
+        'Then the wording of what a user believes. A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
+        'The three rows fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The urgency result covers eight persuasion tactics on five open-weight models in 2026. The authority result is an exploratory 2026 study of 100 responses from four frontier models, scored by an LLM judge. The belief-wording result covers 16 models from 1B to 30B parameters in 2026.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-122',
+        heading: 'The Myth of the Threat',
+        text: 'The belief goes like this: threatening the model makes it perform better. The ledger searched for this belief and found it contradicted. A public 2025 endorsement was tested in the same report that tested tipping, and showed no significant effect. Urgency framings in 2026 code-generation prompts lowered correctness and security.',
+    },
+    applyIntro: 'So what do you do when you want to push a model? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect urgency framing in a code-generation prompt to lower the correctness and the security of the generated code, as on five open-weight models in 2026.', claimId: 'prompting-127' },
+        { text: 'Expect escalating authority and confirmatory framing to lower response quality, as in every frontier model tested in an exploratory 2026 study.', claimId: 'prompting-128' },
+        { text: 'Expect the way a user words a belief, through certainty, evidence markers or tone, to change whether the model follows it, as across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.', claimId: 'prompting-129' },
+        { text: 'Expect larger and instruction-tuned models to follow such a belief less, as in that 2026 study.', claimId: 'prompting-129' },
+        { text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.' },
+    ],
+    close: 'In 2026, urgency framing in code-generation prompts lowered the correctness and the security of the code from five open-weight models. In an exploratory 2026 study, escalating authority and confirmatory framing lowered response quality in GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large. Across 16 models from 1B to 30B parameters in 2026, the wording of a user\'s belief changed whether the model followed it, and larger and instruction-tuned models followed it less. This lesson does not cover how a model holds up across many turns, because the next lesson covers that.',
 };
