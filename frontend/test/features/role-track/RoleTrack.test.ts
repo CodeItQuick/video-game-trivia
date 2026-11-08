@@ -26,6 +26,7 @@ const branch = (
   questionerType,
   dependsOn,
   built: true,
+  lessonCount: 0,
   rating: reached,
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
@@ -37,6 +38,7 @@ const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => (
   questionerType: null,
   dependsOn,
   built: false,
+  lessonCount: 0,
   rating: null,
   progress: null,
 });
@@ -60,6 +62,22 @@ const mountTrack = async () => {
 };
 
 afterEach(() => vi.unstubAllGlobals());
+
+describe('RoleTrack lessons link', () => {
+  it('links to the lessons of a branch that has some', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), lessonCount: 1 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-agentic-coding').attributes('href')).toBe('?lessons=agentic_coding');
+  });
+
+  it('shows no link on a branch without lessons', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-fundamentals').exists()).toBe(false);
+  });
+});
 
 describe('RoleTrack', () => {
   it('asks the server for the backend developer track by default', async () => {

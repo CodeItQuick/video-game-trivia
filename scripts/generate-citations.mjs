@@ -30,6 +30,7 @@ import { parseLedger } from '../.claude/skills/evidence-based-practice-questions
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LEDGER_DIR = join(ROOT, 'docs/research/practice');
 const OUT_FILE = join(ROOT, 'domain/src/generated/practice-citations.ts');
+const FOLKLORE_FILE = join(ROOT, 'domain/src/generated/folklore-claims.ts');
 
 // Areas whose citations reach players. Adding one here is the only code change
 // needed to roll out an area; everything else is derived from its ledger.
@@ -169,6 +170,39 @@ function collectArea(area) {
     return { byStem, perBank };
 }
 
+/** Every folklore row of a ledger, keyed or not. QUIZ-492: citationsByStem lists only keyed rows. */
+function folkloreOf(area) {
+    const ledger = parseLedger(readFileSync(join(LEDGER_DIR, `${area}.md`), 'utf8'));
+    return ledger.claims
+        .filter(claim => claim.grade === 'folklore')
+        .map(claim => ({ claimId: claim.id, claim: claim.claim, boundary: claim.boundary ?? '' }));
+}
+
+function renderFolklore(areas) {
+    const body = areas
+        .map(area => [area, folkloreOf(area)])
+        .filter(([, rows]) => rows.length > 0)
+        .map(([area, rows]) => `    ${JSON.stringify(area)}: ${indent(JSON.stringify(rows, null, 4), 4)},`)
+        .join('\n');
+
+    return `// GENERATED FILE - DO NOT EDIT.
+// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Edit the ledger and regenerate: npm run generate:citations
+// Areas included: ${areas.join(', ')}
+
+export type FolkloreClaim = {
+    claimId: string;
+    claim: string;
+    boundary: string;
+};
+
+/** The folklore rows of each area, including rows that no question keys. */
+export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
+${body}
+};
+`;
+}
+
 function indent(json, spaces) {
     return json.replace(/\n/g, `\n${' '.repeat(spaces)}`);
 }
@@ -250,10 +284,13 @@ function main(argv) {
 
     const output = render(areas, [...merged].sort(([a], [b]) => a.localeCompare(b)));
 
+    const folklore = renderFolklore(areas);
+
     if (checkOnly) {
         const current = existsSync(OUT_FILE) ? readFileSync(OUT_FILE, 'utf8') : '';
-        if (current !== output) {
-            console.error('\npractice-citations.ts is stale. Run: npm run generate:citations');
+        const currentFolklore = existsSync(FOLKLORE_FILE) ? readFileSync(FOLKLORE_FILE, 'utf8') : '';
+        if (current !== output || currentFolklore !== folklore) {
+            console.error('\npractice-citations.ts or folklore-claims.ts is stale. Run: npm run generate:citations');
             return 1;
         }
         console.log(`\n${cited} questions cited, generated file is up to date`);
@@ -267,6 +304,7 @@ function main(argv) {
 
     mkdirSync(dirname(OUT_FILE), { recursive: true });
     writeFileSync(OUT_FILE, output);
+    writeFileSync(FOLKLORE_FILE, folklore);
     console.log(`\n${cited} questions cited -> ${OUT_FILE.replace(ROOT, '.')}`);
     return 0;
 }

@@ -1,0 +1,28 @@
+import { describe, it, expect } from 'vitest';
+import { allLessons } from '../src/lessons/index.js';
+import type { Graphic } from '../src/lessons/lesson.js';
+import { toolSelection } from '../src/lessons/agentic_coding.js';
+
+const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
+
+describe('allLessons', () => {
+    it('lists the three lessons in order', () => {
+        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents']);
+    });
+});
+
+describe('the tool selection lesson toggle', () => {
+    it('shows 80 tools with 7 marked warn', () => {
+        const items = toggleStates()[0]!.items;
+
+        expect(items).toHaveLength(80);
+        expect(items.filter(item => item.mark === 'warn')).toHaveLength(7);
+    });
+
+    it('shows 5 tools with 1 marked good', () => {
+        const items = toggleStates()[1]!.items;
+
+        expect(items).toHaveLength(5);
+        expect(items.filter(item => item.mark === 'good')).toHaveLength(1);
+    });
+});

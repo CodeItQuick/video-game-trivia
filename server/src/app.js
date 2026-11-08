@@ -27,7 +27,11 @@ const { questionKey } = require('./question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
-const { trackById } = require('./domain/dist/role-track');
+const { trackById, roleTracks } = require('./domain/dist/role-track');
+const { allLessons } = require('./domain/dist/lessons/index');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
+const { folkloreFor } = require('./domain/dist/folklore');
+const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
@@ -534,6 +538,8 @@ fastify.get('/api/track', async function (request, reply) {
         questionerType: branch.questionerType,
         dependsOn: branch.dependsOn,
         built: branch.questionerType !== null,
+        // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
+        lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
@@ -574,6 +580,46 @@ fastify.get('/api/track', async function (request, reply) {
         })),
         branches
     });
+})
+/**
+ * QUIZ-540. The lessons of one area, and the branch and track they belong to.
+ * An unknown area gives an empty list and nulls.
+ */
+fastify.get('/api/lessons', async function (request, reply) {
+    const area = String(request.query.area ?? '');
+    const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
+    const branch = track?.branches.find(b => areaOf(b.id) === area);
+    reply.send({
+        lessons: lessonSummaries(allLessons, area, citationsByStem),
+        branchId: branch?.id ?? null,
+        trackId: track?.id ?? null
+    });
+})
+/**
+ * QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
+ */
+fastify.get('/api/folklore', async function (request, reply) {
+    const area = String(request.query.area ?? '');
+    const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
+    reply.send({ claims: folkloreFor(area), trackId: track?.id ?? null });
+})
+/**
+ * QUIZ-541. The lessons for each claim id. It names no player, so it needs no token.
+ */
+fastify.get('/api/lesson-index', async function (request, reply) {
+    reply.send(lessonIndex(allLessons));
+})
+/**
+ * QUIZ-539. A lesson with its claims, grades and sources, and how many
+ * questions the claims key. It names no player, so it needs no token.
+ */
+fastify.get('/api/lessons/:id', async function (request, reply) {
+    const lesson = allLessons.find(candidate => candidate.id === request.params.id);
+    if (!lesson) {
+        reply.code(404).send({ error: 'Lesson not available' });
+        return;
+    }
+    reply.send(buildLessonView(lesson, citationsByStem, roleTracks));
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

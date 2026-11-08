@@ -194,6 +194,17 @@ the threshold always has a sitting available and can never be stranded.
 Recycling grants nothing on its own, because a question contributes once, by its
 latest outcome.
 
+## Study
+
+**Lesson, added 2026-11-08** — a page of 600 to 900 words that teaches one
+mechanism from graded ledger claims of one bank. A lesson stores claim ids, not
+questions, and it never shows question text. A sitting never shows a lesson.
+The `writing-a-lesson` skill writes each batch.
+
+**A score measures study as well as prior knowledge.** A player can read a lesson
+before a sitting, and a lesson teaches the claims that key the questions. The
+user accepted this on 2026-11-07.
+
 ## Deliberately absent
 
 **No comparison between players.** A player is measured against the threshold of

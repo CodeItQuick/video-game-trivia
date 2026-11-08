@@ -2,6 +2,7 @@
 import { nextTick, ref, watch } from 'vue';
 import QuestionReview from '../../components/QuestionReview.vue';
 import type { QuestionReviewData } from '../../components/question-review-types';
+import type { LessonIndex } from '../lessons/lesson-types';
 
 const props = defineProps<{
   show: boolean;
@@ -32,9 +33,24 @@ const fetchQuestionHistory = async () => {
   }
 };
 
+// A separate request: the links are extra, so a failure leaves the index empty
+// and shows no error.
+const lessonIndex = ref<LessonIndex>({});
+
+const fetchLessonIndex = async () => {
+  try {
+    const response = await fetch(`${props.hostAddress}/api/lesson-index`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    lessonIndex.value = await response.json();
+  } catch {
+    lessonIndex.value = {};
+  }
+};
+
 watch(() => props.show, (newValue) => {
   if (newValue) {
     fetchQuestionHistory();
+    fetchLessonIndex();
   }
 }, { immediate: true });
 
@@ -107,6 +123,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
           v-for="(review, index) in reviews"
           :key="index"
           :review="review"
+          :lesson-index="lessonIndex"
           :heading="`Question ${index + 1}`"
           why-after-answers
           collapsible-why

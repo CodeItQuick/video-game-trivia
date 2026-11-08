@@ -1,0 +1,171 @@
+import { describe, it, expect, vi } from 'vitest';
+import { nextTick } from 'vue';
+import { mount } from '@vue/test-utils';
+import GraphicView from '../../../src/features/lessons/graphics/GraphicView.vue';
+import ToggleGraphic from '../../../src/features/lessons/graphics/ToggleGraphic.vue';
+import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vue';
+import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue';
+import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
+import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
+import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
+
+const mermaidRender = vi.hoisted(() => vi.fn());
+const mermaidInitialize = vi.hoisted(() => vi.fn());
+vi.mock('mermaid', () => ({ default: { initialize: mermaidInitialize, render: mermaidRender } }));
+
+vi.mock('vue-chartjs', () => ({
+  Bar: {
+    setup() {
+      throw new Error('canvas failed');
+    },
+  },
+}));
+
+const BARS = {
+  kind: 'bars' as const,
+  claimId: 'c1',
+  unit: '%',
+  bars: [{ label: 'Without', value: 13.62 }, { label: 'With', value: 43.13 }],
+};
+const COLORS = { bar: '#7a9', text: '#555' };
+
+const names = (count: number, prefix: string) =>
+  Array.from({ length: count }, (_, index) => ({ name: `${prefix}${index}` }));
+
+const TOGGLE = {
+  kind: 'toggle' as const,
+  prompt: 'Find where the session timeout is set.',
+  states: [
+    { label: '80 tools visible', caption: 'The 7 marked tools all search code.', items: names(80, 'many_') },
+    { label: '5 tools visible', caption: 'One search tool remains.', items: names(4, 'few_').concat({ name: 'grep_repo' }) },
+  ],
+};
+
+const itemCount = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.toggle-item').length;
+
+describe('ToggleGraphic', () => {
+  it('opens the first state, then the second on a click', async () => {
+    const wrapper = mount(ToggleGraphic, { props: { graphic: TOGGLE } });
+    expect(itemCount(wrapper)).toBe(80);
+    expect(wrapper.text()).toContain('The 7 marked tools all search code.');
+
+    await wrapper.findAll('button')[1].trigger('click');
+
+    expect(itemCount(wrapper)).toBe(5);
+    expect(wrapper.text()).toContain('One search tool remains.');
+  });
+
+  it('keeps the open state on a second click of the open control', async () => {
+    const wrapper = mount(ToggleGraphic, { props: { graphic: TOGGLE } });
+    const second = wrapper.findAll('button')[1];
+
+    await second.trigger('click');
+    await second.trigger('click');
+
+    expect(itemCount(wrapper)).toBe(5);
+  });
+
+  it('marks warn and good items with text', () => {
+    const marked = {
+      kind: 'toggle' as const,
+      prompt: 'p',
+      states: [{ label: 'a', caption: 'c', items: [{ name: 'x', mark: 'warn' as const }, { name: 'y', mark: 'good' as const }] }],
+    };
+    const wrapper = mount(ToggleGraphic, { props: { graphic: marked } });
+    expect(wrapper.findAll('.toggle-item').map(item => item.text())).toEqual(['! x', '+ y']);
+  });
+});
+
+describe('TableGraphic', () => {
+  it('shows each header and cell in a scrolling wrapper', () => {
+    const wrapper = mount(TableGraphic, { props: { graphic: { kind: 'table', columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] } } });
+    expect(wrapper.findAll('th[scope="col"]').map(cell => cell.text())).toEqual(['Tool', 'Job']);
+    expect(wrapper.findAll('td').map(cell => cell.text())).toEqual(['grep', 'search', 'cat', 'read']);
+    expect(wrapper.classes()).toContain('overflow-x-auto');
+  });
+});
+
+describe('barChartConfig', () => {
+  it('maps the bars to one dataset', () => {
+    const { data } = barChartConfig(BARS, COLORS);
+    expect(data.labels).toEqual(['Without', 'With']);
+    expect(data.datasets[0].data).toEqual([13.62, 43.13]);
+  });
+
+  it('starts the value axis at zero and sizes to the container', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.x.min).toBe(0);
+    expect(options.responsive).toBe(true);
+    expect(options.indexAxis).toBe('y');
+  });
+});
+
+describe('BarsGraphic', () => {
+  it('shows the alt text, the values and the note when the chart fails', async () => {
+    const wrapper = mount(BarsGraphic, { props: { graphic: { ...BARS, note: 'Measured on 40 runs.' }, alt: 'Bars alt text' } });
+    await nextTick();
+    expect(wrapper.text()).toContain('Bars alt text');
+    expect(wrapper.text()).toContain('13.62');
+    expect(wrapper.text()).toContain('Measured on 40 runs.');
+  });
+});
+
+const FLOW = {
+  kind: 'flow' as const,
+  nodes: [{ id: 'task', label: 'Task' }, { id: 'filter', label: 'The "filter"' }],
+  edges: [{ from: 'task', to: 'filter' }],
+  highlight: 'filter',
+};
+
+describe('mermaidSource', () => {
+  it('maps ids to short names, escapes quotes and styles the highlight', () => {
+    expect(mermaidSource(FLOW)).toBe(
+      'flowchart LR\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
+    );
+  });
+
+  it('writes an edge label', () => {
+    const source = mermaidSource({ ...FLOW, edges: [{ from: 'task', to: 'filter', label: 'Yes' }] });
+    expect(source).toContain('  n0 -->|"Yes"| n1');
+  });
+
+  it('throws for an edge to an unknown node', () => {
+    expect(() => mermaidSource({ ...FLOW, edges: [{ from: 'task', to: 'missing' }] })).toThrow('missing');
+  });
+});
+
+describe('FlowGraphic', () => {
+  it('shows the alt text and each label when Mermaid fails', async () => {
+    mermaidRender.mockRejectedValue(new Error('render failed'));
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Flow alt text'));
+    expect(wrapper.findAll('li').map(item => item.text())).toEqual(['Task', 'The "filter"']);
+  });
+
+  it('puts the SVG in a scrolling container with the alt label', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    expect(wrapper.classes()).toContain('overflow-x-auto');
+    expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
+  });
+
+  // Without useMaxWidth: false the SVG shrinks to 6.7 px text at 375 px and the container never scrolls.
+  // Without the base theme Mermaid ignores primaryColor and draws white text on a white node.
+  it('keeps the SVG at full size and uses the theme colors', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    expect(mermaidInitialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: false } }),
+    );
+  });
+});
+
+describe('GraphicView', () => {
+  it('draws a flow graphic with FlowGraphic', () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg></svg>' });
+    const wrapper = mount(GraphicView, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    expect(wrapper.findComponent(FlowGraphic).exists()).toBe(true);
+  });
+});

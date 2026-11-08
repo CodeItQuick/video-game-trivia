@@ -42,6 +42,17 @@ export const mockFetchStatus = (status: number) => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
 };
 
+/**
+ * Answers `body` to every URL except the one that contains `failingPath`,
+ * which is rejected like a server that is down.
+ */
+export const mockFetchRejectingPath = (failingPath: string, body: Record<string, unknown>) => {
+  vi.stubGlobal('fetch', vi.fn((url: string) =>
+    url.includes(failingPath)
+      ? Promise.reject(new Error('network down'))
+      : Promise.resolve({ ok: true, json: () => Promise.resolve(body) })));
+};
+
 /** Answers each call with the next response, then repeats the last one. */
 export const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
   let call = 0;

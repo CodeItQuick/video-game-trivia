@@ -1,17 +1,18 @@
 <script setup lang="ts">
 
-import {ref} from "vue";
+import {defineAsyncComponent, ref} from "vue";
 import Navbar from '../components/Navbar.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
+import { lessonLinkFromLocation } from '../lesson-link';
 import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found';
+type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore';
 
 /**
  * QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -22,11 +23,20 @@ type HomePage = 'role-track' | 'not-found';
  * An id nothing recognises opens a not-found screen rather than a guess.
  */
 const trackLink = trackFromLocation(window.location.search);
+// QUIZ-539. A lesson link wins over the track param and opens no track.
+const lessonLink = lessonLinkFromLocation(window.location.search);
+const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
+const requestedLessonArea: string | null = lessonLink.kind === 'list' ? lessonLink.area : null;
+const requestedFolkloreArea: string | null = lessonLink.kind === 'folklore' ? lessonLink.area : null;
+const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
+const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
+const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
 const requestedTrack: string | null =
-  trackLink.kind === 'track' ? trackLink.id
+  requestedLesson || requestedLessonArea || requestedFolkloreArea ? null
+  : trackLink.kind === 'track' ? trackLink.id
   : trackLink.kind === 'none' ? DEFAULT_TRACK.id
   : null;
-const homePage: HomePage = requestedTrack ? 'role-track' : 'not-found';
+const homePage: HomePage = requestedLesson ? 'lesson' : requestedLessonArea ? 'lesson-list' : requestedFolkloreArea ? 'folklore' : requestedTrack ? 'role-track' : 'not-found';
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -150,6 +160,20 @@ const handleBackToGame = () => {
           />
         </div>
 
+        <!-- QUIZ-539. A lesson is read outside any sitting. -->
+        <div v-else-if="currentPage === 'lesson' && requestedLesson">
+          <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" />
+        </div>
+
+        <!-- QUIZ-540. The lessons of one branch. -->
+        <div v-else-if="currentPage === 'lesson-list' && requestedLessonArea">
+          <LessonList :host-address="props.hostAddress" :area="requestedLessonArea" />
+        </div>
+
+        <!-- QUIZ-492. The folklore of one area. -->
+        <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
+          <FolkloreList :host-address="props.hostAddress" :area="requestedFolkloreArea" />
+        </div>
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>

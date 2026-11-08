@@ -1,0 +1,65 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { readyApp } from './support/app.js';
+
+/** QUIZ-539. A lesson is served from the domain build, with no player or token. */
+let app;
+
+beforeEach(async () => {
+    app = (await readyApp()).fastify;
+});
+
+describe('GET /api/lessons/:id', () => {
+    it('serves the tool selection lesson with its question count', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+
+        expect(JSON.parse(response.body).questionCount).toBe(1);
+    });
+
+    it('answers 404 for a lesson that does not exist', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
+
+        expect(response.statusCode).toBe(404);
+    });
+});
+
+describe('GET /api/lesson-index', () => {
+    it('lists the lessons that teach a claim', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lesson-index' });
+
+        expect(JSON.parse(response.body)['agentic_coding-26'])
+            .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool' }]);
+    });
+});
+
+describe('GET /api/lessons?area=', () => {
+    it('lists the lessons of the area with the track that owns it', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
+        const body = JSON.parse(response.body);
+
+        expect({ count: body.lessons.length, questionCount: body.lessons[0].questionCount, trackId: body.trackId })
+            .toEqual({ count: 3, questionCount: 1, trackId: 'ai-assisted-developer' });
+    });
+
+    it('gives an empty list and nulls for an unknown area', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=nope' });
+
+        expect(JSON.parse(response.body)).toEqual({ lessons: [], branchId: null, trackId: null });
+    });
+});
+
+describe('GET /api/folklore', () => {
+    it('serves the 8 folklore claims of agent_specs and the track', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=agent_specs' });
+        const body = JSON.parse(response.body);
+
+        expect(body.claims).toHaveLength(8);
+        expect(body.claims[0].claimId).toBe('agent_specs-08');
+        expect(body.trackId).toBe('ai-assisted-developer');
+    });
+
+    it('serves no claims for an area outside the AI track', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=security' });
+
+        expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
+    });
+});

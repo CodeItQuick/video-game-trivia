@@ -1,10 +1,22 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { QuestionReviewData, PracticeCitation } from './question-review-types';
+import type { QuestionReviewData } from './question-review-types';
+import { gradeClass } from './grade-class';
+import type { LessonIndex } from '../features/lessons/lesson-types';
 
 const props = defineProps<{
   review: QuestionReviewData;
+  lessonIndex?: LessonIndex;
 }>();
+
+// One entry per lesson, however many claims of the review it teaches.
+const lessons = computed(() => {
+  const byId = new Map<string, { id: string; title: string }>();
+  for (const citation of props.review.citations ?? []) {
+    for (const lesson of props.lessonIndex?.[citation.claimId] ?? []) byId.set(lesson.id, lesson);
+  }
+  return [...byId.values()];
+});
 
 const keyCitations = computed(() =>
   (props.review.citations ?? []).filter(citation => citation.role === 'key')
@@ -12,18 +24,6 @@ const keyCitations = computed(() =>
 const folkloreCitations = computed(() =>
   (props.review.citations ?? []).filter(citation => citation.role === 'distractor')
 );
-
-// Green and red already mean correct and incorrect on this screen, so grades
-// use a separate range. 'contested' must look hedged: the ledger uses it for
-// claims where the evidence genuinely disagrees.
-const gradeClass = (grade: PracticeCitation['grade']) => ({
-  strong: 'bg-sky-500/30 text-sky-900',
-  moderate: 'bg-indigo-500/30 text-indigo-900',
-  contested: 'bg-amber-500/30 text-amber-900',
-  folklore: 'bg-gray-500/30 text-gray-900',
-  unsupported: 'bg-gray-500/30 text-gray-900',
-  retired: 'bg-gray-500/30 text-gray-900',
-}[grade]);
 </script>
 
 <template>
@@ -65,6 +65,20 @@ const gradeClass = (grade: PracticeCitation['grade']) => ({
         </span>
       </div>
       <p class="italic">{{ citation.claim }}</p>
+    </div>
+
+    <div v-if="lessons.length" class="mt-4">
+      <h5 class="text-sm font-semibold mb-1">Learn more</h5>
+      <ul class="space-y-1">
+        <li v-for="lesson in lessons" :key="lesson.id" class="text-sm">
+          <a
+            :href="`?lesson=${lesson.id}`"
+            class="underline hover:no-underline"
+            target="_blank"
+            rel="noopener"
+          >{{ lesson.title }}</a>
+        </li>
+      </ul>
     </div>
   </div>
 </template>

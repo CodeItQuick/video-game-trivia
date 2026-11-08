@@ -1,0 +1,92 @@
+import type { PracticeCitation } from '../generated/practice-citations.js';
+import type { RoleTrack } from '../role-track.js';
+import type { Lesson } from './lesson.js';
+
+export type Citations = Readonly<Record<string, PracticeCitation[]>>;
+
+export type LessonClaim = {
+    claimId: string;
+    claim: string;
+    grade: PracticeCitation['grade'];
+    boundary: string;
+    sources: PracticeCitation['sources'];
+};
+
+export type LessonView = Lesson & {
+    claims: LessonClaim[];
+    questionCount: number;
+    branchId: string | null;
+    trackId: string | null;
+};
+
+/** The first citation seen for each claim id. */
+export function claimsById(citations: Citations): Map<string, PracticeCitation> {
+    const byId = new Map<string, PracticeCitation>();
+    for (const stemCitations of Object.values(citations)) {
+        for (const citation of stemCitations) {
+            if (!byId.has(citation.claimId)) byId.set(citation.claimId, citation);
+        }
+    }
+    return byId;
+}
+
+/** A branch id uses '-', a ledger area uses '_'. */
+export function areaOf(branchId: string): string {
+    return branchId.replaceAll('-', '_');
+}
+
+export function buildLessonView(lesson: Lesson, citations: Citations, tracks: readonly RoleTrack[]): LessonView {
+    const byId = claimsById(citations);
+    const claims = lesson.claimIds.flatMap(claimId => {
+        const found = byId.get(claimId);
+        return found
+            ? [{ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources }]
+            : [];
+    });
+
+    // A stem counts once, and only when a listed claim carries the lesson's area.
+    const questionCount = Object.values(citations).filter(stemCitations =>
+        stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)
+    ).length;
+
+    let branchId: string | null = null;
+    let trackId: string | null = null;
+    for (const track of tracks) {
+        const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
+        if (branch) {
+            branchId = branch.id;
+            trackId = track.id;
+            break;
+        }
+    }
+
+    return { ...lesson, claims, questionCount, branchId, trackId };
+}
+
+export type LessonSummary = { id: string; title: string; questionCount: number };
+
+/** The lessons of one area, as list rows. Reuses the view's question count. */
+export function lessonSummaries(lessons: readonly Lesson[], area: string, citations: Citations): LessonSummary[] {
+    return lessons
+        .filter(lesson => lesson.area === area)
+        .map(lesson => ({
+            id: lesson.id,
+            title: lesson.title,
+            questionCount: buildLessonView(lesson, citations, []).questionCount,
+        }));
+}
+
+/** The lessons that teach each claim, in lesson order. */
+export function lessonIndex(lessons: readonly Lesson[]): Record<string, { id: string; title: string }[]> {
+    const index: Record<string, { id: string; title: string }[]> = {};
+    for (const lesson of lessons) {
+        for (const claimId of lesson.claimIds) {
+            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+        }
+    }
+    return index;
+}
+
+export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
+    return lessons.filter(lesson => lesson.area === area).length;
+}

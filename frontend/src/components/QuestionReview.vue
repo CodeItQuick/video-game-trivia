@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import QuestionEvidence from './QuestionEvidence.vue';
 import type { QuestionReviewData } from './question-review-types';
+import type { LessonIndex } from '../features/lessons/lesson-types';
 
 const props = withDefaults(defineProps<{
   review: QuestionReviewData;
@@ -11,6 +12,7 @@ const props = withDefaults(defineProps<{
   whyAfterAnswers?: boolean;
   // Fold Why away behind a toggle. Useful in a list of ten reviews.
   collapsibleWhy?: boolean;
+  lessonIndex?: LessonIndex;
 }>(), {
   whyAfterAnswers: false,
   collapsibleWhy: false,
@@ -53,11 +55,11 @@ const hasWhy = computed(() =>
       >
         <details v-if="collapsibleWhy">
           <summary class="font-bold cursor-pointer select-none">Why</summary>
-          <QuestionEvidence :review="review" class="mt-2" />
+          <QuestionEvidence :review="review" :lesson-index="lessonIndex" class="mt-2" />
         </details>
         <template v-else>
           <h4 class="font-bold mb-2">Why</h4>
-          <QuestionEvidence :review="review" />
+          <QuestionEvidence :review="review" :lesson-index="lessonIndex" />
         </template>
       </div>
 
