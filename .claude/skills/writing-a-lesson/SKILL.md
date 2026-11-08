@@ -173,6 +173,9 @@ rules from the log:
 - Give a number from the boundary with its model name. Do not compute a gain (log
   lines 11 and 35).
 - State the limit of a claim if a reader can apply it too widely (log entry 18).
+- Say "one study" only where the boundary says so. The Sources column counts
+  sources, not studies of one finding, so a source count is no study count
+  (log entries 148 and 156).
 
 ### 4. Write the lesson in the blog voice
 
