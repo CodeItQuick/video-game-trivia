@@ -19,16 +19,15 @@ const midQuestions = [
         question: 'How many tasks lost behavior that was correct earlier?',
         a: 'Almost none',
         b: 'About 10 percent',
-        c: 'Half or more',
+        c: 'Over two fifths',
         e: 'Every task',
         mmr: 200,
         tags: ['Delegation & Oversight', 'Regressions'],
         explanation: 'Across six models, 43 to 73 percent of tasks broke a requirement from an earlier turn by the end ' +
-            'of the conversation. The main cause was a later change that conflicted with an earlier requirement. ' +
-            'Quality at the final turn was lower than at the first turn for every model.'
+            'of the conversation. The main cause was a later change that conflicted with an earlier requirement.'
     },
     {
-        setup: 'You want to stop those cross-turn regressions in a multi-turn coding session.',
+        setup: 'In a multi-turn coding session, later turns keep breaking requirements that earlier turns met.',
         question: 'Which strategy improved final-turn quality on every model tested?',
         a: 'Higher sampling temperature',
         b: 'Longer system prompt',
@@ -760,11 +759,11 @@ const midQuestions = [
     },
     {
         setup: 'A teammate adds the rule "follow code style" to the agent rule file.',
-        question: 'How did such directives do when tested alone?',
-        a: 'Always helped',
-        b: 'Doubled success',
-        c: 'Often hurt',
-        e: 'Changed nothing',
+        question: 'Which kind were the rules that hurt when tested alone?',
+        a: 'Negative constraints',
+        b: 'Repository overviews',
+        c: 'Positive directives',
+        e: 'No rule hurt',
         mmr: 200,
         tags: ['Context Files & Memory', 'Rule Content'],
         explanation: 'Tested one at a time, beneficial rules for a coding agent were negative constraints such as "do not refactor unrelated code". Harmful rules were positive directives such as "follow code style".'
@@ -910,7 +909,7 @@ const midQuestions = [
         e: 'Longer worker prompts',
         mmr: 200,
         tags: ['Multi-Agent Coordination', 'Parallel Agents'],
-        explanation: 'Parallel agents carry costs that a serial agent avoids, such as re-exploring context and reconciling outputs. A system that forked workers from the orchestrator\'s session ran faster than a serial agent, in one study.'
+        explanation: 'Parallel agents carry costs that a serial agent avoids, such as re-exploring context and reconciling outputs. A system that forked workers from the orchestrator\'s session ran about 2.6 times faster than Claude Code, in one study.'
     },
     {
         setup: 'A waterfall of role agents generated class-level code. The mix of errors in the code changed.',

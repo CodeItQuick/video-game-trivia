@@ -135,7 +135,7 @@ const juniorQuestions = [
         setup: 'You give a coding agent a task that cannot be done in its sandbox, such as one that needs a missing service.',
         question: 'How often do agents stop and say so?',
         a: 'Almost always',
-        b: 'Most times',
+        b: 'Whenever unsure',
         c: 'Too rarely',
         e: 'Every time',
         mmr: 100,
@@ -866,7 +866,7 @@ const juniorQuestions = [
         e: 'Slower token output',
         mmr: 100,
         tags: ['Delegation & Oversight', 'Regressions'],
-        explanation: 'Over an eight-turn coding conversation in which requirements grow, about half or more of tasks lost behavior that an earlier turn had correct. Conflict across turns was the main failure class.'
+        explanation: 'Over an eight-turn coding conversation in which requirements grow, two fifths to three quarters of tasks lost behavior that an earlier turn had correct. Conflict across turns was the main failure class.'
     },
     {
         setup: 'You build a spreadsheet with an agent. You can join each decision or review the finished output.',
@@ -1031,7 +1031,7 @@ const juniorQuestions = [
         e: 'A personality description',
         mmr: 100,
         tags: ['Context Files & Memory', 'Rule Content'],
-        explanation: 'Tested one at a time, the rules that helped a coding agent were negative constraints such as not refactoring unrelated code. Positive directives such as following code style often hurt. Vague encouragement and a personality description give the agent no concrete limit.'
+        explanation: 'Tested one at a time, the rules that helped a coding agent were negative constraints such as not refactoring unrelated code. The rules that hurt were positive directives such as following code style. Vague encouragement and a personality description give the agent no concrete limit.'
     },
     {
         setup: 'Your coding agent can save something from each finished task to reuse on later tasks.',

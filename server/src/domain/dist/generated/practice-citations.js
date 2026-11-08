@@ -7116,25 +7116,6 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "How did such directives do when tested alone?": [
-        {
-            "area": "agentic_coding",
-            "claimId": "agentic_coding-18",
-            "claim": "Individually beneficial rules for a coding agent were negative constraints such as \"do not refactor unrelated code\", and individually harmful rules were positive directives such as \"follow code style\"",
-            "grade": "moderate",
-            "boundary": "The same 2026 study as `-17`, over 25,532 scraped rules. Harmful rules did not visibly accumulate damage in ensemble",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 18,
-                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
-                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
-                    "authors": "Xing Zhang et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "How did such judgments do against real retrieval?": [
         {
             "area": "context_retrieval",
@@ -50026,6 +50007,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did changing the strategy fail to improve?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-80",
+            "claim": "The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late",
+            "grade": "moderate",
+            "boundary": "48 participants in 192 live web sessions, 2026. Users judged whether an action was correct, not whether it was safe, and upfront plan approval reduced scrutiny at run time. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Comparing Human Oversight Strategies for Computer-Use Agents",
+                    "url": "https://consensus.app/papers/details/4b90b3288d635b8aa73b3cf6a3af6e36/?utm_source=claude_desktop",
+                    "authors": "Chao-Ran Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did chat tuning do to them?": [
         {
             "area": "llm_fundamentals",
@@ -91833,25 +91833,6 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "What failed to improve with more oversight?": [
-        {
-            "area": "agentic_coding",
-            "claimId": "agentic_coding-80",
-            "claim": "The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late",
-            "grade": "moderate",
-            "boundary": "48 participants in 192 live web sessions, 2026. Users judged whether an action was correct, not whether it was safe, and upfront plan approval reduced scrutiny at run time. One study",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 99,
-                    "title": "Comparing Human Oversight Strategies for Computer-Use Agents",
-                    "url": "https://consensus.app/papers/details/4b90b3288d635b8aa73b3cf6a3af6e36/?utm_source=claude_desktop",
-                    "authors": "Chao-Ran Chen et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What fails most often before any test runs?": [
         {
             "area": "ai_code_review",
@@ -117014,6 +116995,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of turns changed such state?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-57",
+            "claim": "Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints",
+            "grade": "moderate",
+            "boundary": "2026-generation agents on shell and code-repair workloads, models not named in the returned abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Crab: A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes",
+                    "url": "https://consensus.app/papers/details/746aec554a455a0ca681c3173410161a/?utm_source=claude_desktop",
+                    "authors": "Tian-Yuan Wu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 72,
+                    "title": "AgentRewind: Recoverable Execution for Long-Horizon LLM Agents",
+                    "url": "https://consensus.app/papers/details/bea04d720b1659648bd40174c226b494/?utm_source=claude_desktop",
+                    "authors": "Yu Zhuang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share passed reliably at Meta?": [
         {
             "area": "ai_code_review",
@@ -134970,32 +134977,6 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "Which checkpoint policy does that finding favor?": [
-        {
-            "area": "agentic_coding",
-            "claimId": "agentic_coding-57",
-            "claim": "Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints",
-            "grade": "moderate",
-            "boundary": "2026-generation agents on shell and code-repair workloads, models not named in the returned abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 71,
-                    "title": "Crab: A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes",
-                    "url": "https://consensus.app/papers/details/746aec554a455a0ca681c3173410161a/?utm_source=claude_desktop",
-                    "authors": "Tian-Yuan Wu et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 72,
-                    "title": "AgentRewind: Recoverable Execution for Long-Horizon LLM Agents",
-                    "url": "https://consensus.app/papers/details/bea04d720b1659648bd40174c226b494/?utm_source=claude_desktop",
-                    "authors": "Yu Zhuang et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which checks matter most?": [
         {
             "area": "security",
@@ -142475,6 +142456,25 @@ exports.citationsByStem = {
                     "title": "Shared Selective Persistent Memory for Agentic LLM Systems",
                     "url": "https://consensus.app/papers/details/070be86754455969ada4163e5208b8bd/?utm_source=claude_desktop",
                     "authors": "Sanjana Pedada et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which kind were the rules that hurt when tested alone?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-18",
+            "claim": "Individually beneficial rules for a coding agent were negative constraints such as \"do not refactor unrelated code\", and individually harmful rules were positive directives such as \"follow code style\"",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-17`, over 25,532 scraped rules. Harmful rules did not visibly accumulate damage in ensemble",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
+                    "authors": "Xing Zhang et al.",
                     "year": 2026
                 }
             ]

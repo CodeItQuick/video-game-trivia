@@ -125,7 +125,7 @@ const seniorQuestions = [
         e: 'Far better',
         mmr: 300,
         tags: ['Multi-Agent Coordination', 'Multi-Agent'],
-        explanation: 'Groups of 15 frontier models reached 30.1 percent accuracy against 80.7 percent for one agent with ' +
+        explanation: 'Across 15 frontier models, groups reached 30.1 percent accuracy against 80.7 percent for one agent with ' +
             'complete information. Agents converged early on the facts they shared and did not ask about what others ' +
             'might know. The gap widened as groups grew.'
     },
@@ -263,7 +263,7 @@ const seniorQuestions = [
     },
     {
         setup: 'Users oversee a computer-use agent in live web sessions under different oversight strategies.',
-        question: 'What failed to improve with more oversight?',
+        question: 'What did changing the strategy fail to improve?',
         a: 'Agent speed',
         b: 'Page accuracy',
         c: 'Timely intervention',

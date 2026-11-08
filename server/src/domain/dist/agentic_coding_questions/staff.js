@@ -19,20 +19,20 @@ const staffQuestions = [
         question: 'How did the fixed pipeline compare on resolution and cost?',
         a: 'Worse and cheaper',
         b: 'Better but costlier',
-        c: 'Better and cheaper',
+        c: 'Matched and cheaper',
         e: 'Worse and costlier',
         mmr: 400,
         tags: ['Agent Loops & Tools', 'Scaffolding'],
         explanation: 'On SWE-bench Lite the pipeline resolved 32.00 percent of issues at 0.70 dollars each with GPT-4o, ' +
-            'the best result among open-source approaches at the time and at lower cost. An agent loop that chooses ' +
+            'which matched or beat the open-source agents of the time at lower cost. An agent loop that chooses ' +
             'its own actions is one design, not a requirement, and a simpler baseline is worth measuring first.'
     },
     {
         setup: 'Your roadmap assumes agent autonomy keeps growing, measured as the human task length agents finish half the time.',
         question: 'How often has that task length doubled?',
         a: 'Every month',
-        b: 'Every 7 months',
-        c: 'Every 3 years',
+        b: 'Every 3 years',
+        c: 'Every 7 months',
         e: 'No doubling seen',
         mmr: 400,
         tags: ['Agent Loops & Tools', 'Task Length'],
@@ -162,7 +162,7 @@ const staffQuestions = [
         e: 'Not at all',
         mmr: 400,
         tags: ['Guardrails & Permissions', 'Approval Gates'],
-        explanation: 'Reviewers who labeled agent actions agreed only moderately, so an approval gate has no single correct label to aim at. A model of a tiring reviewer also found that more escalations do not keep raising safety.'
+        explanation: 'Reviewers who labeled agent actions agreed only moderately, so an approval gate has no single correct label to aim at.'
     },
     {
         setup: 'You ask frontier models to write a least-privilege policy, the minimum permissions, for each terminal task.',
@@ -272,7 +272,7 @@ const staffQuestions = [
         e: 'Quite closely',
         mmr: 400,
         tags: ['Delegation & Oversight', 'Intervention'],
-        explanation: 'Trained annotators on SWE-bench Verified traces agreed only slightly above chance on where a human would intervene. A monitor that restarted drifting runs did raise success, so the trigger can be automated even where people disagree.'
+        explanation: 'Trained annotators on SWE-bench Verified traces agreed only slightly above chance on where a human would intervene. A monitor that restarted drifting runs at mid-trajectory still raised their success.'
     },
     {
         setup: 'You classify the visible misalignments between developers and coding agents by their consequence.',
@@ -1067,15 +1067,15 @@ const staffQuestions = [
         explanation: 'Coding agents completed tasks that copilot users might not have and reduced effort, while users struggled to follow what the agent did. The study tested one agent and one copilot, so its results extend to other tools only cautiously.'
     },
     {
-        setup: 'Most turns of your agent runs change no state that recovery needs, and checkpoints are costly.',
-        question: 'Which checkpoint policy does that finding favor?',
-        a: 'Every single turn',
-        b: 'Chat history only',
-        c: 'State-changing turns only',
-        e: 'Final turn only',
+        setup: 'You log which turns of your agent runs change any state that a recovery would need.',
+        question: 'What share of turns changed such state?',
+        a: 'Nearly all turns',
+        b: 'About half of turns',
+        c: 'Under a quarter',
+        e: 'Every single turn',
         mmr: 400,
         tags: ['Delegation & Oversight', 'Recovery'],
-        explanation: 'Recovery needs a checkpoint of the environment, not only of the conversation, since chat history alone recovered correctly in few cases. Over three quarters of turns changed no recovery-relevant state, so checkpoints at state-changing turns cover what recovery needs.'
+        explanation: 'Recovery needs a checkpoint of the environment, not only of the conversation, since chat history alone recovered correctly in few cases. Over three quarters of turns changed no recovery-relevant state.'
     },
     {
         setup: 'A monitor sees your tool-use agent drift off the solution path midway through a run.',
