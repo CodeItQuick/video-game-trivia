@@ -23071,7 +23071,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-559 · Write the oversight and parallel agent lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `88fa71a`. Three `agentic-coding` lessons: `checking-a-plan-and-stepping-in` (table, claims -79, -80, -86, myth -81, 721 words), `recovering-a-run-that-drifted` (bars, -57, -68, -95, 731 words) and `parallel-agents-in-one-repository` (bars, -63, -64, -65, -116, myth -66, 729 words). No claim moved. The batch changed one sentence in its own read, and the coordinator read changed two (log entries 137 to 148). No page scrolls sideways at 375 px, and no new defect or skill gap. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-558
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23745,7 +23746,7 @@ of it, and a wider flow loses nodes with no error.
 | QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | Yes       |
 | QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
-| QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
+| QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | Yes       |
 | QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
 | QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
 | QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | No        |
