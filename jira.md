@@ -22326,7 +22326,7 @@ its ceiling, which is where the next pass on this bank starts.
 them. QUIZ-553 to QUIZ-560 wrote 23 lessons in eight batches, and each batch
 was read sentence by sentence against its claim rows. The user waived the read
 of each batch on 2026-11-08 and reads the work before the push. The runs added
-13 gaps to `writing-a-lesson`. They also found four graphic defects, QUIZ-561
+14 gaps to `writing-a-lesson`. They also found four graphic defects, QUIZ-561
 to QUIZ-564, and all four are fixed: flows draw top down and fit their column,
 edge labels read clearly, bar labels wrap, and bars show their unit.
 
