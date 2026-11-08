@@ -2,10 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.allLessons = void 0;
 const agentic_coding_js_1 = require("./agentic_coding.js");
+const prompting_js_1 = require("./prompting.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
     agentic_coding_js_1.agentsActUnsafely, agentic_coding_js_1.enforceDoNotAsk, agentic_coding_js_1.monitorsAndConfinement, agentic_coding_js_1.whatApprovalCovers, agentic_coding_js_1.whatRuleFileDoes,
     agentic_coding_js_1.rulesFadeInSession, agentic_coding_js_1.agentMemoryKeeps, agentic_coding_js_1.howAgentsUseSkills, agentic_coding_js_1.stepByStepOrAllAtOnce, agentic_coding_js_1.whoCatchesMisalignment,
     agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepo, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
+    prompting_js_1.whenChainOfThoughtHelps, prompting_js_1.askingModernModelToReason, prompting_js_1.whatInsideChainMatters,
 ];

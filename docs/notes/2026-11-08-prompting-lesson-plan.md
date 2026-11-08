@@ -27,8 +27,8 @@ it writes, and it can move a claim to another lesson of the plan.
 
 | # | Category | Lesson | Claims | Myth |
 |---|---|---|---|---|
-| 1 | Chain of Thought & Faithfulness | When chain of thought helps | -01, -02, -03, -80, -82 | -33 |
-| 2 | Chain of Thought & Faithfulness | Asking a modern model to reason | -04, -07, -78, -79, -84 | |
+| 1 | Chain of Thought & Faithfulness | When chain of thought helps | -01, -02, -03, -04, -80, -82 | -33 |
+| 2 | Chain of Thought & Faithfulness | Asking a modern model to reason | -07, -78, -79, -84 | |
 | 3 | Chain of Thought & Faithfulness | What inside a chain matters | -05, -06, -81, -83 | |
 | 4 | Chain of Thought & Faithfulness | Sampling many chains | -08, -186, -187 | |
 | 5 | Chain of Thought & Faithfulness | Is the stated reason the real reason | -47, -48, -49, -182, -184 | -51 |
