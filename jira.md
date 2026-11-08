@@ -22951,7 +22951,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-554 · Write the tool and benchmark lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `187a920` and `2cc6c89`. Three `agentic-coding` lessons: `tool-returns-and-server-claims` (table, claims -29, -32, -33, -34, myth -35, 712 words), `what-a-benchmark-score-hides` (bars, -01, -02, -03, -112, -115, myth -04, 793 words) and `auditing-an-agent-benchmark` (bars, -87, -88, -90, -91, -114, myth -89, 741 words). -03 moved to lesson 5, and -87 and myth -89 moved to lesson 6. A second read against the rows changed five sentences (log entries 78 and 83). `writing-a-lesson` carries the three gaps of this run. No page scrolls sideways at 375 px. A long bar label clipped at 375 px, filed as QUIZ-562, and the bars unit did not show, filed as QUIZ-563. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-553
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23127,6 +23128,35 @@ The cost: a flow with longer edge labels can become hard to read at 375 px.
 **Acceptance Criteria:**
 - The `why-agents-fail` flow shows no edge through a label at desktop width and at 375 px
 - No page scrolls sideways
+
+---
+
+### QUIZ-562 · Keep long bar labels whole at 375 px
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-554 screenshots on 2026-11-08. At 375 px, `BarsGraphic` clipped the label "Inherited SWE-Bench Pro tests" on the left.
+
+The batch shortened the label to "Inherited tests", and `writing-a-lesson` now
+limits a bar label to about 15 characters. The cost: every lesson author must
+remember the limit, and a longer label loses its first words with no error.
+
+**Value alone:** a bar label of 30 characters draws whole at 375 px.
+
+**Acceptance Criteria:**
+- A `bars` label of 30 characters draws whole at desktop width and at 375 px
+- No page scrolls sideways
+
+---
+
+### QUIZ-563 · Show the unit of a bars graphic
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-554 screenshots on 2026-11-08. The `unit` string of a `bars` graphic did not show on the page. Not yet checked against `BarsGraphic.vue`.
+
+The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
+
+**Value alone:** a reader of a `bars` graphic sees what its numbers count.
+
+**Acceptance Criteria:**
+- The `unit` of each `bars` graphic shows on the page at desktop width and at 375 px
 
 ---
 
@@ -23687,7 +23717,7 @@ The cost: a flow with longer edge labels can become hard to read at 375 px.
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
 | QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | Yes       |
-| QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | No        |
+| QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | Yes       |
 | QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | No        |
 | QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | No        |
 | QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | No        |
@@ -23695,3 +23725,5 @@ The cost: a flow with longer edge labels can become hard to read at 375 px.
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
 | QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
 | QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
+| QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | No        |
+| QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | No        |
