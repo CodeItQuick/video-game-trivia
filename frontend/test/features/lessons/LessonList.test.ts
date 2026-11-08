@@ -10,8 +10,8 @@ afterEach(() => {
 
 const LISTING = {
   lessons: [
-    { id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1 },
-    { id: 'other', title: 'Another lesson', questionCount: 3 },
+    { id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1, opening: 'Have you ever opened a drawer?', minutes: 4 },
+    { id: 'other', title: 'Another lesson', questionCount: 3, opening: 'It starts here.', minutes: 5 },
   ],
   branchId: 'agentic-coding',
   trackId: 'ai-assisted-developer',
@@ -36,13 +36,21 @@ describe('LessonList', () => {
     expect(wrapper.findAll('.lesson-list-count').map(count => count.text())).toEqual(['1 question', '3 questions']);
   });
 
-  // The space inside the count span did not render, so the title ran into the count.
-  it('sets the question count apart from the title with a margin', async () => {
+  it('draws each lesson as one card', async () => {
     mockFetchJson(LISTING);
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-count').classes()).toContain('ml-2');
+    expect(wrapper.findAll('.lesson-card .rounded-lg').map(card => card.find('.lesson-list-title').text()))
+      .toEqual(['How an agent chooses a tool', 'Another lesson']);
+  });
+
+  it('stacks the cards in one column and shows two from the sm width', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('ul').classes()).toEqual(expect.arrayContaining(['grid-cols-1', 'sm:grid-cols-2']));
   });
 
   it('centers the list in the column of a lesson page', async () => {
@@ -51,6 +59,15 @@ describe('LessonList', () => {
     const wrapper = await mountList();
 
     expect(wrapper.find('.lesson-list').classes()).toEqual(expect.arrayContaining(['max-w-3xl', 'mx-auto']));
+  });
+
+  it('shows the opening sentence and the read time on each card', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-card').map(card => [card.find('.lesson-list-opening').text(), card.find('.lesson-list-minutes').text()]))
+      .toEqual([['Have you ever opened a drawer?', '4 min read'], ['It starts here.', '5 min read']]);
   });
 
   it('links back to the track', async () => {
