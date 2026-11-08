@@ -23023,7 +23023,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-557 · Write the rule file and memory lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `8af014e` and `00f5512`. Three `agentic-coding` lessons: `what-a-rule-file-does` (bars, claims -17, -18, -20, myth -19, 681 words), `rules-fade-inside-a-session` (flow, -14, -15, -125, 621 words) and `what-agent-memory-keeps` (table, -69, -70, -71, -72, -76, myth -73, 790 words). Lesson 14 lost "Why" from its title, because no row gives a cause. The coordinator read changed one apply step (log entries 111 to 124). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. One unnamed domain test failed once and passed eight reruns, so it is not filed. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-556
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23741,7 +23742,7 @@ of it, and a wider flow loses nodes with no error.
 | QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | Yes       |
 | QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | Yes       |
 | QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | Yes       |
-| QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | No        |
+| QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | No        |
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
 | QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
