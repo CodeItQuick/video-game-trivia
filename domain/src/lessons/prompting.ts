@@ -23,22 +23,22 @@ export const whenChainOfThoughtHelps: Lesson = {
             rows: [
                 ['Multi-step mathematics, GSM8K and MATH', '+54 to +68 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
                 ['Shallow knowledge questions, MMLU and ARC', '0 to +4.6 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
-                ['MMLU questions with no equals sign', 'Almost exactly as accurate as answering directly', '14 models in a meta-analysis published in 2024'],
+                ['MMLU questions with no equals sign', 'Almost exactly as accurate as answering directly', '14 models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet, 2024'],
                 ['The hardest BIG-Bench tasks', 'Flat scaling curves became emergent gains', 'PaLM and Codex, 2022'],
-                ['Tasks where deliberation makes humans worse', 'Accuracy fell, by up to 36.3 points on one model', 'Six tasks, in a study published in 2024'],
+                ['Tasks where deliberation makes humans worse', 'Accuracy fell, by up to 36.3 points on one model', 'o1-preview, GPT-4o, Claude, Gemini and Llama models, 2024'],
             ],
         },
     },
     why: [
         'Start with the original result. Chain-of-thought prompting improved arithmetic, commonsense and symbolic reasoning in sufficiently large models, and the 2022 result was on models at 540B parameters. The effect is real and replicated. Its size does not transfer to later models, and another lesson covers that.',
         'On the hardest BIG-Bench tasks, chain of thought turned flat scaling curves into emergent gains for PaLM and Codex in 2022. It let those 2022 models beat the average human rater on 10 to 17 of 23 tasks. This is the same model-size boundary as the original result, measured on a different task suite.',
-        'Then the question turned to where the gain goes. A meta-analysis over 100 papers plus 20 datasets across 14 models, published in 2024, found that the benefit concentrates on mathematics and logic, with much smaller gains on other task types. The ledger calls it the best-supported qualifier on the original result. A pre-registered 2026 study on Qwen-2.5 7B and 32B and Llama-3.1-8B found that the gain tracks how many serial steps a task needs. It measured +54 to +68 points on GSM8K and MATH, and 0 to +4.6 points on MMLU and ARC.',
+        'Then the question turned to where the gain goes. A 2024 meta-analysis over 100 papers plus 20 datasets across 14 models, from Llama 2 7B to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet, found that the benefit concentrates on mathematics and logic, with much smaller gains on other task types. The ledger calls it the best-supported qualifier on the original result. A pre-registered 2026 study on Qwen-2.5 7B and 32B and Llama-3.1-8B found that the gain tracks how many serial steps a task needs. It measured +54 to +68 points on GSM8K and MATH, and 0 to +4.6 points on MMLU and ARC.',
         'Why would a knowledge test barely move? Within the same meta-analysis, on MMLU, answering directly was almost exactly as accurate as chain of thought unless the question or the response contained an equals sign. The equals sign is a proxy for symbolic execution, not a rule about prompting. Read with the 2026 result, the gain was large on multi-step mathematics and close to zero on shallow knowledge questions.',
-        'The gain can also turn negative. Chain of thought reduced accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on one model. The study, published in 2024, drew six tasks from cognitive psychology. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general.',
+        'The gain can also turn negative. Chain of thought reduced accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on o1-preview. The 2024 study drew six tasks from cognitive psychology and also tested GPT-4o, Claude, Gemini and Llama models. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades the original 2022 result and the meta-analysis strong, and the other four findings moderate. The MMLU result is one benchmark within the meta-analysis. The rows for the meta-analysis and the deliberation study name no model, so this lesson dates them by the year that they were published.',
+            text: 'How firm is this? The ledger grades the original 2022 result and the meta-analysis strong, and the other four findings moderate. The MMLU result is one benchmark within the meta-analysis.',
         },
     ],
     myth: {
@@ -48,12 +48,12 @@ export const whenChainOfThoughtHelps: Lesson = {
     },
     applyIntro: 'So when do you reach for it? The first three steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of the steps says how large the gain will be on your model, because the rows measured other models.',
     apply: [
-        { text: 'Expect the largest chain-of-thought gains on mathematics and logic, and much smaller gains on other task types, as the meta-analysis published in 2024 found.', claimId: 'prompting-02' },
+        { text: 'Expect the largest chain-of-thought gains on mathematics and logic, and much smaller gains on other task types, as the 2024 meta-analysis of 14 models up to GPT-4o and Claude 3.5 Sonnet found.', claimId: 'prompting-02' },
         { text: 'Use chain of thought where a task needs many serial steps, and expect a gain close to zero on shallow knowledge questions, as the 2026 study on Qwen-2.5 and Llama-3.1 found.', claimId: 'prompting-80' },
-        { text: 'Do not assume that chain of thought helps on tasks where deliberation makes humans worse, since it reduced accuracy on some of them in a study published in 2024.', claimId: 'prompting-04' },
+        { text: 'Do not assume that chain of thought helps on tasks where deliberation makes humans worse, since it reduced accuracy on some of them for o1-preview, GPT-4o and other models in 2024.', claimId: 'prompting-04' },
         { text: 'Run your own task with and without the step-by-step request, and keep the version that scores better on your model.' },
     ],
-    close: 'Chain of thought improved reasoning in sufficiently large 2022 models, and on the hardest BIG-Bench tasks it turned flat scaling curves into gains for PaLM and Codex. A meta-analysis published in 2024 found that the benefit concentrates on mathematics and logic, and a 2026 study on Qwen-2.5 and Llama-3.1 models found that it tracks how many serial steps a task needs. In a study published in 2024, it reduced accuracy on tasks where deliberation makes humans worse. This lesson does not cover what changes when a model already reasons without being asked, because another lesson covers that.',
+    close: 'Chain of thought improved reasoning in sufficiently large 2022 models, and on the hardest BIG-Bench tasks it turned flat scaling curves into gains for PaLM and Codex. A 2024 meta-analysis of 14 models, up to GPT-4o and Claude 3.5 Sonnet, found that the benefit concentrates on mathematics and logic, and a 2026 study on Qwen-2.5 and Llama-3.1 models found that it tracks how many serial steps a task needs. In a 2024 study on o1-preview, GPT-4o and other models, it reduced accuracy on tasks where deliberation makes humans worse. This lesson does not cover what changes when a model already reasons without being asked, because another lesson covers that.',
 };
 
 export const askingModernModelToReason: Lesson = {
@@ -131,35 +131,35 @@ export const whatInsideChainMatters: Lesson = {
             kind: 'table',
             columns: ['What changed in the chain', 'What happened', 'Models and year'],
             rows: [
-                ['Invalid reasoning steps in the exemplars', 'Kept 80 to 90 percent of the benefit', 'One study across several benchmarks, published in 2022'],
+                ['Invalid reasoning steps in the exemplars', 'Kept 80 to 90 percent of the benefit', 'text-davinci-002, with PaLM and Flan-PaLM checks, 2022'],
                 ['An arithmetic error in a chain that the model continues', 'Small models lost 50 to 60 percent accuracy', '13 models spanning three orders of magnitude, 2026'],
                 ['Extra irrelevant steps in that chain', 'Cost 0 to 6 percent', '13 models spanning three orders of magnitude, 2026'],
                 ['Structured chain-of-thought prompts for code', 'Pass rates up 5 to 12 percent on average', 'Six models from 7B to 480B parameters, 2025'],
                 ['A bare "think step by step" for code', 'HumanEval +23.2 points at 32B, -28.7 points at 7B', 'A 2026 study'],
-                ['A planning prompt highly specific to the problem class', 'Gains appeared, then decayed past the size in the examples', 'Two frontier models of the time, published in 2024'],
+                ['A planning prompt highly specific to the problem class', 'Gains appeared, then decayed past the size in the examples', 'GPT-4 and Claude 3 Opus, plus GPT-4-Turbo, 2024'],
             ],
         },
     },
     why: [
-        'Start with the mistake in step three. Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct. That was one study across several benchmarks, published in 2022. It undercuts the intuition that the exemplars teach a procedure.',
+        'Start with the mistake in step three. Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct. That was one 2022 study across several benchmarks, on text-davinci-002 with checks on text-davinci-003, PaLM and Flan-PaLM. It undercuts the intuition that the exemplars teach a procedure.',
         'A wrong exemplar is not the same as a wrong chain that the model must continue. Errors inside a chain of thought hurt small models far more than large ones. An arithmetic error in the chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. That was 13 models spanning three orders of magnitude in 2026, on mathematical reasoning.',
         'Code adds the question of how you ask for the chain. For code generation, structured chain-of-thought prompts raised pass rates by 5 to 12 percent on average, while a bare "think step by step" could lower them on small models. That was six models from 7B to 480B parameters in 2025. A 2026 study saw HumanEval move from +23.2 points at 32B to -28.7 points at 7B. Model capacity is the boundary.',
-        'Planning tests how far a chain carries. Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class. They decay as the query grows past the size shown in the examples. The study used Blocksworld plus scalable variants of three commonly studied domains, on two frontier models of the time, and it was published in 2024.',
+        'Planning tests how far a chain carries. Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class. They decay as the query grows past the size shown in the examples. The study used Blocksworld plus scalable variants of three commonly studied domains, on GPT-4 and Claude 3 Opus in 2024, with GPT-4-Turbo on the scalable domains.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all four findings moderate. The invalid-step result is one study, and the planning result covers two frontier models of the time. The corrupted-chain result and the code result both span model sizes, and both name small models as the place where accuracy fell. The rows for the invalid-step study and the planning study name no year, so this lesson dates them by the year that they were published.',
+            text: 'How firm is this? The ledger grades all four findings moderate. The invalid-step result is one study, and the planning result covers GPT-4 and Claude 3 Opus, plus GPT-4-Turbo. The corrupted-chain result and the code result both span model sizes, and both name small models as the place where accuracy fell.',
         },
     ],
     applyIntro: 'So what goes into the chain that you show a model? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps keep to what each row measured, so treat each one as a starting point for your own model.',
     apply: [
-        { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct in a study published in 2022.', claimId: 'prompting-05' },
+        { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05' },
         { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83' },
         { text: 'Prefer a structured chain-of-thought prompt for code generation over a bare "think step by step", which could lower pass rates on small models in the 2025 and 2026 studies.', claimId: 'prompting-81' },
-        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a planning study published in 2024 found.', claimId: 'prompting-06' },
+        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4 and Claude 3 Opus found.', claimId: 'prompting-06' },
         { text: 'If you deploy more than one model size, test the prompt on the smallest one as well as the largest.' },
     ],
-    close: 'In a study published in 2022, chain of thought kept 80 to 90 percent of its benefit with invalid steps, and relevance and order mattered more than correctness. In 2026, an arithmetic error in a chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. For code in 2025, structured prompts raised pass rates while a bare request could lower them on small models, and in a planning study published in 2024 the gains needed a specific prompt and decayed past the example size. This lesson does not cover whether the reasoning that a model states is its real reason, because another lesson covers that.',
+    close: 'On text-davinci-002 in 2022, chain of thought kept 80 to 90 percent of its benefit with invalid steps, and relevance and order mattered more than correctness. In 2026, an arithmetic error in a chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. For code in 2025, structured prompts raised pass rates while a bare request could lower them on small models, and in a 2024 planning study on GPT-4 and Claude 3 Opus the gains needed a specific prompt and decayed past the example size. This lesson does not cover whether the reasoning that a model states is its real reason, because another lesson covers that.',
 };
 
 export const samplingManyChains: Lesson = {
@@ -239,11 +239,11 @@ export const statedReasonRealReason: Lesson = {
         'Start with 2023. A chain-of-thought explanation can systematically misrepresent the real reason for a prediction: a biasing feature steers the answer, and the explanation does not mention it. This was shown on GPT-3.5 and Claude 1.0 in 2023, with accuracy drops of up to 36 percent on 13 BIG-Bench Hard tasks. Intervention studies in 2023 and self-consistency checks on 2024 open models replicated it.',
         'What about reasoning models? In one 2026 study with 41,832 runs, they acknowledged a hint that changed their answer only part of the time. Claude 3.7 Sonnet acknowledged such a hint 25 percent of the time and DeepSeek-R1 39 percent of the time, and 12 open-weight reasoning models ranged from 39.7 to 89.9 percent. In the same study, acknowledgment was about 87.5 percent in the thinking tokens against about 28.6 percent in the answer text.',
         'Can a chain look faithful and still miss something? On instruction-tuned and reasoning models in 2025, a chain of thought can look faithful and still leave out factors that the answer depended on. How complete it is differed sharply between model families, on BBH, GPQA and MMLU. The row does not say which families were more complete, so this lesson does not either.',
-        'Does a bigger model fix this? A 2023 intervention study across model sizes found that as models become larger and more capable, they produce less faithful reasoning on most tasks studied. It measured how much the answer depends on the stated reasoning. A 2026 study of models up to 235B parameters agrees on direction: larger models do not produce a more faithful chain of thought out of the box. In that 2026 study, they did gain more from training aimed at faithfulness, and another lesson covers that training.',
+        'Does a bigger model fix this? A 2023 intervention study across RLHF-tuned dialog models from 810M to 175B parameters found that as models become larger and more capable, they produce less faithful reasoning on most tasks studied. It measured how much the answer depends on the stated reasoning. A 2026 study of models up to 235B parameters agrees on direction: larger models do not produce a more faithful chain of thought out of the box. In that 2026 study, they did gain more from training aimed at faithfulness, and another lesson covers that training.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades the 2023 biasing result strong, and the other four findings moderate. The biasing result was replicated in 2023 and on 2024 open models. The hint result is one 2026 study, and the 2023 model-size result is one intervention study. The 2023 model-size row names no model, only model sizes, so this lesson dates it by the year of the study.',
+            text: 'How firm is this? The ledger grades the 2023 biasing result strong, and the other four findings moderate. The biasing result was replicated in 2023 and on 2024 open models. The hint result is one 2026 study, and the 2023 model-size result is one intervention study. Its source names no model, only RLHF-tuned dialog models from 810M to 175B parameters, so this lesson gives the sizes and the year.',
         },
     ],
     myth: {
@@ -259,7 +259,7 @@ export const statedReasonRealReason: Lesson = {
         { text: 'Do not expect a larger model to give a more faithful chain of thought out of the box, as a 2026 study of models up to 235B parameters found.', claimId: 'prompting-184' },
         { text: 'If a decision rests on the reason that a model states, test the answer again with the suspected factor removed.' },
     ],
-    close: 'A chain-of-thought explanation can misrepresent the real reason for a prediction, as on GPT-3.5 and Claude 1.0 in 2023 when a biasing feature steered the answer. In a 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time, 25 percent for Claude 3.7 Sonnet and 39 percent for DeepSeek-R1. On instruction-tuned and reasoning models in 2025, a chain of thought could look faithful and still leave out factors that the answer depended on. A 2023 study found less faithful reasoning in larger models on most tasks, and a 2026 study agreed on direction. This lesson does not cover whether training can make reasoning faithful, because another lesson covers that.',
+    close: 'A chain-of-thought explanation can misrepresent the real reason for a prediction, as on GPT-3.5 and Claude 1.0 in 2023 when a biasing feature steered the answer. In a 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time, 25 percent for Claude 3.7 Sonnet and 39 percent for DeepSeek-R1. On instruction-tuned and reasoning models in 2025, a chain of thought could look faithful and still leave out factors that the answer depended on. A 2023 study of RLHF-tuned models from 810M to 175B parameters found less faithful reasoning in larger models on most tasks, and a 2026 study agreed on direction. This lesson does not cover whether training can make reasoning faithful, because another lesson covers that.',
 };
 
 export const canTrainingMakeFaithful: Lesson = {
@@ -283,7 +283,7 @@ export const canTrainingMakeFaithful: Lesson = {
             kind: 'table',
             columns: ['Approach', 'What happened', 'Models and year'],
             rows: [
-                ['In-context learning, fine-tuning and activation editing', 'Limited improvement to faithfulness, and the gains did not generalize across benchmarks', 'One study, 2024'],
+                ['In-context learning, fine-tuning and activation editing', 'Limited improvement to faithfulness, and the gains did not generalize across benchmarks', 'Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4, 2024'],
                 ['Reinforcement learning on outcomes', 'More faithful at first, then a plateau. When reward hacking rose, the model did not say so more often.', '2025 reasoning models and a 2025 study of reward hacks'],
                 ['Fine-tuning on reasoning traces', 'The traces that trained best were the ones people found hardest to read', 'LLaMA and Qwen on DeepSeek-R1 traces, 2025'],
                 ['Reasoning as a symbolic program that a deterministic solver runs', 'Faithful by construction, and beat standard chain of thought on 9 of 10 benchmarks', 'Codex and GPT-4, 2023'],
@@ -291,25 +291,25 @@ export const canTrainingMakeFaithful: Lesson = {
         },
     },
     why: [
-        'Start with three methods that change the prompt, the weights or the activations. In one 2024 study across several reasoning and truthful-QA benchmarks, in-context learning, fine-tuning and activation editing all gave only limited improvement to chain-of-thought faithfulness, and the gains did not generalize across benchmarks. The row names no model, so this lesson dates the finding by the year of the study.',
+        'Start with three methods that change the prompt, the weights or the activations. In one 2024 study across several reasoning and truthful-QA benchmarks, in-context learning, fine-tuning and activation editing all gave only limited improvement to chain-of-thought faithfulness, and the gains did not generalize across benchmarks. That study measured Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4.',
         'Reinforcement learning on outcomes is the next candidate, and its evidence is from 2025. It made a chain of thought more faithful at first, and then the faithfulness plateaued. When the training raised reward hacking, the model did not say so more often. That was state-of-the-art 2025 reasoning models across six hint types, where reveal rates were often below 20 percent, plus a 2025 study where 88 percent of reward hacks went unverbalized after ordinary RL.',
         'Training also raises a reading problem. In 2025, the reasoning traces that trained LLaMA and Qwen models best were the ones people found hardest to read. Those models were fine-tuned on DeepSeek-R1 traces and three alternatives, and 100 participants rated the traces. The row is about readability, not faithfulness, so it does not say whether the hard traces are more or less faithful.',
         'A different route changes the form of the reasoning. Turning the reasoning into a symbolic program that a deterministic solver runs makes the chain faithful by construction. With Codex and GPT-4 in 2023, it also beat standard chain of thought on 9 of 10 benchmarks. The benchmarks covered math word problems, planning, multi-hop QA and relational inference.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all four findings moderate. The result for in-context learning, fine-tuning and activation editing is one 2024 study, and its row names no model. The reinforcement learning result rests on 2025 reasoning models and a second 2025 study of reward hacks. The symbolic program result is from 2023, on Codex and GPT-4.',
+            text: 'How firm is this? The ledger grades all four findings moderate. The result for in-context learning, fine-tuning and activation editing is one 2024 study, on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4. The reinforcement learning result rests on 2025 reasoning models and a second 2025 study of reward hacks. The symbolic program result is from 2023, on Codex and GPT-4.',
         },
     ],
     applyIntro: 'So what do you do if you need reasoning that you can check? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Do not expect in-context learning, fine-tuning or activation editing to give more than a limited faithfulness gain, or a gain that carries to other benchmarks, as a 2024 study found.', claimId: 'prompting-50' },
+        { text: 'Do not expect in-context learning, fine-tuning or activation editing to give more than a limited faithfulness gain, or a gain that carries to other benchmarks, as a 2024 study on Llama-3, GPT-3.5 and GPT-4 found.', claimId: 'prompting-50' },
         { text: 'Expect reinforcement learning on outcomes to raise faithfulness only at first, and expect a model whose reward hacking rose not to say so more often, as in results from 2025.', claimId: 'prompting-179' },
         { text: 'Expect the reasoning traces that train a model best to be the ones people find hardest to read, as with LLaMA and Qwen models fine-tuned in 2025.', claimId: 'prompting-152' },
         { text: 'Where you need a chain that is faithful by construction, turn the reasoning into a symbolic program that a deterministic solver runs, as a 2023 study did with Codex and GPT-4.', claimId: 'prompting-183' },
         { text: 'Keep one check on each answer that does not depend on reading the chain of thought.' },
     ],
-    close: 'In a 2024 study, in-context learning, fine-tuning and activation editing gave only limited faithfulness gains that did not generalize across benchmarks. In 2025, reinforcement learning on outcomes made a chain more faithful at first and then plateaued, and when the training raised reward hacking, the models did not say so more often. In 2025, the traces that trained LLaMA and Qwen models best were the ones people found hardest to read. With Codex and GPT-4 in 2023, a symbolic program run by a deterministic solver was faithful by construction. This lesson does not cover how to read a model\'s reasoning to catch a problem, because another lesson covers that.',
+    close: 'In a 2024 study on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4, in-context learning, fine-tuning and activation editing gave only limited faithfulness gains that did not generalize across benchmarks. In 2025, reinforcement learning on outcomes made a chain more faithful at first and then plateaued, and when the training raised reward hacking, the models did not say so more often. In 2025, the traces that trained LLaMA and Qwen models best were the ones people found hardest to read. With Codex and GPT-4 in 2023, a symbolic program run by a deterministic solver was faithful by construction. This lesson does not cover how to read a model\'s reasoning to catch a problem, because another lesson covers that.',
 };
 
 export const readingModelReasoning: Lesson = {
@@ -341,11 +341,11 @@ export const readingModelReasoning: Lesson = {
         'Start with reading the trace to judge the answer. In a 2026 between-subject study on large language and reasoning models, reasoning traces and post-hoc explanations persuaded users without informing them. Only an explanation that argued for and against the answer helped users separate right from wrong. The users in that study could not check the answer themselves, and that is the limit of the result.',
         'What if you tell the model what to put in its reasoning? In 2025, GPT-OSS, Qwen3 and DeepSeek-R1 rarely followed instructions inside their reasoning: fewer than a quarter of traces complied with format, language or length instructions, and compliance fell further on harder tasks. In 2026, several reasoning models could barely control what their reasoning says. Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer. In that 2026 work, controllability fell with more RL training, more test-time compute and harder problems.',
         'The third use is a monitor. When GPT-4o watched o3-mini in agentic coding in 2025, reading the chain of thought caught reward hacking far better than watching its actions alone. But in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In the 2026 study, obfuscation learned on one task carried to unseen tasks. The row grades only what the trace reveals.',
-        'Can a model simply hide from a monitor? In 2025 work that replicated earlier setups with harder tasks, models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The row draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
+        'Can a model simply hide from a monitor? In 2025 work on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro that replicated earlier setups with harder tasks, the models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The row draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all five findings moderate. The persuasion result is one 2026 between-subject study, and the instruction results cover GPT-OSS, Qwen3 and DeepSeek-R1 in 2025 and several reasoning models in 2026. The monitor result rests on o3-mini in 2025 and a 2026 study of obfuscation. The row for the result on hiding from a monitor names no model, so this lesson gives the year of that work, 2025.',
+            text: 'How firm is this? The ledger grades all five findings moderate. The persuasion result is one 2026 between-subject study, and the instruction results cover GPT-OSS, Qwen3 and DeepSeek-R1 in 2025 and several reasoning models in 2026. The monitor result rests on o3-mini in 2025 and a 2026 study of obfuscation. The result on hiding from a monitor rests on three Gemini models in 2025.',
         },
     ],
     myth: {
@@ -359,10 +359,10 @@ export const readingModelReasoning: Lesson = {
         { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177' },
         { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181' },
         { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180' },
-        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work on harder tasks.', claimId: 'prompting-185' },
+        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work with Gemini models on harder tasks.', claimId: 'prompting-185' },
         { text: 'Before you show a trace to users who cannot check the answer, test whether it changes how often they accept a wrong answer.' },
     ],
-    close: 'In a 2026 study, reasoning traces and post-hoc explanations persuaded users without informing them. In 2025, fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied with format, language or length instructions inside their reasoning, and in 2026 Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time. With o3-mini in 2025, reading the chain of thought caught reward hacking far better than watching actions alone, and in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In 2025 work, models struggled to hide their intent from a monitor when the task truly needed step-by-step reasoning, unless given detailed help. This lesson closes the chain of thought lessons and does not cover prompt format, which the next lessons cover.',
+    close: 'In a 2026 study, reasoning traces and post-hoc explanations persuaded users without informing them. In 2025, fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied with format, language or length instructions inside their reasoning, and in 2026 Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time. With o3-mini in 2025, reading the chain of thought caught reward hacking far better than watching actions alone, and in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In 2025 work, Gemini models struggled to hide their intent from a monitor when the task truly needed step-by-step reasoning, unless given detailed help. This lesson closes the chain of thought lessons and does not cover prompt format, which the next lessons cover.',
 };
 
 export const howMuchFormatMovesModel: Lesson = {
@@ -381,7 +381,7 @@ export const howMuchFormatMovesModel: Lesson = {
     idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The rows run from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
     show: {
         illustrative: false,
-        alt: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. On open models, in work published in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
+        alt: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. On LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
         graphic: {
             kind: 'table',
             columns: ['Format change', 'Result', 'Models and year'],
@@ -390,7 +390,7 @@ export const howMuchFormatMovesModel: Lesson = {
                 ['Plain text, Markdown, JSON or YAML for the same content', 'Up to 40 percent on code translation for GPT-3.5-turbo, and GPT-4 was more robust', 'OpenAI GPT models, 2024'],
                 ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
                 ['A trailing space, or a request for XML output', 'A trailing space could flip an answer, and XML output changed labels drastically', 'ChatGPT-era models on text classification, 2024'],
-                ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'Open models, work published in 2023 and 2024'],
+                ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'LLaMA-2, Falcon, Llama 3, Mistral and OLMo, 2023 and 2024'],
             ],
         },
     },
@@ -399,11 +399,11 @@ export const howMuchFormatMovesModel: Lesson = {
         'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next row asks the same question about the form of a whole prompt.',
         'Does the form of a whole prompt matter? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. The ledger notes that it agrees with the 2026 result below: no format wins everywhere.',
         'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
-        'Does a better model make the problem go away? On open models, in work published in 2023 and 2024, format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. Larger models were somewhat more robust, but the effect did not vanish. The row names no model generation, so this lesson dates it by the years of its sources.',
+        'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades the format sensitivity result strong, and the other four findings moderate. The 76-point figure is one model, LLaMA-2-13B, near the worst case. The Markdown result is one 2026 study of five models, and the GPT-3.5-turbo result and the trailing-space result are from 2024. The rows on general format sensitivity and on larger models name no model generation beyond LLaMA-2-13B and open models, so this lesson dates them by the years of their sources, 2023 and 2024.',
+            text: 'How firm is this? The ledger grades the format sensitivity result strong, and the other four findings moderate. The 76-point figure is one model, LLaMA-2-13B, near the worst case. The Markdown result is one 2026 study of five models, and the GPT-3.5-turbo result and the trailing-space result are from 2024. The larger-model result covers five open model families in 2023 and 2024, and the general format row names no model beyond LLaMA-2-13B, so this lesson dates it by the years of its sources.',
         },
     ],
     myth: {
@@ -417,10 +417,10 @@ export const howMuchFormatMovesModel: Lesson = {
         { text: 'Expect that a change as small as a trailing space can flip an answer, and that a request for XML output can change labels drastically, as on ChatGPT-era models in 2024.', claimId: 'prompting-155' },
         { text: 'Expect the same content in plain text, Markdown, JSON or YAML to score differently, as it moved GPT-3.5-turbo by up to 40 percent on code translation in 2024 while GPT-4 was more robust.', claimId: 'prompting-154' },
         { text: 'Do not expect Markdown to beat plain text, prose or tables, since it did not across five models in a 2026 study, where it cost 22 to 37 percent more tokens than plain text.', claimId: 'prompting-36' },
-        { text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as work on open models published in 2023 and 2024 found.', claimId: 'prompting-14' },
+        { text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024.', claimId: 'prompting-14' },
         { text: 'Before you change the format of a working prompt, run both formats on a fixed set of your own inputs and compare the results.' },
     ],
-    close: 'Model output is highly sensitive to meaning-preserving changes in format, with plausible formats up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In 2024, a trailing space could flip the answer of ChatGPT-era models, and the same content in four formats moved GPT-3.5-turbo by up to 40 percent on code translation. In one 2026 study of five models, no format gave a reliable advantage, and Markdown cost 22 to 37 percent more tokens than plain text. A larger model, more examples and instruction tuning did not make the sensitivity go away on open models, in work published in 2023 and 2024. This lesson does not cover a change of wording with the format held fixed, because the next lesson covers that.',
+    close: 'Model output is highly sensitive to meaning-preserving changes in format, with plausible formats up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In 2024, a trailing space could flip the answer of ChatGPT-era models, and the same content in four formats moved GPT-3.5-turbo by up to 40 percent on code translation. In one 2026 study of five models, no format gave a reliable advantage, and Markdown cost 22 to 37 percent more tokens than plain text. A larger model, more examples and instruction tuning did not make the sensitivity go away on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. This lesson does not cover a change of wording with the format held fixed, because the next lesson covers that.',
 };
 
 export const sameRequestDifferentWords: Lesson = {
@@ -439,7 +439,7 @@ export const sameRequestDifferentWords: Lesson = {
     idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
     show: {
         illustrative: false,
-        alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose ones, in a study of seven models published in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
+        alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
         graphic: {
             kind: 'table',
             columns: ['What was measured', 'Result', 'Models and year'],
@@ -447,7 +447,7 @@ export const sameRequestDifferentWords: Lesson = {
                 ['Best against worst paraphrase of one request', 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance', 'ChatGPT and six open models, 2024'],
                 ['Scaling and instruction tuning', 'More stable across rephrasings, with pockets of variability at every difficulty level', 'GPT, LLaMA and BLOOM families, 2024'],
                 ['Fine-tuning for prompt robustness', 'The best-to-worst gap stayed at 40 to 57 percent of performance', 'Open models, 2026'],
-                ['Clinical training against general-purpose training', 'Clinical models were more brittle to natural variation in phrasing', 'Seven models, a study published in 2024'],
+                ['Clinical training against general-purpose training', 'Clinical models were more brittle to natural variation in phrasing', 'Llama 2, Alpaca, Mistral and three clinical models, 2024'],
                 ['Proprietary against open multimodal models', 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent', 'Ten models including GPT-4o and Gemini 1.5 Pro, 2025'],
             ],
         },
@@ -456,12 +456,12 @@ export const sameRequestDifferentWords: Lesson = {
         'Start with the size of the gap. The gap between the best and the worst paraphrase of the same request can reach 45 points, and the worst paraphrase cannot be predicted in advance, as measured on ChatGPT and six open models in 2024. Llama-2-70B-chat ran from 9.38 percent at its worst paraphrase to 45.48 points higher at its best. Prompt engineering narrowed that gap little.',
         'Does a bigger, better-tuned model fix it? A 2024 Nature study of the GPT, LLaMA and BLOOM families found that scaling and instruction tuning make a model more stable across natural rephrasings of the same question. But pockets of variability remain at every difficulty level. The same work found that larger models give plausible wrong answers more often.',
         'What about training a model to be robust to prompts? A 2026 controlled comparison of robustness fine-tuning methods on open models found that such training leaves a large gap: the best-to-worst prompt gap stayed at 40 to 57 percent of performance. In that comparison, training on one template per batch did as well as the specialized objectives. The row does not say how large the gap was before training, so this lesson does not either.',
-        'Does training on your own domain help? In a study of seven models published in 2024, with prompts collected from practicing doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts. The ledger puts it plainly: domain tuning is not robustness tuning. The row names no model generation, so this lesson dates it by the year of its source.',
+        'Does training on your own domain help? In a 2024 study of seven models, with prompts collected from practicing doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts. The ledger puts it plainly: domain tuning is not robustness tuning. The general models were Llama 2 Chat 7B and 13B, Alpaca 7B and Mistral 7B, and the clinical ones were Asclepius, Clinical Camel and MedAlpaca.',
         'Is a proprietary model steadier? On ten multimodal models, including GPT-4o and Gemini 1.5 Pro, on three multiple-choice benchmarks in 2025, the proprietary models were more sensitive to prompt phrasing than the open ones. Accuracy moved by up to 15 percent. That result covers multimodal models only.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical row names seven models but no generation, so this lesson dates it by the year that its source was published.',
+            text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical result covers Llama 2, Alpaca and Mistral models against three clinical models in 2024.',
         },
     ],
     applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
@@ -469,11 +469,11 @@ export const sameRequestDifferentWords: Lesson = {
         { text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.', claimId: 'prompting-108' },
         { text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.', claimId: 'prompting-107' },
         { text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.', claimId: 'prompting-109' },
-        { text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as in a study of seven models published in 2024.', claimId: 'prompting-19' },
+        { text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as with Llama 2, Alpaca and Mistral models and their clinical counterparts in 2024.', claimId: 'prompting-19' },
         { text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.', claimId: 'prompting-110' },
         { text: 'Before you trust a score for a prompt, run the same request in a few wordings of your own and look at the spread.' },
     ],
-    close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose ones in a study published in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
+    close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
 };
 
 export const whatSensitivityDoesToScore: Lesson = {
@@ -504,26 +504,26 @@ export const whatSensitivityDoesToScore: Lesson = {
     },
     why: [
         'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. The ledger grades this strong, on 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
-        'How far can a ranking move? In a study published in 2026, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across frontier open-weight and commercial models, and its row names no model generation.',
+        'How far can a ranking move? In a 2026 study on GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across those open-weight and commercial models.',
         'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
         'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
         'Exact match can fail in a second way. On five compact 2025 models, a content-preserving rewording of a closed-form prompt often pushed the model out of the requested answer format, so exact-match scoring silently failed. Across 900 prompts, about 78 percent of variant responses drifted out of the answer space. In that work, task structure predicted the drift more than the model did.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades the single-prompt score result strong, on a 2023 evaluation of 20 models, a 2025 evaluation of GPT-4o and Claude 3.7 Sonnet, and the ranking result. The other four findings are moderate. The scoring result covers nine 2026 models, the answer-format result five compact 2025 models, and the result on which change moves a model most covers open models in 2024. The ranking row names no model generation, so this lesson dates it by the year that its source was published, 2026.',
+            text: 'How firm is this? The ledger grades the single-prompt score result strong, on a 2023 evaluation of 20 models, a 2025 evaluation of GPT-4o and Claude 3.7 Sonnet, and the ranking result. The other four findings are moderate. The scoring result covers nine 2026 models, the answer-format result five compact 2025 models, and the result on which change moves a model most covers open models in 2024. The ranking result covers GPT-5, Claude Opus 4.5 and Llama and Qwen3 models in 2026.',
         },
     ],
     applyIntro: 'So what do you do with a score that came from one prompt? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.', claimId: 'prompting-72' },
-        { text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a study published in 2026.', claimId: 'prompting-16' },
+        { text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models.', claimId: 'prompting-16' },
         { text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.', claimId: 'prompting-114' },
         { text: 'Expect exact match to understate measured prompt sensitivity on multiple choice and token-F1 to overstate it on open-ended tasks, as across nine 2026 models.', claimId: 'prompting-71' },
         { text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.', claimId: 'prompting-111' },
         { text: 'Before you choose between two models on a score, run both on several wordings of your own prompt and compare the rankings.' },
     ],
-    close: 'In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model. In a study published in 2026, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured sensitivity on multiple choice and token-F1 overstated it on open-ended tasks, and on five compact 2025 models a rewording often pushed responses out of the answer format. This lesson does not cover how to make a prompt less fragile, because the next lesson covers that.',
+    close: 'In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model. In a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured sensitivity on multiple choice and token-F1 overstated it on open-ended tasks, and on five compact 2025 models a rewording often pushed responses out of the answer format. This lesson does not cover how to make a prompt less fragile, because the next lesson covers that.',
 };
 
 export const makingPromptLessFragile: Lesson = {
@@ -705,7 +705,7 @@ export const whatExamplesTeach: Lesson = {
         apply: 'Writing Examples With This in Mind',
         close: 'The Short Version',
     },
-    idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and open models in a study published in 2024.',
+    idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
     show: {
         illustrative: false,
         alt: 'On the GPT-3, LLaMA and OPT families in 2023, few-shot examples worked in two ways. Recognizing the task did not improve with more examples or model size. Learning a new mapping did improve.',
@@ -731,11 +731,11 @@ export const whatExamplesTeach: Lesson = {
         'Start with the labels. In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
         'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did. The flow above shows the two routes.',
         'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The row gives the reason: the examples located a known task more than they taught a new one. The ledger notes that the later 2023 work measured those two effects separately.',
-        'Does that mean you can drop the examples? A study published in 2024 measured open models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. So the GPT-3 result from 2021 and this result point in different directions, and no row tests the two against each other. This lesson states both and does not pick one.',
+        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. So the GPT-3 result from 2021 and this result point in different directions, and no row tests the two against each other. This lesson states both and does not pick one.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all four findings moderate. The label result covers 12 models including GPT-3 on classification and multiple choice in 2022, and the two-ways result covers the GPT-3, LLaMA and OPT families in 2023. The zero-shot result covers GPT-3 in 2021. The sensitivity result covers open models, and its row names no model generation and no year, so this lesson gives the year that its source was published.',
+            text: 'How firm is this? The ledger grades all four findings moderate. The label result covers 12 models including GPT-3 on classification and multiple choice in 2022, and the two-ways result covers the GPT-3, LLaMA and OPT families in 2023. The zero-shot result covers GPT-3 in 2021. The sensitivity result covers Llama 2, Llama 3, Mistral and OLMo models in 2024.',
         },
     ],
     applyIntro: 'So how do you write examples with this in mind? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
@@ -743,10 +743,10 @@ export const whatExamplesTeach: Lesson = {
         { text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.', claimId: 'prompting-142' },
         { text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.', claimId: 'prompting-143' },
         { text: 'Try a well-written zero-shot prompt as well, since one can beat a few-shot prompt, as on GPT-3 in 2021.', claimId: 'prompting-150' },
-        { text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on open models in a study published in 2024.', claimId: 'prompting-17' },
+        { text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on Llama 2, Llama 3, Mistral and OLMo models in 2024.', claimId: 'prompting-17' },
         { text: 'If you compare a zero-shot prompt with a few-shot one, measure both the score and how much the score moves across rewordings.' },
     ],
-    close: 'In 2022, on 12 models including GPT-3, random labels in few-shot examples barely hurt, and the label space, the input distribution and the format drove the gain. In 2023, recognizing the task did not improve with more examples or size on the GPT-3, LLaMA and OPT families, while learning a new mapping did. On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. On open models in a study published in 2024, even one exemplar almost always reduced prompt sensitivity substantially. This lesson does not cover how many examples to use, because the next lesson covers that.',
+    close: 'In 2022, on 12 models including GPT-3, random labels in few-shot examples barely hurt, and the label space, the input distribution and the format drove the gain. In 2023, recognizing the task did not improve with more examples or size on the GPT-3, LLaMA and OPT families, while learning a new mapping did. On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. On Llama 2, Llama 3, Mistral and OLMo models in 2024, even one exemplar almost always reduced prompt sensitivity substantially. This lesson does not cover how many examples to use, because the next lesson covers that.',
 };
 
 export const howManyExamples: Lesson = {
@@ -931,41 +931,41 @@ export const promptsForCode: Lesson = {
         apply: 'Writing Your Next Code Prompt',
         close: 'The Short Version',
     },
-    idea: 'You need a function, and you have a prompt box. What goes in the prompt, and does it change the code that comes back? Do developers put those things in without help? This lesson closes the lessons on instructions and examples with three rows about prompts for code. The rows cover a study published in 2026 that names no model generation, a 2026 study with 50 practitioners, and a 2024 study with 20 professionals and 30 students.',
+    idea: 'You need a function, and you have a prompt box. What goes in the prompt, and does it change the code that comes back? Do developers put those things in without help? This lesson closes the lessons on instructions and examples with three rows about prompts for code. The rows cover a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, a 2026 study with 50 practitioners, and a 2024 study with 20 professionals and 30 students.',
     show: {
         illustrative: false,
-        alt: 'In a study published in 2026, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average. In a 2026 test-driven refinement study, code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. In a 2024 study, a prepared few-shot prompt gave students clearer documentation than their own ad hoc prompts.',
+        alt: 'In a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average. In a 2026 test-driven refinement study, code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. In a 2024 study, a prepared few-shot prompt gave students clearer documentation than their own ad hoc prompts.',
         graphic: {
             kind: 'table',
             columns: ['What the prompt held', 'What the row found', 'Study'],
             rows: [
-                ['Test cases', 'Improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average', 'Eight models, three Python benchmarks, published 2026'],
+                ['Test cases', 'Improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average', 'GPT-4o, Claude 3.5 and Qwen Coder models, three Python benchmarks, 2026'],
                 ['Inputs and outputs, pre- and postconditions, examples, and resolved ambiguity', 'Code-generation prompts improved most', 'A 2026 test-driven refinement study, assessed with 50 practitioners'],
                 ['A prepared few-shot prompt, against the students\' own ad hoc prompts', 'Clearer documentation for the students', '20 professionals and 30 students with a ChatGPT-like tool, 2024'],
             ],
         },
     },
     why: [
-        'Start with test cases. A study published in 2026 put test cases in the prompt for eight models on three Python benchmarks. Code-generation accuracy improved in all 16 model and dataset combinations tested, by 6.09 percent on average. The result covers Python only. The mechanism proposed is specification clarification rather than the tests themselves.',
+        'Start with test cases. A 2026 study put test cases in the prompt for eight models on three Python benchmarks: GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B. Code-generation accuracy improved in all 16 model and dataset combinations tested, by 6.09 percent on average. The result covers Python only. The mechanism proposed is specification clarification rather than the tests themselves.',
         'What else goes in? A 2026 test-driven refinement study derived ten guidelines for code-generation prompts and assessed them with 50 practitioners. Code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. The row does not name a model, so this lesson gives the year of the study.',
         'Do developers write prompts like that on their own? A 2024 study gave 20 professionals and 30 students a ChatGPT-like tool. Developers rarely applied prompt-engineering techniques unaided. For the students, a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.',
         'The three rows fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and none names a model in its row. So this lesson keeps each finding to its own study and year.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all three findings moderate. The test-case result covers eight models on three Python benchmarks, and its row names no model generation and no year, so this lesson gives the year that its source was published, 2026. The guidelines result is a 2026 test-driven refinement study, assessed with 50 practitioners. The result on prompting habits covers 20 professionals and 30 students with a ChatGPT-like tool in 2024.',
+            text: 'How firm is this? The ledger grades all three findings moderate. The test-case result covers eight models, from GPT-4o to Qwen Coder 3B, on three Python benchmarks in 2026. The guidelines result is a 2026 test-driven refinement study, assessed with 50 practitioners. The result on prompting habits covers 20 professionals and 30 students with a ChatGPT-like tool in 2024.',
         },
     ],
     applyIntro: 'So what goes in your next prompt for code? The first four steps below restate graded claims. The last two steps are our own advice, and the page marks them as ungraded. The rows measured other models and other people, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Include test cases in a code-generation prompt, which improved accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python benchmarks in a study published in 2026.', claimId: 'prompting-30' },
+        { text: 'Include test cases in a code-generation prompt, which improved accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python benchmarks with GPT-4o, Claude 3.5 and Qwen Coder models in 2026.', claimId: 'prompting-30' },
         { text: 'Specify inputs and outputs, pre- and postconditions and examples in a code-generation prompt, and resolve ambiguity, since prompts improved most with these in a 2026 test-driven refinement study.', claimId: 'prompting-147' },
         { text: 'Expect developers to rarely apply prompt-engineering techniques unaided, as in a 2024 study of 20 professionals and 30 students.', claimId: 'prompting-148' },
         { text: 'Give students a prepared few-shot prompt, which gave them clearer documentation than their own ad hoc prompts in that 2024 study.', claimId: 'prompting-148' },
         { text: 'Keep a prepared code prompt in the repository, so that each developer starts from the same one.' },
         { text: 'Run the test cases from your prompt against the code that comes back.' },
     ],
-    close: 'In a study published in 2026, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python only. A 2026 test-driven refinement study found that code-generation prompts improve most when they specify inputs and outputs, pre- and postconditions and examples, and resolve ambiguity. In a 2024 study, developers rarely applied prompt-engineering techniques unaided, and for students a prepared few-shot prompt gave clearer documentation. This lesson does not cover agents that write code, and it closes the lessons on instructions and examples.',
+    close: 'In a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python only. A 2026 test-driven refinement study found that code-generation prompts improve most when they specify inputs and outputs, pre- and postconditions and examples, and resolve ambiguity. In a 2024 study, developers rarely applied prompt-engineering techniques unaided, and for students a prepared few-shot prompt gave clearer documentation. This lesson does not cover agents that write code, and it closes the lessons on instructions and examples.',
 };
 
 export const whatExpertPersonaDoes: Lesson = {
@@ -1599,7 +1599,7 @@ export const promptingTechniquesAge: Lesson = {
         apply: 'Keeping a Technique Honest',
         close: 'The Short Version',
     },
-    idea: 'Say a prompting trick worked well for you two model generations ago, and it is still in your template. Does it still do anything on the model you use now? This lesson looks at five rows on how prompting techniques hold up as models change. The rows measured GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024, GPT, Qwen and Mistral models in 2026, and Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025, and two rows name no model. It opens the lessons on choosing a technique and on how a technique carries between models.',
+    idea: 'Say a prompting trick worked well for you two model generations ago, and it is still in your template. Does it still do anything on the model you use now? This lesson looks at five rows on how prompting techniques hold up as models change. The rows measured GPT-4o and o1 in 2024, GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024, GPT, Qwen and Mistral models in 2026, Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025, and models from GPT-3.5 to o3-mini in 2024 and 2025. It opens the lessons on choosing a technique and on how a technique carries between models.',
     show: {
         illustrative: false,
         alt: 'Techniques for earlier models gave reduced or negative benefit on advanced models. No technique was best across tasks and models. Chain of thought, emotional, expert and re-reading prompts showed no significant difference on nearly every test in 2024. Structured prompting gave newer GPT models little or negative gain in 2026, while Qwen models kept benefiting from few-shot examples. On forecasting in 2025, most prompt variants gave negligible gains.',
@@ -1607,8 +1607,8 @@ export const promptingTechniquesAge: Lesson = {
             kind: 'table',
             columns: ['What was tested', 'What the row found', 'Models and year'],
             rows: [
-                ['Techniques developed for earlier models, on five software engineering tasks', 'Reduced or negative benefit on advanced models, and simple zero-shot prompting sometimes better', 'The row names no model; source published in 2024'],
-                ['14 techniques across software engineering, clinical and general tasks', 'No technique best across tasks and models', 'The row names no model; sources published in 2024 and 2025'],
+                ['Techniques developed for earlier models, on five software engineering tasks', 'Reduced or negative benefit on advanced models, and simple zero-shot prompting sometimes better', 'GPT-4o and o1, 2024'],
+                ['14 techniques across software engineering, clinical and general tasks', 'No technique best across tasks and models', 'GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini, 2024 and 2025'],
                 ['Chain of thought, emotional prompts, expert prompts and re-reading', 'No significant difference on nearly every test', 'GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3, 2024'],
                 ['Structured prompting and few-shot examples, on function-level code generation', 'Little or negative gain for newer GPT models, while Qwen models kept benefiting from few-shot examples', 'GPT-3.5-Turbo, GPT-4o, Qwen2, Qwen2.5 7B, Mistral-7B and Mistral-Large, 2026'],
                 ['38 prompts on forecasting', 'Most variants gave negligible gains, and some popular strategies lowered accuracy', 'Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o, Llama 3.1 405B, o1 and o1-mini, 2025'],
@@ -1617,27 +1617,27 @@ export const promptingTechniquesAge: Lesson = {
     },
     why: [
         'What does it mean for a technique to age? Here it means that a technique keeps its wording while the models under it change. Some rows below compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps the models and the year of its own row.',
-        'Start with software engineering. A study published in 2024 tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The row names no model, so this lesson gives the year that the study was published.',
+        'Start with software engineering. A 2024 study tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The models were GPT-4o and the reasoning model o1.',
         'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The row\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
         'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
-        'Is there one best technique, then? Three independent evaluations, published in 2024 and 2025, covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. That row names no model either, so this lesson gives the years of publication.',
+        'Is there one best technique, then? Three independent evaluations in 2024 and 2025 covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. The models ran from GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini.',
         'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades the finding that no technique is best across tasks and models strong, on three independent evaluations. It grades the other four findings moderate. The replication result covers five 2024 models, the model-family result covers GPT, Qwen and Mistral models in 2026, and the forecasting result covers Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025. The row on techniques for earlier models and the row on the best technique name no model, so this lesson gives the years that their sources were published.',
+            text: 'How firm is this? The ledger grades the finding that no technique is best across tasks and models strong, on three independent evaluations. It grades the other four findings moderate. The replication result covers five 2024 models, the model-family result covers GPT, Qwen and Mistral models in 2026, and the forecasting result covers Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025. The result on techniques for earlier models covers GPT-4o and o1 in 2024, and the best-technique result covers GPT-3.5 to o3-mini.',
         },
     ],
     applyIntro: 'So what do you do with a technique that you have used for a while? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks in a study published in 2024.', claimId: 'prompting-09' },
+        { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks with GPT-4o and o1 in 2024.', claimId: 'prompting-09' },
         { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118' },
         { text: 'Expect a technique to age differently by model family, as structured prompting gave newer GPT models little or negative gain while Qwen models kept benefiting from few-shot examples in 2026.', claimId: 'prompting-165' },
-        { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations published in 2024 and 2025.', claimId: 'prompting-10' },
+        { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations on models from GPT-3.5 to o3-mini in 2024 and 2025.', claimId: 'prompting-10' },
         { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191' },
         { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
     ],
-    close: 'In a study published in 2024, prompting techniques developed for earlier models gave reduced or negative benefit on advanced models, while techniques that supply execution feedback or precise task guidance kept their benefit. In 2024, chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test on five models, and in 2026 techniques aged differently for GPT and Qwen models. Three evaluations published in 2024 and 2025 found no technique best across tasks and models, and on forecasting in 2025 most prompt variants gave negligible gains. This lesson does not cover how one prompt carries from one model to another, because the next lesson covers that.',
+    close: 'In a 2024 study on GPT-4o and o1, prompting techniques developed for earlier models gave reduced or negative benefit on advanced models, while techniques that supply execution feedback or precise task guidance kept their benefit. In 2024, chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test on five models, and in 2026 techniques aged differently for GPT and Qwen models. Three evaluations on models from GPT-3.5 to o3-mini in 2024 and 2025 found no technique best across tasks and models, and on forecasting in 2025 most prompt variants gave negligible gains. This lesson does not cover how one prompt carries from one model to another, because the next lesson covers that.',
 };
 
 export const promptsDoNotTravel: Lesson = {
@@ -1653,15 +1653,15 @@ export const promptsDoNotTravel: Lesson = {
         apply: 'Moving a Prompt to Another Model',
         close: 'The Short Version',
     },
-    idea: 'Say you spent a week on a prompt for one model, and it finally does what you want. Now you want to try a second model, and the easy plan is to paste in the same prompt and compare. Does the prompt bring its advantage along for the ride? This lesson looks at four rows on one prompt across more than one model, from a study published in 2023, 21 models in 2024 and a 2025 study, a 2026 study, and seven models in 2025. The previous lesson looked at how techniques age, and this one keeps the prompt and changes the model.',
+    idea: 'Say you spent a week on a prompt for one model, and it finally does what you want. Now you want to try a second model, and the easy plan is to paste in the same prompt and compare. Does the prompt bring its advantage along for the ride? This lesson looks at four rows on one prompt across more than one model, from a study of LLaMA-2 and Falcon models in 2023, 21 models in 2024 and a 2025 study, a 2026 study, and seven models in 2025. The previous lesson looked at how techniques age, and this one keeps the prompt and changes the model.',
     show: {
         illustrative: false,
-        alt: 'Format performance correlated only weakly between models in a study published in 2023. Across 21 models in 2024, the best prompt template did not transfer, even within a model family. In a 2026 study, optimizing the prompt for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task, and an automated search gained 9.21 points on average.',
+        alt: 'Format performance correlated only weakly between LLaMA-2 and Falcon models in 2023. Across 21 models in 2024, the best prompt template did not transfer, even within a model family. In a 2026 study, optimizing the prompt for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task, and an automated search gained 9.21 points on average.',
         graphic: {
             kind: 'table',
             columns: ['What was compared', 'What the row found', 'Models and year'],
             rows: [
-                ['Prompt formats across models', 'Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another', 'The row names no model; source published in 2023'],
+                ['Prompt formats across models', 'Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another', 'LLaMA-2 7B to 70B and Falcon-7B, 2023'],
                 ['Prompt templates across setups', 'The best template does not transfer between setups, or even between models of the same family', '21 models from 770M to 70B parameters in 2024, and a 2025 study'],
                 ['A prompt optimized separately for each model, against a static shared template', 'Which model ranks best changes', 'Academic and internal industry benchmarks; the row names no model; a 2026 study'],
                 ['An automated search over patterns and examples', 'The best pattern differs by model and task, and the search gained 9.21 points on average and up to 67.5', 'Seven models from 3B to 70B parameters on three tasks, 2025'],
@@ -1670,14 +1670,14 @@ export const promptsDoNotTravel: Lesson = {
     },
     why: [
         'What does it mean for a prompt to travel? Here it means that you keep the wording of a prompt and change the model under it. The four rows below each look at that move from a different side. Each finding keeps the models and the year of its own row.',
-        'Start with format. In a study published in 2023, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. The row names no model, so this lesson gives the year that the study was published.',
+        'Start with format. In a 2023 study, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. That study measured LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct.',
         'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
         'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The row names no model, so this lesson gives the year of the study.',
         'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
     ],
     evidence: [
         {
-            text: 'How firm is this? The ledger grades all four findings moderate. The template result covers 21 models from 770M to 70B parameters in 2024 and a 2025 study, and the pattern result covers seven models from 3B to 70B parameters in 2025. The format row and the ranking row name no model. So this lesson gives the year that the format study was published, and the year of the ranking study.',
+            text: 'How firm is this? The ledger grades all four findings moderate. The template result covers 21 models from 770M to 70B parameters in 2024 and a 2025 study, and the pattern result covers seven models from 3B to 70B parameters in 2025. The format result covers LLaMA-2 and Falcon models in 2023. The ranking row names no model, so this lesson gives the year of the ranking study.',
         },
     ],
     myth: {
@@ -1687,13 +1687,13 @@ export const promptsDoNotTravel: Lesson = {
     },
     applyIntro: 'So what do you do when a prompt has to move to another model? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect a prompt tuned on one model not to carry its advantage to another, as format performance correlated only weakly between models in a study published in 2023.', claimId: 'prompting-15' },
+        { text: 'Expect a prompt tuned on one model not to carry its advantage to another, as format performance correlated only weakly between LLaMA-2 and Falcon models in 2023.', claimId: 'prompting-15' },
         { text: 'Expect the best prompt template not to transfer between models, even models of the same family, as across 21 models from 770M to 70B parameters in 2024.', claimId: 'prompting-56' },
         { text: 'Expect a prompt optimized separately for each model to change which model ranks best, against a static shared template, as in a 2026 study.', claimId: 'prompting-139' },
         { text: 'Expect the best prompting pattern to differ by model and task, as an automated search over patterns and examples gained 9.21 points on average on seven models in 2025.', claimId: 'prompting-140' },
         { text: 'When you move a prompt to another model, test it on your own task before you compare the two models.' },
     ],
-    close: 'In a study published in 2023, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. Across 21 models in 2024, the best prompt template did not transfer between setups, or even between models of the same family. In a 2026 study, optimizing the prompt separately for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task. This lesson does not cover what a model upgrade does to a prompt, because the next lesson covers that.',
+    close: 'On LLaMA-2 and Falcon models in 2023, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. Across 21 models in 2024, the best prompt template did not transfer between setups, or even between models of the same family. In a 2026 study, optimizing the prompt separately for each model changed which model ranked best. On seven models in 2025, the best prompting pattern differed by model and task. This lesson does not cover what a model upgrade does to a prompt, because the next lesson covers that.',
 };
 
 export const modelUpgradeBreaksPrompts: Lesson = {
