@@ -42,7 +42,7 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
 </script>
 
 <template>
-  <article class="lesson-page">
+  <article class="lesson-page max-w-3xl mx-auto">
     <p v-if="loading">Loading the lesson…</p>
 
     <section v-else-if="notFound" id="lesson-not-found" class="card">
