@@ -170,11 +170,11 @@ const handleBackToGame = () => {
           <LessonList :host-address="props.hostAddress" :area="requestedLessonArea" />
         </div>
 
-        <!-- QUIZ-308. A broken link says it is broken. -->
         <!-- QUIZ-492. The folklore of one area. -->
         <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
           <FolkloreList :host-address="props.hostAddress" :area="requestedFolkloreArea" />
         </div>
+        <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>
           <p class="mb-4">This link names a track that does not exist.</p>

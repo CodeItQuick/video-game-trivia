@@ -290,7 +290,7 @@ function main(argv) {
         const current = existsSync(OUT_FILE) ? readFileSync(OUT_FILE, 'utf8') : '';
         const currentFolklore = existsSync(FOLKLORE_FILE) ? readFileSync(FOLKLORE_FILE, 'utf8') : '';
         if (current !== output || currentFolklore !== folklore) {
-            console.error('\npractice-citations.ts is stale. Run: npm run generate:citations');
+            console.error('\npractice-citations.ts or folklore-claims.ts is stale. Run: npm run generate:citations');
             return 1;
         }
         console.log(`\n${cited} questions cited, generated file is up to date`);
