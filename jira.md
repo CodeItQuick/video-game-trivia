@@ -22922,6 +22922,197 @@ batch decides the same questions again.
 
 ---
 
+### QUIZ-553 · Write the agent loop lessons
+**Type:** Content | **Priority:** P3
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 1, 2 and 3 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What drives an agent's result, Why agents fail on real tasks, and What an agent loop costs. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This is the first fresh run of the skill.** QUIZ-547 says that the skill
+is not yet tested on a fresh batch. Record each decision that the skill did
+not cover in the decision log, and amend the skill before QUIZ-554 starts.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user said that the batch can ship
+
+**Commit:** `! C Add the agent loop lessons`
+
+---
+### QUIZ-554 · Write the tool and benchmark lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-553
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 4, 5 and 6 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What a tool returns and what a server claims, What a benchmark score hides, and How to audit an agent benchmark. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the tool and benchmark lessons`
+
+---
+### QUIZ-555 · Write the verifier and unsafe action lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-554
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 7, 8 and 9 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: How agents game their verifier, When an agent says it is done, and How often agents act unsafely. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the verifier and unsafe action lessons`
+
+---
+### QUIZ-556 · Write the guardrail lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-555
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 10, 11 and 12 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: Enforce it, do not ask for it, Monitors, confinement and their cost, and What an approval covers. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the guardrail lessons`
+
+---
+### QUIZ-557 · Write the rule file and memory lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-556
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 13, 14 and 15 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What a rule file does, Why rules fade inside a session, and What agent memory keeps. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the rule file and memory lessons`
+
+---
+### QUIZ-558 · Write the skill and delegation lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-557
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 16, 17 and 18 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: How agents use skills, Step by step or all at once, and Who catches the misalignment. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the skill and delegation lessons`
+
+---
+### QUIZ-559 · Write the oversight and parallel agent lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-558
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 19, 20 and 21 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: Checking a plan and stepping in, Recovering a run that drifted, and Parallel agents in one repository. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the oversight and parallel agent lessons`
+
+---
+### QUIZ-560 · Write the orchestration lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-559
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 22 and 23 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What orchestration costs, and When a team of agents helps. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains two lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the orchestration lessons`
+
+---
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -23478,3 +23669,11 @@ batch decides the same questions again.
 | QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
+| QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | No        |
+| QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | No        |
+| QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | No        |
+| QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | No        |
+| QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | No        |
+| QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | No        |
+| QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
+| QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
