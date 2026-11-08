@@ -141,7 +141,9 @@ graphic that shows the mechanism:
 - Draw one graphic a lesson, in `show`. QUIZ-553 used one for each lesson, and
   the build accepts no evidence graphic (log entry 53).
 - If the claims of a lesson share no one mechanism, draw the claim that has a
-  mechanism. Keep the other claims in the prose (log entry 57).
+  mechanism. Keep the other claims in the prose (log entry 57). If the claims
+  with a mechanism have no value or structure to draw, a descriptive claim can
+  carry the graphic (log entry 115).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
