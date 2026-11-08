@@ -23418,7 +23418,8 @@ Lessons 22, 23 and 24 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Polit
 ---
 
 ### QUIZ-573 · Write the multi-turn lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `0749188`. Three `prompting` lessons: `lost-across-turns` (flow, claims -58, -59, -61, -100, -104, myth -62, 865 words), `instructions-fade-over-turns` (bars, -60, -99, -158, -160, -161, 737 words) and `feedback-topics-and-stale-requirements` (table, -101, -106, -159, -162, -163, 747 words). No claim moved, and no claim repeats `later-turn-breaks` or `rules-fade-in-session`. The coordinator read changed no sentence (log entries 269 to 282). No new skill gap. No page scrolls sideways at 375 px.
 **Depends on:** QUIZ-572
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -24125,7 +24126,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-570 | Write the instruction lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-572 | Write the tone lessons                                                                                                        | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
