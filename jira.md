@@ -57,6 +57,7 @@
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
+| E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 
 ---
 
@@ -23198,6 +23199,379 @@ of it, and a wider flow loses nodes with no error.
 
 ---
 
+## E39 — Prompting Lessons
+
+**E39 is complete, 2026-11-08.** Prompting has 35 lessons. Only the eight claims held for QUIZ-493 and ADR 0003 have no lesson. QUIZ-565 to QUIZ-576 wrote them in twelve batches, and the coordinator read each flagged sentence against its claim row. The runs added 15 gaps to `writing-a-lesson`, most on how to date a finding whose row names no model. They also found two lesson list defects, QUIZ-577 and QUIZ-578, and sixteen ledger rows with no model, QUIZ-579. All three are fixed. QUIZ-580 named the model behind the last such row, `-130`, from a paper that cites its source.
+
+Filed on 2026-11-08, after E38 finished the Agents & Tool Use lessons. The user
+asked for a plan to write lessons for the Prompting bank.
+
+**The measure.** `claims-without-lesson.mjs prompting` lists 163 claims, and
+Prompting has no lesson. Eight claims stay out: `-20`, `-21`, `-23`, `-24`,
+`-26` and `-28` wait on QUIZ-493, and `-73` and `-74` belong to other
+ledgers under ADR 0003. That leaves 155 claims in 35 lessons and 12 batches.
+`docs/notes/2026-11-08-prompting-lesson-plan.md` holds the lessons, the
+claims, the myths and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson` as E38 did. The batches stay
+local, and the user reads them before the push, as the user decided for E38
+(lesson decision log, entry 67). Each sentence keeps the model generation of its
+row, because the prompting ledger requires one on every claim.
+
+**Value:** a Prompting player can read a lesson before a sitting, and each
+question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-565 · Write the chain of thought lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `027e19e` and `abbe27c`. Three `prompting` lessons in the new `domain/src/lessons/prompting.ts`: `when-chain-of-thought-helps` (table, claims -01, -02, -03, -04, -80, -82, myth -33, 784 words), `asking-a-modern-model-to-reason` (flow, -07, -78, -79, -84, 660 words) and `what-inside-a-chain-matters` (table, -05, -06, -81, -83, 718 words). -04 moved from lesson 2 to lesson 1. The batch changed eleven sentences in its own read, and the coordinator read changed three (log entries 160 to 174). The Prompting branch lists the lessons, and a question on -07 links to its lesson. `writing-a-lesson` carries the three gaps of this run. No page scrolls sideways at 375 px. The look found QUIZ-577 and QUIZ-578 on the lesson list, and the read found QUIZ-579 in the ledger.
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 1, 2 and 3 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: When chain of thought helps, Asking a modern model to reason, and What inside a chain matters. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area file.** Add `domain/src/lessons/prompting.ts`,
+wire it into `domain/src/lessons/index.ts`, and check that a Prompting
+question links to its lesson on the page.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A Prompting question on a lesson claim links to that lesson
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the chain of thought lessons`
+
+---
+
+### QUIZ-566 · Write the self-consistency and faithfulness lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `e5b48ee` and `68478c4`. Three `prompting` lessons: `sampling-many-chains` (table, claims -08, -186, -187, 624 words), `is-the-stated-reason-the-real-reason` (bars, -47, -48, -49, -182, -184, myth -51, 795 words) and `can-training-make-reasoning-faithful` (table, -50, -152, -179, -183, 674 words). No claim moved. The batch changed thirteen sentences in its own read, and the coordinator read changed one (log entries 175 to 188). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-49` and `-50` joined QUIZ-579, because they give a study year and no model.
+**Depends on:** QUIZ-565
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 4, 5 and 6 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Sampling many chains, Is the stated reason the real reason, and Can training make reasoning faithful. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the self-consistency and faithfulness lessons`
+
+---
+
+### QUIZ-567 · Write the reasoning trace and format lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `5df7285` and `81932ef`. Three `prompting` lessons: `reading-a-models-reasoning` (bars, claims -151, -177, -180, -181, -185, myth -124, 888 words), `how-much-format-moves-a-model` (table, -13, -14, -36, -154, -155, myth -170, 899 words) and `same-request-different-words` (table, -19, -107, -108, -109, -110, 831 words). No claim moved. The coordinator read changed one sentence (log entries 189 to 201). `writing-a-lesson` carries the two gaps of this run. No page scrolls sideways at 375 px. `-14`, `-19` and `-185` joined QUIZ-579.
+**Depends on:** QUIZ-566
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 7, 8 and 9 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Reading a model's reasoning, How much format moves a model, and Same request, different words. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the reasoning trace and format lessons`
+
+---
+
+### QUIZ-568 · Write the prompt sensitivity lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `e1748d2` and `af40966`. Three `prompting` lessons: `what-sensitivity-does-to-a-score` (table, claims -16, -71, -72, -111, -114, 812 words), `making-a-prompt-less-fragile` (flow, -113, -115, -153, 674 words) and `wording-and-structure-that-help` (table, -112, -156, -171, -172, -173, 784 words). -111 moved from lesson 11 to lesson 10. The coordinator read changed one sentence (log entries 202 to 216). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-16` joined QUIZ-579.
+**Depends on:** QUIZ-567
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 10, 11 and 12 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: What sensitivity does to a score, Making a prompt less fragile, and Wording and structure that help. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the prompt sensitivity lessons`
+
+---
+
+### QUIZ-569 · Write the few-shot example lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `edc83a4` and `6682983`. Three `prompting` lessons: `choosing-few-shot-examples` (table, claims -93, -94, -95, -98, -146, 804 words), `what-examples-teach` (flow, -17, -142, -143, -150, 639 words) and `how-many-examples` (table, -96, -97, -141, -144, -145, -157, myth -125, 843 words). -93 moved from lesson 14 to 13, and -141 from lesson 13 to 15. The first agent stalled and was stopped, and a second run wrote the batch. The coordinator read changed one sentence (log entries 217 to 228). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-17` joined QUIZ-579.
+**Depends on:** QUIZ-568
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 13, 14 and 15 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Choosing few-shot examples, What examples teach, and How many examples. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the few-shot example lessons`
+
+---
+
+### QUIZ-570 · Write the instruction lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `488d1c7` and `cbd5136`. Three `prompting` lessons: `how-many-rules-a-prompt-holds` (table, claims -35, -174, -175, -176, 787 words), `specific-is-not-the-same-as-long` (table, -34, -37, -38, -149, -178, myth -77, 797 words) and `prompts-for-code` (table, -30, -147, -148, 633 words). No claim moved. The batch changed four sentences in its own read, and the coordinator read changed none (log entries 229 to 240). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-30` joined QUIZ-579.
+**Depends on:** QUIZ-569
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 16, 17 and 18 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: How many rules a prompt holds, Specific is not the same as long, and Prompts for code. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the instruction lessons`
+
+---
+
+### QUIZ-571 · Write the persona lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `f3c2b9f` and `27d620e`. Three `prompting` lessons: `what-an-expert-persona-does` (table, claims -39, -41, -85, -87, -131, myth -42, 875 words), `when-a-persona-hurts` (flow, -40, -86, -89, -90, 798 words) and `persona-wording-and-simulated-people` (table, -88, -91, -92, 698 words). No claim moved. Lesson 20 states -86 and -90 with their models and picks neither. The coordinator read changed one sentence (log entries 241 to 254). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px.
+**Depends on:** QUIZ-570
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 19, 20 and 21 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: What an expert persona does, When a persona hurts, and Persona wording and simulated people. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the persona lessons`
+
+---
+
+### QUIZ-572 · Write the tone lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `28348f0`. Three `prompting` lessons: `politeness-and-tone` (table, claims -43, -44, -130, myth -46, 740 words), `emotion-tips-and-threats` (table, -116, -117, -119, -120, -126, myth -121, 799 words) and `pressure-and-authority` (table, -127, -128, -129, myth -122, 717 words). No claim moved. The coordinator read changed one sentence (log entries 255 to 268). No new skill gap. No page scrolls sideways at 375 px. `-130` joined QUIZ-579.
+**Depends on:** QUIZ-571
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 22, 23 and 24 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Politeness and tone, Emotion, tips and threats, and Pressure and authority. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the tone lessons`
+
+---
+
+### QUIZ-573 · Write the multi-turn lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `0749188`. Three `prompting` lessons: `lost-across-turns` (flow, claims -58, -59, -61, -100, -104, myth -62, 865 words), `instructions-fade-over-turns` (bars, -60, -99, -158, -160, -161, 737 words) and `feedback-topics-and-stale-requirements` (table, -101, -106, -159, -162, -163, 747 words). No claim moved, and no claim repeats `later-turn-breaks` or `rules-fade-in-session`. The coordinator read changed no sentence (log entries 269 to 282). No new skill gap. No page scrolls sideways at 375 px.
+**Depends on:** QUIZ-572
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 25, 26 and 27 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Lost across turns, Instructions fade over turns, and Feedback, topics and stale requirements. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the multi-turn lessons`
+
+---
+
+### QUIZ-574 · Write the long run and technique age lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `5a622aa` and `a8fe304`. Three `prompting` lessons: `agent-drift-over-long-runs` (flow, claims -64, -65, -67, -68, -69, myth -70, 765 words), `retrieval-handoffs-and-branches` (table, -63, -102, -105, 699 words) and `prompting-techniques-age` (table, -09, -10, -118, -165, -191, 897 words). No claim moved, and no claim repeats an `agentic_coding` lesson. The coordinator read cut one sentence (log entries 283 to 297). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-09` and `-10` joined QUIZ-579.
+**Depends on:** QUIZ-573
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 28, 29 and 30 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Agent drift over long runs, Retrieval, handoffs and branches, and Prompting techniques age. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the long run and technique age lessons`
+
+---
+
+### QUIZ-575 · Write the portability lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `b827669` and `79a9392`. Three `prompting` lessons: `prompts-do-not-travel-between-models` (table, claims -15, -56, -139, -140, myth -32, 785 words), `a-model-upgrade-breaks-prompts` (flow, -164, -166, -167, -168, myth -169, 850 words) and `prompting-or-fine-tuning` (table, -11, -188, -189, -190, -192, 849 words). No claim moved. Lesson 33 states -11 and -189 with their models and picks no winner. The coordinator read changed no sentence (log entries 298 to 312). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-15` joined QUIZ-579.
+**Depends on:** QUIZ-574
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 31, 32 and 33 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Prompts do not travel between models, A model upgrade breaks prompts, and Prompting or fine-tuning. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the portability lessons`
+
+---
+
+### QUIZ-576 · Write the prompt authorship lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `deb6059` and `db4b12a`. Two `prompting` lessons: `machine-written-prompts` (table, claims -12, -137, -138, -193, 786 words) and `what-makes-someone-good-at-prompting` (table, -29, -132, -133, -134, -135, -136, myth -123, 891 words). -133 moved from lesson 34 to lesson 35. The coordinator read changed no sentence (log entries 313 to 325). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `claims-without-lesson.mjs prompting` now lists only the eight claims held for QUIZ-493 and ADR 0003.
+**Depends on:** QUIZ-575
+**Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
+
+Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-written prompts and What makes someone good at prompting. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Prompting gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation of its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+
+**Commit:** `! C Add the prompt authorship lessons`
+
+---
+
+### QUIZ-577 · Put a space before the question count on the lesson list
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `8ac9367` and `e59289d` (bundle). The question count in `LessonList.vue` carries `ml-2`, so it sits 8 px from its title at 1280 and 375 px. A test fails without the class. The frontend has 872 tests, and all pass. The build passes.
+**Discovered by:** the QUIZ-565 screenshots on 2026-11-08. On the lesson list, the question count runs into the lesson title with no space: "When chain of thought helps17 questions". It shows at 1280 px and at 375 px. The template in `frontend/src/features/lessons/LessonList.vue` puts the space inside the span, and the space is lost in rendering.
+
+**Value alone:** a reader can read the title and the count of each lesson as two items.
+
+**Acceptance Criteria:**
+- The lesson list shows a gap between each title and its question count at 1280 px and at 375 px
+- A test fails if the gap is removed
+
+---
+
+### QUIZ-578 · Center the lesson list like the lesson page
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `8ac9367` and `e59289d` (bundle). The lesson list uses the `max-w-3xl mx-auto` column of the lesson page: 768 px wide and centered at 1280 px, and 343 px at 375 px with no sideways scroll. A test fails without the classes.
+**Discovered by:** the QUIZ-565 screenshots on 2026-11-08. At desktop width the lesson list sits on the left of the page, and the lesson page sits in a centered column (`a0536b2`). A reader moves between a left list and a centered page.
+
+**Value alone:** the list and the lessons share one column at desktop width.
+
+**Acceptance Criteria:**
+- At 1280 px the lesson list uses the same centered column as the lesson page
+- At 375 px nothing changes, and no page scrolls sideways
+
+---
+
+### QUIZ-579 · Name the model generation on the prompting rows that lack one
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `4a2bdd3`. Sixteen prompting boundaries now name the models that their sources measured, each confirmed from a fetched paper or abstract: -02 to -06, -09, -10, -14 to -17, -19, -30, -49, -50 and -185. -49 says what its source gives, RLHF-tuned dialog models from 810M to 175B parameters. The lessons name these models in place of a publication year. `validate-ledger.mjs` passes, and `citation-entry-diff.mjs --area prompting` reads 0 added, 40 changed and 0 removed, all on boundary lines. Domain 527/527, server 329/329, lint 0 (log entries 326 and 327). -130 is unchanged, because its source text could not be fetched, and QUIZ-580 holds it.
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. QUIZ-569 found `-17`, which says only "open models". QUIZ-570 found `-30`, which says only "eight models". QUIZ-572 found `-130`, which gives a year and no model. QUIZ-574 found `-09` and `-10`, which give neither, and QUIZ-575 found `-15`. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+
+**The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
+
+**Value alone:** each of the five rows says which models it measured, and the lessons can name them.
+
+**Acceptance Criteria:**
+- Each of these boundaries names the models or the model generation, from the source
+- `validate-ledger.mjs` passes for `prompting.md`
+- `citation-entry-diff.mjs --area prompting` reads 0 removed
+- Any lesson sentence that gives a publication year for these rows is updated to the model generation
+
+---
+
+### QUIZ-580 · Name the models behind prompting-130
+**Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commit `fe35506`. The `-130` boundary names DistilGPT2, from a 2026 paper that cites the study (arXiv 2604.16275, section II), because the primary text could not be fetched. The boundary says where the model name comes from. `politeness-and-tone` names DistilGPT2 and says that the result covers it only. `validate-ledger.mjs` passes, and `citation-entry-diff.mjs --area prompting` reads 0 added, 3 changed and 0 removed, all on the boundary of the three questions that key `-130` (log entries 328 and 329).
+**Discovered by:** QUIZ-579 on 2026-11-08. `prompting-130` (polite prompts mainly change the style of the answer) gives a year and no model. Its source [137] names no model in the Consensus abstract, and the IEEE and DOI pages returned empty, so QUIZ-579 left the row unchanged. The lesson `politeness-and-tone` dates the finding as a 2025 study.
+
+**Value alone:** the last prompting row without a model generation gets one, or a recorded reason why the source names none.
+
+**Acceptance Criteria:**
+- The `-130` boundary names the models from the full text of [137], or says that the source names none
+- `validate-ledger.mjs` passes for `prompting.md`
+- `citation-entry-diff.mjs --area prompting` reads 0 removed
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -23766,3 +24140,19 @@ of it, and a wider flow loses nodes with no error.
 | QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | Yes       |
 | QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |
+| QUIZ-565 | Write the chain of thought lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-570 | Write the instruction lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-572 | Write the tone lessons                                                                                                        | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
+| QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
+| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |

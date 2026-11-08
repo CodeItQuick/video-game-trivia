@@ -126,6 +126,12 @@ name against the ledger file name before you conclude that the bank is done.
 The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
+If the area has no lesson yet, the first batch adds three things: a new
+`domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
+and entries in `domain/src/lessons/index.ts`, and the per-area count literal in
+`server/tests/role-track.test.js`. Check that `areaOf` of the branch id gives the
+area, so that the branch lists its lessons (log entry 161).
+
 ### 2. Choose one mechanism for each lesson
 
 Group the claims that explain one mechanism. Leave out a claim that answers a
@@ -143,17 +149,23 @@ graphic that shows the mechanism:
 - If the claims of a lesson share no one mechanism, draw the claim that has a
   mechanism. Keep the other claims in the prose (log entry 57). If the claims
   with a mechanism have no value or structure to draw, a descriptive claim can
-  carry the graphic (log entry 115).
+  carry the graphic (log entry 115). A claim with valid `bars` values that is not
+  the lesson mechanism stays in the prose or a table row (log entry 239). If two
+  claims with `bars` values point in opposite directions, draw neither as bars,
+  because one bar chart makes one side the mechanism (log entry 253).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
 plan names two, use the one whose boundary names a study of the lesson claims,
 and log the other one as dropped (log entry 50). If both boundaries do, use the
-myth that is the direct negation of a lesson claim (log entry 98).
+myth that is the direct negation of a lesson claim (log entry 98). A folklore
+row is free for a myth if the plan gives it to no lesson (log entry 215).
 
 Move a claim to another lesson of the plan instead of a drop when the move lets
 it serve that lesson's mechanism or myth. Log the move, and update the plan
-table (log entry 73).
+table (log entry 73). If a lesson title states more than a claim row, such as
+"machine-written" for a row that names no machine, move the claim to the lesson
+that its row fits (log entry 324).
 
 To point to another lesson, write one sentence that names its topic. Add no
 link and no claim of the other lesson (log entry 61).
@@ -171,11 +183,24 @@ rules from the log:
 - Give a cause only where the boundary names one (log entries 16 and 45).
 - Add no step, edge or retry that the row does not state (log entries 10 and 44).
 - Give a number from the boundary with its model name. Do not compute a gain (log
-  lines 11 and 35).
+  lines 11 and 35). Leave out a pair of values whose sides the boundary does not
+  name (log entries 291 and 297).
 - State the limit of a claim if a reader can apply it too widely (log entry 18).
 - Say "one study" only where the boundary says so. The Sources column counts
   sources, not studies of one finding, so a source count is no study count
   (log entries 148 and 156).
+- If the ledger requires a model generation and a row names none, date the
+  finding by the year that its source was published ("a study published in
+  2024"), never as "a 2024 model". Say in the evidence paragraph that the row
+  names no model, and file the row as a ledger defect (log entry 164). If the
+  boundary gives a study year but no model, or counts the models without names,
+  give that year as the study year ("a 2025 study") (log entry 182). If the
+  row names a model only for its figure, give the model with the figure and no
+  model with the general finding (log entry 195). If the row names a model but
+  no year, give the model and the year that the source was published (log
+  entry 304).
+- If the boundary lists several studies, give the headline figure of the row to
+  the row, not to each study, unless the boundary does (log entries 188 and 195).
 
 ### 4. Write the lesson in the blog voice
 
@@ -194,7 +219,11 @@ and 47). Give an `apply` step a `claimId` only if that claim supports the step.
 The page labels a step with no claim as ungraded advice (log entries 13 and 20).
 A descriptive row, such as an interview study, supports a step only when the step
 names the practice as observed ("as experienced developers did"), not as one that
-works best (log entry 133).
+works best (log entry 133). A row that states no action, such as a variance or a
+rate, gives an "Expect ..." step, never an action that the row does not name
+(log entries 174 and 196). An action that the boundary measures, such as
+"choosing the order gained 6 to 10.5 points", can give an action step with its
+figure and model (log entries 227 and 228).
 
 ### 5. Check each sentence against its row
 
@@ -231,6 +260,10 @@ It can serve an old build. Start `server/src/app.js` on another port from a
 script, and send the Playwright calls for port 3000 to that port (log entry 64).
 `app.js` loads the domain build once at start, so restart that server after each
 rebuild (log entry 81).
+
+If no frontend runs on 5173, start Vite on another port. The server allows only
+the 5173 origin, so the Playwright route must rewrite the CORS header of each
+API response (log entry 172).
 
 `BarsGraphic` wraps a bar label at 15 characters, so a long label draws whole at
 375 px. Before QUIZ-562 it clipped on the left (log entry 80).

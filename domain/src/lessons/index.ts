@@ -6,6 +6,16 @@ import {
     howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment, checkingPlanSteppingIn, recoveringDriftedRun,
     parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
 } from './agentic_coding.js';
+import {
+    askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
+    whenChainOfThoughtHelps, readingModelReasoning, howMuchFormatMovesModel, sameRequestDifferentWords,
+    whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp, choosingFewShotExamples,
+    whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong, promptsForCode,
+    whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone, emotionTipsThreats,
+    pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns, feedbackTopicsStaleRequirements,
+    agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge, promptsDoNotTravel,
+    modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
+} from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -13,4 +23,12 @@ export const allLessons: readonly Lesson[] = [
     agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers, whatRuleFileDoes,
     rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
     checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
+    whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
+    statedReasonRealReason, canTrainingMakeFaithful, readingModelReasoning, howMuchFormatMovesModel,
+    sameRequestDifferentWords, whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
+    choosingFewShotExamples, whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong,
+    promptsForCode, whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone,
+    emotionTipsThreats, pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns,
+    feedbackTopicsStaleRequirements, agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge,
+    promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
 ];

@@ -2,10 +2,19 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.allLessons = void 0;
 const agentic_coding_js_1 = require("./agentic_coding.js");
+const prompting_js_1 = require("./prompting.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
     agentic_coding_js_1.agentsActUnsafely, agentic_coding_js_1.enforceDoNotAsk, agentic_coding_js_1.monitorsAndConfinement, agentic_coding_js_1.whatApprovalCovers, agentic_coding_js_1.whatRuleFileDoes,
     agentic_coding_js_1.rulesFadeInSession, agentic_coding_js_1.agentMemoryKeeps, agentic_coding_js_1.howAgentsUseSkills, agentic_coding_js_1.stepByStepOrAllAtOnce, agentic_coding_js_1.whoCatchesMisalignment,
     agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepo, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
+    prompting_js_1.whenChainOfThoughtHelps, prompting_js_1.askingModernModelToReason, prompting_js_1.whatInsideChainMatters, prompting_js_1.samplingManyChains,
+    prompting_js_1.statedReasonRealReason, prompting_js_1.canTrainingMakeFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
+    prompting_js_1.sameRequestDifferentWords, prompting_js_1.whatSensitivityDoesToScore, prompting_js_1.makingPromptLessFragile, prompting_js_1.wordingStructureThatHelp,
+    prompting_js_1.choosingFewShotExamples, prompting_js_1.whatExamplesTeach, prompting_js_1.howManyExamples, prompting_js_1.howManyRulesPromptHolds, prompting_js_1.specificNotSameAsLong,
+    prompting_js_1.promptsForCode, prompting_js_1.whatExpertPersonaDoes, prompting_js_1.whenPersonaHurts, prompting_js_1.personaWordingSimulatedPeople, prompting_js_1.politenessAndTone,
+    prompting_js_1.emotionTipsThreats, prompting_js_1.pressureAndAuthority, prompting_js_1.lostAcrossTurns, prompting_js_1.instructionsFadeOverTurns,
+    prompting_js_1.feedbackTopicsStaleRequirements, prompting_js_1.agentDriftLongRuns, prompting_js_1.retrievalHandoffsBranches, prompting_js_1.promptingTechniquesAge,
+    prompting_js_1.promptsDoNotTravel, prompting_js_1.modelUpgradeBreaksPrompts, prompting_js_1.promptingOrFineTuning, prompting_js_1.machineWrittenPrompts, prompting_js_1.goodAtPrompting,
 ];

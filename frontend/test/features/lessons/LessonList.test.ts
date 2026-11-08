@@ -36,6 +36,23 @@ describe('LessonList', () => {
     expect(wrapper.findAll('.lesson-list-count').map(count => count.text())).toEqual(['1 question', '3 questions']);
   });
 
+  // The space inside the count span did not render, so the title ran into the count.
+  it('sets the question count apart from the title with a margin', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-count').classes()).toContain('ml-2');
+  });
+
+  it('centers the list in the column of a lesson page', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list').classes()).toEqual(expect.arrayContaining(['max-w-3xl', 'mx-auto']));
+  });
+
   it('links back to the track', async () => {
     mockFetchJson(LISTING);
 

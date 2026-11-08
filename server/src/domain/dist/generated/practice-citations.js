@@ -486,7 +486,7 @@ exports.citationsByStem = {
             "claimId": "prompting-49",
             "claim": "As models become larger and more capable, they produce less faithful reasoning on most tasks studied",
             "grade": "moderate",
-            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning",
+            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning. The source does not name its models, which were RLHF-tuned dialog models from 810M to 175B parameters",
             "role": "key",
             "sources": [
                 {
@@ -1364,7 +1364,7 @@ exports.citationsByStem = {
             "claimId": "prompting-185",
             "claim": "When a task truly needs step-by-step reasoning, models struggle to hide their intent from a chain-of-thought monitor unless given detailed help",
             "grade": "moderate",
-            "boundary": "Replications of earlier setups with harder tasks in 2025. The boundary is whether the chain of thought is computation or after-the-fact rationalization",
+            "boundary": "Replications of earlier setups with harder tasks in 2025. The boundary is whether the chain of thought is computation or after-the-fact rationalization. Measured on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro",
             "role": "key",
             "sources": [
                 {
@@ -1829,7 +1829,7 @@ exports.citationsByStem = {
             "claimId": "prompting-50",
             "claim": "In-context learning, fine-tuning and activation editing all give only limited improvement to chain-of-thought faithfulness, and the gains did not generalize across benchmarks",
             "grade": "moderate",
-            "boundary": "One 2024 study across several reasoning and truthful-QA benchmarks",
+            "boundary": "One 2024 study across several reasoning and truthful-QA benchmarks, on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4",
             "role": "key",
             "sources": [
                 {
@@ -2268,7 +2268,7 @@ exports.citationsByStem = {
             "claimId": "prompting-03",
             "claim": "On MMLU, answering directly is almost exactly as accurate as chain of thought unless the question or the response contains an equals sign",
             "grade": "moderate",
-            "boundary": "One benchmark within [2]. The equals sign is a proxy for symbolic execution, not a rule about prompting",
+            "boundary": "One benchmark within [2]. The equals sign is a proxy for symbolic execution, not a rule about prompting. The source measured models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet in 2024",
             "role": "key",
             "sources": [
                 {
@@ -4465,7 +4465,7 @@ exports.citationsByStem = {
             "claimId": "prompting-19",
             "claim": "Models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts",
             "grade": "moderate",
-            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning",
+            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning. The models were Llama 2 Chat 7B and 13B, Alpaca 7B and Mistral 7B against the clinical models Asclepius, Clinical Camel and MedAlpaca in 2024",
             "role": "key",
             "sources": [
                 {
@@ -6640,7 +6640,7 @@ exports.citationsByStem = {
             "claimId": "prompting-49",
             "claim": "As models become larger and more capable, they produce less faithful reasoning on most tasks studied",
             "grade": "moderate",
-            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning",
+            "boundary": "One 2023 intervention study across model sizes. It measures how much the answer depends on the stated reasoning. The source does not name its models, which were RLHF-tuned dialog models from 810M to 175B parameters",
             "role": "key",
             "sources": [
                 {
@@ -18995,7 +18995,7 @@ exports.citationsByStem = {
             "claimId": "prompting-05",
             "claim": "Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct",
             "grade": "moderate",
-            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure",
+            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure. Measured on text-davinci-002 in 2022, with checks on text-davinci-003, PaLM and Flan-PaLM",
             "role": "key",
             "sources": [
                 {
@@ -19014,7 +19014,7 @@ exports.citationsByStem = {
             "claimId": "prompting-05",
             "claim": "Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct",
             "grade": "moderate",
-            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure",
+            "boundary": "One study across several benchmarks. It undercuts the intuition that the exemplars teach a procedure. Measured on text-davinci-002 in 2022, with checks on text-davinci-003, PaLM and Flan-PaLM",
             "role": "key",
             "sources": [
                 {
@@ -20087,7 +20087,7 @@ exports.citationsByStem = {
             "claimId": "prompting-16",
             "claim": "Semantics-preserving perturbations change the relative ranking of models in 63 percent of cases and account for up to half of the performance variance of a given model",
             "grade": "moderate",
-            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent",
+            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent. The models were GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3 in 2026",
             "role": "key",
             "sources": [
                 {
@@ -20478,7 +20478,7 @@ exports.citationsByStem = {
             "claimId": "prompting-30",
             "claim": "Including test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations tested, by 6.09 percent on average",
             "grade": "moderate",
-            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves",
+            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves. The models were GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B in 2026",
             "role": "key",
             "sources": [
                 {
@@ -20523,7 +20523,7 @@ exports.citationsByStem = {
             "claimId": "prompting-16",
             "claim": "Semantics-preserving perturbations change the relative ranking of models in 63 percent of cases and account for up to half of the performance variance of a given model",
             "grade": "moderate",
-            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent",
+            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent. The models were GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3 in 2026",
             "role": "key",
             "sources": [
                 {
@@ -22418,7 +22418,7 @@ exports.citationsByStem = {
             "claimId": "prompting-16",
             "claim": "Semantics-preserving perturbations change the relative ranking of models in 63 percent of cases and account for up to half of the performance variance of a given model",
             "grade": "moderate",
-            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent",
+            "boundary": "One evaluation pipeline across frontier open-weight and commercial models. Degradation reached 12 percent. The models were GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3 in 2026",
             "role": "key",
             "sources": [
                 {
@@ -24974,7 +24974,7 @@ exports.citationsByStem = {
             "claimId": "prompting-15",
             "claim": "Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another",
             "grade": "moderate",
-            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes",
+            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes. Measured on LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct in 2023",
             "role": "key",
             "sources": [
                 {
@@ -36809,7 +36809,7 @@ exports.citationsByStem = {
             "claimId": "prompting-02",
             "claim": "The benefit of chain of thought concentrates on mathematics and logic, with much smaller gains on other task types",
             "grade": "strong",
-            "boundary": "Meta-analysis over 100 papers plus 20 datasets across 14 models. This is the best-supported qualifier on `-01`",
+            "boundary": "Meta-analysis over 100 papers plus 20 datasets across 14 models. This is the best-supported qualifier on `-01`. Measured in 2024 on models from Llama 2 7B and Llama 3.1 to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet",
             "role": "key",
             "sources": [
                 {
@@ -37888,7 +37888,7 @@ exports.citationsByStem = {
             "claimId": "prompting-06",
             "claim": "Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class, and they decay as the query grows past the size shown in the examples",
             "grade": "moderate",
-            "boundary": "Blocksworld plus scalable variants of three commonly studied domains, on two frontier models of the time",
+            "boundary": "Blocksworld plus scalable variants of three commonly studied domains, on two frontier models of the time: GPT-4 and Claude 3 Opus on Blocksworld in 2024, plus GPT-4-Turbo, the only model named for the scalable domains",
             "role": "key",
             "sources": [
                 {
@@ -38078,7 +38078,7 @@ exports.citationsByStem = {
             "claimId": "prompting-17",
             "claim": "Adding even one few-shot exemplar almost always reduces prompt sensitivity substantially",
             "grade": "moderate",
-            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it",
+            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it. The models were Llama 2 7B and 13B, Llama 3 8B, Mistral 7B and OLMo 1B and 7B in 2024",
             "role": "key",
             "sources": [
                 {
@@ -38434,7 +38434,7 @@ exports.citationsByStem = {
             "claimId": "prompting-06",
             "claim": "Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class, and they decay as the query grows past the size shown in the examples",
             "grade": "moderate",
-            "boundary": "Blocksworld plus scalable variants of three commonly studied domains, on two frontier models of the time",
+            "boundary": "Blocksworld plus scalable variants of three commonly studied domains, on two frontier models of the time: GPT-4 and Claude 3 Opus on Blocksworld in 2024, plus GPT-4-Turbo, the only model named for the scalable domains",
             "role": "key",
             "sources": [
                 {
@@ -38643,7 +38643,7 @@ exports.citationsByStem = {
             "claimId": "prompting-09",
             "claim": "Prompting techniques developed for earlier models can give reduced or negative benefit when applied to advanced models, and simple zero-shot prompting is sometimes better",
             "grade": "moderate",
-            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit",
+            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit. Measured on GPT-4o and the reasoning model o1 in 2024",
             "role": "key",
             "sources": [
                 {
@@ -38793,7 +38793,7 @@ exports.citationsByStem = {
             "claimId": "prompting-04",
             "claim": "Chain of thought reduces accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on one model",
             "grade": "moderate",
-            "boundary": "Six tasks drawn from cognitive psychology. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general",
+            "boundary": "Six tasks drawn from cognitive psychology. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general. Measured on o1-preview, GPT-4o, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Pro and Llama 3 models in 2024, and the 36.3-point drop was on o1-preview",
             "role": "key",
             "sources": [
                 {
@@ -38888,7 +38888,7 @@ exports.citationsByStem = {
             "claimId": "prompting-50",
             "claim": "In-context learning, fine-tuning and activation editing all give only limited improvement to chain-of-thought faithfulness, and the gains did not generalize across benchmarks",
             "grade": "moderate",
-            "boundary": "One 2024 study across several reasoning and truthful-QA benchmarks",
+            "boundary": "One 2024 study across several reasoning and truthful-QA benchmarks, on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4",
             "role": "key",
             "sources": [
                 {
@@ -39419,7 +39419,7 @@ exports.citationsByStem = {
             "claimId": "prompting-19",
             "claim": "Models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts",
             "grade": "moderate",
-            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning",
+            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning. The models were Llama 2 Chat 7B and 13B, Alpaca 7B and Mistral 7B against the clinical models Asclepius, Clinical Camel and MedAlpaca in 2024",
             "role": "key",
             "sources": [
                 {
@@ -40582,7 +40582,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
@@ -51468,7 +51468,7 @@ exports.citationsByStem = {
             "claimId": "prompting-10",
             "claim": "No prompting technique is best across tasks and models: the effective choice varies with the dataset, the model and the task type",
             "grade": "strong",
-            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks",
+            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. The models were GPT-3.5, Gemini and Llama 2 in 2024, DeepSeek-V3, Qwen2.5-Coder-32B, Llama 3.3 70B and o3-mini in 2025, and Gemma 2, Llama 3 and Mistral in 2025",
             "role": "key",
             "sources": [
                 {
@@ -55203,7 +55203,7 @@ exports.citationsByStem = {
             "claimId": "prompting-17",
             "claim": "Adding even one few-shot exemplar almost always reduces prompt sensitivity substantially",
             "grade": "moderate",
-            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it",
+            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it. The models were Llama 2 7B and 13B, Llama 3 8B, Mistral 7B and OLMo 1B and 7B in 2024",
             "role": "key",
             "sources": [
                 {
@@ -55661,7 +55661,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
@@ -58037,7 +58037,7 @@ exports.citationsByStem = {
             "claimId": "prompting-14",
             "claim": "Format sensitivity does not go away with a larger model, with more few-shot examples, or with instruction tuning",
             "grade": "moderate",
-            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish",
+            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish. The models were LLaMA-2 7B to 70B and Falcon-7B in 2023, and Llama 2, Llama 3 8B, Mistral 7B and OLMo in 2024",
             "role": "key",
             "sources": [
                 {
@@ -58146,7 +58146,7 @@ exports.citationsByStem = {
             "claimId": "prompting-09",
             "claim": "Prompting techniques developed for earlier models can give reduced or negative benefit when applied to advanced models, and simple zero-shot prompting is sometimes better",
             "grade": "moderate",
-            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit",
+            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit. Measured on GPT-4o and the reasoning model o1 in 2024",
             "role": "key",
             "sources": [
                 {
@@ -65535,7 +65535,7 @@ exports.citationsByStem = {
             "claimId": "prompting-30",
             "claim": "Including test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations tested, by 6.09 percent on average",
             "grade": "moderate",
-            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves",
+            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves. The models were GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B in 2026",
             "role": "key",
             "sources": [
                 {
@@ -69100,7 +69100,7 @@ exports.citationsByStem = {
             "claimId": "prompting-10",
             "claim": "No prompting technique is best across tasks and models: the effective choice varies with the dataset, the model and the task type",
             "grade": "strong",
-            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks",
+            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. The models were GPT-3.5, Gemini and Llama 2 in 2024, DeepSeek-V3, Qwen2.5-Coder-32B, Llama 3.3 70B and o3-mini in 2025, and Gemma 2, Llama 3 and Mistral in 2025",
             "role": "key",
             "sources": [
                 {
@@ -74597,7 +74597,7 @@ exports.citationsByStem = {
             "claimId": "prompting-10",
             "claim": "No prompting technique is best across tasks and models: the effective choice varies with the dataset, the model and the task type",
             "grade": "strong",
-            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks",
+            "boundary": "Three independent evaluations covering 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. The models were GPT-3.5, Gemini and Llama 2 in 2024, DeepSeek-V3, Qwen2.5-Coder-32B, Llama 3.3 70B and o3-mini in 2025, and Gemma 2, Llama 3 and Mistral in 2025",
             "role": "key",
             "sources": [
                 {
@@ -84287,7 +84287,7 @@ exports.citationsByStem = {
             "claimId": "prompting-15",
             "claim": "Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another",
             "grade": "moderate",
-            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes",
+            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes. Measured on LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct in 2023",
             "role": "key",
             "sources": [
                 {
@@ -84389,7 +84389,7 @@ exports.citationsByStem = {
             "claimId": "prompting-15",
             "claim": "Format performance correlates only weakly between models, so a prompt tuned on one model does not carry its advantage to another",
             "grade": "moderate",
-            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes",
+            "boundary": "This is what makes single-format model comparisons methodologically unsound, which is the argument the source makes. Measured on LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct in 2023",
             "role": "key",
             "sources": [
                 {
@@ -93464,7 +93464,7 @@ exports.citationsByStem = {
             "claimId": "prompting-30",
             "claim": "Including test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations tested, by 6.09 percent on average",
             "grade": "moderate",
-            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves",
+            "boundary": "Eight models, three Python benchmarks. Python only, and the mechanism proposed is specification clarification rather than the tests themselves. The models were GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B in 2026",
             "role": "key",
             "sources": [
                 {
@@ -94096,7 +94096,7 @@ exports.citationsByStem = {
             "claimId": "prompting-04",
             "claim": "Chain of thought reduces accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on one model",
             "grade": "moderate",
-            "boundary": "Six tasks drawn from cognitive psychology. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general",
+            "boundary": "Six tasks drawn from cognitive psychology. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general. Measured on o1-preview, GPT-4o, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Pro and Llama 3 models in 2024, and the 36.3-point drop was on o1-preview",
             "role": "key",
             "sources": [
                 {
@@ -96705,7 +96705,7 @@ exports.citationsByStem = {
             "claimId": "prompting-17",
             "claim": "Adding even one few-shot exemplar almost always reduces prompt sensitivity substantially",
             "grade": "moderate",
-            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it",
+            "boundary": "Measured across open models with a log-likelihood sensitivity index. It reduces sensitivity, and does not remove it. The models were Llama 2 7B and 13B, Llama 3 8B, Mistral 7B and OLMo 1B and 7B in 2024",
             "role": "key",
             "sources": [
                 {
@@ -125982,7 +125982,7 @@ exports.citationsByStem = {
             "claimId": "prompting-03",
             "claim": "On MMLU, answering directly is almost exactly as accurate as chain of thought unless the question or the response contains an equals sign",
             "grade": "moderate",
-            "boundary": "One benchmark within [2]. The equals sign is a proxy for symbolic execution, not a rule about prompting",
+            "boundary": "One benchmark within [2]. The equals sign is a proxy for symbolic execution, not a rule about prompting. The source measured models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet in 2024",
             "role": "key",
             "sources": [
                 {
@@ -126778,7 +126778,7 @@ exports.citationsByStem = {
             "claimId": "prompting-185",
             "claim": "When a task truly needs step-by-step reasoning, models struggle to hide their intent from a chain-of-thought monitor unless given detailed help",
             "grade": "moderate",
-            "boundary": "Replications of earlier setups with harder tasks in 2025. The boundary is whether the chain of thought is computation or after-the-fact rationalization",
+            "boundary": "Replications of earlier setups with harder tasks in 2025. The boundary is whether the chain of thought is computation or after-the-fact rationalization. Measured on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro",
             "role": "key",
             "sources": [
                 {
@@ -127131,7 +127131,7 @@ exports.citationsByStem = {
             "claimId": "prompting-02",
             "claim": "The benefit of chain of thought concentrates on mathematics and logic, with much smaller gains on other task types",
             "grade": "strong",
-            "boundary": "Meta-analysis over 100 papers plus 20 datasets across 14 models. This is the best-supported qualifier on `-01`",
+            "boundary": "Meta-analysis over 100 papers plus 20 datasets across 14 models. This is the best-supported qualifier on `-01`. Measured in 2024 on models from Llama 2 7B and Llama 3.1 to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet",
             "role": "key",
             "sources": [
                 {
@@ -134261,7 +134261,7 @@ exports.citationsByStem = {
             "claimId": "prompting-14",
             "claim": "Format sensitivity does not go away with a larger model, with more few-shot examples, or with instruction tuning",
             "grade": "moderate",
-            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish",
+            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish. The models were LLaMA-2 7B to 70B and Falcon-7B in 2023, and Llama 2, Llama 3 8B, Mistral 7B and OLMo in 2024",
             "role": "key",
             "sources": [
                 {
@@ -144131,7 +144131,7 @@ exports.citationsByStem = {
             "claimId": "prompting-19",
             "claim": "Models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts",
             "grade": "moderate",
-            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning",
+            "boundary": "Seven models, with prompts collected from practising doctors. Domain tuning is not robustness tuning. The models were Llama 2 Chat 7B and 13B, Alpaca 7B and Mistral 7B against the clinical models Asclepius, Clinical Camel and MedAlpaca in 2024",
             "role": "key",
             "sources": [
                 {
@@ -144782,7 +144782,7 @@ exports.citationsByStem = {
             "claimId": "prompting-14",
             "claim": "Format sensitivity does not go away with a larger model, with more few-shot examples, or with instruction tuning",
             "grade": "moderate",
-            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish",
+            "boundary": "Measured on open models. Larger models are somewhat more robust, see `-16`, but the effect does not vanish. The models were LLaMA-2 7B to 70B and Falcon-7B in 2023, and Llama 2, Llama 3 8B, Mistral 7B and OLMo in 2024",
             "role": "key",
             "sources": [
                 {
@@ -147862,7 +147862,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
@@ -151305,7 +151305,7 @@ exports.citationsByStem = {
             "claimId": "prompting-09",
             "claim": "Prompting techniques developed for earlier models can give reduced or negative benefit when applied to advanced models, and simple zero-shot prompting is sometimes better",
             "grade": "moderate",
-            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit",
+            "boundary": "Five software engineering tasks. Techniques that supply execution feedback or precise task guidance did keep their benefit. Measured on GPT-4o and the reasoning model o1 in 2024",
             "role": "key",
             "sources": [
                 {
