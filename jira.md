@@ -21286,8 +21286,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-441 · Map the Agents & Tool Use ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-438, QUIZ-440
+
+**Shipped:** 2026-11-08 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **65 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Agent Loops & Tools 5, Verification & Benchmarks 10, Guardrails & Permissions
+14, Context Files & Memory 12, Delegation & Oversight 12, Multi-Agent
+Coordination 12. The line of each pass 4 to 6 row was assigned by a hand read,
+and the per-line totals match the research count. The validator names each
+uncovered claim as a warning and passes. `validate-citation-wiring.mjs` passes,
+the dry run cites 40 of 40, and the entry diff reads **0 added, 0 changed,
+0 removed**, because the research passes extended no keyed row. `-26`, `-28`
+and `-30` duplicate `llm_apis` and take no new question.
 **Discovered by:** planning E34 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -23129,7 +23142,7 @@ batch decides the same questions again.
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | No        |
+| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | Yes       |
 | QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |

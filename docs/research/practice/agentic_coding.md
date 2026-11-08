@@ -2,8 +2,8 @@
 
 - **Area:** `agentic_coding`
 - **Banks:** `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-08
 
 This area was opened on 2026-10-31 by QUIZ-323, for the Agents & Tool Use branch
@@ -185,6 +185,7 @@ this one:
 | 4 | 2026-11-08 | L3 | 6 | 25 rows from belief-aimed queries for QUIZ-438: 20 moderate, 5 folklore |
 | 5 | 2026-11-08 | L3 | 3 | 13 rows for QUIZ-439 on the thinnest lines: 12 moderate, 1 folklore, mostly on agent skills and multi-agent coordination |
 | 6 | 2026-11-08 | L3 | 5 | 16 moderate rows for QUIZ-440 on orchestration, benchmark validity, runtime enforcement and stopping. Every line at 16 or more |
+| 7 | 2026-11-08 | L4 | 0 | mapping pass for QUIZ-441: 40 of 40 questions key a strong or moderate claim, 65 keyable claims uncovered |
 
 Both passes ran in one session on the day QUIZ-323 was filed, because the ticket
 names L2 as its target.
@@ -249,6 +250,29 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
+**L4 is reached (pass 7).** Every one of the forty questions keys a `strong` or
+`moderate` claim, and none keys a row graded below `moderate`. **65 keyable
+claims are uncovered**, listed by line below, and they are what the authoring
+rounds draw from:
+
+- **Agent Loops & Tools**, 5: `-58`, `-74`, `-78`, `-110`, `-126`
+- **Verification & Benchmarks**, 10: `-53`, `-54`, `-87`, `-88`, `-90`, `-91`, `-112`, `-113`, `-114`, `-115`
+- **Guardrails & Permissions**, 14: `-56`, `-59`, `-60`, `-61`, `-83`, `-92`, `-94`, `-96`, `-98`, `-121`, `-122`, `-123`, `-124`, `-127`
+- **Context Files & Memory**, 12: `-69`, `-70`, `-71`, `-72`, `-76`, `-101`, `-102`, `-103`, `-105`, `-106`, `-107`, `-125`
+- **Delegation & Oversight**, 12: `-49`, `-57`, `-68`, `-79`, `-80`, `-82`, `-85`, `-86`, `-95`, `-97`, `-109`, `-111`
+- **Multi-Agent Coordination**, 12: `-63`, `-64`, `-65`, `-77`, `-99`, `-100`, `-108`, `-116`, `-117`, `-118`, `-119`, `-120`
+
+**The covered claims by line.** Agent Loops & Tools: `-05` to `-07`, `-09` to
+`-11`, `-27`, `-29`, `-32` to `-34`. Verification & Benchmarks: `-01` to `-03`,
+`-13`, `-42` to `-45`, `-52`. Guardrails & Permissions: `-36`, `-37`, `-39`,
+`-41`. Context Files & Memory: `-14`, `-15`, `-17`, `-18`, `-20`. Delegation &
+Oversight: `-12`, `-47`, `-48`, `-51`. Multi-Agent Coordination: `-21` to `-24`.
+
+**Three rows duplicate `llm_apis` and take no new question:** `-26`
+(`llm_apis-01`), `-28` (`llm_apis-02`) and `-30` (`llm_apis-08`), with the
+folklore row `-31` (`llm_apis-13`). Their three existing questions stay under
+Agent Loops & Tools. QUIZ-494 settles the pairs.
+
 **Two pass 6 rows bear on `-40`.** `-113` found that a prompt to build the solution independently cut shortcut attempts to 14.2 percent or less, and `-124` found that a quit instruction raised safety. `-40` says that a prompt alone is not enough, and its sources still support that. A later pass decides whether `-40` stays folklore or becomes contested. The pass 6 queries also returned agent pull request acceptance by task type, which belongs to `ai_code_review`, agent-induced quality warnings, which belong to `prompting-26`, exploration subagents, which belong to `context_retrieval`, and attack results for shell verifiers, which belong to `ai_security`.
 
 **A tension that pass 5 found and did not grade.** `[132]` found that raw-trajectory reuse often beat distilled skills, while `-71` found that abstract insights transferred better than low-level traces. No row was added, because the two studies use different tasks and the direction is not settled. The human interventions in agent pull requests and the merges without CI that the delegation query returned belong to `ai_code_review`.
@@ -273,9 +297,7 @@ pull requests without CI checks belongs to `ai_code_review`. The loss of code
 comprehension when developers auto-accept agent edits belongs to the
 `vibe-coding` ledger.
 
-**The next run is L4, a mapping pass with no queries.** It maps the bank
-against the ledger, and QUIZ-441 runs it. Claims `-53` to `-127` key nothing
-yet. The best candidates for the E25 `agent-specs` branch are
+**The E25 `agent-specs` branch.** The best candidates for the E25 `agent-specs` branch are
 `-53`, `-59`, `-61`, `-63`, `-65`, `-69` and `-70`, because each one says what
 a developer must set up before an unattended run.
 
