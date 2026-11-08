@@ -148,6 +148,10 @@ lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
 plan names two, use the one whose boundary names a study of the lesson claims,
 and log the other one as dropped (log entry 50).
 
+Move a claim to another lesson of the plan instead of a drop when the move lets
+it serve that lesson's mechanism or myth. Log the move, and update the plan
+table (log entry 73).
+
 To point to another lesson, write one sentence that names its topic. Add no
 link and no claim of the other lesson (log entry 61).
 
@@ -216,6 +220,12 @@ that no page scrolls sideways. Save the screenshots with the installed
 If a server that you did not start already runs on port 3000, do not stop it.
 It can serve an old build. Start `server/src/app.js` on another port from a
 script, and send the Playwright calls for port 3000 to that port (log entry 64).
+`app.js` loads the domain build once at start, so restart that server after each
+rebuild (log entry 81).
+
+At 375 px, `BarsGraphic` clips a long bar label on the left. Keep a label to
+about 15 characters, and put the full name in the text and the `alt` (log entry
+80, QUIZ-562).
 
 If the look finds a defect, sort it:
 
