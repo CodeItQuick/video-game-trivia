@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.agentMemoryKeeps = exports.rulesFadeInSession = exports.whatRuleFileDoes = exports.whatApprovalCovers = exports.monitorsAndConfinement = exports.enforceDoNotAsk = exports.agentsActUnsafely = exports.agentSaysDone = exports.gamingTheVerifier = exports.auditingAgentBenchmark = exports.benchmarkScoreHides = exports.toolReturnsAndServerClaims = exports.agentLoopCost = exports.whyAgentsFail = exports.whatDrivesAgentResult = exports.groupOfAgents = exports.laterTurnBreaks = exports.toolSelection = void 0;
+exports.whoCatchesMisalignment = exports.stepByStepOrAllAtOnce = exports.howAgentsUseSkills = exports.agentMemoryKeeps = exports.rulesFadeInSession = exports.whatRuleFileDoes = exports.whatApprovalCovers = exports.monitorsAndConfinement = exports.enforceDoNotAsk = exports.agentsActUnsafely = exports.agentSaysDone = exports.gamingTheVerifier = exports.auditingAgentBenchmark = exports.benchmarkScoreHides = exports.toolReturnsAndServerClaims = exports.agentLoopCost = exports.whyAgentsFail = exports.whatDrivesAgentResult = exports.groupOfAgents = exports.laterTurnBreaks = exports.toolSelection = void 0;
 /** Invented tool names. The first 7 all search code. */
 const searchTools = [
     'search_code', 'grep_repo', 'find_symbol', 'code_lookup', 'scan_source', 'locate_text', 'query_codebase',
@@ -1037,4 +1037,170 @@ exports.agentMemoryKeeps = {
         { text: 'Do not count on an agent to read or revise its memory on its own, and keep facts that matter outside the conversation.', claimId: 'agentic_coding-72' },
     ],
     close: 'Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much: abstract insights transferred, and low-level traces often transferred negatively. Inside one run, dropping old tool observations matched LLM summarization at about half the cost of the raw agent. Left to choose, a coding agent seldom reads or revises its own memory. This lesson does not cover how agents use skills, because the claims behind it do not cover that.',
+};
+exports.howAgentsUseSkills = {
+    id: 'how-agents-use-skills',
+    area: 'agentic_coding',
+    title: 'How agents use skills',
+    claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-103', 'agentic_coding-105', 'agentic_coding-106', 'agentic_coding-107', 'agentic_coding-104'],
+    headings: {
+        idea: 'The Folder of Good Intentions',
+        show: 'Curated Skills on One Benchmark',
+        why: 'Finding, Using and Carrying a Skill',
+        evidence: 'What the Studies Measured',
+        apply: 'Putting Skills to Work',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. The first answer is encouraging: curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles. The rest of the answer is less tidy. The benefit is fragile when the agent must find a skill itself, agents often fail to use a skill that they hold, and skills also break tasks that an agent solved without them.',
+    show: {
+        illustrative: false,
+        alt: 'Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-101',
+            unit: 'percent average pass rate',
+            bars: [{ label: 'Baseline', value: 33.9 }, { label: 'Curated skills', value: 50.5 }],
+            note: 'Average over 87 tasks and 18 model-harness configurations, 2026.',
+        },
+    },
+    why: [
+        'Start with the good news. Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026. The gain ran from 4.1 to 25.7 points by configuration, and focused skills with at most three modules beat larger or exhaustive bundles. A second 2026 study found that a curated community corpus added 7.5 points on the same benchmark.',
+        'So why not hand the agent every skill we can find? The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline. That was 34,000 real-world skills across several models in 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100, and query-specific refinement recovered much of the loss.',
+        'Holding a skill is not the same as using it. Agents often fail to use a skill that they hold: they do not trigger it, or they do not follow its procedure. Over 79 real skills and 177 sandboxed tasks, with eight LLMs under two harnesses in 2026, the strongest configuration scored 0.613 of 1. Rankings also shifted with the harness.',
+        'Then there is the cost of carrying a skill. Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
+        "Last, there is the shape and the source of a skill. How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task. Skills distilled from one developer's own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.",
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all six findings moderate. The results on curated skills, on retrieval and on skills that break tasks each rest on two 2026 studies. The results on organization and on personal skills each come from one 2026 study, and the second replayed 206 real sessions of 13 developers with a simulated developer. The result on skills that agents hold but fail to use comes from one 2026 study of eight LLMs.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-104',
+        heading: 'The Myth of the Harmless Skill',
+        text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
+    },
+    applyIntro: 'So how do we put skills to work? The six steps below restate the graded claims as actions, so each one carries its claim. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
+    apply: [
+        { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101' },
+        { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102' },
+        { text: 'Check that the agent triggers a skill and follows its procedure, rather than assuming that a skill it holds gets used.', claimId: 'agentic_coding-107' },
+        { text: 'Run a new skill on tasks that the agent already solves without it, since skills also break such tasks.', claimId: 'agentic_coding-103' },
+        { text: 'Try progressive disclosure for a skill whose resources are actionable for the task.', claimId: 'agentic_coding-106' },
+        { text: "Prefer generic skills pooled across developers to skills distilled from one developer's own history.", claimId: 'agentic_coding-105' },
+    ],
+    close: "Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger bundles. The gains fell toward the no-skill baseline when agents had to find skills in a large collection, and agents often failed to use a skill that they held. Skills also broke tasks that an agent solved without them, and a skill changed behavior just by being in context. This lesson does not cover rule files or agent memory, because other lessons cover those.",
+};
+exports.stepByStepOrAllAtOnce = {
+    id: 'step-by-step-or-all-at-once',
+    area: 'agentic_coding',
+    title: 'Step by step or all at once',
+    claimIds: ['agentic_coding-47', 'agentic_coding-49', 'agentic_coding-51', 'agentic_coding-85', 'agentic_coding-109', 'agentic_coding-50'],
+    headings: {
+        idea: 'The Big Handoff',
+        show: 'Taking Part Against Reviewing After',
+        why: 'What Staying in the Loop Did',
+        evidence: 'What the Studies Measured',
+        apply: 'Working With the Agent',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies favor staying in the loop. Developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did.',
+    show: {
+        illustrative: false,
+        alt: "Taking part in a spreadsheet agent's decisions step by step surfaced errors that a review of the finished output would have missed.",
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'decisions', label: 'Agent makes its decisions' },
+                { id: 'part', label: 'User takes part step by step' },
+                { id: 'review', label: 'User reviews the finished output' },
+                { id: 'surfaced', label: 'Errors surfaced' },
+                { id: 'missed', label: 'Would have missed those errors' },
+            ],
+            edges: [
+                { from: 'decisions', to: 'part' },
+                { from: 'decisions', to: 'review' },
+                { from: 'part', to: 'surfaced' },
+                { from: 'review', to: 'missed' },
+            ],
+            highlight: 'part',
+        },
+    },
+    why: [
+        'Start with the main result. Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues. That was 19 developers on 33 real issues with an in-IDE agent, in 2025. On 20 long-horizon CLI tasks with 2026 agents, human plan injection and guidance improved the agents far more than self-correction did.',
+        "Work on a spreadsheet agent gives a closer view of the step-by-step way of work. Taking part in an agent's decisions step by step surfaced errors that a review of the finished output would have missed. That was a spreadsheet agent in 2026, with a within-subjects study of 16 users and a formative study of 8. It is not a coding agent, and the sample is small.",
+        'None of this says that an agent is weak on its own. In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. The same study found that users struggled to understand what the agent was doing. That was participants who regularly used copilots, with one leading agent and one copilot, in 2025.',
+        'Then there is the strength of the agent. In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user. That was 109 repository tasks curated from 11,260 recorded sessions, with frontier agents of 2026. The user in that study was simulated, not a live developer.',
+        'Last, there is how common this work is. An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits. That was measured from agent traces in commits and pull requests, over 128,018 projects. It is a lower bound, since untraced use is invisible.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The result on staying in the loop rests on two studies, one of 19 developers in 2025 and one of 20 long-horizon tasks in 2026. The result on step-by-step participation is a small 2026 study of a spreadsheet agent, not a coding agent. The other three each come from one study, and the adoption figure is a lower bound.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-50',
+        heading: 'The Myth of the One-Shot Handoff',
+        text: 'The belief is that handing an agent the whole task in one go gets better results than working with it step by step. It is a tempting belief, because a handoff promises time back for other work. The evidence contradicts it. Incremental collaborators succeeded more, and interactive guidance beat autonomous self-correction on long-horizon tasks, with 2025 and 2026 agents.',
+    },
+    applyIntro: 'So how do we work with the agent? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how often to check in, because no row gives a rate.',
+    apply: [
+        { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47' },
+        { text: "Take part in an agent's decisions step by step, since that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85' },
+        { text: 'Plan time to understand what an agent did, since users struggled to follow it even as it reduced their effort.', claimId: 'agentic_coding-49' },
+        { text: 'Count the corrective turns that an agent needs from you, since stronger agents needed fewer while they reached higher success.', claimId: 'agentic_coding-109' },
+        { text: 'Expect agent-assisted commits to be larger than human-only commits.', claimId: 'agentic_coding-51' },
+        { text: 'Review a large agent commit in parts, as you would review a large human one.' },
+    ],
+    close: 'Staying in the loop beat one-shot delegation: incremental collaborators resolved more issues, and human guidance improved long-horizon agents far more than self-correction did. Taking part step by step surfaced errors that a review of the finished output would have missed, in a small study of a spreadsheet agent. Agents completed tasks and reduced effort while users struggled to understand what the agent was doing, and stronger agents needed fewer corrective turns. This lesson does not cover how to check a plan before a run or how to step in during one, because another lesson covers those.',
+};
+exports.whoCatchesMisalignment = {
+    id: 'who-catches-the-misalignment',
+    area: 'agentic_coding',
+    title: 'Who catches the misalignment',
+    claimIds: ['agentic_coding-48', 'agentic_coding-82', 'agentic_coding-97', 'agentic_coding-111'],
+    headings: {
+        idea: 'The Developer as the Safety Net',
+        show: 'Four Looks at Oversight',
+        why: 'What the Sessions Show',
+        evidence: 'What the Studies Measured',
+        apply: 'Owning the Catch',
+        close: 'The Short Version',
+    },
+    idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. In real coding-agent sessions, users push back on agent output in half of all turns. This lesson looks at that oversight work, and at how developers organize it.',
+    show: {
+        illustrative: false,
+        alt: '91.49 percent of resolutions of misalignment needed explicit user correction. Users pushed back in half of all turns, and 59 percent of agent-produced code survived into user commits. Developers oversaw agents before, during and after a run, and experienced developers supervised them as a staged loop.',
+        graphic: {
+            kind: 'table',
+            columns: ['Study', 'Setting', 'Finding'],
+            rows: [
+                ['Misalignment episodes', '20,574 sessions in 1,639 repositories, 2026', '91.49 percent of resolutions needed explicit user correction'],
+                ['SWE-chat sessions', 'Almost 18,000 open-source sessions, 2026', 'Users push back in half of all turns, and 59 percent of agent code survives into commits'],
+                ['Interviews', '17 experienced developers, 2026', 'Oversight before, during and after a run'],
+                ['Workflow observations', '19 developers, applied to Reddit discussions, 2026', 'Supervision as a staged loop'],
+            ],
+        },
+    },
+    why: [
+        'Start with who resolves the problem. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. That was 20,574 sessions from 1,639 repositories, across IDE and CLI agents, in 2026. The same study found that 90.50 percent of episodes cost effort and trust rather than irreversible damage.',
+        'How often does the developer step in? In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits. That was almost 18,000 open-source sessions in SWE-chat, in 2026.',
+        'When do developers oversee the agent? Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review. The same interviews found that developers used passing tests as a guarantee of correctness. That was 17 experienced developers in 2026, in an interview study that describes what they do. It does not test whether passing tests meant correct code.',
+        'How do experienced developers carry the load? Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets. That comes from observations and workflow diagrams from 19 developers, applied to public Reddit discussions, in 2026. Like the interviews, it describes what developers do, not what works best.',
+        'Put the four findings side by side, and notice what they do not say. All four describe or count what developers did with their agents. None of them compares close oversight with light oversight, so none of them tells us how much oversight is enough.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The resolution figure and the pushback figure each come from one large 2026 study of real sessions. The oversight stages come from an interview study of 17 developers, and the staged loop from observations of 19 developers, both in 2026. Both of those studies are descriptive.',
+        },
+    ],
+    applyIntro: 'So what do we do with the catch that lands on us? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them hands the catch back to the agent, because no row shows an agent that resolves most misalignment itself.',
+    apply: [
+        { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48' },
+        { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97' },
+        { text: 'Check that your oversight covers the stages that developers described: before, during and after a run.', claimId: 'agentic_coding-82' },
+        { text: 'Turn recurring guidance to an agent into reusable assets, as experienced developers did.', claimId: 'agentic_coding-111' },
+        { text: 'Keep a note of each correction that you give an agent, so that the repeated ones show.' },
+    ],
+    close: 'Most visible misalignment with a coding agent was resolved by the developer, and 91.49 percent of resolutions needed explicit user correction. Users pushed back on agent output in half of all turns, and 59 percent of agent-produced code survived into user commits. Developers oversaw agents before, during and after a run, and they used passing tests as a guarantee of correctness. Experienced developers supervised agents as a staged loop. This lesson does not cover how to check a plan before a run or how to recover a run that drifted, because other lessons cover those.',
 };
