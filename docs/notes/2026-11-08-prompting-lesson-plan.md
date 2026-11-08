@@ -39,9 +39,9 @@ it writes, and it can move a claim to another lesson of the plan.
 | 10 | Prompt Format & Wording | What sensitivity does to a score | -16, -71, -72, -111, -114 | |
 | 11 | Prompt Format & Wording | Making a prompt less fragile | -113, -115, -153 | |
 | 12 | Prompt Format & Wording | Wording and structure that help | -112, -156, -171, -172, -173 | |
-| 13 | Instructions & Examples | Choosing few-shot examples | -94, -95, -98, -141, -146 | |
-| 14 | Instructions & Examples | What examples teach | -17, -93, -142, -143, -150 | |
-| 15 | Instructions & Examples | How many examples | -96, -97, -144, -145, -157 | -125 |
+| 13 | Instructions & Examples | Choosing few-shot examples | -93, -94, -95, -98, -146 | |
+| 14 | Instructions & Examples | What examples teach | -17, -142, -143, -150 | |
+| 15 | Instructions & Examples | How many examples | -96, -97, -141, -144, -145, -157 | -125 |
 | 16 | Instructions & Examples | How many rules a prompt holds | -35, -174, -175, -176 | |
 | 17 | Instructions & Examples | Specific is not the same as long | -34, -37, -38, -149, -178 | -77 |
 | 18 | Instructions & Examples | Prompts for code | -30, -147, -148 | |

@@ -637,3 +637,173 @@ export const wordingStructureThatHelp: Lesson = {
     ],
     close: 'In a 2024 study, changing the vocabulary of a prompt gave a 6.7 percent median gain on Mixtral 8x7B. In 2026, linguistic features of a prompt predicted how well it would perform on five open models, and lexical variety did not. Well-structured legal text raised GPT-4.1 by about 20 points in 2025 while GPT-4o barely moved, and in 2026 JSON made GPT-4o\'s code a little more efficient and stable. On five OpenAI models in 2026, constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts. This lesson closes the format and wording lessons and does not cover few-shot examples, which the next lessons cover.',
 };
+
+export const choosingFewShotExamples: Lesson = {
+    id: 'choosing-few-shot-examples',
+    area: 'prompting',
+    title: 'Choosing few-shot examples',
+    claimIds: ['prompting-93', 'prompting-94', 'prompting-95', 'prompting-98', 'prompting-146'],
+    headings: {
+        idea: 'Which Examples, in Which Order',
+        show: 'What Each Choice Changed',
+        why: 'Choice, Order and Model Size',
+        evidence: 'How Firm This Is',
+        apply: 'Picking Your Examples',
+        close: 'The Short Version',
+    },
+    idea: 'You have a prompt that works, and you want to add a few examples of the task. Which ones do you pick, and in what order do they go? Does the choice matter at all, or is one example as good as another? This lesson opens the lessons on instructions and examples, and it looks at what the rows found about the choice and the order of few-shot examples. The rows measured models from GPT-2 in 2021 to several models in 2025, so each finding carries its year.',
+    show: {
+        illustrative: false,
+        alt: 'On 2023 open models, the most and least helpful examples differed by up to 16.3 points. In work from 2023 and 2024, examples similar to the test input beat random ones. From 2021 to 2025, reordering the same examples moved accuracy from near chance to near state of the art on some tasks. In 2022, a learned selection policy gave 5.8 percent on GPT-2 and less on larger GPT-3 models. In a 2023 study of code tasks, the choice, order and number of examples all changed results a great deal.',
+        graphic: {
+            kind: 'table',
+            columns: ['What you choose', 'What the row found', 'Models and year'],
+            rows: [
+                ['Which examples go in', 'The most and least helpful examples differed by up to 16.3 points', 'Open models on SuperGLUE tasks, 2023'],
+                ['Similar or random examples', 'Examples similar to the test input beat examples chosen at random', 'GPT, OPT and instruction-tuned models, 2023, and a 2024 study'],
+                ['The order of the same examples', 'Moved accuracy from near chance to near state of the art on some tasks', 'GPT-2 and GPT-3, open models and several models, 2021 to 2025'],
+                ['A learned selection policy', 'Gave 5.8 percent on GPT-2 and less on larger GPT-3 models', 'GPT-2 and GPT-3, 2022'],
+                ['Examples for code tasks', 'The choice, order and number all changed results a great deal', 'A 2023 study that does not name its models'],
+            ],
+        },
+    },
+    why: [
+        'Start with which examples go in. In a 2023 study of open models on SuperGLUE tasks, which examples went into a few-shot prompt mattered a great deal. The most helpful and the least helpful examples differed by up to 16.3 points. The same study quantified a recency bias, where the last example weighs most.',
+        'So how do you choose them? Choosing few-shot examples that are similar to the test input beat choosing them at random, and the ledger grades this strong. The row rests on GPT and OPT models across 24 tasks in 2023, and on BM25 retrieval of examples that beat random choice on instruction-tuned models in 2023. A 2024 study found that the best choice depends on the data and the model.',
+        'Now the order. In four independent lines of work from 2021 to 2025, few-shot accuracy depended on the order of the examples. On some tasks, reordering the same examples moved accuracy from near chance to near state of the art. The work covers GPT-2 and GPT-3 in 2021, open models in 2024, and several models in 2025, where choosing the order gained 6 to 10.5 points. In that work, causal decoder models were more order-sensitive than prefix models.',
+        'Does a careful choice pay off on every model? In 2022, the gain from carefully selected examples shrank as the models grew. A learned selection policy gave 5.8 percent on GPT-2 and less on larger GPT-3 models. That work predates instruction tuning, so the ledger takes the direction as the claim and not the size.',
+        'What about code? In a 2023 study of code summarization, bug fixing and program synthesis, the choice, the order and the number of examples all changed results a great deal. Well-built examples beat simple ones by 9.9 percent BLEU-4 or more. The row does not name the models, because the abstract of the study does not, so this lesson gives the year.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades two findings strong. The order result rests on four independent lines of work from 2021 to 2025, and the similar-examples result rests on GPT, OPT and instruction-tuned models in 2023 and a 2024 study. The ledger grades the other three findings moderate: open models on SuperGLUE tasks in 2023, GPT-2 and GPT-3 in 2022, and one code study published in two versions in 2023. The code row names no model, so this lesson gives its year.',
+        },
+    ],
+    applyIntro: 'So how do you pick and order your examples? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Choose few-shot examples that are similar to the test input rather than at random, which won on GPT, OPT and instruction-tuned models in 2023.', claimId: 'prompting-94' },
+        { text: 'Expect the choice of examples to matter a great deal, as the most and least helpful differed by up to 16.3 points on 2023 open models.', claimId: 'prompting-95' },
+        { text: 'Expect the last example to weigh most, as a recency bias did in that 2023 study.', claimId: 'prompting-95' },
+        { text: 'Choose the order of your examples with care, since choosing the order gained 6 to 10.5 points on several models in 2025.', claimId: 'prompting-93' },
+        { text: 'Expect a smaller gain from careful selection on a larger model, as the gain shrank from GPT-2 to larger GPT-3 models in 2022.', claimId: 'prompting-98' },
+        { text: 'For a code task, expect the choice, order and number of examples to change results a great deal, as in a 2023 study of code summarization, bug fixing and program synthesis.', claimId: 'prompting-146' },
+        { text: 'Keep your examples and their order in the prompt file, so that a change to either one shows up in review.' },
+    ],
+    close: 'On 2023 open models, the most and least helpful examples differed by up to 16.3 points, and in work from 2023 and 2024, examples similar to the test input beat random ones. From 2021 to 2025, reordering the same examples moved accuracy from near chance to near state of the art on some tasks. The gain from careful selection shrank from GPT-2 to larger GPT-3 models in 2022. In a 2023 study, code tasks were sensitive to the choice, order and number of examples. This lesson does not cover what the examples teach a model, because the next lesson covers that.',
+};
+
+export const whatExamplesTeach: Lesson = {
+    id: 'what-examples-teach',
+    area: 'prompting',
+    title: 'What examples teach',
+    claimIds: ['prompting-17', 'prompting-142', 'prompting-143', 'prompting-150'],
+    headings: {
+        idea: 'What Is an Example For?',
+        show: 'Two Things an Example Can Do',
+        why: 'Labels, Tasks and Mappings',
+        evidence: 'How Firm This Is',
+        apply: 'Writing Examples With This in Mind',
+        close: 'The Short Version',
+    },
+    idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and open models in a study published in 2024.',
+    show: {
+        illustrative: false,
+        alt: 'On the GPT-3, LLaMA and OPT families in 2023, few-shot examples worked in two ways. Recognizing the task did not improve with more examples or model size. Learning a new mapping did improve.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'ex', label: 'Few-shot examples in the prompt (GPT-3, LLaMA and OPT families, 2023)' },
+                { id: 'rec', label: 'Recognizing the task' },
+                { id: 'learn', label: 'Learning a new mapping' },
+                { id: 'recres', label: 'Did not improve with more examples or model size' },
+                { id: 'learnres', label: 'Did improve' },
+            ],
+            edges: [
+                { from: 'ex', to: 'rec' },
+                { from: 'ex', to: 'learn' },
+                { from: 'rec', to: 'recres' },
+                { from: 'learn', to: 'learnres' },
+            ],
+            highlight: 'rec',
+        },
+    },
+    why: [
+        'Start with the labels. In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
+        'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did. The flow above shows the two routes.',
+        'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The row gives the reason: the examples located a known task more than they taught a new one. The ledger notes that the later 2023 work measured those two effects separately.',
+        'Does that mean you can drop the examples? A study published in 2024 measured open models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. So the GPT-3 result from 2021 and this result point in different directions, and no row tests the two against each other. This lesson states both and does not pick one.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The label result covers 12 models including GPT-3 on classification and multiple choice in 2022, and the two-ways result covers the GPT-3, LLaMA and OPT families in 2023. The zero-shot result covers GPT-3 in 2021. The sensitivity result covers open models, and its row names no model generation and no year, so this lesson gives the year that its source was published.',
+        },
+    ],
+    applyIntro: 'So how do you write examples with this in mind? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.', claimId: 'prompting-142' },
+        { text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.', claimId: 'prompting-143' },
+        { text: 'Try a well-written zero-shot prompt as well, since one can beat a few-shot prompt, as on GPT-3 in 2021.', claimId: 'prompting-150' },
+        { text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on open models in a study published in 2024.', claimId: 'prompting-17' },
+        { text: 'If you compare a zero-shot prompt with a few-shot one, measure both the score and how much the score moves across rewordings.' },
+    ],
+    close: 'In 2022, on 12 models including GPT-3, random labels in few-shot examples barely hurt, and the label space, the input distribution and the format drove the gain. In 2023, recognizing the task did not improve with more examples or size on the GPT-3, LLaMA and OPT families, while learning a new mapping did. On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. On open models in a study published in 2024, even one exemplar almost always reduced prompt sensitivity substantially. This lesson does not cover how many examples to use, because the next lesson covers that.',
+};
+
+export const howManyExamples: Lesson = {
+    id: 'how-many-examples',
+    area: 'prompting',
+    title: 'How many examples',
+    claimIds: ['prompting-96', 'prompting-97', 'prompting-141', 'prompting-144', 'prompting-145', 'prompting-157', 'prompting-125'],
+    headings: {
+        idea: 'One, Five or Five Thousand',
+        show: 'What More Examples Did',
+        why: 'Few, Many and Very Many',
+        evidence: 'How Firm This Is',
+        apply: 'Setting the Count',
+        close: 'The Short Version',
+    },
+    idea: 'How many examples go in a few-shot prompt? Is it one, three, ten, or the thousands that a long context window now holds? Is there a number that works for every task? This lesson looks at what the rows found when they changed the count, from one example to about 2,000 and more. The rows measured models from 2023 to 2025, including Gemini-class frontier models, GPT-4o, Gemini 1.5 Pro and Llama 3.2-Vision.',
+    show: {
+        illustrative: false,
+        alt: 'On Gemini-class frontier models in 2024, hundreds or thousands of examples beat a few. On several long-context models in 2024, performance kept rising on tasks with many labels. On 14 multimodal datasets in 2024, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, and Llama 3.2-Vision did not benefit. On 12 long-context models in 2024, classification and summarization gained, and translation and reasoning showed no clear trend. On 2023 models, one correct example can beat a full set. In a 2025 study on open models, whether one example beat none depended on which example.',
+        graphic: {
+            kind: 'table',
+            columns: ['Setting', 'What more examples did', 'Models and year'],
+            rows: [
+                ['Hundreds or thousands of examples in a long context', 'Beat a few, with significant gains across tasks, and approached fine-tuning', 'Gemini-class frontier models, 2024'],
+                ['Thousands of examples on tasks with many labels', 'Performance kept rising, and order mattered less', 'Several long-context models, 2024'],
+                ['Up to about 2,000 multimodal examples', 'GPT-4o and Gemini 1.5 Pro kept improving, and Llama 3.2-Vision did not benefit', '14 multimodal datasets, 2024'],
+                ['More examples on different tasks', 'Classification and summarization gained, and translation and reasoning showed no clear trend', '12 long-context models, 2024'],
+                ['A full set of correct examples on chain-of-thought tasks', 'One correct example can beat the full set', '2023 models'],
+                ['One example against none', 'Whether one beat none depended on which example', 'Open models, 2025'],
+            ],
+        },
+    },
+    why: [
+        'Start at the small end. In a 2025 Monte Carlo study on open models that varied the number, the order and the choice of examples together, rules of thumb for how many examples to use did not generalize. Whether one example beat none depended on which example it was. On chain-of-thought tasks, a study on 2023 models, published in two versions, found that one correct example can beat a full set of examples. In that study, adding more correct examples can lower accuracy.',
+        'Now the large end. With long context windows, hundreds or thousands of examples beat a few on Gemini-class frontier models in 2024. Many-shot prompting gave significant gains across tasks, overrode pretraining biases and approached fine-tuning. The cost rose linearly with the examples, and frontier models benefited to different degrees.',
+        'What changes at that scale? On several long-context models in 2024, with thousands of examples, performance kept rising on tasks with many labels. The order of the examples mattered less, and grouping examples with the same label hurt. In that work, retrieval of examples won at short lengths and lost its edge as the examples grew. The lesson on choosing few-shot examples covers the choice and the order of a few.',
+        'Does every model and every task gain? In 2024, on 14 multimodal datasets, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, while Llama 3.2-Vision, an open multimodal model, did not benefit. That result covers multimodal datasets only. On 12 long-context models in 2024, whether more examples helped depended on the task. Classification and summarization gained, while translation and reasoning showed no clear trend.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all six findings moderate. The many-shot gains cover Gemini-class frontier models in 2024, the long-context results cover several models and 12 models in 2024, and the multimodal result covers 14 datasets in 2024. The one-beats-none result is a 2025 study on open models, and the one-correct-example result is one study on 2023 models, published in two versions. The rows measure different settings, so the table above gives the models and the year for each one.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-125',
+        heading: 'The Myth of More Is Better',
+        text: 'The belief goes like this: more few-shot examples always give a better result. If three help, ten help more. The ledger searched for this belief and found it contradicted. A 2023 study names the belief that example count tracks performance and finds that it does not always hold, and another finds that one correct example beats the full set. A 2024 benchmark of frontier models found that more demonstrations often had little effect.',
+    },
+    applyIntro: 'So how many examples do you use? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a rule of thumb for the number of examples not to generalize, as whether one example beat none depended on which example in a 2025 study on open models.', claimId: 'prompting-96' },
+        { text: 'Expect that one correct example can beat a full set of examples, and that more correct examples can lower accuracy, as on chain-of-thought tasks with 2023 models.', claimId: 'prompting-141' },
+        { text: 'With a long context window, expect hundreds or thousands of examples to beat a few at a cost that rises linearly, as on Gemini-class frontier models in 2024.', claimId: 'prompting-97' },
+        { text: 'With thousands of examples, expect order to matter less and grouping same-label examples to hurt, as on several long-context models in 2024.', claimId: 'prompting-144' },
+        { text: 'Expect models to differ in whether they keep improving with more examples, as GPT-4o and Gemini 1.5 Pro did up to about 2,000 examples in 2024 and Llama 3.2-Vision did not.', claimId: 'prompting-145' },
+        { text: 'Expect the task to decide whether more examples help, as classification and summarization gained and translation and reasoning showed no clear trend on 12 long-context models in 2024.', claimId: 'prompting-157' },
+        { text: 'Measure your own task at a few counts, such as one, a handful and many, before you settle on one.' },
+    ],
+    close: 'In a 2025 study on open models, rules of thumb for how many examples to use did not generalize, and whether one example beat none depended on which example. On 2023 models, one correct example can beat a full set. On Gemini-class frontier models in 2024, hundreds or thousands of examples beat a few, at a cost that rose linearly. In 2024, GPT-4o and Gemini 1.5 Pro kept improving up to about 2,000 multimodal examples while Llama 3.2-Vision did not, and on 12 long-context models classification and summarization gained while translation and reasoning showed no clear trend. This lesson does not cover how many rules a prompt holds, because the next lesson covers that.',
+};
