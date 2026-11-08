@@ -13,6 +13,7 @@ export const agenticCodingQuizDefinition: QuizDefinition = {
   questionerType: 'agentic-coding',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: agenticCodingGameOver,
   statisticsComponent: agenticCodingStatistics,
 };
