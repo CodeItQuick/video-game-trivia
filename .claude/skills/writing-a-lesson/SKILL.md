@@ -213,7 +213,9 @@ A descriptive row, such as an interview study, supports a step only when the ste
 names the practice as observed ("as experienced developers did"), not as one that
 works best (log entry 133). A row that states no action, such as a variance or a
 rate, gives an "Expect ..." step, never an action that the row does not name
-(log entries 174 and 196).
+(log entries 174 and 196). An action that the boundary measures, such as
+"choosing the order gained 6 to 10.5 points", can give an action step with its
+figure and model (log entries 227 and 228).
 
 ### 5. Check each sentence against its row
 
