@@ -19,5 +19,6 @@ export function mermaidSource(graphic: Flow): string {
   });
   const highlight = graphic.highlight === undefined ? [] : [`  style ${nodeOf(graphic.highlight)} stroke-width:3px`];
 
-  return ['flowchart LR', ...nodes, ...edges, ...highlight].join('\n');
+  // Top-down, because a left-to-right flow of three columns is wider than the 343 px column at 375 px.
+  return ['flowchart TB', ...nodes, ...edges, ...highlight].join('\n');
 }

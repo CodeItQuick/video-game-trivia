@@ -134,7 +134,7 @@ const FLOW = {
 describe('mermaidSource', () => {
   it('maps ids to short names, escapes quotes and styles the highlight', () => {
     expect(mermaidSource(FLOW)).toBe(
-      'flowchart LR\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
+      'flowchart TB\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
     );
   });
 
@@ -164,14 +164,14 @@ describe('FlowGraphic', () => {
     expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
   });
 
-  // Without useMaxWidth: false the SVG shrinks to 6.7 px text at 375 px and the container never scrolls.
+  // A top-down flow scales to its column: two nodes side by side keep 15.2 px text at 375 px.
   // Without the base theme Mermaid ignores primaryColor and draws white text on a white node.
-  it('keeps the SVG at full size and uses the theme colors', async () => {
+  it('scales the SVG to its column and uses the theme colors', async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
     expect(mermaidInitialize).toHaveBeenLastCalledWith(
-      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: false } }),
+      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: true, nodeSpacing: 24 } }),
     );
   });
 

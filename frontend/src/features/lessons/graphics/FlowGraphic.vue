@@ -17,7 +17,8 @@ onMounted(async () => {
       startOnLoad: false,
       securityLevel: 'strict',
       theme: 'base',
-      flowchart: { useMaxWidth: false },
+      // A top-down flow scales down only a little to fit its column, so text stays readable at 375 px.
+      flowchart: { useMaxWidth: true, nodeSpacing: 24 },
       themeCSS: `.edgeLabel, .edgeLabel p, .edgeLabel span { color: ${styles.getPropertyValue('--color-text-primary').trim()}; }`,
       themeVariables: {
         primaryColor: styles.getPropertyValue('--color-sage').trim(),
