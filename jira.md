@@ -22999,7 +22999,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-556 · Write the guardrail lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `1e50e2a` and `8c93844`. Three `agentic-coding` lessons: `enforce-it-do-not-ask-for-it` (bars, claims -39, -122, -124, -127, myth -40, 725 words), `monitors-confinement-and-their-cost` (table, -41, -56, -92, -121, -123, myth -93, 767 words) and `what-an-approval-covers` (flow, -59, -60, -61, -83, -96, myth -62, 780 words). Myth -84 was dropped, because the schema holds one myth and -62 negates -61 directly. The batch changed two sentences in its own read, and the coordinator read changed none (log entries 95 to 110). `writing-a-lesson` carries the two gaps of this run. No page scrolls sideways at 375 px. A flow wider than its column loses nodes, filed as QUIZ-564. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-555
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23158,6 +23159,25 @@ The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
 
 **Acceptance Criteria:**
 - The `unit` of each `bars` graphic shows on the page at desktop width and at 375 px
+
+---
+
+### QUIZ-564 · Fit a lesson flow to its column
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-556 screenshots on 2026-11-08. `FlowGraphic` does not scale a flow to its column. A flow of four columns drew 841 px wide, so its last node was cut off in the 768 px column and the box scrolled.
+
+The batch cut the flow to three columns (552 px), and `writing-a-lesson` now
+limits a flow to three columns. At 375 px, `why-agents-fail` (615 px) and
+`what-an-approval-covers` still scroll inside their box. The page does not
+scroll sideways. The cost: a reader at 375 px must scroll a graphic to see all
+of it, and a wider flow loses nodes with no error.
+
+**Value alone:** every lesson flow shows all of its nodes inside its column.
+
+**Acceptance Criteria:**
+- A flow of four columns shows every node at desktop width with no inner scroll
+- At 375 px, `why-agents-fail` and `what-an-approval-covers` show every node with no inner scroll
+- No page scrolls sideways
 
 ---
 
@@ -23720,7 +23740,7 @@ The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
 | QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | Yes       |
 | QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | Yes       |
 | QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | Yes       |
-| QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | No        |
+| QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | Yes       |
 | QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | No        |
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | No        |
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
@@ -23728,3 +23748,4 @@ The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
 | QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
 | QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | No        |
 | QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | No        |
+| QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | No        |
