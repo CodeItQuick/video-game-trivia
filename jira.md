@@ -21157,8 +21157,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-437 · Hold the Agents & Tool Use tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-436
+
+**Shipped:** 2026-11-08. `domain/tests/agentic-coding-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 4 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-442. Domain 526 passing.
 **Discovered by:** planning E34 on 2026-11-01.
 
 `domain/tests/agentic-coding-bank.test.ts`, modelled on
@@ -23059,7 +23064,7 @@ batch decides the same questions again.
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
