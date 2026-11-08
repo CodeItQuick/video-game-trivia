@@ -117,12 +117,6 @@
               class="branch__lessons"
               :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
             >Lessons</a>
-            <a
-              v-if="branch.folkloreCount > 0"
-              :id="`folklore-branch-${branch.id}`"
-              class="branch__lessons"
-              :href="`?folklore=${branch.id.replace(/-/g, '_')}`"
-            >Folklore</a>
           </li>
         </ul>
       </div>

@@ -478,19 +478,3 @@ describe('RoleTrack – the 10-question role test', () => {
     });
   });
 });
-
-describe('RoleTrack folklore link', () => {
-  it('links to the folklore of a branch that has some', async () => {
-    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), folkloreCount: 14 }] });
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#folklore-branch-agentic-coding').attributes('href')).toBe('?folklore=agentic_coding');
-  });
-
-  it('shows no link on a branch without folklore', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#folklore-branch-fundamentals').exists()).toBe(false);
-  });
-});
