@@ -146,7 +146,8 @@ graphic that shows the mechanism:
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
 plan names two, use the one whose boundary names a study of the lesson claims,
-and log the other one as dropped (log entry 50).
+and log the other one as dropped (log entry 50). If both boundaries do, use the
+myth that is the direct negation of a lesson claim (log entry 98).
 
 Move a claim to another lesson of the plan instead of a drop when the move lets
 it serve that lesson's mechanism or myth. Log the move, and update the plan
@@ -226,6 +227,10 @@ rebuild (log entry 81).
 At 375 px, `BarsGraphic` clips a long bar label on the left. Keep a label to
 about 15 characters, and put the full name in the text and the `alt` (log entry
 80, QUIZ-562).
+
+`FlowGraphic` does not scale a flow to its column. A flow of four columns drew
+841 px wide and lost its last node in the 768 px column. Keep a flow to three
+columns, and look at it at desktop width (log entry 103, QUIZ-564).
 
 If the look finds a defect, sort it:
 
