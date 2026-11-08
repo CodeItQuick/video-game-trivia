@@ -181,7 +181,8 @@ rules from the log:
 - Give a cause only where the boundary names one (log entries 16 and 45).
 - Add no step, edge or retry that the row does not state (log entries 10 and 44).
 - Give a number from the boundary with its model name. Do not compute a gain (log
-  lines 11 and 35).
+  lines 11 and 35). Leave out a pair of values whose sides the boundary does not
+  name (log entries 291 and 297).
 - State the limit of a claim if a reader can apply it too widely (log entry 18).
 - Say "one study" only where the boundary says so. The Sources column counts
   sources, not studies of one finding, so a source count is no study count
