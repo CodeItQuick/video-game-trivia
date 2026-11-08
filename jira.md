@@ -23442,7 +23442,8 @@ Lessons 25, 26 and 27 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Lost 
 ---
 
 ### QUIZ-574 · Write the long run and technique age lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `5a622aa` and `a8fe304`. Three `prompting` lessons: `agent-drift-over-long-runs` (flow, claims -64, -65, -67, -68, -69, myth -70, 765 words), `retrieval-handoffs-and-branches` (table, -63, -102, -105, 699 words) and `prompting-techniques-age` (table, -09, -10, -118, -165, -191, 897 words). No claim moved, and no claim repeats an `agentic_coding` lesson. The coordinator read cut one sentence (log entries 283 to 297). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-09` and `-10` joined QUIZ-579.
 **Depends on:** QUIZ-573
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -23536,7 +23537,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ### QUIZ-579 · Name the model generation on the prompting rows that lack one
 **Type:** Tech Debt | **Priority:** P3
-**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. QUIZ-569 found `-17`, which says only "open models". QUIZ-570 found `-30`, which says only "eight models". QUIZ-572 found `-130`, which gives a year and no model. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. QUIZ-569 found `-17`, which says only "open models". QUIZ-570 found `-30`, which says only "eight models". QUIZ-572 found `-130`, which gives a year and no model. QUIZ-574 found `-09` and `-10`, which give neither. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
 
 **The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
 
@@ -24127,7 +24128,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-572 | Write the tone lessons                                                                                                        | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
