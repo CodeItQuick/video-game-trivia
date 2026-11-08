@@ -149,7 +149,8 @@ graphic that shows the mechanism:
 - If the claims of a lesson share no one mechanism, draw the claim that has a
   mechanism. Keep the other claims in the prose (log entry 57). If the claims
   with a mechanism have no value or structure to draw, a descriptive claim can
-  carry the graphic (log entry 115).
+  carry the graphic (log entry 115). A claim with valid `bars` values that is not
+  the lesson mechanism stays in the prose or a table row (log entry 239).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
