@@ -23514,7 +23514,8 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 ---
 
 ### QUIZ-577 · Put a space before the question count on the lesson list
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `8ac9367` and `e59289d` (bundle). The question count in `LessonList.vue` carries `ml-2`, so it sits 8 px from its title at 1280 and 375 px. A test fails without the class. The frontend has 872 tests, and all pass. The build passes.
 **Discovered by:** the QUIZ-565 screenshots on 2026-11-08. On the lesson list, the question count runs into the lesson title with no space: "When chain of thought helps17 questions". It shows at 1280 px and at 375 px. The template in `frontend/src/features/lessons/LessonList.vue` puts the space inside the span, and the space is lost in rendering.
 
 **Value alone:** a reader can read the title and the count of each lesson as two items.
@@ -23526,7 +23527,8 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 ---
 
 ### QUIZ-578 · Center the lesson list like the lesson page
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `8ac9367` and `e59289d` (bundle). The lesson list uses the `max-w-3xl mx-auto` column of the lesson page: 768 px wide and centered at 1280 px, and 343 px at 375 px with no sideways scroll. A test fails without the classes.
 **Discovered by:** the QUIZ-565 screenshots on 2026-11-08. At desktop width the lesson list sits on the left of the page, and the lesson page sits in a centered column (`a0536b2`). A reader moves between a left list and a centered page.
 
 **Value alone:** the list and the lessons share one column at desktop width.
@@ -24133,6 +24135,6 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
-| QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | No        |
+| QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
+| QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | No        |
