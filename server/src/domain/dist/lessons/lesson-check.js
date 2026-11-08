@@ -111,6 +111,11 @@ function lessonProblems(lessons, citations) {
                 problems.push(`${id}: ${sentences} sentences, outside ${MIN_SENTENCES} to ${MAX_SENTENCES}, in "${firstWords(paragraph)}"`);
             }
         }
+        for (const step of lesson.apply) {
+            const sentences = sentenceCount(step.text);
+            if (sentences !== 1)
+                problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
+        }
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area)
                 continue;

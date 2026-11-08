@@ -110,6 +110,11 @@ describe('lessonProblems', () => {
             .toEqual(['valid: 7 sentences, outside 3 to 5, in "A. B. C. D. E. F."']);
     });
 
+    it('reports an apply step of more than one sentence', () => {
+        expect(lessonProblems([{ ...valid, apply: [{ text: 'Do it. Then check it.', claimId: 'a-2' }] }], citations))
+            .toEqual(['valid: apply step "Do it. Then check it." has 2 sentences']);
+    });
+
     it('does not hold a one-sentence apply step to the paragraph rule', () => {
         expect(lessonProblems([{ ...valid, apply: [{ text: 'Do it.' }, { text: 'Do it again.' }] }], citations))
             .toEqual([]);

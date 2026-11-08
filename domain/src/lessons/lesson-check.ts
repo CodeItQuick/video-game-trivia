@@ -120,6 +120,11 @@ export function lessonProblems(lessons: readonly Lesson[], citations: Citations)
             }
         }
 
+        for (const step of lesson.apply) {
+            const sentences = sentenceCount(step.text);
+            if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
+        }
+
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area) continue;
             const other = lessons.slice(0, index).find(o => o.area === lesson.area && o.claimIds.includes(claimId));

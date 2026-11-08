@@ -31,7 +31,7 @@ export const toolSelection: Lesson = {
         apply: 'What We Can Do About It',
         close: 'The Short Version',
     },
-    idea: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them? An agent opens a drawer like that on every step. Before it acts, it reads the name and description of every tool that it can see, and then it picks one. The more tools we connect, the bigger the drawer gets, and the studies say that the choice gets worse. This lesson is about why that happens, and what we can do about it.',
+    idea: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them? An agent opens a drawer like that on every step. In the example below, it sees every tool on its list, and it has to pick one. The more tools we connect, the bigger the drawer gets, and the studies say that the choice gets worse. This lesson is about why that happens, and what we can do about it.',
     show: {
         illustrative: true,
         alt: 'With 80 tools visible, 7 tools search code. With 5 tools visible, 1 tool searches code.',
@@ -68,7 +68,7 @@ export const toolSelection: Lesson = {
     evidence: [
         {
             alt: 'Correct tool selected: 13.62 percent with all MCP tools, 43.13 percent with a retrieved shortlist.',
-            text: 'So how big is the effect? In one of the measurements behind this lesson, the correct tool was selected 13.62 percent of the time when every MCP tool was shown. With a retrieved shortlist, the correct tool was selected 43.13 percent of the time. That is still far from perfect, but it is more than three times better, and the difference is which tools were shown.',
+            text: 'So how big is the effect? In one of the measurements behind this lesson, tool selection fell to 13.62 percent when every MCP tool was shown. With a retrieved shortlist, it was 43.13 percent. The second number is more than three times the first, and it is still far from perfect.',
             graphic: {
                 kind: 'bars',
                 claimId: 'llm_apis-01',
@@ -78,14 +78,14 @@ export const toolSelection: Lesson = {
         },
         {
             alt: 'More tools offered at once cut tool-calling accuracy by 7 to 85 percent in long-context models. On Claude Sonnet 4.6, a short adaptive list gave 93.1 percent against 87.1 percent for a fixed list of five. Four studies used registries of 20 to 3,251 tools.',
-            text: 'This is not one lucky study. Four independent studies from 2025 to 2026 found the same direction, and the table below shows what each kind of measurement compared. The ranges are wide, so the studies do not hand us one number to expect in our own setup. The surprise is the second row, where even a fixed list of five lost to a short adaptive list. The ledger reads that as a sign that the length of the list matters as well as what is on it.',
+            text: 'This is not one lucky study. Four independent studies from 2025 to 2026 found the same direction, and the table below shows what each kind of measurement compared. The ranges are wide, so the studies do not hand us one number to expect in our own setup. The surprise is the second row, where even a fixed list of five lost to a short adaptive list. The row reads it this way: an adaptive short list beat a fixed list of five, so the length of the list matters as well as its content.',
             graphic: {
                 kind: 'table',
                 columns: ['What changed', 'What happened', 'Models'],
                 rows: [
                     ['More tools offered at once', 'Tool-calling accuracy fell by 7 to 85 percent', 'Long-context models of 2025 and 2026'],
                     ['A short adaptive list in place of a fixed list of five', '93.1 percent against 87.1 percent', 'Claude Sonnet 4.6'],
-                    ['A small relevant set in place of a registry of 20 to 3,251 tools', 'Filtering restored accuracy', 'Four independent studies, 2025 to 2026'],
+                    ['A small relevant set in place of registries of 20 to 3,251 tools', 'Filtering restored accuracy', 'Four independent studies, 2025 to 2026'],
                 ],
             },
         },
@@ -95,14 +95,14 @@ export const toolSelection: Lesson = {
         heading: 'The Myth of the Everything Agent',
         text: 'There is a tempting idea that goes like this: give the agent every tool we have, and it will pick the right one. It sounds generous, and it saves us the work of deciding. The evidence goes the other way. Accuracy falls as tool menus grow, redundant tools add ambiguity, and filtered menus match or beat full exposure at a fraction of the tokens. Giving an agent every tool does not help it pick the right one.',
     },
-    applyIntro: 'So what do we actually change on Monday morning? The first two steps below come straight from the graded claims. The last two are our own advice, and the page marks them as ungraded so that you can weigh them yourself. None of them needs a new model, only a shorter and clearer list.',
+    applyIntro: 'So what do we actually change on Monday morning? The first two steps below restate the graded claims as actions. The last two are our own advice, and the page marks them as ungraded so that you can weigh them yourself. None of them needs a new model, only a shorter and clearer list.',
     apply: [
-        { text: 'Merge tools that do the same job.', claimId: 'agentic_coding-31' },
-        { text: 'Search the registry with the task text, and show only the closest matches.', claimId: 'llm_apis-01' },
+        { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26' },
+        { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01' },
         { text: 'Rewrite each description so that it says when to use that tool.' },
         { text: 'Log wrong tool calls, and compare the rate before and after each change.' },
     ],
-    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy, and the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
+    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. A short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
 };
 
 export const laterTurnBreaks: Lesson = {
@@ -118,7 +118,7 @@ export const laterTurnBreaks: Lesson = {
         apply: 'Putting the Safety Net in Place',
         close: 'The Short Version',
     },
-    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. The good news is that a rerun of the earlier tests can find the break, and a rollback removes the change.',
+    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. The good news is from the same study: rerunning the earlier tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model.',
     show: {
         illustrative: false,
         alt: 'A new requirement leads to a code change. The tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back.',
@@ -136,15 +136,14 @@ export const laterTurnBreaks: Lesson = {
                 { from: 'change', to: 'tests' },
                 { from: 'tests', to: 'keep', label: 'pass' },
                 { from: 'tests', to: 'rollback', label: 'fail' },
-                { from: 'keep', to: 'requirement', label: 'next turn' },
             ],
             highlight: 'tests',
         },
     },
     why: [
-        'In the study behind this lesson, the requirements grew with each turn. Every new turn asked for something on top of what was already there. The main class of failure was conflict between a new requirement and an earlier one. In other words, the trouble most often came from the place where two requirements met, not from the new requirement alone.',
-        'This is where tests earn their keep. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. It only checks that the old behavior still holds. If the test fails on the new change, the rollback removes that change before the next turn builds on top of it.',
-        'The flow above shows the loop in one picture. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and the next turn starts from there. A failure rolls the change back, and the flow stops at that point on purpose, because the study does not say what the model does next.',
+        'In the study behind this lesson, the requirements grew with each turn. Every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
+        'This is where tests earn their keep. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. It only checks that the old behavior still holds. If the test fails on the new change, the rollback removes that change.',
+        'The flow above shows the strategy in one picture. Read it from left to right, and follow the arrow that matches the test result. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
     ],
     evidence: [
         {
@@ -163,7 +162,7 @@ export const laterTurnBreaks: Lesson = {
             },
         },
     ],
-    applyIntro: 'Most of this is a habit, not a new tool. The first three steps below are the strategy from the study, split into the parts that you actually do. The last step is our own advice, so the page marks it as ungraded. Think of it as a cheap way to learn which requirements keep fighting each other.',
+    applyIntro: 'Most of this is a habit, not a new tool. The first three steps below are the strategy from the study, split into the parts that you actually do. The last step is our own advice, so the page marks it as ungraded. Think of it as a cheap way to learn which requirements keep fighting each other. The steps are short on purpose, so that you can try them in your next session.',
     apply: [
         { text: 'Keep the tests from each earlier turn.', claimId: 'agentic_coding-13' },
         { text: 'Rerun those tests on each new change.', claimId: 'agentic_coding-13' },
@@ -186,7 +185,7 @@ export const groupOfAgents: Lesson = {
         apply: 'Making a Group Earn Its Place',
         close: 'The Short Version',
     },
-    idea: 'If one agent is good, surely five agents with job titles are better? It is an appealing picture: a planner, a coder, a reviewer and a tester, all passing work down the line like a tidy little company. The evidence is less flattering. At equal computation, more agents do not give a better result. A group of agents often gains little over one agent, and a self-organizing team can fall below its best member.',
+    idea: 'If one agent is good, surely five agents with job titles are better? It is an appealing picture: a planner, a coder, a reviewer and a tester, all passing work down the line like a tidy little company. The evidence is less flattering. At equal computation, a single agent matches or beats the group. A group of agents often gains little over one agent, and a self-organizing team can fall below its best member.',
     show: {
         illustrative: false,
         alt: 'With equal computation, one agent matches or beats the group. A self-organizing team falls up to 41.1 percent short of its best member. With split facts, a group reaches 30.1 percent accuracy against 80.7 percent for one agent with all the facts.',
@@ -202,7 +201,7 @@ export const groupOfAgents: Lesson = {
     },
     why: [
         'The broadest finding is also the plainest one. A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. That condition is the fair test, because a group that spends more computation tells us about its budget, not about its teamwork.',
-        "Why would a team do worse than its best member? For a self-organizing team, the study behind that result names the cause. The team compromises between the views of its expert and the views of its other members. The expert's answer gets pulled toward everyone else, and the compromise grows with team size. Telling the team who the expert is did not prevent it.",
+        "Why would a team do worse than its best member? For a self-organizing team, the study behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not prevent it.",
         'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The study behind this result does not name a cause, so we will not invent one here.',
     ],
     evidence: [
@@ -210,13 +209,13 @@ export const groupOfAgents: Lesson = {
             text: 'Three independent lines of work support the first finding: a failure taxonomy over 7 frameworks, matched budgets of reasoning tokens, and a single agent that reproduced homogeneous workflows on seven benchmarks. They date from 2025 and 2026, and the ledger grades the finding strong. None of them covers a mix of different models. A team built from different models is outside what these claims can tell us.',
         },
         {
-            alt: 'Equal computation: GPT-4, Claude 3, Qwen3, DeepSeek-R1-Distill and Gemini 2.5, with heterogeneous model mixes not covered. Self-organizing team: frontier models of 2026, with a compromise that grows with team size. Split facts: 15 frontier models of 2025 on 65 hidden-profile tasks, with a gap that widened with group size.',
+            alt: 'A group against one agent: Qwen3, DeepSeek-R1-Distill and Gemini 2.5 at matched budgets, and GPT-4 and Claude 3 in a failure taxonomy, with heterogeneous model mixes not covered. Self-organizing team: frontier models of 2026, with a compromise that grows with team size. Split facts: 15 frontier models of 2025 on 65 hidden-profile tasks, with a gap that widened with group size.',
             text: 'The second and third findings rest on one study each, and the ledger grades both moderate. The team result held even when the team was told who the expert was. The split-facts result held across prompting strategies. The table below lists the models behind each finding, and the limit or trend that each study reported.',
             graphic: {
                 kind: 'table',
                 columns: ['Setup', 'Models tested', 'Limit or trend'],
                 rows: [
-                    ['A group against one agent at equal computation', 'GPT-4, Claude 3, Qwen3, DeepSeek-R1-Distill and Gemini 2.5, from 2025 and 2026', 'Heterogeneous model mixes are not covered'],
+                    ['A group against one agent', 'Matched budgets: Qwen3, DeepSeek-R1-Distill and Gemini 2.5, 2026. Failure taxonomy: GPT-4 and Claude 3, 2025', 'Heterogeneous model mixes are not covered'],
                     ['A self-organizing team against its best member', 'Frontier models of 2026, on human-inspired and machine-learning benchmarks', 'The compromise grows with team size'],
                     ['Split facts against one agent with all the facts', '15 frontier models of 2025, on 65 hidden-profile tasks', 'The gap widened with group size'],
                 ],
