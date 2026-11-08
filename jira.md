@@ -21179,7 +21179,27 @@ QUIZ-442. Domain 526 passing.
 ---
 
 ### QUIZ-438 · Harvest the folklore the Agents & Tool Use distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-08 as pass 4. Six queries aimed at the disconnect,
+22 new sources, **five folklore rows** (`-75`, `-81`, `-84`, `-89`,
+`-93`), each beside the finding that corrects it, and **20 keyable
+findings** banked on the way (`-74` to `-98`). The beliefs: that more
+scaffold components make an agent better, that an approved plan keeps a run
+safe, that more approvals make an agent safer, that a leaderboard rank names
+the better model, and that a shell gate catches dangerous actions. Two queries
+graded nothing here. Multi-model debate belongs to `llm_fundamentals-127` to
+`-131`, and instruction count belongs to `prompting-35` and `-174`. A sabotage
+study and a debate-persuasion attack were left to `ai_security`. No other
+ledger was edited. Folklore goes from 14 to 19. Keyable goes from 54 to 74.
+**Folklore per line:** Agent Loops & Tools 3, Verification & Benchmarks 4,
+Guardrails & Permissions 5, Context Files & Memory 2, Delegation & Oversight
+2, Multi-Agent Coordination 2. Context Files & Memory and Multi-Agent
+Coordination gained none, and no row was manufactured to fill them. Lines by
+hand count: Agent Loops & Tools 14, Verification & Benchmarks 15, Guardrails
+& Permissions 14, Context Files & Memory 10, Delegation & Oversight 12,
+Multi-Agent Coordination 9. Measured rate: 3.3 keyable claims a query, 4.2
+graded rows a query.
 **Discovered by:** planning E34 on 2026-11-01.
 
 14 folklore rows serve forty questions today, and 400 questions need
@@ -23065,7 +23085,7 @@ batch decides the same questions again.
 | QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | No        |
