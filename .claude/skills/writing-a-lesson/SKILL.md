@@ -185,7 +185,9 @@ rules from the log:
 - If the ledger requires a model generation and a row names none, date the
   finding by the year that its source was published ("a study published in
   2024"), never as "a 2024 model". Say in the evidence paragraph that the row
-  names no model, and file the row as a ledger defect (log entry 164).
+  names no model, and file the row as a ledger defect (log entry 164). If the
+  boundary gives a study year but no model, or counts the models without names,
+  give that year as the study year ("a 2025 study") (log entry 182).
 
 ### 4. Write the lesson in the blog voice
 
