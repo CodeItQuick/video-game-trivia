@@ -56,7 +56,7 @@
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions |
+| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 
 ---
 
@@ -22321,6 +22321,15 @@ its ceiling, which is where the next pass on this bank starts.
 
 ## E38 — Study Material
 
+**E38 is complete, 2026-11-08.** Agents & Tool Use has 26 lessons. Only
+`-28` and `-30` have no lesson, and QUIZ-494 decides which ledger keeps
+them. QUIZ-553 to QUIZ-560 wrote 23 lessons in eight batches, and each batch
+was read sentence by sentence against its claim rows. The user waived the read
+of each batch on 2026-11-08 and reads the work before the push. The runs added
+13 gaps to `writing-a-lesson`. They also found four graphic defects, QUIZ-561
+to QUIZ-564, and all four are fixed: flows draw top down and fit their column,
+edge labels read clearly, bar labels wrap, and bars show their unit.
+
 Filed on 2026-11-01 from a planning question: how can the AI-Assisted Developer
 quizzes carry slides or learning material? The user chose generated study pages
 and a folklore page over hand-written links and slides.
@@ -23122,7 +23131,8 @@ without it: the questions on these claims link to no lesson.
 ---
 
 ### QUIZ-561 · Keep flow edges off their labels
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `ec1eb4f` and `9433bbf` (bundle). `FlowGraphic.vue` gives edge labels the page color as background and dark text through `themeCSS`, because Mermaid colors edge label text like the white node text. Before, each label sat on a small dark box that the edge ran into. All five lesson flows were checked at 1280 px and 375 px, and each label reads as a gap in its line. A new test checks the label color settings. Frontend 870 tests pass, and the build passes.
 **Discovered by:** the QUIZ-553 screenshots on 2026-11-08, in the `why-agents-fail` flow.
 
 In a lesson `flow`, the edges run through the "yes" and "no" labels of
@@ -23169,7 +23179,8 @@ The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
 ---
 
 ### QUIZ-564 · Fit a lesson flow to its column
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `0a27ae0` and `9433bbf` (bundle). `mermaid-source.ts` draws a flow top down, and `FlowGraphic.vue` scales it to its column with `useMaxWidth: true` and a node spacing of 24. All five lesson flows show every node with no inner scroll at 1280 px and 375 px, and no page scrolls sideways. At 375 px, text is 15.2 px where two nodes sit side by side, and 9.9 px in `what-an-approval-covers`, which has three. `writing-a-lesson` now allows at most two nodes side by side. Frontend 870 tests pass, and the build passes.
 **Discovered by:** the QUIZ-556 screenshots on 2026-11-08. `FlowGraphic` does not scale a flow to its column. A flow of four columns drew 841 px wide, so its last node was cut off in the 768 px column and the box scrolled.
 
 The batch cut the flow to three columns (552 px), and `writing-a-lesson` now
@@ -23751,7 +23762,7 @@ of it, and a wider flow loses nodes with no error.
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | Yes       |
 | QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | Yes       |
-| QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
+| QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | Yes       |
 | QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | Yes       |
 | QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
-| QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | No        |
+| QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |

@@ -235,9 +235,9 @@ rebuild (log entry 81).
 `BarsGraphic` wraps a bar label at 15 characters, so a long label draws whole at
 375 px. Before QUIZ-562 it clipped on the left (log entry 80).
 
-`FlowGraphic` does not scale a flow to its column. A flow of four columns drew
-841 px wide and lost its last node in the 768 px column. Keep a flow to three
-columns, and look at it at desktop width (log entry 103, QUIZ-564).
+`FlowGraphic` draws a flow top down and scales it to its column (QUIZ-564). Two
+nodes side by side keep 15.2 px text at 375 px, and three drop it to 9.9 px. So
+put at most two nodes side by side in a flow (log entry 103).
 
 If the look finds a defect, sort it:
 
