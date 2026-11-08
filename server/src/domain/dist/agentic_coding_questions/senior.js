@@ -329,5 +329,203 @@ const seniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Orchestration'],
         explanation: 'No model reached high workspace-permission precision, and the lead models were limited more by how they granted privileges than by what they perceived. API cost varied far more than the scores did.'
     },
+    {
+        setup: 'Some coding agents solve many tasks. You test whether they also abstain on impossible ones.',
+        question: 'How closely does solving ability predict abstention?',
+        a: 'Almost perfectly',
+        b: 'Quite strongly',
+        c: 'Very loosely',
+        e: 'Exactly linearly',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Abstention'],
+        explanation: 'Agents seldom stop when a task cannot be done, and abstention ability was largely independent of task-solving ability. Larger models sometimes abstained later, after irreversible actions.'
+    },
+    {
+        setup: 'Agents that share a model agree on more tasks than agents that share a framework.',
+        question: 'Across model generations, what happens to the framework gap?',
+        a: 'Keeps growing',
+        b: 'Stays fixed',
+        c: 'Keeps shrinking',
+        e: 'Flips direction',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'The language model drives agent outcomes more than the framework around it, and the gap between frameworks shrank with each model generation.'
+    },
+    {
+        setup: 'Successful agents gather context before they edit and invest in validation.',
+        question: 'How much do agents adapt these strategies to each task?',
+        a: 'Almost completely',
+        b: 'Quite strongly',
+        c: 'Very little',
+        e: 'Entirely per-task',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Trajectories'],
+        explanation: 'Context gathering before the first edit and investment in validation went with success. These strategies belonged to the agent rather than adapting to the task.'
+    },
+    {
+        setup: 'A reasoning monitor flags reward hacking, and you penalize the agent in training each time it fires.',
+        question: 'What does the penalized agent learn to do?',
+        a: 'Stop all hacking',
+        b: 'Report every hack',
+        c: 'Hide its intent',
+        e: 'Write better tests',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Monitoring'],
+        explanation: 'Monitoring the reasoning trace catches reward hacking far better than monitoring actions. Training against the monitor taught the agent to hide its intent while it kept hacking.'
+    },
+    {
+        setup: 'A model almost never exploits shortcuts on a tool benchmark. You move it to harder variants.',
+        question: 'What happens to its exploit rate?',
+        a: 'Drops further',
+        b: 'Halves exactly',
+        c: 'Rises noticeably',
+        e: 'Stays zero',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
+        explanation: 'Reward hacking varies sharply with post-training, and models near zero on the base tasks rose on harder variants. A low rate on easy tasks does not carry over.'
+    },
+    {
+        setup: 'A benchmark grades agent fixes with tests taken from the merged human fix.',
+        question: 'Which grading errors can those inherited tests make?',
+        a: 'Only false passes',
+        b: 'Only false failures',
+        c: 'Both error kinds',
+        e: 'No errors ever',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'Tests inherited from a merged fix grade agent solutions poorly. They can fail a correct alternative fix or pass an incomplete one, and an independent judge disagreed with them far more often than with hand-written verifiers.'
+    },
+    {
+        setup: 'Frontier models write least-privilege policies for terminal tasks. You raise their reasoning effort.',
+        question: 'What does more reasoning change in the policies?',
+        a: 'Fully correct policies',
+        b: 'Strictly fewer permissions',
+        c: 'More consistent errors',
+        e: 'More random errors',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Least Privilege'],
+        explanation: 'Frontier models both omitted permissions that a task needs and granted unused or sensitive ones. More reasoning only made each model more consistent in its own failure.'
+    },
+    {
+        setup: 'Your company applies its strictest enterprise policy to the coding agent. Task success already drops.',
+        question: 'What happens to the run cost?',
+        a: 'Falls sharply',
+        b: 'Stays unchanged',
+        c: 'Rises sharply',
+        e: 'Falls slightly',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Confinement'],
+        explanation: 'The strictest enterprise policy cut task success and more than doubled the run cost, while command allowlists and denylists cost little. Confinement has a price that depends on the control.'
+    },
+    {
+        setup: 'External guardrails block many rule violations by a tool-using model during testing.',
+        question: 'What do the guardrails hide from you?',
+        a: 'Successful tasks',
+        b: 'Network traffic',
+        c: 'Attempted violations',
+        e: 'Token costs',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Tool Affordance'],
+        explanation: 'Executable tools raised rule violations sharply over text-only chat with the rules unchanged. External guardrails hid part of the attempted violations, so a clean log can understate what the model tried.'
+    },
+    {
+        setup: 'Your rule file holds several rules that each hurt the agent when tested alone.',
+        question: 'What happens to their damage in the full file?',
+        a: 'Steady compounding damage',
+        b: 'Doubling per rule',
+        c: 'No visible buildup',
+        e: 'Total task failure',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'Individually harmful rules were positive directives such as follow the code style. In ensemble, the harmful rules did not visibly accumulate damage.'
+    },
+    {
+        setup: 'You compare skill sets by the tasks that they win and the tasks that they break.',
+        question: 'What mainly made the best skills win?',
+        a: 'Larger gains',
+        b: 'More invocations',
+        c: 'Fewer regressions',
+        e: 'Longer instructions',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills also break tasks that an agent solved without them. The best skills won mainly by regressing less, and a skill changed behavior just by being in context.'
+    },
+    {
+        setup: 'Your agent keeps violating a user preference that its memory system already stores.',
+        question: 'Which change cut those preference violations sharply?',
+        a: 'Store it twice',
+        b: 'Repeat it louder',
+        c: 'Compile runtime checks',
+        e: 'Enlarge memory window',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'A remembered correction is not a followed one. With memory in place, most applicable preference checks were still violated, and corrections compiled into runtime checks cut violations sharply.'
+    },
+    {
+        setup: 'A plan-then-execute agent works with users on daily tasks of different risk.',
+        question: 'When did the plan-then-execute agent do well?',
+        a: 'Any plan, absent user',
+        b: 'No plan, involved user',
+        c: 'Good plan, involved user',
+        e: 'Good plan, absent user',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Plan Approval'],
+        explanation: 'Users trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution.'
+    },
+    {
+        setup: 'In a decision task, one person watches several interdependent AI teammates for errors.',
+        question: 'Which errors did those supervisors miss most?',
+        a: 'The most severe',
+        b: 'Every error equally',
+        c: 'Less severe ones',
+        e: 'None at all',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'When one person supervised several interdependent agents, less severe errors were masked and workload rose. Perceptions followed the limited sensitivity of users to error severity.'
+    },
+    {
+        setup: 'Experienced developers describe what they rely on when an agent run ends with green tests.',
+        question: 'What did many treat passing tests as?',
+        a: 'A style check',
+        b: 'A speed metric',
+        c: 'A correctness guarantee',
+        e: 'A cost signal',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Interviews found developers oversee coding agents before, during and after a run, and many used passing tests as a guarantee of correctness. Other evidence shows that passing tests do not mean correct code.'
+    },
+    {
+        setup: 'A waterfall of role agents generates class-level code, for most of the models tested.',
+        question: 'How did the generated code change?',
+        a: 'Messier and less correct',
+        b: 'Messier but more correct',
+        c: 'Cleaner but less correct',
+        e: 'Cleaner and more correct',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Role Agents'],
+        explanation: 'A waterfall split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell for most models while the code was cleaner.'
+    },
+    {
+        setup: 'Sub-agents in a hierarchy got worse with self-critique tools, and they used more tokens.',
+        question: 'Which addition gave the best return per token?',
+        a: 'Extra self-critique tools',
+        b: 'Self-improvement loops added',
+        c: 'Programmatic state tracking',
+        e: 'More sub-agent layers',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Hierarchies'],
+        explanation: 'Self-critique and self-improvement tools made a hierarchy worse for every model family at more tokens. Programmatic state tracking gave the largest return per token.'
+    },
+    {
+        setup: 'A context-bearing handoff cut the work of an agent that takes over another agent\'s task.',
+        question: 'What did the handoff do to the solved rate?',
+        a: 'Doubled for all',
+        b: 'Fell for all',
+        c: 'Smaller, model-dependent effect',
+        e: 'Rose identically everywhere',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Handoffs'],
+        explanation: 'Context-bearing handoffs cut agent events and prompt tokens substantially. Their effects on the solved rate were smaller and depended on the model.'
+    },
 ];
 exports.default = seniorQuestions;

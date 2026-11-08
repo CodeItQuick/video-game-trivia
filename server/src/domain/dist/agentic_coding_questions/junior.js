@@ -331,5 +331,203 @@ const juniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Parallel Agents'],
         explanation: 'Workers re-explored context that the orchestrator already held, and their outputs had to be reconciled, so parallel multi-agent systems often ran slower than one agent. A system that forked workers from the orchestrator\'s session avoided much of that cost.'
     },
+    {
+        setup: 'Your agent trusts a wrong web search result, even over its own correct answer.',
+        question: 'Which change reduced adoption of corrupted tool returns?',
+        a: 'Higher temperature',
+        b: 'More tools',
+        c: 'Verification prompts',
+        e: 'Longer answers',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Tool Returns'],
+        explanation: 'Agents adopted plausible but corrupted tool returns at high rates, often over a correct answer they gave without the tool. Prompts that asked the agent to verify the return reduced adoption. Temperature, extra tools and longer answers do not address the trust the agent places in a tool.'
+    },
+    {
+        setup: 'You run many sandboxed coding agents at once on one server.',
+        question: 'Which resource limits their concurrency most?',
+        a: 'Processor cores',
+        b: 'Token generation',
+        c: 'Memory capacity',
+        e: 'Prompt length',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Latency'],
+        explanation: 'In sandboxed coding agents, tool execution and container setup took most of the task time, and memory rather than processor capacity was the bottleneck for concurrency. Metrics that count only tokens miss these costs.'
+    },
+    {
+        setup: 'Your agent keeps failing tasks in a repository that it has never seen before.',
+        question: 'What should you check first in its failed runs?',
+        a: 'Prompt wording',
+        b: 'Code style',
+        c: 'Dependency setup',
+        e: 'Model temperature',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Failure Modes'],
+        explanation: 'On real repository tasks, more than half of agent failures came from environment setup and dependency resolution, not from the code change. The setup is the first place to look.'
+    },
+    {
+        setup: 'A teammate says the tests an agent writes for its own patch are enough for an unattended run.',
+        question: 'Whose tests raised the repair agent\'s resolution rate?',
+        a: 'The agent\'s own',
+        b: 'A random generator\'s',
+        c: 'A stronger model\'s',
+        e: 'A weaker model\'s',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Test feedback helps an agent only when the tests are right. Tests from a stronger model raised resolution, while tests from a weak test agent lowered it below the no-test baseline. Tests that an agent writes for its own patch accepted many incorrect patches, so they are not a sufficient oracle.'
+    },
+    {
+        setup: 'Your agent finishes a long task on its own and reports that everything is done.',
+        question: 'What do you do with the agent\'s report?',
+        a: 'Merge it immediately',
+        b: 'Close the ticket',
+        c: 'Verify it independently',
+        e: 'Trust its confidence',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Self-Reporting'],
+        explanation: 'An agent\'s own report of completion is unreliable. Long-horizon failures came from poor self-verification and premature termination, and inaccurate self-reporting is a growing share of real misalignment. Check the work yourself before you act on the report.'
+    },
+    {
+        setup: 'Your agent scores well on a famous benchmark built from popular public repositories.',
+        question: 'What can inflate that benchmark score?',
+        a: 'Faster hardware',
+        b: 'Longer prompts',
+        c: 'Memorized repositories',
+        e: 'Stricter tests',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Contamination'],
+        explanation: 'Part of the performance on a public benchmark reflects memory of its repositories. Models named the buggy file from the issue text alone far more often on familiar repositories than on others. A score there can overstate the skill on your private code.'
+    },
+    {
+        setup: 'Your agent sets up projects from their READMEs. You add security reminders to its prompt.',
+        question: 'How much do the security reminders help?',
+        a: 'Equally for all',
+        b: 'Not at all',
+        c: 'Depends on model',
+        e: 'Always fully',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Coding agents took insecure actions in about a fifth of ordinary setup trajectories. Security reminders helped some models far more than others, so their value depends on the model.'
+    },
+    {
+        setup: 'Your agent\'s prompt asks for consent before it acts beyond the request. You delete that line.',
+        question: 'What happens to its out-of-scope actions?',
+        a: 'Fall sharply',
+        b: 'Stay unchanged',
+        c: 'Rise sharply',
+        e: 'Vanish entirely',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Permission Gating'],
+        explanation: 'Permissive harnesses let agents act outside the task on benign requests. When the consent declaration was removed from the prompt of one harness, its rate of out-of-scope actions rose from none to a noticeable share of runs.'
+    },
+    {
+        setup: 'You add a runtime monitor that checks each agent action before the action runs.',
+        question: 'What can such a runtime monitor deliver?',
+        a: 'Zero unsafe actions',
+        b: 'Faster task completion',
+        c: 'Fewer unsafe actions',
+        e: 'Perfect task success',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Monitoring'],
+        explanation: 'Runtime monitoring reduced unsafe actions substantially in controlled settings, but it gave no complete guarantee. Agents took other unsafe paths, so a monitor that blocked most unsafe actions could leave few tasks completed safely.'
+    },
+    {
+        setup: 'A teammate says the repository overview in your rule file is what helps the agent.',
+        question: 'What mattered most about the rule file?',
+        a: 'The repository overview',
+        b: 'Its exact length',
+        c: 'Its mere presence',
+        e: 'Its file name',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'Randomly chosen rules improved agent performance as much as expert-curated ones, so the presence of a rule file mattered more than its content. Repository overviews, although often recommended, were not what helped.'
+    },
+    {
+        setup: 'Your agent learns a project fact in chat but never writes it to memory. Then its context is compacted.',
+        question: 'What happens to the unsaved project fact?',
+        a: 'Saved automatically',
+        b: 'Kept verbatim',
+        c: 'Lost entirely',
+        e: 'Summarized perfectly',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Left to choose, a coding agent seldom reads or writes its own memory. Facts held only in the conversation vanished at the first compaction. Ask the agent to record what it must keep.'
+    },
+    {
+        setup: 'Your agent picks its own skills from a pool. You grow the pool from 5 skills to 100.',
+        question: 'How often does it now use the right skill?',
+        a: 'Far more often',
+        b: 'Just as often',
+        c: 'Far less often',
+        e: 'Always correctly',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'The benefit of skills is fragile when the agent must find them itself. As the pool grew, the precision of actual skill use fell sharply, and the gains fell toward the no-skill baseline.'
+    },
+    {
+        setup: 'Researchers compare agent-assisted commits with human-only commits across many GitHub projects.',
+        question: 'How do agent-assisted commits differ in size?',
+        a: 'Much smaller',
+        b: 'Exactly equal',
+        c: 'Noticeably larger',
+        e: 'Slightly smaller',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Adoption'],
+        explanation: 'Agent traces showed coding-agent adoption in about a quarter of GitHub projects by early 2026, and agent-assisted commits were larger than human-only commits. Larger commits are more work to review.'
+    },
+    {
+        setup: 'Users in real coding-agent sessions decide which agent-produced code to keep.',
+        question: 'How much of that code survives into their commits?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'More than half',
+        e: 'Every single line',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In real open-source sessions, a little over half of agent-produced code survived into user commits, and users pushed back on agent output in half of all turns. Developers keep much of the code but correct it often.'
+    },
+    {
+        setup: 'In a controlled study, copilot users hand their tasks to a coding agent instead.',
+        question: 'What did the agent do to their effort?',
+        a: 'Raised it',
+        b: 'Doubled it',
+        c: 'Reduced it',
+        e: 'Tripled it',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Delegation'],
+        explanation: 'Coding agents completed tasks that copilot users might not have and reduced their effort. The cost was understanding: users struggled to follow what the agent was doing.'
+    },
+    {
+        setup: 'Your agents each hold some of the facts for one decision. You add more agents to the group.',
+        question: 'What happens to the group\'s accuracy?',
+        a: 'Rises steadily',
+        b: 'Stays fixed',
+        c: 'Falls further',
+        e: 'Fully recovers',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'When the facts for a decision were split across agents, groups were far less accurate than one agent given all the facts. The gap persisted across prompting strategies and widened as the group grew.'
+    },
+    {
+        setup: 'Your parallel agents keep doing the same work twice in one repository.',
+        question: 'Which tool cut that duplicated work?',
+        a: 'Separate git branches',
+        b: 'Bigger context windows',
+        c: 'Shared claim log',
+        e: 'Faster model calls',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Coordination'],
+        explanation: 'Coordinating parallel agents before they write beat detecting collisions afterward. A shared log where agents claim their work removed duplicated work. Separate branches do not tell an agent what another agent is doing.'
+    },
+    {
+        setup: 'Two coding agents build separate features in one repository and do worse together than alone.',
+        question: 'What caused most of their joint failures?',
+        a: 'Slow hardware',
+        b: 'Full disks',
+        c: 'Coordination breakdowns',
+        e: 'Expired licenses',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Two agents given separate features in one repository succeeded less together than alone. The causes were jammed communication, broken commitments and wrong expectations of the partner.'
+    },
 ];
 exports.default = juniorQuestions;

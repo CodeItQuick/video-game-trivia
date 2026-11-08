@@ -63,8 +63,9 @@ describe('the floor under each Agents & Tool Use category', () => {
     // bought cannot be quietly spent later. QUIZ-437 filed it at 4, which was
     // the whole of three categories after the retag. QUIZ-442 raised it to 18,
     // the size of Context Files & Memory and Multi-Agent Coordination after
-    // round 1.
-    const QUESTIONS_PER_CATEGORY = 18;
+    // round 1. QUIZ-444 raised it to 30, the size of the same two lines after
+    // round 2.
+    const QUESTIONS_PER_CATEGORY = 30;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

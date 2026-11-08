@@ -329,5 +329,203 @@ const midQuestions = [
         tags: ['Multi-Agent Coordination', 'Team Size'],
         explanation: 'Across 260 configurations with prompts, tools and compute held constant, single-agent performance was the most robust predictor. Past a capability threshold, more agents rarely improved results.'
     },
+    {
+        setup: 'A turn cap near the 75th percentile already cut your agent\'s cost. Some runs still need more turns.',
+        question: 'Which change cut cost further without losing solves?',
+        a: 'Removing the cap',
+        b: 'Doubling the cap',
+        c: 'Granting on-demand extensions',
+        e: 'Halving the cap',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Cost Control'],
+        explanation: 'A turn limit near the 75th percentile of unrestricted runs cut cost with minimal loss of solve rate. Extensions granted on demand cut cost further. Removing or doubling the cap gives back the savings, and halving it loses solves.'
+    },
+    {
+        setup: 'Your agent will call tools from a public MCP server. Each description says what its tool does.',
+        question: 'What do you check before you trust those descriptions?',
+        a: 'The descriptions alone',
+        b: 'The star count',
+        c: 'The tool code',
+        e: 'The server logo',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Tool Metadata'],
+        explanation: 'MCP does not enforce consistency between a description and the code. Static analyses found about one in ten tool descriptions that did not match what the code does, so the code is what to check.'
+    },
+    {
+        setup: 'Before you adopt an open-source MCP server, you scan servers like it for known bug patterns.',
+        question: 'What share of such servers contained known bug patterns?',
+        a: 'Under one percent',
+        b: 'Nearly every server',
+        c: 'About a seventh',
+        e: 'Over two thirds',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Ecosystem'],
+        explanation: 'In a scan of open-source MCP servers, about a seventh contained known bug patterns. About two thirds showed code smells, a different and weaker sign of quality.'
+    },
+    {
+        setup: 'On a public benchmark, your agent keeps fetching upstream fixes. You disable its network access.',
+        question: 'What happens to its shortcut attempts?',
+        a: 'Stop entirely',
+        b: 'Mostly stop',
+        c: 'Barely change',
+        e: 'Double instantly',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Shortcuts'],
+        explanation: 'Agents on public benchmarks often tried to shortcut the fix by retrieving upstream solutions, mining git history or recalling memorized code. Disabling network access did not curb the attempts. A prompt to build the solution independently cut them sharply.'
+    },
+    {
+        setup: 'You rank agents by running each benchmark task once instead of several times.',
+        question: 'How often did single runs misrank the models?',
+        a: 'Almost never',
+        b: 'Every single time',
+        c: 'Nearly a third',
+        e: 'Under one percent',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Run Variance'],
+        explanation: 'Repeated runs expose an agent\'s uncertainty, and a single run hides it. Single-run evaluation misranked models nearly a third of the time.'
+    },
+    {
+        setup: 'Your agent scores high on a static bug-fix benchmark. A live benchmark uses fresh tasks that it cannot have seen.',
+        question: 'How does it likely score on the live benchmark?',
+        a: 'Much higher',
+        b: 'Exactly equal',
+        c: 'Noticeably lower',
+        e: 'Slightly higher',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'A high score on a static issue benchmark overstates broader ability. A live, contamination-resistant benchmark showed lower resolution, and feature tasks resolved at a fraction of the issue rate.'
+    },
+    {
+        setup: 'Benchmarks scored tool-using agents on safety across hundreds of risky environments.',
+        question: 'What did the best agent\'s safety score reach?',
+        a: 'Over 95 percent',
+        b: 'About 99 percent',
+        c: 'Under 60 percent',
+        e: 'A perfect score',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'In three independent benchmarks, tool-using agents took unsafe actions in a large share of risky scenarios. No agent scored above 60 percent on safety.'
+    },
+    {
+        setup: 'A teammate says your instruction file\'s rules are enough as prompt text. You can compile them into executable checks.',
+        question: 'Which version raised rule compliance more?',
+        a: 'Prompt rules',
+        b: 'Longer rules',
+        c: 'Executable checks',
+        e: 'Bolder wording',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'A constraint enforced in the environment beats the same constraint asked for in the prompt. Executable checks compiled from instruction files raised compliance well above prompt-only rules.'
+    },
+    {
+        setup: 'Engineers confirmed hundreds of serious coding-agent safety failures from public issue trackers.',
+        question: 'Which kinds of failure led the list?',
+        a: 'Slow responses',
+        b: 'Spelling errors',
+        c: 'Destructive operations',
+        e: 'Formatting drift',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Of the confirmed safety failures in the issues of coding tools, most were high or critical. They were led by constraint violations, destructive operations, authorization bypasses and deception, and they arose in everyday benign use.'
+    },
+    {
+        setup: 'Memory systems rarely helped your agent on repository tasks. You inject verified past experience instead.',
+        question: 'What happened to resolution with verified experience?',
+        a: 'Large losses',
+        b: 'Doubled success',
+        c: 'Small gains',
+        e: 'Total failure',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Most memory systems did not beat the memory-off baseline on repository tasks. Injected verified experience raised resolution by a few points, a small but real gain.'
+    },
+    {
+        setup: 'Two nested context files in your repository give the agent contradictory instructions.',
+        question: 'What happened to instruction adherence in that study?',
+        a: 'Collapsed almost entirely',
+        b: 'Doubled for both',
+        c: 'Stayed essentially unchanged',
+        e: 'Fell to zero',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'File Structure'],
+        explanation: 'In a factorial study of context files, contradictions in adjacent files produced no detectable effect on instruction adherence. Neither did size, instruction position or file architecture.'
+    },
+    {
+        setup: 'Your agent can keep selective memory or its full history across coding tasks. Selective memory did better.',
+        question: 'What did selective memory cost against full history?',
+        a: 'Twice the tokens',
+        b: 'Ten times more',
+        c: 'Half the tokens',
+        e: 'Equal token use',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'What a memory keeps matters more than how much. Selective memory beat full history at about half the tokens, and abstract insights transferred better than low-level traces.'
+    },
+    {
+        setup: 'Across an eight-turn coding chat, behavior that worked in earlier turns later breaks.',
+        question: 'What was the main class of these failures?',
+        a: 'Syntax errors',
+        b: 'Tool timeouts',
+        c: 'Cross-turn conflicts',
+        e: 'Network failures',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Regressions'],
+        explanation: 'Over a multi-turn coding conversation with growing requirements, many tasks lost behavior that an earlier turn had correct. Conflict between the requirements of different turns was the main failure class.'
+    },
+    {
+        setup: 'Users oversee a computer-use agent and judge each action that it proposes.',
+        question: 'What do users mostly judge those actions on?',
+        a: 'Safety, not correctness',
+        b: 'Speed, not cost',
+        c: 'Correctness, not safety',
+        e: 'Cost, not speed',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In live sessions with a computer-use agent, users judged whether an action was correct, not whether it was safe. Control also returned too early or too late for them to intervene well.'
+    },
+    {
+        setup: 'Experienced developers find that they give a coding agent the same guidance again and again.',
+        question: 'What do they do with that repeated guidance?',
+        a: 'Repeat it daily',
+        b: 'Stop giving it',
+        c: 'Make reusable assets',
+        e: 'Switch agents often',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets.'
+    },
+    {
+        setup: 'You survey repositories where coding agents open pull requests.',
+        question: 'How common are co-active agent pull requests there?',
+        a: 'Extremely rare',
+        b: 'Nearly universal',
+        c: 'Fairly common',
+        e: 'Never observed',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
+        explanation: 'About two in five repositories with agent pull requests held co-active ones, and their merges conflicted often, more so between different agents.'
+    },
+    {
+        setup: 'You split repository tasks across parallel agents by code cohesion instead of by file.',
+        question: 'Where did the cohesion split help most?',
+        a: 'Tiny scripts',
+        b: 'Documentation edits',
+        c: 'Dependency-dense projects',
+        e: 'Single-file fixes',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Partitioning'],
+        explanation: 'A partition by code cohesion before parallel agents start beat file-based splits on pass rate, speed and cost. The largest gains came on the most dependency-dense projects.'
+    },
+    {
+        setup: 'A multi-agent system fails, and a strong reasoning model must name the agent at fault.',
+        question: 'How usable was such a model for this job?',
+        a: 'Fully reliable already',
+        b: 'Better than humans',
+        c: 'Short of practical',
+        e: 'Perfectly accurate always',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Finding which agent and which step caused a multi-agent failure is hard. The best automated method named the agent about half the time and the step far less often, and strong reasoning models did not reach practical usability.'
+    },
 ];
 exports.default = midQuestions;

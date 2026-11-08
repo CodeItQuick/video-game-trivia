@@ -3,14 +3,12 @@ import { folkloreFor } from '../src/folklore.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 
 describe('folkloreFor', () => {
-    it('lists all 20 folklore claims of agentic_coding, including 2 that no question keys', () => {
+    it('lists all 20 folklore claims of agentic_coding, each one used by a question', () => {
         const keyed = new Set(Object.values(citationsByStem).flat().map(c => c.claimId));
         const claims = folkloreFor('agentic_coding');
 
         expect(claims).toHaveLength(20);
-        expect(claims.filter(c => !keyed.has(c.claimId)).map(c => c.claimId)).toEqual([
-            'agentic_coding-19', 'agentic_coding-55',
-        ]);
+        expect(claims.filter(c => !keyed.has(c.claimId)).map(c => c.claimId)).toEqual([]);
     });
 
     it('gives a claim with its text and boundary taken from the ledger', () => {

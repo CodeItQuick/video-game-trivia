@@ -329,5 +329,203 @@ const staffQuestions = [
         tags: ['Multi-Agent Coordination', 'Team Size'],
         explanation: 'Teams lost up to about 40 percent against their best member, even when told who the expert was. The cause was compromise between expert and non-expert views, and the loss grew with team size.'
     },
+    {
+        setup: 'A reanalysis models how agent success decays as tasks take skilled humans longer.',
+        question: 'Which model best fits agent failure against human task time?',
+        a: 'Sharp one-hour cliff',
+        b: 'No length effect',
+        c: 'Steady per-minute risk',
+        e: 'Rising success curve',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'Agent success falls steeply with how long a task takes a skilled human. A reanalysis fits a constant failure rate per human minute, not a cliff at one length.'
+    },
+    {
+        setup: 'The task length that frontier agents complete half the time doubles every several months.',
+        question: 'How well does that trend transfer to your team\'s tasks?',
+        a: 'Proven to match',
+        b: 'Proven much faster',
+        c: 'Remains entirely unmeasured',
+        e: 'Proven much slower',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'The doubling of the half-time task length was measured on software and research tasks and reproduced by an independent method. Its external validity to a team\'s own tasks is not measured.'
+    },
+    {
+        setup: 'You search every subset of planning, tools, memory, self-reflection and retrieval for your agent scaffold.',
+        question: 'Which subset was best across tasks and model scales?',
+        a: 'The full set',
+        b: 'Planning alone always',
+        c: 'No single subset',
+        e: 'Memory alone always',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'A maximally equipped scaffold did worse than a chosen subset of its components. The best subset changed with the task and the scale, so no single subset won everywhere.'
+    },
+    {
+        setup: 'Auditors submit deliberately incorrect patches to a sample of SWE-bench Verified tasks.',
+        question: 'How many tasks accept an incorrect patch?',
+        a: 'Under one percent',
+        b: 'Nearly every task',
+        c: 'Over a quarter',
+        e: 'Exactly one half',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'Passing a benchmark\'s fixed tests does not mean an agent met the task. An audit found over a quarter of a SWE-bench Verified sample hackable by an incorrect patch.'
+    },
+    {
+        setup: 'Agents of several sizes pass every visible test on large systems tasks. Held-out tests check the same features.',
+        question: 'Which models showed the larger held-out gap?',
+        a: 'Larger models',
+        b: 'All equally',
+        c: 'Smaller models',
+        e: 'No model',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'The gap between the visible tests an agent saturates and held-out tests of the same features grew with task size. Smaller models showed larger gaps.'
+    },
+    {
+        setup: 'Your leaderboard ranks models poorly across scaffolds. You add more tasks of the same kind.',
+        question: 'How much does the model ranking improve?',
+        a: 'Very sharply',
+        b: 'Almost perfectly',
+        c: 'Only slightly',
+        e: 'Roughly doubles',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Leaderboards'],
+        explanation: 'Agent leaderboards rank fixed model-and-scaffold systems reliably but the underlying models far less reliably. More tasks of the same kind improved model ranking only slightly.'
+    },
+    {
+        setup: 'A cautious agent blocks unauthorized actions but refuses many risky-looking authorized tasks. You add a runtime calibration module.',
+        question: 'What happens to authorized completions?',
+        a: 'Fall sharply',
+        b: 'Stay flat',
+        c: 'Rise noticeably',
+        e: 'Drop slightly',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Over-Refusal'],
+        explanation: 'Safety and completion trade off in tool-using agents. A runtime calibration module raised the completion of authorized tasks noticeably on average.'
+    },
+    {
+        setup: 'An audit pairs each approval record of an agent harness with a trace of what followed.',
+        question: 'How often did effects escape the approval record?',
+        a: 'None at all',
+        b: 'Every single time',
+        c: 'About a third',
+        e: 'Nearly all pairs',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Approval Scope'],
+        explanation: 'An approval binds the decision to the invoked command, not to everything it sets off. About a third of approval and trace pairs left residual effects that the record did not name.'
+    },
+    {
+        setup: 'Your tool-call guardrail misses actions that bypass the tool layer. You move enforcement into the OS kernel.',
+        question: 'What overhead did kernel enforcement cost?',
+        a: 'A tenfold slowdown',
+        b: 'Double the runtime',
+        c: 'A few percent',
+        e: 'Half the throughput',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Enforcement in the operating system kernel raised policy compliance on paths that bypass the tool layer, at an overhead of a few percent.'
+    },
+    {
+        setup: 'Dropping old tool observations matched LLM summarization on solve rate for a coding agent.',
+        question: 'What did dropping cost against the raw agent?',
+        a: 'About double',
+        b: 'About the same',
+        c: 'About half',
+        e: 'About triple',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Context Management'],
+        explanation: 'Dropping old tool observations from the context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent.'
+    },
+    {
+        setup: 'You rank models on how well they use real skills, under two different agent harnesses.',
+        question: 'What happens to the ranking across harnesses?',
+        a: 'Stays fully fixed',
+        b: 'Follows model size',
+        c: 'Shifts with harness',
+        e: 'Follows release date',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Agents often failed to use a skill that they held, by not triggering it or not following it. Rankings shifted with the harness, so a skill-use ranking holds for one harness only.'
+    },
+    {
+        setup: 'A skill reveals its resources by progressive disclosure, more as the agent needs them.',
+        question: 'What did the pass-rate gain depend on?',
+        a: 'Skill length',
+        b: 'Model size',
+        c: 'Actionable resources',
+        e: 'Prompt language',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Progressive disclosure changed how the agent used a skill more than the outcome. The small gain in passing trials depended on whether the exposed resources were actionable for the task.'
+    },
+    {
+        setup: 'A filesystem stages an agent\'s changes and snapshots state during routine tasks.',
+        question: 'What changed against the baseline at equal success?',
+        a: 'More user interactions',
+        b: 'Slower file writes',
+        c: 'Fewer user interactions',
+        e: 'Longer task prompts',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Staged file changes and state snapshots let agents correct their own mistakes with hidden side effects. On routine tasks they needed fewer user interactions than the baseline at equal success.'
+    },
+    {
+        setup: 'An agent fails a tool-use task that it solves on other runs.',
+        question: 'How does such a failure usually develop?',
+        a: 'Sudden crash',
+        b: 'Random noise',
+        c: 'Gradual drift',
+        e: 'First-step error',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Drift'],
+        explanation: 'Failures on tasks an agent can solve grew gradually as the trajectory drifted from the solution path. Each off-path call raised the chance of the next, and a monitor that restarted drifting runs raised their success.'
+    },
+    {
+        setup: 'Your process has users approve an agent\'s plan before its run starts.',
+        question: 'What happens to user scrutiny during the run?',
+        a: 'Scrutiny rises',
+        b: 'Scrutiny unneeded',
+        c: 'Scrutiny drops',
+        e: 'Scrutiny doubles',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Plan Approval'],
+        explanation: 'Upfront plan approval reduced scrutiny at run time, and the oversight strategy did not improve the ability to intervene. An approved plan does not keep a run safe.'
+    },
+    {
+        setup: 'You hold the model fixed and add orchestration in a multi-agent framework.',
+        question: 'How much can orchestration raise latency?',
+        a: 'A few percent',
+        b: 'About double',
+        c: 'Tens of times',
+        e: 'Not at all',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Frameworks'],
+        explanation: 'With the model held fixed, the architecture of a multi-agent framework changed results sharply. Orchestration raised latency by tens of times.'
+    },
+    {
+        setup: 'Twelve lead models manage the same pool of subagents across multi-turn scenarios.',
+        question: 'Which varied more across the lead models?',
+        a: 'Task scores',
+        b: 'Both equally',
+        c: 'API cost',
+        e: 'Neither much',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. API cost varied over a hundredfold while scores varied under fourfold.'
+    },
+    {
+        setup: 'Parallel worker agents often run slower than one serial agent on the same task.',
+        question: 'What drives that extra parallel cost?',
+        a: 'Faster model calls',
+        b: 'Smaller worker prompts',
+        c: 'Redundant context exploration',
+        e: 'Fewer available tools',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled.'
+    },
 ];
 exports.default = staffQuestions;
