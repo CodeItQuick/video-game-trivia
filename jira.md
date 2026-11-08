@@ -23370,7 +23370,8 @@ Lessons 16, 17 and 18 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: How m
 ---
 
 ### QUIZ-571 · Write the persona lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `f3c2b9f` and `27d620e`. Three `prompting` lessons: `what-an-expert-persona-does` (table, claims -39, -41, -85, -87, -131, myth -42, 875 words), `when-a-persona-hurts` (flow, -40, -86, -89, -90, 798 words) and `persona-wording-and-simulated-people` (table, -88, -91, -92, 698 words). No claim moved. Lesson 20 states -86 and -90 with their models and picks neither. The coordinator read changed one sentence (log entries 241 to 254). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px.
 **Depends on:** QUIZ-570
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -24121,7 +24122,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-570 | Write the instruction lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-572 | Write the tone lessons                                                                                                        | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
