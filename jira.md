@@ -23490,7 +23490,8 @@ Lessons 31, 32 and 33 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Promp
 ---
 
 ### QUIZ-576 · Write the prompt authorship lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `deb6059` and `db4b12a`. Two `prompting` lessons: `machine-written-prompts` (table, claims -12, -137, -138, -193, 786 words) and `what-makes-someone-good-at-prompting` (table, -29, -132, -133, -134, -135, -136, myth -123, 891 words). -133 moved from lesson 34 to lesson 35. The coordinator read changed no sentence (log entries 313 to 325). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `claims-without-lesson.mjs prompting` now lists only the eight claims held for QUIZ-493 and ADR 0003.
 **Depends on:** QUIZ-575
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -24131,7 +24132,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-573 | Write the multi-turn lessons                                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | No        |
 | QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | No        |
