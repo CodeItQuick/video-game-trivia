@@ -194,7 +194,9 @@ rules from the log:
   boundary gives a study year but no model, or counts the models without names,
   give that year as the study year ("a 2025 study") (log entry 182). If the
   row names a model only for its figure, give the model with the figure and no
-  model with the general finding (log entry 195).
+  model with the general finding (log entry 195). If the row names a model but
+  no year, give the model and the year that the source was published (log
+  entry 304).
 - If the boundary lists several studies, give the headline figure of the row to
   the row, not to each study, unless the boundary does (log entries 188 and 195).
 
