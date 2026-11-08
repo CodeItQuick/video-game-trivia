@@ -21939,7 +21939,8 @@ subagent task, and the ticket is the whole brief.
 - A lesson never shows question text, and a sitting never shows a lesson.
 - A lesson stores claim ids, not question references. A lesson stores no HTML, SVG,
   Mermaid text or image.
-- The limit is 400 words for each lesson. One lesson teaches one mechanism.
+- A lesson has 600 to 900 words of prose. Each prose paragraph has 3 to 5 sentences, and
+  the `apply` list is exempt. One lesson teaches one mechanism.
 - Each `strong` or `moderate` claim in a bank belongs to one lesson of that bank.
 - A lesson teaches only `strong` and `moderate` claims as fact. It labels `contested`
   claims as disagreement. It uses `folklore` only in `myth`. It does not use

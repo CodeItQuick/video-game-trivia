@@ -77,14 +77,24 @@ it.
 
 | Slot | Content | Required |
 |------|---------|----------|
-| `idea` | The mechanism, in one to three sentences | Yes |
+| `idea` | The problem and the mechanism, in one paragraph | Yes |
 | `show` | One graphic that shows the mechanism | Yes |
-| `why` | The cause, in short paragraphs | Yes |
+| `why` | The cause, in paragraphs | Yes |
 | `evidence` | The measured result, with the grade from the ledger | Yes |
 | `myth` | A folklore claim that the evidence contradicts | No |
-| `apply` | Steps that the reader can do at work | Yes |
+| `apply` | A paragraph, then steps that the reader can do at work | Yes |
+| `close` | The idea in sum, and what the lesson does not cover | Yes |
 
 Sources and grades do not go in the lesson. The page gets them from the claim ids.
+
+QUIZ-550 changed the size of a lesson. A lesson has 600 to 900 words of prose,
+which is 3 to 4 minutes at about 220 words a minute. Each prose paragraph has 3 to
+5 sentences. The `apply` steps are a list, so the paragraph rule does not apply to
+them. The word count includes the paragraphs and the `apply` steps. It does not
+include headings, `alt` text or graphics. Each section has a heading that the
+lesson stores, and the page adds a fixed "Sources" heading. The domain build fails
+a lesson that breaks one of these rules. `sentenceCount` in
+`domain/src/lessons/lesson-check.ts` states the rule for a sentence.
 
 ## The boilerplate graphics
 
@@ -133,14 +143,21 @@ export type Lesson = {
     area: string;
     title: string;
     claimIds: string[];
+    headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
     idea: string;
     show: { graphic: Graphic; alt: string; illustrative: boolean };
     why: string[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
-    myth?: { claimId: string; text: string };
+    myth?: { claimId: string; heading: string; text: string };
+    applyIntro: string;
     apply: { text: string; claimId?: string }[];
+    close: string;
 };
 ```
+
+QUIZ-550 added `headings`, `myth.heading`, `applyIntro` and `close`. The myth
+heading is on `myth`, so the compiler requires a heading for each myth. The
+example below shows the shape before QUIZ-550.
 
 You decided that an `apply` step can have no graded claim. If a step has no
 `claimId`, the page labels that step as ungraded advice. Use a `claimId` only if
@@ -337,8 +354,8 @@ each has my recommendation.
 1. **Rated scores. Decided.** Any player can read a lesson and then take a rated
    sitting. The score then measures study as well as prior knowledge. You accepted
    this. State it in `CONTEXT.md` when lessons ship.
-2. **Lesson size. Decided.** One lesson teaches one mechanism, with a limit of 400
-   words. Each `strong` or `moderate` claim in a bank belongs to one lesson of that
+2. **Lesson size. Decided.** One lesson teaches one mechanism, with 600 to 900
+   words of prose (QUIZ-550 replaced the first limit of 400 words). Each `strong` or `moderate` claim in a bank belongs to one lesson of that
    bank. A lesson can also cite claims from other banks as evidence.
 3. **Claim grades. Decided.** A lesson teaches only `strong` and `moderate` claims
    as fact. It labels a `contested` claim as disagreement in the evidence, and it
