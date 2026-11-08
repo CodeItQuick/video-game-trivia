@@ -23274,7 +23274,8 @@ Lessons 4, 5 and 6 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Sampling
 ---
 
 ### QUIZ-567 · Write the reasoning trace and format lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `5df7285` and `81932ef`. Three `prompting` lessons: `reading-a-models-reasoning` (bars, claims -151, -177, -180, -181, -185, myth -124, 888 words), `how-much-format-moves-a-model` (table, -13, -14, -36, -154, -155, myth -170, 899 words) and `same-request-different-words` (table, -19, -107, -108, -109, -110, 831 words). No claim moved. The coordinator read changed one sentence (log entries 189 to 201). `writing-a-lesson` carries the two gaps of this run. No page scrolls sideways at 375 px. `-14`, `-19` and `-185` joined QUIZ-579.
 **Depends on:** QUIZ-566
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -23527,16 +23528,16 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ---
 
-### QUIZ-579 · Name the model generation on seven prompting rows
+### QUIZ-579 · Name the model generation on the prompting rows that lack one
 **Type:** Tech Debt | **Priority:** P3
-**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
 
 **The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
 
 **Value alone:** each of the five rows says which models it measured, and the lessons can name them.
 
 **Acceptance Criteria:**
-- Each of the seven boundaries names the models or the model generation, from the source
+- Each of these boundaries names the models or the model generation, from the source
 - `validate-ledger.mjs` passes for `prompting.md`
 - `citation-entry-diff.mjs --area prompting` reads 0 removed
 - Any lesson sentence that gives a publication year for these rows is updated to the model generation
@@ -24113,7 +24114,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-565 | Write the chain of thought lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-570 | Write the instruction lessons                                                                                                 | E39 Prompting Lessons                        | P3 | No        |
@@ -24125,4 +24126,4 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | No        |
-| QUIZ-579 | Name the model generation on seven prompting rows                                                                              | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | No        |
