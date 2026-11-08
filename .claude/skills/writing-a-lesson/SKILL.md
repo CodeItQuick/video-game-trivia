@@ -150,7 +150,9 @@ graphic that shows the mechanism:
   mechanism. Keep the other claims in the prose (log entry 57). If the claims
   with a mechanism have no value or structure to draw, a descriptive claim can
   carry the graphic (log entry 115). A claim with valid `bars` values that is not
-  the lesson mechanism stays in the prose or a table row (log entry 239).
+  the lesson mechanism stays in the prose or a table row (log entry 239). If two
+  claims with `bars` values point in opposite directions, draw neither as bars,
+  because one bar chart makes one side the mechanism (log entry 253).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
 lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
