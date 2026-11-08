@@ -20,5 +20,9 @@ const { allLessons } = require(path.join(dist, 'lessons/index.js'));
 const { citationsByStem } = require(path.join(dist, 'generated/practice-citations.js'));
 
 const ids = claimsWithoutLesson(allLessons, citationsByStem, area);
+if (ids.length === 0) {
+    console.error(`${area}: no strong or moderate key claim without a lesson. Check the area name, or build domain/ first.`);
+    process.exit(1);
+}
 for (const id of ids) console.log(id);
 console.log(`${area}: ${ids.length} claims have no lesson`);
