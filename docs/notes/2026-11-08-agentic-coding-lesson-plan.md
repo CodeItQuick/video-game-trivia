@@ -32,8 +32,8 @@ to another lesson of the plan.
 | 2 | Agent Loops & Tools | Why agents fail on real tasks | -09, -10, -11, -126 | |
 | 3 | Agent Loops & Tools | What an agent loop costs | -27, -58, -78, -110 | |
 | 4 | Agent Loops & Tools | What a tool returns and what a server claims | -29, -32, -33, -34 | -35 |
-| 5 | Verification & Benchmarks | What a benchmark score hides | -01, -02, -87, -112, -115 | -04, -89 |
-| 6 | Verification & Benchmarks | How to audit an agent benchmark | -03, -88, -90, -91, -114 | |
+| 5 | Verification & Benchmarks | What a benchmark score hides | -01, -02, -03, -112, -115 | -04 |
+| 6 | Verification & Benchmarks | How to audit an agent benchmark | -87, -88, -90, -91, -114 | -89 |
 | 7 | Verification & Benchmarks | How agents game their verifier | -42, -43, -44, -45, -113 | -46 |
 | 8 | Verification & Benchmarks | When an agent says it is done | -52, -53, -54 | -55 |
 | 9 | Guardrails & Permissions | How often agents act unsafely | -36, -37, -94, -98 | -38 |

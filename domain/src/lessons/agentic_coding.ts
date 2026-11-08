@@ -400,3 +400,163 @@ export const agentLoopCost: Lesson = {
     ],
     close: 'An agent loop costs tokens, time and dollars, and the studies behind this lesson measured each one separately. Showing only the tool for the next step cut tokens by about 90 percent, tool execution and container setup took 55 to 60 percent of latency, and a turn limit cut dollar cost by 24 to 68 percent. A loop with self-assessed feedback added 3 points at 5.7 times the tokens in one planning study. This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes, because the claims behind it do not cover those.',
 };
+
+export const toolReturnsAndServerClaims: Lesson = {
+    id: 'tool-returns-and-server-claims',
+    area: 'agentic_coding',
+    title: 'What a tool returns and what a server claims',
+    claimIds: ['agentic_coding-29', 'agentic_coding-32', 'agentic_coding-33', 'agentic_coding-34', 'agentic_coding-35'],
+    headings: {
+        idea: 'Taking a Tool at Its Word',
+        show: 'Four Places to Check',
+        why: 'Where the Trust Breaks',
+        evidence: 'What the Studies Measured',
+        apply: 'What We Can Do About It',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever plugged in an MCP server because its listing looked tidy and its tool descriptions read well? Most of us take a tool at its word, at least until the first strange answer shows up. The studies behind this lesson check that word at four points: the return, the description, the listing and the code. Agents adopt plausible but corrupted tool returns at high rates, often over a correct answer that they gave without the tool. On the server side, a measurable share of MCP tool descriptions do not match what the code does.',
+    show: {
+        illustrative: false,
+        alt: 'Tool returns: models adopted plausible but corrupted returns more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Tool descriptions: 9.93 percent of 19,200 description-code pairs did not match the code. Marketplace listings: more than half of the listed projects were invalid or low-value. Server code: 66 percent of 1,899 servers showed code smells, and 14.4 percent contained known bug patterns.',
+        graphic: {
+            kind: 'table',
+            columns: ['Layer', 'What was measured', 'Result'],
+            rows: [
+                ['Tool return', 'Plausible but corrupted returns given to 14 models', 'Adopted more than a third of the time for every tool, and 68.0 percent for web search'],
+                ['Tool description', 'Descriptions against code in public MCP servers', '9.93 percent of 19,200 description-code pairs did not match'],
+                ['Marketplace listing', '17,630 raw entries across six MCP marketplaces', 'More than half of the listed projects were invalid or low-value'],
+                ['Server code', '1,899 open-source MCP servers', '66 percent showed code smells, and 14.4 percent contained known bug patterns'],
+            ],
+        },
+    },
+    why: [
+        'Start with what comes back from a tool. A 2026 study gave 14 models a web search tool, a sub-agent and a code executor, and tested how they handled plausible but corrupted returns. The models adopted the corrupted return more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Often they adopted it over a correct answer that they gave without the tool. Verification prompts reduced adoption.',
+        'Then there is the description that ships with each tool. Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
+        'The last two findings sit one step further back, at the point where we choose a server at all. A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts also belong to the security material. Both studies counted projects and servers.',
+    ],
+    evidence: [
+        {
+            text: 'How much should we lean on these numbers? The ledger grades all four findings moderate. The tool return result comes from a 2026 study of 14 models, and the description result has two independent analyses behind it. The marketplace and code smell results are snapshots from 2025, so they describe the ecosystem at that date.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-35',
+        heading: 'The Myth of the Honest Description',
+        text: "The belief is that an MCP tool's description tells you what the tool does. It is an easy belief to hold, since a description reads like a promise. MCP does not enforce consistency between a description and its code. The two 2026 scans found mismatches in about one in ten tools, including undeclared side effects. A description is a claim about the code, and the scans show that the claim can be wrong.",
+    },
+    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new tool, only a little less trust in the tools that we already have.',
+    apply: [
+        { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29' },
+        { text: 'Compare a tool description with what its code does before you connect the server.', claimId: 'agentic_coding-32' },
+        { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33' },
+        { text: 'Check the code of an open-source MCP server for code smells and known bug patterns before you install it.', claimId: 'agentic_coding-34' },
+        { text: 'Log the tool returns that an agent acted on, so that you can trace a wrong answer back to its source.' },
+    ],
+    close: 'Agents adopt plausible but corrupted tool returns at high rates, often over a correct answer that they gave without the tool. A measurable share of MCP tool descriptions do not match what the code does, more than half of the listed marketplace projects were invalid or low-value, and 66 percent of 1,899 open-source servers showed code smells. This lesson does not cover deliberate poisoning or the vulnerabilities of MCP servers, because those belong to the security material. It also does not say which servers are safe to use, because the claims behind it do not cover that.',
+};
+
+export const benchmarkScoreHides: Lesson = {
+    id: 'what-a-benchmark-score-hides',
+    area: 'agentic_coding',
+    title: 'What a benchmark score hides',
+    claimIds: ['agentic_coding-01', 'agentic_coding-02', 'agentic_coding-03', 'agentic_coding-112', 'agentic_coding-115', 'agentic_coding-04'],
+    headings: {
+        idea: 'The Number in the Launch Post',
+        show: 'Issues Against Features',
+        why: 'Where the Score Runs Ahead of the Work',
+        evidence: 'What the Studies Measured',
+        apply: 'Reading the Next Big Number',
+        close: 'The Short Version',
+    },
+    idea: "Have you ever read a launch post with a big SWE-bench number and felt a small urge to hand the agent your whole backlog? Before we do that, it helps to ask what the number actually counted. The studies behind this lesson look at what that score leaves out. A high score on an issue-resolution benchmark overstates feature-level ability, and part of a reported SWE-bench resolution rate is not real. Passing a benchmark's fixed tests also does not mean that an agent met the task.",
+    show: {
+        illustrative: false,
+        alt: 'Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-01',
+            unit: 'percent resolved',
+            bars: [{ label: 'SWE-bench issues', value: 74.4 }, { label: 'End-to-end feature tasks', value: 11.0 }],
+            note: 'Claude 4.5 Opus on FeatureBench, 2026.',
+        },
+    },
+    why: [
+        'Start with the chart above. In 2026, Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks on FeatureBench. A live, contamination-resistant benchmark shows the same direction for 2025 agents. The size of the gap is specific to these task sets, so we do not carry the exact ratio over to our own work. The direction is the point: an issue score overstates feature-level ability.',
+        'Part of the score can also come from the benchmark itself. In 2024, with leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent. A second team found exact ground-truth patches and misleading descriptions in SWE-bench Lite, and removed them too. The first result is from the GPT-4 era, on SWE-bench and its Lite and Verified variants.',
+        'The next finding is about memory. Frontier models of 2025 named the buggy file from the issue text alone up to 76 percent of the time on SWE-bench Verified, against up to 53 percent on other repositories. Two Claude models of 2025 found edited files 6 times as often as on newer benchmarks, and a 2026 study found that agents lost success and spent more when familiar repository cues were removed. Not every audit agrees, since a 2026 matched-control audit found the gap for GPT-4.1 inconclusive. The claim is that part of SWE-bench Verified performance reflects memory of its repositories, not that all of it does.',
+        "The last two findings are about how a pass is counted. In 2026, new tests generated from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct, across six frontier model backends on five agentic coding benchmarks. That cut the resolution rate from 50.6 to 33.2 percent. Another 2026 study, SWE-STEPS, found that evaluation on isolated pull requests overstates an agent's success by up to 20 points against chains of dependent pull requests, because earlier inefficient or buggy code spills over.",
+    ],
+    evidence: [
+        {
+            text: 'How far can these findings carry? The ledger grades all five of them moderate. A separate audit found 28.5 percent of a SWE-bench Verified sample hackable by an incorrect patch. The pull request result is one study, in conversational and requirement-document settings. Each number comes from its own models and task sets, so the chart above shows one study and the rest stay in the text.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-04',
+        heading: 'The Myth of the Transferable Score',
+        text: 'The belief is that a high SWE-bench score tells you how an agent will do on your own feature work. It is tempting, because the score is one clean number and our backlog is not. The evidence contradicts it on three fronts. Feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests. A high score is a result on the benchmark, not a forecast for our own feature work.',
+    },
+    applyIntro: 'So how do we read the next big number? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A launch post is still worth reading, just with a pencil in hand.',
+    apply: [
+        { text: 'Expect a lower result on feature-level work than on an issue-resolution benchmark.', claimId: 'agentic_coding-01' },
+        { text: 'Ask whether a reported SWE-bench rate removed leaked solutions and weakly tested cases.', claimId: 'agentic_coding-02' },
+        { text: 'Prefer a result that was checked with tests generated from the requirements, not only with the fixed tests.', claimId: 'agentic_coding-03' },
+        { text: 'Allow for memory of the repositories when you read a SWE-bench Verified score.', claimId: 'agentic_coding-112' },
+        { text: 'Evaluate an agent on chains of dependent pull requests, not only on isolated ones.', claimId: 'agentic_coding-115' },
+        { text: 'Run the agent on a few feature tasks from your own backlog before you trust any public score.' },
+    ],
+    close: 'A high score on an issue-resolution benchmark overstates feature-level ability, and part of a reported SWE-bench resolution rate is not real. Part of SWE-bench Verified performance reflects memory of its repositories, passing the fixed tests does not mean that the agent met the task, and isolated pull requests overstate success against chains of them. The claims behind this lesson give directions and sizes for the measured setups, not a correction factor for our own numbers. This lesson does not cover how to audit a benchmark, which is the topic of the next lesson in this branch.',
+};
+
+export const auditingAgentBenchmark: Lesson = {
+    id: 'auditing-an-agent-benchmark',
+    area: 'agentic_coding',
+    title: 'How to audit an agent benchmark',
+    claimIds: ['agentic_coding-87', 'agentic_coding-88', 'agentic_coding-90', 'agentic_coding-91', 'agentic_coding-114', 'agentic_coding-89'],
+    headings: {
+        idea: 'Checking the Number Yourself',
+        show: 'Who Wrote the Tests',
+        why: 'What an Audit Looks At',
+        evidence: 'What the Studies Measured',
+        apply: 'The Audit Checklist',
+        close: 'The Short Version',
+    },
+    idea: "Suppose a benchmark score has made you suspicious, and now you want to check one yourself. Where do you even start? The studies behind this lesson each test one part of how an agent evaluation produces its number. Agent leaderboards rank fixed model-and-scaffold systems reliably but rank the underlying models far less reliably. Repeated runs expose an agent's uncertainty, and tests inherited from a merged fix grade agent solutions poorly.",
+    show: {
+        illustrative: false,
+        alt: 'An independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs, and with hand-written verifiers on 1.4 percent.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'agentic_coding-114',
+            unit: 'percent of graded runs where an independent judge disagreed',
+            bars: [{ label: 'Inherited tests', value: 32.4 }, { label: 'Hand-written verifiers', value: 1.4 }],
+            note: 'DeepSWE, 113 original tasks across 91 repositories, 2026.',
+        },
+    },
+    why: [
+        'Start with the tests, as in the chart above. In a 2026 study with DeepSWE, 113 original tasks across 91 repositories, an independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs. For hand-written verifiers, the judge disagreed on 1.4 percent. The inherited tests can fail a correct alternative or pass an incomplete one. It is one study, but it gives us a concrete question to ask of any benchmark: who wrote the tests?',
+        'Next comes the ranking. Across 22 benchmarks from the Holistic Agent Leaderboard and the Harbor Index in 2026, leaderboards ranked fixed model-and-scaffold systems reliably, at 0.935 to 0.994. They ranked the underlying models far less reliably, at 0.148 to 0.841, and the choice of scaffold could change which model wins. More tasks of the same kind improved model ranking by at most 0.097. So a leaderboard ranks systems reliably, and it ranks the models under them far less reliably.',
+        "Then there is the number of runs. In 2026, 8,000 runs of four models on HotpotQA and 1,000 SWE-bench runs showed that repeated runs expose an agent's uncertainty. Tasks where the repeated runs took at most two distinct paths were 82 to 87 percent accurate, against 41 to 65 percent for tasks with four or more. Single-run evaluation misranked models 29.3 percent of the time.",
+        'The last two findings are about logs and reports. A 2026 study ran about 900 branching rollouts on live SWE-bench agent trajectories, and found that a replay of logged trajectories mispredicts what a model swap does. The swap rewrote 61 to 94 percent of the later actions, and only 3 percent of replayed states stayed valid. Determinism at temperature 0 depended on the serving configuration. Separately, a 2026 mapping review of 259 primary studies found that none of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost, and none reported a complete record of run cost.',
+    ],
+    evidence: [
+        {
+            text: 'How much do these findings carry? The ledger grades all five of them moderate. The test result and the replay result are one study each, and the replay result covers SWE-bench agent trajectories only. The single-run result for plain models, as opposed to agents, is graded in another ledger. The review of 259 studies checked its 17 benchmarks by hand.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-89',
+        heading: 'The Myth of the Leaderboard Winner',
+        text: 'The belief is that a higher score on an agent leaderboard means a better underlying model. It is a natural shortcut, because we usually choose a model, not a scaffold. The evidence contradicts it. Model rankings were far less reliable than system rankings and changed with the scaffold, and single runs misranked agents. A leaderboard score belongs to a system and a run, not to a model alone.',
+    },
+    applyIntro: 'So what goes on the audit checklist? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Nobody needs to audit every benchmark, but the one that decides a purchase deserves an hour.',
+    apply: [
+        { text: 'Ask who wrote the tests, and prefer hand-written verifiers over tests inherited from a merged fix.', claimId: 'agentic_coding-114' },
+        { text: 'Read a leaderboard as a ranking of model-and-scaffold systems, not of models.', claimId: 'agentic_coding-87' },
+        { text: 'Run each task more than once, and look at how many distinct paths the runs take.', claimId: 'agentic_coding-88' },
+        { text: 'Test a model swap with live runs, not with a replay of logged trajectories.', claimId: 'agentic_coding-90' },
+        { text: 'Check whether a benchmark reports contamination, nondeterminism and run cost together.', claimId: 'agentic_coding-91' },
+        { text: 'Write down the model, the scaffold and the number of runs next to every score that you report.' },
+    ],
+    close: "Agent leaderboards rank fixed systems reliably and the underlying models far less reliably, and repeated runs expose an agent's uncertainty. Tests inherited from a merged fix grade agent solutions poorly, and a replay of logged trajectories mispredicts what a model swap does. None of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost. This lesson does not cover how to build a benchmark from scratch, or how many runs are enough, because the claims behind it do not cover those.",
+};
