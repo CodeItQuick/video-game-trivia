@@ -40582,7 +40582,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
@@ -55661,7 +55661,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
@@ -147862,7 +147862,7 @@ exports.citationsByStem = {
             "claimId": "prompting-130",
             "claim": "Polite prompts mainly change the style of the answer: they raised linguistic sophistication by 14.1 percent with smaller effects on accuracy",
             "grade": "moderate",
-            "boundary": "150 semantically matched prompt pairs in 2025. It fits `-43`, where tone moved accuracy little",
+            "boundary": "150 semantically matched prompt pairs on DistilGPT2 in 2025, a model named by a 2026 paper that cites this study (arXiv 2604.16275), because the primary text could not be fetched. It fits `-43`, where tone moved accuracy little",
             "role": "key",
             "sources": [
                 {
