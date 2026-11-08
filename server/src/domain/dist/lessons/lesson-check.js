@@ -1,46 +1,22 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sentenceCount = sentenceCount;
+exports.sentenceCount = void 0;
 exports.lessonProblems = lessonProblems;
 exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
+const lesson_text_js_1 = require("./lesson-text.js");
+Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
 /** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 const MIN_WORDS = 600;
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
-/** A sentence ending that is not one: the period of a known abbreviation. */
-const ABBREVIATION_END = /\b(?:et al|e\.g|i\.e|vs)\.$/;
 function stringsIn(value) {
     if (typeof value === 'string')
         return [value];
     if (value && typeof value === 'object')
         return Object.values(value).flatMap(stringsIn);
     return [];
-}
-function wordCount(texts) {
-    return texts.join(' ').split(/\s+/).filter(Boolean).length;
-}
-/**
- * The rule: a sentence ends at `.`, `?` or `!`, with any closing quote or
- * bracket, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
- * stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
- */
-function sentenceCount(paragraph) {
-    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]*)\s+/).filter(Boolean);
-    const falseEnds = pieces.slice(0, -1).filter(piece => ABBREVIATION_END.test(piece)).length;
-    return pieces.length - falseEnds;
-}
-/** The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs. */
-function paragraphsOf(lesson) {
-    return [
-        lesson.idea,
-        ...lesson.why,
-        ...lesson.evidence.map(e => e.text),
-        ...(lesson.myth ? [lesson.myth.text] : []),
-        lesson.applyIntro,
-        lesson.close,
-    ];
 }
 function firstWords(paragraph) {
     return paragraph.split(/\s+/).slice(0, 6).join(' ');
@@ -101,18 +77,18 @@ function lessonProblems(lessons, citations) {
                 problems.push(`${id}: text contains the question stem "${stem}"`);
             }
         }
-        const words = wordCount([...paragraphsOf(lesson), ...lesson.apply.map(step => step.text)]);
+        const words = (0, lesson_text_js_1.lessonWordCount)(lesson);
         if (words < MIN_WORDS || words > MAX_WORDS) {
             problems.push(`${id}: ${words} words, outside ${MIN_WORDS} to ${MAX_WORDS}`);
         }
-        for (const paragraph of paragraphsOf(lesson)) {
-            const sentences = sentenceCount(paragraph);
+        for (const paragraph of (0, lesson_text_js_1.paragraphsOf)(lesson)) {
+            const sentences = (0, lesson_text_js_1.sentenceCount)(paragraph);
             if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {
                 problems.push(`${id}: ${sentences} sentences, outside ${MIN_SENTENCES} to ${MAX_SENTENCES}, in "${firstWords(paragraph)}"`);
             }
         }
         for (const step of lesson.apply) {
-            const sentences = sentenceCount(step.text);
+            const sentences = (0, lesson_text_js_1.sentenceCount)(step.text);
             if (sentences !== 1)
                 problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
         }

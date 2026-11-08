@@ -6,6 +6,7 @@ exports.buildLessonView = buildLessonView;
 exports.lessonSummaries = lessonSummaries;
 exports.lessonIndex = lessonIndex;
 exports.lessonCountFor = lessonCountFor;
+const lesson_text_js_1 = require("./lesson-text.js");
 /** The first citation seen for each claim id. */
 function claimsById(citations) {
     const byId = new Map();
@@ -51,6 +52,8 @@ function lessonSummaries(lessons, area, citations) {
         id: lesson.id,
         title: lesson.title,
         questionCount: buildLessonView(lesson, citations, []).questionCount,
+        opening: (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0],
+        minutes: (0, lesson_text_js_1.readMinutes)(lesson),
     }));
 }
 /** The lessons that teach each claim, in lesson order. */
