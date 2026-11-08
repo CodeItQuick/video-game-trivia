@@ -23322,7 +23322,8 @@ Lessons 10, 11 and 12 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: What 
 ---
 
 ### QUIZ-569 · Write the few-shot example lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `edc83a4` and `6682983`. Three `prompting` lessons: `choosing-few-shot-examples` (table, claims -93, -94, -95, -98, -146, 804 words), `what-examples-teach` (flow, -17, -142, -143, -150, 639 words) and `how-many-examples` (table, -96, -97, -141, -144, -145, -157, myth -125, 843 words). -93 moved from lesson 14 to 13, and -141 from lesson 13 to 15. The first agent stalled and was stopped, and a second run wrote the batch. The coordinator read changed one sentence (log entries 217 to 228). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-17` joined QUIZ-579.
 **Depends on:** QUIZ-568
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -23531,7 +23532,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ### QUIZ-579 · Name the model generation on the prompting rows that lack one
 **Type:** Tech Debt | **Priority:** P3
-**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. QUIZ-567 found three more: `-14` says only "open models", `-19` says only "seven models", and `-185` gives a year and no model. QUIZ-568 found `-16`, which gives neither a model nor a year. QUIZ-569 found `-17`, which says only "open models". The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
 
 **The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
 
@@ -24117,7 +24118,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-570 | Write the instruction lessons                                                                                                 | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-571 | Write the persona lessons                                                                                                     | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-572 | Write the tone lessons                                                                                                        | E39 Prompting Lessons                        | P3 | No        |
