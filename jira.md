@@ -22453,6 +22453,16 @@ batch decides the same questions again.
 - The cause is confirmed from a fresh checkout
 - `generate-citations.mjs --check` compares content with no effect from line endings, if that is the cause
 
+### QUIZ-551 · A session test fails at random in a full server run
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the QUIZ-550 implementer on 2026-11-08, and seen before in E28 on 2026-11-01. Neither run filed a ticket.
+
+`server/tests/session-continuity.test.js` "asks a question against an instance that never made the session" failed once in a full server run, and passed 3 of 3 runs alone. E28 saw it fail on a timeout under load. **The cost:** a red server suite that is not a product failure, the same cost as QUIZ-490 in the domain suite.
+
+**Acceptance Criteria:**
+- The cause is known: a timeout, shared state, or the order of the tests
+- Ten full server runs pass in a row
+
 ### QUIZ-549 · Record the claim that contradicts a folklore row
 **Type:** Feature | **Priority:** P3
 **Discovered by:** the QUIZ-492 implementer and its task reviewer on 2026-11-07. QUIZ-492 asks for the claim that contradicts a folklore row "where the ledger records one", and no ledger records one in a form that a script can read. Only 2 of 274 rows name a claim id, and they name it in prose.
@@ -22493,16 +22503,6 @@ batch decides the same questions again.
 - Tests, build and linter pass in `domain/`, `frontend/` and `server/`.
 
 **Assumptions to confirm at the read:** "one more graphic similar to the table" means one more `table` in each lesson. The `apply` list is exempt from the paragraph rule.
-
-### QUIZ-551 · A session test fails at random in a full server run
-**Type:** Tech Debt | **Priority:** P3
-**Discovered by:** the QUIZ-550 implementer on 2026-11-08, and seen before in E28 on 2026-11-01. Neither run filed a ticket.
-
-`server/tests/session-continuity.test.js` "asks a question against an instance that never made the session" failed once in a full server run, and passed 3 of 3 runs alone. E28 saw it fail on a timeout under load. **The cost:** a red server suite that is not a product failure, the same cost as QUIZ-490 in the domain suite.
-
-**Acceptance Criteria:**
-- The cause is known: a timeout, shared state, or the order of the tests
-- Ten full server runs pass in a row
 
 ---
 
