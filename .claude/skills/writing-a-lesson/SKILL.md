@@ -1,0 +1,207 @@
+---
+name: writing-a-lesson
+description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts, when a QUIZ- ticket asks for a lesson batch, or when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step, or when a reviewer finds lesson text that states more than its ledger row.
+---
+
+# Writing a Lesson
+
+## Overview
+
+A lesson is a page of 600 to 900 words that teaches one mechanism from graded
+ledger claims. The first batch (QUIZ-542) and its rewrite (QUIZ-550) are the
+evidence for this skill. The run record is
+`docs/notes/2026-11-07-lesson-decision-log.md`, and each rule below names its line.
+
+Two failures happened in that run, and both passed every script:
+
+- Lesson text stated more than its claim row or boundary. The QUIZ-542 task
+  reviewer found 4 sentences (log line 27). The QUIZ-550 task reviewer found 13
+  more (log line 41).
+- The QUIZ-542 lessons read as stacked one- and two-sentence fragments under no
+  headings. The user read the batch and filed QUIZ-550 for a rewrite in the blog
+  voice.
+
+The build now catches the second failure. No script catches the first failure,
+so step 5 is a read of each sentence against its row.
+
+**Confirmed baseline:** on 2026-11-08,
+`node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs agentic_coding`
+listed 34 claims with no lesson, and `llm_apis` listed 116. `scripts/check-lessons.mjs`
+prints a count only for an area that already has a lesson. So it prints nothing
+for the next bank, and the ids come from the skill script (log line 1).
+
+The schema is `domain/src/lessons/lesson.ts`. The design note is
+`docs/notes/2026-11-07-lesson-format.md`. It holds the slots, the graphic kinds and
+the rules for graphics. Read it before the first lesson of a batch.
+
+The lesson process maps to the bank process. This table is from "Building lessons
+through a skill" in the design note:
+
+| Bank process | Lesson process |
+|--------------|----------------|
+| The ledger grades the claims | The same ledger, with no new research unless a lesson needs it |
+| `claim-budget.mjs` chooses claims for each tier | A script lists the claims in each bank that have no lesson |
+| Only `strong` and `moderate` claims key an answer | The same rule for what a lesson teaches as fact |
+| `generate-citations.mjs --check` fails the build | The same script checks each lesson, as in the list above |
+| `sharpening-quiz-questions` sets the style | The skill sets the style and the word limit |
+| One ticket for each round, with a stop and a commit | One ticket for each batch of lessons, with a stop and a commit |
+
+## When to Use
+
+- "Write the next lessons for Agents & Tool Use"
+- "Add a lesson batch for `llm_apis`"
+- `scripts/check-lessons.mjs` prints `<area>: <n> claims have no lesson`
+- The domain build prints `<id>: <n> words`, a paragraph message or an apply step message
+- A reviewer says that a lesson sentence is not in its ledger row
+
+Not for: changes to the lesson page itself. The centered column (`a0536b2`), the
+"Back to the lessons" link (`ca487c5`) and the removed Folklore link (`94f1923`)
+were feature commits in `frontend/`, not lesson steps. Not for research either:
+a claim that the ledger does not grade goes to `evidence-based-practice-questions`.
+
+## Scope
+
+**In:** one batch of lessons for one area, in `domain/src/lessons/<area>.ts` and
+`domain/src/lessons/index.ts`, with the built `server/src/domain/dist` output.
+
+**Out:** `LessonPage.vue`, the track page and the lesson routes. These are
+feature tickets with their own tests.
+
+**Deferred:** a fifth graphic `kind`, until a third lesson needs it. The design
+note sets this rule. Claims that key no question are also deferred, because a
+lesson then has no question link (design note, question 4, and log line 2).
+
+## Invariants
+
+Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
+`npm run build` in `domain/` fails on each breach.
+
+- **A lesson has 600 to 900 words of prose.** That is a read of 3 to 4 minutes.
+  The count reads the paragraphs and the `apply` steps, not headings, `alt` text or
+  graphics (log line 31).
+- **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
+  sentences reads as a note, and the user rejected that in the QUIZ-542 read.
+  `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
+- **Each `apply` step is one sentence.** A step of two sentences is a paragraph in
+  a list (log line 48).
+- **A `myth` claim is `folklore`, and no other claim in `claimIds` is.** Folklore
+  taught as fact reverses the ledger.
+- **A `bars` value is in the text of its claim.** A value from the boundary fails
+  this check, so it goes in the text or a `table` (log line 12).
+- **No string in a lesson contains a question stem.** A lesson never shows question
+  text, so a player cannot read the answer before a sitting.
+- **A claim is in one lesson of its area.** Two lessons on one claim give two
+  routes to the same question.
+
+## Process
+
+Work **one batch for one area at a time**. A batch is two or three lessons. The
+user reads each batch before it ships, and a larger batch gets a shorter read.
+
+### 1. List the candidates
+
+Run the skill script for the area, then open the ledger:
+
+```bash
+node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>
+```
+
+The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
+and `moderate` claims with a `key` role, so it removes claims that key no question.
+
+### 2. Choose one mechanism for each lesson
+
+Group the claims that explain one mechanism. Leave out a claim that answers a
+different question, even when its topic is close (log line 5). Then choose the
+graphic that shows the mechanism:
+
+- Use a `flow` for a claim that is a procedure with a branch (log line 3).
+- Use a `table` for setups with different baselines (log line 4).
+- Do not put values from different studies on one axis.
+- Do not draw a graphic that only repeats the text (log lines 17 and 34).
+
+A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
+lesson claims directly (log lines 6 and 7).
+
+### 3. Read each claim row and its boundary
+
+Read the row and the boundary before you write a sentence. Then write to these
+rules from the log:
+
+- Use the words of the row. Write "model" if the boundary says models, not agents
+  (log line 8). Keep the term of the claim (log line 19).
+- Keep each hedge of the row, such as "often", and add no hedge (log line 15).
+- Give a cause only where the boundary names one (log lines 16 and 45).
+- Add no step, edge or retry that the row does not state (log lines 10 and 44).
+- Give a number from the boundary with its model name. Do not compute a gain (log
+  lines 11 and 35).
+- State the limit of a claim if a reader can apply it too widely (log line 18).
+
+### 4. Write the lesson in the blog voice
+
+The lesson prose follows the voice in the QUIZ-550 ticket in `jira.md`, not
+ASD-STE100. The voice has these features:
+
+- The author writes as "we" to peers, and asks "you" a direct question to open a point.
+- The tone is practical and plain, with light humor.
+- The opening names a problem in plain terms.
+- The close sums up the idea, and says what the lesson does not cover.
+- Each section has a stored heading in title case.
+
+Put humor only in openings and framing, never in a finding (log line 39). If a
+lesson is short of 600 words, add framing that states no finding (log lines 40
+and 47). Give an `apply` step a `claimId` only if that claim supports the step.
+The page labels a step with no claim as ungraded advice (log lines 13 and 20).
+
+### 5. Check each sentence against its row
+
+Read each sentence beside its claim row and its boundary. List each sentence that
+states more: a mechanism, a direction, a cause or a model that no row states.
+Change it to the words of the row. Show the user a sentence that explains a term
+and reports no finding, and let the user decide (log line 28).
+
+### 6. Log each decision
+
+Append one line to the decision log each time you stop to decide. Give the
+question, the choice and the reason. Do not tidy the log. The next extraction
+uses it as evidence.
+
+### 7. Build and look at each page
+
+```bash
+cd domain && npm run build
+```
+
+Update the test literals that count lessons, and change nothing else in those
+tests (log line 23). Start the app, and look at each lesson at desktop width and
+at 375 px. Make sure that no page scrolls sideways. Save the screenshots with the
+installed `playwright` and a tall viewport (log line 26).
+
+### 8. Stop
+
+Report the lessons and the screenshots. **Do not mark the ticket done.** The user
+reads the batch, and only the user says that it can ship.
+
+### 9. Apply the user's changes (only after the read)
+
+Apply each change, and log each one. Build `domain/` again, and commit the source
+with the built output. A lesson batch takes `! C`.
+
+## Common Mistakes
+
+- **A sentence that states more than its row.** The longer text of QUIZ-550 made
+  this easier, and the reviewer found 13 places. The build passes such a sentence,
+  so only step 5 finds it.
+- **Short paragraphs under no headings.** Notes are fast to write, but the user
+  stopped at the QUIZ-542 read and asked for a rewrite. The build now fails them.
+- **A graphic that repeats the text.** A table of the bar values looks like a
+  second graphic and adds no fact (log line 34).
+- **A retry edge in a flow.** It completes the picture, but no row states it. The
+  edge went in twice and came out twice (log lines 10 and 44).
+- **A fix for a test that the batch did not break.** `role-track.test.js` failed
+  on a QUIZ-492 field. Report it, and do not fix it here (log line 24).
+- **Trust in a test for a drawn graphic.** No test saw white text on white flow
+  nodes, or text at 6.7 px at 375 px (log lines 21 and 22). Only a look at the page
+  found them.
+- **A full-page screenshot.** It resized the page and left the `bars` canvas blank
+  in the PNG (log line 26).
