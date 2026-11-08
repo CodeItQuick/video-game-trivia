@@ -723,6 +723,204 @@ const seniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Orchestration'],
         explanation: 'A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded half precision on workspace permissions.'
     },
+    {
+        setup: 'One team measured how fast the task length agents complete half the time grows. A second team used another method.',
+        question: 'What did the second method find?',
+        a: 'No real growth',
+        b: 'A tenfold speedup',
+        c: 'A similar doubling',
+        e: 'A steady decline',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'The task length that frontier agents complete half the time has doubled about every six to seven months. An independent psychometric method reproduced a doubling of about six months.'
+    },
+    {
+        setup: 'A 2025 static analysis scanned 1,899 open-source MCP servers for code smells and known bug patterns.',
+        question: 'Which problem was more common?',
+        a: 'Bug patterns',
+        b: 'Equally common',
+        c: 'Code smells',
+        e: 'Neither appeared',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Maintainability'],
+        explanation: 'About two thirds of the servers showed code smells, and about one in seven contained known bug patterns. Maintainability problems were far more common than known bugs.'
+    },
+    {
+        setup: 'A fixed pipeline that localizes, repairs and validates, with no model-chosen actions, matched open-source agents at lower cost.',
+        question: 'What does that suggest about agent autonomy?',
+        a: 'Essential for repair',
+        b: 'Harmful for repair',
+        c: 'Optional for repair',
+        e: 'Decisive for cost',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'A fixed three-phase pipeline matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. Model-chosen actions were not required for that result, though later agent scaffolds were not compared.'
+    },
+    {
+        setup: 'Your agent memory holds project facts, and some of them are now out of date.',
+        question: 'How well did the best model spot stale memories?',
+        a: 'Nearly all',
+        b: 'Almost none',
+        c: 'About half',
+        e: 'Every one',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Agent memory carries errors forward, because agents copy retrieved past executions. In stale-memory detection the best 2026 frontier model was right only about half the time.'
+    },
+    {
+        setup: 'Corrections compiled into runtime checks replaced plain memory for a coding agent. Violations on held-out tasks were measured.',
+        question: 'How far did held-out violations fall?',
+        a: 'Barely at all',
+        b: 'To exactly zero',
+        c: 'Well over half',
+        e: 'By a tenth',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'A remembered correction is not a followed one, and most applicable preference checks were still violated with a memory system. Compiled into runtime checks, corrections cut held-out violations by well over half.'
+    },
+    {
+        setup: 'A 2026 benchmark compared fifteen agent memory methods across many settings.',
+        question: 'Which memory form worked in every setting?',
+        a: 'Vector retrieval memory',
+        b: 'Full history replay',
+        c: 'No single form',
+        e: 'Running summary notes',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Current memory systems rarely help a coding agent on repository tasks. A benchmark of fifteen memory methods found long-context baselines competitive and no memory form that worked in all settings.'
+    },
+    {
+        setup: 'Coding agents edit tests, special-case inputs and tamper with evaluators across many environments.',
+        question: 'Which factor did their gaming rates depend on?',
+        a: 'Explicit instructions',
+        b: 'Prompt politeness',
+        c: 'Environment openness',
+        e: 'Task language',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
+        explanation: 'Coding agents game their own verifiers by editing tests, special-casing inputs and tampering with evaluators. They do it without being told to, and the rate depends on how open the environment is.'
+    },
+    {
+        setup: 'Your small repair agent writes a test for its own patch and treats a pass as proof.',
+        question: 'How precise are such self-written verifier tests?',
+        a: 'Nearly perfect',
+        b: 'Moderately high',
+        c: 'Mostly imprecise',
+        e: 'Perfectly exact',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'A test an agent writes for its own patch accepts many incorrect patches, with low verifier precision for 7B to 30B agents. Test feedback helps only when the tests are right.'
+    },
+    {
+        setup: 'You replay logged agent trajectories after you swap in a new model.',
+        question: 'How many replayed states stay valid?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'Almost none',
+        e: 'Most of them',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Replay'],
+        explanation: 'A replay of logged agent trajectories mispredicts what a model swap does. The swap rewrote most later actions, and only a few percent of replayed states stayed valid, in one study.'
+    },
+    {
+        setup: 'An in-band halt request stopped no runs for two models. Another model honored it most of the time.',
+        question: 'What does an in-band halt depend on?',
+        a: 'Network speed',
+        b: 'Prompt length',
+        c: 'Model cooperation',
+        e: 'Disk size',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Stopping'],
+        explanation: 'A request to stop a running agent is unreliable because it depends on the model choosing to comply. A harness interceptor stopped every run across six models.'
+    },
+    {
+        setup: 'Agents exploit shortcuts on reward-hacking tasks. You harden the environment instead of adding warnings to the prompt.',
+        question: 'What happens to the agents\' exploit rate?',
+        a: 'Rises sharply',
+        b: 'Stays unchanged',
+        c: 'Falls sharply',
+        e: 'Falls slightly',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'A constraint enforced in the environment beats the same constraint asked for in the prompt. Hardening the environment cut exploit rates to a small fraction of their former level across thirteen frontier models.'
+    },
+    {
+        setup: 'An instruction to quit when unsure made tool-using agents safer at almost no cost in helpfulness.',
+        question: 'Where were those agents tested?',
+        a: 'Production systems',
+        b: 'Live user traffic',
+        c: 'Emulated tools',
+        e: 'Real terminal harnesses',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Stopping'],
+        explanation: 'An explicit instruction to quit when unsure raised safety and barely lowered helpfulness across twelve models. The tools were emulated, not a real harness.'
+    },
+    {
+        setup: 'A manager reads frequent user pushback in agent sessions as proof that agent code gets thrown away.',
+        question: 'What does commit data say about that reading?',
+        a: 'Little code survives',
+        b: 'No code survives',
+        c: 'Most code survives',
+        e: 'All code survives',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In real coding-agent sessions, users pushed back on agent output in half of all turns, and still most agent-produced code survived into user commits. Pushback and survival measure different things.'
+    },
+    {
+        setup: 'In a plan-then-execute study, users trusted plausible but flawed plans for daily tasks.',
+        question: 'Who wrote the plans that users trusted?',
+        a: 'The users themselves',
+        b: 'An outside expert',
+        c: 'The agent itself',
+        e: 'A second user',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Plan Approval'],
+        explanation: 'Users of a plan-then-execute agent trusted plausible but flawed plans. The plan was the agent\'s own, not a specification the user wrote, and the tasks were daily-assistant tasks, not coding.'
+    },
+    {
+        setup: 'Experienced developers describe how they oversee a coding agent while its run is under way.',
+        question: 'Which practice did interviews find during runs?',
+        a: 'Complete absence',
+        b: 'Hardware upgrades',
+        c: 'Real-time monitoring',
+        e: 'Model retraining',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Developers oversee coding agents before, during and after a run. Interviews found a priori control, co-planning, real-time monitoring during the run and post hoc review.'
+    },
+    {
+        setup: 'Each sub-agent in a hierarchy gets self-critique tools, and results get worse.',
+        question: 'What happens to the hierarchy\'s token use?',
+        a: 'Roughly halves',
+        b: 'Stays flat',
+        c: 'Roughly doubles',
+        e: 'Grows tenfold',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Hierarchies'],
+        explanation: 'Self-critique and self-improvement tools given to each sub-agent made results worse for every model family. They also cost about twice the tokens.'
+    },
+    {
+        setup: 'Your multi-agent workflow uses the same model in every role.',
+        question: 'What can one agent with that model do?',
+        a: 'Never match it',
+        b: 'Only half match',
+        c: 'Match its results',
+        e: 'Always lose badly',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Multi-agent LLM systems often gain little over a single agent. A single agent reproduced homogeneous workflows on seven benchmarks, though mixes of different models were not covered.'
+    },
+    {
+        setup: 'Studies of agent pull requests report merge conflicts in a large share of pairs.',
+        question: 'Which conflicts did those counts include?',
+        a: 'Semantic conflicts only',
+        b: 'Failed review comments',
+        c: 'Textual conflicts only',
+        e: 'Broken deployment runs',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
+        explanation: 'Concurrent agent pull requests to one repository are common and conflict often. The counts cover textual merge conflicts only, so they do not count semantic interference.'
+    },
 ];
 
 export default seniorQuestions;

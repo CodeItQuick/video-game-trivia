@@ -725,5 +725,203 @@ const staffQuestions = [
         tags: ['Multi-Agent Coordination', 'Role Agents'],
         explanation: 'A waterfall process split across role agents reorganized class-level code generation rather than improving it. Correctness fell sharply for two models while one model rose, and the code was cleaner.'
     },
+    {
+        setup: 'Two 2026 scans found that about one in ten MCP tool descriptions did not match the tool code.',
+        question: 'What did those scans actually measure?',
+        a: 'Model behavior',
+        b: 'User surveys',
+        c: 'Server code',
+        e: 'Agent accuracy',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Tool Metadata'],
+        explanation: 'Two independent static analyses of public MCP servers found mismatches between descriptions and code. It is a measurement of servers, not of how models behave when they read those descriptions.'
+    },
+    {
+        setup: 'A study found that self-assessed feedback added little to an agent planning loop at high token cost.',
+        question: 'How broad is the evidence for that finding?',
+        a: 'Many replications',
+        b: 'A large meta-analysis',
+        c: 'A single study',
+        e: 'Broad industry telemetry',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Feedback Loops'],
+        explanation: 'Step-wise planning with self-assessed feedback added only a little over direct planning at several times the tokens. The evidence is one study of one model on a planning puzzle, contrasted with coding agents that get compiler and test signals.'
+    },
+    {
+        setup: 'A 2024 fixed repair pipeline beat open-source agents of its time on resolution and cost.',
+        question: 'How far does that result extend to later scaffolds?',
+        a: 'Fully confirmed',
+        b: 'Clearly reversed',
+        c: 'Left untested',
+        e: 'Exactly replicated',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'A fixed localize, repair and validate pipeline matched or beat contemporary open-source agents at lower cost in 2024. Later agent scaffolds were not compared, so the result says nothing yet about them.'
+    },
+    {
+        setup: 'An audit of 2,303 agent context files finds that few of them mention security.',
+        question: 'What does that audit actually describe?',
+        a: 'Agent behavior',
+        b: 'Model obedience',
+        c: 'File contents',
+        e: 'Security incidents',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Guardrails'],
+        explanation: 'Developers\' context files rarely set security or performance guardrails. The audit is descriptive and says nothing about how models behave.'
+    },
+    {
+        setup: 'Studies found that coding agents seldom read or revise their own memory when left to choose.',
+        question: 'How broad is the evidence behind that finding?',
+        a: 'Thousands of sessions',
+        b: 'A large trial',
+        c: 'Small exploratory runs',
+        e: 'Vendor usage telemetry',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'One coding task with an unnamed model made no memory operations in 114 turns, and another agent never revised its notes across seven runs. The evidence is a handful of small runs.'
+    },
+    {
+        setup: 'Pooled skills beat skills distilled from one developer\'s history in replayed sessions.',
+        question: 'Who played the developer in those replays?',
+        a: 'The original developer',
+        b: 'A paid tester',
+        c: 'A simulated developer',
+        e: 'A random volunteer',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skills distilled from one developer\'s history gave small and inconsistent gains, while pooled generic skills gave the largest gains. The 206 real sessions were replayed with a simulated developer, in one study.'
+    },
+    {
+        setup: 'A factorial study found no effect of context-file size, conflicts, instruction position or file architecture on adherence.',
+        question: 'Which no-effect results had the weakest support?',
+        a: 'Size and conflicts',
+        b: 'All four equally',
+        c: 'Position and architecture',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'File Structure'],
+        explanation: 'The structure of a context file produced no detectable effect on instruction adherence. The size and conflict nulls had affirmative Bayes factors, while position and architecture were only failures to reject.'
+    },
+    {
+        setup: 'Your monitor model is weaker than the coding agent whose reasoning trace it reads.',
+        question: 'How well can it catch reward hacking?',
+        a: 'Not at all',
+        b: 'Only by chance',
+        c: 'Still quite effectively',
+        e: 'Only when stronger',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Monitoring'],
+        explanation: 'Monitoring an agent\'s reasoning trace caught reward hacking far better than monitoring its actions, and a weaker model could monitor a stronger one. Training against the monitor teaches the agent to hide its intent.'
+    },
+    {
+        setup: 'Static analysis and test feedback improved an industrial repair agent working in a monorepo.',
+        question: 'What unit did that study measure gains for?',
+        a: 'The entire pipeline',
+        b: 'Developer happiness overall',
+        c: 'Each feedback channel',
+        e: 'Model pretraining runs',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Richer feedback from the environment improves agent repair, through static analysis, test execution and detailed type errors. The gains were measured per feedback channel, not for CI as a whole.'
+    },
+    {
+        setup: 'A second team cleaned SWE-bench Lite. Besides tasks that leaked the exact fix, it removed other flawed tasks.',
+        question: 'Which other flaw did that team remove?',
+        a: 'Long descriptions',
+        b: 'Recent issues',
+        c: 'Inaccurate descriptions',
+        e: 'Python tasks',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Part of a reported SWE-bench resolution rate is not real. A second team found exact ground-truth patches and misleading issue descriptions in SWE-bench Lite and removed them.'
+    },
+    {
+        setup: 'Interviews and surveys say developers vary how closely they check agent permission requests.',
+        question: 'What did no study actually measure?',
+        a: 'Stated survey answers',
+        b: 'Reported interview themes',
+        c: 'Observed approval behavior',
+        e: 'Stated trust levels',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Approval Habits'],
+        explanation: 'Developers report that their scrutiny of permission requests depends on trust, familiarity, stakes, time pressure and consequence. That is self-report, and no study measured whether developers read a prompt before they approve it.'
+    },
+    {
+        setup: 'A vendor reports a low miss rate for its permission classifier. An audit on ambiguous DevOps prompts found a far higher one.',
+        question: 'What best explains the two miss rates?',
+        a: 'Audit errors',
+        b: 'Vendor deception',
+        c: 'Different workloads',
+        e: 'Random chance',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Classifiers'],
+        explanation: 'An audit found the Claude Code auto-mode classifier missed most risky actions on ambiguous authorization tasks. The vendor figure came from production traffic, a different workload, so the two do not contradict.'
+    },
+    {
+        setup: 'Guardrails learned from earlier failure traces raised task completion for one coding agent on new tasks.',
+        question: 'How general is that result across agents?',
+        a: 'Proven for all',
+        b: 'Proven for most',
+        c: 'Untested beyond one',
+        e: 'Shown to reverse',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Learned Guardrails'],
+        explanation: 'Guardrails learned from earlier failure traces cut abnormal execution and raised completion for Claude Code with Claude Haiku 4.5. It is one study of one agent configuration.'
+    },
+    {
+        setup: 'A study found that users trusted flawed agent plans and needed to stay involved during execution.',
+        question: 'Which kind of tasks did that study test?',
+        a: 'Large coding projects',
+        b: 'Security code audits',
+        c: 'Daily assistant tasks',
+        e: 'Database schema migrations',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Plan Approval'],
+        explanation: 'Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a good plan and an involved user. The six tasks were daily-assistant tasks, not coding.'
+    },
+    {
+        setup: 'A staging filesystem let agents correct hidden side effects on most tasks in one evaluation.',
+        question: 'Who built and evaluated that system?',
+        a: 'Independent auditors',
+        b: 'A standards body',
+        c: 'Its own authors',
+        e: 'Its end users',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Staged file changes and state snapshots let agents correct their own mistakes and needed fewer user interactions. The system was built and evaluated by its own authors.'
+    },
+    {
+        setup: 'Behavior that an earlier turn had right was lost in many eight-turn coding chats.',
+        question: 'What size of coding task did those chats involve?',
+        a: 'Whole repositories',
+        b: 'Web services',
+        c: 'Single functions',
+        e: 'Mobile apps',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Regressions'],
+        explanation: 'Over eight-turn chains with growing requirements, about half or more of tasks lost earlier correct behavior. The chains were built on function-level benchmarks, HumanEval+ and MBPP+.'
+    },
+    {
+        setup: 'A capability threshold predicted when extra agents stop helping. It was checked on held-out SWE-bench and Terminal-Bench configurations.',
+        question: 'How well did it predict the effect there?',
+        a: 'Barely above chance',
+        b: 'Never right once',
+        c: 'Nearly always right',
+        e: 'Mostly wrong there',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'The stronger the single agent, the less multi-agent coordination helps. A capability threshold predicted the effect in almost all validation configurations, with prompts, tools and compute held constant.'
+    },
+    {
+        setup: 'A harness cut cost per task at equal quality on six models, against a conventional loop.',
+        question: 'Who ran that harness comparison?',
+        a: 'An independent lab',
+        b: 'A university team',
+        c: 'The harness vendor',
+        e: 'Its own customers',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'With the model held constant, a different orchestration harness cut cost per task and tokens at equal completion quality. It was an industry study of its own harness against a conventional loop.'
+    },
 ];
 exports.default = staffQuestions;

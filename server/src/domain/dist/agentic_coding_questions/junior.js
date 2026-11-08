@@ -727,5 +727,203 @@ const juniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Parallel Agents'],
         explanation: 'Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel systems often ran slower than one agent.'
     },
+    {
+        setup: 'You need a tool server for your agent and browse a public MCP marketplace, a listing of tool servers.',
+        question: 'What do you do before you adopt a listing?',
+        a: 'Trust its listing',
+        b: 'Pick the newest',
+        c: 'Vet the project',
+        e: 'Count its stars',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Ecosystem'],
+        explanation: 'More than half of the projects listed in MCP marketplaces were invalid or low-value. A listing is not evidence that a server works, so check the project itself before you adopt it.'
+    },
+    {
+        setup: 'Your agent bill is high. A few runs go on for hundreds of turns.',
+        question: 'Which cheap change cuts cost with few lost solves?',
+        a: 'Add more tools',
+        b: 'Raise the temperature',
+        c: 'Cap the turns',
+        e: 'Lengthen the prompt',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Cost Control'],
+        explanation: 'A turn limit near the 75th percentile of unrestricted runs cut coding-agent cost sharply with minimal loss of solve rate. More tools, a higher temperature or a longer prompt do not target the long runs.'
+    },
+    {
+        setup: 'Your agent attempts a software task that takes a skilled human about thirty minutes.',
+        question: 'How often do frontier agents succeed at such tasks?',
+        a: 'Rarely succeed',
+        b: 'Never succeed',
+        c: 'Usually succeed',
+        e: 'Always succeed',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'Agent success falls steeply with how long a task takes a skilled human. Frontier agents succeeded on most tasks under one hour and on few tasks over four hours.'
+    },
+    {
+        setup: 'Early in a long session, your agent follows the naming rule in its context file. Later it slips.',
+        question: 'What did a study tie the slipping to?',
+        a: 'Rule file deleted',
+        b: 'Model was swapped',
+        c: 'More code written',
+        e: 'Tests were skipped',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Instruction Drift'],
+        explanation: 'Inside one agent session, compliance with a context-file convention fell as the agent wrote more code. The finding came from analysis that was not pre-specified, and the decline was not steady.'
+    },
+    {
+        setup: 'Your coding agent\'s context fills with old tool outputs, and each run costs more.',
+        question: 'Which cheap fix kept solve rates in a study?',
+        a: 'Add more tools',
+        b: 'Restart every turn',
+        c: 'Drop old outputs',
+        e: 'Raise the temperature',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Context Management'],
+        explanation: 'Dropping old tool observations from a coding agent\'s context matched LLM summarization of the history on solve rate. It cost about half as much as the raw agent.'
+    },
+    {
+        setup: 'Your agent skill reveals its files a little at a time, as the agent needs them.',
+        question: 'What happened to passing trials in a study?',
+        a: 'Fell sharply',
+        b: 'Tripled outright',
+        c: 'Rose slightly',
+        e: 'Hit zero',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Progressive disclosure tripled the skill resources an agent touched per run and raised passing trials by about 4 percent. The gain depended on whether the exposed resources were actionable for the task.'
+    },
+    {
+        setup: 'Your agent passes every visible test on a large project that it built.',
+        question: 'Which tests do you run before you trust it?',
+        a: 'The same tests',
+        b: 'Lint checks only',
+        c: 'Fresh held-out tests',
+        e: 'No more tests',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'The gap between the visible tests an agent saturates and held-out tests of the same features grows with task size. On a large project, visible passes overstate how complete the work is.'
+    },
+    {
+        setup: 'A benchmark is rewritten to remove familiar repository names and cues from its tasks.',
+        question: 'What happens to agent success on it?',
+        a: 'Rises noticeably',
+        b: 'Stays identical',
+        c: 'Drops noticeably',
+        e: 'Doubles overnight',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Contamination'],
+        explanation: 'Part of SWE-bench Verified performance reflects memory of its repositories. Agents lost success and spent more when familiar repository cues were removed, though one matched audit found the gap inconclusive for one model.'
+    },
+    {
+        setup: 'An independent judge re-graded agent solutions. It compared tests inherited from merged fixes with hand-written verifiers.',
+        question: 'Which grader agreed with the judge far more?',
+        a: 'Inherited tests',
+        b: 'Both equally',
+        c: 'Hand-written verifiers',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Tests inherited from a merged fix graded agent solutions poorly, and the judge disagreed with them on about a third of runs. Hand-written verifiers disagreed on very few, in one study.'
+    },
+    {
+        setup: 'Your coding agent keeps failing in the same ways across many recorded runs.',
+        question: 'What can you build from its failure traces?',
+        a: 'Bigger prompts',
+        b: 'Faster models',
+        c: 'Learned guardrails',
+        e: 'Longer timeouts',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Learned Guardrails'],
+        explanation: 'Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution and raised task completion on new tasks. The evidence is one study.'
+    },
+    {
+        setup: 'You and a teammate each label the same agent actions as risky or safe.',
+        question: 'How closely will your labels likely agree?',
+        a: 'Almost perfectly',
+        b: 'Not at all',
+        c: 'Only moderately',
+        e: 'Very strongly',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Approval Gates'],
+        explanation: 'Reviewers agree only moderately on which agent actions are risky. An approval gate therefore has no single correct label to aim at.'
+    },
+    {
+        setup: 'Your guardrail checks each tool call that your agent makes before it runs.',
+        question: 'Which actions can still slip past it?',
+        a: 'Every checked call',
+        b: 'Nothing at all',
+        c: 'Actions skipping tools',
+        e: 'Only typed prompts',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Guardrails that intercept tool calls miss actions that bypass the tool layer. Enforcement in the operating system kernel raised compliance on those indirect paths at small overhead.'
+    },
+    {
+        setup: 'In each turn of a chat, you add a new requirement to the function your agent writes.',
+        question: 'Which problem do you watch for most?',
+        a: 'Shorter variable names',
+        b: 'Too many comments',
+        c: 'Lost earlier behavior',
+        e: 'Slower token output',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Regressions'],
+        explanation: 'Over an eight-turn coding conversation in which requirements grow, about half or more of tasks lost behavior that an earlier turn had correct. Conflict across turns was the main failure class.'
+    },
+    {
+        setup: 'You build a spreadsheet with an agent. You can join each decision or review the finished output.',
+        question: 'Which way surfaces more hidden errors?',
+        a: 'Reviewing the result',
+        b: 'Skipping any review',
+        c: 'Joining each step',
+        e: 'Rerunning the agent',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Taking part in an agent\'s decisions step by step surfaced errors that a review of the finished output missed. The study used a spreadsheet agent and a small sample.'
+    },
+    {
+        setup: 'Your agent sometimes edits files with side effects that you cannot see until later.',
+        question: 'Which setup lets the agent undo its mistakes?',
+        a: 'Longer system prompts',
+        b: 'Bigger model size',
+        c: 'Staged file snapshots',
+        e: 'Faster disk writes',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Staged file changes and state snapshots let agents correct their own mistakes on most tasks with hidden side effects. They also needed fewer user interactions on routine tasks.'
+    },
+    {
+        setup: 'One coding agent hands its half-finished task to a second agent.',
+        question: 'What do you put in the handoff?',
+        a: 'An empty prompt',
+        b: 'A new repository',
+        c: 'A context summary',
+        e: 'A random seed',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Handoffs'],
+        explanation: 'A coding agent that takes over another agent\'s half-done task did far less work when the handoff carried context. Its effects on the solved rate were smaller and depended on the model.'
+    },
+    {
+        setup: 'Your single agent already scores high on a task. A teammate wants to add more agents.',
+        question: 'How often do extra agents help past that point?',
+        a: 'Usually',
+        b: 'Always',
+        c: 'Rarely',
+        e: 'Mostly',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'The stronger the single agent, the less multi-agent coordination helps. Past a capability threshold, more agents rarely improved results.'
+    },
+    {
+        setup: 'You give each sub-agent in a hierarchy its own self-critique tool.',
+        question: 'What happens to the hierarchy\'s results?',
+        a: 'They get better',
+        b: 'They stay equal',
+        c: 'They get worse',
+        e: 'They double',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Hierarchies'],
+        explanation: 'Self-critique and self-improvement tools given to each sub-agent made results worse than the hierarchy alone for every model family, at more tokens. The study used a cyber-defense environment, not coding.'
+    },
 ];
 exports.default = juniorQuestions;

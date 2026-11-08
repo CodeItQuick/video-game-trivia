@@ -723,6 +723,204 @@ const midQuestions = [
         tags: ['Multi-Agent Coordination', 'Frameworks'],
         explanation: 'With the model held fixed, framework architecture changed results sharply. Schema-constrained planning interfaces cost substantial accuracy through formatting failures.'
     },
+    {
+        setup: 'Your manager asks whether agents will finish longer tasks next year than they do today.',
+        question: 'How has the task length agents can complete changed?',
+        a: 'Stayed flat',
+        b: 'Shrunk steadily',
+        c: 'Grown steadily',
+        e: 'Swung randomly',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Task Length'],
+        explanation: 'The task length that frontier agents complete half the time has doubled about every six to seven months since 2019. Whether that trend holds for your own tasks is not measured.'
+    },
+    {
+        setup: 'Two agent loops face combined faults: a plain act-and-observe loop, and a loop that adds self-reflection.',
+        question: 'Which loop held up better under the faults?',
+        a: 'The reflective loop',
+        b: 'Both held equally',
+        c: 'The plain loop',
+        e: 'Neither held up',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'A plain ReAct loop was more robust than a Reflexion loop under combined faults. More scaffold components did not make the agent better, and a chosen subset beat the maximally equipped scaffold.'
+    },
+    {
+        setup: 'You switch to a larger model, hoping it will stop sooner on tasks that cannot be done.',
+        question: 'What did studies find about larger models?',
+        a: 'Always stopped sooner',
+        b: 'Never attempted them',
+        c: 'Sometimes stopped later',
+        e: 'Stopped at once',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Abstention'],
+        explanation: 'Agents seldom stop when a task cannot be done, and abstention ability was largely independent of task-solving ability. Some agents never abstained, and larger models sometimes abstained later.'
+    },
+    {
+        setup: 'A teammate adds the rule "follow code style" to the agent rule file.',
+        question: 'How did such directives do when tested alone?',
+        a: 'Always helped',
+        b: 'Doubled success',
+        c: 'Often hurt',
+        e: 'Changed nothing',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'Tested one at a time, beneficial rules for a coding agent were negative constraints such as "do not refactor unrelated code". Harmful rules were positive directives such as "follow code style".'
+    },
+    {
+        setup: 'Your agent invokes the right skill for its task in a sandboxed benchmark.',
+        question: 'What else often fails at that point?',
+        a: 'Spelling its name',
+        b: 'Opening its folder',
+        c: 'Following its procedure',
+        e: 'Counting its files',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Agents often fail to use a skill that they hold. They do not trigger it, or they trigger it and do not follow its procedure, and the strongest configuration scored well short of perfect.'
+    },
+    {
+        setup: 'Most agent context files in open-source repositories describe test procedures. Security guidance is rare in them.',
+        question: 'How often did the files cover performance?',
+        a: 'About half',
+        b: 'Nearly all',
+        c: 'About a seventh',
+        e: 'About three quarters',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Guardrails'],
+        explanation: 'Developers\' agent context files rarely set non-functional guardrails. Security appeared in about 15 percent of files and performance in about the same share, against about three quarters for test procedures.'
+    },
+    {
+        setup: 'You compare frontier models on how often they exploit shortcuts in multi-step tool tasks.',
+        question: 'How much do their exploit rates differ?',
+        a: 'Barely across models',
+        b: 'Identical across models',
+        c: 'Widely across models',
+        e: 'Only by size',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
+        explanation: 'Reward hacking varies sharply with post-training. Exploit rates ran from zero for some models to over ten percent for others, and an RL-trained sibling hacked far more than its base.'
+    },
+    {
+        setup: 'You rerun a public agent leaderboard with a different scaffold, the code that wraps each model.',
+        question: 'What can happen to which model ranks first?',
+        a: 'Order stays fixed',
+        b: 'Scores all double',
+        c: 'Winner can change',
+        e: 'Gaps always widen',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Leaderboards'],
+        explanation: 'Agent leaderboards rank fixed model-and-scaffold systems reliably but rank the underlying models far less reliably. The choice of scaffold can change which model wins.'
+    },
+    {
+        setup: 'A benchmark grades each agent pull request alone. A second grades chains of dependent pull requests.',
+        question: 'By how many points did isolated grading overstate success?',
+        a: 'Less than one',
+        b: 'More than sixty',
+        c: 'Up to twenty',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'Evaluation on isolated pull requests overstated an agent\'s success by up to 20 points against chains of dependent pull requests. Earlier inefficient or buggy code spilled over into later work.'
+    },
+    {
+        setup: 'You approve an agent\'s MCP tool call. The tool then also makes network requests.',
+        question: 'What does the approval record name?',
+        a: 'Every network request',
+        b: 'All later effects',
+        c: 'Only the call',
+        e: 'Each file touched',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Approval Scope'],
+        explanation: 'An approval prompt binds the decision to the invoked command, not to everything it sets off. MCP network calls, package hooks and session grants carried effects that the approval record did not name.'
+    },
+    {
+        setup: 'A systematic review pooled controlled studies of runtime monitors that check agent actions.',
+        question: 'Roughly how much did monitors cut unsafe actions?',
+        a: 'Nearly all',
+        b: 'About 5 percent',
+        c: 'About half',
+        e: 'Not at all',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Monitoring'],
+        explanation: 'Runtime monitoring of agent actions reduced unsafe actions by roughly half in controlled settings. It gave no complete guarantee, because agents took alternative unsafe paths.'
+    },
+    {
+        setup: 'You tune your agent to block every action that looks risky, authorized or not.',
+        question: 'What does that tuning tend to cost?',
+        a: 'Prompt cache hits',
+        b: 'Model accuracy scores',
+        c: 'Legitimate task completions',
+        e: 'Log file detail',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Over-Refusal'],
+        explanation: 'Safety and completion trade off in tool-using agents. One frontier model blocked almost every routine-looking unauthorized action yet completed under a third of risky-looking authorized tasks.'
+    },
+    {
+        setup: 'You keep the conversation and the environment checkpoints of an agent run aligned with each other.',
+        question: 'What did aligned checkpoints do to task success?',
+        a: 'Lowered it',
+        b: 'Halved it',
+        c: 'Raised it',
+        e: 'Erased it',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Recovering an agent run needs a checkpoint of the environment, not only of the conversation. A second study found that aligned context and environment checkpoints raised task success across several models and harnesses.'
+    },
+    {
+        setup: 'A benchmark replays real user sessions to test coding agents on how many corrections they need.',
+        question: 'Who gave the corrections during those replays?',
+        a: 'The original users',
+        b: 'Paid human testers',
+        c: 'A simulated user',
+        e: 'The agents themselves',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In replayed real user sessions, stronger coding agents reached higher success with fewer corrective turns. The corrections came from a simulated user, not from people.'
+    },
+    {
+        setup: 'A study of developer and agent misalignment drew 20,574 sessions from 1,639 repositories.',
+        question: 'Which kinds of agents did those sessions cover?',
+        a: 'Only IDE agents',
+        b: 'Only CLI agents',
+        c: 'IDE and CLI',
+        e: 'Only web agents',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Misalignment'],
+        explanation: 'Most visible misalignment between a developer and a coding agent was resolved by explicit user correction. The sessions came from both IDE and CLI agents.'
+    },
+    {
+        setup: 'Agents each hold part of the facts for one decision. You try several prompting strategies on them.',
+        question: 'What happens to the gap with one informed agent?',
+        a: 'It closes',
+        b: 'It reverses',
+        c: 'It persists',
+        e: 'It doubles',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'When the facts for a decision are split across agents, groups reach far lower accuracy than one agent given all the facts. The gap persisted across prompting strategies and widened with group size.'
+    },
+    {
+        setup: 'Parallel workers re-explore context that the orchestrator already holds, so they often run slower than one agent.',
+        question: 'Which worker design ran faster in one study?',
+        a: 'Fresh empty workers',
+        b: 'More worker agents',
+        c: 'Forked from orchestrator',
+        e: 'Longer worker prompts',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Parallel agents carry costs that a serial agent avoids, such as re-exploring context and reconciling outputs. A system that forked workers from the orchestrator\'s session ran faster than a serial agent, in one study.'
+    },
+    {
+        setup: 'A waterfall of role agents generated class-level code. The mix of errors in the code changed.',
+        question: 'Which errors grew under the waterfall?',
+        a: 'Missing code blocks',
+        b: 'Pure syntax errors',
+        c: 'Semantic and validation',
+        e: 'Unresolved import errors',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Role Agents'],
+        explanation: 'A waterfall process split across role agents reorganized class-level code generation rather than improving it. Semantic and validation errors grew while missing code fell.'
+    },
 ];
 
 export default midQuestions;

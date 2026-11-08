@@ -65,8 +65,9 @@ describe('the floor under each Agents & Tool Use category', () => {
     // the size of Context Files & Memory and Multi-Agent Coordination after
     // round 1. QUIZ-444 raised it to 30, the size of the same two lines after
     // round 2. QUIZ-445 raised it to 42, the size of Agent Loops & Tools and
-    // Context Files & Memory after round 3.
-    const QUESTIONS_PER_CATEGORY = 42;
+    // Context Files & Memory after round 3. QUIZ-446 raised it to 54, the size
+    // of Agent Loops & Tools and Multi-Agent Coordination after round 4.
+    const QUESTIONS_PER_CATEGORY = 54;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
