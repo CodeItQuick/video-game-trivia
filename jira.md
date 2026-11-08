@@ -22410,7 +22410,7 @@ it: no run exists to extract a skill from.
 
 ### QUIZ-547 · Extract the writing-a-lesson skill and close the first batch
 **Type:** Process | **Priority:** P3
-**Depends on:** QUIZ-542
+**Depends on:** QUIZ-542, QUIZ-550
 **Model:** opus
 
 **Value alone:** every later lesson has a repeatable process. The cost without it: each
@@ -22461,6 +22461,36 @@ batch decides the same questions again.
 - A ledger row can name its contradicting claim in a column that `parseLedger` reads
 - The generator rejects a name that is not a `strong` or `moderate` claim
 - The folklore page shows the named claim, and a row with no name shows only its boundary text
+
+### QUIZ-550 · Read a lesson as a short article in the author's voice
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-542
+**Model:** opus
+**Discovered by:** the user's read of the QUIZ-542 batch on 2026-11-08. The lessons read as stacked one- and two-sentence fragments under no headings. The user wants each lesson to read like a 3 to 4 minute post on their blog, in their own voice.
+
+**Value alone:** a reader gets a lesson that reads as one short article, with headings, full paragraphs and two graphics. The cost without it: a lesson reads as notes, and a reader does not finish it.
+
+**The voice.** The reference is https://codeitquick.github.io/2026/01/21/Making-Invisible-Developer-Work-Visible.html. The voice uses these features:
+- The author writes as "we", an engineer who talks to peers, and asks "you" a direct question to open a point.
+- The tone is practical and plain, with light and self-aware humor.
+- The opening names a problem in ordinary terms. The close sums up the idea and separates what the lesson covers from what it does not.
+- Descriptive headings in title case make the page work as a skimmable outline.
+- A hedge such as "often" appears only where the claim or its boundary carries it. The voice never makes a claim weaker or stronger than its ledger row.
+- Lesson prose follows this voice, not the ASD-STE100 rules. Ticket text, logs and reports still follow ASD-STE100.
+
+**Acceptance Criteria:**
+- A lesson has 600 to 900 words of prose, which is 3 to 4 minutes at about 220 words a minute. The domain build fails outside that range. This replaces the limit of 400 words in the E38 rules.
+- Every prose paragraph has 3 to 5 sentences. The domain build fails on a paragraph of 1, 2 or more than 5 sentences, with the lesson id and the first words of the paragraph.
+- The `apply` steps stay a list and are exempt from the paragraph rule. A paragraph of 3 to 5 sentences introduces them.
+- Each section of the page has a heading that the lesson stores, and the myth section has a visible heading.
+- Each of the three `agentic-coding` lessons gets one more graphic of kind `table`, in an `evidence` item, with `alt` text. Each cell comes from a claim or boundary in `claimIds`.
+- The three lessons are rewritten to these rules, with no claim stated beyond its row and boundary.
+- `docs/notes/2026-11-07-lesson-format.md` and the E38 rules state the new limits.
+- The decision log of QUIZ-542 gets a line for each decision of the rewrite.
+- The user reads the rewritten batch before it ships.
+- Tests, build and linter pass in `domain/`, `frontend/` and `server/`.
+
+**Assumptions to confirm at the read:** "one more graphic similar to the table" means one more `table` in each lesson. The `apply` list is exempt from the paragraph rule.
 
 ---
 
@@ -23017,3 +23047,4 @@ batch decides the same questions again.
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
 | QUIZ-549 | Record the claim that contradicts a folklore row | E38 Study Material | P3 | No |
+| QUIZ-550 | Read a lesson as a short article in the author's voice | E38 Study Material | P3 | No |
