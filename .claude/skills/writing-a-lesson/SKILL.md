@@ -187,7 +187,11 @@ rules from the log:
   2024"), never as "a 2024 model". Say in the evidence paragraph that the row
   names no model, and file the row as a ledger defect (log entry 164). If the
   boundary gives a study year but no model, or counts the models without names,
-  give that year as the study year ("a 2025 study") (log entry 182).
+  give that year as the study year ("a 2025 study") (log entry 182). If the
+  row names a model only for its figure, give the model with the figure and no
+  model with the general finding (log entry 195).
+- If the boundary lists several studies, give the headline figure of the row to
+  the row, not to each study, unless the boundary does (log entries 188 and 195).
 
 ### 4. Write the lesson in the blog voice
 
@@ -206,7 +210,9 @@ and 47). Give an `apply` step a `claimId` only if that claim supports the step.
 The page labels a step with no claim as ungraded advice (log entries 13 and 20).
 A descriptive row, such as an interview study, supports a step only when the step
 names the practice as observed ("as experienced developers did"), not as one that
-works best (log entry 133).
+works best (log entry 133). A row that states no action, such as a variance or a
+rate, gives an "Expect ..." step, never an action that the row does not name
+(log entries 174 and 196).
 
 ### 5. Check each sentence against its row
 
