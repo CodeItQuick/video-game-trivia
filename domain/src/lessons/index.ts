@@ -13,6 +13,7 @@ import {
     whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong, promptsForCode,
     whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone, emotionTipsThreats,
     pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns, feedbackTopicsStaleRequirements,
+    agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -27,5 +28,5 @@ export const allLessons: readonly Lesson[] = [
     choosingFewShotExamples, whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong,
     promptsForCode, whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone,
     emotionTipsThreats, pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns,
-    feedbackTopicsStaleRequirements,
+    feedbackTopicsStaleRequirements, agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge,
 ];

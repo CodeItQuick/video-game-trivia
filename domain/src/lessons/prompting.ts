@@ -1471,3 +1471,171 @@ export const feedbackTopicsStaleRequirements: Lesson = {
     ],
     close: 'As a conversation grew, numerous 2024 models forgot corrective feedback and rolled back to their earlier answers, and prompts that repeated the feedback helped. On eight models in 2026, superseded or withdrawn requirements lowered task success, and explicit tracking of the active requirements closed only part of the gap. In long agentic runs in 2026, models copied their own earlier responses, and on five leading 2026 models an earlier topic leaked into the next answer after a switch. A GPT-4 variant and DeepSeek kept key facts over 200 turns in 2025, and still often skipped parts of multi-part instructions. This lesson does not cover how agents drift over long runs, because the next lesson covers that.',
 };
+
+export const agentDriftLongRuns: Lesson = {
+    id: 'agent-drift-over-long-runs',
+    area: 'prompting',
+    title: 'Agent drift over long runs',
+    claimIds: ['prompting-64', 'prompting-65', 'prompting-67', 'prompting-68', 'prompting-69', 'prompting-70'],
+    headings: {
+        idea: 'Step Sixteen of a Good Run',
+        show: 'Where a Deviation Costs Most',
+        why: 'How a Long Run Wears Down',
+        evidence: 'How Firm This Is',
+        apply: 'Planning for a Long Run',
+        close: 'The Short Version',
+    },
+    idea: 'An agent gets through the first few steps of a task without a slip. Then step nine goes sideways, step ten follows it, and by step sixteen the run is somewhere you never sent it. Does a long run only add more chances to fail, or does something else go on as it grows? This lesson looks at five rows on how agents hold up over long runs, from a 2026 study of nine models, traces of 2025 state-of-the-art models, 22 frontier models in 2026 and a 2026 synthesis. Another lesson, in the agentic coding area, looks at how to recover a run that drifted.',
+    show: {
+        illustrative: false,
+        alt: 'In tau-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, each additional deviation in an environment-mutating step cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'dev', label: 'A deviation at one step of an agent run' },
+                { id: 'mut', label: 'An environment-mutating step' },
+                { id: 'read', label: 'A read-only step' },
+                { id: 'cut', label: 'Each added deviation cut the odds of success by up to 92 percent on Airline and 96 percent on Retail' },
+                { id: 'little', label: 'Little effect on success' },
+            ],
+            edges: [
+                { from: 'dev', to: 'mut', label: 'If the step mutates the environment' },
+                { from: 'dev', to: 'read', label: 'If the step only reads' },
+                { from: 'mut', to: 'cut' },
+                { from: 'read', to: 'little' },
+            ],
+            highlight: 'mut',
+        },
+    },
+    why: [
+        'Start with the count of steps. A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
+        'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The row gives the reason: the decay follows step count rather than context length.',
+        'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
+        'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
+        'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The step-count result and the context-window result come from one 2026 study of nine models, and the mutating-step result comes from traces of 2025 state-of-the-art models. The self-reinforcing result covers 22 frontier models in 2026. The synthesis row names no model, so this lesson gives its year.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-70',
+        heading: 'The Myth of the Reliable Step',
+        text: 'The belief goes like this: an agent that succeeds at each step of a task will succeed at the whole task. The ledger searched for this belief and found it contradicted. Per-step reliability below 1 compounds across steps. Sub-task success does not translate into end-to-end success.',
+    },
+    applyIntro: 'So what do you plan for when an agent faces a long run? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect agent task success to decay geometrically with the number of dependent steps, as every model tested fell from near-perfect success to near zero within sixteen steps on a tool-use loop in a 2026 study.', claimId: 'prompting-64' },
+        { text: 'Expect a bounded context window to steepen long-horizon decay instead of easing it, as in that 2026 study of nine models.', claimId: 'prompting-65' },
+        { text: 'Expect agent failures to concentrate in environment-mutating steps rather than read-only steps, as in τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models.', claimId: 'prompting-67' },
+        { text: 'Expect a tool call off the usual solution path to raise the probability that the next call is also off it, by 22.7 percentage points across 22 frontier models in 2026.', claimId: 'prompting-68' },
+        { text: 'Do not expect added scaffolding to improve reliability consistently, as a 2026 synthesis of 27 papers found.', claimId: 'prompting-69' },
+        { text: 'Split a long agent task into shorter runs, and review each step that changes the environment.' },
+    ],
+    close: 'In a 2026 study of nine models, agent task success decayed geometrically with the number of dependent steps, and bounding the context window steepened that decay. In traces from 2025 state-of-the-art models, failures concentrated in environment-mutating steps. Across 22 frontier models in 2026, each tool call off the usual solution path raised the probability that the next call was off it too. A 2026 synthesis found that strong sub-task performance does not reliably become end-to-end success. This lesson does not cover retrieval, model handoffs and branches in a conversation, because the next lesson covers that.',
+};
+
+export const retrievalHandoffsBranches: Lesson = {
+    id: 'retrieval-handoffs-and-branches',
+    area: 'prompting',
+    title: 'Retrieval, handoffs and branches',
+    claimIds: ['prompting-63', 'prompting-102', 'prompting-105'],
+    headings: {
+        idea: 'More Than One Growing Thread',
+        show: 'Three Moves in a Conversation',
+        why: 'Retrieval, Handoffs and Branches',
+        evidence: 'How Firm This Is',
+        apply: 'Shaping a Long Conversation',
+        close: 'The Short Version',
+    },
+    idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. Do those moves change the answers you get? This lesson looks at three rows on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One row describes a cost, one a shift that went either way, and one a structure that helped.',
+    show: {
+        illustrative: false,
+        alt: 'Across ten LLM assistants in 2026, multi-turn retrieval lowered performance by up to 21 percent relative and raised unreliability by 47 percent. On GPT-5-class and other 2026 models, one model handoff moved strict success by -8 to +13 points. In a 2025 controlled experiment, branching to isolate an exploration gave better answers and cut the context by 58 percent.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the conversation did', 'What the row found', 'Models and year'],
+            rows: [
+                ['Retrieved documents over several turns', 'Performance fell by up to 21 percent relative, and unreliability rose by 47 percent', 'Ten LLM assistants with eight retrieval systems, 2026'],
+                ['Switched the model in the middle', 'One handoff moved strict success by -8 to +13 points, as much as a model tier', 'GPT-5-class and other 2026 models'],
+                ['Branched to isolate an exploration', 'Better answers than one long linear thread, with the context cut by 58 percent', 'A 2025 controlled experiment, 30 software engineering scenarios'],
+            ],
+        },
+    },
+    why: [
+        'Why put these three rows together? Each one looks at a conversation that is more than one model reading one growing thread. Retrieval adds documents at each turn, a handoff changes the model, and a branch splits the thread. The rows measured different models, so each finding keeps its own models and year.',
+        'Start with retrieval. Ten LLM assistants with eight retrieval systems were run over 1.5 million simulated conversations in 2026. In multi-turn retrieval-augmented use, performance fell by up to 21 percent relative, and unreliability rose by 47 percent. The row names two failure modes. Either rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns.',
+        'What happens when you change the model halfway? GPT-5-class and other 2026 models were tested on CoQA and Multi-IF. Switching the model in the middle of a conversation shifted the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points. Some models degraded under any foreign history, and others improved.',
+        'What does a branch mean here? You leave the main thread where it is, and explore a side question in a separate branch of the conversation. The main thread does not carry that exploration with it. That is the structure the row compares with one long linear thread.',
+        'Does the branch help? A 2025 controlled experiment covered 30 software engineering scenarios. Branching a conversation to isolate an exploration gave better answers than one long linear thread, and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The retrieval result covers ten LLM assistants with eight retrieval systems in 2026, and its row names no model, so this lesson gives the year. The handoff result covers GPT-5-class and other 2026 models on two benchmarks. The branching result is one 2025 controlled experiment with 30 software engineering scenarios, and its row names no model either.',
+        },
+    ],
+    applyIntro: 'So what do you do with a conversation that retrieves, changes hands or explores? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect performance to fall by up to 21 percent relative, and unreliability to rise by 47 percent, in multi-turn retrieval-augmented use, as across ten LLM assistants in 2026.', claimId: 'prompting-63' },
+        { text: 'Expect such a failure to come either from rephrasing that distorts the retrieval query or from a model that fails to combine evidence across turns, as across those ten assistants.', claimId: 'prompting-63' },
+        { text: 'Expect a switch of model in the middle of a conversation to shift the outcome by as much as a model tier, with one handoff moving strict success by -8 to +13 points on GPT-5-class and other 2026 models.', claimId: 'prompting-102' },
+        { text: 'Branch a conversation to isolate an exploration, as that gave better answers than one long linear thread and cut the context by 58 percent in a 2025 controlled experiment.', claimId: 'prompting-105' },
+        { text: 'Test a model handoff on your own conversations before you rely on it.' },
+    ],
+    close: 'Across ten LLM assistants in 2026, multi-turn retrieval-augmented use lowered performance by up to 21 percent relative and raised unreliability by 47 percent. On GPT-5-class and other 2026 models, one model handoff in the middle of a conversation moved strict success by -8 to +13 points. In a 2025 controlled experiment, branching a conversation to isolate an exploration gave better answers than one long linear thread and cut the context by 58 percent. This lesson does not cover how prompting techniques age across models, because the next lesson covers that.',
+};
+
+export const promptingTechniquesAge: Lesson = {
+    id: 'prompting-techniques-age',
+    area: 'prompting',
+    title: 'Prompting techniques age',
+    claimIds: ['prompting-09', 'prompting-10', 'prompting-118', 'prompting-165', 'prompting-191'],
+    headings: {
+        idea: 'The Trick in Your Template',
+        show: 'Five Rows on Aging Techniques',
+        why: 'What Happens to a Technique',
+        evidence: 'How Firm This Is',
+        apply: 'Keeping a Technique Honest',
+        close: 'The Short Version',
+    },
+    idea: 'Say a prompting trick worked well for you two model generations ago, and it is still in your template. Does it still do anything on the model you use now? This lesson looks at five rows on how prompting techniques hold up as models change. The rows measured GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024, GPT, Qwen and Mistral models in 2026, and Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025, and two rows name no model. It opens the lessons on choosing a technique and on how a technique carries between models.',
+    show: {
+        illustrative: false,
+        alt: 'Techniques for earlier models gave reduced or negative benefit on advanced models. No technique was best across tasks and models. Chain of thought, emotional, expert and re-reading prompts showed no significant difference on nearly every test in 2024. Structured prompting gave newer GPT models little or negative gain in 2026, while Qwen models kept benefiting from few-shot examples. On forecasting in 2025, most prompt variants gave negligible gains.',
+        graphic: {
+            kind: 'table',
+            columns: ['What was tested', 'What the row found', 'Models and year'],
+            rows: [
+                ['Techniques developed for earlier models, on five software engineering tasks', 'Reduced or negative benefit on advanced models, and simple zero-shot prompting sometimes better', 'The row names no model; source published in 2024'],
+                ['14 techniques across software engineering, clinical and general tasks', 'No technique best across tasks and models', 'The row names no model; sources published in 2024 and 2025'],
+                ['Chain of thought, emotional prompts, expert prompts and re-reading', 'No significant difference on nearly every test', 'GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3, 2024'],
+                ['Structured prompting and few-shot examples, on function-level code generation', 'Little or negative gain for newer GPT models, while Qwen models kept benefiting from few-shot examples', 'GPT-3.5-Turbo, GPT-4o, Qwen2, Qwen2.5 7B, Mistral-7B and Mistral-Large, 2026'],
+                ['38 prompts on forecasting', 'Most variants gave negligible gains, and some popular strategies lowered accuracy', 'Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o, Llama 3.1 405B, o1 and o1-mini, 2025'],
+            ],
+        },
+    },
+    why: [
+        'What does it mean for a technique to age? Here it means that a technique keeps its wording while the models under it change. Some rows below compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps the models and the year of its own row.',
+        'Start with software engineering. A study published in 2024 tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The row names no model, so this lesson gives the year that the study was published.',
+        'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The row\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
+        'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
+        'Is there one best technique, then? Three independent evaluations, published in 2024 and 2025, covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. That row names no model either, so this lesson gives the years of publication.',
+        'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades the finding that no technique is best across tasks and models strong, on three independent evaluations. It grades the other four findings moderate. The replication result covers five 2024 models, the model-family result covers GPT, Qwen and Mistral models in 2026, and the forecasting result covers Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025. The row on techniques for earlier models and the row on the best technique name no model, so this lesson gives the years that their sources were published.',
+        },
+    ],
+    applyIntro: 'So what do you do with a technique that you have used for a while? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks in a study published in 2024.', claimId: 'prompting-09' },
+        { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118' },
+        { text: 'Expect a technique to age differently by model family, as structured prompting gave newer GPT models little or negative gain while Qwen models kept benefiting from few-shot examples in 2026.', claimId: 'prompting-165' },
+        { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations published in 2024 and 2025.', claimId: 'prompting-10' },
+        { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191' },
+        { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
+    ],
+    close: 'In a study published in 2024, prompting techniques developed for earlier models gave reduced or negative benefit on advanced models, while techniques that supply execution feedback or precise task guidance kept their benefit. In 2024, chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test on five models, and in 2026 techniques aged differently for GPT and Qwen models. Three evaluations published in 2024 and 2025 found no technique best across tasks and models, and on forecasting in 2025 most prompt variants gave negligible gains. This lesson does not cover how one prompt carries from one model to another, because the next lesson covers that.',
+};
