@@ -28,9 +28,9 @@ to another lesson of the plan.
 
 | # | Category | Lesson | Claims | Myth |
 |---|---|---|---|---|
-| 1 | Agent Loops & Tools | What drives an agent's result | -05, -06, -07, -74, -78 | -08, -75 |
+| 1 | Agent Loops & Tools | What drives an agent's result | -05, -06, -07, -74 | -75 |
 | 2 | Agent Loops & Tools | Why agents fail on real tasks | -09, -10, -11, -126 | |
-| 3 | Agent Loops & Tools | What an agent loop costs | -27, -58, -110 | |
+| 3 | Agent Loops & Tools | What an agent loop costs | -27, -58, -78, -110 | |
 | 4 | Agent Loops & Tools | What a tool returns and what a server claims | -29, -32, -33, -34 | -35 |
 | 5 | Verification & Benchmarks | What a benchmark score hides | -01, -02, -87, -112, -115 | -04, -89 |
 | 6 | Verification & Benchmarks | How to audit an agent benchmark | -03, -88, -90, -91, -114 | |
@@ -80,6 +80,6 @@ starts.
   row and boundary.
 - **The myth column is a guess.** Each myth needs a boundary that contradicts
   the lesson claims directly, and a batch drops a myth that does not.
-- **Lessons 3, 8, 13, 14, 19 and 20 hold three claims each.** A lesson needs
+- **Lessons 8, 13, 14, 19 and 20 hold three claims each.** A lesson needs
   600 words, so one of them can come out short. The skill allows framing that
   states no finding, and a batch can merge two short lessons instead.

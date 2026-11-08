@@ -6,8 +6,8 @@ import { toolSelection } from '../src/lessons/agentic_coding.js';
 const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
 
 describe('allLessons', () => {
-    it('lists the three lessons in order', () => {
-        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents']);
+    it('lists the six lessons in order', () => {
+        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents', 'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost']);
     });
 });
 

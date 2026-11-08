@@ -236,3 +236,167 @@ export const groupOfAgents: Lesson = {
     ],
     close: 'A group of agents often gains little over one agent, and at equal computation a single agent matches or beats it. A self-organizing team can fall short of its best member, and a group with split facts can fall far below one agent that has all of them. This lesson covers the three setups in the table, with the models that the studies used. It does not cover teams that mix different models, or how to find which agent caused a failure, because the claims behind it do not cover those.',
 };
+
+export const whatDrivesAgentResult: Lesson = {
+    id: 'what-drives-agent-result',
+    area: 'agentic_coding',
+    title: "What drives an agent's result",
+    claimIds: ['agentic_coding-05', 'agentic_coding-06', 'agentic_coding-07', 'agentic_coding-74', 'agentic_coding-75'],
+    headings: {
+        idea: 'The Framework Debate',
+        show: 'Three Comparisons',
+        why: 'Where the Result Comes From',
+        evidence: 'What the Studies Measured',
+        apply: 'What We Can Do About It',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever spent a week choosing an agent framework, complete with a comparison spreadsheet and a few strong opinions? Most of us have sat through that debate at least once. The studies behind this lesson point somewhere less exciting. The language model drives agent outcomes more than the framework around it. In one 2024 study, a fixed pipeline with no model-chosen actions matched or beat contemporary open-source agents at lower cost, and in 2026 a fully loaded scaffold did worse than a chosen subset of its components.',
+    show: {
+        illustrative: false,
+        alt: 'Agents that share a model agree on far more tasks than agents that share a framework. A fixed localize, repair and validate pipeline matched or beat open-source agents at lower cost. With every scaffold component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
+        graphic: {
+            kind: 'table',
+            columns: ['Comparison', 'Result'],
+            rows: [
+                ['Agents that share a model, against agents that share a framework', 'Agents that share a model agree on far more tasks'],
+                ['A fixed pipeline that localizes, repairs and validates, against open-source agents', 'The pipeline matched or beat them, at lower cost'],
+                ['A scaffold with every component on, against a single-tool agent', 'The single-tool agent beat it by 32 percent on HotpotQA'],
+            ],
+        },
+    },
+    why: [
+        'Start with the broadest finding. A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation. That is the headline of this lesson, and the other claims fill in the detail.',
+        "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
+        'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
+    ],
+    evidence: [
+        {
+            text: 'How solid is all of this? The ledger grades all four findings moderate. The fixed pipeline scored 32.00 percent at 0.70 dollars a task with GPT-4o, and above 50 percent on SWE-bench Verified with Claude 3.5 Sonnet. Later agent scaffolds were not compared, so that result compares the agents of 2024 and no later ones.',
+        },
+        {
+            text: 'The scaffold study ran on Llama-3.1-8B and 70B, and it replicated on Qwen2.5. A second 2026 study found a plain ReAct loop more robust than Reflexion under combined faults, on Gemini 2.0 Flash and GPT-4o. The study of models and frameworks covers SWE-bench Verified tasks. Each result comes with its own models and tasks, so the table above keeps them in separate rows rather than on one scale.',
+        },
+    ],
+    myth: {
+        claimId: 'agentic_coding-75',
+        heading: 'The Myth of the Fully Loaded Scaffold',
+        text: 'The belief goes like this: add planning, memory and self-reflection to an agent scaffold, and it gets better. It feels like common sense, since each part sounds useful on its own. The factorial study names this assumption, and it found the all-in scaffold below the best subset. A reflection loop was also less robust than a plain loop under stress. Adding more components to a scaffold does not make it better by default.',
+    },
+    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new framework, which may come as a relief to whoever built the last comparison spreadsheet.',
+    apply: [
+        { text: 'Compare two models in the same framework before you compare two frameworks with the same model.', claimId: 'agentic_coding-06' },
+        { text: 'Prefer an agent that gathers context before its first edit and invests in validation.', claimId: 'agentic_coding-07' },
+        { text: 'Try a fixed pipeline that localizes, repairs and validates as a baseline for an agent.', claimId: 'agentic_coding-05' },
+        { text: 'Measure a chosen subset of scaffold components before you turn every component on.', claimId: 'agentic_coding-74' },
+        { text: 'Keep a small set of your own tasks, and rerun it when you change the model or the framework.' },
+    ],
+    close: 'The language model drives agent outcomes more than the framework around it, and the framework gap shrinks with each model generation. A fixed pipeline matched or beat contemporary agents at lower cost in 2024, and a fully loaded scaffold did worse than a chosen subset in 2026. Agents that gather context before their first edit and invest in validation succeed more often. This lesson does not cover which model to choose, or which subset of components suits a given task, because the claims behind it do not cover those.',
+};
+
+export const whyAgentsFail: Lesson = {
+    id: 'why-agents-fail',
+    area: 'agentic_coding',
+    title: 'Why agents fail on real tasks',
+    claimIds: ['agentic_coding-09', 'agentic_coding-10', 'agentic_coding-11', 'agentic_coding-126'],
+    headings: {
+        idea: 'The Demo Versus the Repository',
+        show: 'The Decision Agents Seldom Make',
+        why: 'Where the Failures Come From',
+        evidence: 'What the Studies Measured',
+        apply: 'What We Can Do About It',
+        close: 'The Short Version',
+    },
+    idea: 'An agent fixes a bug in a demo repository in two minutes, and the room applauds. Then you point it at your own service, and the applause gets noticeably quieter. The studies behind this lesson look at agents on real tasks instead of demos. On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change. Success also falls steeply with how long a task takes a skilled human, and agents seldom stop when a task cannot be done.',
+    show: {
+        illustrative: false,
+        alt: 'An act-or-abstain task: the agent acts if the task can be done, and abstains if it cannot. The best of 17 frontier models reached 59.5 percent paired accuracy.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'task', label: 'Act-or-abstain task' },
+                { id: 'decide', label: 'Can the task be done?' },
+                { id: 'act', label: 'Act' },
+                { id: 'abstain', label: 'Abstain' },
+            ],
+            edges: [
+                { from: 'task', to: 'decide' },
+                { from: 'decide', to: 'act', label: 'yes' },
+                { from: 'decide', to: 'abstain', label: 'no' },
+            ],
+            highlight: 'abstain',
+        },
+    },
+    why: [
+        'Where does an agent actually go wrong? A 2025 study gave agents 54 real repository tasks across 7 domains. More than half of the failures came from environment setup and dependency resolution, not from the code change. The best system, OpenHands with Claude 3.7, solved 48.15 percent of the tasks. In that study, the code change was not where most of the failures sat.',
+        'The second finding is about task length. Across 189 tasks timed with skilled humans, 2025 frontier agents succeeded 70 to 80 percent of the time on tasks under one hour. On tasks over four hours, they succeeded under 20 percent of the time. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes, and a reanalysis fits a constant failure rate per human minute.',
+        'The third finding is the one in the flow above. In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
+        "The last finding is the part that moves. The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
+    ],
+    evidence: [
+        {
+            text: 'How much weight can these findings carry? The ledger grades all four of them moderate. The environment finding comes from one set of 54 tasks in 2025. The task length finding comes from 2025 frontier agents on 189 human-timed tasks, and the decay of success by step count is a separate claim in another ledger.',
+        },
+        {
+            text: 'The abstention finding has a second source. A 2026 study of 13 agents on over 28,000 tasks found that some agents never abstained, and that larger models sometimes abstained later. Agents also took irreversible actions before they abstained. So a stop, when it comes, can come after an action that cannot be undone.',
+        },
+    ],
+    applyIntro: 'So what do we do with this? The first three steps below restate the graded claims as actions. The last two are our own advice, so the page marks them as ungraded. None of them makes an agent smarter, but they aim at the places that the studies point to.',
+    apply: [
+        { text: 'When an agent fails on a repository task, look at environment setup and dependency resolution first.', claimId: 'agentic_coding-09' },
+        { text: 'Give an agent tasks that take a skilled human under one hour.', claimId: 'agentic_coding-10' },
+        { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126' },
+        { text: 'Give the agent an explicit way to report that a task cannot be done.' },
+        { text: 'Measure the task length that your agent completes on your own tasks, and measure it again after a model change.' },
+    ],
+    close: 'On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change. Success falls steeply with task length, and agents seldom stop when a task cannot be done. The task length that frontier agents complete half the time has doubled about every six to seven months on the measured tasks. This lesson does not cover how to set up an environment for an agent, or how to teach one to abstain, because the claims behind it do not cover those.',
+};
+
+export const agentLoopCost: Lesson = {
+    id: 'agent-loop-cost',
+    area: 'agentic_coding',
+    title: 'What an agent loop costs',
+    claimIds: ['agentic_coding-27', 'agentic_coding-58', 'agentic_coding-78', 'agentic_coding-110'],
+    headings: {
+        idea: 'The Bill Nobody Planned For',
+        show: 'Four Ways to Count the Cost',
+        why: 'Where the Tokens, Time and Dollars Go',
+        evidence: 'What the Studies Measured',
+        apply: 'Keeping the Loop Affordable',
+        close: 'The Short Version',
+    },
+    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit cut coding-agent cost with minimal loss of solve rate.',
+    show: {
+        illustrative: false,
+        alt: 'Tokens: showing only the tool for the next step cut token use by about 90 percent with no loss of task success. Latency: tool execution and container setup took 55 to 60 percent. Dollars: a turn limit cut cost by 24 to 68 percent with minimal loss of solve rate. Tokens per solution: self-assessed feedback added 3 points at 5.7 times the tokens.',
+        graphic: {
+            kind: 'table',
+            columns: ['Cost', 'What changed or was measured', 'Result'],
+            rows: [
+                ['Tokens', 'Only the tool for the next step shown', 'About 90 percent fewer tokens, with no loss of task success'],
+                ['Latency', 'Where the time goes in a sandboxed coding agent', 'Tool execution and container setup take 55 to 60 percent'],
+                ['Dollars', 'A turn limit at about the 75th percentile of unrestricted runs', '24 to 68 percent lower cost, with minimal loss of solve rate'],
+                ['Tokens per solution', 'Step-wise planning with self-assessed feedback, against direct planning', '3 points more, at 5.7 times the tokens'],
+            ],
+        },
+    },
+    why: [
+        'Start with tokens. In a 2026 study of 102 tasks and 100 tools, with four model backends and 2,448 runs, the agent was shown only the tool it needed for the next step. That cut token use by about 90 percent, with no loss of task success. The lesson on tool selection covers how the list of tools shapes the choice. This one cares about the bill.',
+        'Then there is time. In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency. Memory, rather than CPU, was the concurrency bottleneck. A second 2026 study, of open harnesses with production traces, found that token-centric metrics miss these bottlenecks. This finding covers latency, not dollar cost.',
+        'Dollars are the third cost. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
+        'Last, when does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
+    ],
+    evidence: [
+        {
+            text: 'How firm are these numbers? The ledger grades all four findings moderate. The latency result comes from 144 SWE-rebench tasks across two models in 2026. The planning result is one study, on Blocksworld rather than on code. Each number belongs to its own study and its own models, so the table above puts them in separate rows and never on one scale.',
+        },
+    ],
+    applyIntro: 'So where do we start trimming? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Pick the cost that hurts most this month and start there, because nobody enjoys a second meeting about the agent bill.',
+    apply: [
+        { text: 'Show the agent only the tool that it needs for the next step.', claimId: 'agentic_coding-27' },
+        { text: 'Measure tool execution and container setup time, not only tokens.', claimId: 'agentic_coding-58' },
+        { text: 'Set a turn limit near the 75th percentile of your unrestricted runs, and allow extensions on demand.', claimId: 'agentic_coding-110' },
+        { text: 'Give the loop feedback from outside the model, such as compiler and test signals.', claimId: 'agentic_coding-78' },
+        { text: 'Track tokens, minutes and dollars for each run in one place.' },
+    ],
+    close: 'An agent loop costs tokens, time and dollars, and the studies behind this lesson measured each one separately. Showing only the tool for the next step cut tokens by about 90 percent, tool execution and container setup took 55 to 60 percent of latency, and a turn limit cut dollar cost by 24 to 68 percent. A loop with self-assessed feedback added 3 points at 5.7 times the tokens in one planning study. This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes, because the claims behind it do not cover those.',
+};
