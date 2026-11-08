@@ -7,7 +7,7 @@ import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vu
 import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue';
 import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
 import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
-import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
+import { barChartConfig, wrapLabel } from '../../../src/features/lessons/graphics/bar-chart-config';
 
 const mermaidRender = vi.hoisted(() => vi.fn());
 const mermaidInitialize = vi.hoisted(() => vi.fn());
@@ -88,7 +88,7 @@ describe('TableGraphic', () => {
 describe('barChartConfig', () => {
   it('maps the bars to one dataset', () => {
     const { data } = barChartConfig(BARS, COLORS);
-    expect(data.labels).toEqual(['Without', 'With']);
+    expect(data.labels).toEqual([['Without'], ['With']]);
     expect(data.datasets[0].data).toEqual([13.62, 43.13]);
   });
 
@@ -97,6 +97,15 @@ describe('barChartConfig', () => {
     expect(options.scales.x.min).toBe(0);
     expect(options.responsive).toBe(true);
     expect(options.indexAxis).toBe('y');
+  });
+
+  it('wraps a long label into lines of at most 15 characters', () => {
+    expect(wrapLabel('Inherited SWE-Bench Pro tests')).toEqual(['Inherited', 'SWE-Bench Pro', 'tests']);
+  });
+
+  it('draws every bar label, so a wrapped label does not hide the next one', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.y.ticks.autoSkip).toBe(false);
   });
 
   it('titles the value axis with the unit', () => {
