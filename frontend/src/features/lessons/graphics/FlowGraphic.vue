@@ -17,11 +17,15 @@ onMounted(async () => {
       startOnLoad: false,
       securityLevel: 'strict',
       theme: 'base',
-      flowchart: { useMaxWidth: false },
+      // A top-down flow scales down only a little to fit its column, so text stays readable at 375 px.
+      flowchart: { useMaxWidth: true, nodeSpacing: 24 },
+      themeCSS: `.edgeLabel, .edgeLabel p, .edgeLabel span { color: ${styles.getPropertyValue('--color-text-primary').trim()}; }`,
       themeVariables: {
         primaryColor: styles.getPropertyValue('--color-sage').trim(),
         primaryTextColor: '#ffffff',
         lineColor: styles.getPropertyValue('--color-text-secondary').trim(),
+        // An edge label on the page color reads as a gap in the line, not a box on it.
+        edgeLabelBackground: styles.getPropertyValue('--color-bg').trim(),
       },
     });
     svg.value = (await mermaid.render(`flow-${Math.random().toString(36).slice(2)}`, source)).svg;

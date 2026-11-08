@@ -7,7 +7,7 @@ import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vu
 import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue';
 import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
 import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
-import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
+import { barChartConfig, wrapLabel } from '../../../src/features/lessons/graphics/bar-chart-config';
 
 const mermaidRender = vi.hoisted(() => vi.fn());
 const mermaidInitialize = vi.hoisted(() => vi.fn());
@@ -88,7 +88,7 @@ describe('TableGraphic', () => {
 describe('barChartConfig', () => {
   it('maps the bars to one dataset', () => {
     const { data } = barChartConfig(BARS, COLORS);
-    expect(data.labels).toEqual(['Without', 'With']);
+    expect(data.labels).toEqual([['Without'], ['With']]);
     expect(data.datasets[0].data).toEqual([13.62, 43.13]);
   });
 
@@ -97,6 +97,20 @@ describe('barChartConfig', () => {
     expect(options.scales.x.min).toBe(0);
     expect(options.responsive).toBe(true);
     expect(options.indexAxis).toBe('y');
+  });
+
+  it('wraps a long label into lines of at most 15 characters', () => {
+    expect(wrapLabel('Inherited SWE-Bench Pro tests')).toEqual(['Inherited', 'SWE-Bench Pro', 'tests']);
+  });
+
+  it('draws every bar label, so a wrapped label does not hide the next one', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.y.ticks.autoSkip).toBe(false);
+  });
+
+  it('titles the value axis with the unit', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.x.title).toEqual({ display: true, text: '%', color: '#555' });
   });
 });
 
@@ -120,7 +134,7 @@ const FLOW = {
 describe('mermaidSource', () => {
   it('maps ids to short names, escapes quotes and styles the highlight', () => {
     expect(mermaidSource(FLOW)).toBe(
-      'flowchart LR\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
+      'flowchart TB\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
     );
   });
 
@@ -150,15 +164,25 @@ describe('FlowGraphic', () => {
     expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
   });
 
-  // Without useMaxWidth: false the SVG shrinks to 6.7 px text at 375 px and the container never scrolls.
+  // A top-down flow scales to its column: two nodes side by side keep 15.2 px text at 375 px.
   // Without the base theme Mermaid ignores primaryColor and draws white text on a white node.
-  it('keeps the SVG at full size and uses the theme colors', async () => {
+  it('scales the SVG to its column and uses the theme colors', async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
     expect(mermaidInitialize).toHaveBeenLastCalledWith(
-      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: false } }),
+      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: true, nodeSpacing: 24 } }),
     );
+  });
+
+  // Mermaid colors edge label text like node text, which is white, so the label needs its own color.
+  it('draws edge labels in dark text on the page color', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    const config = mermaidInitialize.mock.lastCall?.[0];
+    expect(config.themeCSS).toContain('.edgeLabel');
+    expect(Object.keys(config.themeVariables)).toContain('edgeLabelBackground');
   });
 });
 

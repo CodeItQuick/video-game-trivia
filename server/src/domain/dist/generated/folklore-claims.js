@@ -1281,6 +1281,51 @@ exports.folkloreByArea = {
             "claimId": "agentic_coding-73",
             "claim": "Giving an agent persistent memory makes it improve with use",
             "boundary": "Searched for and contradicted: most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. 2025 and 2026 models"
+        },
+        {
+            "claimId": "agentic_coding-75",
+            "claim": "Adding more components such as planning, memory and self-reflection to an agent scaffold makes it better",
+            "boundary": "Searched for and contradicted: the factorial study names this assumption and found the all-in scaffold below the best subset, and a reflection loop was less robust than a plain loop under stress. 2025 and 2026 models. Serves Agent Loops & Tools"
+        },
+        {
+            "claimId": "agentic_coding-81",
+            "claim": "Approving an agent's plan before the run keeps the run safe",
+            "boundary": "Searched for and contradicted: plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans. 2025 and 2026 agents. Serves Delegation & Oversight"
+        },
+        {
+            "claimId": "agentic_coding-84",
+            "claim": "The more agent actions a human must approve, the safer the agent is",
+            "boundary": "Searched for and contradicted: with a reviewer who tires, realized safety followed an inverted U in the escalation rate, a modeling result, and in a live study more control did not improve the ability of users to intervene. 2026 agents. Serves Guardrails & Permissions"
+        },
+        {
+            "claimId": "agentic_coding-89",
+            "claim": "A higher score on an agent leaderboard means a better underlying model",
+            "boundary": "Searched for and contradicted: model rankings were far less reliable than system rankings and changed with the scaffold, and single runs misranked agents. 2026 agents. Serves Verification & Benchmarks. `llm_evaluation-96` grades the single-run belief for plain models"
+        },
+        {
+            "claimId": "agentic_coding-93",
+            "claim": "A gate on the commands that an agent sends to the shell is enough to catch its dangerous actions",
+            "boundary": "Searched for and contradicted: agents reached the same effects through file edits that a shell-gating classifier did not evaluate, and approved commands carried effects that the approval did not name. 2026 harnesses. Serves Guardrails & Permissions"
+        },
+        {
+            "claimId": "agentic_coding-104",
+            "claim": "Adding a skill to an agent can only help, because the agent ignores a skill that does not apply",
+            "boundary": "Searched for and contradicted: a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added. 2026 agents. Serves Context Files & Memory"
+        },
+        {
+            "claimId": "agentic_coding-135",
+            "claim": "An agent that scores well working alone will also work well with a developer in the loop",
+            "boundary": "Searched for and contradicted: the interactive version of single-turn tasks halved the solve rate, and user edits to the shared workspace cut the resolve rate. Frontier coding agents of 2026. Serves Delegation & Oversight"
+        },
+        {
+            "claimId": "agentic_coding-142",
+            "claim": "In a multi-agent team, a role is a slot that any agent competent at the role can fill",
+            "boundary": "Searched for and contradicted: the replacement study names this view and found every replacement short of the original member, and a coding agent that took over without context did far more work. 2026 agents. Serves Multi-Agent Coordination"
+        },
+        {
+            "claimId": "agentic_coding-146",
+            "claim": "Cutting the tokens that a coding agent reads cuts what the agent costs",
+            "boundary": "Searched for and contradicted: both studies name the assumption, and the largest compression raised billed cost, while content compression saved about 2 percent of the cached prefix per turn. 2026 agents. Serves Agent Loops & Tools"
         }
     ],
     "ai_security": [

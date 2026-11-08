@@ -1,4 +1,16 @@
 import type { Lesson } from './lesson.js';
-import { groupOfAgents, laterTurnBreaks, toolSelection } from './agentic_coding.js';
+import {
+    agentLoopCost, agentMemoryKeeps, agentSaysDone, agentsActUnsafely, auditingAgentBenchmark, benchmarkScoreHides,
+    enforceDoNotAsk, gamingTheVerifier, groupOfAgents, laterTurnBreaks, monitorsAndConfinement, rulesFadeInSession,
+    toolReturnsAndServerClaims, toolSelection, whatApprovalCovers, whatDrivesAgentResult, whatRuleFileDoes, whyAgentsFail,
+    howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment, checkingPlanSteppingIn, recoveringDriftedRun,
+    parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
+} from './agentic_coding.js';
 
-export const allLessons: readonly Lesson[] = [toolSelection, laterTurnBreaks, groupOfAgents];
+export const allLessons: readonly Lesson[] = [
+    toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
+    toolReturnsAndServerClaims, benchmarkScoreHides, auditingAgentBenchmark, gamingTheVerifier, agentSaysDone,
+    agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers, whatRuleFileDoes,
+    rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
+    checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
+];

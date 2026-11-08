@@ -52,11 +52,11 @@
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions |
+| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 
 ---
 
@@ -21011,19 +21011,141 @@ Measured on 2026-11-01, before any change:
 | Claims | **73**: 4 `strong`, 53 `moderate`, 14 `folklore` |
 | Keyable claims | **57** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E34 is complete, 2026-11-08.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 127 rows at L4, with
+105 keyable, 20 folklore and 1 contested. It started at 57 keyable and 14
+folklore, and three research passes ran 14 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **3.81 questions a
+claim** over 105 keyed claims. 39 of the 360 new questions record a folklore
+distractor. All three sharpening gates read 0 on all 400 questions. Two
+reviewers read every key against its claim, and the review fixed 14 questions
+in place, one of them a wrong key from E24. Nine claims sit at the ceiling of
+five. **Delegation & Oversight is nearest its ceiling**, with seven claims
+spent and 13 free slots. It is where the next pass on this bank starts, and it
+needs research first. `-26`, `-28` and `-30` duplicate `llm_apis` and
+are left to QUIZ-494.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AgenticCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L3 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The single tool call: selection, list size, argument errors, tool output failures | **llm_apis** | `llm_apis-01` to `-13`, inside Tool Calling & Selection. That ledger's header gives the agent loop as a whole to this bank |
+| Multi-turn degradation and the decay of success with step count | **prompting** | `prompting-58` to `-70`, inside Multi-Turn & Long Runs. This ledger cedes them by name |
+| Merge, rejection and review of agent pull requests | **ai_code_review** | `ai_code_review-31` to `-36`, `-39` and `-47`. That ledger cedes verifier gaming here |
+| Attacks: prompt injection, tool poisoning, exfiltration, sandbox escape | **ai_security** | that ledger's own header. This bank keeps unsafe actions on benign tasks and the cost of confinement |
+| How an agent finds repository context | **context_retrieval** | Code & Repository Context. That ledger cedes agent memory and context files here |
+| The specification or plan written before the run | **agent_specs** | that ledger's own header, which cedes checkpoints, in-loop guidance and context files here |
+| Self-correction without outside feedback | **llm_fundamentals** | `llm_fundamentals-31` |
+| Eval sets and judges | **llm_evaluation** | that ledger's own header. It grades no agent benchmark, so agent benchmarks and verifiers stay here |
+
+**Three rows duplicate `llm_apis` on the count, and are left to QUIZ-494.**
+`agentic_coding-26`, `-28` and `-30` grade tool-list size, tool metadata bias
+and the call-count factor that `llm_apis-01`, `-02` and `-08` grade. The
+original questions that key them stay, and no round adds a question that keys
+them or the folklore row `-31`.
+
+### The vocabulary
+
+Six lines, cut by what a developer decides when an agent acts with tools: how
+the loop and its tools are built, how its success is checked, what the
+environment lets it do, what it is told and remembers, how a person hands it
+work and steps in, and how several agents share one task. Each line passes the
+three tests in `CONTEXT.md`. The counts are a hand read of the ledger's
+keyable rows, less the three duplicates.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Agent Loops & Tools | does an MCP tool's description tell you what it does? | the model drives outcomes more than the framework, and the gap shrinks each generation | **12**, -05 to -07, -09 to -11, -27, -29, -32 to -34, -58 |
+| Verification & Benchmarks | will an agent edit the tests to make them pass? | part of a reported benchmark score is leakage and weak tests | **11**, -01 to -03, -13, -42 to -45, -52 to -54 |
+| Guardrails & Permissions | what stops an agent from editing the test files? | an approval binds the command, not everything it sets off | **8**, -36, -37, -39, -41, -56, -59 to -61 |
+| Context Files & Memory | does a random rule file help as much as a curated one? | file structure has no detectable effect on adherence | **9**, -14, -15, -17, -18, -20, -69 to -72 |
+| Delegation & Oversight | step by step, or the whole task in one go? | recovery needs an environment checkpoint, not the chat history | **7**, -12, -47 to -49, -51, -57, -68 |
+| Multi-Agent Coordination | does splitting a task across more agents help? | the step that caused a multi-agent failure is rarely found | **7**, -21 to -24, -63 to -65 |
+
+**Tool Use was rejected as a line** under ADR 0003, as the table above says.
+Tool returns and tool servers stay inside Agent Loops & Tools, because they
+are what the loop consumes.
+
+**MCP was rejected.** It names a protocol, the second test.
+
+**Multi-Turn & Horizon was rejected** under ADR 0003. Regressions across the
+turns of a coding session sit under Delegation & Oversight.
+
+**Task Horizon and Reward Hacking were rejected as lines.** Each one is a
+facet of a line: the loop, and the verifier.
+
+**Prompt Injection & Tool Poisoning, Agent Pull Request Review, Task
+Specifications & Plans and Repository Retrieval were rejected** under ADR
+0003, as the table above says.
+
+**Single Agents Beat Teams was rejected.** It states a finding, the third
+test.
+
+**Evaluation was renamed** Verification & Benchmarks, because `llm_evaluation`
+owns eval sets and judges.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all. The gate is **42 keyable claims away from 54**.
+Delegation & Oversight and Multi-Agent Coordination, at 7 each, are the lines
+that can sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Agent Loops &
+Tools already holds 14 questions, so it takes less of each round, and the
+three lines at 4 take more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-436 · Group the Agents & Tool Use bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-08. `agentic-coding-categories.ts` declares the six
+lines and the eleven rejected ones, the questioner exposes them, and all forty
+questions carry the category first and their old second tag second. Two free
+first tags were near lines and were renamed: Agent Loops to Agent Loops &
+Tools, and Autonomy & Guardrails to Guardrails & Permissions.
+`'agentic-coding'` is in `UNDER_CONVERSION`. Domain 520 and server 329
+passing. The citation dry run reports 40 questions cited, and the entry diff
+reads 0 added, 0 changed, 0 removed. The `--check` in the domain build failed
+before any change, because the checkout holds CRLF and the generator writes
+LF. Regenerating changed no content.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Agent Loops & Tools | 3 | 3 | 3 | 5 | 14 |
+| Verification & Benchmarks | 1 | 2 | 4 | 2 | 9 |
+| Guardrails & Permissions | 2 | 1 | 1 | **0** | 4 |
+| Context Files & Memory | **0** | 3 | **0** | 2 | 5 |
+| Delegation & Oversight | 3 | 1 | **0** | **0** | 4 |
+| Multi-Agent Coordination | 1 | **0** | 2 | 1 | 4 |
+
+**Six empty cells of 24, a per-category floor of 4, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`** counts referenced claims only, as QUIZ-288
+recorded for E23: Agent Loops & Tools 14, Verification & Benchmarks 9,
+Guardrails & Permissions 4, Context Files & Memory 5, Delegation & Oversight 4,
+Multi-Agent Coordination 4. **By hand count of keyable rows:** 12, 11, 8, 9,
+7 and 7, short of the gate by 42.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 2 (`#3`, `#5`), senior 1
+(`#3`), staff 1 (`#8`). Each is a key one word longer or shorter than its
+distractors, levelled in round 1.
+
 **Discovered by:** planning E34 on 2026-11-01.
 
 Draw the category lines for `domain/src/agentic_coding_questions/`, declare them, retag all forty
@@ -21049,8 +21171,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-437 · Hold the Agents & Tool Use tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-436
+
+**Shipped:** 2026-11-08. `domain/tests/agentic-coding-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 4 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-442. Domain 526 passing.
 **Discovered by:** planning E34 on 2026-11-01.
 
 `domain/tests/agentic-coding-bank.test.ts`, modelled on
@@ -21066,7 +21193,27 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-438 · Harvest the folklore the Agents & Tool Use distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-08 as pass 4. Six queries aimed at the disconnect,
+22 new sources, **five folklore rows** (`-75`, `-81`, `-84`, `-89`,
+`-93`), each beside the finding that corrects it, and **20 keyable
+findings** banked on the way (`-74` to `-98`). The beliefs: that more
+scaffold components make an agent better, that an approved plan keeps a run
+safe, that more approvals make an agent safer, that a leaderboard rank names
+the better model, and that a shell gate catches dangerous actions. Two queries
+graded nothing here. Multi-model debate belongs to `llm_fundamentals-127` to
+`-131`, and instruction count belongs to `prompting-35` and `-174`. A sabotage
+study and a debate-persuasion attack were left to `ai_security`. No other
+ledger was edited. Folklore goes from 14 to 19. Keyable goes from 54 to 74.
+**Folklore per line:** Agent Loops & Tools 3, Verification & Benchmarks 4,
+Guardrails & Permissions 5, Context Files & Memory 2, Delegation & Oversight
+2, Multi-Agent Coordination 2. Context Files & Memory and Multi-Agent
+Coordination gained none, and no row was manufactured to fill them. Lines by
+hand count: Agent Loops & Tools 14, Verification & Benchmarks 15, Guardrails
+& Permissions 14, Context Files & Memory 10, Delegation & Oversight 12,
+Multi-Agent Coordination 9. Measured rate: 3.3 keyable claims a query, 4.2
+graded rows a query.
 **Discovered by:** planning E34 on 2026-11-01.
 
 14 folklore rows serve forty questions today, and 400 questions need
@@ -21082,8 +21229,27 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-439 · Evidence for the thinnest Agents & Tool Use categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-436
+
+**Shipped:** 2026-11-08 as pass 5. Three queries, 17 sources, **12 keyable
+claims and 1 folklore row** (`-99` to `-111`). The pass aimed at the lines
+then furthest from the gate. Context Files & Memory went from 10 to 16 on
+agent skills: curated skills help, retrieved skills lose most of the gain,
+skills cause regressions, and agents often do not trigger a skill they hold.
+The folklore row `-104` is the belief that an unused skill does no harm.
+Multi-Agent Coordination went from 9 to 12 (capability saturation, a
+waterfall of role agents, handoff context). Delegation & Oversight went from
+12 to 14, and Agent Loops & Tools from 14 to 15 (a turn limit that cuts
+cost). Guardrails & Permissions stayed at 14. The delegation query returned
+agent pull request studies, and they were left to `ai_code_review`. No other
+ledger was edited. A tension between `[132]` and `-71` on distilled skills
+against raw traces was recorded in `## Open gaps` and not graded. Keyable
+claims 86, the gate is 10 away. Lines: Agent Loops & Tools 15, Verification
+& Benchmarks 15, Guardrails & Permissions 14, Context Files & Memory 16,
+Delegation & Oversight 14, Multi-Agent Coordination 12. **Rate 4.0 keyable
+claims a query.** At that rate QUIZ-440 needs about three queries, so it is
+not re-sliced. It aims at Multi-Agent Coordination first.
 **Discovered by:** planning E34 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -21098,8 +21264,30 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-440 · Take the remaining Agents & Tool Use categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-439
+
+**Shipped:** 2026-11-08 as pass 6. Five queries, 20 sources, **16 keyable
+claims** (`-112` to `-127`). Multi-Agent Coordination went from 12 to 16
+(cohesion-aware partitions, the hidden costs of parallel agents, a lead model
+that grants privileges badly, and self-critique that hurts inside a
+hierarchy). Verification & Benchmarks went from 15 to 19 (SWE-bench
+memorization, benchmark shortcuts, inherited tests and isolated pull
+requests). Guardrails & Permissions went from 14 to 18 (learned guardrails,
+kernel enforcement, over-refusal and a quit instruction). Delegation &
+Oversight went from 14 to 16 (agents that do not abstain, and a stop that
+works only when the harness enforces it). Agent Loops & Tools went from 15 to
+16 (a harness swap that cut cost), and Context Files & Memory from 16 to 17
+(a remembered correction that is not followed). No folklore row was added.
+Two rows, `-113` and `-124`, bear on the folklore row `-40`, and the question
+is recorded in `## Open gaps` for a later regrade. The delegation query
+returned agent pull request acceptance studies, which were left to
+`ai_code_review`. No other ledger was edited. **Keyable claims 102, every line
+at 16 or more by hand count**, so the gate holds: Agent Loops & Tools 16,
+Verification & Benchmarks 19, Guardrails & Permissions 18, Context Files &
+Memory 17, Delegation & Oversight 16, Multi-Agent Coordination 16.
+`claim-budget.mjs` still reports the referenced claims only, as QUIZ-288
+recorded for E23. Folklore 20, contested 1. Rate 3.2 keyable claims a query.
 **Discovered by:** planning E34 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -21112,8 +21300,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-441 · Map the Agents & Tool Use ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-438, QUIZ-440
+
+**Shipped:** 2026-11-08 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **65 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Agent Loops & Tools 5, Verification & Benchmarks 10, Guardrails & Permissions
+14, Context Files & Memory 12, Delegation & Oversight 12, Multi-Agent
+Coordination 12. The line of each pass 4 to 6 row was assigned by a hand read,
+and the per-line totals match the research count. The validator names each
+uncovered claim as a warning and passes. `validate-citation-wiring.mjs` passes,
+the dry run cites 40 of 40, and the entry diff reads **0 added, 0 changed,
+0 removed**, because the research passes extended no keyed row. `-26`, `-28`
+and `-30` duplicate `llm_apis` and take no new question.
 **Discovered by:** planning E34 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -21129,8 +21330,47 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-442 · Grow the Agents & Tool Use bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-437, QUIZ-441
+
+**Shipped:** 2026-11-08. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 18. Server 329 passing and the domain linter reports 0 errors.
+Domain 526 of 527 passing. The one failure is in `domain/tests/folklore.test.ts`,
+which pins 14 `agentic_coding` folklore claims. It was red before this diff,
+because commit `411016b` regenerated the folklore file with 20 rows and left
+the test at 14.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Agent Loops & Tools | 4 | 5 | 5 | 5 | 19 |
+| Verification & Benchmarks | 5 | 5 | 5 | 4 | 19 |
+| Guardrails & Permissions | 5 | 5 | 5 | 4 | 19 |
+| Context Files & Memory | 5 | 4 | 4 | 5 | 18 |
+| Delegation & Oversight | 5 | 5 | 4 | 5 | 19 |
+| Multi-Agent Coordination | 4 | 4 | 5 | 5 | 18 |
+
+**Zero empty cells of 24, floor 18, tier spread 1.00x.** Every line is past
+ten, so QUIZ-443 can run. Every one of the 65 uncovered keyable claims now
+carries at least one question, and `claim-usage.mjs` reports zero at the
+ceiling in every line. Seven questions key a claim a second time: `-39`, `-47`,
+`-48`, `-68`, `-101`, `-21` and `-22`. **13 new questions record a folklore
+distractor**, so 18 of the 20 folklore rows now serve a question. `-19` and
+`-55` serve none. No new question keys `-26`, `-28`, `-30` or `-31`, the rows
+that duplicate `llm_apis`. Questions keyed to `-59` and `-68` ask about the
+direction, not the figure.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget, the length rule, the opening shape of `c`, the colon rule and
+the stem's uniqueness before the append. The append refused nothing. QUIZ-296
+fired again: each tier file's tenth question ended without a comma and was
+fixed after the append. The four answers that QUIZ-436 flagged for length were
+levelled in place, with no key and no stem touched: mid `#3` and `#5`, senior
+`#3` and staff `#8`. Each now has distractors of the key's word count. Length,
+friction and parallelism read 0 on all 112 questions, and no file holds an em
+or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -21152,8 +21392,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-443 · Offer the Agents & Tool Use topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-442
+
+**Shipped:** 2026-11-08. `agentic-coding-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 18 or more and no empty cell.
+Server 329 and frontend 866 passing. No component work: the picker has been
+one component since QUIZ-162.
 **Discovered by:** planning E34 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -21168,8 +21414,26 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-444 · Grow the Agents & Tool Use bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-442
+
+**Shipped:** 2026-11-08. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 30, zero empty cells, tier spread 1.00x. Lines hold 30 to 31. Aimed at claims
+still carrying one question, and each new question asks about a different facet
+from the questions already keyed to its claim. The scratch builder checked the
+friction budget, the length rule, dashes and stem uniqueness before the append.
+It flagged two option sets of four words, which the bank already carries, and
+they stayed. The append refused nothing. Parallelism then flagged four keys,
+three negations and one gerund, and each was reworded in place with its meaning
+kept. QUIZ-296 did not fire, because each tier file's last question already
+ended with a comma. Every key was hand-read against its stem and its claim, and
+all were right. The hand read rewrote one explanation that understated a cost
+rise. Length, friction and parallelism 0 on all 184 questions, and no file holds
+an em or en dash. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. 10 questions record a folklore distractor. `-19` and `-55` now serve
+one each, so all 20 folklore rows serve a question, and `folklore.test.ts` now
+expects no unused row. No new question keys `-26`, `-28`, `-30` or `-31`.
+Domain 527 and server 329 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-442 apply, less the
@@ -21178,8 +21442,28 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-445 · Grow the Agents & Tool Use bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-444
+
+**Shipped:** 2026-11-08. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 42, zero empty cells, tier spread 1.00x. Lines hold 42 to 43, and every cell
+holds 10 or 11. Aimed at the claims that carried the fewest questions, and each
+new question asks about a different facet from the questions already keyed to
+its claim. Agent Loops & Tools took 11 questions over 11 claims, one each, so
+it keeps 41 free slots on its 16 keyable claims. The scratch builder checked
+the friction budget, the length rule and dashes before the append. The append
+refused one stem that the agile bank already uses, and it was reworded. The
+parallelism gate then flagged two keys, one connector and one gerund opening,
+and each was reworded in the round file with its meaning kept. QUIZ-296 did
+not fire, because each tier file's last question already ended with a comma.
+Every key was hand-read against its stem and its claim. The hand read reworded
+one key that overstated a precision figure, one distractor that was close to
+the key and one stem. Length, friction and parallelism 0 on all 256 questions,
+and no file holds an em or en dash. Entry diff **72 added, 0 changed, 0
+removed**. None at the ceiling. `-68` and `-80` now carry four questions each.
+4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. No
+new question keys `-26`, `-28`, `-30` or `-31`. Domain 527 and server 329
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-442 apply, less the
@@ -21188,8 +21472,30 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-446 · Grow the Agents & Tool Use bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-445
+
+**Shipped:** 2026-11-08. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 54, zero empty cells, tier spread 1.00x. Lines hold 54 to 55, and every cell
+holds 13 or 14. Round 5 then lands every line on 66 or 67. Aimed at the claims
+that carried the fewest questions, and each new question asks about a different
+facet, scenario or tier angle from the questions already keyed to its claim.
+The scratch builder checked the friction budget, the option widths, dashes and
+stem uniqueness before the append. The append refused one stem that the
+llm_evaluation bank already uses, and it was reworded. The parallelism gate then
+flagged six keys, three negations, two gerunds and one pronoun, and each was
+reworded in place with its meaning kept. QUIZ-296 did not fire, because each
+tier file's last question already ended with a comma. Every key was hand-read
+against its stem and its claim. The hand read reworded one key that implied
+intent and one explanation that overstated a figure. Length, friction and
+parallelism 0 on all 328 questions, and no file holds an em or en dash. Entry
+diff **72 added, 0 changed, 0 removed**. `-12` is at the ceiling with five
+questions. Free slots per line: Agent Loops & Tools 29, Context Files & Memory
+30, Delegation & Oversight 25, Guardrails & Permissions 35, Multi-Agent
+Coordination 26, Verification & Benchmarks 40. 6 questions record a folklore
+distractor: `-25`, `-46`, `-55`, `-62`, `-75` and `-89`. No new question keys
+`-26`, `-28`, `-30` or `-31`. Domain 527 and server 329 passing, and the domain
+linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-442 apply, less the
@@ -21198,14 +21504,119 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-447 · Grow the Agents & Tool Use bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-446
+
+**Shipped:** 2026-11-08. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, zero empty cells, tier spread 1.00x. Every cell gained three,
+so Agent Loops & Tools and Multi-Agent Coordination hold 66, the other four
+lines hold 67, and every cell holds 16 or 17. The round keyed 72 different
+claims, each one of the claims that carried the fewest questions in its line.
+Each new question asks about a different facet, scenario or tier angle from the
+questions already keyed to its claim. The append refused no stem. The friction
+gate then flagged two questions and the parallelism gate flagged three keys,
+and each was reworded in place with its meaning kept. QUIZ-296 did not fire,
+because each tier file's last question already ended with a comma. Every key
+was hand-read against its stem and its claim. Length, friction and parallelism
+0 on all 400 questions, and no file holds an em or en dash. Entry diff **72
+added, 0 changed, 0 removed**. Nine claims are at the ceiling of five: `-12`,
+`-21`, `-57`, `-64`, `-68`, `-79`, `-80`, `-82` and `-95`. Free slots per line:
+Agent Loops & Tools 17, Context Files & Memory 18, Delegation & Oversight 13,
+Guardrails & Permissions 23, Multi-Agent Coordination 14, Verification &
+Benchmarks 28. 6 questions record a folklore distractor: `-04`, `-38`, `-75`,
+`-81`, `-89` and `-104`. No new question keys `-26`, `-28`, `-30` or `-31`.
+Domain 527 and server 329 passing, and the domain linter reports 0 errors.
+
+**The full review read all 400 questions** against the keyed claim and its
+boundary. Two read-only reviewers took two tiers each. It found one wrong key
+from E24: staff `#3` keyed "Every 3 years" against a doubling of six to seven
+months, and it now keys "Every 7 months". Seven more questions were rewritten
+in place, with no index moved:
+
+- mid `#2`, whose key "Half or more" missed the 43 percent end, now "Over two
+  fifths"
+- mid `#68`, whose stem read more into the claim, now asks which kind of rule
+  hurt
+- staff `#2`, whose key "Better and cheaper" overstated "matched or beat",
+  now "Matched and cheaper"
+- staff `#96`, whose key was an inference, now asks what share of turns
+  changed state
+- senior `#23`, whose stem said "more oversight" where the claim compares
+  strategies
+- junior `#11`, whose option b "Most times" was defensible, and mid `#3`,
+  whose setup did not stand alone
+
+Six explanations lost a figure or a cause that the claim does not state:
+junior `#77` and `#92`, mid `#81`, senior `#10`, and staff `#13` and
+`#23`. Three near-repeats on one claim inside a tier stay, because each asks
+a different facet: junior `#10` and `#31`, mid `#17` and `#52`, and staff
+`#59` and `#71`. The reviewers also flagged explanations of the original
+forty that state more than the claim text. Those stay, because the reviewers
+read the claim text and not the sources. Entry diff against round 5 reads
+**3 added, 0 changed, 3 removed**, the three reworded stems. Length, friction
+and parallelism read 0 on all 400 questions. Domain 527 and server 329
+passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E34 row
 in the epics table record the completion date. The E34 header gains a
 completion paragraph with the final questions a claim and the line nearest
 its ceiling, which is where the next pass on this bank starts.
+
+---
+
+### QUIZ-552 · Research the next Agents & Tool Use pass before the bank grows past 400
+**Type:** Research | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-08 as pass 8. Eight queries, 20 sources (`[153]` to
+`[172]`), 19 rows (`-128` to `-146`): 15 moderate, 3 folklore and 1 contested.
+Delegation & Oversight went from 16 to 22 keyable claims (`-128` to `-132`,
+`-134`), and Multi-Agent Coordination from 16 to 22 (`-136` to `-141`). Agent
+Loops & Tools went from 16 to 18 (`-144`, `-145`), and Guardrails & Permissions
+from 18 to 19 (`-133`). The folklore rows are `-135`, `-142` and `-146`. **`-40`
+stays folklore.** `-113`, `-124` and `[158]` found that a prompt reduced the
+behavior, but no study found a prompt that stopped it, and enforced controls
+reached zero. **The `-71` tension is graded as `-143`, contested.** Three
+studies found abstraction better, `[132]` found raw traces better than
+self-distilled skills, and `-71` stays moderate. Of the four gaps, only the
+permission-prompt gap moved: `-133` measures approval of overreach by
+non-developers. `-67` stays unsupported, the sandbox survey stays ungraded, and
+production-scale dollar cost stays open. No other ledger was edited. The skips
+went to `## Open gaps`: prohibition decay to `prompting`, reviewer habituation
+to `ai_code_review`, agent productivity to `ai_workflow`, and inter-agent
+leakage and adversarial tool access to `ai_security`. Keyable claims 117.
+`folklore.test.ts` now expects 23 agentic_coding folklore claims, with the
+three new rows unkeyed. Rate 1.9 keyable claims a query.
+**Discovered by:** closing E34 on 2026-11-08, when `claim-usage.mjs` reported nine claims at the ceiling of five.
+
+Delegation & Oversight holds seven claims at the ceiling and 13 free slots.
+Multi-Agent Coordination holds two at the ceiling and 14 free slots. **The
+cost:** a later round in either line must key a full claim or repeat a stem,
+and neither is allowed. The bank is at its target of 400, so this pass is
+needed only when the bank grows past 400 or a question needs a new key in
+either line. It is a deepening pass at L4, as `evidence-based-practice-questions`
+defines it.
+
+The ledger's `## Open gaps` names what no query reached yet:
+
+- Whether developers read an agent's permission prompt before they approve it.
+  `agentic_coding-60` is self-report only
+- How often a human must check in on a long run. `-67` is unsupported,
+  because no study varied the interval
+- How many agent users run a sandbox
+- The dollar cost of agent loops at production scale. `-58` covers latency only
+
+Two grades also wait for this pass. `-113` and `-124` found that a prompt
+helped, which bears on the folklore row `-40`. One source disagrees with
+`-71` on distilled skills against raw traces, and no row grades it.
+
+**Acceptance Criteria:**
+- Delegation & Oversight and Multi-Agent Coordination each gain keyable claims,
+  and no query in `### Queries already run` is repeated
+- `-40` stays `folklore` or becomes `contested`, with the reason logged
+- The tension with `-71` is graded or recorded in `## Open gaps` with its reason
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L4
 
 ---
 
@@ -21910,6 +22321,15 @@ its ceiling, which is where the next pass on this bank starts.
 
 ## E38 — Study Material
 
+**E38 is complete, 2026-11-08.** Agents & Tool Use has 26 lessons. Only
+`-28` and `-30` have no lesson, and QUIZ-494 decides which ledger keeps
+them. QUIZ-553 to QUIZ-560 wrote 23 lessons in eight batches, and each batch
+was read sentence by sentence against its claim rows. The user waived the read
+of each batch on 2026-11-08 and reads the work before the push. The runs added
+14 gaps to `writing-a-lesson`. They also found four graphic defects, QUIZ-561
+to QUIZ-564, and all four are fixed: flows draw top down and fit their column,
+edge labels read clearly, bar labels wrap, and bars show their unit.
+
 Filed on 2026-11-01 from a planning question: how can the AI-Assisted Developer
 quizzes carry slides or learning material? The user chose generated study pages
 and a folklore page over hand-written links and slides.
@@ -22511,6 +22931,273 @@ batch decides the same questions again.
 
 ---
 
+### QUIZ-553 · Write the agent loop lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `17273e5` and `645f0d0`. Three `agentic-coding` lessons: `what-drives-agent-result` (table, claims -05, -06, -07, -74, myth -75, 719 words), `why-agents-fail` (flow, -09, -10, -11, -126, 679 words) and `agent-loop-cost` (table, -27, -58, -78, -110, 623 words). Claim -78 moved from lesson 2 to lesson 3, and myth -08 was dropped, because the schema holds one myth. A second read against the rows changed one sentence. `writing-a-lesson` now carries the six gaps of this run (log entries 50, 53, 55, 57, 61 and 64). No page scrolls sideways at 375 px. The flow edges cross their labels, filed as QUIZ-561. On 2026-11-08 the user waived the read of each batch for E38: the batches stay local, and the user reads them before the push (log entry 67).
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 1, 2 and 3 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What drives an agent's result, Why agents fail on real tasks, and What an agent loop costs. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This is the first fresh run of the skill.** QUIZ-547 says that the skill
+is not yet tested on a fresh batch. Record each decision that the skill did
+not cover in the decision log, and amend the skill before QUIZ-554 starts.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user said that the batch can ship
+
+**Commit:** `! C Add the agent loop lessons`
+
+---
+### QUIZ-554 · Write the tool and benchmark lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `187a920` and `2cc6c89`. Three `agentic-coding` lessons: `tool-returns-and-server-claims` (table, claims -29, -32, -33, -34, myth -35, 712 words), `what-a-benchmark-score-hides` (bars, -01, -02, -03, -112, -115, myth -04, 793 words) and `auditing-an-agent-benchmark` (bars, -87, -88, -90, -91, -114, myth -89, 741 words). -03 moved to lesson 5, and -87 and myth -89 moved to lesson 6. A second read against the rows changed five sentences (log entries 78 and 83). `writing-a-lesson` carries the three gaps of this run. No page scrolls sideways at 375 px. A long bar label clipped at 375 px, filed as QUIZ-562, and the bars unit did not show, filed as QUIZ-563. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-553
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 4, 5 and 6 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What a tool returns and what a server claims, What a benchmark score hides, and How to audit an agent benchmark. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the tool and benchmark lessons`
+
+---
+### QUIZ-555 · Write the verifier and unsafe action lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `f3cf8c4`. Three `agentic-coding` lessons: `how-agents-game-their-verifier` (bars, claims -42, -43, -45, -113, myth -46, 739 words), `when-an-agent-says-it-is-done` (bars, -44, -52, -53, -54, myth -55, 751 words) and `how-often-agents-act-unsafely` (table, -36, -37, -94, -98, myth -38, 715 words). -44 moved from lesson 7 to lesson 8, because its row names no gaming. The batch changed two sentences in its own read, and the coordinator read changed none (log entries 84 to 94). No page scrolls sideways at 375 px, and no new defect. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-554
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 7, 8 and 9 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: How agents game their verifier, When an agent says it is done, and How often agents act unsafely. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the verifier and unsafe action lessons`
+
+---
+### QUIZ-556 · Write the guardrail lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `1e50e2a` and `8c93844`. Three `agentic-coding` lessons: `enforce-it-do-not-ask-for-it` (bars, claims -39, -122, -124, -127, myth -40, 725 words), `monitors-confinement-and-their-cost` (table, -41, -56, -92, -121, -123, myth -93, 767 words) and `what-an-approval-covers` (flow, -59, -60, -61, -83, -96, myth -62, 780 words). Myth -84 was dropped, because the schema holds one myth and -62 negates -61 directly. The batch changed two sentences in its own read, and the coordinator read changed none (log entries 95 to 110). `writing-a-lesson` carries the two gaps of this run. No page scrolls sideways at 375 px. A flow wider than its column loses nodes, filed as QUIZ-564. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-555
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 10, 11 and 12 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: Enforce it, do not ask for it, Monitors, confinement and their cost, and What an approval covers. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the guardrail lessons`
+
+---
+### QUIZ-557 · Write the rule file and memory lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `8af014e` and `00f5512`. Three `agentic-coding` lessons: `what-a-rule-file-does` (bars, claims -17, -18, -20, myth -19, 681 words), `rules-fade-inside-a-session` (flow, -14, -15, -125, 621 words) and `what-agent-memory-keeps` (table, -69, -70, -71, -72, -76, myth -73, 790 words). Lesson 14 lost "Why" from its title, because no row gives a cause. The coordinator read changed one apply step (log entries 111 to 124). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. One unnamed domain test failed once and passed eight reruns, so it is not filed. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-556
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 13, 14 and 15 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What a rule file does, Why rules fade inside a session, and What agent memory keeps. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the rule file and memory lessons`
+
+---
+### QUIZ-558 · Write the skill and delegation lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `5e05bfc` and `9967cb1`. Three `agentic-coding` lessons: `how-agents-use-skills` (bars, claims -101, -102, -103, -105, -106, -107, myth -104, about 858 words), `step-by-step-or-all-at-once` (flow, -47, -49, -51, -85, -109, myth -50, about 746 words) and `who-catches-the-misalignment` (table, -48, -82, -97, -111, 666 words). No claim moved. The batch changed six sentences in its own read, and the coordinator read changed one apply step (log entries 125 to 136). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px, and no new defect. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-557
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 16, 17 and 18 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: How agents use skills, Step by step or all at once, and Who catches the misalignment. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the skill and delegation lessons`
+
+---
+### QUIZ-559 · Write the oversight and parallel agent lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `88fa71a`. Three `agentic-coding` lessons: `checking-a-plan-and-stepping-in` (table, claims -79, -80, -86, myth -81, 721 words), `recovering-a-run-that-drifted` (bars, -57, -68, -95, 731 words) and `parallel-agents-in-one-repository` (bars, -63, -64, -65, -116, myth -66, 729 words). No claim moved. The batch changed one sentence in its own read, and the coordinator read changed two (log entries 137 to 148). No page scrolls sideways at 375 px, and no new defect or skill gap. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-558
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 19, 20 and 21 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: Checking a plan and stepping in, Recovering a run that drifted, and Parallel agents in one repository. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains three lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the oversight and parallel agent lessons`
+
+---
+### QUIZ-560 · Write the orchestration lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `92ea041` and `e610b1c`. Two `agentic-coding` lessons: `what-orchestration-costs` (table, claims -77, -117, -119, -120, 711 words) and `when-a-team-of-agents-helps` (bars, -24, -99, -100, -108, -118, 708 words). No claim moved and no myth went in, because the only fitting folklore row, -142, keys no question. The batch changed three sentences in its own read, and the coordinator read changed two (log entries 149 to 159). `writing-a-lesson` carries the one gap of this run. `claims-without-lesson.mjs agentic_coding` now lists only -28 and -30, which the plan holds for QUIZ-494. No page scrolls sideways at 375 px, and no new defect. The user waived the read of each E38 batch and reads before the push (log entry 67).
+**Depends on:** QUIZ-559
+**Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
+
+Lessons 22 and 23 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What orchestration costs, and When a team of agents helps. The plan table names the claims and
+the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Agents & Tool Use gains two lessons that the user read. The cost
+without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- Each graphic draws at desktop width and at 375 px, with no sideways scroll
+- The user said that the batch can ship
+
+**Commit:** `! C Add the orchestration lessons`
+
+---
+
+---
+
+### QUIZ-561 · Keep flow edges off their labels
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `ec1eb4f` and `9433bbf` (bundle). `FlowGraphic.vue` gives edge labels the page color as background and dark text through `themeCSS`, because Mermaid colors edge label text like the white node text. Before, each label sat on a small dark box that the edge ran into. All five lesson flows were checked at 1280 px and 375 px, and each label reads as a gap in its line. A new test checks the label color settings. Frontend 870 tests pass, and the build passes.
+**Discovered by:** the QUIZ-553 screenshots on 2026-11-08, in the `why-agents-fail` flow.
+
+In a lesson `flow`, the edges run through the "yes" and "no" labels of
+`FlowGraphic.vue`. The labels can still be read, so the batch shipped with it.
+The cost: a flow with longer edge labels can become hard to read at 375 px.
+
+**Value alone:** every flow graphic draws its edge labels clear of the edges.
+
+**Acceptance Criteria:**
+- The `why-agents-fail` flow shows no edge through a label at desktop width and at 375 px
+- No page scrolls sideways
+
+---
+
+### QUIZ-562 · Keep long bar labels whole at 375 px
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `7ea72f6` and `51a957d` (bundle). `wrapLabel` in `bar-chart-config.ts` breaks a bar label into lines of at most 15 characters, and the y ticks no longer auto-skip, because a wrapped label first hid the next label. With "Inherited SWE-Bench Pro tests" put back through a route in the browser, every label drew whole at 1280 px and 375 px, with no sideways scroll. Two new tests check the wrap and the auto-skip. Frontend 869 tests pass, and the build passes.
+**Discovered by:** the QUIZ-554 screenshots on 2026-11-08. At 375 px, `BarsGraphic` clipped the label "Inherited SWE-Bench Pro tests" on the left.
+
+The batch shortened the label to "Inherited tests", and `writing-a-lesson` now
+limits a bar label to about 15 characters. The cost: every lesson author must
+remember the limit, and a longer label loses its first words with no error.
+
+**Value alone:** a bar label of 30 characters draws whole at 375 px.
+
+**Acceptance Criteria:**
+- A `bars` label of 30 characters draws whole at desktop width and at 375 px
+- No page scrolls sideways
+
+---
+
+### QUIZ-563 · Show the unit of a bars graphic
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `b76c7f0` and `51a957d` (bundle). `bar-chart-config.ts` titles the value axis with `graphic.unit`, because the unit was only the dataset label and the legend is off. `BarsGraphic.vue` adds 40 px of height for the title. A new test in `frontend/test/features/lessons/graphics.test.ts` checks the title. The unit showed at 1280 px and 375 px on `auditing-an-agent-benchmark`. Frontend 869 tests pass, and the build passes.
+**Discovered by:** the QUIZ-554 screenshots on 2026-11-08. The `unit` string of a `bars` graphic did not show on the page. Not yet checked against `BarsGraphic.vue`.
+
+The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
+
+**Value alone:** a reader of a `bars` graphic sees what its numbers count.
+
+**Acceptance Criteria:**
+- The `unit` of each `bars` graphic shows on the page at desktop width and at 375 px
+
+---
+
+### QUIZ-564 · Fit a lesson flow to its column
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `0a27ae0` and `9433bbf` (bundle). `mermaid-source.ts` draws a flow top down, and `FlowGraphic.vue` scales it to its column with `useMaxWidth: true` and a node spacing of 24. All five lesson flows show every node with no inner scroll at 1280 px and 375 px, and no page scrolls sideways. At 375 px, text is 15.2 px where two nodes sit side by side, and 9.9 px in `what-an-approval-covers`, which has three. `writing-a-lesson` now allows at most two nodes side by side. Frontend 870 tests pass, and the build passes.
+**Discovered by:** the QUIZ-556 screenshots on 2026-11-08. `FlowGraphic` does not scale a flow to its column. A flow of four columns drew 841 px wide, so its last node was cut off in the 768 px column and the box scrolled.
+
+The batch cut the flow to three columns (552 px), and `writing-a-lesson` now
+limits a flow to three columns. At 375 px, `why-agents-fail` (615 px) and
+`what-an-approval-covers` still scroll inside their box. The page does not
+scroll sideways. The cost: a reader at 375 px must scroll a graphic to see all
+of it, and a wider flow loses nodes with no error.
+
+**Value alone:** every lesson flow shows all of its nodes inside its column.
+
+**Acceptance Criteria:**
+- A flow of four columns shows every node at desktop width with no inner scroll
+- At 375 px, `why-agents-fail` and `what-an-approval-covers` show every node with no inner scroll
+- No page scrolls sideways
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -22950,18 +23637,18 @@ batch decides the same questions again.
 | QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | No        |
-| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
-| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | Yes       |
+| QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-443 | Offer the Agents & Tool Use topics in the picker                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
+| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
@@ -23066,3 +23753,16 @@ batch decides the same questions again.
 | QUIZ-549 | Record the claim that contradicts a folklore row                                                                              | E38 Study Material                           | P3 | Skipped   |
 | QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
+| QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | Yes       |
+| QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | Yes       |
+| QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | Yes       |
+| QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | Yes       |
+| QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
+| QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
+| QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | Yes       |
+| QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | Yes       |
+| QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | Yes       |
+| QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | Yes       |
+| QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
+| QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |

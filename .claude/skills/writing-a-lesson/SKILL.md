@@ -136,9 +136,27 @@ graphic that shows the mechanism:
 - Use a `table` for setups with different baselines (log entry 4).
 - Do not put values from different studies on one axis.
 - Do not draw a graphic that only repeats the text (log entries 17 and 34).
+- Do not use `bars` for a claim whose values are ranges or bounds, such as
+  "70 to 80" or "under 20". One bar misstates a range (log entry 55).
+- Draw one graphic a lesson, in `show`. QUIZ-553 used one for each lesson, and
+  the build accepts no evidence graphic (log entry 53).
+- If the claims of a lesson share no one mechanism, draw the claim that has a
+  mechanism. Keep the other claims in the prose (log entry 57). If the claims
+  with a mechanism have no value or structure to draw, a descriptive claim can
+  carry the graphic (log entry 115).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
-lesson claims directly (log entries 6 and 7).
+lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
+plan names two, use the one whose boundary names a study of the lesson claims,
+and log the other one as dropped (log entry 50). If both boundaries do, use the
+myth that is the direct negation of a lesson claim (log entry 98).
+
+Move a claim to another lesson of the plan instead of a drop when the move lets
+it serve that lesson's mechanism or myth. Log the move, and update the plan
+table (log entry 73).
+
+To point to another lesson, write one sentence that names its topic. Add no
+link and no claim of the other lesson (log entry 61).
 
 ### 3. Read each claim row and its boundary
 
@@ -155,6 +173,9 @@ rules from the log:
 - Give a number from the boundary with its model name. Do not compute a gain (log
   lines 11 and 35).
 - State the limit of a claim if a reader can apply it too widely (log entry 18).
+- Say "one study" only where the boundary says so. The Sources column counts
+  sources, not studies of one finding, so a source count is no study count
+  (log entries 148 and 156).
 
 ### 4. Write the lesson in the blog voice
 
@@ -171,6 +192,9 @@ Put humor only in openings and framing, never in a finding (log entry 39). If a
 lesson is short of 600 words, add framing that states no finding (log entries 40
 and 47). Give an `apply` step a `claimId` only if that claim supports the step.
 The page labels a step with no claim as ungraded advice (log entries 13 and 20).
+A descriptive row, such as an interview study, supports a step only when the step
+names the practice as observed ("as experienced developers did"), not as one that
+works best (log entry 133).
 
 ### 5. Check each sentence against its row
 
@@ -201,6 +225,19 @@ tests (log entry 23). In `9cb5535` these were the files:
 Start the app, and look at each lesson at desktop width and at 375 px. Make sure
 that no page scrolls sideways. Save the screenshots with the installed
 `playwright` and a tall viewport (log entry 26).
+
+If a server that you did not start already runs on port 3000, do not stop it.
+It can serve an old build. Start `server/src/app.js` on another port from a
+script, and send the Playwright calls for port 3000 to that port (log entry 64).
+`app.js` loads the domain build once at start, so restart that server after each
+rebuild (log entry 81).
+
+`BarsGraphic` wraps a bar label at 15 characters, so a long label draws whole at
+375 px. Before QUIZ-562 it clipped on the left (log entry 80).
+
+`FlowGraphic` draws a flow top down and scales it to its column (QUIZ-564). Two
+nodes side by side keep 15.2 px text at 375 px, and three drop it to 9.9 px. So
+put at most two nodes side by side in a flow (log entry 103).
 
 If the look finds a defect, sort it:
 

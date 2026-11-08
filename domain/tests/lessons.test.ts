@@ -6,8 +6,8 @@ import { toolSelection } from '../src/lessons/agentic_coding.js';
 const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
 
 describe('allLessons', () => {
-    it('lists the three lessons in order', () => {
-        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents']);
+    it('lists the nine lessons in order', () => {
+        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents', 'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier', 'when-an-agent-says-it-is-done', 'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost', 'what-an-approval-covers', 'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills', 'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted', 'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps']);
     });
 });
 
