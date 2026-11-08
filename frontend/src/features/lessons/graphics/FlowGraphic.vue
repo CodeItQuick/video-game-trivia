@@ -16,6 +16,8 @@ onMounted(async () => {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { useMaxWidth: false },
       themeVariables: {
         primaryColor: styles.getPropertyValue('--color-sage').trim(),
         primaryTextColor: '#ffffff',

@@ -10,7 +10,8 @@ import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue'
 import { barChartConfig } from '../../../src/features/lessons/graphics/bar-chart-config';
 
 const mermaidRender = vi.hoisted(() => vi.fn());
-vi.mock('mermaid', () => ({ default: { initialize: vi.fn(), render: mermaidRender } }));
+const mermaidInitialize = vi.hoisted(() => vi.fn());
+vi.mock('mermaid', () => ({ default: { initialize: mermaidInitialize, render: mermaidRender } }));
 
 vi.mock('vue-chartjs', () => ({
   Bar: {
@@ -147,6 +148,17 @@ describe('FlowGraphic', () => {
     await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
     expect(wrapper.classes()).toContain('overflow-x-auto');
     expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
+  });
+
+  // Without useMaxWidth: false the SVG shrinks to 6.7 px text at 375 px and the container never scrolls.
+  // Without the base theme Mermaid ignores primaryColor and draws white text on a white node.
+  it('keeps the SVG at full size and uses the theme colors', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    expect(mermaidInitialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: false } }),
+    );
   });
 });
 
