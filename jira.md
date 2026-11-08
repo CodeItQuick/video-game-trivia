@@ -22975,7 +22975,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-555 · Write the verifier and unsafe action lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `f3cf8c4`. Three `agentic-coding` lessons: `how-agents-game-their-verifier` (bars, claims -42, -43, -45, -113, myth -46, 739 words), `when-an-agent-says-it-is-done` (bars, -44, -52, -53, -54, myth -55, 751 words) and `how-often-agents-act-unsafely` (table, -36, -37, -94, -98, myth -38, 715 words). -44 moved from lesson 7 to lesson 8, because its row names no gaming. The batch changed two sentences in its own read, and the coordinator read changed none (log entries 84 to 94). No page scrolls sideways at 375 px, and no new defect. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-554
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23718,7 +23719,7 @@ The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
 | QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
 | QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | Yes       |
 | QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | Yes       |
-| QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | No        |
+| QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | Yes       |
 | QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | No        |
 | QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | No        |
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | No        |
