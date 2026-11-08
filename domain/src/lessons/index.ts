@@ -1,12 +1,13 @@
 import type { Lesson } from './lesson.js';
 import {
-    agentLoopCost, agentSaysDone, agentsActUnsafely, auditingAgentBenchmark, benchmarkScoreHides, enforceDoNotAsk,
-    gamingTheVerifier, groupOfAgents, laterTurnBreaks, monitorsAndConfinement, toolReturnsAndServerClaims,
-    toolSelection, whatApprovalCovers, whatDrivesAgentResult, whyAgentsFail,
+    agentLoopCost, agentMemoryKeeps, agentSaysDone, agentsActUnsafely, auditingAgentBenchmark, benchmarkScoreHides,
+    enforceDoNotAsk, gamingTheVerifier, groupOfAgents, laterTurnBreaks, monitorsAndConfinement, rulesFadeInSession,
+    toolReturnsAndServerClaims, toolSelection, whatApprovalCovers, whatDrivesAgentResult, whatRuleFileDoes, whyAgentsFail,
 } from './agentic_coding.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
     toolReturnsAndServerClaims, benchmarkScoreHides, auditingAgentBenchmark, gamingTheVerifier, agentSaysDone,
-    agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers,
+    agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers, whatRuleFileDoes,
+    rulesFadeInSession, agentMemoryKeeps,
 ];

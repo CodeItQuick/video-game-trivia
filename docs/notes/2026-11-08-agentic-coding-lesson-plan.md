@@ -41,7 +41,7 @@ to another lesson of the plan.
 | 11 | Guardrails & Permissions | Monitors, confinement and their cost | -41, -56, -92, -121, -123 | -93 |
 | 12 | Guardrails & Permissions | What an approval covers | -59, -60, -61, -83, -96 | -62 |
 | 13 | Context Files & Memory | What a rule file does | -17, -18, -20 | -19 |
-| 14 | Context Files & Memory | Why rules fade inside a session | -14, -15, -125 | |
+| 14 | Context Files & Memory | Rules fade inside a session | -14, -15, -125 | |
 | 15 | Context Files & Memory | What agent memory keeps | -69, -70, -71, -72, -76 | -73 |
 | 16 | Context Files & Memory | How agents use skills | -101, -102, -103, -105, -106, -107 | -104 |
 | 17 | Delegation & Oversight | Step by step or all at once | -47, -49, -51, -85, -109 | -50 |
