@@ -23395,7 +23395,7 @@ Lessons 19, 20 and 21 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: What 
 
 ### QUIZ-572 · Write the tone lessons
 **Type:** Content | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** commits `28348f0` and ``. Three `prompting` lessons: `politeness-and-tone` (table, claims -43, -44, -130, myth -46, 740 words), `emotion-tips-and-threats` (table, -116, -117, -119, -120, -126, myth -121, 799 words) and `pressure-and-authority` (table, -127, -128, -129, myth -122, 717 words). No claim moved. The coordinator read changed one sentence (log entries 255 to 268). No new skill gap. No page scrolls sideways at 375 px. `-130` joined QUIZ-579.
+**Shipped:** commit `28348f0`. Three `prompting` lessons: `politeness-and-tone` (table, claims -43, -44, -130, myth -46, 740 words), `emotion-tips-and-threats` (table, -116, -117, -119, -120, -126, myth -121, 799 words) and `pressure-and-authority` (table, -127, -128, -129, myth -122, 717 words). No claim moved. The coordinator read changed one sentence (log entries 255 to 268). No new skill gap. No page scrolls sideways at 375 px. `-130` joined QUIZ-579.
 **Depends on:** QUIZ-571
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
