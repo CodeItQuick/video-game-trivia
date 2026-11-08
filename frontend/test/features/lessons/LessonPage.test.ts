@@ -78,6 +78,15 @@ describe('LessonPage', () => {
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 
+  it('links back to the lessons of its area', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('a.lesson-list-back').text()).toBe('Back to the lessons');
+    expect(wrapper.find('a.lesson-list-back').attributes('href')).toBe('?lessons=agentic_coding');
+  });
+
   it('shows the stored heading of each section, then the sources heading', async () => {
     mockFetchJson({ ...LESSON, myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' } });
 

@@ -130,6 +130,7 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
       </section>
 
       <p class="lesson-questions mb-4">{{ questionLabel }}</p>
+      <a :href="`?lessons=${lesson.area}`" class="text-sage underline lesson-list-back mr-6">Back to the lessons</a>
       <a :href="backHref" class="text-sage underline lesson-back">
         {{ lesson.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
