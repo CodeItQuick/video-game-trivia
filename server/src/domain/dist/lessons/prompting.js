@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
+exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
 exports.whenChainOfThoughtHelps = {
     id: 'when-chain-of-thought-helps',
     area: 'prompting',
@@ -950,4 +950,170 @@ exports.promptsForCode = {
         { text: 'Run the test cases from your prompt against the code that comes back.' },
     ],
     close: 'In a study published in 2026, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python only. A 2026 test-driven refinement study found that code-generation prompts improve most when they specify inputs and outputs, pre- and postconditions and examples, and resolve ambiguity. In a 2024 study, developers rarely applied prompt-engineering techniques unaided, and for students a prepared few-shot prompt gave clearer documentation. This lesson does not cover agents that write code, and it closes the lessons on instructions and examples.',
+};
+exports.whatExpertPersonaDoes = {
+    id: 'what-an-expert-persona-does',
+    area: 'prompting',
+    title: 'What an expert persona does',
+    claimIds: ['prompting-39', 'prompting-41', 'prompting-85', 'prompting-87', 'prompting-131', 'prompting-42'],
+    headings: {
+        idea: 'You Are a World-Class Expert',
+        show: 'What the Persona Changed, Row by Row',
+        why: 'Capability, Accuracy and Detail',
+        evidence: 'How Firm This Is',
+        apply: 'Using the Persona Line',
+        close: 'The Short Version',
+    },
+    idea: 'You open a prompt with "You are a senior security engineer" and wait for a sharper answer. Does that line make the model more capable, or does it change something else about the answer? This lesson looks at what an expert persona did in five rows of the ledger. The rows measured four model families and GPT-4 in 2024, nine state-of-the-art models in 2025, GPT-5.3 in 2026, and several models in other 2026 studies.',
+    show: {
+        illustrative: false,
+        alt: 'Across nine 2025 state-of-the-art models and a 2026 study, an expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain. In two 2026 studies, persona prompting increased expertise depth and reduced clarity. Across four model families in 2024, a persona in the system prompt did not improve accuracy on factual questions. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy. On GPT-4 in 2024, a single expert persona helped more on open-ended questions than on closed knowledge questions.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            rows: [
+                ['An expert persona, on 27 tasks, and on 1,140 questions with 38 roles', 'Usually a positive or a non-significant change in task performance, not a reliable gain', 'Nine state-of-the-art models, 2025, and a 2026 study'],
+                ['A persona, on open-ended questions and on MMLU and MMLU-Redux', 'Increased expertise depth and reduced clarity, with gains that depend on model capacity, domain and prompt language', 'Two 2026 studies'],
+                ['A persona in the system prompt, on 2,410 factual questions', 'No improvement in accuracy, and which persona helps on a question is close to random', '162 roles, four model families, 2024'],
+                ['An aligned expert role, on 60 questions in computer science and nutrition', 'More detail in the answer, and no change in factual accuracy', 'GPT-5.3, 2026, plus the 2026 study of 38 roles'],
+                ['A single expert persona, on more than 4,000 questions graded by how open each task was', 'Helped more on open-ended questions than on closed knowledge questions', 'GPT-4, 2024'],
+            ],
+        },
+    },
+    why: [
+        'Start with the broad question: does a persona make a model better at the task? The row on that question draws on nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles. That 2026 study found only small aggregate differences between conditions. The finding of the row is that assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain.',
+        'What about factual questions? In 2024, a study put 162 roles in the system prompt across four model families and 2,410 factual questions. Adding a persona to the system prompt did not improve accuracy, and which persona helped on a given question was close to random. Picking the best persona automatically did no better than picking at random.',
+        'So if a persona does not reliably add capability, what does it change? The row on that question rests on two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. It finds that persona prompting reshapes the response more than it improves capability. It increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language. Personas did best on advisory questions in medicine and psychology.',
+        'The next row looks at detail. It rests on a 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles. Its finding is that an aligned expert role increases how much detail an answer gives without changing its factual accuracy. So on this row, a more detailed answer is not a more accurate one.',
+        'Where did a persona help more? In 2024, a study gave GPT-4 more than 4,000 questions and graded each one by how open the task was. A single expert persona helped more on open-ended questions than on closed knowledge questions. That result covers GPT-4 in 2024 only.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The task-performance row draws on nine 2025 state-of-the-art models across 27 tasks and a 2026 study of 1,140 questions and 38 roles. The factual-question row covers 162 roles and four model families in 2024, and the open-ended row covers GPT-4 in 2024. The reshaping row rests on two 2026 studies, and its row names no model, so this lesson gives the study year, while the detail row covers GPT-5.3 in 2026 plus the 2026 study of 38 roles.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-42',
+        heading: 'The Myth of the Expert Line',
+        text: 'The belief goes like this: telling a model that it is an expert makes its answers more accurate. The line is short and cheap, so it feels like it must help. The ledger searched for this belief and found it contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points.',
+    },
+    applyIntro: 'So what do you do with the persona line in your prompt? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect an expert persona to give a positive or a non-significant change in task performance, not a reliable gain, as in work on nine 2025 state-of-the-art models and a 2026 study of 38 roles.', claimId: 'prompting-39' },
+        { text: 'Expect a persona in the system prompt not to improve accuracy on factual questions, and expect which persona helps on a question to be close to random, as across four model families in 2024.', claimId: 'prompting-85' },
+        { text: 'Expect a persona to increase expertise depth and reduce clarity, with gains that depend on model capacity, domain and prompt language, as in two 2026 studies.', claimId: 'prompting-41' },
+        { text: 'Expect an aligned expert role to add detail to an answer without changing its factual accuracy, as in a 2026 experiment on GPT-5.3 and a 2026 study of 38 roles.', claimId: 'prompting-87' },
+        { text: 'Expect a single expert persona to help more on open-ended questions than on closed knowledge questions, as on GPT-4 in 2024.', claimId: 'prompting-131' },
+        { text: 'Check the answers from a persona prompt for accuracy, not only for how expert they sound.' },
+    ],
+    close: 'The row on nine 2025 models and a 2026 study finds that an expert persona usually gives a positive or a non-significant change in task performance, not a reliable gain. In 2024, a persona in the system prompt did not improve accuracy on factual questions across four model families, and in two 2026 studies persona prompting reshaped the response more than it improved capability. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy, and in 2024 a single expert persona helped GPT-4 more on open-ended questions than on closed ones. This lesson does not cover when a persona hurts, because the next lesson covers that.',
+};
+exports.whenPersonaHurts = {
+    id: 'when-a-persona-hurts',
+    area: 'prompting',
+    title: 'When a persona hurts',
+    claimIds: ['prompting-40', 'prompting-86', 'prompting-89', 'prompting-90'],
+    headings: {
+        idea: 'A Persona With a Cost',
+        show: 'Where the Task Type Splits',
+        why: 'Details, Task Type and Role-Play',
+        evidence: 'How Firm This Is',
+        apply: 'Keeping a Persona From Costing You',
+        close: 'The Short Version',
+    },
+    idea: 'A persona costs a few words, so what is the harm in adding one? Can a friendly backstory or a role-play frame make the answer worse, and on which tasks? This lesson looks at four rows on that question, and one of them points the other way. The rows measured nine models in 2025, three backbone models, among them Llama 3 and GPT-4, in a 2024 study, ChatGPT in 2023, and instruction-tuned and reasoning models in a 2026 study.',
+    show: {
+        illustrative: false,
+        alt: 'In a 2026 study on instruction-tuned and reasoning models, expert personas improved alignment on generative tasks and damaged accuracy on discriminative ones.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'persona', label: 'An expert persona in the prompt (instruction-tuned and reasoning models, 2026)' },
+                { id: 'gen', label: 'Generative task' },
+                { id: 'disc', label: 'Discriminative task' },
+                { id: 'align', label: 'Alignment improved' },
+                { id: 'acc', label: 'Accuracy damaged' },
+            ],
+            edges: [
+                { from: 'persona', to: 'gen' },
+                { from: 'persona', to: 'disc' },
+                { from: 'gen', to: 'align' },
+                { from: 'disc', to: 'acc' },
+            ],
+            highlight: 'disc',
+        },
+    },
+    why: [
+        'Start with the details you add to make a persona feel real. On nine 2025 models, irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points. Mitigation strategies worked only for the largest, most capable models. That result covers irrelevant details, not the expert role itself.',
+        'Does the kind of task matter? A 2026 study on instruction-tuned and reasoning models varied the task type, the length of the prompt and the placement of the persona. Expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. The row names no model, so this lesson gives the year of the study.',
+        'Role-play is the next case. One 2024 study, published in two versions, tested role-play personas on twelve reasoning datasets with three backbone models. Role-play personas can degrade zero-shot reasoning: they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 even for GPT-4. In that study, personas generated for each question were more stable than handcrafted ones.',
+        'Now the row that points the other way. In 2023, on ChatGPT across twelve reasoning benchmarks, a designed role-play prompt raised zero-shot accuracy, from 53.5 to 63.8 percent on AQuA. The row says that the prompt acted as a trigger for step-by-step reasoning. Its boundary adds that a 2024 replication found no significant effect for expert prompting on later models, so the generation is the boundary.',
+        'So does role-play help reasoning or hurt it? The 2023 row found a gain for ChatGPT with a designed role-play prompt. The 2024 row found losses on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4 with role-play personas. The rows give different models, years and prompts, and this lesson picks neither. Each result keeps its own model and year.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all four findings moderate. The persona-detail result covers nine 2025 models, and the task-type result is one 2026 study on instruction-tuned and reasoning models whose row names no model, so this lesson gives the study year. The role-play loss is one 2024 study, published in two versions, with three backbone models. The role-play gain covers ChatGPT in 2023, and its boundary says that the generation is the boundary.',
+        },
+    ],
+    applyIntro: 'So how do you keep a persona from costing you? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect that irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points, as on nine 2025 models.', claimId: 'prompting-40' },
+        { text: 'Expect mitigation strategies for those details to work only for the largest, most capable models, as in that 2025 work.', claimId: 'prompting-40' },
+        { text: 'Expect an expert persona to improve alignment on a generative task and to damage accuracy on a discriminative one, as in a 2026 study on instruction-tuned and reasoning models.', claimId: 'prompting-89' },
+        { text: 'Expect that role-play personas can degrade zero-shot reasoning, as they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 for GPT-4 in a 2024 study.', claimId: 'prompting-86' },
+        { text: 'If you use a role-play persona, generate one for each question, since personas generated for each question were more stable than handcrafted ones in that 2024 study.', claimId: 'prompting-86' },
+        { text: 'Before you reuse a designed role-play prompt, note that it raised ChatGPT\'s zero-shot accuracy from 53.5 to 63.8 percent on AQuA in 2023, and that a 2024 replication found no significant effect for expert prompting on later models.', claimId: 'prompting-90' },
+        { text: 'Test a prompt with and without its persona on your own task before you keep the persona.' },
+    ],
+    close: 'On nine 2025 models, irrelevant details in a persona can drop task performance by almost 30 percentage points. In a 2026 study, expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. In a 2024 study, role-play personas lowered accuracy on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4, while in 2023 a designed role-play prompt raised ChatGPT\'s zero-shot accuracy on AQuA from 53.5 to 63.8 percent. This lesson does not cover how the wording of a persona changes the way a model portrays people, because the next lesson covers that.',
+};
+exports.personaWordingSimulatedPeople = {
+    id: 'persona-wording-and-simulated-people',
+    area: 'prompting',
+    title: 'Persona wording and simulated people',
+    claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
+    headings: {
+        idea: 'Asking the Model to Be Someone',
+        show: 'Three Rows on Personas of People',
+        why: 'Change, Simulation and Wording',
+        evidence: 'How Firm This Is',
+        apply: 'Writing a Persona of a Person',
+        close: 'The Short Version',
+    },
+    idea: 'Say you want a model to answer as a kind of person rather than as an expert: a nurse in her fifties, or a first-year student. How much does that persona change what the model says, and how well does the model stand in for that group? And does the way you word the persona change how the model portrays the group? This lesson looks at three rows on those questions. The rows measured seven models in 2024, a 70B model in 2024, and five open models in 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Across seven 2024 models, 162 persona prompts varied model behavior more than 30 rewordings of "a helpful assistant". For a 70B model in 2024, persona variables explained less than 10 percent of the variance in human annotations, so simulating a group gave only modest gains. Across five open models in 2025, interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            rows: [
+                ['162 personas, against 30 rewordings of "a helpful assistant"', 'Persona prompts varied model behavior more than the rewordings did', 'Seven models, 2024'],
+                ['A persona to simulate a group of annotators', 'Persona variables explain less than 10 percent of the variance in human annotations, and the gains are modest', 'A 70B model on subjective NLP datasets, 2024'],
+                ['Interview-style framing and name-based priming', 'Reduced stereotyping, and a 7B model beat a 70B one', 'Five open models, 15 intersectional demographic groups, 2025'],
+            ],
+        },
+    },
+    why: [
+        'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
+        'Start with how much a persona moves a model at all. A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The row notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
+        'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
+        'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
+        'The three rows fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The result on personas against paraphrases covers 162 personas on seven 2024 models, with a control of 30 rewordings. The simulation result covers a 70B model on subjective NLP datasets in 2024. The wording result covers five open models across 15 intersectional demographic groups in 2025.',
+        },
+    ],
+    applyIntro: 'So what do you do when a prompt asks a model to be someone? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a persona to change model behavior more than a reworded neutral instruction does, as across seven models in 2024.', claimId: 'prompting-88' },
+        { text: 'Expect only modest gains when you prompt a model with a persona to simulate a group, as persona variables explained less than 10 percent of the variance in human annotations for a 70B model in 2024.', claimId: 'prompting-91' },
+        { text: 'Expect those gains to be largest where annotators disagree a little, as in that 2024 study.', claimId: 'prompting-91' },
+        { text: 'Try interview-style framing and name-based priming in a persona prompt, which reduced stereotyping across five open models in 2025.', claimId: 'prompting-92' },
+        { text: 'Do not assume that a larger model portrays a group better, since a 7B model beat a 70B one in that 2025 study.', claimId: 'prompting-92' },
+        { text: 'Compare the answers of a simulated group with answers from real people before you rely on them.' },
+    ],
+    close: 'Across seven models in 2024, persona prompts varied model behavior more than 30 rewordings of "a helpful assistant". For a 70B model in 2024, persona variables explained less than 10 percent of the variance in human annotations, so a persona simulation gave only modest gains. In 2025, across five open models, interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one. This lesson does not cover politeness and tone, because the next lesson covers that.',
 };
