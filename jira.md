@@ -22475,7 +22475,8 @@ batch decides the same questions again.
 - The folklore page shows the named claim, and a row with no name shows only its boundary text
 
 ### QUIZ-550 · Read a lesson as a short article in the author's voice
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** the three `agentic-coding` lessons read as articles of 626, 629 and 629 words, with stored section headings, a myth heading and one more `table` each (`bc905c5`). `lesson-check.ts` fails the domain build on a lesson outside 600 to 900 words, on a paragraph outside 3 to 5 sentences, and on an `apply` step of more than one sentence (`de5b484`). `LessonPage.vue` draws the headings. The E38 rules line, the format note and `docs/notes/2026-11-07-lesson-decision-log.md` record the decisions (`6ad94ca`). The user read the batch and approved it on 2026-11-08.
 **Depends on:** QUIZ-542
 **Model:** opus
 **Discovered by:** the user's read of the QUIZ-542 batch on 2026-11-08. The lessons read as stacked one- and two-sentence fragments under no headings. The user wants each lesson to read like a 3 to 4 minute post on their blog, in their own voice.
@@ -23059,5 +23060,5 @@ batch decides the same questions again.
 | QUIZ-547 | Extract the writing-a-lesson skill and close the first batch | E38 Study Material | P3 | No |
 | QUIZ-548 | The citation check can report stale after a Windows checkout | E2 Tech Debt | P3 | No |
 | QUIZ-549 | Record the claim that contradicts a folklore row | E38 Study Material | P3 | No |
-| QUIZ-550 | Read a lesson as a short article in the author's voice | E38 Study Material | P3 | No |
+| QUIZ-550 | Read a lesson as a short article in the author's voice | E38 Study Material | P3 | Yes |
 | QUIZ-551 | A session test fails at random in a full server run | E2 Tech Debt | P3 | No |
