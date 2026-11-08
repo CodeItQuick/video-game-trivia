@@ -21565,6 +21565,42 @@ its ceiling, which is where the next pass on this bank starts.
 
 ---
 
+### QUIZ-552 · Research the next Agents & Tool Use pass before the bank grows past 400
+**Type:** Research | **Priority:** P3
+**Discovered by:** closing E34 on 2026-11-08, when `claim-usage.mjs` reported nine claims at the ceiling of five.
+
+Delegation & Oversight holds seven claims at the ceiling and 13 free slots.
+Multi-Agent Coordination holds two at the ceiling and 14 free slots. **The
+cost:** a later round in either line must key a full claim or repeat a stem,
+and neither is allowed. The bank is at its target of 400, so this pass is
+needed only when the bank grows past 400 or a question needs a new key in
+either line. It is a deepening pass at L4, as `evidence-based-practice-questions`
+defines it.
+
+The ledger's `## Open gaps` names what no query reached yet:
+
+- Whether developers read an agent's permission prompt before they approve it.
+  `agentic_coding-60` is self-report only
+- How often a human must check in on a long run. `-67` is unsupported,
+  because no study varied the interval
+- How many agent users run a sandbox
+- The dollar cost of agent loops at production scale. `-58` covers latency only
+
+Two grades also wait for this pass. `-113` and `-124` found that a prompt
+helped, which bears on the folklore row `-40`. One source disagrees with
+`-71` on distilled skills against raw traces, and no row grades it.
+
+**Acceptance Criteria:**
+- Delegation & Oversight and Multi-Agent Coordination each gain keyable claims,
+  and no query in `### Queries already run` is repeated
+- `-40` stays `folklore` or becomes `contested`, with the reason logged
+- The tension with `-71` is graded or recorded in `## Open gaps` with its reason
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes at L4
+
+---
+
 ## E35 — AI Security Bank Depth
 
 Filed on 2026-11-01, when the user asked to build out the AI-Assisted
@@ -23422,3 +23458,4 @@ batch decides the same questions again.
 | QUIZ-549 | Record the claim that contradicts a folklore row                                                                              | E38 Study Material                           | P3 | Skipped   |
 | QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | No        |
