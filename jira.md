@@ -58,7 +58,7 @@
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
-| E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. |
+| E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
 
 ---
 
@@ -23575,6 +23575,8 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ## E40 — Lesson Cards
 
+**E40 is complete, 2026-11-08.** The lesson list shows each lesson as a card with its title, its opening sentence, its question count and its read time. QUIZ-581 to QUIZ-583 shipped in three local commits.
+
 Filed on 2026-11-08, after E39. The user asked for the page with the lessons
 on it to look better, with a boilerplate card for each lesson.
 
@@ -23601,7 +23603,8 @@ reading a list of 35 links.
 ---
 
 ### QUIZ-581 · Show each lesson on the lesson list as a card
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `9518645` and `ab12bd2` (bundle). Each lesson on `LessonList.vue` is a `SimpleCard` through its `content` slot, with the title as a link to `?lesson=<id>`. At 1280 px the 35 Prompting cards sit in two columns of the 768 px centered column, and each card fills its row. At 375 px they stack in one column, 343 px wide, with no sideways scroll. The margin test of QUIZ-577 gave way to a card test and a column test. Frontend 874/874.
 **Discovered by:** the user, on 2026-11-08, after E39 put 35 lessons on the Prompting list.
 
 Replace each list line in `LessonList.vue` with a `SimpleCard`. The card holds
@@ -23626,7 +23629,8 @@ server change.
 ---
 
 ### QUIZ-582 · Give each lesson card its opening sentence
-**Type:** Feature | **Priority:** P4
+**Type:** Feature | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `26dda8f` and `9518645`. `LessonSummary` gains `opening`, the first sentence of `idea`, and the card shows it under the title. The sentence rule moved with the word count to `domain/src/lessons/lesson-text.ts`, so `lesson-view` and `lesson-check` share it with no circular import. A domain test checks the tool selection literal and a sentence with "et al.". Five Prompting cards were read against their lessons. Four are a scenario. The opening of `when-chain-of-thought-helps` states the belief that the lesson tests, and on a card it can read as advice. Domain 529/529.
 **Depends on:** QUIZ-581
 **Discovered by:** planning E40 on 2026-11-08. A card with only a title does not say what the lesson teaches.
 
@@ -23648,7 +23652,8 @@ it under the title.
 ---
 
 ### QUIZ-583 · Show the read time on each lesson card
-**Type:** Feature | **Priority:** P4
+**Type:** Feature | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commit `26dda8f`. `LessonSummary` gains `minutes`, the word count of the build check divided by 200 and rounded up, and the card shows "4 min read" beside the question count. The build check and the read time call one `lessonWordCount`. The 61 lessons read in 4 or 5 minutes. A domain test checks that 201 words round up to 2.
 **Depends on:** QUIZ-581
 **Discovered by:** planning E40 on 2026-11-08. A lesson holds 600 to 900 words, and the card does not say so.
 
@@ -24251,6 +24256,6 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |
-| QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | No        |
-| QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | No        |
-| QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | No        |
+| QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
+| QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
+| QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | Yes       |
