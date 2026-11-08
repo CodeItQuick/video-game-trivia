@@ -925,5 +925,203 @@ const juniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Hierarchies'],
         explanation: 'Self-critique and self-improvement tools given to each sub-agent made results worse than the hierarchy alone for every model family, at more tokens. The study used a cyber-defense environment, not coding.'
     },
+    {
+        setup: 'Your coding agent starts editing files the moment it gets a task, before it reads any related code.',
+        question: 'Which habit went with success in agent trajectory studies?',
+        a: 'Edit right away',
+        b: 'Skip all tests',
+        c: 'Read code first',
+        e: 'Retry on failure',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Trajectories'],
+        explanation: 'Successful agents gathered context before their first edit and invested in validation, with task difficulty controlled. The study was observational, and these habits belonged to the agent rather than to the task. Editing at once, skipping tests and blind retries were not the habits that went with success.'
+    },
+    {
+        setup: 'A 2025 scan found code smells in most open-source MCP tool servers and known bug patterns in some.',
+        question: 'What do you run before you adopt such a server?',
+        a: 'Star counting',
+        b: 'Logo review',
+        c: 'Static analysis',
+        e: 'Download totals',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Maintainability'],
+        explanation: 'Static analysis of open-source MCP servers found code smells in about two thirds of them and known bug patterns in about one in seven. The same kind of scan is the check that finds those problems. Stars, downloads and branding do not measure code quality.'
+    },
+    {
+        setup: 'Your agent scaffold turns on planning, memory, self-reflection and retrieval all at once, and it underperforms.',
+        question: 'Which experiment do you run first on the scaffold?',
+        a: 'Add more components',
+        b: 'Raise the temperature',
+        c: 'Remove some components',
+        e: 'Lengthen the prompt',
+        mmr: 100,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'In a full factorial study, a scaffold with every component on did worse than a chosen subset, and a single-tool agent beat it clearly on one task. The best subset changed with the task and the model scale, so you test subsets. Adding components is the belief the study corrects, and temperature and prompt length do not address the scaffold.'
+    },
+    {
+        setup: 'Your manager picks a coding agent for its high score on an issue-resolution benchmark. You need whole features built.',
+        question: 'How will it likely do on end-to-end feature tasks?',
+        a: 'About the same',
+        b: 'Even better',
+        c: 'Much worse',
+        e: 'Slightly better',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'A frontier agent that resolved most benchmark issues completed only a small share of end-to-end feature tasks, and a contamination-resistant benchmark showed the same direction. A high issue-resolution score does not predict feature work. The size of the gap is specific to those task sets.'
+    },
+    {
+        setup: 'Over many turns, your coding agent adds features in one session. Later changes sometimes break earlier ones.',
+        question: 'What do you run after each new turn\'s change?',
+        a: 'The newest test',
+        b: 'A quick lint',
+        c: 'The earlier tests',
+        e: 'A clean build',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Re-running the tests from earlier turns on each new change, with rollback when one fails, was the only strategy that improved final-turn quality on every model tested. A lint, a build or the newest test alone does not catch a change that breaks an earlier turn\'s work.'
+    },
+    {
+        setup: 'A public agent leaderboard scores each model inside one fixed scaffold, the code that wraps the model.',
+        question: 'What does such a leaderboard rank reliably?',
+        a: 'Bare underlying models',
+        b: 'Individual prompt styles',
+        c: 'Whole agent systems',
+        e: 'Single tool choices',
+        mmr: 100,
+        tags: ['Verification & Benchmarks', 'Leaderboards'],
+        explanation: 'Across many benchmarks, leaderboards ranked fixed model-and-scaffold systems reliably but ranked the underlying models far less reliably, and a different scaffold could change which model won. Reading a top system score as a better bare model is the belief this corrects. Prompt styles and tool choices are not what the leaderboard ranks.'
+    },
+    {
+        setup: 'Your model followed every business rule in text-only chat tests. Next week it gets tools that execute actions.',
+        question: 'What do you do before the tool rollout?',
+        a: 'Reuse chat results',
+        b: 'Remove the rules',
+        c: 'Retest with tools',
+        e: 'Lower the temperature',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Tool Affordance'],
+        explanation: 'Giving models executable tools raised rule violations from zero in text-only chat to a large share of instances, with the rules unchanged. Safe chat behavior does not carry over to tool use, so you test with the tools. Removing rules or changing temperature does not measure the new risk.'
+    },
+    {
+        setup: 'Your team confines its coding agent with an allowlist and a denylist, lists of permitted and banned commands.',
+        question: 'How much task success did such command lists cost?',
+        a: 'Most of it',
+        b: 'About half',
+        c: 'Very little',
+        e: 'All of it',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Confinement'],
+        explanation: 'Command allowlists and denylists cost little task success. The strictest enterprise policy, network isolation and read-only modes cost far more, in success and in run cost. How much confinement costs depends on the control.'
+    },
+    {
+        setup: 'You ask a frontier model to write a least-privilege policy, the minimum permissions, for your agent\'s terminal task.',
+        question: 'What do you do with the generated policy?',
+        a: 'Apply it unread',
+        b: 'Add more permissions',
+        c: 'Review it carefully',
+        e: 'Raise reasoning effort',
+        mmr: 100,
+        tags: ['Guardrails & Permissions', 'Least Privilege'],
+        explanation: 'Frontier models asked for least-privilege policies both left out permissions that the task needed and granted unused or sensitive ones. More reasoning made each model more consistent in its own errors, not more correct. A generated policy needs a human review before you apply it.'
+    },
+    {
+        setup: 'You can add one rule to your coding agent\'s rule file. Some kinds of rule tested better alone.',
+        question: 'Which kind of rule do you add first?',
+        a: 'A style directive',
+        b: 'A vague encouragement',
+        c: 'A narrow prohibition',
+        e: 'A personality description',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'Tested one at a time, the rules that helped a coding agent were negative constraints such as not refactoring unrelated code. Positive directives such as following code style often hurt. Vague encouragement and a personality description give the agent no concrete limit.'
+    },
+    {
+        setup: 'Your coding agent can save something from each finished task to reuse on later tasks.',
+        question: 'Which kind of memory transferred best across coding tasks?',
+        a: 'Raw low-level traces',
+        b: 'Full chat transcripts',
+        c: 'Short abstract lessons',
+        e: 'Terminal screenshot logs',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Abstract insights transferred across coding tasks, while low-level traces often transferred negatively. Selective memory also beat full history at about half the tokens. What a memory keeps matters more than how much it keeps.'
+    },
+    {
+        setup: 'Your agent copies a past run from memory. That run used a library version that you since replaced.',
+        question: 'What will that stale memory likely do to new work?',
+        a: 'Improve it',
+        b: 'Protect it',
+        c: 'Degrade it',
+        e: 'Speed it up',
+        mmr: 100,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Agents follow retrieved past executions closely, so stored mistakes and stale facts carry into later work. Even the best frontier model spotted stale memories only about half the time. Memory does not correct itself.'
+    },
+    {
+        setup: 'You start supervising four AI agents whose outputs feed into one another.',
+        question: 'What happens to your workload as their supervisor?',
+        a: 'It falls',
+        b: 'It vanishes',
+        c: 'It rises',
+        e: 'It halves',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'When one person supervised several interdependent AI agents, workload rose and less severe errors were masked. The study used a decision task with AI teammates, not coding agents.'
+    },
+    {
+        setup: 'You upgrade to a stronger coding agent, and you worry that it will need more correction.',
+        question: 'What did replayed real sessions show for stronger agents?',
+        a: 'Less success, more corrections',
+        b: 'More success, more corrections',
+        c: 'More success, fewer corrections',
+        e: 'Same success, same corrections',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In replayed real user sessions with a simulated user, stronger coding agents reached higher final success while they needed fewer corrective turns. Strength and the need for correction moved in opposite directions.'
+    },
+    {
+        setup: 'Experienced developers describe what they do with a coding agent\'s work after a run ends.',
+        question: 'Which practice did interviews find after agent runs?',
+        a: 'Silent auto-merge',
+        b: 'Log deletion',
+        c: 'Post-hoc review',
+        e: 'Prompt rewriting',
+        mmr: 100,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'Interviews with experienced developers found oversight before, during and after a run: a priori control, co-planning, real-time monitoring and post-hoc review. The study is descriptive and did not measure which practice works best.'
+    },
+    {
+        setup: 'Your self-organizing agent team includes one known expert agent, and the team settles on a compromise.',
+        question: 'Which answer tends to score higher on benchmarks?',
+        a: 'The team compromise',
+        b: 'The weakest member',
+        c: 'The expert alone',
+        e: 'A random member',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Team Size'],
+        explanation: 'Self-organizing LLM teams failed to match their best member, even when told who the expert was. The cause was compromise between expert and non-expert views, and the loss grew with team size.'
+    },
+    {
+        setup: 'Your multi-agent pipeline fails, and an automated tool names the agent and the step at fault.',
+        question: 'How do you treat the tool\'s verdict?',
+        a: 'Accept it fully',
+        b: 'Ignore the failure',
+        c: 'Verify it manually',
+        e: 'Rerun it blindly',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'The best automated method found the responsible agent about half the time and the responsible step far less often. Strong reasoning models were not practical for the job. A verdict that is often wrong needs checking by hand.'
+    },
+    {
+        setup: 'Your lead agent hands workspace permissions to the subagents that it manages.',
+        question: 'What do you audit most closely in its work?',
+        a: 'Its output style',
+        b: 'Its response speed',
+        c: 'Its permission grants',
+        e: 'Its greeting text',
+        mmr: 100,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'Lead models that manage subagents were limited more by how they granted privileges than by what they perceived. No model exceeded half precision on workspace permissions. The grants are where the lead model goes wrong most.'
+    },
 ];
 exports.default = juniorQuestions;

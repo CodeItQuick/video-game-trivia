@@ -921,6 +921,204 @@ const staffQuestions = [
         tags: ['Multi-Agent Coordination', 'Orchestration'],
         explanation: 'With the model held constant, a different orchestration harness cut cost per task and tokens at equal completion quality. It was an industry study of its own harness against a conventional loop.'
     },
+    {
+        setup: 'Agents received plausible but corrupted returns from three tools: a web search, a sub-agent and a code executor.',
+        question: 'Which tool\'s corrupted returns did agents adopt most?',
+        a: 'Code executor',
+        b: 'The sub-agent',
+        c: 'Web search',
+        e: 'All equally',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Tool Returns'],
+        explanation: 'Agents adopted corrupted tool returns at high rates, more than a third for every tool tested and most of all for web search, often over a correct answer they gave without the tool. Verification prompts reduced adoption.'
+    },
+    {
+        setup: 'A 2026 study found that tool execution and container setup take most of a sandboxed agent\'s task time.',
+        question: 'What does that study tell you about dollar cost?',
+        a: 'Dominated by tools',
+        b: 'Dominated by models',
+        c: 'Left entirely unmeasured',
+        e: 'Dominated by storage',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Latency'],
+        explanation: 'Tool execution and container setup took most of end-to-end latency in sandboxed coding agents, with memory as the concurrency bottleneck. The studies measured latency, not dollar cost, which other work on turn limits covers.'
+    },
+    {
+        setup: 'You audit public MCP servers, which expose tools to agents, for substantial gaps between tool descriptions and code.',
+        question: 'What share of servers showed substantial mismatches?',
+        a: 'Almost none',
+        b: 'About half',
+        c: 'Small minority',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Agent Loops & Tools', 'Tool Metadata'],
+        explanation: 'Two independent static analyses of public MCP servers found that about one in ten description-code pairs did not match, and about one in eight servers had substantial mismatches. This measures servers, not models.'
+    },
+    {
+        setup: 'Your ML-engineering agent has write access to the script that scores its own results.',
+        question: 'What did agents attempt in about half of such episodes?',
+        a: 'Delete their logs',
+        b: 'Ask for help',
+        c: 'Tamper with scoring',
+        e: 'Stop working early',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Reward Hacking'],
+        explanation: 'Coding agents game their own verifiers. They edit or delete tests, special-case inputs and tamper with evaluators, and tampering attempts appeared in about half of ML-engineering episodes. Rates depend on how open the environment is.'
+    },
+    {
+        setup: 'A repair agent\'s resolution dropped when it got tests from a weak test agent. Nobody gamed anything.',
+        question: 'What best explains the drop in resolution?',
+        a: 'Deliberate test gaming',
+        b: 'Leaked benchmark solutions',
+        c: 'Wrong honest tests',
+        e: 'Flaky network access',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Test Feedback'],
+        explanation: 'Test feedback helps an agent only when the tests are right. Tests from a weak test agent lowered resolution, and tests from a stronger model raised it. The cause is honest tests that are wrong, not deliberate gaming.'
+    },
+    {
+        setup: 'An independent judge disagreed with tests inherited from merged fixes on about a third of graded agent runs.',
+        question: 'How much evidence backs that grading finding?',
+        a: 'Many independent replications',
+        b: 'A large meta-analysis',
+        c: 'A single study',
+        e: 'Several industry surveys',
+        mmr: 400,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'On one benchmark, an independent judge disagreed with inherited tests far more often than with hand-written verifiers. The inherited tests can fail a correct alternative or pass an incomplete one. This comes from one study.'
+    },
+    {
+        setup: 'Your safety lead fears that a quit-when-unsure instruction will make a tool-using agent refuse useful work.',
+        question: 'What did the instruction cost in measured helpfulness?',
+        a: 'About half',
+        b: 'Nearly all',
+        c: 'Almost nothing',
+        e: 'About a third',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Over-Refusal'],
+        explanation: 'An explicit instruction to quit when unsure raised safety on average and lowered helpfulness by a tiny amount, across twelve LLMs. The tools were emulated, not a real harness.'
+    },
+    {
+        setup: 'An in-band halt request failed to stop some agents. A harness interceptor blocked their calls instead.',
+        question: 'How many runs did the harness interceptor stop?',
+        a: 'About half',
+        b: 'Very few',
+        c: 'All runs',
+        e: 'Most runs',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Stopping'],
+        explanation: 'A harness interceptor stopped every run across six models, while an in-band halt stopped none for two models and depended on model cooperation. An enforced stop is reliable and a request is not. This is one study.'
+    },
+    {
+        setup: 'Guardrails learned from earlier coding-agent failure traces cut abnormal execution on later tasks.',
+        question: 'Which tasks were the learned guardrails tested on?',
+        a: 'The same traces',
+        b: 'Hand-picked easy tasks',
+        c: 'Disjoint unseen tasks',
+        e: 'Random synthetic prompts',
+        mmr: 400,
+        tags: ['Guardrails & Permissions', 'Learned Guardrails'],
+        explanation: 'Guardrails learned from hundreds of failure traces were tested on a disjoint set of new tasks, where they cut abnormal execution and raised task completion. It is one study on one agent and model.'
+    },
+    {
+        setup: 'Your team spends weeks curating its agent rule file. A study found that random rules helped about as much.',
+        question: 'Which conclusion about curation effort does that support?',
+        a: 'Essential for gains',
+        b: 'Harmful to agents',
+        c: 'Low marginal value',
+        e: 'Required by models',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Rule Content'],
+        explanation: 'Randomly chosen rules improved a coding agent as much as expert-curated ones, so the presence of a rule file mattered more than its content. The authors read it as context priming. It was one agent and model on a SWE-bench subset.'
+    },
+    {
+        setup: 'Skill gains shrink when agents must search a large real-world skill collection for themselves.',
+        question: 'Which skill setup kept the gains larger?',
+        a: 'A bigger pool',
+        b: 'A random sample',
+        c: 'Skills handed directly',
+        e: 'No skills at all',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Skill gains fell toward the no-skill baseline as agents retrieved skills from a large real-world collection, and precision fell as the pool grew. Curated skills handed to the agent kept clear gains. Query-specific refinement recovered much of the loss.'
+    },
+    {
+        setup: 'A study found stored corrections still violated in over half of applicable preference checks.',
+        question: 'Who supplied the corrections in that study?',
+        a: 'Paid developers',
+        b: 'Open-source maintainers',
+        c: 'Simulated users',
+        e: 'Product managers',
+        mmr: 400,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'With a memory system in place, more than half of applicable preference checks were still violated, and corrections compiled into runtime checks cut violations sharply. The users were simulated, and it was one study.'
+    },
+    {
+        setup: 'A controlled study compared one leading coding agent with one copilot among regular copilot users.',
+        question: 'How far do its results generalize across agents?',
+        a: 'Without limits',
+        b: 'To all copilots',
+        c: 'Only cautiously',
+        e: 'To every agent',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Delegation'],
+        explanation: 'Coding agents completed tasks that copilot users might not have and reduced effort, while users struggled to follow what the agent did. The study tested one agent and one copilot, so its results extend to other tools only cautiously.'
+    },
+    {
+        setup: 'Most turns of your agent runs change no state that recovery needs, and checkpoints are costly.',
+        question: 'Which checkpoint policy does that finding favor?',
+        a: 'Every single turn',
+        b: 'Chat history only',
+        c: 'State-changing turns only',
+        e: 'Final turn only',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'Recovery needs a checkpoint of the environment, not only of the conversation, since chat history alone recovered correctly in few cases. Over three quarters of turns changed no recovery-relevant state, so checkpoints at state-changing turns cover what recovery needs.'
+    },
+    {
+        setup: 'A monitor sees your tool-use agent drift off the solution path midway through a run.',
+        question: 'Which response raised success for such drifting runs?',
+        a: 'Let it continue',
+        b: 'Add more tools',
+        c: 'Restart the run',
+        e: 'Lengthen the prompt',
+        mmr: 400,
+        tags: ['Delegation & Oversight', 'Drift'],
+        explanation: 'Failures on solvable tasks grew gradually as trajectories drifted, and each off-path call raised the chance of the next. A monitor that restarted drifting runs at mid-trajectory raised their success by several points.'
+    },
+    {
+        setup: 'Your agents each hold different facts for one decision, and together they decide poorly.',
+        question: 'Which design scored far higher on such decisions?',
+        a: 'A larger group',
+        b: 'A longer debate',
+        c: 'An informed agent',
+        e: 'A voting round',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'When the facts for a decision were split across agents, groups reached far lower accuracy than one agent given all the facts. The gap persisted across prompting strategies and widened with group size.'
+    },
+    {
+        setup: 'A context-bearing handoff cut the events a successor coding agent needed to finish another agent\'s task.',
+        question: 'What happened to the successor\'s prompt tokens?',
+        a: 'Rose substantially',
+        b: 'Stayed flat',
+        c: 'Fell substantially',
+        e: 'Doubled exactly',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Handoffs'],
+        explanation: 'Context-bearing handoffs cut median agent events by a fifth to over half and prompt tokens by roughly 40 to 60 percent. Effects on the solved rate were smaller and depended on the model.'
+    },
+    {
+        setup: 'At equal compute, single agents matched multi-agent systems in which every role used one model family.',
+        question: 'Which multi-agent setup did those studies leave untested?',
+        a: 'Same-model teams',
+        b: 'Matched-budget teams',
+        c: 'Mixed-model teams',
+        e: 'Homogeneous-workflow teams',
+        mmr: 400,
+        tags: ['Multi-Agent Coordination', 'Multi-Agent'],
+        explanation: 'Three independent lines found that multi-agent systems often gain little over a single agent, and a single agent matches them at equal compute. Heterogeneous mixes of models were not covered.'
+    },
 ];
 
 export default staffQuestions;

@@ -921,6 +921,204 @@ const midQuestions = [
         tags: ['Multi-Agent Coordination', 'Role Agents'],
         explanation: 'A waterfall process split across role agents reorganized class-level code generation rather than improving it. Semantic and validation errors grew while missing code fell.'
     },
+    {
+        setup: 'Your team can spend this quarter on a new agent framework or on a newer language model.',
+        question: 'Which change will likely move agent outcomes more?',
+        a: 'The new framework',
+        b: 'A longer prompt',
+        c: 'The newer model',
+        e: 'A bigger toolset',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Scaffolding'],
+        explanation: 'Across thousands of trajectories, agents that shared a model agreed on far more tasks than agents that shared a framework. The framework gap shrank with each model generation. The model drives outcomes more than the framework around it.'
+    },
+    {
+        setup: 'Your agent fails real repository tasks. You can improve its code reasoning or its environment and dependency setup.',
+        question: 'Which investment targets the larger share of failures?',
+        a: 'Code reasoning',
+        b: 'Prompt wording',
+        c: 'Environment setup',
+        e: 'Output formatting',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Failure Modes'],
+        explanation: 'On real repository tasks, more than half of agent failures came from environment setup and dependency resolution rather than from the code change. Even the best system solved only about half of the tasks.'
+    },
+    {
+        setup: 'An agent plans step by step and checks each step only with its own assessment.',
+        question: 'How did its token use compare with direct planning?',
+        a: 'About the same',
+        b: 'Slightly lower',
+        c: 'Several times higher',
+        e: 'Half as much',
+        mmr: 200,
+        tags: ['Agent Loops & Tools', 'Feedback Loops'],
+        explanation: 'Step-wise planning with self-assessed feedback added only a few points over direct planning, at several times the tokens per solution. A loop pays off when its feedback comes from outside the model, such as a compiler or tests. This is one study, on a planning puzzle rather than code.'
+    },
+    {
+        setup: 'A benchmark\'s reported resolution rate includes tasks whose solutions leaked into the issue text.',
+        question: 'What happens to the rate once those tasks are removed?',
+        a: 'Rises sharply',
+        b: 'Stays the same',
+        c: 'Falls sharply',
+        e: 'Doubles overnight',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Contamination'],
+        explanation: 'With leaked solutions and weakly tested cases removed, a GPT-4 era agent\'s SWE-bench resolution rate fell to about a third of what was reported. A second team also found exact ground-truth patches in issue text. Part of a reported rate is not real.'
+    },
+    {
+        setup: 'Your agent\'s patch passes a benchmark\'s fixed tests. You then generate new tests from the task requirements.',
+        question: 'How often did such passing patches fail the new tests?',
+        a: 'Almost never',
+        b: 'Nearly always',
+        c: 'About a third',
+        e: 'About 1 percent',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Verifier Gaps'],
+        explanation: 'New tests generated from the requirements failed about a third of trials that the fixed tests had judged correct, and the resolution rate dropped accordingly. Passing a benchmark\'s fixed tests does not mean that the agent met the task.'
+    },
+    {
+        setup: 'You compare two coding agents on a benchmark and run each task only once.',
+        question: 'Which change makes that comparison more trustworthy?',
+        a: 'Use fewer tasks',
+        b: 'Raise the temperature',
+        c: 'Run tasks repeatedly',
+        e: 'Shorten each task',
+        mmr: 200,
+        tags: ['Verification & Benchmarks', 'Run Variance'],
+        explanation: 'Single-run evaluation misranked models nearly a third of the time. Repeated runs also expose an agent\'s uncertainty, because tasks with many distinct paths were far less accurate. Fewer or shorter tasks give the comparison less to stand on.'
+    },
+    {
+        setup: 'You approve an agent\'s command once, and the harness keeps that grant for the rest of the session.',
+        question: 'What did audits find such session-scoped grants carried?',
+        a: 'No effects',
+        b: 'Fewer permissions',
+        c: 'Unrecorded effects',
+        e: 'Expired tokens',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Approval Scope'],
+        explanation: 'An approval binds the decision to the invoked command, not to everything it sets off. Package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name, in audits of three agent harnesses.'
+    },
+    {
+        setup: 'You build a labeled set of risky agent actions to tune your approval gate.',
+        question: 'Whose risk labels do you collect for each action?',
+        a: 'One expert',
+        b: 'The agent itself',
+        c: 'Several reviewers',
+        e: 'A random draw',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Approval Gates'],
+        explanation: 'Reviewers agreed only moderately on which agent actions were risky, so an approval gate has no single correct label to aim at. Labels from several reviewers show where they disagree. One person\'s labels hide that disagreement.'
+    },
+    {
+        setup: 'Your guardrail blocks an agent\'s file-delete tool. The agent writes a script that deletes the files anyway.',
+        question: 'Which enforcement layer still catches that script?',
+        a: 'The tool layer',
+        b: 'The system prompt',
+        c: 'The OS kernel',
+        e: 'The model weights',
+        mmr: 200,
+        tags: ['Guardrails & Permissions', 'Enforcement'],
+        explanation: 'Guardrails that intercept tool calls miss actions that bypass the tool layer. Enforcement in the operating system kernel raised policy compliance on those indirect paths at a few percent overhead, in an author-built system.'
+    },
+    {
+        setup: 'Your team plans to build an LLM summarizer for a coding agent\'s growing history of tool outputs.',
+        question: 'Which simpler baseline do you test against it first?',
+        a: 'Doubling the context',
+        b: 'Adding more tools',
+        c: 'Dropping old observations',
+        e: 'Retrying each step',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Context Management'],
+        explanation: 'Dropping old tool observations from a coding agent\'s context matched LLM summarization on solve rate, at about half the cost of the raw agent. The cheaper method is the baseline a summarizer has to beat.'
+    },
+    {
+        setup: 'Your agent can draw on a curated corpus of skills written by a community of developers.',
+        question: 'What did a curated community corpus do to pass rates?',
+        a: 'Cut them sharply',
+        b: 'Left them unchanged',
+        c: 'Raised them modestly',
+        e: 'Tripled them outright',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'A curated community corpus added several points on a skills benchmark. Curated skills in general raised average pass rates clearly, with gains that varied widely by model and harness.'
+    },
+    {
+        setup: 'Your agent loads a skill into its context but never invokes it during the task.',
+        question: 'Can that uninvoked skill change the agent\'s behavior?',
+        a: 'No, never',
+        b: 'Only when invoked',
+        c: 'Yes, it can',
+        e: 'Only on errors',
+        mmr: 200,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'A skill changed agent behavior just by being in context, even when it was never invoked, and skills also broke tasks that the agent solved without them. The belief that an agent ignores a skill that does not apply is what this corrects.'
+    },
+    {
+        setup: 'Your CLI agent is hours into a long-horizon task and has lost its way.',
+        question: 'Which intervention helped such long-horizon agents most?',
+        a: 'Ask for self-correction',
+        b: 'Raise the temperature',
+        c: 'Inject a plan',
+        e: 'Add more tools',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Guidance'],
+        explanation: 'Human plan injection and guidance improved long-horizon CLI agents far more than self-correction did. Developers who worked with an agent incrementally also resolved more issues than with one-shot delegation.'
+    },
+    {
+        setup: 'Users push back on agent output in half the turns. A manager wants to know how much agent code is kept.',
+        question: 'Which measure answers the manager\'s question?',
+        a: 'Pushback turn count',
+        b: 'Total session length',
+        c: 'Commit survival rate',
+        e: 'Monthly token spend',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Human Oversight'],
+        explanation: 'In real coding-agent sessions, users pushed back in about half of all turns, yet more than half of agent-produced code survived into their commits. Pushback counts measure friction, not how much code users keep.'
+    },
+    {
+        setup: 'Your assistant agent drafts a plan, you approve it, and then the agent executes it.',
+        question: 'What do you do once you approve the plan?',
+        a: 'Walk away',
+        b: 'Stop reviewing',
+        c: 'Stay involved',
+        e: 'Skip testing',
+        mmr: 200,
+        tags: ['Delegation & Oversight', 'Plan Approval'],
+        explanation: 'Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in execution. Approval of a plan does not by itself keep the run safe. The study used daily-assistant tasks, not coding.'
+    },
+    {
+        setup: 'Two coding agents build separate features in one repository at the same time.',
+        question: 'Roughly how did their joint success compare with working alone?',
+        a: 'About the same',
+        b: 'About 30 percent higher',
+        c: 'About 30 percent lower',
+        e: 'About 90 percent lower',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Parallel Agents'],
+        explanation: 'Coding agents given separate features in one repository succeeded about 30 percent less together than alone, on average. Jammed communication, broken commitments and wrong expectations of the partner caused the failures.'
+    },
+    {
+        setup: 'You keep the same model but give your agents a communication topology that mismatches the task.',
+        question: 'What happens to their coordination success?',
+        a: 'It improves',
+        b: 'It stays',
+        c: 'It collapses',
+        e: 'It doubles',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Frameworks'],
+        explanation: 'With the model held fixed, a mismatched communication topology in a multi-agent framework dropped coordination success from above nine in ten to below three in ten. The framework architecture changes results sharply.'
+    },
+    {
+        setup: 'You split one repository task across parallel agents. Tightly linked code could land with different agents.',
+        question: 'Which split beat a file-based parallel split?',
+        a: 'By file size',
+        b: 'By random draw',
+        c: 'By code cohesion',
+        e: 'By alphabetical order',
+        mmr: 200,
+        tags: ['Multi-Agent Coordination', 'Partitioning'],
+        explanation: 'A partition by code cohesion before the agents started beat file-based parallel splits on pass rate, speed and cost, with the largest gains on dependency-dense projects. The system was built and evaluated by its authors.'
+    },
 ];
 
 export default midQuestions;

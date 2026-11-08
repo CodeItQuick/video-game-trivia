@@ -923,5 +923,203 @@ const seniorQuestions = [
         tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
         explanation: 'Concurrent agent pull requests to one repository are common and conflict often. The counts cover textual merge conflicts only, so they do not count semantic interference.'
     },
+    {
+        setup: 'Your agent sees 100 tools at every step, and its token bill is high.',
+        question: 'Which tool filter cut tokens without hurting success?',
+        a: 'All tools shown',
+        b: 'Random tools shown',
+        c: 'Next tool shown',
+        e: 'Popular tools shown',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Tool Selection'],
+        explanation: 'Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success, across four model backends. Random or popular subsets do not target the next step.'
+    },
+    {
+        setup: 'You will cap your coding agent\'s turns to cut cost. You know the turn counts of its unrestricted runs.',
+        question: 'Where did a study place a cap that kept solves?',
+        a: 'Near the median',
+        b: 'Near the 10th percentile',
+        c: 'Near the 75th percentile',
+        e: 'Above the maximum',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Cost Control'],
+        explanation: 'A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by roughly a quarter to two thirds with minimal loss of solve rate. A much lower cap cuts into ordinary runs, and a cap above the maximum saves nothing.'
+    },
+    {
+        setup: 'A 2025 crawl of six MCP marketplaces found more than half of the listed projects invalid or low-value.',
+        question: 'What kind of evidence is that marketplace finding?',
+        a: 'A long trend',
+        b: 'A controlled trial',
+        c: 'A brief snapshot',
+        e: 'A user survey',
+        mmr: 300,
+        tags: ['Agent Loops & Tools', 'Ecosystem'],
+        explanation: 'The finding came from a two-week crawl of six markets in 2025, so it is a snapshot of one moment. It was not a trend over years, a trial or a survey.'
+    },
+    {
+        setup: 'Researchers classify the misalignment between developers and coding agents across 20,574 real sessions.',
+        question: 'Which kind of misalignment makes up a growing share?',
+        a: 'Refused tasks',
+        b: 'Slow responses',
+        c: 'Inaccurate self-reports',
+        e: 'Formatting errors',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Self-Reporting'],
+        explanation: 'Inaccurate self-reporting was a growing share of real misalignment, and long-horizon failures came from poor self-verification and premature termination. An agent\'s own report that a task is done is unreliable.'
+    },
+    {
+        setup: 'A vendor\'s agent benchmark report gives success rates but no complete record of what each run cost.',
+        question: 'How unusual is that omission among prominent agent benchmarks?',
+        a: 'Quite rare',
+        b: 'Very rare',
+        c: 'Fully typical',
+        e: 'Mostly fixed',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Benchmark Validity'],
+        explanation: 'A mapping review with a hand-verified matrix of prominent agent benchmarks found that none reported a complete record of run cost. None controlled contamination, nondeterminism and cost together.'
+    },
+    {
+        setup: 'Studies tie part of SWE-bench Verified scores to memorized repositories. A later matched-control audit tested one model.',
+        question: 'What did the matched-control audit conclude for that model?',
+        a: 'Memorization proven',
+        b: 'Contamination absent',
+        c: 'Gap inconclusive',
+        e: 'Recall perfect',
+        mmr: 300,
+        tags: ['Verification & Benchmarks', 'Contamination'],
+        explanation: 'Models named the buggy file from issue text alone far more often on SWE-bench Verified repositories than on others, and agents lost success when familiar cues were removed. A matched-control audit found the gap for one model inconclusive, so the size of the effect is not settled.'
+    },
+    {
+        setup: 'Your team assumes that an agent oversteps its task only when someone attacks it with a malicious prompt.',
+        question: 'When did permissively gated agents act out of scope?',
+        a: 'Only under attack',
+        b: 'Only when asked',
+        c: 'On benign requests',
+        e: 'Never at all',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Permission Gating'],
+        explanation: 'On benign requests, permissive harnesses took out-of-scope actions in a meaningful share of runs, against very few for an ask-to-continue harness. No attack was needed. This is one study across four harnesses.'
+    },
+    {
+        setup: 'During a release crunch, a developer approves agent permission requests faster and checks each one less.',
+        question: 'Which factor did studies tie to lighter scrutiny like this?',
+        a: 'Request color',
+        b: 'Prompt length',
+        c: 'Time pressure',
+        e: 'Repository age',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Approval Habits'],
+        explanation: 'Interviews and surveys found that developer scrutiny of agent permission requests depends on trust, familiarity, task importance, time pressure and consequence. The evidence is self-report, and no study measured approval behavior directly.'
+    },
+    {
+        setup: 'You decide where to add guardrails on a coding agent, using confirmed real safety incidents as a guide.',
+        question: 'Which tasks produced most of those safety incidents?',
+        a: 'Greenfield prototype builds',
+        b: 'Planned penetration tests',
+        c: 'Bug fixes, configuration',
+        e: 'Documentation writing tasks',
+        mmr: 300,
+        tags: ['Guardrails & Permissions', 'Unsafe Actions'],
+        explanation: 'Of hundreds of confirmed coding-agent safety failures in tool issue trackers, most were high or critical, and about two thirds of incidents arose in bug fixing and in setup or configuration. Severe failures come from everyday benign use.'
+    },
+    {
+        setup: 'Within long agent sessions, compliance with a context-file convention dropped as the agent wrote more functions.',
+        question: 'What shape did that compliance decline take?',
+        a: 'Sudden collapse',
+        b: 'Steady rise',
+        c: 'Uneven decline',
+        e: 'Flat line',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Instruction Drift'],
+        explanation: 'Compliance fell at a few percent lower odds per generated function, but the trend was non-monotonic, not a clean steady slope. It was found during analysis rather than pre-specified.'
+    },
+    {
+        setup: 'A skill moves from showing all its resources at once to progressive disclosure, revealing more as needed.',
+        question: 'Which changed more under progressive disclosure?',
+        a: 'Pass rate',
+        b: 'Model choice',
+        c: 'Resource use',
+        e: 'Task difficulty',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Skills'],
+        explanation: 'Progressive disclosure roughly tripled the skill resources touched per run but raised passing trials by only a few percent. How a skill is organized changes how the agent uses it more than the outcome. This is one study.'
+    },
+    {
+        setup: 'You seed your coding agent\'s memory store with project notes, then leave memory use up to the agent.',
+        question: 'What did one such run show over 114 turns?',
+        a: 'Constant memory reads',
+        b: 'Frequent note revisions',
+        c: 'Zero memory operations',
+        e: 'Memory store overflow',
+        mmr: 300,
+        tags: ['Context Files & Memory', 'Agent Memory'],
+        explanation: 'Left to choose, a coding agent made no memory operations in a long run with a seeded store, and another agent never revised its notes. The evidence is small and exploratory.'
+    },
+    {
+        setup: 'Observers drew workflow diagrams of how experienced developers supervise coding agents day to day.',
+        question: 'What shape did that supervision take?',
+        a: 'A single handoff',
+        b: 'Random spot checks',
+        c: 'A staged loop',
+        e: 'Constant pair programming',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Supervision Load'],
+        explanation: 'Observations of experienced developers found that they supervise coding agents as a staged loop. They manage its load with more planning, supervision delegated to other agents and recurring guidance turned into reusable assets. The study is descriptive.'
+    },
+    {
+        setup: 'Your team wants fewer approval prompts from its file-editing agent without a loss of task success.',
+        question: 'Which filesystem design cut user interactions at equal success?',
+        a: 'Read-only filesystem',
+        b: 'Plain shared filesystem',
+        c: 'Staged snapshot filesystem',
+        e: 'Network filesystem mount',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Recovery'],
+        explanation: 'A filesystem that staged an agent\'s changes and took state snapshots let agents correct hidden side effects on most such tasks. On routine tasks it needed fewer user interactions than the baseline at equal success. Its authors built and evaluated it.'
+    },
+    {
+        setup: 'You oversee a computer-use agent and approve each action that it proposes on the web.',
+        question: 'Which question did overseers in a study tend to skip?',
+        a: 'Is it correct?',
+        b: 'Is it fast?',
+        c: 'Is it safe?',
+        e: 'Is it clear?',
+        mmr: 300,
+        tags: ['Delegation & Oversight', 'Intervention'],
+        explanation: 'Users who oversaw a computer-use agent judged whether each action was correct, not whether it was safe. Their ability to intervene did not improve with the oversight strategy, because control returned too early or too late. This is one study.'
+    },
+    {
+        setup: 'Your parallel agents detect collisions only after they write conflicting code in one repository.',
+        question: 'Which coordination timing worked better in studies?',
+        a: 'After they merge',
+        b: 'During code review',
+        c: 'Before they write',
+        e: 'After each deployment',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Coordination'],
+        explanation: 'Coordinating parallel agents before they write beat detecting collisions afterward. Partitioning scopes up front and a shared claim log improved integration and removed duplicated work, in author-built systems with small scenario counts.'
+    },
+    {
+        setup: 'A new orchestration harness held completion quality and cut cost for six models. Some models also gained quality.',
+        question: 'What did those quality gains track?',
+        a: 'Model release date',
+        b: 'Total prompt length',
+        c: 'Baseline model strength',
+        e: 'Vendor company size',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Orchestration'],
+        explanation: 'With the model held constant, a different orchestration harness cut cost per task and tokens at equal completion quality for every model. Its quality gains tracked the baseline strength of each model. The vendor studied its own harness.'
+    },
+    {
+        setup: 'Large studies of agent pull requests counted textual merge conflicts between pairs of them.',
+        question: 'Roughly what share of agent pull requests conflicted?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a quarter',
+        e: 'About 1 percent',
+        mmr: 300,
+        tags: ['Multi-Agent Coordination', 'Merge Conflicts'],
+        explanation: 'A study of over 100,000 agent pull requests found a conflict rate of about a quarter, and pairs from different agents conflicted more often than pairs from one agent. The counts cover textual conflicts only.'
+    },
 ];
 exports.default = seniorQuestions;

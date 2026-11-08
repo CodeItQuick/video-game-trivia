@@ -21490,8 +21490,30 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-447 · Grow the Agents & Tool Use bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-446
+
+**Shipped:** 2026-11-08. **72 appended, 328 to exactly 400, 100 a tier.** Floor
+ratcheted to 66, zero empty cells, tier spread 1.00x. Every cell gained three,
+so Agent Loops & Tools and Multi-Agent Coordination hold 66, the other four
+lines hold 67, and every cell holds 16 or 17. The round keyed 72 different
+claims, each one of the claims that carried the fewest questions in its line.
+Each new question asks about a different facet, scenario or tier angle from the
+questions already keyed to its claim. The append refused no stem. The friction
+gate then flagged two questions and the parallelism gate flagged three keys,
+and each was reworded in place with its meaning kept. QUIZ-296 did not fire,
+because each tier file's last question already ended with a comma. Every key
+was hand-read against its stem and its claim. Length, friction and parallelism
+0 on all 400 questions, and no file holds an em or en dash. Entry diff **72
+added, 0 changed, 0 removed**. Nine claims are at the ceiling of five: `-12`,
+`-21`, `-57`, `-64`, `-68`, `-79`, `-80`, `-82` and `-95`. Free slots per line:
+Agent Loops & Tools 17, Context Files & Memory 18, Delegation & Oversight 13,
+Guardrails & Permissions 23, Multi-Agent Coordination 14, Verification &
+Benchmarks 28. 6 questions record a folklore distractor: `-04`, `-38`, `-75`,
+`-81`, `-89` and `-104`. No new question keys `-26`, `-28`, `-30` or `-31`.
+Domain 527 and server 329 passing, and the domain linter reports 0 errors.
+`NOW.md`, the E34 completion paragraph and the E34 row in the epics table are
+left to the coordinator.
 **Discovered by:** planning E34 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E34 row
@@ -23253,7 +23275,7 @@ batch decides the same questions again.
 | QUIZ-444 | Grow the Agents & Tool Use bank, round 2 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |

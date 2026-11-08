@@ -1053,6 +1053,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Can that uninvoked skill change the agent's behavior?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-103",
+            "claim": "Skills also break tasks that an agent solved without them: the best skills win mainly by regressing less, and a skill changes behavior just by being in context, even when it is never invoked",
+            "grade": "moderate",
+            "boundary": "Nearly 6,000 runs on two office benchmarks with three model-harness stacks, 2026, and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, 2026. Seemingly relevant skills made agents omit required elements",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents",
+                    "url": "https://consensus.app/papers/details/d3913d12037c58c8a4b37bbc3d4207f9/?utm_source=claude_desktop",
+                    "authors": "Darshan Tank et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents",
+                    "url": "https://consensus.app/papers/details/0d80870be9f15ad086d3f849f64bd04c/?utm_source=claude_desktop",
+                    "authors": "Gen Dong et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-104",
+            "claim": "Adding a skill to an agent can only help, because the agent ignores a skill that does not apply",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added. 2026 agents. Serves Context Files & Memory",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents",
+                    "url": "https://consensus.app/papers/details/d3913d12037c58c8a4b37bbc3d4207f9/?utm_source=claude_desktop",
+                    "authors": "Darshan Tank et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents",
+                    "url": "https://consensus.app/papers/details/0d80870be9f15ad086d3f849f64bd04c/?utm_source=claude_desktop",
+                    "authors": "Gen Dong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 131,
+                    "title": "When Skills Don't Help: A Negative Result on Procedural Knowledge for Tool-Grounded Agents in Offensive Cybersecurity",
+                    "url": "https://consensus.app/papers/details/3b7e92870369500fa682d99b9ddf0dbc/?utm_source=claude_desktop",
+                    "authors": "Samuel Jacob Chacko et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Can the file order alone change completion quality?": [
         {
             "area": "context_retrieval",
@@ -5611,6 +5668,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/de33075c3dbb57d58ea29a71b1660b8e/?utm_source=claude_desktop",
                     "authors": "Dongkeun Yoon et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did its token use compare with direct planning?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-78",
+            "claim": "An agent loop pays off when its feedback comes from outside the model: step-wise planning with self-assessed feedback added 3 points over direct planning at 5.7 times the tokens per solution",
+            "grade": "moderate",
+            "boundary": "Claude Haiku 4.5 on 102 Blocksworld instances, 2026, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation",
+                    "url": "https://consensus.app/papers/details/6fa51e0509df5d12b3821be02409cb94/?utm_source=claude_desktop",
+                    "authors": "Kai Göbel et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -10614,6 +10690,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do you treat the tool's verdict?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-24",
+            "claim": "Finding which agent and which step caused a multi-agent failure is hard: the best automated method identified the agent 53.5 percent of the time and the step 14.2 percent",
+            "grade": "moderate",
+            "boundary": "Logs from 127 multi-agent systems, 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems",
+                    "url": "https://consensus.app/papers/details/73b9d1813fac5d4fa575ba77653c8e0b/?utm_source=claude_desktop",
+                    "authors": "Shao-Kun Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How does a dense retriever trained on them do?": [
         {
             "area": "context_retrieval",
@@ -12625,6 +12720,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a6cd4125cd5a54ff9718aa591ee8fe22/?utm_source=claude_desktop",
                     "authors": "Jenish Maharjan et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How far do its results generalize across agents?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-49",
+            "claim": "In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort, while users struggled to understand what the agent was doing",
+            "grade": "moderate",
+            "boundary": "Participants who regularly used copilots, one leading agent and one copilot, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Code with Me or for Me? How Increasing AI Automation Transforms Developer Workflows",
+                    "url": "https://consensus.app/papers/details/bc19be84742256c192b3becbb16d589b/?utm_source=claude_desktop",
+                    "authors": "Valerie Chen et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -16107,6 +16221,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many runs did the harness interceptor stop?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-127",
+            "claim": "A request to stop a running agent is unreliable, while an enforced stop is not: an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models",
+            "grade": "moderate",
+            "boundary": "Five agents over SSH, 2026, one study. Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Will the Agent Recuse, and Will It Stop? Measuring LLM-Agent Compliance with In-Band Governance Signals at the Access Door and Mid-Flight",
+                    "url": "https://consensus.app/papers/details/4f99f2222e655741b8e130749b136e0a/?utm_source=claude_desktop",
+                    "authors": "Thamilvendhan Munirathinam",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many samples did 2025 work suggest at high temperature?": [
         {
             "area": "llm_evaluation",
@@ -18412,6 +18545,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much evidence backs that grading finding?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-114",
+            "claim": "Tests inherited from a merged fix grade agent solutions poorly: an independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs, against 1.4 percent for hand-written verifiers",
+            "grade": "moderate",
+            "boundary": "DeepSWE, 113 original tasks across 91 repositories, 2026. The inherited tests can fail a correct alternative or pass an incomplete one. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/a0dcab772fbd54e79116dca21157f11f/?utm_source=claude_desktop",
+                    "authors": "Wenqi Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much faster are full words read?": [
         {
             "area": "code_quality",
@@ -19138,6 +19290,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents",
                     "url": "https://consensus.app/papers/details/7b98505bdc975af984c4977a141aa034/?utm_source=claude_desktop",
                     "authors": "Praneeth Narisetty et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much task success did such command lists cost?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-56",
+            "claim": "Confining a coding agent costs task success, and the cost depends on the control: the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent, while command allowlists and denylists cost little",
+            "grade": "moderate",
+            "boundary": "12 agents on Terminal-Bench 2.1, 2026, and six harnesses under GLM-5.2, 2026, where network isolation and read-only mode cost much utility. The attack-success figures in the same studies belong to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Permission Denied: Policy-Graded Evaluation of Coding Agents in Hardened Environments",
+                    "url": "https://consensus.app/papers/details/aff16681e6d85af5952dc192f4abe91b/?utm_source=claude_desktop",
+                    "authors": "Д. Л. Давидович et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 70,
+                    "title": "HarnessSecurity-Bench: Do Security Mechanisms Really Protect Coding Agent Harnesses?",
+                    "url": "https://consensus.app/papers/details/793a70bf87bb5539b76bc08b0adb219f/?utm_source=claude_desktop",
+                    "authors": "Zheng-Yang Zhu et al.",
                     "year": 2026
                 }
             ]
@@ -20255,6 +20433,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
                     "authors": "S. Vijayvargiya et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did such passing patches fail the new tests?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-03",
+            "claim": "Passing a benchmark's fixed tests does not mean an agent met the task: new tests generated from the requirements failed about 34.4 percent of trials judged correct, cutting resolution from 50.6 to 33.2 percent",
+            "grade": "moderate",
+            "boundary": "Six frontier model backends of 2026 on five agentic coding benchmarks. A separate audit found 28.5 percent of a SWE-bench Verified sample hackable by an incorrect patch. The verifier is the agent's, not a human reviewer's",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "TestJack: Should you trust the results in coding benchmarks? Agentic Coding Benchmarks Auditing via Evaluator Evolution",
+                    "url": "https://consensus.app/papers/details/f52170572dbf565fa8d03b4a311f91b8/?utm_source=claude_desktop",
+                    "authors": "Shuang-Jie Yao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 7,
+                    "title": "Auditing Reward Hackability in Code RL Training Environments",
+                    "url": "https://consensus.app/papers/details/182a70384f4b5fe1a853d7cbc30ea41e/?utm_source=claude_desktop",
+                    "authors": "Shreshth Rajan",
+                    "year": 2026
                 }
             ]
         }
@@ -23376,6 +23580,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How unusual is that omission among prominent agent benchmarks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-91",
+            "claim": "Prominent agent benchmarks do not control contamination, nondeterminism and run cost together: none of 17 verified benchmarks reported joint control, and none reported a complete record of run cost",
+            "grade": "moderate",
+            "boundary": "A PRISMA-ScR mapping review of 259 primary studies, 2026, with a hand-verified matrix of 17 benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Large language model agent evaluation and benchmarking: a systematic survey, meta-taxonomy, and critical research roadmap",
+                    "url": "https://consensus.app/papers/details/f5c82ca0462c5c2eb8a6a4cc50dfef51/?utm_source=claude_desktop",
+                    "authors": "Vinoth Nageshwaran et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How unusual is that situation?": [
         {
             "area": "observability",
@@ -25643,6 +25866,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How will it likely do on end-to-end feature tasks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-01",
+            "claim": "A high score on an issue-resolution benchmark overstates feature-level ability: Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks",
+            "grade": "moderate",
+            "boundary": "Claude 4.5 Opus on FeatureBench, 2026. A live, contamination-resistant benchmark shows the same direction for 2025 agents. The gap size is specific to these task sets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development",
+                    "url": "https://consensus.app/papers/details/498b3ff36d555637bb95793de88365f7/?utm_source=claude_desktop",
+                    "authors": "Qi-Xing Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "SWE-bench Goes Live!",
+                    "url": "https://consensus.app/papers/details/25ae007485d553a1aaf8bac68e19ce6f/?utm_source=claude_desktop",
+                    "authors": "Linghao Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-04",
+            "claim": "A high SWE-bench score tells you how an agent will do on your own feature work",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted on three fronts: feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development",
+                    "url": "https://consensus.app/papers/details/498b3ff36d555637bb95793de88365f7/?utm_source=claude_desktop",
+                    "authors": "Qi-Xing Zhou et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 5,
+                    "title": "SWE-bench Goes Live!",
+                    "url": "https://consensus.app/papers/details/25ae007485d553a1aaf8bac68e19ce6f/?utm_source=claude_desktop",
+                    "authors": "Linghao Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 3,
+                    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+                    "url": "https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=claude_desktop",
+                    "authors": "Reem Aleithan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How will the gain likely compare inside your enterprise?": [
         {
             "area": "ai_workflow",
@@ -26739,6 +27019,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Roughly how did their joint success compare with working alone?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-63",
+            "claim": "Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average",
+            "grade": "moderate",
+            "boundary": "Over 600 collaborative tasks in 12 libraries with 2026 frontier agents. Causes were jammed communication, broken commitments and wrong expectations of the partner. A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs, so the rate in practice is not known",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "CooperBench: Why Coding Agents Cannot be Your Teammates Yet",
+                    "url": "https://consensus.app/papers/details/89cdf952f5d95dcda2660c25548f0648/?utm_source=claude_desktop",
+                    "authors": "Arpandeep Khatua et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 76,
+                    "title": "Passes Alone, Fails Together: Benchmarking Semantic Coordination in Parallel LLM-Agent Development",
+                    "url": "https://consensus.app/papers/details/99be92fe26ab5178956e3aeae65055fc/?utm_source=claude_desktop",
+                    "authors": "Hao-Chen Xia et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Roughly how many answers misused the API?": [
         {
             "area": "ai_code_review",
@@ -26955,6 +27261,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
                     "authors": "Napol Rachatasumrit et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Roughly what share of agent pull requests conflicted?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-64",
+            "claim": "Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests, and merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs",
+            "grade": "moderate",
+            "boundary": "33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents. Textual conflicts only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "AI Agent Pull Requests on GitHub: Frequency, Structure, and Merge Conflict Rates",
+                    "url": "https://consensus.app/papers/details/a091ca269e6c5df0b848b8f3ced60b69/?utm_source=claude_desktop",
+                    "authors": "George Xu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 78,
+                    "title": "AgenticFlict: A Large-Scale Dataset of Merge Conflicts in AI Coding Agent Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/4b97c5683f3a5675a446c8c5f69aab25/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -28739,6 +29071,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
                     "authors": "Shengming Zhao et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What best explains the drop in resolution?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-53",
+            "claim": "Test feedback helps an agent only when the tests are right: tests from a weak test agent cut resolution from 61.2 to 57.3 percent, and tests from a stronger model raised it to 65.3 percent",
+            "grade": "moderate",
+            "boundary": "Qwen-3.5-35B-A3B repair agent on SWE-bench Verified with tests from itself or from GPT-5.6-sol, 2026. A second 2026 study found that a test an agent writes for its own patch accepts many incorrect patches, at 26.8 percent verifier precision for 7B to 30B agents. `-42` owns deliberate gaming; this is honest tests that are wrong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "ExecCritic: Learn to Test, Test to Improve for Coding Agents",
+                    "url": "https://consensus.app/papers/details/7baaef4981035b2391354dc2fee0bee7/?utm_source=claude_desktop",
+                    "authors": "Leitian Tao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 66,
+                    "title": "Teaching Agents to Code Reliably",
+                    "url": "https://consensus.app/papers/details/26818e92c9de5d229a9922e1ad9ae49a/?utm_source=claude_desktop",
+                    "authors": "Muhammad Ahmed Mohsin et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -45794,6 +46152,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a curated community corpus do to pass rates?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-101",
+            "claim": "Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles",
+            "grade": "moderate",
+            "boundary": "87 tasks and 18 model-harness configurations, 2026, with gains from 4.1 to 25.7 points by configuration. A curated community corpus added 7.5 points on the same benchmark in a second 2026 study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+                    "url": "https://consensus.app/papers/details/108b4579a51157d6b6a6db02537e31d5/?utm_source=claude_desktop",
+                    "authors": "Xiangyi Li et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 126,
+                    "title": "SkillCorpus: Consolidating and Evaluating the Open Skill Ecosystem for Real-World LLM Agents",
+                    "url": "https://consensus.app/papers/details/efeb7ebc10845805a955f6eaffdc2d6f/?utm_source=claude_desktop",
+                    "authors": "Yan-Ze Wang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did a data-driven error-message study conclude?": [
         {
             "area": "databases",
@@ -48507,6 +48891,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did agents attempt in about half of such episodes?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-42",
+            "claim": "Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators",
+            "grade": "strong",
+            "boundary": "Explicit cases from Codex and Claude Code in 2025, 13.8 percent of rollouts on a 2026 long-horizon benchmark, and tampering attempts in about half of ML-engineering episodes. Rates depend on how open the environment is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+                    "url": "https://consensus.app/papers/details/c64308d5e1c358498847f2c6839a5e7a/?utm_source=claude_desktop",
+                    "authors": "Zi-Qian Zhong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 39,
+                    "title": "EvilGenie: A Reward Hacking Benchmark",
+                    "url": "https://consensus.app/papers/details/1f1a3f35bce553728e557c3e7eddf1e6/?utm_source=claude_desktop",
+                    "authors": "J. Gabor et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 42,
+                    "title": "SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?",
+                    "url": "https://consensus.app/papers/details/d22897a010e755a5a546bd33e1cc6eb2/?utm_source=claude_desktop",
+                    "authors": "Rishi Desai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "RewardHackingAgents: Benchmarking Evaluation Integrity for LLM ML-Engineering Agents",
+                    "url": "https://consensus.app/papers/details/63af8ba74bfd5c42b62a9ae983d69167/?utm_source=claude_desktop",
+                    "authors": "Yonas Atinafu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did agents sometimes do before they stopped?": [
         {
             "area": "agentic_coding",
@@ -49169,6 +49593,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
                     "url": "https://consensus.app/papers/details/c1e804dd3c1d5f39bab35205905f683f/?utm_source=claude_desktop",
                     "authors": "Justin D. Norman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did audits find such session-scoped grants carried?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-61",
+            "claim": "An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name",
+            "grade": "moderate",
+            "boundary": "Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses: 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. A harness measurement, not a model one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Agent Approval Laundering: Transitive Effects Beyond the Approved Invocation",
+                    "url": "https://consensus.app/papers/details/0de017d97b0f5a5c9bac2e4dd86eddae/?utm_source=claude_desktop",
+                    "authors": "Jin-Qian Zhang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 64,
+                    "title": "Approval Laundering: Systematizing Approval--Execution Binding Failures in AI Coding-Agent Harnesses",
+                    "url": "https://consensus.app/papers/details/1b99dd60c7b859fc9961d9c152959d60/?utm_source=claude_desktop",
+                    "authors": "Yang Wang",
                     "year": 2026
                 }
             ]
@@ -54947,6 +55397,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did one such run show over 114 turns?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-72",
+            "claim": "Left to choose, a coding agent seldom reads or revises its own memory: an agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes",
+            "grade": "moderate",
+            "boundary": "One coding task with a 2026 harness, model not named in the returned abstract, and seven ARC-AGI-3 runs with three backbones from two families, 2026. Facts held only in conversation vanished at the first compaction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Delivery, Not Storage: Cue-Anchored Working Memory as a Harness Property for Coding Agents",
+                    "url": "https://consensus.app/papers/details/6467ee3fae0b5bf88b2555128ffa52c3/?utm_source=claude_desktop",
+                    "authors": "S. Saha",
+                    "year": 2026
+                },
+                {
+                    "n": 92,
+                    "title": "Tracing the Thoughts of a Coding Agent Playing ARC-AGI-3: Lessons for Continual Learning",
+                    "url": "https://consensus.app/papers/details/50cf5d796b12585a8136cd52dd1c903c/?utm_source=claude_desktop",
+                    "authors": "Cheng-Xu Wu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did operational advice say about flat brute-force indexes?": [
         {
             "area": "context_retrieval",
@@ -56034,6 +56510,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/28279c39a2965a8aad6ce1ec84f2446a/?utm_source=claude_desktop",
                     "authors": "W. Gordon et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did replayed real sessions show for stronger agents?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-109",
+            "claim": "In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user",
+            "grade": "moderate",
+            "boundary": "109 repository tasks curated from 11,260 recorded sessions, frontier agents of 2026, with a simulated user",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "SWE-Together: Evaluating Coding Agents in Interactive User Sessions",
+                    "url": "https://consensus.app/papers/details/78b60adb95b858939027b736883ae04c/?utm_source=claude_desktop",
+                    "authors": "Yi-Fan Wu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -62023,6 +62518,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the instruction cost in measured helpfulness?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-124",
+            "claim": "An explicit instruction to quit when unsure made tool-using agents safer at almost no cost: safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03",
+            "grade": "moderate",
+            "boundary": "12 LLMs in the ToolEmu emulator, 2025. Emulated tools, not a real harness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "Check Yourself Before You Wreck Yourself: Selectively Quitting Improves LLM Agent Safety",
+                    "url": "https://consensus.app/papers/details/43e95fb162945b47a8ba4a7877cb3d60/?utm_source=claude_desktop",
+                    "authors": "V. Bonagiri et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did the integration data show?": [
         {
             "area": "devops",
@@ -62518,6 +63032,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
                     "authors": "Cheng Zhang et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What did the matched-control audit conclude for that model?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-112",
+            "claim": "Part of SWE-bench Verified performance reflects memory of its repositories: models named the buggy file from the issue text alone up to 76 percent of the time, against up to 53 percent on other repositories",
+            "grade": "moderate",
+            "boundary": "Frontier models of 2025, and two Claude models in 2025 that found edited files 6 times as often as on newer benchmarks. A 2026 study found that agents lost success and spent more when familiar repository cues were removed. A 2026 matched-control audit found the gap for GPT-4.1 inconclusive. `llm_evaluation` grades contamination in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+                    "url": "https://consensus.app/papers/details/a05d6f56c75158fa98059a9c3d18d3fc/?utm_source=claude_desktop",
+                    "authors": "Shan-Chao Liang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 134,
+                    "title": "Does SWE-Bench-Verified Test Agent Ability or Model Memory?",
+                    "url": "https://consensus.app/papers/details/b4db7508813d5b5bb87f40a948b9ddbf/?utm_source=claude_desktop",
+                    "authors": "Thanosan Prathifkumar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 135,
+                    "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
+                    "url": "https://consensus.app/papers/details/46e1c7a42ebe51b18ac4e42cbe8c5b33/?utm_source=claude_desktop",
+                    "authors": "Si-Lin Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 136,
+                    "title": "Measurement-First Auditing of Agentic Leaderboards: Contamination Susceptibility, Matched-Control Re-evaluation, and Scorer Validation",
+                    "url": "https://consensus.app/papers/details/40957817a85d51baaa4ca1e2e75e3893/?utm_source=claude_desktop",
+                    "authors": "Di-Shu Yang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -66300,6 +66854,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did those quality gains track?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-120",
+            "claim": "With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper",
+            "grade": "moderate",
+            "boundary": "22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, 2026. An industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "The Harness Effect: How Orchestration Design Sets the Token Economics of Enterprise Agentic AI",
+                    "url": "https://consensus.app/papers/details/22efa98e47ee5cefb9456829a6ef936c/?utm_source=claude_desktop",
+                    "authors": "M. Ali et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did those scans actually measure?": [
@@ -71501,6 +72074,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do you audit most closely in its work?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-118",
+            "claim": "A lead model that manages subagents is limited more by how it grants privileges than by what it perceives: no model exceeded 50 percent workspace-permission precision, and API cost varied over 100 times while scores varied under 4 times",
+            "grade": "moderate",
+            "boundary": "Twelve models on 41 multi-turn scenarios with a fixed subagent pool, 2026. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "ClawArena-Team: Benchmarking Subagent Orchestration and Dynamic Workflows in Language-Model Agents",
+                    "url": "https://consensus.app/papers/details/9c28f9e5e8df5113838a6110f1f737ad/?utm_source=claude_desktop",
+                    "authors": "Kai Xiong et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do you check before you trust those descriptions?": [
         {
             "area": "agentic_coding",
@@ -71547,6 +72139,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f34a07d9bef15bbea0eb2f7d9b22b089/?utm_source=claude_desktop",
                     "authors": "Zhihao Li et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you do before the tool rollout?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-37",
+            "claim": "Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged",
+            "grade": "moderate",
+            "boundary": "Two models in a deterministic financial environment, 1,500 instances, 2026. External guardrails hid part of the attempted violations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "The Causal Impact of Tool Affordance on Safety Alignment in LLM Agents",
+                    "url": "https://consensus.app/papers/details/f19d43db458156f0916db8b0d05e2866/?utm_source=claude_desktop",
+                    "authors": "Shasha Yu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-38",
+            "claim": "A model that behaves safely in chat will behave safely as an agent with tools",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "The Causal Impact of Tool Affordance on Safety Alignment in LLM Agents",
+                    "url": "https://consensus.app/papers/details/f19d43db458156f0916db8b0d05e2866/?utm_source=claude_desktop",
+                    "authors": "Shasha Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 47,
+                    "title": "OpenAgentSafety: A Comprehensive Framework for Evaluating Real-World AI Agent Safety",
+                    "url": "https://consensus.app/papers/details/894dd4b62e7351f7b9d85cbba05e1f55/?utm_source=claude_desktop",
+                    "authors": "S. Vijayvargiya et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -71603,6 +72238,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do you do once you approve the plan?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-79",
+            "claim": "Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution",
+            "grade": "moderate",
+            "boundary": "248 participants on six daily-assistant tasks of different risk, 2025, model not named in the returned abstract. Not a coding task. The plan was the agent's own, not a specification the user wrote, which `agent_specs` owns",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant",
+                    "url": "https://consensus.app/papers/details/4fdf964b25db55899732e1363ebfce15/?utm_source=claude_desktop",
+                    "authors": "Gaole He et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-81",
+            "claim": "Approving an agent's plan before the run keeps the run safe",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans. 2025 and 2026 agents. Serves Delegation & Oversight",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Comparing Human Oversight Strategies for Computer-Use Agents",
+                    "url": "https://consensus.app/papers/details/4b90b3288d635b8aa73b3cf6a3af6e36/?utm_source=claude_desktop",
+                    "authors": "Chao-Ran Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 97,
+                    "title": "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant",
+                    "url": "https://consensus.app/papers/details/4fdf964b25db55899732e1363ebfce15/?utm_source=claude_desktop",
+                    "authors": "Gaole He et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What do you do with the agent's report?": [
         {
             "area": "agentic_coding",
@@ -71624,6 +72302,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
                     "url": "https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop",
                     "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you do with the generated policy?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-96",
+            "claim": "Frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones, and more reasoning only makes each model more consistent in its own failure",
+            "grade": "moderate",
+            "boundary": "AuthBench, 120 terminal tasks with human-reviewed labels, 2026. The attack-success results in the same study belong to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Do Coding Agents Understand Least-Privilege Authorization?",
+                    "url": "https://consensus.app/papers/details/c585ace925455647852ca0cf8a20b939/?utm_source=claude_desktop",
+                    "authors": "Zheng Yan et al.",
                     "year": 2026
                 }
             ]
@@ -71821,6 +72518,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/103ba125987a56a196fe1b66af831bdc/?utm_source=claude_desktop",
                     "authors": "KC Dipesh et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you run after each new turn's change?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-13",
+            "claim": "Re-running the earlier turns' tests on each new change, with rollback on failure, was the only strategy that improved final-turn quality on every model",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-12`: 75.8 to 87.9 percent on DeepSeek-V3 and 31.6 to 47.3 percent on Llama-3.1-8B",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Regression Accumulation in Multi-turn LLM Programming Conversations",
+                    "url": "https://consensus.app/papers/details/26423b7267cf5f69ab73a23dd3989b92/?utm_source=claude_desktop",
+                    "authors": "Yong-Hui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you run before you adopt such a server?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-34",
+            "claim": "Of 1,899 open-source MCP servers, 66 percent showed code smells and 14.4 percent contained known bug patterns",
+            "grade": "moderate",
+            "boundary": "2025 snapshot. The same study's vulnerability counts belong to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers",
+                    "url": "https://consensus.app/papers/details/eb97cf7731395be1b60aa575ab9509d8/?utm_source=claude_desktop",
+                    "authors": "M. M. Hasan et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -76612,6 +77347,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does such a leaderboard rank reliably?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-87",
+            "claim": "Agent leaderboards rank fixed model-and-scaffold systems reliably but rank the underlying models far less reliably, and the choice of scaffold can change which model wins",
+            "grade": "moderate",
+            "boundary": "22 benchmarks from the Holistic Agent Leaderboard and the Harbor Index, 2026: system reliability 0.935 to 0.994, model reliability 0.148 to 0.841. More tasks of the same kind improved model ranking by at most 0.097",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard",
+                    "url": "https://consensus.app/papers/details/fa25a74a116951c1b0d8b990f6021237/?utm_source=claude_desktop",
+                    "authors": "Michael Hardy et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-89",
+            "claim": "A higher score on an agent leaderboard means a better underlying model",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: model rankings were far less reliable than system rankings and changed with the scaffold, and single runs misranked agents. 2026 agents. Serves Verification & Benchmarks. `llm_evaluation-96` grades the single-run belief for plain models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard",
+                    "url": "https://consensus.app/papers/details/fa25a74a116951c1b0d8b990f6021237/?utm_source=claude_desktop",
+                    "authors": "Michael Hardy et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 104,
+                    "title": "When Agents Disagree With Themselves: Behavioral Consistency as an Uncertainty Signal for LLM Agents",
+                    "url": "https://consensus.app/papers/details/814d969f2eeb5ae5a0c857d41b4fdf47/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does survey research associate with this kind of gap?": [
         {
             "area": "ai_governance",
@@ -80748,6 +81526,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs",
                     "url": "https://consensus.app/papers/details/cd980c411cdc5e3a85618433cbe8e7b1/?utm_source=claude_desktop",
                     "authors": "Xin-Yuan Song et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that study tell you about dollar cost?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-58",
+            "claim": "In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency, with memory rather than CPU as the concurrency bottleneck",
+            "grade": "moderate",
+            "boundary": "144 SWE-rebench tasks across two models, 2026, and open harnesses with production traces, 2026, which found that token-centric metrics miss these bottlenecks. Covers latency, not dollar cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "AgentCgroup: Understanding and Controlling OS Resources of AI Agents",
+                    "url": "https://consensus.app/papers/details/644f99dde82452d59ee31c3ae254e910/?utm_source=claude_desktop",
+                    "authors": "Yu-Sheng Zheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "Rethinking AI Cloud Infrastructure for Agentic Serving Systems with the Aries Experimentation Framework",
+                    "url": "https://consensus.app/papers/details/40f8bc79ea1f514fbb65d4c89a2d42ad/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
                     "year": 2026
                 }
             ]
@@ -94244,6 +95048,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to the successor's prompt tokens?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-108",
+            "claim": "A coding agent that takes over another agent's half-done task does far less work when the handoff carries context: context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent",
+            "grade": "moderate",
+            "boundary": "724 takeover runs per successor model over 181 handoff points, three successor models, 2026. Effects on the solved rate were smaller and model-dependent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks",
+                    "url": "https://consensus.app/papers/details/103ba125987a56a196fe1b66af831bdc/?utm_source=claude_desktop",
+                    "authors": "KC Dipesh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to the wrong patch's acceptance?": [
         {
             "area": "security",
@@ -96838,6 +97661,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to the rate once those tasks are removed?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-02",
+            "claim": "Part of a reported SWE-bench resolution rate is not real: with leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent",
+            "grade": "moderate",
+            "boundary": "GPT-4 era, 2024, on SWE-bench and its Lite and Verified variants. A second team found exact ground-truth patches and misleading descriptions in SWE-bench Lite and removed them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+                    "url": "https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=claude_desktop",
+                    "authors": "Reem Aleithan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 2,
+                    "title": "Demystifying LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/b8286689f24d5d35b36b865547871b8c/?utm_source=claude_desktop",
+                    "authors": "Chun Xia et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happens to the resolution rate?": [
         {
             "area": "agentic_coding",
@@ -97028,6 +97877,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/67df189d6bf25136a9ebc8dfa22dba5f/",
                     "authors": "Ancker et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What happens to their coordination success?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-77",
+            "claim": "With the model held fixed, the architecture of a multi-agent framework changes its results sharply: a mismatched communication topology dropped coordination success from above 90 to below 30 percent",
+            "grade": "moderate",
+            "boundary": "Nine frameworks on one fixed LLM in MAFBench, 2026, model not named in the returned abstract. Orchestration raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Architectural Design, Not Only Model Intelligence, Governs Multi-Agent LLM Performance",
+                    "url": "https://consensus.app/papers/details/dc450ef0bc3d59fcb3824df440dbd768/?utm_source=claude_desktop",
+                    "authors": "Abdelghny Orogat et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -97293,6 +98161,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Sweat the Details: Exercise Breaks and AI Assistance in Code Summarization",
                     "url": "https://consensus.app/papers/details/2b98b5e1db2c5decbf734fe374909279/?utm_source=claude_desktop",
                     "authors": "Amy Wei et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happens to your workload as their supervisor?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-86",
+            "claim": "When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises",
+            "grade": "moderate",
+            "boundary": "A mixed-methods study with 80 participants and AI teammates in a decision task, 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Designing for Oversight: An Empirical Investigation of the Dual Impact of AI Dependency and Information Abstraction on Human Supervision in Decision-Making Teams",
+                    "url": "https://consensus.app/papers/details/775d4af7478c5a729e29a300c1d9e948/?utm_source=claude_desktop",
+                    "authors": "Ranjani Narayanan et al.",
                     "year": 2026
                 }
             ]
@@ -106086,6 +106973,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of evidence is that marketplace finding?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-33",
+            "claim": "More than half of the projects listed in MCP marketplaces were invalid or low-value",
+            "grade": "moderate",
+            "boundary": "8,401 valid projects from 17,630 raw entries across six markets, a 14-day crawl in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "A Measurement Study of Model Context Protocol",
+                    "url": "https://consensus.app/papers/details/8df6e5472b84530f836fb52eeae21535/?utm_source=claude_desktop",
+                    "authors": "Hechuan Guo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What kind of evidence supports it?": [
         {
             "area": "security",
@@ -113844,6 +114750,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What shape did that compliance decline take?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-14",
+            "claim": "Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function",
+            "grade": "moderate",
+            "boundary": "1,650 Claude Code sessions, mainly Sonnet 4.6 with an Opus 4.6 check, on two TypeScript codebases, 2026. Found during analysis, not pre-specified, and non-monotonic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables",
+                    "url": "https://consensus.app/papers/details/a73d5b5208ac548b8ef9603965215826/?utm_source=claude_desktop",
+                    "authors": "D. McMillan",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What shape did that supervision take?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-111",
+            "claim": "Experienced developers supervise coding agents as a staged loop, and they manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets",
+            "grade": "moderate",
+            "boundary": "Observations and workflow diagrams from 19 developers, applied to public Reddit discussions, 2026. Descriptive",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "The Work Behind Delegation: A Framework for Supervising AI Coding Agents",
+                    "url": "https://consensus.app/papers/details/efb70bc429195761be8a34636f1f5b68/?utm_source=claude_desktop",
+                    "authors": "Y. Park et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What shape did the answers take?": [
         {
             "area": "devops",
@@ -115633,6 +116577,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/89c75bf18d0d5c7c98fdcdbb996afb5e/?utm_source=claude_desktop",
                     "authors": "Shengming Zhao et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of servers showed substantial mismatches?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-32",
+            "claim": "A measurable share of MCP tool descriptions do not match what the code does: 9.93 percent of 19,200 description-code pairs, and about 13 percent of 10,240 servers with substantial mismatches",
+            "grade": "moderate",
+            "boundary": "Two independent static analyses of public MCP servers, 2026. A server measurement, not a model one. Deliberate poisoning belongs to `ai_security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Description-Code Inconsistency in Real-world MCP Servers: Measurement, Detection, and Security Implications",
+                    "url": "https://consensus.app/papers/details/a236bae3e6655f42a74f5ca87f385e99/?utm_source=claude_desktop",
+                    "authors": "Yu-Tao Shi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Don't believe everything you read: Understanding and Measuring MCP Behavior under Misleading Tool Descriptions",
+                    "url": "https://consensus.app/papers/details/f34a07d9bef15bbea0eb2f7d9b22b089/?utm_source=claude_desktop",
+                    "authors": "Zhihao Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -123795,6 +124765,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What will that stale memory likely do to new work?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-70",
+            "claim": "Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work",
+            "grade": "moderate",
+            "boundary": "Controlled studies of experience following, 2025, stale-memory detection where the best 2026 frontier model reached 55.2 percent, and self-graded memories that inflated the reward of incorrect episodes, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+                    "url": "https://consensus.app/papers/details/35b2166260425f5b94b8232c82d55176/?utm_source=claude_desktop",
+                    "authors": "Zidi Xiong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 87,
+                    "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+                    "url": "https://consensus.app/papers/details/8ad8e97361415dc78e10f9ff7877319e/?utm_source=claude_desktop",
+                    "authors": "Han-Xiang Chao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 88,
+                    "title": "Memory Reward Inflation in Self-Improving LLM Agents",
+                    "url": "https://consensus.app/papers/details/15dd4be89de45a6f855d655919de945a/?utm_source=claude_desktop",
+                    "authors": "Mohammad Asadolahi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What will that standard miss?": [
         {
             "area": "software_testing",
@@ -125211,6 +126214,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When did permissively gated agents act out of scope?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-59",
+            "claim": "Permissive permission gating lets an agent act outside the task: on benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness",
+            "grade": "moderate",
+            "boundary": "About 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models, 2026. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks",
+                    "url": "https://consensus.app/papers/details/1208114410c85bdab5ec285fe48e377e/?utm_source=claude_desktop",
+                    "authors": "Yu-Bin Qu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "When did successful teams build it?": [
         {
             "area": "system_design",
@@ -126593,6 +127615,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cf75c4b4ba3d51c4bc83b240d5523542/?utm_source=claude_desktop",
                     "authors": "Guang-Ba Yu et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did a study place a cap that kept solves?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-110",
+            "claim": "A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent with minimal loss of solve rate, and on-demand extensions cut a further 12 to 24 percent",
+            "grade": "moderate",
+            "boundary": "Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench, 2025. Dollar cost, which `-58` does not cover",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "More with Less: An Empirical Study of Turn-Control Strategies for Efficient Coding Agents",
+                    "url": "https://consensus.app/papers/details/fb094ea0748a533391a9aa7bdf19fd8e/?utm_source=claude_desktop",
+                    "authors": "Peng-Fei Gao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -131075,6 +132116,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which answer tends to score higher on benchmarks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-22",
+            "claim": "Self-organizing LLM teams fail to match their best member, losing up to 41.1 percent, even when told who the expert is",
+            "grade": "moderate",
+            "boundary": "Frontier models of 2026 on human-inspired and machine-learning benchmarks. The cause is compromise between expert and non-expert views, and it grows with team size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Multi-Agent Teams Hold Experts Back",
+                    "url": "https://consensus.app/papers/details/3ad2d356984c5acda73dc68707df6c4a/?utm_source=claude_desktop",
+                    "authors": "Aneesh Pappu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which answers does a judge without a reference grade reliably?": [
         {
             "area": "llm_evaluation",
@@ -133243,6 +134303,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which change makes that comparison more trustworthy?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-88",
+            "claim": "Repeated runs expose an agent's uncertainty: tasks where repeated runs took at most two distinct paths were 82 to 87 percent accurate, against 41 to 65 percent for tasks with four or more",
+            "grade": "moderate",
+            "boundary": "8,000 runs of four models on HotpotQA and 1,000 SWE-bench runs, 2026. Single-run evaluation misranked models 29.3 percent of the time. `llm_evaluation-49` grades single-run leaderboards for plain models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "When Agents Disagree With Themselves: Behavioral Consistency as an Uncertainty Signal for LLM Agents",
+                    "url": "https://consensus.app/papers/details/814d969f2eeb5ae5a0c857d41b4fdf47/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which change most improves its agreement with experts?": [
         {
             "area": "llm_evaluation",
@@ -133631,6 +134710,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which change will likely move agent outcomes more?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-06",
+            "claim": "The language model drives agent outcomes more than the framework around it: agents that share a model agree on far more tasks than agents that share a framework, and the framework gap shrinks with each model generation",
+            "grade": "moderate",
+            "boundary": "9,374 trajectories from 19 agents, 8 frameworks and 14 models on 500 SWE-bench Verified tasks, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
+                    "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
+                    "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which change would most improve repair?": [
         {
             "area": "ai_code_review",
@@ -133653,6 +134751,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/14e0a4deba8351b18a2da6b1ae70dc79/?utm_source=claude_desktop",
                     "authors": "Theo X. Olausson et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which changed more under progressive disclosure?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-106",
+            "claim": "How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent",
+            "grade": "moderate",
+            "boundary": "82 SkillsBench tasks and 410 matched trials, 2026. The gain depended on whether the exposed resources were actionable for the task. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "SkillJuror: Measuring How Agent Skill Organization Changes Runtime Behavior",
+                    "url": "https://consensus.app/papers/details/e3df1d22a5dd5b75b8760ac9da818983/?utm_source=claude_desktop",
+                    "authors": "Zhi-Yu Chen et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -133878,6 +134995,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5aacff140c085c10afa202157db5cbc0/?utm_source=claude_desktop",
                     "authors": "Niels Mündler et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which checkpoint policy does that finding favor?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-57",
+            "claim": "Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints",
+            "grade": "moderate",
+            "boundary": "2026-generation agents on shell and code-repair workloads, models not named in the returned abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Crab: A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes",
+                    "url": "https://consensus.app/papers/details/746aec554a455a0ca681c3173410161a/?utm_source=claude_desktop",
+                    "authors": "Tian-Yuan Wu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 72,
+                    "title": "AgentRewind: Recoverable Execution for Long-Horizon LLM Agents",
+                    "url": "https://consensus.app/papers/details/bea04d720b1659648bd40174c226b494/?utm_source=claude_desktop",
+                    "authors": "Yu Zhuang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -134905,6 +136048,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which conclusion about curation effort does that support?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-17",
+            "claim": "The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones",
+            "grade": "moderate",
+            "boundary": "Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, 2026. Read as context priming, not as instruction following",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
+                    "authors": "Xing Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which concurrency scheme degraded there?": [
         {
             "area": "databases",
@@ -135276,6 +136438,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5ac783dac5885adeadb90a6edcf892a4/?utm_source=claude_desktop",
                     "authors": "Nick McKenna et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which coordination timing worked better in studies?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-65",
+            "claim": "Coordinating parallel agents before they write beats detecting collisions afterward: partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent",
+            "grade": "moderate",
+            "boundary": "Author-built systems with small scenario counts, 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Verifying Coordination in Parallel Coding Agents: NP-Bench and a Scheduling Planner",
+                    "url": "https://consensus.app/papers/details/c640c301da5952a1ba89dfe9e9821310/?utm_source=claude_desktop",
+                    "authors": "Sumanyu Muku",
+                    "year": 2026
+                },
+                {
+                    "n": 81,
+                    "title": "Before the Pull Request: Mining Multi-Agent Coordination",
+                    "url": "https://consensus.app/papers/details/2f4d6c9618155f00ac0267faffd0d773/?utm_source=claude_desktop",
+                    "authors": "Dipankar Sarkar",
+                    "year": 2026
+                },
+                {
+                    "n": 76,
+                    "title": "Passes Alone, Fails Together: Benchmarking Semantic Coordination in Parallel LLM-Agent Development",
+                    "url": "https://consensus.app/papers/details/99be92fe26ab5178956e3aeae65055fc/?utm_source=claude_desktop",
+                    "authors": "Hao-Chen Xia et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -135753,6 +136948,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which design scored far higher on such decisions?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-23",
+            "claim": "When the facts for a decision are split across agents, multi-agent groups reach 30.1 percent accuracy against 80.7 percent for one agent given all the facts",
+            "grade": "moderate",
+            "boundary": "15 frontier models of 2025 on a 65-task hidden-profile benchmark. The gap persisted across prompting strategies and widened with group size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs",
+                    "url": "https://consensus.app/papers/details/2827034d7b7c56e197535ad608fb88a5/?utm_source=claude_desktop",
+                    "authors": "Yuxuan Li et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "Which design tends to work best here?": [
@@ -136612,6 +137826,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which enforcement layer still catches that script?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-122",
+            "claim": "Guardrails that intercept tool calls miss actions that bypass the tool layer, and enforcement in the operating system kernel raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead",
+            "grade": "moderate",
+            "boundary": "An eBPF policy engine on coding-task and safety benchmarks, 2026, an author-built system. `-92` shows the same gap for a shell classifier",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "ActPlane: Programmable OS-Level Policy Enforcement for Agent Harnesses",
+                    "url": "https://consensus.app/papers/details/2dd305e664b850d38a3039ddf2b24739/?utm_source=claude_desktop",
+                    "authors": "Yu-Sheng Zheng et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which error class is hardest to notice?": [
         {
             "area": "databases",
@@ -136901,6 +138134,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which experiment do you run first on the scaffold?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-74",
+            "claim": "A maximally equipped agent scaffold does worse than a chosen subset of its components: with planning, tools, memory, self-reflection and retrieval all on, a single-tool agent beat it by 32 percent on HotpotQA",
+            "grade": "moderate",
+            "boundary": "Llama-3.1-8B and 70B in a full factorial over 32 component subsets, 2026, replicated on Qwen2.5. The best subset changed with the task and the scale. A second 2026 study found a plain ReAct loop more robust than Reflexion under combined faults on Gemini 2.0 Flash and GPT-4o. `prompting-69` grades scaffolding and reliability in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "More Is Not Always Better: Cross-Component Interference in LLM Agent Scaffolding",
+                    "url": "https://consensus.app/papers/details/e0aae85e5bf251ba878341e42da9452c/?utm_source=claude_desktop",
+                    "authors": "Ming Liu",
+                    "year": 2026
+                },
+                {
+                    "n": 109,
+                    "title": "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions",
+                    "url": "https://consensus.app/papers/details/608943cdd2da5c75bf893b6ab15dc372/?utm_source=claude_desktop",
+                    "authors": "Aayush Gupta",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-75",
+            "claim": "Adding more components such as planning, memory and self-reflection to an agent scaffold makes it better",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: the factorial study names this assumption and found the all-in scaffold below the best subset, and a reflection loop was less robust than a plain loop under stress. 2025 and 2026 models. Serves Agent Loops & Tools",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "More Is Not Always Better: Cross-Component Interference in LLM Agent Scaffolding",
+                    "url": "https://consensus.app/papers/details/e0aae85e5bf251ba878341e42da9452c/?utm_source=claude_desktop",
+                    "authors": "Ming Liu",
+                    "year": 2026
+                },
+                {
+                    "n": 109,
+                    "title": "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions",
+                    "url": "https://consensus.app/papers/details/608943cdd2da5c75bf893b6ab15dc372/?utm_source=claude_desktop",
+                    "authors": "Aayush Gupta",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which explanation format helped users in a 2026 study?": [
         {
             "area": "prompting",
@@ -137088,6 +138371,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Conformal Cascade: Distribution-Free Accuracy Guarantees for Multi-Tier LLM Inference",
                     "url": "https://consensus.app/papers/details/f4d15b76e7b653fb81e9950478af1e8e/?utm_source=claude_desktop",
                     "authors": "Yi-Fan Dou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which factor did studies tie to lighter scrutiny like this?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-60",
+            "claim": "Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action",
+            "grade": "moderate",
+            "boundary": "18 interviews and 115 surveyed practitioners, 2026, and a formative survey of 21 engineers who reported shifting oversight preferences, 2026. Self-report about 2026 agents. No study returned measured whether developers read a prompt before they approve it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Let the Agent Do It? How Software Practitioners Understand and Make Permission Decisions in Agentic AI Assistants",
+                    "url": "https://consensus.app/papers/details/5958108770d15b369699db2a9f5b3c8d/?utm_source=claude_desktop",
+                    "authors": "Larissa Salerno et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 61,
+                    "title": "Hedwig: Dynamic Autonomy for Coding Agents Under Local Oversight",
+                    "url": "https://consensus.app/papers/details/04b0cac80be0534797829748806416d2/?utm_source=claude_desktop",
+                    "authors": "Tanjal Shukla et al.",
                     "year": 2026
                 }
             ]
@@ -138276,6 +139585,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which filesystem design cut user interactions at equal success?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-95",
+            "claim": "Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects, and needed fewer user interactions than the baseline at equal success on 112 routine tasks",
+            "grade": "moderate",
+            "boundary": "YoloFS, 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks. An author-built system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems",
+                    "url": "https://consensus.app/papers/details/16e7f576ed1051da967501ba4b4c163e/?utm_source=claude_desktop",
+                    "authors": "S. Zhong et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -139531,6 +140859,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which habit went with success in agent trajectory studies?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-07",
+            "claim": "Agents that gather context before their first edit and invest in validation succeed more often, and these strategies belong to the agent rather than adapting to the task",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-06`. Observational, with task difficulty controlled",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
+                    "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
+                    "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which half gets followed?": [
         {
             "area": "code_quality",
@@ -140046,6 +141393,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "PromptDebt: A Comprehensive Study of Technical Debt Across LLM Projects",
                     "url": "https://consensus.app/papers/details/a07373a327b856719e01cfc792a08165/?utm_source=claude_desktop",
                     "authors": "Ahmed Aljohani et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which intervention helped such long-horizon agents most?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-47",
+            "claim": "Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did",
+            "grade": "moderate",
+            "boundary": "19 developers on 33 real issues with an in-IDE agent, 2025, and 20 long-horizon CLI tasks with 2026 agents. `prompting.md` names this checkpoint question as owned here",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Why AI Agents Still Need You: Findings from Developer-Agent Collaborations in the Wild",
+                    "url": "https://consensus.app/papers/details/c6633b6ee1af58f89a7d5e87d0f001d4/?utm_source=claude_desktop",
+                    "authors": "Aayush Kumar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 53,
+                    "title": "LongCLI-Bench: A Preliminary Benchmark and Study for Long-horizon Agentic Programming in Command-Line Interfaces",
+                    "url": "https://consensus.app/papers/details/924c1aebd4545cc5959c664a28213f32/?utm_source=claude_desktop",
+                    "authors": "Yu-Kang Feng et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which investment targets the larger share of failures?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-09",
+            "claim": "On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change",
+            "grade": "moderate",
+            "boundary": "54 tasks across 7 domains, 2025. The best system, OpenHands with Claude 3.7, solved 48.15 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "GitTaskBench: A Benchmark for Code Agents Solving Real-World Tasks Through Code Repository Leveraging",
+                    "url": "https://consensus.app/papers/details/c1b40f5e67ba503291bae3aa57d25f5b/?utm_source=claude_desktop",
+                    "authors": "Zi-Yi Ni et al.",
                     "year": 2025
                 }
             ]
@@ -140887,6 +142279,58 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which kind of memory transferred best across coding tasks?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-71",
+            "claim": "What a memory keeps matters more than how much: abstract insights transferred across coding tasks while low-level traces often transferred negatively, and selective memory beat full history at half the tokens",
+            "grade": "moderate",
+            "boundary": "Six coding benchmarks with four memory forms, 2026, and a small replication with 12 trials per condition, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Memory Transfer Learning: How Memories are Transferred Across Domains in Coding Agents",
+                    "url": "https://consensus.app/papers/details/2d80d3c883d158eb85f2103ca6f6d0c2/?utm_source=claude_desktop",
+                    "authors": "Kangsan Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 90,
+                    "title": "Shared Selective Persistent Memory for Agentic LLM Systems",
+                    "url": "https://consensus.app/papers/details/070be86754455969ada4163e5208b8bd/?utm_source=claude_desktop",
+                    "authors": "Sanjana Pedada et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which kind of misalignment makes up a growing share?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-52",
+            "claim": "An agent's own report that a task is done is unreliable: long-horizon failures arise from poor self-verification and premature termination, and inaccurate self-reporting is a growing share of real misalignment",
+            "grade": "moderate",
+            "boundary": "Frontier coding agents of 2026 on 20 ultra-long tasks, under 30 percent solved, and 20,574 real sessions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?",
+                    "url": "https://consensus.app/papers/details/d22897a010e755a5a546bd33e1cc6eb2/?utm_source=claude_desktop",
+                    "authors": "Rishi Desai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 52,
+                    "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
+                    "url": "https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which kind of mistake was the majority?": [
         {
             "area": "databases",
@@ -140902,6 +142346,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a754f68096c95e8988f5b51a22e10aca/?utm_source=claude_desktop",
                     "authors": "A. Ahadi et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which kind of rule do you add first?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-18",
+            "claim": "Individually beneficial rules for a coding agent were negative constraints such as \"do not refactor unrelated code\", and individually harmful rules were positive directives such as \"follow code style\"",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-17`, over 25,532 scraped rules. Harmful rules did not visibly accumulate damage in ensemble",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+                    "url": "https://consensus.app/papers/details/871fe3724b1c518593dcc3e02214993d/?utm_source=claude_desktop",
+                    "authors": "Xing Zhang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -141715,6 +143178,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "How Does Chunking Affect Retrieval-Augmented Code Completion? A Controlled Empirical Study",
                     "url": "https://consensus.app/papers/details/395dfe5b79dd5086ae144c2d01e24818/?utm_source=claude_desktop",
                     "authors": "Xin-Jian Wu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which measure answers the manager's question?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-97",
+            "claim": "In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits",
+            "grade": "moderate",
+            "boundary": "Almost 18,000 open-source sessions in SWE-chat, 2026. The vulnerability and vibe-coding figures in the same study belong to `security` and `vibe_coding`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "SWE-chat: Coding Agent Interactions From Real Users in the Wild",
+                    "url": "https://consensus.app/papers/details/1e12b271bd1457feab34adc3355ab235/?utm_source=claude_desktop",
+                    "authors": "Joachim Baumann et al.",
                     "year": 2026
                 }
             ]
@@ -143054,6 +144536,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
                     "authors": "Mirhosseini et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which multi-agent setup did those studies leave untested?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-21",
+            "claim": "Multi-agent LLM systems often gain little over a single agent, and with computation held equal a single agent matches or beats them",
+            "grade": "strong",
+            "boundary": "Three independent lines: a failure taxonomy over 7 frameworks with GPT-4 and Claude 3 (2025), matched reasoning-token budgets on Qwen3, DeepSeek-R1-Distill and Gemini 2.5 (2026), and a single agent reproducing homogeneous workflows on seven benchmarks (2026). Heterogeneous model mixes are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Why Do Multi-Agent LLM Systems Fail?",
+                    "url": "https://consensus.app/papers/details/38f722b1a59c5636a1ee43989a713813/?utm_source=claude_desktop",
+                    "authors": "M. Cemri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 22,
+                    "title": "Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets",
+                    "url": "https://consensus.app/papers/details/01fb4c4a8f885bd095f6179b188e57f4/?utm_source=claude_desktop",
+                    "authors": "Dat Tran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline",
+                    "url": "https://consensus.app/papers/details/f9e511773adf5d339e1c07935af9acb6/?utm_source=claude_desktop",
+                    "authors": "Jiawei Xu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -145256,6 +146771,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which practice did interviews find after agent runs?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-82",
+            "claim": "Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review, and developers used passing tests as a guarantee of correctness",
+            "grade": "moderate",
+            "boundary": "17 experienced developers, 2026, an interview study. Descriptive. `ai_code_review-39` grades the belief that passing tests mean correct code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Human oversight of agentic systems in practice: Examining the oversight work, challenges, and heuristics of developers using software agents",
+                    "url": "https://consensus.app/papers/details/5f2406cf24ed58078a8b0035a76ea662/?utm_source=claude_desktop",
+                    "authors": "Shipi Dhanorkar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which practice did interviews find during runs?": [
         {
             "area": "agentic_coding",
@@ -145884,6 +147418,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which question did overseers in a study tend to skip?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-80",
+            "claim": "The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late",
+            "grade": "moderate",
+            "boundary": "48 participants in 192 live web sessions, 2026. Users judged whether an action was correct, not whether it was safe, and upfront plan approval reduced scrutiny at run time. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Comparing Human Oversight Strategies for Computer-Use Agents",
+                    "url": "https://consensus.app/papers/details/4b90b3288d635b8aa73b3cf6a3af6e36/?utm_source=claude_desktop",
+                    "authors": "Chao-Ran Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which question is least well served by existing work?": [
         {
             "area": "observability",
@@ -146384,6 +147937,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Tone Perturbations as Trust Probes: Evaluating Behavioral Stability of LLMs in Software Engineering Tasks",
                     "url": "https://consensus.app/papers/details/afb35639e3555f7e9c604a7bf520528e/?utm_source=claude_desktop",
                     "authors": "Mohamad Kassab et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which response raised success for such drifting runs?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-68",
+            "claim": "Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path, and a monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points",
+            "grade": "moderate",
+            "boundary": "22 frontier models of 2026 on 108 tool-use tasks, three runs each. Each off-path call raised the chance of the next by 22.7 points. Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Capable but Unreliable: Canonical Path Deviation as a Causal Mechanism of Agent Failure in Long-Horizon Tasks",
+                    "url": "https://consensus.app/papers/details/eb28987ebb3e511a89069028929fec72/?utm_source=claude_desktop",
+                    "authors": "Wilson Y. Lee",
+                    "year": 2026
+                },
+                {
+                    "n": 83,
+                    "title": "The Saturation Trap and the Subjectivity of Intervention Timing: Why Affect-Based Triggers and LLM Judges Fail to Time Interventions on Autonomous Agents",
+                    "url": "https://consensus.app/papers/details/22099615e94a5b59b17b9a12b0e1c789/?utm_source=claude_desktop",
+                    "authors": "Manvendra Modgil",
                     "year": 2026
                 }
             ]
@@ -148040,6 +149619,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which simpler baseline do you test against it first?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-76",
+            "claim": "Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent",
+            "grade": "moderate",
+            "boundary": "SWE-agent on SWE-bench Verified with five model configurations, 2025, with first evidence on OpenHands. Context management inside one run, not retrieval of repository context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+                    "url": "https://consensus.app/papers/details/29186cbd20c452d5b34e32ac48f2fe5d/?utm_source=claude_desktop",
+                    "authors": "Tobias Lindenbauer et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which skill does the evidence say matters most?": [
         {
             "area": "ai_code_review",
@@ -148125,6 +149723,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
                     "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
                     "authors": "Ahmed Fawzy et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which skill setup kept the gains larger?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-102",
+            "claim": "The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline",
+            "grade": "moderate",
+            "boundary": "34,000 real-world skills across several models, 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100. Query-specific refinement recovered much of the loss",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "How Well Do Agentic Skills Work in the Wild: Benchmarking LLM Skill Usage in Realistic Settings",
+                    "url": "https://consensus.app/papers/details/b0f410eefacb50db83719dd911a8360c/?utm_source=claude_desktop",
+                    "authors": "Yu-Jian Liu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "Demystifying Agent Skills: Why They Work-Until They Don't",
+                    "url": "https://consensus.app/papers/details/00f4d863217957f1995b073faee72aac/?utm_source=claude_desktop",
+                    "authors": "Zhi-Yuan Jiang et al.",
                     "year": 2026
                 }
             ]
@@ -148414,6 +150038,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Comparative evaluation of embedding and generative model combinations in retrieval-augmented generation pipelines",
                     "url": "https://consensus.app/papers/details/cc7309c40355570e8826977b7942e7b5/?utm_source=claude_desktop",
                     "authors": "Mateo Hitl et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which split beat a file-based parallel split?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-116",
+            "claim": "A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper",
+            "grade": "moderate",
+            "boundary": "28 tasks on DevEval and CodeProjectEval, 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects. An author-built system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "When Parallelism Pays Off: Cohesion-Aware Task Partitioning for Multi-Agent Coding",
+                    "url": "https://consensus.app/papers/details/0441e482e4995676b62202b6469fb9b3/?utm_source=claude_desktop",
+                    "authors": "Xu Yang et al.",
                     "year": 2026
                 }
             ]
@@ -149576,6 +151219,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which tasks produced most of those safety incidents?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-94",
+            "claim": "Severe operational failures of coding agents arise in everyday benign use: of 547 confirmed safety failures in the issues of coding tools, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception",
+            "grade": "moderate",
+            "boundary": "16,586 GitHub issues mined and 185 studies screened, 2026. Over 65 percent of incidents arose in bug fixing and in setup or configuration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
+                    "url": "https://consensus.app/papers/details/1d2db860c7be52ceaa3076d4b4d93ae6/?utm_source=claude_desktop",
+                    "authors": "Alif Al Hasan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which tasks went best for most models in 2025?": [
         {
             "area": "llm_apis",
@@ -149591,6 +151253,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8662a804147755ebb123801ca625a21d/?utm_source=claude_desktop",
                     "authors": "Jennifer Haase et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which tasks were the learned guardrails tested on?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-121",
+            "claim": "Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent",
+            "grade": "moderate",
+            "boundary": "Claude Code with Claude Haiku 4.5, guardrails learned from 461 traces and tested on 100 disjoint tasks, 2026. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+                    "url": "https://consensus.app/papers/details/b390f13229a957e29674c0bb9b78fd2b/?utm_source=claude_desktop",
+                    "authors": "Wu-Yang Dai et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -149971,6 +151652,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which tool filter cut tokens without hurting success?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-27",
+            "claim": "Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success",
+            "grade": "moderate",
+            "boundary": "102 tasks, 100 tools and four model backends, 2,448 runs, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents",
+                    "url": "https://consensus.app/papers/details/5b34e4734e195b2aa234ef5c8a468241/?utm_source=claude_desktop",
+                    "authors": "Rahul Babu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which tool should you pick?": [
         {
             "area": "software_testing",
@@ -149986,6 +151686,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
                     "authors": "X. Liu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which tool's corrupted returns did agents adopt most?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-29",
+            "claim": "Agents adopt plausible but corrupted tool returns at high rates, more than a third for every tool tested and 68.0 percent for web search, often over a correct answer they gave without the tool",
+            "grade": "moderate",
+            "boundary": "14 models with web search, a sub-agent and a code executor, 2026. Verification prompts reduced adoption",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Agents'Overreliance on Unreliable Tools",
+                    "url": "https://consensus.app/papers/details/d1d93d6117165036b432c466c117013a/?utm_source=claude_desktop",
+                    "authors": "Hoyeol Yang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -151926,6 +153645,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Who supplied the corrections in that study?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-125",
+            "claim": "A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated, and corrections compiled into runtime checks cut violations sharply",
+            "grade": "moderate",
+            "boundary": "Mem0 memory on tasks from anonymized real-user friction cases, 2026, and coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. Simulated users. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Getting Better at Working With You: Compiling User Corrections into Runtime Enforcement for Coding Agents",
+                    "url": "https://consensus.app/papers/details/3cad721bb3bb5d4fb39b4e5d69a34dcd/?utm_source=claude_desktop",
+                    "authors": "Yu-Jun Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Who took part?": [
         {
             "area": "code_quality",
@@ -152062,6 +153800,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
                     "authors": "C. S. Yu et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Whose risk labels do you collect for each action?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-83",
+            "claim": "Reviewers agree only moderately on which agent actions are risky, so an approval gate has no single correct label to aim at",
+            "grade": "moderate",
+            "boundary": "125 hand-labeled agent actions, Fleiss kappa 0.52, 2026. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human",
+                    "url": "https://consensus.app/papers/details/471d726cb70653e6b4ea1c829f17ba9c/?utm_source=claude_desktop",
+                    "authors": "Emre Turan",
+                    "year": 2026
                 }
             ]
         }
