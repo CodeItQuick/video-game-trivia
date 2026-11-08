@@ -36,8 +36,8 @@ it writes, and it can move a claim to another lesson of the plan.
 | 7 | Chain of Thought & Faithfulness | Reading a model's reasoning | -151, -177, -180, -181, -185 | -124 |
 | 8 | Prompt Format & Wording | How much format moves a model | -13, -14, -36, -154, -155 | -170 |
 | 9 | Prompt Format & Wording | Same request, different words | -19, -107, -108, -109, -110 | |
-| 10 | Prompt Format & Wording | What sensitivity does to a score | -16, -71, -72, -114 | |
-| 11 | Prompt Format & Wording | Making a prompt less fragile | -111, -113, -115, -153 | |
+| 10 | Prompt Format & Wording | What sensitivity does to a score | -16, -71, -72, -111, -114 | |
+| 11 | Prompt Format & Wording | Making a prompt less fragile | -113, -115, -153 | |
 | 12 | Prompt Format & Wording | Wording and structure that help | -112, -156, -171, -172, -173 | |
 | 13 | Instructions & Examples | Choosing few-shot examples | -94, -95, -98, -141, -146 | |
 | 14 | Instructions & Examples | What examples teach | -17, -93, -142, -143, -150 | |

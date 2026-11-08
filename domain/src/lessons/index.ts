@@ -9,6 +9,7 @@ import {
 import {
     askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
     whenChainOfThoughtHelps, readingModelReasoning, howMuchFormatMovesModel, sameRequestDifferentWords,
+    whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -19,5 +20,5 @@ export const allLessons: readonly Lesson[] = [
     checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
     whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
     statedReasonRealReason, canTrainingMakeFaithful, readingModelReasoning, howMuchFormatMovesModel,
-    sameRequestDifferentWords,
+    sameRequestDifferentWords, whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
 ];

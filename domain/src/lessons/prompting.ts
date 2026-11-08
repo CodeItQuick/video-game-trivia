@@ -475,3 +475,165 @@ export const sameRequestDifferentWords: Lesson = {
     ],
     close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose ones in a study published in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
 };
+
+export const whatSensitivityDoesToScore: Lesson = {
+    id: 'what-sensitivity-does-to-a-score',
+    area: 'prompting',
+    title: 'What sensitivity does to a score',
+    claimIds: ['prompting-16', 'prompting-71', 'prompting-72', 'prompting-111', 'prompting-114'],
+    headings: {
+        idea: 'One Prompt, One Number',
+        show: 'Task Format Sets the Pattern',
+        why: 'Rankings, Changes and Scoring',
+        evidence: 'How Firm This Is',
+        apply: 'Reading a Score With Care',
+        close: 'The Short Version',
+    },
+    idea: 'Suppose that a leaderboard puts one model above another, and you pick the winner. That score came from one prompt, written one way and scored one way. What happens to the ranking if someone rewords the prompt and keeps its meaning? This lesson looks at what prompt sensitivity does to a score, and at how the scoring method can understate or overstate that sensitivity. The rows run from a 2023 evaluation of 20 models to nine 2026 models from five families.',
+    show: {
+        illustrative: false,
+        alt: 'On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured prompt sensitivity on multiple choice, and token-F1 overstated it on open-ended tasks.',
+        graphic: {
+            kind: 'table',
+            columns: ['Task format', 'Change that moved the model most', 'How heuristic scoring distorted measured sensitivity'],
+            rows: [
+                ['Multiple choice', 'Template changes, on open models in 2024', 'Exact match understated it, across nine 2026 models'],
+                ['Open-ended generation', 'Paraphrasing, on open models in 2024', 'Token-F1 overstated it, across nine 2026 models'],
+            ],
+        },
+    },
+    why: [
+        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. The ledger grades this strong, on 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
+        'How far can a ranking move? In a study published in 2026, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across frontier open-weight and commercial models, and its row names no model generation.',
+        'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
+        'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
+        'Exact match can fail in a second way. On five compact 2025 models, a content-preserving rewording of a closed-form prompt often pushed the model out of the requested answer format, so exact-match scoring silently failed. Across 900 prompts, about 78 percent of variant responses drifted out of the answer space. In that work, task structure predicted the drift more than the model did.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades the single-prompt score result strong, on a 2023 evaluation of 20 models, a 2025 evaluation of GPT-4o and Claude 3.7 Sonnet, and the ranking result. The other four findings are moderate. The scoring result covers nine 2026 models, the answer-format result five compact 2025 models, and the result on which change moves a model most covers open models in 2024. The ranking row names no model generation, so this lesson dates it by the year that its source was published, 2026.',
+        },
+    ],
+    applyIntro: 'So what do you do with a score that came from one prompt? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.', claimId: 'prompting-72' },
+        { text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a study published in 2026.', claimId: 'prompting-16' },
+        { text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.', claimId: 'prompting-114' },
+        { text: 'Expect exact match to understate measured prompt sensitivity on multiple choice and token-F1 to overstate it on open-ended tasks, as across nine 2026 models.', claimId: 'prompting-71' },
+        { text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.', claimId: 'prompting-111' },
+        { text: 'Before you choose between two models on a score, run both on several wordings of your own prompt and compare the rankings.' },
+    ],
+    close: 'In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model. In a study published in 2026, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured sensitivity on multiple choice and token-F1 overstated it on open-ended tasks, and on five compact 2025 models a rewording often pushed responses out of the answer format. This lesson does not cover how to make a prompt less fragile, because the next lesson covers that.',
+};
+
+export const makingPromptLessFragile: Lesson = {
+    id: 'making-a-prompt-less-fragile',
+    area: 'prompting',
+    title: 'Making a prompt less fragile',
+    claimIds: ['prompting-113', 'prompting-115', 'prompting-153'],
+    headings: {
+        idea: 'From Measuring to Mending',
+        show: 'Two Ways to Treat an Option Bias',
+        why: 'Three Methods That Use Many Forms',
+        evidence: 'How Firm This Is',
+        apply: 'Spreading the Prompt Out',
+        close: 'The Short Version',
+    },
+    idea: 'The last three lessons measured how much the format and the wording of a prompt move a model, and what that does to a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
+    show: {
+        illustrative: false,
+        alt: 'In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of options biased the answer. Telling the model that the order was randomized did not help. Averaging over a full set of prompt variants removed the bias.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'bias', label: 'The order and the labels of options bias the answer (GPT-3, GPT-4 and Llama 3.1, 2025)' },
+                { id: 'tell', label: 'Tell the model that the order was randomized' },
+                { id: 'avg', label: 'Average over a full set of prompt variants' },
+                { id: 'tellres', label: 'Did not help' },
+                { id: 'avgres', label: 'Removed the bias' },
+            ],
+            edges: [
+                { from: 'bias', to: 'tell' },
+                { from: 'bias', to: 'avg' },
+                { from: 'tell', to: 'tellres' },
+                { from: 'avg', to: 'avgres' },
+            ],
+            highlight: 'avg',
+        },
+    },
+    why: [
+        'Start with a prompt that lists options for the model to choose from. In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of the options biased the answer. In those experiments, GPT-4 was not uniformly less biased than GPT-3.',
+        'What fixes it? One idea is to tell the model that the order was randomized. In those 2025 experiments, that did not help. In the same experiments, averaging over a full set of prompt variants did remove the bias, and the flow above shows both routes.',
+        'The second method works on the few-shot examples. The lesson on format showed how far a change of format alone can move a model. On several open models in 2025, mixing several formatting styles across the few-shot examples reduced sensitivity to the format of the prompt. It reduced style-induced brittleness and did not remove it.',
+        'The third method changes what you collect. In one 2025 study on black-box models, sampling answers across paraphrases of the prompt improved the calibration of a model\'s uncertainty without lowering accuracy. That study treats prompt sensitivity as a source of uncertainty instead of noise. Calibration here means how well the uncertainty that a model shows matches how often it is right.',
+        'Notice what the three methods share. None of them looks for one best prompt. Each one spreads the work over several forms: several formatting styles, several paraphrases, or a full set of variants. The rows report different results, though: less sensitivity to format, better calibration of uncertainty, and a removed bias.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all three findings moderate. The bias result rests on five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025. The paraphrase result is one 2025 study on black-box models, and the mixed-style result covers several open models in 2025. Those two rows name the kind of model and the year but no model, so this lesson gives the year.',
+        },
+    ],
+    applyIntro: 'So how do you make a prompt less fragile? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'If a prompt lists options, average over a full set of prompt variants, which removed the order and label bias on GPT-3, GPT-4 and Llama 3.1 in 2025.', claimId: 'prompting-153' },
+        { text: 'Do not expect a note that the order was randomized to remove that bias, since it did not help in those 2025 experiments.', claimId: 'prompting-153' },
+        { text: 'Mix several formatting styles across your few-shot examples, and expect this to reduce sensitivity to format but not remove it, as on several open models in 2025.', claimId: 'prompting-113' },
+        { text: 'Where you need a calibrated uncertainty, sample answers across paraphrases of the prompt, which improved calibration without lowering accuracy in one 2025 study on black-box models.', claimId: 'prompting-115' },
+        { text: 'Keep the variants that you average or sample over in a file, so that a later run uses the same set.' },
+    ],
+    close: 'In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of options biased the answer. Telling the model that the order was randomized did not help, and averaging over a full set of prompt variants removed the bias. On several open models in 2025, mixing formatting styles across few-shot examples reduced sensitivity to format but did not remove it. In one 2025 study on black-box models, sampling answers across paraphrases improved calibration without lowering accuracy. This lesson does not cover which wording or structure raises a score, because the next lesson covers that.',
+};
+
+export const wordingStructureThatHelp: Lesson = {
+    id: 'wording-and-structure-that-help',
+    area: 'prompting',
+    title: 'Wording and structure that help',
+    claimIds: ['prompting-112', 'prompting-156', 'prompting-171', 'prompting-172', 'prompting-173'],
+    headings: {
+        idea: 'The Other Side of Sensitivity',
+        show: 'What Each Change Did',
+        why: 'Wording, Structure and Constraints',
+        evidence: 'How Firm This Is',
+        apply: 'Changing a Prompt on Purpose',
+        close: 'The Short Version',
+    },
+    idea: 'The lessons before this one measured how format and wording can move a model, and how to make a prompt less fragile. This one asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
+    show: {
+        illustrative: false,
+        alt: 'Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B and 5.5 percent on LLaMA 3 8B in 2024. Well-structured legal text raised GPT-4.1 by about 20 points in 2025, while GPT-4o barely moved. In 2026, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable, and letting a model rewrite the prompt made results worse. On five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
+        graphic: {
+            kind: 'table',
+            columns: ['Change to the prompt', 'Result', 'Models and year'],
+            rows: [
+                ['Changing the vocabulary', 'A 6.7 percent median gain on Mixtral 8x7B, and 5.5 percent on LLaMA 3 8B', 'Five models, 2024'],
+                ['Well-structured legal text', 'Raised GPT-4.1 by about 20 points, while GPT-4o barely moved', 'GPT-4o and GPT-4.1 on contract question answering, 2025'],
+                ['Reformatting a coding task as JSON', 'GPT-4o\'s code was a little more efficient and stable', 'GPT-4o on HumanEval variants, 2026'],
+                ['Letting a model rewrite the prompt', 'Results got worse', 'GPT-4o on HumanEval variants, 2026'],
+                ['Format, persona and urgency constraints together', 'Can cut pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed it, and the GPT-4.1 family resisted it', 'Five OpenAI models, 2026'],
+            ],
+        },
+    },
+    why: [
+        'Start with wording. A 2024 study of five models across 120 tasks found that rewording a prompt in specific ways can raise task performance. Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B, and LLaMA 3 8B gained 5.5 percent. The study controlled prompt length and proximity to training data.',
+        'Can you tell in advance how well a wording will do? In 2026, on 9,000 controlled prompt variants and five open models, measurable linguistic features of a prompt predicted how well it would perform before it was run. The study explained about 40 percent of the variance in performance. In that work, lexical variety did not predict performance. The row does not name the features, so this lesson does not either.',
+        'Now look at structure. In a 2025 study of contract question answering, how well the input was structured mattered more to some models than others. Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved. Markdown input with a structure notice in the system prompt scored best on GPT-4.1.',
+        'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The row says "a little", and this lesson keeps that word.',
+        'Can constraints that each look harmless add up to harm? In 22,140 evaluations on five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed the effect, and the GPT-4.1 family resisted it. In that study, o3-mini sometimes gained from structured output.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The vocabulary result covers five 2024 models, and the linguistic features result covers five open models in 2026. The legal text and JSON results each cover one task, contract question answering in 2025 and HumanEval variants in 2026, and the combined-constraints result covers five OpenAI models in 2026. The linguistic features row names its five open models only by count, so this lesson gives the year of that work.',
+        },
+    ],
+    applyIntro: 'So which changes do you try, and which do you watch? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Try changing the vocabulary of a prompt, which can raise task performance and gave a 6.7 percent median gain on Mixtral 8x7B in a 2024 study.', claimId: 'prompting-112' },
+        { text: 'Expect measurable linguistic features of a prompt, and not its lexical variety, to predict how well it will perform before it is run, as on five open models in 2026.', claimId: 'prompting-156' },
+        { text: 'Expect well-structured input to matter more to some models than others, as it raised GPT-4.1 by about 20 points on contract question answering in 2025 while GPT-4o barely moved.', claimId: 'prompting-171' },
+        { text: 'For a coding task on GPT-4o, try a JSON format, which made its code a little more efficient and stable in a 2026 study.', claimId: 'prompting-172' },
+        { text: 'Do not expect a prompt that a model rewrote to do better, since letting a model rewrite the prompt made results worse in that 2026 study.', claimId: 'prompting-172' },
+        { text: 'Expect that format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts, as on five OpenAI models in 2026.', claimId: 'prompting-173' },
+        { text: 'When you add a constraint to a working prompt, test it together with the constraints already there, not alone.' },
+    ],
+    close: 'In a 2024 study, changing the vocabulary of a prompt gave a 6.7 percent median gain on Mixtral 8x7B. In 2026, linguistic features of a prompt predicted how well it would perform on five open models, and lexical variety did not. Well-structured legal text raised GPT-4.1 by about 20 points in 2025 while GPT-4o barely moved, and in 2026 JSON made GPT-4o\'s code a little more efficient and stable. On five OpenAI models in 2026, constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts. This lesson closes the format and wording lessons and does not cover few-shot examples, which the next lessons cover.',
+};
