@@ -174,6 +174,16 @@ describe('FlowGraphic', () => {
       expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: false } }),
     );
   });
+
+  // Mermaid colors edge label text like node text, which is white, so the label needs its own color.
+  it('draws edge labels in dark text on the page color', async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
+    const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
+    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    const config = mermaidInitialize.mock.lastCall?.[0];
+    expect(config.themeCSS).toContain('.edgeLabel');
+    expect(Object.keys(config.themeVariables)).toContain('edgeLabelBackground');
+  });
 });
 
 describe('GraphicView', () => {
