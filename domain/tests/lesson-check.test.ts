@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { claimsWithoutLesson, lessonProblems } from '../src/lessons/lesson-check.js';
+import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lessons/lesson-check.js';
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -19,20 +19,28 @@ const citations = {
     'Stem three?': [citation('a-4', 'retired'), citation('b-1', 'strong', 'Claim b-1', 'b')],
 };
 
+// 40 words, so a paragraph of 3 sentences is 120 words.
+const sentence = `${'word '.repeat(39)}end.`;
+const paragraph = [sentence, sentence, sentence].join(' ');
+
+// Six paragraphs of 120 words and one apply step of 2 words: 722 words.
 const valid: Lesson = {
     id: 'valid',
     area: 'a',
     title: 'Valid',
     claimIds: ['a-1', 'a-2', 'a-3'],
-    idea: 'One idea.',
+    headings: { idea: 'I', show: 'S', why: 'W', evidence: 'E', apply: 'A', close: 'C' },
+    idea: paragraph,
     show: { illustrative: true, alt: 'alt', graphic: { kind: 'table', columns: ['x'], rows: [['y']] } },
-    why: ['One reason.'],
+    why: [paragraph],
     evidence: [{
-        text: 'Evidence.',
+        text: paragraph,
         graphic: { kind: 'bars', claimId: 'a-1', unit: 'percent', bars: [{ label: 'A', value: 12.5 }] },
     }],
-    myth: { claimId: 'a-3', text: 'A myth.' },
+    myth: { claimId: 'a-3', heading: 'M', text: paragraph },
+    applyIntro: paragraph,
     apply: [{ text: 'Do it.', claimId: 'a-2' }],
+    close: paragraph,
 };
 
 describe('lessonProblems', () => {
@@ -51,7 +59,7 @@ describe('lessonProblems', () => {
     });
 
     it('reports a myth that is not folklore', () => {
-        expect(lessonProblems([{ ...valid, claimIds: ['a-1', 'a-2'], myth: { claimId: 'a-2', text: 'M.' } }], citations))
+        expect(lessonProblems([{ ...valid, claimIds: ['a-1', 'a-2'], myth: { claimId: 'a-2', heading: 'M', text: paragraph } }], citations))
             .toEqual(['valid: myth a-2 is not folklore']);
     });
 
@@ -68,18 +76,43 @@ describe('lessonProblems', () => {
     it('reports a bars value missing from the claim text', () => {
         const bars = { kind: 'bars' as const, claimId: 'a-1', unit: 'percent', bars: [{ label: 'A', value: 99 }] };
 
-        expect(lessonProblems([{ ...valid, evidence: [{ text: 'E.', graphic: bars }] }], citations))
+        expect(lessonProblems([{ ...valid, evidence: [{ text: paragraph, graphic: bars }] }], citations))
             .toEqual(['valid: bars value 99 is not in the text of a-1']);
     });
 
     it('reports a question stem in the text', () => {
-        expect(lessonProblems([{ ...valid, idea: 'Ask Stem one? now.' }], citations))
+        expect(lessonProblems([{ ...valid, idea: `${paragraph} Ask Stem one? now.` }], citations))
             .toEqual(['valid: text contains the question stem "Stem one?"']);
     });
 
-    it('reports more than 400 words', () => {
-        expect(lessonProblems([{ ...valid, idea: 'word '.repeat(401) }], citations))
-            .toEqual(['valid: 408 words, over the limit of 400']);
+    it('reports more than 900 words, counting the apply steps', () => {
+        expect(lessonProblems([{ ...valid, apply: [{ text: 'word '.repeat(200), claimId: 'a-2' }] }], citations))
+            .toEqual(['valid: 920 words, outside 600 to 900']);
+    });
+
+    it('reports fewer than 600 words', () => {
+        expect(lessonProblems([{ ...valid, why: [], evidence: [] }], citations))
+            .toEqual(['valid: 482 words, outside 600 to 900']);
+    });
+
+    it('reports a paragraph of 1 sentence, with its first words', () => {
+        expect(lessonProblems([{ ...valid, why: ['Just one sentence here.'] }], citations))
+            .toEqual(['valid: 1 sentences, outside 3 to 5, in "Just one sentence here."']);
+    });
+
+    it('reports a paragraph of 2 sentences', () => {
+        expect(lessonProblems([{ ...valid, close: 'One short reason. Then another.' }], citations))
+            .toEqual(['valid: 2 sentences, outside 3 to 5, in "One short reason. Then another."']);
+    });
+
+    it('reports a paragraph of 7 sentences, cut to its first six words', () => {
+        expect(lessonProblems([{ ...valid, applyIntro: 'A. B. C. D. E. F. G.' }], citations))
+            .toEqual(['valid: 7 sentences, outside 3 to 5, in "A. B. C. D. E. F."']);
+    });
+
+    it('does not hold a one-sentence apply step to the paragraph rule', () => {
+        expect(lessonProblems([{ ...valid, apply: [{ text: 'Do it.' }, { text: 'Do it again.' }] }], citations))
+            .toEqual([]);
     });
 
     it('reports a claim of the area that is in two lessons', () => {
@@ -89,6 +122,28 @@ describe('lessonProblems', () => {
                 'second: claim a-2 is also in valid',
                 'second: claim a-3 is also in valid',
             ]);
+    });
+});
+
+describe('sentenceCount', () => {
+    it('ends a sentence at a period, a question mark or an exclamation mark before a space', () => {
+        expect(sentenceCount('It rose. Did it hold? It held!')).toBe(3);
+    });
+
+    it('keeps a decimal number and a version number whole', () => {
+        expect(sentenceCount('It went from 13.62 to 43.13 percent. Llama-3.1-8B gained too.')).toBe(2);
+    });
+
+    it('does not end a sentence after et al.', () => {
+        expect(sentenceCount('Smith et al. found it. It held.')).toBe(2);
+    });
+
+    it('ends a sentence after a closing quote', () => {
+        expect(sentenceCount('She said "stop." Then it ended.')).toBe(2);
+    });
+
+    it('counts trailing text with no end mark as a sentence', () => {
+        expect(sentenceCount('One. Two')).toBe(2);
     });
 });
 

@@ -21,6 +21,14 @@ const LESSON = {
   area: 'agentic_coding',
   title: 'How an agent chooses a tool',
   claimIds: ['agentic_coding-26'],
+  headings: {
+    idea: 'The Problem',
+    show: 'What the Agent Sees',
+    why: 'Why It Happens',
+    evidence: 'What the Studies Measured',
+    apply: 'What We Can Do',
+    close: 'The Short Version',
+  },
   idea: 'An agent reads every tool that it can see.',
   show: {
     illustrative: true,
@@ -29,10 +37,12 @@ const LESSON = {
   },
   why: ['Many tools do almost the same job.'],
   evidence: [],
+  applyIntro: 'Two steps follow.',
   apply: [
     { text: 'Merge tools that do the same job.', claimId: 'agentic_coding-26' },
     { text: 'Rewrite each description.' },
   ],
+  close: 'An agent picks from what it sees.',
   claims: [claim('strong')],
   questionCount: 1,
   branchId: 'agentic-coding',
@@ -66,6 +76,32 @@ describe('LessonPage', () => {
 
     expect(wrapper.text()).toContain('1 question');
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
+  });
+
+  it('shows the stored heading of each section, then the sources heading', async () => {
+    mockFetchJson({ ...LESSON, myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' } });
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual([
+      'The Problem',
+      'What the Agent Sees',
+      'Why It Happens',
+      'What the Studies Measured',
+      'The Myth of the Everything Agent',
+      'What We Can Do',
+      'The Short Version',
+      'Sources',
+    ]);
+  });
+
+  it('shows the paragraph above the apply steps and the closing paragraph', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-apply p').text()).toBe('Two steps follow.');
+    expect(wrapper.find('.lesson-close p').text()).toBe('An agent picks from what it sees.');
   });
 
   it('shows a not-found notice and no lesson content on a 404', async () => {

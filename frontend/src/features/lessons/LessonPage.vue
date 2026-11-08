@@ -57,29 +57,39 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
 
     <template v-else>
       <h1 class="text-2xl font-semibold mb-4">{{ lesson.title }}</h1>
-      <p class="lesson-idea mb-4">{{ lesson.idea }}</p>
 
-      <section class="lesson-show mb-4">
+      <section class="lesson-idea mb-6">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.idea }}</h2>
+        <p>{{ lesson.idea }}</p>
+      </section>
+
+      <section class="lesson-show mb-6">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.show }}</h2>
         <p v-if="lesson.show.illustrative" class="text-sm font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" />
       </section>
 
-      <section class="lesson-why mb-4">
+      <section class="lesson-why mb-6 space-y-3">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.why }}</h2>
         <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
       </section>
 
-      <section class="lesson-evidence mb-4">
-        <div v-for="item in lesson.evidence" :key="item.text">
+      <section class="lesson-evidence mb-6 space-y-3">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
+        <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
           <p>{{ item.text }}</p>
           <GraphicView v-if="item.graphic" :graphic="item.graphic" :alt="item.alt ?? ''" />
         </div>
       </section>
 
-      <section v-if="lesson.myth" class="lesson-myth mb-4">
+      <section v-if="lesson.myth" class="lesson-myth mb-6">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.myth.heading }}</h2>
         <p>{{ lesson.myth.text }}</p>
       </section>
 
-      <section class="lesson-apply mb-4">
+      <section class="lesson-apply mb-6">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
+        <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-1">
           <li v-for="step in lesson.apply" :key="step.text">
             {{ step.text }}
@@ -88,7 +98,13 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
         </ul>
       </section>
 
+      <section class="lesson-close mb-6">
+        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.close }}</h2>
+        <p>{{ lesson.close }}</p>
+      </section>
+
       <section class="lesson-sources mb-4">
+        <h2 class="text-xl font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
           <div class="flex items-center gap-2 mb-1">
             <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(claim.grade)">

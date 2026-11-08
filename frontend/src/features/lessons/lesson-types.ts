@@ -24,12 +24,15 @@ export type LessonView = {
   area: string;
   title: string;
   claimIds: string[];
+  headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
   why: string[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
-  myth?: { claimId: string; text: string };
+  myth?: { claimId: string; heading: string; text: string };
+  applyIntro: string;
   apply: { text: string; claimId?: string }[];
+  close: string;
   claims: LessonClaim[];
   questionCount: number;
   branchId: string | null;

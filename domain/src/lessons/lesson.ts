@@ -14,10 +14,16 @@ export type Lesson = {
     area: string;
     title: string;
     claimIds: string[];
+    /** The heading of each section, in page order. The myth heading sits on `myth`, so a myth always has one. QUIZ-550. */
+    headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
     idea: string;
     show: { graphic: Graphic; alt: string; illustrative: boolean };
     why: string[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
-    myth?: { claimId: string; text: string };
+    myth?: { claimId: string; heading: string; text: string };
+    /** The paragraph above the `apply` steps. */
+    applyIntro: string;
     apply: { text: string; claimId?: string }[];
+    /** The closing paragraph: the idea in sum, and what the lesson does not cover. */
+    close: string;
 };
