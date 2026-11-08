@@ -22923,7 +22923,8 @@ batch decides the same questions again.
 ---
 
 ### QUIZ-553 · Write the agent loop lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `17273e5` and `645f0d0`. Three `agentic-coding` lessons: `what-drives-agent-result` (table, claims -05, -06, -07, -74, myth -75, 719 words), `why-agents-fail` (flow, -09, -10, -11, -126, 679 words) and `agent-loop-cost` (table, -27, -58, -78, -110, 623 words). Claim -78 moved from lesson 2 to lesson 3, and myth -08 was dropped, because the schema holds one myth. A second read against the rows changed one sentence. `writing-a-lesson` now carries the six gaps of this run (log entries 50, 53, 55, 57, 61 and 64). No page scrolls sideways at 375 px. The flow edges cross their labels, filed as QUIZ-561. On 2026-11-08 the user waived the read of each batch for E38: the batches stay local, and the user reads them before the push (log entry 67).
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
 Lessons 1, 2 and 3 of `docs/notes/2026-11-08-agentic-coding-lesson-plan.md`: What drives an agent's result, Why agents fail on real tasks, and What an agent loop costs. The plan table names the claims and
@@ -23110,6 +23111,22 @@ without it: the questions on these claims link to no lesson.
 **Commit:** `! C Add the orchestration lessons`
 
 ---
+
+---
+
+### QUIZ-561 · Keep flow edges off their labels
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-553 screenshots on 2026-11-08, in the `why-agents-fail` flow.
+
+In a lesson `flow`, the edges run through the "yes" and "no" labels of
+`FlowGraphic.vue`. The labels can still be read, so the batch shipped with it.
+The cost: a flow with longer edge labels can become hard to read at 375 px.
+
+**Value alone:** every flow graphic draws its edge labels clear of the edges.
+
+**Acceptance Criteria:**
+- The `why-agents-fail` flow shows no edge through a label at desktop width and at 375 px
+- No page scrolls sideways
 
 ---
 
@@ -23669,7 +23686,7 @@ without it: the questions on these claims link to no lesson.
 | QUIZ-550 | Read a lesson as a short article in the author's voice                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-551 | A session test fails at random in a full server run                                                                           | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-552 | Research the next Agents & Tool Use pass before the bank grows past 400                                                       | E34 Agents & Tool Use Bank Depth             | P3 | Yes       |
-| QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | No        |
+| QUIZ-553 | Write the agent loop lessons                                                                                                  | E38 Study Material                           | P3 | Yes       |
 | QUIZ-554 | Write the tool and benchmark lessons                                                                                          | E38 Study Material                           | P3 | No        |
 | QUIZ-555 | Write the verifier and unsafe action lessons                                                                                  | E38 Study Material                           | P3 | No        |
 | QUIZ-556 | Write the guardrail lessons                                                                                                   | E38 Study Material                           | P3 | No        |
@@ -23677,3 +23694,4 @@ without it: the questions on these claims link to no lesson.
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | No        |
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | No        |
 | QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
+| QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
