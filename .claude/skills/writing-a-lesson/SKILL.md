@@ -163,7 +163,9 @@ row is free for a myth if the plan gives it to no lesson (log entry 215).
 
 Move a claim to another lesson of the plan instead of a drop when the move lets
 it serve that lesson's mechanism or myth. Log the move, and update the plan
-table (log entry 73).
+table (log entry 73). If a lesson title states more than a claim row, such as
+"machine-written" for a row that names no machine, move the claim to the lesson
+that its row fits (log entry 324).
 
 To point to another lesson, write one sentence that names its topic. Add no
 link and no claim of the other lesson (log entry 61).
