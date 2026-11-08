@@ -27,7 +27,6 @@ const branch = (
   dependsOn,
   built: true,
   lessonCount: 0,
-  folkloreCount: 0,
   rating: reached,
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
@@ -40,7 +39,6 @@ const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => (
   dependsOn,
   built: false,
   lessonCount: 0,
-  folkloreCount: 0,
   rating: null,
   progress: null,
 });

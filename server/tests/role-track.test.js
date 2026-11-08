@@ -32,7 +32,7 @@ describe('GET /api/track', () => {
     it('gives every branch the fields the page draws', async () => {
         const body = JSON.parse((await track()).body);
 
-        const fields = ['built', 'dependsOn', 'folkloreCount', 'id', 'label', 'lessonCount', 'progress', 'questionerType', 'rating'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'progress', 'questionerType', 'rating'];
 
         expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
     });

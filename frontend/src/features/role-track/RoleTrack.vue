@@ -159,8 +159,6 @@ interface TrackBranch {
   built: boolean;
   /** How many lessons teach this branch. QUIZ-540. */
   lessonCount: number;
-  /** How many folklore claims the ledger holds for this branch. QUIZ-492. */
-  folkloreCount: number;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
   /** Null on a branch with no bank. QUIZ-150. */

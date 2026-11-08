@@ -540,8 +540,6 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
         lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
-        // QUIZ-492. Lets the track page offer a Folklore link only where a folklore claim exists.
-        folkloreCount: folkloreFor(areaOf(branch.id)).length,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero

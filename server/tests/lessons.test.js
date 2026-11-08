@@ -63,13 +63,3 @@ describe('GET /api/folklore', () => {
         expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
     });
 });
-
-describe('GET /api/track folkloreCount', () => {
-    it('counts the folklore claims on an AI branch and none on a backend branch', async () => {
-        const ai = JSON.parse((await app.inject({ method: 'GET', url: '/api/track?track=ai-assisted-developer' })).body);
-        const backend = JSON.parse((await app.inject({ method: 'GET', url: '/api/track?track=backend-developer' })).body);
-
-        expect(ai.branches.find(b => b.id === 'agentic-coding').folkloreCount).toBe(14);
-        expect(backend.branches.map(b => b.folkloreCount)).toEqual(Array(11).fill(0));
-    });
-});
