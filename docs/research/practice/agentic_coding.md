@@ -3,7 +3,7 @@
 - **Area:** `agentic_coding`
 - **Banks:** `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-11-08
 
 This area was opened on 2026-10-31 by QUIZ-323, for the Agents & Tool Use branch
@@ -145,6 +145,19 @@ this one:
 | agentic_coding-96 | Frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones, and more reasoning only makes each model more consistent in its own failure | moderate | AuthBench, 120 terminal tasks with human-reviewed labels, 2026. The attack-success results in the same study belong to `ai_security` | [113] | — |
 | agentic_coding-97 | In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits | moderate | Almost 18,000 open-source sessions in SWE-chat, 2026. The vulnerability and vibe-coding figures in the same study belong to `security` and `vibe_coding` | [114] | — |
 | agentic_coding-98 | Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure, and security reminders helped some models far more than others | moderate | Over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks, 2025. GPT-4.1 reached 96.8 percent mitigation success. Benign tasks, not attacks | [115] | — |
+| agentic_coding-99 | The stronger the single agent, the less multi-agent coordination helps: single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results | moderate | 260 configurations over six benchmarks, five architectures and three LLM families, with prompts, tools and compute held constant, 2026. The threshold predicted the effect in 94 percent of SWE-bench Verified and Terminal-Bench validation configurations | [116] | — |
+| agentic_coding-100 | A waterfall process split across role agents reorganized class-level code generation rather than improving it: functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner | moderate | GPT-4o-mini, DeepSeek-Chat and Claude-3.5-Haiku on 100 ClassEval tasks, 2025. Claude-3.5-Haiku rose 9.5 percent. Semantic and validation errors grew while missing code fell | [117] | — |
+| agentic_coding-101 | Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles | moderate | 87 tasks and 18 model-harness configurations, 2026, with gains from 4.1 to 25.7 points by configuration. A curated community corpus added 7.5 points on the same benchmark in a second 2026 study | [118][126] | — |
+| agentic_coding-102 | The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline | moderate | 34,000 real-world skills across several models, 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100. Query-specific refinement recovered much of the loss | [119][120] | — |
+| agentic_coding-103 | Skills also break tasks that an agent solved without them: the best skills win mainly by regressing less, and a skill changes behavior just by being in context, even when it is never invoked | moderate | Nearly 6,000 runs on two office benchmarks with three model-harness stacks, 2026, and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, 2026. Seemingly relevant skills made agents omit required elements | [121][122] | — |
+| agentic_coding-104 | Adding a skill to an agent can only help, because the agent ignores a skill that does not apply | folklore | Searched for and contradicted: a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added. 2026 agents. Serves Context Files & Memory | [121][122][131] | — |
+| agentic_coding-105 | Skills distilled from one developer's own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains | moderate | 206 real sessions from 13 developers, replayed with a simulated developer, 2026. One study | [123] | — |
+| agentic_coding-106 | How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent | moderate | 82 SkillsBench tasks and 410 matched trials, 2026. The gain depended on whether the exposed resources were actionable for the task. One study | [124] | — |
+| agentic_coding-107 | Agents often fail to use a skill that they hold: they do not trigger it or do not follow its procedure, the strongest configuration scored 0.613 of 1, and rankings shifted with the harness | moderate | 79 real skills and 177 sandboxed tasks, eight LLMs under two harnesses, 2026 | [125] | — |
+| agentic_coding-108 | A coding agent that takes over another agent's half-done task does far less work when the handoff carries context: context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent | moderate | 724 takeover runs per successor model over 181 handoff points, three successor models, 2026. Effects on the solved rate were smaller and model-dependent | [127] | — |
+| agentic_coding-109 | In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user | moderate | 109 repository tasks curated from 11,260 recorded sessions, frontier agents of 2026, with a simulated user | [128] | — |
+| agentic_coding-110 | A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent with minimal loss of solve rate, and on-demand extensions cut a further 12 to 24 percent | moderate | Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench, 2025. Dollar cost, which `-58` does not cover | [129] | — |
+| agentic_coding-111 | Experienced developers supervise coding agents as a staged loop, and they manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets | moderate | Observations and workflow diagrams from 19 developers, applied to public Reddit discussions, 2026. Descriptive | [130] | — |
 
 ## Research log
 
@@ -154,6 +167,7 @@ this one:
 | 2 | 2026-10-31 | L2 | 6 | Every claim graded, 10 folklore rows added from belief-aimed queries, 12 more claims |
 | 3 | 2026-11-01 | L3 | 8 | 21 claims on unattended runs: 16 moderate, 4 folklore, 1 unsupported. `-16` stays contested |
 | 4 | 2026-11-08 | L3 | 6 | 25 rows from belief-aimed queries for QUIZ-438: 20 moderate, 5 folklore |
+| 5 | 2026-11-08 | L3 | 3 | 13 rows for QUIZ-439 on the thinnest lines: 12 moderate, 1 folklore, mostly on agent skills and multi-agent coordination |
 
 Both passes ran in one session on the day QUIZ-323 was filed, because the ticket
 names L2 as its target.
@@ -172,6 +186,8 @@ graded nothing here, because `llm_fundamentals` and `ai_code_review` already
 own that subject.
 
 Pass 4 ran for QUIZ-438 (E34). It asked what practitioners believe about scaffolds, debate, human oversight, benchmark scores, permission gates and instruction load. The debate query graded nothing here, because `llm_fundamentals-127` to `-131` already grade multi-model debate. The instruction-load query graded nothing here either, because `prompting-35` and `-174` grade instruction count and `vibe_coding` cites the constraint-decay study.
+
+Pass 5 ran for QUIZ-439 (E34). It aimed at the lines furthest from the gate: multi-agent software frameworks, agent skills and delegation. The delegation query returned agent pull request studies, and this ledger left them to `ai_code_review`.
 
 ### Queries already run
 
@@ -203,12 +219,17 @@ Verbatim, so a later pass can target what these did not reach.
 - `nondeterminism in LLM agent benchmark results run-to-run variance single run evaluation misleading rankings`
 - `real-world incidents coding agents destructive actions deleted files developers grant broad permissions autonomy mode`
 - `more instructions degrade LLM agent instruction following many simultaneous rules coding agent constraint overload`
+- `LLM multi-agent software development frameworks ChatDev MetaGPT empirical evaluation coordination failures communication overhead`
+- `agent skills reusable procedural knowledge library LLM agents effect on task success evaluation`
+- `developers delegating tasks to coding agents which tasks succeed steering interrupting agent mid-run empirical study`
 
 ## Open gaps
 
-**The lines against the gate of sixteen, by hand count after pass 4.** Agent Loops & Tools 14, Verification & Benchmarks 15, Guardrails & Permissions 14, Context Files & Memory 10, Delegation & Oversight 12, Multi-Agent Coordination 9. Keyable claims 74, less the three `llm_apis` duplicates. The gate is 22 claims away.
+**A tension that pass 5 found and did not grade.** `[132]` found that raw-trajectory reuse often beat distilled skills, while `-71` found that abstract insights transferred better than low-level traces. No row was added, because the two studies use different tasks and the direction is not settled. The human interventions in agent pull requests and the merges without CI that the delegation query returned belong to `ai_code_review`.
 
-**The folklore per line after pass 4.** Agent Loops & Tools 3, Verification & Benchmarks 4, Guardrails & Permissions 5, Context Files & Memory 2, Delegation & Oversight 2, Multi-Agent Coordination 2. `-31` duplicates `llm_apis` and is not counted. Context Files & Memory and Multi-Agent Coordination gained no folklore row, because the beliefs that came back for them belong to other ledgers.
+**The lines against the gate of sixteen, by hand count after pass 5.** Agent Loops & Tools 15, Verification & Benchmarks 15, Guardrails & Permissions 14, Context Files & Memory 16, Delegation & Oversight 14, Multi-Agent Coordination 12. Keyable claims 86, less the three `llm_apis` duplicates. The gate is 10 claims away.
+
+**The folklore per line after pass 5.** Agent Loops & Tools 3, Verification & Benchmarks 4, Guardrails & Permissions 5, Context Files & Memory 3, Delegation & Oversight 2, Multi-Agent Coordination 2. `-31` duplicates `llm_apis` and is not counted. Multi-Agent Coordination gained no folklore row in passes 4 and 5, because the beliefs that came back for it belong to `llm_fundamentals`.
 
 **What pass 4 returned and this ledger did not grade.** The debate studies belong to `llm_fundamentals`. The instruction-count studies belong to `prompting`. The study in which 94 percent of developers missed agent sabotage, and the persuasion attack on a debate, measure attacks and belong to `ai_security`. The position paper `[106]`, which says that the harness outweighs the model, was not graded, because it argues and does not measure, and `-06` measures the opposite direction.
 
@@ -381,3 +402,20 @@ about the exact figure for a named product.
 113. [Do Coding Agents Understand Least-Privilege Authorization?](https://consensus.app/papers/details/c585ace925455647852ca0cf8a20b939/?utm_source=claude_desktop) (Zheng Yan et al., 2026, 11 citations, ArXiv, DOI: 10.48550/arxiv.2605.14859)
 114. [SWE-chat: Coding Agent Interactions From Real Users in the Wild](https://consensus.app/papers/details/1e12b271bd1457feab34adc3355ab235/?utm_source=claude_desktop) (Joachim Baumann et al., 2026, 62 citations, ArXiv, DOI: 10.48550/arxiv.2604.20779)
 115. [When Developer Aid Becomes Security Debt: A Systematic Analysis of Insecure Behaviors in LLM Coding Agents](https://consensus.app/papers/details/f3ffd0bc83315083bb3a3df60d1bde69/?utm_source=claude_desktop) (M. Kozák et al., 2025, 12 citations, ArXiv, DOI: 10.48550/arxiv.2507.09329)
+116. [Capable language models can outgrow the benefits of collaboration](https://consensus.app/papers/details/7be8d80768e1593c8806b633f58d923b/?utm_source=claude_desktop) (Y. Kim et al., 2026, 25 citations, Nature Machine Intelligence, DOI: 10.1038/s42256-026-01268-y)
+117. [Evaluating Software Process Models for Multi-Agent Class-Level Code Generation](https://consensus.app/papers/details/9b6e10e842075f0a94f602003b66f9b8/?utm_source=claude_desktop) (Wasique Islam Shafin et al., 2025, 3 citations, ArXiv, DOI: 10.48550/arxiv.2511.09794)
+118. [SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks](https://consensus.app/papers/details/108b4579a51157d6b6a6db02537e31d5/?utm_source=claude_desktop) (Xiangyi Li et al., 2026, 347 citations, ArXiv, DOI: 10.48550/arxiv.2602.12670)
+119. [How Well Do Agentic Skills Work in the Wild: Benchmarking LLM Skill Usage in Realistic Settings](https://consensus.app/papers/details/b0f410eefacb50db83719dd911a8360c/?utm_source=claude_desktop) (Yu-Jian Liu et al., 2026, 71 citations, ArXiv, DOI: 10.48550/arxiv.2604.04323)
+120. [Demystifying Agent Skills: Why They Work-Until They Don't](https://consensus.app/papers/details/00f4d863217957f1995b073faee72aac/?utm_source=claude_desktop) (Zhi-Yuan Jiang et al., 2026, 8 citations, ArXiv, DOI: 10.48550/arxiv.2608.14036)
+121. [The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents](https://consensus.app/papers/details/d3913d12037c58c8a4b37bbc3d4207f9/?utm_source=claude_desktop) (Darshan Tank et al., 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2607.22520)
+122. [Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents](https://consensus.app/papers/details/0d80870be9f15ad086d3f849f64bd04c/?utm_source=claude_desktop) (Gen Dong et al., 2026, 18 citations, ArXiv, DOI: 10.48550/arxiv.2608.11888)
+123. [Do Personalized Skills Help Coding Agents? An Empirical Study of Developer Interaction Histories](https://consensus.app/papers/details/1eed0f2c193e5f65b0f20d2d477abb56/?utm_source=claude_desktop) (Shuyan Huang et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2608.10319)
+124. [SkillJuror: Measuring How Agent Skill Organization Changes Runtime Behavior](https://consensus.app/papers/details/e3df1d22a5dd5b75b8760ac9da818983/?utm_source=claude_desktop) (Zhi-Yu Chen et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2606.11543)
+125. [Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses?](https://consensus.app/papers/details/43201321a22c5a538f3a071094ff3393/?utm_source=claude_desktop) (Jin-Yi Han et al., 2026, 10 citations, ArXiv, DOI: 10.48550/arxiv.2608.04828)
+126. [SkillCorpus: Consolidating and Evaluating the Open Skill Ecosystem for Real-World LLM Agents](https://consensus.app/papers/details/efeb7ebc10845805a955f6eaffdc2d6f/?utm_source=claude_desktop) (Yan-Ze Wang et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2607.15557)
+127. [Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://consensus.app/papers/details/103ba125987a56a196fe1b66af831bdc/?utm_source=claude_desktop) (KC Dipesh et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2606.02875)
+128. [SWE-Together: Evaluating Coding Agents in Interactive User Sessions](https://consensus.app/papers/details/78b60adb95b858939027b736883ae04c/?utm_source=claude_desktop) (Yi-Fan Wu et al., 2026, 29 citations, ArXiv, DOI: 10.48550/arxiv.2606.29957)
+129. [More with Less: An Empirical Study of Turn-Control Strategies for Efficient Coding Agents](https://consensus.app/papers/details/fb094ea0748a533391a9aa7bdf19fd8e/?utm_source=claude_desktop) (Peng-Fei Gao et al., 2025, 18 citations, Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering, DOI: 10.1145/3744916.3773250)
+130. [The Work Behind Delegation: A Framework for Supervising AI Coding Agents](https://consensus.app/papers/details/efb70bc429195761be8a34636f1f5b68/?utm_source=claude_desktop) (Y. Park et al., 2026, 2 citations, DOI: 10.48550/arxiv.2609.24234)
+131. [When Skills Don't Help: A Negative Result on Procedural Knowledge for Tool-Grounded Agents in Offensive Cybersecurity](https://consensus.app/papers/details/3b7e92870369500fa682d99b9ddf0dbc/?utm_source=claude_desktop) (Samuel Jacob Chacko et al., 2026, 6 citations, ArXiv, DOI: 10.48550/arxiv.2605.20023)
+132. [SkillEvolBench: Benchmarking the Evolution from Episodic Experience to Procedural Skills](https://consensus.app/papers/details/af19950c33c758a8bce0fea80690f52b/?utm_source=claude_desktop) (Yi Lei et al., 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2605.24117)

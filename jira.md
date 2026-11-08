@@ -21215,8 +21215,27 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-439 · Evidence for the thinnest Agents & Tool Use categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-436
+
+**Shipped:** 2026-11-08 as pass 5. Three queries, 17 sources, **12 keyable
+claims and 1 folklore row** (`-99` to `-111`). The pass aimed at the lines
+then furthest from the gate. Context Files & Memory went from 10 to 16 on
+agent skills: curated skills help, retrieved skills lose most of the gain,
+skills cause regressions, and agents often do not trigger a skill they hold.
+The folklore row `-104` is the belief that an unused skill does no harm.
+Multi-Agent Coordination went from 9 to 12 (capability saturation, a
+waterfall of role agents, handoff context). Delegation & Oversight went from
+12 to 14, and Agent Loops & Tools from 14 to 15 (a turn limit that cuts
+cost). Guardrails & Permissions stayed at 14. The delegation query returned
+agent pull request studies, and they were left to `ai_code_review`. No other
+ledger was edited. A tension between `[132]` and `-71` on distilled skills
+against raw traces was recorded in `## Open gaps` and not graded. Keyable
+claims 86, the gate is 10 away. Lines: Agent Loops & Tools 15, Verification
+& Benchmarks 15, Guardrails & Permissions 14, Context Files & Memory 16,
+Delegation & Oversight 14, Multi-Agent Coordination 12. **Rate 4.0 keyable
+claims a query.** At that rate QUIZ-440 needs about three queries, so it is
+not re-sliced. It aims at Multi-Agent Coordination first.
 **Discovered by:** planning E34 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -23086,7 +23105,7 @@ batch decides the same questions again.
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | No        |
+| QUIZ-439 | Evidence for the thinnest Agents & Tool Use categories                                                                        | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-440 | Take the remaining Agents & Tool Use categories to the gate                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | No        |
 | QUIZ-441 | Map the Agents & Tool Use ledger to the bank at L4                                                                            | E34 Agents & Tool Use Bank Depth             | P1 | No        |
 | QUIZ-442 | Grow the Agents & Tool Use bank, round 1 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | No        |
