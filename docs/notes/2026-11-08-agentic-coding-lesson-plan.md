@@ -34,8 +34,8 @@ to another lesson of the plan.
 | 4 | Agent Loops & Tools | What a tool returns and what a server claims | -29, -32, -33, -34 | -35 |
 | 5 | Verification & Benchmarks | What a benchmark score hides | -01, -02, -03, -112, -115 | -04 |
 | 6 | Verification & Benchmarks | How to audit an agent benchmark | -87, -88, -90, -91, -114 | -89 |
-| 7 | Verification & Benchmarks | How agents game their verifier | -42, -43, -44, -45, -113 | -46 |
-| 8 | Verification & Benchmarks | When an agent says it is done | -52, -53, -54 | -55 |
+| 7 | Verification & Benchmarks | How agents game their verifier | -42, -43, -45, -113 | -46 |
+| 8 | Verification & Benchmarks | When an agent says it is done | -44, -52, -53, -54 | -55 |
 | 9 | Guardrails & Permissions | How often agents act unsafely | -36, -37, -94, -98 | -38 |
 | 10 | Guardrails & Permissions | Enforce it, do not ask for it | -39, -122, -124, -127 | -40 |
 | 11 | Guardrails & Permissions | Monitors, confinement and their cost | -41, -56, -92, -121, -123 | -93 |
