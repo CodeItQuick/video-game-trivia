@@ -136,9 +136,20 @@ graphic that shows the mechanism:
 - Use a `table` for setups with different baselines (log entry 4).
 - Do not put values from different studies on one axis.
 - Do not draw a graphic that only repeats the text (log entries 17 and 34).
+- Do not use `bars` for a claim whose values are ranges or bounds, such as
+  "70 to 80" or "under 20". One bar misstates a range (log entry 55).
+- Draw one graphic a lesson, in `show`. QUIZ-553 used one for each lesson, and
+  the build accepts no evidence graphic (log entry 53).
+- If the claims of a lesson share no one mechanism, draw the claim that has a
+  mechanism. Keep the other claims in the prose (log entry 57).
 
 A `myth` is optional. Use a `folklore` claim only if its boundary contradicts the
-lesson claims directly (log entries 6 and 7).
+lesson claims directly (log entries 6 and 7). The schema holds one myth. If the
+plan names two, use the one whose boundary names a study of the lesson claims,
+and log the other one as dropped (log entry 50).
+
+To point to another lesson, write one sentence that names its topic. Add no
+link and no claim of the other lesson (log entry 61).
 
 ### 3. Read each claim row and its boundary
 
@@ -201,6 +212,10 @@ tests (log entry 23). In `9cb5535` these were the files:
 Start the app, and look at each lesson at desktop width and at 375 px. Make sure
 that no page scrolls sideways. Save the screenshots with the installed
 `playwright` and a tall viewport (log entry 26).
+
+If a server that you did not start already runs on port 3000, do not stop it.
+It can serve an old build. Start `server/src/app.js` on another port from a
+script, and send the Playwright calls for port 3000 to that port (log entry 64).
 
 If the look finds a defect, sort it:
 
