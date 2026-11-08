@@ -232,9 +232,8 @@ script, and send the Playwright calls for port 3000 to that port (log entry 64).
 `app.js` loads the domain build once at start, so restart that server after each
 rebuild (log entry 81).
 
-At 375 px, `BarsGraphic` clips a long bar label on the left. Keep a label to
-about 15 characters, and put the full name in the text and the `alt` (log entry
-80, QUIZ-562).
+`BarsGraphic` wraps a bar label at 15 characters, so a long label draws whole at
+375 px. Before QUIZ-562 it clipped on the left (log entry 80).
 
 `FlowGraphic` does not scale a flow to its column. A flow of four columns drew
 841 px wide and lost its last node in the 768 px column. Keep a flow to three

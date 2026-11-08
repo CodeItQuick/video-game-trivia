@@ -23095,7 +23095,8 @@ without it: the questions on these claims link to no lesson.
 
 ---
 ### QUIZ-560 · Write the orchestration lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `92ea041` and `e610b1c`. Two `agentic-coding` lessons: `what-orchestration-costs` (table, claims -77, -117, -119, -120, 711 words) and `when-a-team-of-agents-helps` (bars, -24, -99, -100, -108, -118, 708 words). No claim moved and no myth went in, because the only fitting folklore row, -142, keys no question. The batch changed three sentences in its own read, and the coordinator read changed two (log entries 149 to 159). `writing-a-lesson` carries the one gap of this run. `claims-without-lesson.mjs agentic_coding` now lists only -28 and -30, which the plan holds for QUIZ-494. No page scrolls sideways at 375 px, and no new defect. The user waived the read of each E38 batch and reads before the push (log entry 67).
 **Depends on:** QUIZ-559
 **Discovered by:** planning the Agents & Tool Use lessons on 2026-11-08, after E34.
 
@@ -23137,7 +23138,8 @@ The cost: a flow with longer edge labels can become hard to read at 375 px.
 ---
 
 ### QUIZ-562 · Keep long bar labels whole at 375 px
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `7ea72f6` and `51a957d` (bundle). `wrapLabel` in `bar-chart-config.ts` breaks a bar label into lines of at most 15 characters, and the y ticks no longer auto-skip, because a wrapped label first hid the next label. With "Inherited SWE-Bench Pro tests" put back through a route in the browser, every label drew whole at 1280 px and 375 px, with no sideways scroll. Two new tests check the wrap and the auto-skip. Frontend 869 tests pass, and the build passes.
 **Discovered by:** the QUIZ-554 screenshots on 2026-11-08. At 375 px, `BarsGraphic` clipped the label "Inherited SWE-Bench Pro tests" on the left.
 
 The batch shortened the label to "Inherited tests", and `writing-a-lesson` now
@@ -23153,7 +23155,8 @@ remember the limit, and a longer label loses its first words with no error.
 ---
 
 ### QUIZ-563 · Show the unit of a bars graphic
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
+**Shipped:** commits `b76c7f0` and `51a957d` (bundle). `bar-chart-config.ts` titles the value axis with `graphic.unit`, because the unit was only the dataset label and the legend is off. `BarsGraphic.vue` adds 40 px of height for the title. A new test in `frontend/test/features/lessons/graphics.test.ts` checks the title. The unit showed at 1280 px and 375 px on `auditing-an-agent-benchmark`. Frontend 869 tests pass, and the build passes.
 **Discovered by:** the QUIZ-554 screenshots on 2026-11-08. The `unit` string of a `bars` graphic did not show on the page. Not yet checked against `BarsGraphic.vue`.
 
 The cost: a reader sees 74.4 and 11.0 with no unit, and the text must carry it.
@@ -23747,8 +23750,8 @@ of it, and a wider flow loses nodes with no error.
 | QUIZ-557 | Write the rule file and memory lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-558 | Write the skill and delegation lessons                                                                                        | E38 Study Material                           | P3 | Yes       |
 | QUIZ-559 | Write the oversight and parallel agent lessons                                                                                | E38 Study Material                           | P3 | Yes       |
-| QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | No        |
+| QUIZ-560 | Write the orchestration lessons                                                                                               | E38 Study Material                           | P3 | Yes       |
 | QUIZ-561 | Keep flow edges off their labels                                                                                              | E38 Study Material                           | P4 | No        |
-| QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | No        |
-| QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | No        |
+| QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | Yes       |
+| QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | No        |
