@@ -1304,3 +1304,170 @@ export const pressureAndAuthority: Lesson = {
     ],
     close: 'In 2026, urgency framing in code-generation prompts lowered the correctness and the security of the code from five open-weight models. In an exploratory 2026 study, escalating authority and confirmatory framing lowered response quality in GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large. Across 16 models from 1B to 30B parameters in 2026, the wording of a user\'s belief changed whether the model followed it, and larger and instruction-tuned models followed it less. This lesson does not cover how a model holds up across many turns, because the next lesson covers that.',
 };
+
+export const lostAcrossTurns: Lesson = {
+    id: 'lost-across-turns',
+    area: 'prompting',
+    title: 'Lost across turns',
+    claimIds: ['prompting-58', 'prompting-59', 'prompting-61', 'prompting-100', 'prompting-104', 'prompting-62'],
+    headings: {
+        idea: 'One Task, Many Messages',
+        show: 'Where the Turns Go Wrong',
+        why: 'What Happens Across the Turns',
+        evidence: 'How Firm This Is',
+        apply: 'Giving a Model the Whole Task',
+        close: 'The Short Version',
+    },
+    idea: 'Do you give a model a task one piece at a time, and add each detail as you think of it? It is the way a chat works, after all. But does the model end up where it would with the whole task in one prompt? This lesson looks at five rows on that question, from benchmarks of 2024 and 2025 models and from 2025 and 2026 methods that recover much of the loss. Another lesson, in the agentic coding area, looks at how a later turn breaks code that an earlier turn got right.',
+    show: {
+        illustrative: false,
+        alt: 'In a 2025 study, a model that made a wrong assumption early in a conversation relied on it and rarely recovered. In 2025 and 2026 methods, consolidating the multi-turn conversation into one explicit prompt recovered much of the multi-turn loss.',
+        graphic: {
+            kind: 'flow',
+            nodes: [
+                { id: 'turns', label: 'The task arrives over several turns of an underspecified conversation' },
+                { id: 'assume', label: 'The model relies on its early assumption' },
+                { id: 'stuck', label: 'It rarely recovers' },
+                { id: 'merge', label: 'One explicit prompt' },
+                { id: 'back', label: 'Much of the multi-turn loss recovered' },
+            ],
+            edges: [
+                { from: 'turns', to: 'assume', label: 'If a wrong assumption comes early' },
+                { from: 'assume', to: 'stuck' },
+                { from: 'turns', to: 'merge', label: 'If the turns are consolidated' },
+                { from: 'merge', to: 'back' },
+            ],
+            highlight: 'merge',
+        },
+    },
+    why: [
+        'Start with the size of the problem. Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
+        'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
+        'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated. That row and the 2025 row on early assumptions measured different models, and each keeps its own year.',
+        'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent. An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
+        'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades the multi-turn drop strong, on three independent benchmarks, and the repair by consolidation strong, on three independent methods. It grades the other three findings moderate. The early-assumption result comes from the same 2025 study as the 39 percent drop, the result on how far back content sits covers ten 2024 models, and the frontier result is one 2025 benchmark scored by an LLM judge. The rows on the drop, on early assumptions and on consolidation name no model, so this lesson gives the year of each study.',
+        },
+    ],
+    myth: {
+        claimId: 'prompting-62',
+        heading: 'The Myth of the Capable Model',
+        text: 'The belief goes like this: a model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns. The ledger searched for this belief and found it contradicted. The degradation was not correlated with fundamental capability in 2024. It appeared in every top model tested in 2025.',
+    },
+    applyIntro: 'So what do you do when a task comes together over several turns? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect a model to perform significantly worse when a task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt, as the largest of three benchmarks found for every top model tested in 2025.', claimId: 'prompting-58' },
+        { text: 'Expect a model that makes a wrong assumption early in a conversation to rely on it and rarely recover, as in a 2025 study of over 200,000 simulated conversations.', claimId: 'prompting-59' },
+        { text: 'Expect multi-turn performance to depend most on how far back the relevant content sits and on whether an early error propagates, as on ten 2024 models.', claimId: 'prompting-104' },
+        { text: 'Expect frontier models that score near perfect on earlier multi-turn benchmarks to score below 50 percent on a realistic one, as in a 2025 benchmark.', claimId: 'prompting-61' },
+        { text: 'Consolidate a multi-turn conversation into one explicit prompt, as that recovered much of the multi-turn loss in three 2025 and 2026 methods.', claimId: 'prompting-100' },
+        { text: 'If you already know the whole task, write all of it in your first message.' },
+    ],
+    close: 'On three independent benchmarks, models performed significantly worse when a task arrived over several turns of an underspecified conversation than in one fully specified prompt, and the largest of them found this for every top model tested in 2025. In that 2025 study, a model that made a wrong assumption early relied on it and rarely recovered. On ten 2024 models, multi-turn performance depended most on how far back the relevant content sat and on whether an early error propagated. Consolidating the conversation into one explicit prompt recovered much of the loss in three 2025 and 2026 methods. This lesson does not cover how instructions fade over turns, because the next lesson covers that.',
+};
+
+export const instructionsFadeOverTurns: Lesson = {
+    id: 'instructions-fade-over-turns',
+    area: 'prompting',
+    title: 'Instructions fade over turns',
+    claimIds: ['prompting-60', 'prompting-99', 'prompting-158', 'prompting-160', 'prompting-161'],
+    headings: {
+        idea: 'The Rule You Set at the Start',
+        show: 'Accuracy by Turn',
+        why: 'How an Instruction Fades',
+        evidence: 'How Firm This Is',
+        apply: 'Keeping an Instruction in Force',
+        close: 'The Short Version',
+    },
+    idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. Ten turns later, does it still? This lesson looks at five rows on what happens to an instruction as a conversation goes on. The rows measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session.',
+    show: {
+        illustrative: false,
+        alt: 'On o1-preview in 2024, instruction-following accuracy dropped from 0.877 at the first turn to 0.707 at the third.',
+        graphic: {
+            kind: 'bars',
+            claimId: 'prompting-60',
+            unit: 'instruction-following accuracy',
+            bars: [{ label: 'First turn', value: 0.877 }, { label: 'Third turn', value: 0.707 }],
+            note: 'o1-preview, one of 14 models tested in 2024 across eight languages.',
+        },
+    },
+    why: [
+        'Start with a reasoning model. A 2024 benchmark tested 14 models across eight languages over several turns. Instruction-following accuracy fell with each additional turn, even for a reasoning model: o1-preview dropped from 0.877 at the first turn to 0.707 at the third. Non-Latin scripts had higher error rates.',
+        'How fast does a system-prompt instruction drift? A 2024 study measured it on LLaMA2-chat-70B and GPT-3.5, in self-chats between two instructed chatbots. A system-prompt instruction drifted within eight rounds of conversation. The authors trace the drift to attention decaying over long exchanges.',
+        'What about several constraints at once? A 2026 benchmark built its constraints from real conversations, and tested current assistants. Constraint-following accuracy fell as a conversation grew: by more than 11 percent for one constraint, and by more than 40 percent for several at once. Constraints added or replaced in the middle of a conversation cost more than 9 percent. The row names no model, so this lesson gives the year of the benchmark.',
+        'Do all instructions fade alike? A 2026 study ran 4,416 trials across 12 models from 8 providers. Prohibitions in a system prompt decayed over turns while requirements held. In the reported case, Mistral Large 3, compliance with "never do X" fell from 73 percent at turn 5 to 33 percent at turn 16. Re-injecting the constraints before the decay restored compliance.',
+        'Can a reminder help? A 2025 study on open-weight models found that simple reminders reliably reduced divergence. Two 2025 and 2026 studies kept global instructions in a dedicated prefix, and that improved instruction adherence on 1.7B to 7B models. The row draws one finding from these studies: re-stating persistent instructions during a conversation reduces drift from the user\'s goal.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The turn-by-turn result covers 14 models in eight languages in 2024, and the eight-round result covers LLaMA2-chat-70B and GPT-3.5 in 2024. The constraint result is a 2026 benchmark on current assistants whose row names no model, and the prohibition result covers 12 models in 2026 with Mistral Large 3 as the reported case. The reminder result draws on a 2025 study of open-weight models and two 2025 and 2026 studies on 1.7B to 7B models.',
+        },
+    ],
+    applyIntro: 'So how do you keep an instruction in force? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Expect instruction-following accuracy to fall with each additional turn, even for a reasoning model, as o1-preview dropped from 0.877 at the first turn to 0.707 at the third in 2024.', claimId: 'prompting-60' },
+        { text: 'Expect a system-prompt instruction to drift within eight rounds of conversation, as on LLaMA2-chat-70B and GPT-3.5 in 2024.', claimId: 'prompting-158' },
+        { text: 'Expect constraint-following accuracy to fall as a conversation grows, by more than 11 percent for one constraint and by more than 40 percent for several, as in a 2026 benchmark.', claimId: 'prompting-160' },
+        { text: 'Re-inject the constraints of a system prompt before they decay, as that restored compliance in a 2026 study of 12 models.', claimId: 'prompting-161' },
+        { text: 'Re-state persistent instructions during a conversation to reduce drift from the user\'s goal, as simple reminders did on open-weight models in a 2025 study.', claimId: 'prompting-99' },
+        { text: 'Every few turns, check the answers of a long conversation against its first instructions.' },
+    ],
+    close: 'In 2024, instruction-following accuracy fell with each additional turn, even for o1-preview, and a system-prompt instruction drifted within eight rounds on LLaMA2-chat-70B and GPT-3.5. In a 2026 benchmark, constraint-following accuracy fell by more than 11 percent for one constraint and by more than 40 percent for several. In a 2026 study of 12 models, prohibitions decayed while requirements held, and re-injecting the constraints restored compliance. Simple reminders reduced divergence on open-weight models in a 2025 study. This lesson does not cover feedback, topic switches and stale requirements, because the next lesson covers that.',
+};
+
+export const feedbackTopicsStaleRequirements: Lesson = {
+    id: 'feedback-topics-and-stale-requirements',
+    area: 'prompting',
+    title: 'Feedback, topics and stale requirements',
+    claimIds: ['prompting-101', 'prompting-106', 'prompting-159', 'prompting-162', 'prompting-163'],
+    headings: {
+        idea: 'What a Conversation Carries Forward',
+        show: 'Five Rows on What Carries Over',
+        why: 'Feedback, Old Answers and Old Topics',
+        evidence: 'How Firm This Is',
+        apply: 'Steering a Long Conversation',
+        close: 'The Short Version',
+    },
+    idea: 'You correct a model, change your mind about a requirement, or move on to a new topic. Does the model move with you, or does the old material keep pulling at the answer? This lesson looks at five rows on what a conversation carries forward. The rows measured numerous 2024 models, a GPT-4 variant and DeepSeek in 2025, eight models in 2026, eight agentic environments in 2026 and five leading 2026 models.',
+    show: {
+        illustrative: false,
+        alt: 'On numerous 2024 models, corrective feedback was gradually forgotten as the conversation grew. On eight 2026 models, superseded or withdrawn requirements lowered task success, and explicit tracking closed only part of the gap. In eight agentic environments in 2026, a model copied its own earlier responses as if they were few-shot examples. On five leading 2026 models, an earlier topic leaked into the next answer, and a reset instruction was unreliable. A GPT-4 variant and DeepSeek in 2025 kept key facts over 200 turns and often skipped parts of multi-part instructions.',
+        graphic: {
+            kind: 'table',
+            columns: ['What the conversation held', 'What the row found', 'Models and year'],
+            rows: [
+                ['Corrective feedback from the user', 'As the conversation grows, the model gradually forgets it and rolls back to its own earlier answer', 'Numerous 2024 models'],
+                ['Superseded or withdrawn requirements', 'Task success falls, and tracking the active requirements explicitly closes only part of the gap', 'Eight models, 2026'],
+                ['The model\'s own earlier responses, in a long run', 'Copied as if they were few-shot examples, and the copying grows with the context length', 'Eight agentic environments, 2026'],
+                ['A switch to a new topic', 'The earlier topic leaks into the next answer, and a prompt-level "reset" instruction is unreliable and often makes it worse', 'Five leading 2026 models'],
+                ['Key facts and multi-part instructions, over 200 turns', 'Key facts and instructions kept better than expected, while parts of multi-part instructions were often skipped', 'A GPT-4 variant and DeepSeek, 2025'],
+            ],
+        },
+    },
+    why: [
+        'Start with a correction. Say you tell the model that an answer is wrong, and it changes the answer. Numerous 2024 models were tested on question answering, translation and email writing. As a conversation grew, a model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answer. Prompts that recall and repeat the feedback helped.',
+        'What if you change your mind? In 2026, eight models were tested on dialogues that carried superseded or withdrawn requirements. Mean task score fell from 0.476 to 0.384. Tracking the active requirements explicitly closed only part of that gap, and even the true final state did not recover single-turn performance.',
+        'Does a model\'s own past output pull at it too? In eight agentic environments in 2026, a model in a long multi-turn run copied its own earlier responses as if they were few-shot examples. The copying grew with the context length. It was measured through attention to earlier responses. The row names no model, so this lesson gives the year.',
+        'Then a change of topic. Five leading 2026 models were tested on topic switches. After a switch, the earlier topic kept leaking into the next answer, mostly in style, and most strongly in the first 100 to 200 tokens of that answer. A prompt-level "reset" instruction was unreliable, and often made it worse.',
+        'Is it all bad news? Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek kept key facts and instructions better than expected. They still often skipped parts of multi-part instructions. The row draws its line between retrieval of a stated fact and compliance with a detailed instruction.',
+    ],
+    evidence: [
+        {
+            text: 'How firm is this? The ledger grades all five findings moderate. The feedback result covers numerous 2024 models on three tasks, and the stale-requirement result covers eight models in 2026. The copying result covers eight agentic environments in 2026, and the topic result covers five leading 2026 models. Only the 200-turn row names its models, a GPT-4 variant and DeepSeek in 2025, so this lesson gives the year for the other four.',
+        },
+    ],
+    applyIntro: 'So how do you steer a long conversation? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    apply: [
+        { text: 'Recall and repeat your corrective feedback as a conversation grows, as such prompts helped numerous 2024 models that rolled back to their earlier answers.', claimId: 'prompting-159' },
+        { text: 'Track the active requirements explicitly when you supersede or withdraw one, and expect that to close only part of the gap, as on eight models in 2026.', claimId: 'prompting-101' },
+        { text: 'Expect a model in a long multi-turn run to copy its own earlier responses as if they were few-shot examples, more so as the context grows, as in eight agentic environments in 2026.', claimId: 'prompting-106' },
+        { text: 'Expect an earlier topic to leak into the next answer after a topic switch, as on five leading 2026 models.', claimId: 'prompting-163' },
+        { text: 'Expect a prompt-level "reset" instruction to be unreliable and often to make that leak worse, as on those five models.', claimId: 'prompting-163' },
+        { text: 'Expect a model to keep key facts over a long conversation and still often skip parts of a multi-part instruction, as a GPT-4 variant and DeepSeek did over 200 turns in 2025.', claimId: 'prompting-162' },
+        { text: 'Start a new conversation when you change the topic or drop a requirement.' },
+    ],
+    close: 'As a conversation grew, numerous 2024 models forgot corrective feedback and rolled back to their earlier answers, and prompts that repeated the feedback helped. On eight models in 2026, superseded or withdrawn requirements lowered task success, and explicit tracking of the active requirements closed only part of the gap. In long agentic runs in 2026, models copied their own earlier responses, and on five leading 2026 models an earlier topic leaked into the next answer after a switch. A GPT-4 variant and DeepSeek kept key facts over 200 turns in 2025, and still often skipped parts of multi-part instructions. This lesson does not cover how agents drift over long runs, because the next lesson covers that.',
+};

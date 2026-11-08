@@ -12,7 +12,7 @@ import {
     whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp, choosingFewShotExamples,
     whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong, promptsForCode,
     whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone, emotionTipsThreats,
-    pressureAndAuthority,
+    pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns, feedbackTopicsStaleRequirements,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -26,5 +26,6 @@ export const allLessons: readonly Lesson[] = [
     sameRequestDifferentWords, whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
     choosingFewShotExamples, whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong,
     promptsForCode, whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone,
-    emotionTipsThreats, pressureAndAuthority,
+    emotionTipsThreats, pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns,
+    feedbackTopicsStaleRequirements,
 ];
