@@ -10,6 +10,7 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 const props = defineProps<{ graphic: Extract<Graphic, { kind: 'bars' }>; alt: string }>();
 
 const BAR_HEIGHT_PX = 48;
+const AXIS_HEIGHT_PX = 40;
 const failed = ref(false);
 
 const styles = getComputedStyle(document.documentElement);
@@ -34,7 +35,7 @@ onErrorCaptured(() => {
         <li v-for="bar in graphic.bars" :key="bar.label">{{ bar.label }}: {{ bar.value }} {{ graphic.unit }}</li>
       </ul>
     </div>
-    <div v-else :style="{ height: `${graphic.bars.length * BAR_HEIGHT_PX}px` }">
+    <div v-else :style="{ height: `${graphic.bars.length * BAR_HEIGHT_PX + AXIS_HEIGHT_PX}px` }">
       <Bar :data="config.data" :options="config.options" role="img" :aria-label="alt" />
     </div>
     <p v-if="graphic.note" class="bars-note">{{ graphic.note }}</p>

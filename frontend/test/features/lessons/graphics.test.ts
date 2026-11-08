@@ -98,6 +98,11 @@ describe('barChartConfig', () => {
     expect(options.responsive).toBe(true);
     expect(options.indexAxis).toBe('y');
   });
+
+  it('titles the value axis with the unit', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.scales.x.title).toEqual({ display: true, text: '%', color: '#555' });
+  });
 });
 
 describe('BarsGraphic', () => {

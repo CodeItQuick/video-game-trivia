@@ -11,7 +11,7 @@ export function barChartConfig(graphic: Extract<Graphic, { kind: 'bars' }>, colo
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { min: 0, ticks: { color: colors.text } },
+        x: { min: 0, ticks: { color: colors.text }, title: { display: true, text: graphic.unit, color: colors.text } },
         y: { ticks: { color: colors.text } },
       },
       plugins: { legend: { display: false } },
