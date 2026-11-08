@@ -6,7 +6,10 @@ import {
     howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment, checkingPlanSteppingIn, recoveringDriftedRun,
     parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
 } from './agentic_coding.js';
-import { askingModernModelToReason, whatInsideChainMatters, whenChainOfThoughtHelps } from './prompting.js';
+import {
+    askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
+    whenChainOfThoughtHelps,
+} from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -14,5 +17,6 @@ export const allLessons: readonly Lesson[] = [
     agentsActUnsafely, enforceDoNotAsk, monitorsAndConfinement, whatApprovalCovers, whatRuleFileDoes,
     rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
     checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepo, whatOrchestrationCosts, teamOfAgentsHelps,
-    whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters,
+    whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
+    statedReasonRealReason, canTrainingMakeFaithful,
 ];
