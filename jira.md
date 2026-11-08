@@ -23250,7 +23250,8 @@ question links to its lesson on the page.
 ---
 
 ### QUIZ-566 · Write the self-consistency and faithfulness lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `e5b48ee` and `68478c4`. Three `prompting` lessons: `sampling-many-chains` (table, claims -08, -186, -187, 624 words), `is-the-stated-reason-the-real-reason` (bars, -47, -48, -49, -182, -184, myth -51, 795 words) and `can-training-make-reasoning-faithful` (table, -50, -152, -179, -183, 674 words). No claim moved. The batch changed thirteen sentences in its own read, and the coordinator read changed one (log entries 175 to 188). `writing-a-lesson` carries the one gap of this run. No page scrolls sideways at 375 px. `-49` and `-50` joined QUIZ-579, because they give a study year and no model.
 **Depends on:** QUIZ-565
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
@@ -23526,16 +23527,16 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 
 ---
 
-### QUIZ-579 · Name the model generation on five prompting rows
+### QUIZ-579 · Name the model generation on seven prompting rows
 **Type:** Tech Debt | **Priority:** P3
-**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none. `-06` says only "two frontier models of the time". The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none, and `-06` says only "two frontier models of the time". QUIZ-566 found two more: `-49` and `-50` give a study year and no model. The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
 
 **The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
 
 **Value alone:** each of the five rows says which models it measured, and the lessons can name them.
 
 **Acceptance Criteria:**
-- Each of the five boundaries names the models or the model generation, from the source
+- Each of the seven boundaries names the models or the model generation, from the source
 - `validate-ledger.mjs` passes for `prompting.md`
 - `citation-entry-diff.mjs --area prompting` reads 0 removed
 - Any lesson sentence that gives a publication year for these rows is updated to the model generation
@@ -24111,7 +24112,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-565 | Write the chain of thought lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
-| QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-569 | Write the few-shot example lessons                                                                                            | E39 Prompting Lessons                        | P3 | No        |
@@ -24124,4 +24125,4 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | No        |
-| QUIZ-579 | Name the model generation on five prompting rows                                                                              | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-579 | Name the model generation on seven prompting rows                                                                              | E39 Prompting Lessons                        | P3 | No        |
