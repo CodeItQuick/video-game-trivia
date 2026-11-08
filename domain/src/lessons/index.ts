@@ -10,7 +10,7 @@ import {
     askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
     whenChainOfThoughtHelps, readingModelReasoning, howMuchFormatMovesModel, sameRequestDifferentWords,
     whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp, choosingFewShotExamples,
-    whatExamplesTeach, howManyExamples,
+    whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong, promptsForCode,
 } from './prompting.js';
 
 export const allLessons: readonly Lesson[] = [
@@ -22,5 +22,6 @@ export const allLessons: readonly Lesson[] = [
     whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
     statedReasonRealReason, canTrainingMakeFaithful, readingModelReasoning, howMuchFormatMovesModel,
     sameRequestDifferentWords, whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
-    choosingFewShotExamples, whatExamplesTeach, howManyExamples,
+    choosingFewShotExamples, whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong,
+    promptsForCode,
 ];
