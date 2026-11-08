@@ -23222,7 +23222,8 @@ question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-565 · Write the chain of thought lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `027e19e` and `abbe27c`. Three `prompting` lessons in the new `domain/src/lessons/prompting.ts`: `when-chain-of-thought-helps` (table, claims -01, -02, -03, -04, -80, -82, myth -33, 784 words), `asking-a-modern-model-to-reason` (flow, -07, -78, -79, -84, 660 words) and `what-inside-a-chain-matters` (table, -05, -06, -81, -83, 718 words). -04 moved from lesson 2 to lesson 1. The batch changed eleven sentences in its own read, and the coordinator read changed three (log entries 160 to 174). The Prompting branch lists the lessons, and a question on -07 links to its lesson. `writing-a-lesson` carries the three gaps of this run. No page scrolls sideways at 375 px. The look found QUIZ-577 and QUIZ-578 on the lesson list, and the read found QUIZ-579 in the ledger.
 **Discovered by:** planning the Prompting lessons on 2026-11-08, after E38.
 
 Lessons 1, 2 and 3 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: When chain of thought helps, Asking a modern model to reason, and What inside a chain matters. The plan table names the claims and the myth of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
@@ -23498,6 +23499,46 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 - `writing-a-lesson` carries each gap that this run found
 
 **Commit:** `! C Add the prompt authorship lessons`
+
+---
+
+### QUIZ-577 · Put a space before the question count on the lesson list
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-565 screenshots on 2026-11-08. On the lesson list, the question count runs into the lesson title with no space: "When chain of thought helps17 questions". It shows at 1280 px and at 375 px. The template in `frontend/src/features/lessons/LessonList.vue` puts the space inside the span, and the space is lost in rendering.
+
+**Value alone:** a reader can read the title and the count of each lesson as two items.
+
+**Acceptance Criteria:**
+- The lesson list shows a gap between each title and its question count at 1280 px and at 375 px
+- A test fails if the gap is removed
+
+---
+
+### QUIZ-578 · Center the lesson list like the lesson page
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-565 screenshots on 2026-11-08. At desktop width the lesson list sits on the left of the page, and the lesson page sits in a centered column (`a0536b2`). A reader moves between a left list and a centered page.
+
+**Value alone:** the list and the lessons share one column at desktop width.
+
+**Acceptance Criteria:**
+- At 1280 px the lesson list uses the same centered column as the lesson page
+- At 375 px nothing changes, and no page scrolls sideways
+
+---
+
+### QUIZ-579 · Name the model generation on five prompting rows
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-565 on 2026-11-08. The prompting ledger requires that every claim names the model generation it was measured on (`evidence-based-practice-questions`, Scope). `prompting-02`, `-03`, `-04`, `-05` and `-06` name none. `-06` says only "two frontier models of the time". The lessons date these findings by the year that the source was published (lesson decision log, entry 164).
+
+**The cost:** a reader cannot tell whether these findings still hold on current models, and a lesson can give only a publication year.
+
+**Value alone:** each of the five rows says which models it measured, and the lessons can name them.
+
+**Acceptance Criteria:**
+- Each of the five boundaries names the models or the model generation, from the source
+- `validate-ledger.mjs` passes for `prompting.md`
+- `citation-entry-diff.mjs --area prompting` reads 0 removed
+- Any lesson sentence that gives a publication year for these rows is updated to the model generation
 
 ---
 
@@ -24069,7 +24110,7 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-562 | Keep long bar labels whole at 375 px                                                                                          | E38 Study Material                           | P4 | Yes       |
 | QUIZ-563 | Show the unit of a bars graphic                                                                                               | E38 Study Material                           | P4 | Yes       |
 | QUIZ-564 | Fit a lesson flow to its column                                                                                               | E38 Study Material                           | P4 | Yes       |
-| QUIZ-565 | Write the chain of thought lessons                                                                                            | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-565 | Write the chain of thought lessons                                                                                            | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-566 | Write the self-consistency and faithfulness lessons                                                                           | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-567 | Write the reasoning trace and format lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-568 | Write the prompt sensitivity lessons                                                                                          | E39 Prompting Lessons                        | P3 | No        |
@@ -24081,3 +24122,6 @@ Lessons 34 and 35 of `docs/notes/2026-11-08-prompting-lesson-plan.md`: Machine-w
 | QUIZ-574 | Write the long run and technique age lessons                                                                                  | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-575 | Write the portability lessons                                                                                                 | E39 Prompting Lessons                        | P3 | No        |
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | No        |
+| QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | No        |
+| QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | No        |
+| QUIZ-579 | Name the model generation on five prompting rows                                                                              | E39 Prompting Lessons                        | P3 | No        |
