@@ -22373,7 +22373,8 @@ the other bank. Do not fix that here.
 **Commit:** `! F Link a question review to its lessons`
 
 ### QUIZ-542 · Write the first lesson batch
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `8e38014` and `9cb5535`. Two `agentic-coding` lessons: `later-turn-breaks` with a `flow` (claims -12 and -13, 2 questions) and `group-of-agents` with a `table` (claims -21, -22, -23, myth -25, 3 questions). `FlowGraphic.vue` now uses the `base` theme, because node text drew white on white, and `useMaxWidth: false`, because text shrank to 6.7 px at 375 px. The decision log is `docs/notes/2026-11-07-lesson-decision-log.md`. No page scrolls sideways at 375 px. The user read the batch on 2026-11-08 and accepted it as written, then filed QUIZ-550 for a rewrite in their blog voice.
 **Depends on:** QUIZ-543, QUIZ-545, QUIZ-546, QUIZ-540, QUIZ-541
 **Model:** opus
 
@@ -23039,7 +23040,7 @@ batch decides the same questions again.
 | QUIZ-539 | Read a lesson at its own link | E38 Study Material | P3 | Yes |
 | QUIZ-540 | Find a branch's lessons from the track page | E38 Study Material | P3 | Yes |
 | QUIZ-541 | Link a question review to its lessons | E38 Study Material | P3 | Yes |
-| QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | No |
+| QUIZ-542 | Write the first lesson batch | E38 Study Material | P3 | Yes |
 | QUIZ-543 | Reject an invalid lesson at build | E38 Study Material | P3 | Yes |
 | QUIZ-544 | Draw the toggle and table graphics | E38 Study Material | P3 | Yes |
 | QUIZ-545 | Draw the bars graphic with Chart.js | E38 Study Material | P3 | Yes |
