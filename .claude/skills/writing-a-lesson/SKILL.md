@@ -189,6 +189,9 @@ Put humor only in openings and framing, never in a finding (log entry 39). If a
 lesson is short of 600 words, add framing that states no finding (log entries 40
 and 47). Give an `apply` step a `claimId` only if that claim supports the step.
 The page labels a step with no claim as ungraded advice (log entries 13 and 20).
+A descriptive row, such as an interview study, supports a step only when the step
+names the practice as observed ("as experienced developers did"), not as one that
+works best (log entry 133).
 
 ### 5. Check each sentence against its row
 
