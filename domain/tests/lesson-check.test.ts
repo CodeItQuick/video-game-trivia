@@ -169,3 +169,18 @@ describe('the shipped lessons', () => {
         expect(lessonProblems(allLessons, citationsByStem)).toEqual([]);
     });
 });
+
+describe('lessonProblems groups', () => {
+    const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, i) => ({ title: `G${i}`, lessonIds: ids })) });
+
+    it('reports a lesson in no group, a lesson in two, and an unknown id', () => {
+        const other = { ...valid, id: 'other' };
+
+        expect(lessonProblems([valid, other], citations, groupsOf([valid.id, 'ghost'], [valid.id])).filter(p => p.includes('group')))
+            .toEqual([`other: in no ${valid.area} group`, `${valid.id}: in two ${valid.area} groups`, `${valid.area} groups: unknown lesson ghost`]);
+    });
+
+    it('skips the groups of an area with no lesson in the list', () => {
+        expect(lessonProblems([valid], citations, { elsewhere: [{ title: 'G', lessonIds: ['ghost'] }] })).toEqual([]);
+    });
+});

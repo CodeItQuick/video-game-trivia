@@ -2,6 +2,7 @@ import type { PracticeCitation } from '../generated/practice-citations.js';
 import type { RoleTrack } from '../role-track.js';
 import type { Lesson } from './lesson.js';
 import { readMinutes, sentencesOf } from './lesson-text.js';
+import { lessonGroups, type LessonGroup } from './groups.js';
 
 export type Citations = Readonly<Record<string, PracticeCitation[]>>;
 
@@ -64,20 +65,28 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
 
-/** `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583). */
-export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number };
+/**
+ * `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
+ * `group` is the heading the lesson sits under, or null for an area with no groups (QUIZ-584).
+ */
+export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
 
-/** The lessons of one area, as list rows. Reuses the view's question count. */
-export function lessonSummaries(lessons: readonly Lesson[], area: string, citations: Citations): LessonSummary[] {
-    return lessons
-        .filter(lesson => lesson.area === area)
-        .map(lesson => ({
-            id: lesson.id,
-            title: lesson.title,
-            questionCount: buildLessonView(lesson, citations, []).questionCount,
-            opening: sentencesOf(lesson.idea)[0],
-            minutes: readMinutes(lesson),
-        }));
+/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+export function lessonSummaries(
+    lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
+): LessonSummary[] {
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    const placed = groups.length === 0
+        ? ofArea.map(lesson => ({ lesson, group: null }))
+        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
+    return placed.map(({ lesson, group }) => ({
+        id: lesson.id,
+        title: lesson.title,
+        questionCount: buildLessonView(lesson, citations, []).questionCount,
+        opening: sentencesOf(lesson.idea)[0],
+        minutes: readMinutes(lesson),
+        group,
+    }));
 }
 
 /** The lessons that teach each claim, in lesson order. */
