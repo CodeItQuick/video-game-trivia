@@ -59,6 +59,7 @@
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
+| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. |
 
 ---
 
@@ -23672,6 +23673,117 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 
 ---
 
+## E41 — Prompting Lesson Order
+
+Filed on 2026-11-09, after E40. The user asked for the Prompting lessons to be
+grouped, and then put in a logical order.
+
+**The measure.** The Prompting list shows 35 cards in one run, in the order of
+`domain/src/lessons/prompting.ts`. That order is the plan order of E39, which
+followed the batches. `docs/notes/2026-11-08-prompting-lesson-plan.md` already
+gives each lesson one of the six bank categories of
+`domain/src/prompting_questions/prompting-categories.ts`, from Chain of Thought
+& Faithfulness to Technique Choice & Portability. The page does not show them.
+
+**The cost of an order.** The lesson text refers to its neighbors. In
+`prompting.ts`, 7 sentences open with "The previous lesson" or "The last
+lesson", and about 28 close with "the next lesson covers that". Each one is true
+only in the present order, so a new order must read each one again.
+
+**Order.** QUIZ-584 groups the lessons and keeps the present order inside each
+group, so no sentence changes. QUIZ-585 decides the order of the groups and of
+the lessons in each group, and the user reads it before it is applied. QUIZ-586
+applies it and fixes each sentence that names a neighbor.
+
+**Not in scope.** The Agents & Tool Use list stays as it is, because the user
+asked for Prompting. A "Next lesson" link on the lesson page is a separate
+feature.
+
+**Value:** a player reads the Prompting lessons as six topics in a path, in
+place of 35 cards in batch order.
+
+---
+
+### QUIZ-584 · Group the Prompting lessons under their categories
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-09, after E40 put the 35 Prompting lessons on cards.
+
+Add `domain/src/lessons/groups.ts`: for each area that has groups, a list of
+groups, each with a title and its lesson ids in order. Prompting gets the six
+groups of the plan table, with the lessons in their present order. The lesson
+list endpoint returns the groups with the summaries, and `LessonList.vue`
+draws a heading for each group above its cards. An area with no groups, such
+as `agentic_coding`, draws one run of cards as today.
+
+**One list holds both the group and the order**, so QUIZ-586 changes the order
+by editing this list alone.
+
+**Value alone:** the Prompting list reads as six topics, with no change to any
+lesson text.
+
+**Acceptance Criteria:**
+- Each Prompting lesson is in exactly one group, and the domain build fails a lesson in no group or in two
+- The six group titles are the six category names of `prompting-categories.ts`
+- The list draws each group heading above its cards, in the order of the list
+- The Agents & Tool Use list does not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! F Group the Prompting lessons under their categories`
+
+---
+
+### QUIZ-585 · Decide the reading order of the Prompting lessons
+**Type:** Spike | **Priority:** P3
+**Depends on:** QUIZ-584
+**Discovered by:** planning E41 on 2026-11-09. The present order follows the E39 batches, not what a reader needs first.
+
+Write the order in a new section of
+`docs/notes/2026-11-08-prompting-lesson-plan.md`: the six groups in order, and
+the lessons in order in each group. Give one reason for each move. A lesson
+that the text of another lesson builds on comes first. List each sentence of
+`prompting.ts` that names a neighbor, and say whether the new order keeps it
+true.
+
+**Stop here.** The user reads the order before QUIZ-586 applies it, as the user
+read each lesson batch in E39.
+
+**Value alone:** the user can accept or change the order before any file
+changes.
+
+**Acceptance Criteria:**
+- The note gives the order of the six groups and of the lessons in each group
+- Each move from the present order has one reason
+- The note lists each sentence that names a neighbor, with its new state: true, false or changed
+- The user accepts the order
+
+**Commit:** `. s Decide the reading order of the Prompting lessons`
+
+---
+
+### QUIZ-586 · Put the Prompting lessons in their reading order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-585
+**Discovered by:** planning E41 on 2026-11-09.
+
+Apply the order of QUIZ-585 to the Prompting groups in `groups.ts`. Change each
+sentence that the note marks false, so that it names the right neighbor, or
+names no neighbor. Do not move the lessons in `prompting.ts`, because the
+groups list holds the order.
+
+**Value alone:** the Prompting list reads in a path, and each sentence that
+names a neighbor is true.
+
+**Acceptance Criteria:**
+- The list shows the groups and lessons in the order of the note
+- Each sentence that names a neighbor is true in the new order
+- `npm run build` in `domain/` exits 0, so each changed lesson stays within 600 to 900 words and 3 to 5 sentences a paragraph
+- The lesson ids and the claims of each lesson do not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! C Put the Prompting lessons in their reading order`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24259,3 +24371,6 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 | QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
 | QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | Yes       |
+| QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | No        |
+| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | No        |
+| QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | No        |
