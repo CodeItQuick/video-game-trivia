@@ -34,7 +34,7 @@ onMounted(load);
 const sections = computed(() => {
   const result: { title: string | null; lessons: Summary[] }[] = [];
   for (const lesson of listing.value?.lessons ?? []) {
-    const last = result.at(-1);
+    const last = result[result.length - 1];
     if (last && last.title === lesson.group) last.lessons.push(lesson);
     else result.push({ title: lesson.group, lessons: [lesson] });
   }
