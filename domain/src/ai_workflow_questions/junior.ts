@@ -7,7 +7,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Little weight',
         e: 'Extra weight',
         mmr: 100,
-        tags: ['Productivity', 'Self-Estimates'],
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
         explanation: 'In a randomized trial of early-2025 tools, experienced developers forecast that AI would make them 24% ' +
             'faster and afterwards felt 20% faster, yet the measurement showed them 19% slower. A systematic review also ' +
             'finds positive effects stronger in perceived findings than in objective ones. A self-estimate is a belief ' +
@@ -21,7 +21,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Essentially unchanged',
         e: 'Much smaller',
         mmr: 100,
-        tags: ['Learning', 'Performance'],
+        tags: ['Learning & Skill Formation', 'Performance'],
         explanation: 'A randomized trial with 275 introductory students found both AI groups scored far higher on the ' +
             'exercise, and neither gained more on the knowledge test or the code comprehension task than the control. A ' +
             'meta-analysis of learning outcomes finds no significant effect either. The assistant raised the score on the ' +
@@ -35,7 +35,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Code understanding',
         e: 'Tool satisfaction',
         mmr: 100,
-        tags: ['Comprehension', 'Code Ownership'],
+        tags: ['Comprehension & Onboarding', 'Code Ownership'],
         explanation: 'In an experiment with 69 participants, task completeness more than doubled with AI, while the ability ' +
             'to answer technical questions about the code they had just written fell by 12.5%. A second study found that ' +
             'developers who let the assistant steer finished quickly without meaningful comprehension. More output and ' +
@@ -49,7 +49,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Accept more errors',
         e: 'Ask more questions',
         mmr: 100,
-        tags: ['Trust', 'Reliance'],
+        tags: ['Workload & Reliance', 'Trust'],
         explanation: 'With 432 students and a mix of correct and planted wrong suggestions, higher trust went with weaker ' +
             'discrimination between the two, so more wrong suggestions were accepted. In another class, 92% of the ' +
             'students shown an incorrect AI answer got the question wrong, and most pasted the answer in unchanged. ' +
@@ -63,7 +63,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Task speed',
         e: 'Domain knowledge',
         mmr: 100,
-        tags: ['Onboarding', 'Comprehension'],
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
         explanation: 'Students adding features to an unfamiliar legacy web application with Copilot finished 34.9% faster and ' +
             'reported not understanding why the suggestions worked. Graduate students in another unfamiliar codebase were ' +
             'also faster with Copilot and showed no improvement in comprehension. Finishing the ticket and learning the ' +
@@ -77,7 +77,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Repetitive structured tasks',
         e: 'Architecture decisions',
         mmr: 100,
-        tags: ['Task Fit', 'Developer Experience'],
+        tags: ['Task & Setting Fit', 'Developer Experience'],
         explanation: 'A field study of professional developers using Copilot found them most satisfied on monotonous, ' +
             'repetitive and structured tasks. A systematic review of 39 studies lists the automation of trivial and ' +
             'repetitive work among the most commonly reported gains. The tools earn their reputation on the routine part ' +
@@ -91,7 +91,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'It went up',
         e: 'It fell slightly',
         mmr: 100,
-        tags: ['Trust', 'Adoption'],
+        tags: ['Workload & Reliance', 'Adoption'],
         explanation: 'A randomized trial with a three-week diary study of 2024 tools found that sustained use raised how ' +
             'useful and enjoyable developers found the tools. Their view of how trustworthy the generated code was did ' +
             'not change. Getting used to a tool builds liking, not trust in its output.'
@@ -104,7 +104,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Cross-class dependencies',
         e: 'Older Java versions',
         mmr: 100,
-        tags: ['Task Fit', 'Context'],
+        tags: ['Task & Setting Fit', 'Context'],
         explanation: 'Across Copilot, Tabnine, ChatGPT and Bard, effectiveness dropped dramatically when a method depended on ' +
             'code outside its own class. A study of Copilot on 2,033 LeetCode problems found correctness falling as ' +
             'difficulty rose. The less a task is contained in what the tool can see, the less it helps.'
@@ -117,7 +117,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'Cognitive engagement',
         e: 'Session length',
         mmr: 100,
-        tags: ['Learning', 'Usage Patterns'],
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
         explanation: 'Randomized experiments on learning a new library identified six ways of working with the assistant, and ' +
             'the three that kept the developer thinking preserved learning even with AI help. A tutor prompted to withhold ' +
             'answers largely removed the learning harm of a plain chat interface. How the tool is used decides what is ' +
@@ -131,7 +131,7 @@ const aiWorkflowJuniorQuestions = [
         c: 'About 26% more',
         e: 'About 10% fewer',
         mmr: 100,
-        tags: ['Productivity', 'Field Trials'],
+        tags: ['Productivity & Measurement', 'Field Trials'],
         explanation: 'Pooled across three field experiments with 4,867 developers using Copilot-era code completion, completed ' +
             'tasks rose by 26.08%, with a standard error of 10.3 points and results that varied between the companies. ' +
             'Single-task lab studies report larger numbers, and the field number is the one to quote.'

@@ -9,7 +9,7 @@ const aiWorkflowMidQuestions = [
         c: 'About 20% slower',
         e: 'No measurable change',
         mmr: 200,
-        tags: ['Productivity', 'Experienced Developers'],
+        tags: ['Task & Setting Fit', 'Experienced Developers'],
         explanation: 'Sixteen experienced developers completed 246 tasks in mature projects they had worked on for about five ' +
             'years, mostly with Cursor and Claude 3.5 and 3.7 Sonnet. Allowing AI increased completion time by 19%. A ' +
             'separate student study also found that experienced participants could take longer with an assistant. Deep ' +
@@ -23,7 +23,7 @@ const aiWorkflowMidQuestions = [
         c: 'Small server',
         e: 'Neither task',
         mmr: 200,
-        tags: ['Productivity', 'Task Fit'],
+        tags: ['Task & Setting Fit', 'Productivity'],
         explanation: 'With 2022 Copilot, developers built the HTTP server 55.8% faster. With Google internal AI features in ' +
             '2024, engineers on a complex enterprise task were about 21% faster, with a wide confidence interval. Bounded ' +
             'greenfield tasks, built from nothing, produce the large numbers, and enterprise work produces smaller ones.'
@@ -36,7 +36,7 @@ const aiWorkflowMidQuestions = [
         c: 'Verifying output',
         e: 'Attending meetings',
         mmr: 200,
-        tags: ['Developer Experience', 'Verification'],
+        tags: ['Workload & Reliance', 'Verification'],
         explanation: 'In a matched longitudinal cohort, 82% reported spending less time writing code, and the focus shifted from ' +
             'creation to verification: directing, evaluating and correcting AI output. An early Copilot study already ' +
             'found developers spending more time reviewing code than writing it. The job moves toward supervision.'
@@ -49,7 +49,7 @@ const aiWorkflowMidQuestions = [
         c: 'Stress and fatigue',
         e: 'Task time',
         mmr: 200,
-        tags: ['Developer Experience', 'Verification'],
+        tags: ['Workload & Reliance', 'Verification'],
         explanation: 'With one model held fixed, AI cut time by 22% and reduced workload, yet stress and fatigue rose across ' +
             'the tasks, partly explained by a verification load index of failures, churn, pauses and switches. A ' +
             'longitudinal survey found flow and cognitive load eroding while perceived productivity held steady. Checking ' +
@@ -63,7 +63,7 @@ const aiWorkflowMidQuestions = [
         c: 'Chat prompting',
         e: 'Manual coding',
         mmr: 200,
-        tags: ['Task Fit', 'Interaction Modes'],
+        tags: ['Task & Setting Fit', 'Interaction Modes'],
         explanation: 'With 60 participants and one fixed model, inline completion was fastest and lowest in workload on simple ' +
             'work, while chat produced more correct code past a complexity threshold at no time cost. A field study found ' +
             'that mixing both modes inside one task reduced the benefit of each. Match the mode to the task.'
@@ -76,7 +76,7 @@ const aiWorkflowMidQuestions = [
         c: 'Reduced the benefit',
         e: 'Removed every error',
         mmr: 200,
-        tags: ['Task Fit', 'Interaction Modes'],
+        tags: ['Task & Setting Fit', 'Interaction Modes'],
         explanation: 'A 2025 field study with Copilot found that mixing inline completion and chat inside one task reduced ' +
             'the benefit of each. A controlled study with one fixed model found inline completion best on simple work and ' +
             'chat best on complex work. Pick one mode per task, by its complexity.'
@@ -89,7 +89,7 @@ const aiWorkflowMidQuestions = [
         c: 'Lower on debugging',
         e: 'Higher on reading',
         mmr: 200,
-        tags: ['Learning', 'Skill Formation'],
+        tags: ['Learning & Skill Formation', 'Skill Formation'],
         explanation: 'In randomized experiments, AI use impaired conceptual understanding, code reading and debugging, and gave ' +
             'no significant speed gain on average. Developers who delegated the whole task were faster but did not learn ' +
             'the library. A quasi-experiment in programming education likewise found weaker long-term transfer with heavy ' +
@@ -103,7 +103,7 @@ const aiWorkflowMidQuestions = [
         c: 'Expert tours higher',
         e: 'Both very low',
         mmr: 200,
-        tags: ['Onboarding', 'Comprehension'],
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
         explanation: 'In a controlled study at a manufacturer, learners on expert-curated tours scored 83% on comprehension ' +
             'quizzes against 57% for AI-only tours. A systematic review of 31 studies found that AI code explanations are ' +
             'often inaccurate or unclear, and that novices struggle to prompt for better ones. The expert is still the ' +
@@ -117,7 +117,7 @@ const aiWorkflowMidQuestions = [
         c: 'Code trustworthiness',
         e: 'Work practices',
         mmr: 200,
-        tags: ['Trust', 'Adoption'],
+        tags: ['Workload & Reliance', 'Adoption'],
         explanation: 'A randomized trial with a diary study found that sustained use significantly raised how useful and ' +
             'enjoyable developers found the tools, and 84% reported positive changes to their daily work. Their view of ' +
             'how trustworthy the generated code was did not change. Familiarity builds liking, not trust.'
@@ -130,7 +130,7 @@ const aiWorkflowMidQuestions = [
         c: 'More deletion',
         e: 'Shorter sessions',
         mmr: 200,
-        tags: ['Measurement', 'Workflow Change'],
+        tags: ['Productivity & Measurement', 'Workflow Change'],
         explanation: 'AI users produced substantially more code and also deleted significantly more of it. A survey of the ' +
             'same population reported productivity gains and little change anywhere else. The workflow was restructured ' +
             'in ways the developers did not notice or report.'

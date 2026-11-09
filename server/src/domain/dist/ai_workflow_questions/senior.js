@@ -9,7 +9,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Moderate, varying widely',
         e: 'Small, very consistent',
         mmr: 300,
-        tags: ['Productivity', 'Meta-Analysis'],
+        tags: ['Productivity & Measurement', 'Meta-Analysis'],
         explanation: 'Across 23 studies from 2019 to 2025, the pooled effect was moderate, g = 0.33, with substantial ' +
             'heterogeneity: larger in controlled experiments, smaller in open-source and enterprise settings. A separate ' +
             'review counted 187 different productivity markers across the literature. There is an effect, and it depends ' +
@@ -23,7 +23,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Held steady',
         e: 'Rose sharply',
         mmr: 300,
-        tags: ['Onboarding', 'Open Source'],
+        tags: ['Comprehension & Onboarding', 'Open Source'],
         explanation: 'A difference-in-differences study of 603 projects that adopted agents such as Cursor and Claude Code found ' +
             'no evidence of crowding out. Newcomer inflow did not decline significantly, and onboarding and retention were ' +
             'unchanged. The fear that agents absorb the starter tasks and drive beginners away did not show up in the data.'
@@ -36,7 +36,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'About 4%',
         e: 'About 50%',
         mmr: 300,
-        tags: ['Productivity', 'Population Studies'],
+        tags: ['Productivity & Measurement', 'Population Studies'],
         explanation: 'Across more than 30 million commits by 160,097 developers, the estimated rise in quarterly output was 3.6%. ' +
             'The share of code an AI writes is not the size of the productivity gain. Most of a developer\'s time is not ' +
             'spent typing code, so generating it touches a small part of the job.'
@@ -49,7 +49,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Wrong in direction',
         e: 'Slightly optimistic',
         mmr: 300,
-        tags: ['Productivity', 'Forecasting'],
+        tags: ['Productivity & Measurement', 'Forecasting'],
         explanation: 'Economists predicted 39% shorter completion times and machine learning experts 38% shorter. The trial ' +
             'measured 19% longer. The developers themselves also believed they had been sped up. Expertise in AI or in ' +
             'economics did not substitute for measuring.'
@@ -62,7 +62,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Statistically null',
         e: 'Moderate positive',
         mmr: 300,
-        tags: ['Learning', 'Meta-Analysis'],
+        tags: ['Learning & Skill Formation', 'Meta-Analysis'],
         explanation: 'The learning effect was g = 0.14 with a confidence interval running from -0.18 to 0.47, so it was not ' +
             'significant, while the productivity effect in the same analysis was. A randomized trial with 275 students ' +
             'showed the same split: higher exercise scores and no greater knowledge gain.'
@@ -75,7 +75,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Plain chat group',
         e: 'Neither group',
         mmr: 300,
-        tags: ['Learning', 'Usage Patterns'],
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
         explanation: 'With access, grades rose 48% for the plain interface and 127% for the tutor. Once access was removed, the ' +
             'plain-chat group scored 17% lower than students who never had it, and the tutor safeguards largely removed ' +
             'that harm. The domain is mathematics, not code, and the lesson about design carries: an assistant that hands ' +
@@ -89,7 +89,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Following the assistant',
         e: 'Avoiding the assistant',
         mmr: 300,
-        tags: ['Comprehension', 'Reliance'],
+        tags: ['Comprehension & Onboarding', 'Reliance'],
         explanation: 'Three patterns emerged. Self-sufficient developers understood the code deeply, developers who gated on ' +
             'understanding kept the concepts and let AI execute, and AI-steered developers finished quickly without ' +
             'meaningful comprehension. Averaging AI users against non-users hid these differences, which is how a short-term ' +
@@ -103,7 +103,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Falls by half',
         e: 'Falls slightly',
         mmr: 300,
-        tags: ['Task Fit', 'Difficulty'],
+        tags: ['Task & Setting Fit', 'Difficulty'],
         explanation: 'Across 2,033 LeetCode problems, Copilot suggestions passed at 89.3% on easy problems, 72.1% on medium and ' +
             '43.4% on hard. Real Java methods tell the same story: accuracy collapses once a method depends on code outside ' +
             'its class. The harder or less contained the task, the less the tool delivers.'
@@ -116,7 +116,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Reviewing suggestions',
         e: 'Running builds',
         mmr: 300,
-        tags: ['Verification', 'Workflow Change'],
+        tags: ['Workload & Reliance', 'Workflow Change'],
         explanation: 'The 2022 Copilot study found developers spending more time reviewing code than writing it, and predicted ' +
             'that roles would shift toward assessing suggestions. A longitudinal survey in 2025 and 2026 found exactly that ' +
             'shift from creation to verification.'
@@ -129,7 +129,7 @@ const aiWorkflowSeniorQuestions = [
         c: 'Deep codebase familiarity',
         e: 'Time of year',
         mmr: 300,
-        tags: ['Productivity', 'Experienced Developers'],
+        tags: ['Task & Setting Fit', 'Experienced Developers'],
         explanation: 'The slowdown came from developers with about five years on large, high-standard projects. The large ' +
             'speed-ups came from bounded, greenfield tasks with no prior familiarity to draw on. When the developer already ' +
             'knows the code well, the assistant has less to add and more to check.'

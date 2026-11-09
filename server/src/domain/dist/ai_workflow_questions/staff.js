@@ -9,7 +9,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Smaller',
         e: 'Negative',
         mmr: 400,
-        tags: ['Productivity', 'Measurement'],
+        tags: ['Productivity & Measurement', 'Measurement'],
         explanation: 'A meta-analysis of 23 studies found gains larger in controlled experiments and smaller in open-source and ' +
             'enterprise settings, with substantial heterogeneity. A lab number describes a bounded task under ideal ' +
             'conditions. Expect less in production, and measure your own.'
@@ -22,7 +22,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Measured task times',
         e: 'Expert forecasts',
         mmr: 400,
-        tags: ['Measurement', 'Self-Estimates'],
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
         explanation: 'In the one trial that measured both, developers believed they were 20% faster and were measured 19% ' +
             'slower, and expert forecasts were wrong in the same direction. Reviews find positive effects stronger in ' +
             'perceived findings than in objective ones. A larger survey only measures the same belief more precisely.'
@@ -35,7 +35,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Weak gain evidence',
         e: 'Proven quality loss',
         mmr: 400,
-        tags: ['Measurement', 'Population Studies'],
+        tags: ['Productivity & Measurement', 'Population Studies'],
         explanation: 'At population scale, AI writing about 29% of new Python functions went with a 3.6% rise in quarterly ' +
             'output. Developers spend a small part of their time writing code, so a large share of generated code moves ' +
             'the whole job far less than the share suggests.'
@@ -48,7 +48,7 @@ const aiWorkflowStaffQuestions = [
         c: 'More code deleted',
         e: 'Less code deleted',
         mmr: 400,
-        tags: ['Measurement', 'Workflow Change'],
+        tags: ['Productivity & Measurement', 'Workflow Change'],
         explanation: 'Two years of telemetry from 800 developers showed AI users writing substantially more code and deleting ' +
             'significantly more, while a survey of the same population perceived minimal change beyond productivity. ' +
             'Self-report misses churn that the tools record.'
@@ -61,7 +61,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Weaker debugging skills',
         e: 'Stronger reading skills',
         mmr: 400,
-        tags: ['Learning', 'Skill Formation'],
+        tags: ['Learning & Skill Formation', 'Skill Formation'],
         explanation: 'Randomized experiments on learning a new library found that AI use impaired conceptual understanding, code ' +
             'reading and debugging, with no significant average speed gain. The authors single out safety-critical domains, ' +
             'where the people supervising AI output need exactly those skills. Productivity with AI is not a route to ' +
@@ -75,7 +75,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Newcomers stay',
         e: 'Newcomers double',
         mmr: 400,
-        tags: ['Onboarding', 'Open Source'],
+        tags: ['Comprehension & Onboarding', 'Open Source'],
         explanation: 'Comparing 603 adopting projects with matched controls, newcomer inflow showed no significant decline, ' +
             'and onboarding and retention were unchanged. The concern is reasonable, and the data from established ' +
             'open-source projects does not support it.'
@@ -88,7 +88,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Verification load',
         e: 'License cost',
         mmr: 400,
-        tags: ['Measurement', 'Verification'],
+        tags: ['Workload & Reliance', 'Verification'],
         explanation: 'A controlled study found AI cutting task time by 22% while stress and fatigue rose across tasks, partly ' +
             'explained by verification load: failures, churn, pauses and switches. Its authors recommend reporting ' +
             'verification load beside outcomes. Time saved writing can be spent again checking.'
@@ -101,7 +101,7 @@ const aiWorkflowStaffQuestions = [
         c: 'About 30%',
         e: 'About 5%',
         mmr: 400,
-        tags: ['Measurement', 'Delivery'],
+        tags: ['Productivity & Measurement', 'Delivery'],
         explanation: 'In a matched event study of over 100,000 developers, a 180% rise in commits became 50% more projects and ' +
             '30% more releases. The gain shrinks along the production chain, consistent with human review being the ' +
             'binding constraint. Forecast delivery from delivery data, not from activity at the keyboard.'
@@ -114,7 +114,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Clearly lower',
         e: 'Higher, then lower',
         mmr: 400,
-        tags: ['Onboarding', 'Comprehension'],
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
         explanation: 'On a legacy finance system, learners on expert-curated code tours scored 83% on comprehension quizzes ' +
             'against 57% for AI-only tours. AI code explanations are often inaccurate or unclear. Capturing the expert once ' +
             'and reusing the capture scales the walkthrough without dropping the expert.'
@@ -127,7 +127,7 @@ const aiWorkflowStaffQuestions = [
         c: 'Noisy across firms',
         e: 'Exactly replicated',
         mmr: 400,
-        tags: ['Productivity', 'Field Trials'],
+        tags: ['Productivity & Measurement', 'Field Trials'],
         explanation: 'The 26.08% figure pools three field experiments with 4,867 developers, carries a standard error of 10.3 ' +
             'points, and comes from experiments whose results varied. A meta-analysis finds enterprise effects smaller than ' +
             'lab effects. The number is real, and it is neither precise nor automatic.'

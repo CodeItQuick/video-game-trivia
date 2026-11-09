@@ -20585,19 +20585,120 @@ Measured on 2026-11-01, before any change:
 | Claims | **31**: 3 `strong`, 20 `moderate`, 5 `folklore` |
 | Keyable claims | **23** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`AIWorkflowQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. QUIZ-493 settled
+the productivity and acceptance rows on 2026-11-09.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Measured productivity, learning, self-estimates and where developer time goes | **ai_workflow** | QUIZ-493 retired `prompting-20` to `-23`, `-25`, `-28`, `-31` and `ai_code_review-24` as duplicates of rows here, and moved `prompting-24` here as `-32` |
+| Suggestion acceptance and pull request outcomes | **ai_code_review** | `ai_code_review-22` and `-33`. QUIZ-493 retired `ai_workflow-22` and `-31` |
+| Trust as a review decision, and what a check of AI output catches | **ai_code_review** | Trust & Acceptance and Verification & Tests. Its pass 5 note leaves trust while authoring to `ai_workflow-16` and `-29` |
+| Defect density, complexity and smells of AI-written code | **code_quality** | `code_quality-29`, `-84`, `-104` |
+| Repository quality costs of agent code | **prompting**, until QUIZ-590 | `prompting-26`, `-27`, `-73` to `-76`. No row here grades them |
+| Security of generated code | **security** | `security-48`, `-68`, `-75`, `-135` |
+| Agent loops, guardrails and delegation | **agentic_coding** | that ledger's own header. It gives the productivity of agent generations to this bank |
+| The built result of never reading the code | **vibe_coding** | that ledger's own header. It gives productivity and comprehension of one's own AI-assisted code to this bank |
+
+### The vocabulary
+
+Five lines, cut by what a developer or a lead asks when an AI coding tool
+enters the daily workflow: how large the gain is and how to measure it, which
+tasks and settings gain, what happens to learning, what happens to the
+understanding of code and to newcomers, and where the time and the reliance
+go. Each line passes the three tests in `CONTEXT.md`. The keyable counts are a
+hand read of the `strong` and `moderate` rows, and `claim-budget.mjs` agrees.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Productivity & Measurement | how much weight does a teammate's self-estimate of speed deserve? | a 180 percent rise in commits became 30 percent more releases | **6**, -01, -02, -06, -26, -30, -32 |
+| Task & Setting Fit | when does assistant accuracy fall most sharply? | which setting feature separates a measured slowdown from a speed-up? | **5**, -03, -04, -23, -24, -25 |
+| Learning & Skill Formation | what happened to the knowledge gain of students who practised with a chat assistant? | what does the evidence predict for the skills of a team that learns a new library with AI? | **3**, -10, -11, -14 |
+| Comprehension & Onboarding | what drops when task completeness more than doubles? | what does the evidence predict for newcomer comprehension from AI explanations alone? | **4**, -12, -17, -18, -19 |
+| Workload & Reliance | how does higher trust in an assistant affect which suggestions a developer accepts? | which measure belongs beside task time when verification load builds up? | **4**, -08, -09, -16, -29 |
+
+**Five and not six.** The ledger holds 22 keyable claims, and no sixth
+candidate had a keyable claim of its own.
+
+**Productivity was renamed** Productivity & Measurement. As a bare word it
+covered every line.
+
+**Trust, Verification, Suggestion Acceptance & Pull Request Outcomes, Quality
+of AI-Written Code, Security of Generated Code and Agent Workflows were
+rejected** under ADR 0003, as the table above says.
+
+**Interaction Modes was rejected.** Inline completion and chat are tool
+features, the second test. Mode choice sits under Task & Setting Fit.
+
+**Developer Experience was rejected as a line.** It names a survey construct
+that spans every line.
+
+**Skill Atrophy was rejected as a line.** It is one facet of Learning & Skill
+Formation, and no claim yet measures a professional who loses a skill.
+
+**Hiring & Careers was rejected.** Its only row, `-21`, is `contested`.
+
+**AI Makes Experts Slower and Self-Estimates Mislead were rejected.** Each one
+states a finding, the third test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **58 keyable claims away from 22**.
+Learning & Skill Formation, at 3, is the line that can sink the epic. Folklore
+buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells, as E23 ran them.
+Productivity & Measurement already holds 12 questions, so it takes less of
+each round, and Learning & Skill Formation at 6 takes more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-410 · Group the AI-Assisted Workflow bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09. `ai-workflow-categories.ts` declares the five
+lines and the eleven rejected ones, the questioner exposes them, and all forty
+questions carry the category first. The second tag is the old second tag, or
+the old first tag when the old second tag repeats a word of the category.
+`'ai-workflow'` is in `UNDER_CONVERSION`. Domain 534 and server 329 passing.
+The citation dry run reports 40 questions cited, unchanged, and the entry diff
+reads 0 added, 0 changed, 0 removed. One full domain run failed
+`game.test.ts` once and passed on the rerun, filed as QUIZ-592. The read of
+the AI ledger headers found the `ai_governance` header stale, filed as
+QUIZ-591.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 2 | 1 | 3 | 6 | 12 |
+| Task & Setting Fit | 2 | 4 | 2 | **0** | 8 |
+| Learning & Skill Formation | 2 | 1 | 2 | 1 | 6 |
+| Comprehension & Onboarding | 2 | 1 | 2 | 2 | 7 |
+| Workload & Reliance | 2 | 3 | 1 | 1 | 7 |
+
+**One empty cell of 20, a per-category floor of 6, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Productivity & Measurement 6, Task &
+Setting Fit 5, Learning & Skill Formation 3, Comprehension & Onboarding 4,
+Workload & Reliance 4. Each line needs 16, so the ledger is short by 58. The
+hand count of keyable rows agrees.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 1 (`Q4`, a key of 3 words
+against distractors of 2), senior 0, staff 0. It is levelled in round 1.
+
 **Discovered by:** planning E32 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_workflow_questions/`, declare them, retag all forty
@@ -23972,6 +24073,40 @@ finding. Three prompting questions, `senior.ts#9` and `#10` and
 
 ---
 
+### QUIZ-591 · The ai_governance ledger header still gives productivity to prompting
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-410 on 2026-11-09, while it read every AI ledger
+header before it drew the AI-Assisted Workflow lines.
+
+The header of `docs/research/practice/ai_governance.md` says that the
+productivity and quality effects of AI-assisted coding belong to `prompting`
+and `code_quality`. QUIZ-493 gave measured productivity to `ai_workflow` and
+retired the `prompting` rows. **The cost:** the next author who reads that
+header to draw a seam under ADR 0003 sends a productivity claim to the wrong
+ledger.
+
+**Acceptance Criteria:**
+- The header names `ai_workflow` as the owner of measured productivity
+- `validate-ledger.mjs` passes for `ai_governance`
+
+---
+
+### QUIZ-592 · The game citation test failed once in a full domain run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-410 on 2026-11-09. One full `npm test -- --run` in
+`domain/` failed it, and the next full run and a run of the test alone passed.
+
+`domain/tests/game.test.ts`, "getLastQuestionDetails() carries citations for
+a researched bank", asks until a cited question comes up, at most 200 times.
+The failure output was not kept, so the cause is not known. **The cost:** a
+red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
+
+**Acceptance Criteria:**
+- The cause of the failure is found and written in the Shipped note
+- The test passes in 50 consecutive full domain runs
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24385,7 +24520,7 @@ finding. Three prompting questions, `senior.ts#9` and `#10` and
 | QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
-| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
@@ -24566,3 +24701,5 @@ finding. Three prompting questions, `senior.ts#9` and `#10` and
 | QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
