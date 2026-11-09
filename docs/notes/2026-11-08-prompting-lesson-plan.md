@@ -138,7 +138,7 @@ chain: each lesson closes with "the next lesson covers that", and each of those
 sentences names the lesson after it. A new order inside a group would break
 that chain with no gain for the reader.
 
-**The sentences that name a neighbor.** The prompting lessons hold 51 such
+**The sentences that name a neighbor.** The prompting lessons hold 47 such
 sentences. Each "another lesson" sentence names no position, so it stays true
 in any order. The sentences below name a position.
 
@@ -154,6 +154,6 @@ in any order. The sentences below name a position.
 | `reading-a-models-reasoning` | "This lesson closes the chain of thought lessons and does not cover prompt format, which the next lessons cover." | False: the next lessons are Multi-Turn & Long Runs. Change it to name how a model holds up across many turns. |
 | `retrieval-handoffs-and-branches` | "This lesson does not cover how prompting techniques age across models, because the next lesson covers that." | True |
 | `prompts-do-not-travel-between-models`, `a-model-upgrade-breaks-prompts`, `machine-written-prompts`, `what-makes-someone-good-at-prompting` | Each "The previous lesson ..." sentence | True |
-| The other 24 lessons | Each "the next lesson covers that" sentence inside a group | True |
+| The other 22 lessons that close with "the next lesson covers that" | That sentence, inside a group | True |
 
 So the new order changes two sentences.
