@@ -732,5 +732,203 @@ const aiWorkflowJuniorQuestions = [
         tags: ['Workload & Reliance', 'Trust'],
         explanation: 'A 2026 preprint with 27 novices at two sites found trust in the AI tool not predicting how much they followed it. Following it went with stronger performance, and stronger performance raised trust. Small.'
     },
+    {
+        setup: 'A bank asks 2,989 developers how useful their AI assistants are, then interviews some of them.',
+        question: 'How much did the survey answers agree?',
+        a: 'Near-unanimous praise',
+        b: 'Near-unanimous doubt',
+        c: 'Wide disagreement',
+        e: 'Steady consensus',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: '2,989 survey responses and 11 interviews at one bank, 2025, assistants not named, found developers disagreeing on usefulness and naming long-term factors such as expertise and ownership in interviews. One measure cannot capture the effect.'
+    },
+    {
+        setup: 'Open-source projects start using GitHub Copilot in 2022 to 2023, and researchers track project activity.',
+        question: 'How did project-level code contributions change?',
+        a: 'Fell about 6%',
+        b: 'Rose about 60%',
+        c: 'Rose about 6%',
+        e: 'Fell about 30%',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'GitHub Copilot usage data joined to public project data, 2022 to 2023 Copilot, a 2024 preprint, found project-level code contributions up 5.9% while coordination time rose 8%. Peripheral developers gained less output than core developers.'
+    },
+    {
+        setup: 'A 2025 practitioner survey asks how organizations judge their generative AI gains in software work.',
+        question: 'How often do organizations measure gains objectively?',
+        a: 'Very often',
+        b: 'Fairly often',
+        c: 'Very rarely',
+        e: 'Each quarter',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A 2025 practitioner survey, a preprint with tools not named, found practitioners reporting cycle time, quality and productivity gains while objective measurement of productivity and quality stayed rare. Tool access was institutionalized more than training or governance.'
+    },
+    {
+        setup: 'In a 2024 trial, 96 engineers do one workplace task with and without in-house AI tools.',
+        question: 'Whose speed rose most with AI?',
+        a: 'Light daily coders',
+        b: 'Full-time managers',
+        c: 'Heavy daily coders',
+        e: 'Part-time planners',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: 'A randomized trial with 96 Google engineers on one enterprise task, 2024 internal tools, found those who spent more hours a day on code-related work gaining more speed from AI. The overall gain was about 21%, with a wide interval.'
+    },
+    {
+        setup: 'Developers report how much time AI saves them on boilerplate, documentation and multi-file work.',
+        question: 'Where were reported savings largest?',
+        a: 'Planning and requirements',
+        b: 'Multi-file proprietary code',
+        c: 'Documentation and boilerplate',
+        e: 'Requirements and design',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'Copilot on large proprietary code bases at one company, 2024, saved up to 50% on documentation and was weak on C and C++ across several files. A 2026 survey of 65 developers reported halving the time for boilerplate and documentation.'
+    },
+    {
+        setup: 'Developers who work in teams explain in 2026 interviews where they hold AI back.',
+        question: 'Which work do they mainly hand to AI?',
+        a: 'Security-critical work',
+        b: 'System-defining design',
+        c: 'Low-accountability tasks',
+        e: 'Architecture decisions',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Accountability'],
+        explanation: '11 interviews with developers in teams, 2026, tools not named, found AI used mainly for low-complexity, low-accountability tasks and deliberately limited in security-critical or system-defining work, because the developers hold responsibility for correctness themselves.'
+    },
+    {
+        setup: 'Developers learn a new Python library in late 2025, some with a chat assistant and some without.',
+        question: 'How did the assisted group\'s speed compare?',
+        a: 'Much faster',
+        b: 'Much slower',
+        c: 'Similar speed',
+        e: 'Twice as fast',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'Randomized experiments on an asynchronous Python library with a late-2025 chat assistant found the assisted group scoring lower on conceptual understanding, code reading and debugging, with no significant average speed gain.'
+    },
+    {
+        setup: 'Python course novices receive AI help with planning and reflection reminders added.',
+        question: 'Besides task performance, which skills improved?',
+        a: 'Typing and naming',
+        b: 'Formatting and style',
+        c: 'Planning and debugging',
+        e: 'Attendance and punctuality',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'Two randomized trials, 2026, with 40 students using customized ChatGPT and 122 undergraduates with an AI agent prompting from activity logs, found process-oriented metacognitive prompts improving novices\' planning, debugging and task performance. Learners, not professionals.'
+    },
+    {
+        setup: 'Introductory programming students report across a 2024 semester how and when they use AI.',
+        question: 'How did confident students use AI?',
+        a: 'More and earlier',
+        b: 'Constantly throughout',
+        c: 'Less or later',
+        e: 'From the start',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
+        explanation: 'One repeated-measures study across a 2024 semester found novices with higher self-efficacy, lower fear of failure or higher prior grades using AI less or later and rating it less useful. Correlational.'
+    },
+    {
+        setup: 'Novices in a 2025 Python course get help from a graded-hint AI tool or from teaching assistants.',
+        question: 'Which group scored higher on coding?',
+        a: 'The assistant group',
+        b: 'Both equally',
+        c: 'The hint-tool group',
+        e: 'Neither group',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'One controlled study in a 2025 Python course, a purpose-built tool, model not named, found graded scaffolds from flowcharts to full solutions raising coding scores over teaching-assistant support, with comparable concept understanding and lower extraneous cognitive load.'
+    },
+    {
+        setup: 'Learners solve Python graphing tasks with ChatGPT in 2024.',
+        question: 'Besides AI literacy, what predicted their success?',
+        a: 'Usage intention',
+        b: 'Typing speed',
+        c: 'Language knowledge',
+        e: 'Session length',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A 2024 quasi-experiment on Python graphing tasks with ChatGPT found success depending on AI literacy and knowledge of the programming language, not on intention to use. Learners, not professionals.'
+    },
+    {
+        setup: 'Developers say in interviews that they now ask AI first and their colleagues less.',
+        question: 'Which team habit do they report suffering?',
+        a: 'Build hygiene',
+        b: 'Code formatting',
+        c: 'Team communication',
+        e: 'Release tagging',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Team Learning'],
+        explanation: 'Three interview studies, 2025 to 2026, with 11 to 30 professionals each and ChatGPT-era and Copilot-era assistants, found consulting AI instead of colleagues reported as weakening peer learning, mentoring and team communication. Perceptions, not measured outcomes.'
+    },
+    {
+        setup: 'Developers read C and C++ files with comments written by an LLM guided by expert context.',
+        question: 'How much did their comprehension improve?',
+        a: 'Up to 80%',
+        b: 'Up to 1%',
+        c: 'Up to 13%',
+        e: 'Up to 50%',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'One study on C and C++ files with a human-subject evaluation, 2025, a pipeline built on 2024 LLMs, found comments guided by expert context improving developer comprehension by up to 13%. The gain belongs to the guided pipeline.'
+    },
+    {
+        setup: 'Juniors and seniors in 2026 interviews describe how generative AI changes the work juniors do.',
+        question: 'Which learning source disappears for juniors?',
+        a: 'Formal training',
+        b: 'Code review',
+        c: 'Productive struggle',
+        e: 'Pair programming',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Onboarding'],
+        explanation: '14 interviews with juniors and seniors in South Korea and a 13-junior interview study, 2026, describe generative AI absorbing entry-level tasks into senior-plus-AI workflows, removing the productive struggle juniors learned from. Perceptions only.'
+    },
+    {
+        setup: 'Newcomers to two open-source projects use an LLM tool that answers project-specific questions.',
+        question: 'What did newcomers write better with it?',
+        a: 'Commit messages',
+        b: 'Release notes',
+        c: 'Resolution plans',
+        e: 'Test cases',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: 'A 2025 case study on two open-source projects and an experiment with 10 developers found the author-built tool helping newcomers write better plans for resolving real issues. Small, model not named.'
+    },
+    {
+        setup: 'Copilot arrives in open-source projects, and researchers track core developers around the launch.',
+        question: 'How much new code did core developers write?',
+        a: 'About 19% more',
+        b: 'About 60% less',
+        c: 'About 19% less',
+        e: 'About the same',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'One panel study of open-source projects around the Copilot launch, a 2025 preprint, found core developers reviewing 6.5% more code and their own original code output falling 19%.'
+    },
+    {
+        setup: 'A 2025 study tests an AI agent that starts helping from editor activity without being asked.',
+        question: 'How did its efficiency compare with prompt-only help?',
+        a: 'Lower efficiency',
+        b: 'Equal efficiency',
+        c: 'Higher efficiency',
+        e: 'Halved efficiency',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Proactive Agents'],
+        explanation: 'A within-subjects study with 18 participants and an LLM design probe, 2025, found a proactive agent raising efficiency over prompt-only help but disrupting the workflow. Showing the agent\'s presence and context reduced the disruption.'
+    },
+    {
+        setup: 'STEM students who trust generative AI describe in 2026 how they engage with their coursework.',
+        question: 'What happened to routine users\' cognitive engagement?',
+        a: 'It was higher',
+        b: 'It was unchanged',
+        c: 'It was lower',
+        e: 'It doubled',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'A 2026 survey of 299 STEM students at five North American universities found routine, trusting use of generative AI going with lower cognitive engagement, and prior AI experience did not protect them. Cross-sectional.'
+    },
 ];
 exports.default = aiWorkflowJuniorQuestions;

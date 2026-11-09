@@ -726,5 +726,203 @@ const aiWorkflowStaffQuestions = [
         tags: ['Workload & Reliance', 'Trust'],
         explanation: '71 upper-division students surveyed after one hour and after ten days with 2025 GitHub Copilot on a legacy code base trusted it more over time. Incorrect suggestions were their main reason for trusting it less.'
     },
+    {
+        setup: 'You weigh a survey of 868 scientists before using perceived productivity as a rollout metric.',
+        question: 'Which practices did the most productive-feeling users skip?',
+        a: 'Writing clear prompts',
+        b: 'Reading the docs',
+        c: 'Testing and review',
+        e: 'Pair programming sessions',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: '868 scientists who program, 2025, mostly with general-purpose chat tools, reported productivity following how much generated code they accepted. It was highest among inexperienced users and those who skip tests, review and version control.'
+    },
+    {
+        setup: 'You plan a generative AI rollout and want early adoption across engineering.',
+        question: 'What does a 2023 model say drives early adoption?',
+        a: 'Perceived usefulness',
+        b: 'Social influence',
+        c: 'Workflow compatibility',
+        e: 'Management mandates',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A survey of 100 engineers to build the model and 183 to validate it, 2023, found early adoption of generative AI driven mainly by compatibility with existing workflows, more than by perceived usefulness or social factors.'
+    },
+    {
+        setup: 'Copilot adopters at a public-sector organization commit more than non-users, and you consider citing that gap.',
+        question: 'Why might that gap overstate the gain?',
+        a: 'Tool novelty effects',
+        b: 'Seasonal release cycles',
+        c: 'Prior higher activity',
+        e: 'Smaller team sizes',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'One public-sector agile organization, 26,317 commits over two years, 2023 to 2025 Copilot, found adopters more active than non-users before adoption and their commit activity flat after it, while they reported higher productivity.'
+    },
+    {
+        setup: 'You pick a stack for a team that will lean on AI coding help.',
+        question: 'Where will AI help likely succeed more often?',
+        a: 'Niche languages',
+        b: 'Newest frameworks',
+        c: 'Mainstream languages',
+        e: 'Esoteric frameworks',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Languages'],
+        explanation: 'Thousands of algorithmic tasks and hundreds of framework-selection tasks with 2025 models found AI coding help succeeding far more often in mainstream languages and frameworks than in niche ones. A model experiment.'
+    },
+    {
+        setup: 'You plan where early LLM adopters on your team will use the tools.',
+        question: 'What did early adopters often do with generated code?',
+        a: 'Shipped it directly',
+        b: 'Merged it unread',
+        c: 'Discarded it',
+        e: 'Kept it all',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: '16 interviews with professionals who used LLM tools in early to mid 2023 found heavy use for implementation and debugging and little for requirements and collaboration. They often discarded the generated code. Self-report.'
+    },
+    {
+        setup: 'You compare ChatGPT and Stack Overflow as help sources, as a 2023 student study did.',
+        question: 'On which tasks was ChatGPT both better and faster?',
+        a: 'Library tasks',
+        b: 'Debugging tasks',
+        c: 'Algorithmic tasks',
+        e: 'Database tasks',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'An exploratory 2023 user study, a preprint, found ChatGPT giving better code on algorithmic and library tasks and faster only on algorithmic ones, while Stack Overflow did better on debugging. Small and not randomized.'
+    },
+    {
+        setup: 'You let students use ChatGPT-4.5 on introductory C tasks instead of web search.',
+        question: 'How do task scores compare with search users?',
+        a: 'Clearly lower',
+        b: 'Statistically equal',
+        c: 'Clearly higher',
+        e: 'Slightly lower',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: '55 undergraduates on introductory C tasks with ChatGPT-4.5 against web search, 2026, scored 89% against 69% on the tasks but recalled less, and claimed less of the submitted code as their own. Students, not professionals.'
+    },
+    {
+        setup: 'You ask learners in a coding class how much an LLM taught them.',
+        question: 'How do those self-reports compare with measured benefit?',
+        a: 'They run lower',
+        b: 'They match',
+        c: 'They run higher',
+        e: 'They vary randomly',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Self-Estimates'],
+        explanation: 'One paper with three studies in university coding classes, 2023 to 2024 LLMs, found the self-perceived learning benefit exceeding the measured one, and 21 observed lab sessions found struggling novices left with an illusion of competence.'
+    },
+    {
+        setup: 'You choose between instructor feedback and LLM feedback on the same Java lab rubric.',
+        question: 'What does a 2024 trial say about LLM feedback?',
+        a: 'Stronger than instructors\'',
+        b: 'Equal to instructors\'',
+        c: 'Weaker than instructors\'',
+        e: 'Rated more useful',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Feedback'],
+        explanation: 'One randomized study in a Java course, 2024, LLM not named, found instructor feedback raising lab scores more than AI-generated feedback on the same rubric, and students rated the instructor feedback more useful.'
+    },
+    {
+        setup: 'Your seven-week programming course adds ChatGPT support for sophomores.',
+        question: 'Which outcomes will likely rise?',
+        a: 'Programming knowledge',
+        b: 'Exam scores',
+        c: 'Motivation and engagement',
+        e: 'Knowledge and engagement',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'A randomized 2025 study with 83 sophomores in three arms found ChatGPT support raising motivation and engagement over seven weeks but making no difference to programming knowledge. Learners, not professionals.'
+    },
+    {
+        setup: 'You let novices request AI help while they summarize unfamiliar code.',
+        question: 'What did AI help change in how they read?',
+        a: 'Their typing speed',
+        b: 'Their language choice',
+        c: 'Their gaze pattern',
+        e: 'Their editor choice',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'One eye-tracking study of novice programmers, 2026, model not named, found AI help changing where they looked in the code and lengthening their summaries without changing summary quality.'
+    },
+    {
+        setup: 'You plan to replace student-written code explanations with GPT-3 ones in an introductory course.',
+        question: 'How did students rate GPT-3 explanations for ease?',
+        a: 'Harder to understand',
+        b: 'Equally understandable',
+        c: 'Easier to understand',
+        e: 'Too simplistic',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In one course of about 1,000 students, 2023, GPT-3 code explanations were rated easier to understand and more accurate than student-written ones. Ratings on short introductory snippets, not measured learning.'
+    },
+    {
+        setup: 'You add ChatGPT-enhanced compiler error feedback to a C and C++ course for seven weeks.',
+        question: 'What does a 2026 experiment say improves?',
+        a: 'Compile speed',
+        b: 'Code length',
+        c: 'Patch precision',
+        e: 'Lecture attendance',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Feedback'],
+        explanation: 'A 2026 controlled experiment in an undergraduate C and C++ course found ChatGPT-enhanced error feedback improving students\' understanding of compiler error messages and the precision of their fixes over seven weeks.'
+    },
+    {
+        setup: 'You survey your frequent AI users about productivity on the SPACE framework.',
+        question: 'What offsets their faster task completion?',
+        a: 'Longer meetings',
+        b: 'Slower builds',
+        c: 'Review load',
+        e: 'More onboarding',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'A 2025 survey of 415 practitioners on the SPACE framework and a Microsoft study of more than 500 developers found frequent AI users faster with more output, offset by heavier review load and verification effort. Self-report.'
+    },
+    {
+        setup: 'You see AI adoption rising across your teams and worry about developer burnout.',
+        question: 'What does a 2025 survey say buffers the effect?',
+        a: 'Stricter deadlines',
+        b: 'More AI tools',
+        c: 'Organizational support',
+        e: 'Solo work',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Wellbeing'],
+        explanation: 'A survey of 442 developers with structural equation modeling, 2025, found generative AI adoption raising burnout through added job demands, and job resources and organizational support buffering the effect. Cross-sectional.'
+    },
+    {
+        setup: 'Some of your students say AI code needs no further checking once it runs.',
+        question: 'What does a 2026 survey find about their checking?',
+        a: 'Thorough, as claimed',
+        b: 'More line-by-line checking',
+        c: 'Less line-by-line checking',
+        e: 'Unchanged line-by-line checking',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: '294 computer-science students at one university, 2026, who believed further checking of AI code unnecessary checked line by line less and practised less without AI. Cross-sectional and self-reported.'
+    },
+    {
+        setup: 'You compare Copilot users with a control group across four companies.',
+        question: 'How did ticket size change for Copilot users?',
+        a: 'Rose about 16%',
+        b: 'Fell about 60%',
+        c: 'Fell about 16%',
+        e: 'Rose about 60%',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Time Use'],
+        explanation: 'Engineering-platform data from four companies with a control group, 2023 to 2024 Copilot, found the share of coding time down about 3%, ticket size down 16% and cycle time down 8%, with the benefit varying by company.'
+    },
+    {
+        setup: 'You read 74,998 IDE chat messages to see how developers use Cursor and Copilot.',
+        question: 'What do they do instead of engaging with code?',
+        a: 'Manual rewrites',
+        b: 'Colleague consultations',
+        c: 'AI handoffs',
+        e: 'Documentation reading',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: '74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, show developers handing diagnosis, comprehension and validation to the AI instead of engaging with the code directly. Descriptive.'
+    },
 ];
 exports.default = aiWorkflowStaffQuestions;

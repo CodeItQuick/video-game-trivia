@@ -21124,8 +21124,44 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-421 · Grow the AI-Assisted Workflow bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-420
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 256 to 328.** The floor is ratcheted to 65. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 16 | 17 | 17 | 16 | 66 |
+| Task & Setting Fit | 16 | 17 | 17 | 16 | 66 |
+| Learning & Skill Formation | 18 | 15 | 16 | 16 | 65 |
+| Comprehension & Onboarding | 16 | 17 | 16 | 16 | 65 |
+| Workload & Reliance | 16 | 16 | 16 | 18 | 66 |
+
+**Zero empty cells of 20, floor 65, tier spread 1.00x.** Each of the 72 new
+questions takes a claim from two questions to three, in a tier that the claim
+did not use yet. Of the 113 keyable claims, 102 now key three questions and 11
+key two, and no claim rose above three. The 11 at two are the narrowest rows,
+left for round 5: `-37`, `-38`, `-58`, `-69`, `-92`, `-93`, `-94`, `-97`,
+`-110`, `-116` and `-118`. Each question keys the claim text of its row.
+Two new questions record a folklore distractor: `-52` (staff `#72`) and
+`-61` (staff `#80`), so all 9 folklore rows now serve a question.
+
+**The scripts ran the round.** The scratch builder checked each draft against
+the friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 10 lengths, 6 short-form shapes and 2 parallelism shapes, and reported
+7 near-duplicate pairs. Those drafts were rewritten in the builder and appended
+again from a clean tree, so the levelling script had no length work. Length,
+short form, friction, parallelism and stems now read 0 on all 328 questions,
+no near-duplicate pair is reported, and no file holds an em or en dash. The
+hand read changed one distractor before the append: senior `#81` offered
+`Peers and teachers` beside `Classmates and tutors`, two wordings of one
+answer, and now offers `Notes and flashcards`. Entry diff **72 added, 0
+changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-417 apply, less the
@@ -24832,7 +24868,7 @@ place.
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |

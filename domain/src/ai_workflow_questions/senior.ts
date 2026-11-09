@@ -726,6 +726,204 @@ const aiWorkflowSeniorQuestions = [
         tags: ['Workload & Reliance', 'Verification'],
         explanation: '319 knowledge workers with 936 examples, 2025, generative AI tools not named, enacted less critical thinking with more confidence in generative AI and more with more self-confidence. Not developers only. Self-report.'
     },
+    {
+        setup: 'A Microsoft study of more than 500 developers asks what decides the value they get from AI tools.',
+        question: 'Which source of learning raised that value?',
+        a: 'Vendor webinars',
+        b: 'Solo trial runs',
+        c: 'Peer learning',
+        e: 'Formal certification',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A Microsoft study with more than 500 survey responses, interviews and observation, 2025, found team-level adoption, organizational support and peer learning deciding the value developers got from AI tools.'
+    },
+    {
+        setup: 'Interviewers talk to one frequent and one infrequent AI user from each of 27 teams.',
+        question: 'What shaped how much each developer used the tool?',
+        a: 'Salary bands',
+        b: 'Hardware specs',
+        c: 'Tool perceptions',
+        e: 'Office location',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'Paired interviews with 54 developers in 27 teams, 2025, tools not named, found uneven use following how each developer saw the tool and responded to early failures, and pressure for quick gains undermining adoption.'
+    },
+    {
+        setup: 'Researchers follow seven European companies as they adopt generative AI in their software work.',
+        question: 'Which part of adoption did they find hard?',
+        a: 'Buying licences',
+        b: 'Installing tools',
+        c: 'Proving impact',
+        e: 'Hiring vendors',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A 2025 multiple case study of seven European companies, with 15 interviews and longitudinal observation, found the difficulty of measuring the positive impact of generative AI named as a key adoption challenge.'
+    },
+    {
+        setup: 'IBM surveys two cohorts of 669 developers using watsonx Code Assistant in 2024.',
+        question: 'What did developers often report?',
+        a: 'Net productivity loss',
+        b: 'Unchanged productivity',
+        c: 'Net productivity increase',
+        e: 'Doubled output',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Surveys of two cohorts of 669 IBM developers and 15 usability sessions with watsonx Code Assistant in 2024 found developers often reporting a net productivity increase, but not every user experienced the benefit. Perceived.'
+    },
+    {
+        setup: 'A 2025 field study with Copilot asks developers which tasks feel most worthwhile to hand over.',
+        question: 'Which task traits drew the highest value?',
+        a: 'Novel and ambiguous',
+        b: 'Creative and open',
+        c: 'Repetitive and structured',
+        e: 'Risky and unclear',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'A 2025 field study with Copilot and a systematic review of 39 studies to 2024 found developers valuing AI assistants most on monotonous, repetitive and structured tasks. Satisfaction and reported gains, not measured speed.'
+    },
+    {
+        setup: 'Professional engineers log a week of their own ChatGPT use in 2023.',
+        question: 'Which request type led their ChatGPT use?',
+        a: 'Ready-to-use code',
+        b: 'Test data',
+        c: 'Solution guidance',
+        e: 'Commit messages',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: '24 professionals observed over one week of their own work with 2023 ChatGPT used it more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code. Small and short.'
+    },
+    {
+        setup: 'Researchers judge shared ChatGPT conversations in GitHub issues for whether they helped resolve the issue.',
+        question: 'Which request types helped most?',
+        a: 'Explanations and design',
+        b: 'Architecture and planning',
+        c: 'Generation and libraries',
+        e: 'Reviews and testing',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: '686 shared conversations, 2023 to 2024 ChatGPT, found it most helpful for code generation and library recommendations on simple, well-scoped issues, and less on complex issues that need project-specific understanding.'
+    },
+    {
+        setup: 'A 2024 analysis reads 2,547 public chat links that developers posted to GitHub.',
+        question: 'How focused were the exchanges?',
+        a: 'Broadly wide-ranging',
+        b: 'Mostly social',
+        c: 'Narrowly task-focused',
+        e: 'Purely exploratory',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'An analysis of 2,547 shared ChatGPT conversation links, May 2023 to June 2024, found them short and task-focused, mostly one to three turns, serving implementation and maintenance far more than other activities.'
+    },
+    {
+        setup: 'Students use either unrestricted ChatGPT or a hint-only tutor that withholds full solutions.',
+        question: 'Which did students find easier to use?',
+        a: 'The hint tutor',
+        b: 'Both equally',
+        c: 'Unrestricted ChatGPT',
+        e: 'Neither tool',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'One three-arm randomized trial with 275 CS1 students, 2024 to 2025 ChatGPT, found learners rating unrestricted ChatGPT easier and more helpful than a hint-only tutor, and neither produced more learning than no AI.'
+    },
+    {
+        setup: 'A middle-school class combines mind maps with a chatbot, and another class uses only the chatbot.',
+        question: 'What did the structured design beat?',
+        a: 'No-AI classroom teaching',
+        b: 'One-on-one human tutoring',
+        c: 'Open chatbot use',
+        e: 'Independent textbook study',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: '111 seventh-graders with mind maps and a chatbot against a plain chatbot, 2025, and 124 undergraduates with a structured framework, 2026, learned more programming with the structured design than with open use of the tool.'
+    },
+    {
+        setup: 'A course coaches students in 2023 to 2024 on how to use an LLM for programming work.',
+        question: 'What happened to random queries?',
+        a: 'They increased',
+        b: 'They doubled',
+        c: 'They decreased',
+        e: 'They held steady',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: 'A classroom study with 145 undergraduates and an experiment with 356 online participants, 2023 to 2024, GPT-era models, found structured guidance cutting random queries and pasted assignment questions, while direct LLM answers improved performance only marginally.'
+    },
+    {
+        setup: 'Developers in a 2023 study use an in-IDE GPT-3.5-turbo plugin or web search for code tasks.',
+        question: 'Which source served code-understanding tasks better?',
+        a: 'Web search',
+        b: 'Both equally',
+        c: 'IDE plugin',
+        e: 'Neither source',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: '32 participants with an in-IDE GPT-3.5-turbo plugin, 2023, did better on code-understanding tasks than with web search, and the benefit differed between students and professionals. Short tasks.'
+    },
+    {
+        setup: 'A 2025 lab study compares a flow-tracing AI agent with plain AI question answering.',
+        question: 'Which tool answered cross-codebase questions faster?',
+        a: 'Plain question answering',
+        b: 'Equally fast',
+        c: 'Flow tracer',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'One lab study, 2025, with a research tool on 2024 to 2025 models, found an agent returning annotated traces helping developers answer cross-codebase questions faster and leaving them more familiar with the flow than a plain AI tool.'
+    },
+    {
+        setup: 'Researchers judge 686 ChatGPT conversations shared in GitHub issues against the outcome of each thread.',
+        question: 'Which request type rarely resolved the issue?',
+        a: 'Code generation',
+        b: 'Library recommendations',
+        c: 'Code explanations',
+        e: 'Scoped bug fixes',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: '686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, found conversations asking for code explanations among the least helpful for resolving the issue. Only 62% of all conversations helped.'
+    },
+    {
+        setup: 'An LLM scores plain-English descriptions of code by turning each one back into code.',
+        question: 'What did some learners begin writing?',
+        a: 'Purpose statements',
+        b: 'Test cases',
+        c: 'Line-by-line recitals',
+        e: 'Flow diagrams',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Assessment'],
+        explanation: '177 attempts from 21 students on explain-in-plain-English exercises, 2025, found that grading by generated code led some students to stop describing purpose and recite code line by line, and reinforced some misconceptions.'
+    },
+    {
+        setup: 'Programmers working with an AI assistant gain a human peer in a 2026 within-subjects study.',
+        question: 'What happened to social presence?',
+        a: 'It decreased',
+        b: 'It stayed level',
+        c: 'It increased',
+        e: 'It disappeared',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Collaboration'],
+        explanation: 'A within-subjects study with 20 participants, 2026, model not named, found adding a human peer to a human-AI pair cutting reliance on AI-generated code and raising collaborative learning and social presence.'
+    },
+    {
+        setup: 'Students without AI help work through programming tasks in a 2026 quasi-experiment.',
+        question: 'What did students without AI rely on?',
+        a: 'Classmates and tutors',
+        b: 'Videos and forums',
+        c: 'Documentation and templates',
+        e: 'Notes and flashcards',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 157 undergraduates and a quasi-experiment with 20 found students with AI help entering tasks through the AI, while students without it relied on documentation, templates and trial and error.'
+    },
+    {
+        setup: 'Developers with under four years of experience report on their generative AI use in 2026.',
+        question: 'Which effect of AI use was significant?',
+        a: 'Raised satisfaction',
+        b: 'Lowered satisfaction',
+        c: 'Raised offloading',
+        e: 'Lowered offloading',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 96 developers with under four years of experience found AI use raising cognitive offloading, with no significant direct effect on job satisfaction, and AI literacy strengthening the link between offloading and critical thinking. Cross-sectional.'
+    },
 ];
 
 export default aiWorkflowSeniorQuestions;

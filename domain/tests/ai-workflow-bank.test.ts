@@ -67,7 +67,8 @@ describe('the floor under each AI-Assisted Workflow category', () => {
     // it to 36, the size of Learning & Skill Formation and Comprehension &
     // Onboarding after round 2. QUIZ-420 raised it to 50, the size of
     // Learning & Skill Formation and Comprehension & Onboarding after round 3.
-    const QUESTIONS_PER_CATEGORY = 50;
+    // QUIZ-421 raised it to 65, the size of the same two lines after round 4.
+    const QUESTIONS_PER_CATEGORY = 65;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
