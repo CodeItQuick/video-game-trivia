@@ -14558,6 +14558,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How good an onboarding aid will those explanations be?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-18",
+            "claim": "AI-generated explanations alone are a weak onboarding aid: expert-curated material produces better comprehension",
+            "grade": "moderate",
+            "boundary": "One industrial study on a 30,000-line legacy system in 2025 to 2026, 83 against 57 percent on quizzes. A systematic review of 31 studies, 2022 to 2024 models, found AI code explanations often inaccurate or unclear",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours",
+                    "url": "https://consensus.app/papers/details/17510c889dd85b3ba2de77d73c1f69d0/?utm_source=claude_desktop",
+                    "authors": "Zeynep Begum Kara et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 19,
+                    "title": "A Systematic Literature Review of the Use of GenAI Assistants for Code Comprehension: Implications for Computing Education Research and Practice",
+                    "url": "https://consensus.app/papers/details/190ba79d3d465f05b9c73ecd87b31002/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How good is that judgement?": [
         {
             "area": "code_quality",
@@ -31594,6 +31620,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/eb3dce5313e0546c892c88ff3473fa1a/?utm_source=claude_desktop",
                     "authors": "Yi-Ru Jiang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What builds up and drives that rise?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-09",
+            "claim": "AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks",
+            "grade": "moderate",
+            "boundary": "One controlled study of 60 participants with a single fixed 2025 to 2026 model: 22 percent less time, and a verification-load index partly mediating rising stress. A longitudinal survey found flow and cognitive load eroding while perceived productivity held",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -104897,32 +104949,6 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "What held steady while flow and load eroded?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-09",
-            "claim": "AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks",
-            "grade": "moderate",
-            "boundary": "One controlled study of 60 participants with a single fixed 2025 to 2026 model: 22 percent less time, and a verification-load index partly mediating rising stress. A longitudinal survey found flow and cognitive load eroding while perceived productivity held",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 8,
-                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
-                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
-                    "authors": "Annie Vella et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 25,
-                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
-                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
-                    "authors": "Guang-Rui Fan et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What helped recovery more in a 2026 benchmark?": [
         {
             "area": "llm_apis",
@@ -129765,32 +129791,6 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
                     "authors": "Jonathan L. Krein et al.",
                     "year": 2016
-                }
-            ]
-        }
-    ],
-    "What weakness did the review find recurring?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-18",
-            "claim": "AI-generated explanations alone are a weak onboarding aid: expert-curated material produces better comprehension",
-            "grade": "moderate",
-            "boundary": "One industrial study on a 30,000-line legacy system in 2025 to 2026, 83 against 57 percent on quizzes. A systematic review of 31 studies, 2022 to 2024 models, found AI code explanations often inaccurate or unclear",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 18,
-                    "title": "LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours",
-                    "url": "https://consensus.app/papers/details/17510c889dd85b3ba2de77d73c1f69d0/?utm_source=claude_desktop",
-                    "authors": "Zeynep Begum Kara et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 19,
-                    "title": "A Systematic Literature Review of the Use of GenAI Assistants for Code Comprehension: Implications for Computing Education Research and Practice",
-                    "url": "https://consensus.app/papers/details/190ba79d3d465f05b9c73ecd87b31002/?utm_source=claude_desktop",
-                    "authors": "Yun-Han Qiao et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -155116,7 +155116,7 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "Which reliance pattern finished fast without comprehension?": [
+    "Which reliance pattern was fastest and understood least?": [
         {
             "area": "ai_workflow",
             "claimId": "ai_workflow-12",
@@ -155296,7 +155296,7 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "Which request type rarely resolved the issue?": [
+    "Which request type was among the least helpful?": [
         {
             "area": "ai_workflow",
             "claimId": "ai_workflow-79",

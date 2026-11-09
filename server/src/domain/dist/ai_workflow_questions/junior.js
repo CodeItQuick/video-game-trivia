@@ -38,10 +38,7 @@ const aiWorkflowJuniorQuestions = [
         e: 'Tool satisfaction',
         mmr: 100,
         tags: ['Comprehension & Onboarding', 'Code Ownership'],
-        explanation: 'In an experiment with 69 participants, task completeness more than doubled with AI, while the ability ' +
-            'to answer technical questions about the code they had just written fell by 12.5%. A second study found that ' +
-            'developers who let the assistant steer finished quickly without meaningful comprehension. More output and ' +
-            'less understanding arrived together.'
+        explanation: 'In an experiment with 69 participants, task completeness more than doubled with AI, while the ability to answer technical questions about the code they had just written fell by 12.5%. A second study found that developers who let the assistant steer were the fastest and understood the least. More output and less understanding arrived together.'
     },
     {
         setup: 'Students solve programming problems with a chatbot that sometimes gives deliberately wrong suggestions.',
@@ -52,10 +49,7 @@ const aiWorkflowJuniorQuestions = [
         e: 'Ask more questions',
         mmr: 100,
         tags: ['Workload & Reliance', 'Trust'],
-        explanation: 'With 432 students and a mix of correct and planted wrong suggestions, higher trust went with weaker ' +
-            'discrimination between the two, so more wrong suggestions were accepted. In another class, 92% of the ' +
-            'students shown an incorrect AI answer got the question wrong, and most pasted the answer in unchanged. ' +
-            'Trust is not a skill at using the tool.'
+        explanation: 'With 432 students and a mix of correct and planted wrong suggestions, higher trust went with weaker discrimination between the two, so more wrong suggestions were accepted. In another class, 92% of the students shown an incorrect AI answer got the question wrong. Trust is not a skill at using the tool.'
     },
     {
         setup: 'You join a team and add features to its legacy codebase, code that other people wrote, with an AI assistant.',
@@ -66,10 +60,7 @@ const aiWorkflowJuniorQuestions = [
         e: 'Domain knowledge',
         mmr: 100,
         tags: ['Comprehension & Onboarding', 'Comprehension'],
-        explanation: 'Students adding features to an unfamiliar legacy web application with Copilot finished 34.9% faster and ' +
-            'reported not understanding why the suggestions worked. Graduate students in another unfamiliar codebase were ' +
-            'also faster with Copilot and showed no improvement in comprehension. Finishing the ticket and learning the ' +
-            'codebase are separate outcomes.'
+        explanation: 'Students adding features to an unfamiliar legacy web application with Copilot finished 34.9% faster. Graduate students in another unfamiliar codebase were also faster with Copilot and showed no improvement in comprehension. Finishing the ticket and learning the codebase are separate outcomes.'
     },
     {
         setup: 'Developers who use an assistant at work rate how satisfied they are with it on different kinds of task.',
@@ -99,7 +90,7 @@ const aiWorkflowJuniorQuestions = [
             'not change. Getting used to a tool builds liking, not trust in its output.'
     },
     {
-        setup: 'You ask four AI assistants to write Java methods taken from real open-source projects.',
+        setup: 'You ask four AI assistants to write Java methods taken from real projects.',
         question: 'When does their accuracy fall most sharply?',
         a: 'Longer method names',
         b: 'Fewer code comments',
@@ -107,9 +98,7 @@ const aiWorkflowJuniorQuestions = [
         e: 'Older Java versions',
         mmr: 100,
         tags: ['Task & Setting Fit', 'Context'],
-        explanation: 'Across Copilot, Tabnine, ChatGPT and Bard, effectiveness dropped dramatically when a method depended on ' +
-            'code outside its own class. A study of Copilot on 2,033 LeetCode problems found correctness falling as ' +
-            'difficulty rose. The less a task is contained in what the tool can see, the less it helps.'
+        explanation: 'Across four 2023 assistants, effectiveness dropped dramatically when a method depended on code outside its own class. A study of Copilot on 2,033 LeetCode problems found correctness falling as difficulty rose. The less a task is contained in what the tool can see, the less it helps.'
     },
     {
         setup: 'Two developers learn a new library with the same AI assistant, and only one of them retains what they learned.',
@@ -334,7 +323,7 @@ const aiWorkflowJuniorQuestions = [
         e: 'About one half',
         mmr: 100,
         tags: ['Workload & Reliance', 'Trust'],
-        explanation: 'In a 2023 to 2024 class with a GPT-based assistant, 92% of the students shown an incorrect AI answer got the question wrong, and most pasted the answer in unchanged. With 432 students and a 2025 to 2026 chatbot, higher trust went with accepting more planted errors. Students, not professionals.'
+        explanation: 'In a 2023 to 2024 class with a GPT-based assistant, 92% of the students shown an incorrect AI answer got the question wrong. With 432 students and a 2025 to 2026 chatbot, higher trust went with accepting more planted errors. Students, not professionals.'
     },
     {
         setup: 'Researchers survey developers at GitHub and Microsoft in 2025 about what makes them trust generative AI tools.',
@@ -546,7 +535,7 @@ const aiWorkflowJuniorQuestions = [
         explanation: 'A matched event study of over 100,000 developers with usage telemetry, across AI coding tool generations to 2026, found a 180% rise in commits becoming 50% more projects and 30% more releases. The authors read human review as the binding constraint.'
     },
     {
-        setup: 'A 2025 meta-analysis pools 27 effect sizes on how AI coding assistance changes developer productivity.',
+        setup: 'A meta-analysis of studies from 2019 to 2025 pools 27 effect sizes on how AI coding assistance changes developer productivity.',
         question: 'Where was the productivity effect larger?',
         a: 'Enterprise settings',
         b: 'Open-source settings',
@@ -834,7 +823,7 @@ const aiWorkflowJuniorQuestions = [
     {
         setup: 'Novices in a 2025 Python course get help from a graded-hint AI tool or from teaching assistants.',
         question: 'Which group scored higher on coding?',
-        a: 'The assistant group',
+        a: 'The teaching-assistant group',
         b: 'Both equally',
         c: 'The hint-tool group',
         e: 'Neither group',
@@ -1096,7 +1085,7 @@ const aiWorkflowJuniorQuestions = [
         explanation: 'A 2022 Copilot study found more time reviewing than writing, and a 2025 to 2026 cohort of 95 engineers reported a shift from writing code toward verifying and correcting AI output.'
     },
     {
-        setup: 'In a 2026 study, 60 participants work through a series of tasks with one fixed AI model.',
+        setup: 'In one controlled study, 60 participants work through a series of tasks with one fixed AI model.',
         question: 'What happened to the time each task took?',
         a: 'It grew',
         b: 'It held steady',
@@ -1118,7 +1107,7 @@ const aiWorkflowJuniorQuestions = [
         explanation: 'A survey of 442 developers with structural equation modeling, 2025, found generative AI adoption raising burnout through added job demands, with job resources and organizational support buffering the effect. Cross-sectional.'
     },
     {
-        setup: '294 students say that AI code needs no further checking once it runs.',
+        setup: 'Of 294 computer-science students, some believe that AI code needs no further checking.',
         question: 'What else did those students do less?',
         a: 'Use AI daily',
         b: 'Ask AI questions',

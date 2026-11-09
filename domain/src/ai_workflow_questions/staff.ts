@@ -52,7 +52,7 @@ const aiWorkflowStaffQuestions = [
             'Self-report misses churn that the tools record.'
     },
     {
-        setup: 'A safety-critical team wants juniors to learn a new framework faster by pairing them with an AI assistant from day one.',
+        setup: 'A team wants juniors to learn a new framework faster by pairing them with an AI assistant from day one.',
         question: 'What does the evidence predict for their skills?',
         a: 'Faster mastery',
         b: 'Same mastery, sooner',
@@ -60,10 +60,7 @@ const aiWorkflowStaffQuestions = [
         e: 'Stronger reading skills',
         mmr: 400,
         tags: ['Learning & Skill Formation', 'Skill Formation'],
-        explanation: 'Randomized experiments on learning a new library found that AI use impaired conceptual understanding, code ' +
-            'reading and debugging, with no significant average speed gain. The authors single out safety-critical domains, ' +
-            'where the people supervising AI output need exactly those skills. Productivity with AI is not a route to ' +
-            'competence without it.'
+        explanation: 'Randomized experiments on learning a new library found that AI use impaired conceptual understanding, code reading and debugging, with no significant average speed gain. Productivity with AI is not a route to competence without it.'
     },
     {
         setup: 'Maintainers of a large open-source project fear that adopting a coding agent will drive away new contributors.',
@@ -87,9 +84,7 @@ const aiWorkflowStaffQuestions = [
         e: 'License cost',
         mmr: 400,
         tags: ['Workload & Reliance', 'Verification'],
-        explanation: 'A controlled study found AI cutting task time by 22% while stress and fatigue rose across tasks, partly ' +
-            'explained by verification load: failures, churn, pauses and switches. Its authors recommend reporting ' +
-            'verification load beside outcomes. Time saved writing can be spent again checking.'
+        explanation: 'A controlled study found AI cutting task time by 22% while stress and fatigue rose across tasks, partly mediated by a verification-load index. Time saved writing can be spent again checking.'
     },
     {
         setup: 'Telemetry from over 100,000 developers shows commits up 180% after AI tools arrived. Your board wants a release forecast.',
@@ -113,9 +108,7 @@ const aiWorkflowStaffQuestions = [
         e: 'Higher, then lower',
         mmr: 400,
         tags: ['Comprehension & Onboarding', 'Comprehension'],
-        explanation: 'On a legacy finance system, learners on expert-curated code tours scored 83% on comprehension quizzes ' +
-            'against 57% for AI-only tours. AI code explanations are often inaccurate or unclear. Capturing the expert once ' +
-            'and reusing the capture scales the walkthrough without dropping the expert.'
+        explanation: 'On a 30,000-line legacy system, learners with expert-curated material scored 83% on comprehension quizzes against 57% with AI-generated explanations alone. AI code explanations are often inaccurate or unclear.'
     },
     {
         setup: 'An executive cites a 26% gain from AI coding tools and expects it to arrive once licenses are bought.',
@@ -271,7 +264,7 @@ const aiWorkflowStaffQuestions = [
         e: 'Meeting time',
         mmr: 400,
         tags: ['Comprehension & Onboarding', 'Junior Developers'],
-        explanation: 'Interviews with 14 juniors and seniors in South Korea, and a 13-junior study, both 2026 preprints, describe generative AI absorbing entry-level tasks into senior-plus-AI workflows. That removes the productive struggle that juniors learned from. Perceptions only, assistants not named.'
+        explanation: 'Interviews with 14 juniors and seniors in South Korea, a 2026 preprint, and a 2026 study of 13 juniors describe generative AI absorbing entry-level tasks into senior-plus-AI workflows. That removes the productive struggle that juniors learned from. Perceptions only, assistants not named.'
     },
     {
         setup: 'You give new hires an AI assistant so they ship features in an unfamiliar legacy codebase sooner.',
@@ -520,7 +513,7 @@ const aiWorkflowStaffQuestions = [
         question: 'What does a 2026 survey of 299 students find?',
         a: 'Full protection',
         b: 'Partial protection',
-        c: 'Zero protection',
+        c: 'Lower engagement',
         e: 'Higher engagement',
         mmr: 400,
         tags: ['Workload & Reliance', 'Trust'],
@@ -876,7 +869,7 @@ const aiWorkflowStaffQuestions = [
         e: 'More onboarding',
         mmr: 400,
         tags: ['Workload & Reliance', 'Review Load'],
-        explanation: 'A 2025 survey of 415 practitioners on the SPACE framework and a Microsoft study of more than 500 developers found frequent AI users faster with more output, offset by heavier review load and verification effort. Self-report.'
+        explanation: 'A 2025 survey of 415 practitioners on the SPACE framework found frequent AI users faster with more output, offset by heavier review load and verification effort. A Microsoft study of more than 500 developers found little impact on collaboration. Self-report.'
     },
     {
         setup: 'You see AI adoption rising across your teams and worry about developer burnout.',

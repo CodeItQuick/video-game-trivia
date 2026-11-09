@@ -10,10 +10,7 @@ const aiWorkflowMidQuestions = [
         e: 'No measurable change',
         mmr: 200,
         tags: ['Task & Setting Fit', 'Experienced Developers'],
-        explanation: 'Sixteen experienced developers completed 246 tasks in mature projects they had worked on for about five ' +
-            'years, mostly with Cursor and Claude 3.5 and 3.7 Sonnet. Allowing AI increased completion time by 19%. A ' +
-            'separate student study also found that experienced participants could take longer with an assistant. Deep ' +
-            'familiarity with high-standard code is where the tools helped least.'
+        explanation: 'Sixteen experienced developers completed 246 tasks in mature projects they knew well, mostly with Cursor and Claude 3.5 and 3.7 Sonnet. Allowing AI increased completion time by 19%. A separate student study also found that experienced participants could take longer with an assistant. The setting is the opposite of greenfield tasks.'
     },
     {
         setup: 'One trial times developers who write a small HTTP server from scratch. Another trial times engineers on a complex enterprise task.',
@@ -29,7 +26,7 @@ const aiWorkflowMidQuestions = [
             'greenfield tasks, built from nothing, produce the large numbers, and enterprise work produces smaller ones.'
     },
     {
-        setup: 'Engineers answer the same survey twice, six months apart, about how AI assistants changed their working time.',
+        setup: 'A longitudinal cohort of 95 engineers reports, over 2025 to 2026, how AI assistants changed their working time.',
         question: 'Which activity grew as a share of their work?',
         a: 'Writing code',
         b: 'Writing documentation',
@@ -42,7 +39,7 @@ const aiWorkflowMidQuestions = [
             'found developers spending more time reviewing code than writing it. The job moves toward supervision.'
     },
     {
-        setup: 'In a controlled study, an assistant cuts the time for each of three Python tasks by about a fifth.',
+        setup: 'In a controlled study of 60 participants, an assistant cuts task time by about a fifth.',
         question: 'What rose across the tasks anyway?',
         a: 'Defects and rework',
         b: 'Typing and scrolling',
@@ -50,10 +47,7 @@ const aiWorkflowMidQuestions = [
         e: 'Task completion time',
         mmr: 200,
         tags: ['Workload & Reliance', 'Verification'],
-        explanation: 'With one model held fixed, AI cut time by 22% and reduced workload, yet stress and fatigue rose across ' +
-            'the tasks, partly explained by a verification load index of failures, churn, pauses and switches. A ' +
-            'longitudinal survey found flow and cognitive load eroding while perceived productivity held steady. Checking ' +
-            'the output is work, and it accumulates.'
+        explanation: 'With one model held fixed, AI cut time by 22%, yet stress and fatigue rose across the tasks, partly explained by a verification-load index. A longitudinal survey found flow and cognitive load eroding while perceived productivity held steady. Checking the output is work, and it accumulates.'
     },
     {
         setup: 'One fixed model is used two ways on tasks of rising complexity: inline completion typed into the editor, or chat.',
@@ -64,9 +58,7 @@ const aiWorkflowMidQuestions = [
         e: 'Manual coding',
         mmr: 200,
         tags: ['Task & Setting Fit', 'Interaction Modes'],
-        explanation: 'With 60 participants and one fixed model, inline completion was fastest and lowest in workload on simple ' +
-            'work, while chat produced more correct code past a complexity threshold at no time cost. A field study found ' +
-            'that mixing both modes inside one task reduced the benefit of each. Match the mode to the task.'
+        explanation: 'With 60 participants and one fixed model, inline completion was fastest and lowest in workload on simple work, while chat produced more correct code past a complexity threshold. A field study found that mixing both modes inside one task reduced the benefit of each. Match the mode to the task.'
     },
     {
         setup: 'A 2025 field study watched developers switch between inline completion and chat inside a single task.',
@@ -90,13 +82,10 @@ const aiWorkflowMidQuestions = [
         e: 'Higher on reading',
         mmr: 200,
         tags: ['Learning & Skill Formation', 'Skill Formation'],
-        explanation: 'In randomized experiments, AI use impaired conceptual understanding, code reading and debugging, and gave ' +
-            'no significant speed gain on average. Developers who delegated the whole task were faster but did not learn ' +
-            'the library. A quasi-experiment in programming education likewise found weaker long-term transfer with heavy ' +
-            'reliance. Faster output is not a shortcut to competence.'
+        explanation: 'In randomized experiments, AI use impaired conceptual understanding, code reading and debugging, and gave no significant speed gain on average. A quasi-experiment in programming education likewise found weaker long-term transfer with heavy reliance. Faster output is not a shortcut to competence.'
     },
     {
-        setup: 'Newcomers learn a 30,000-line legacy finance system from code tours, some written by AI alone and some curated by an expert.',
+        setup: 'Newcomers learn a 30,000-line legacy system from code tours, some written by AI alone and some curated by an expert.',
         question: 'How did comprehension compare?',
         a: 'AI tours higher',
         b: 'Equal comprehension',
@@ -104,10 +93,7 @@ const aiWorkflowMidQuestions = [
         e: 'Both very low',
         mmr: 200,
         tags: ['Comprehension & Onboarding', 'Comprehension'],
-        explanation: 'In a controlled study at a manufacturer, learners on expert-curated tours scored 83% on comprehension ' +
-            'quizzes against 57% for AI-only tours. A systematic review of 31 studies found that AI code explanations are ' +
-            'often inaccurate or unclear, and that novices struggle to prompt for better ones. The expert is still the ' +
-            'best source of onboarding material.'
+        explanation: 'In one industrial study, learners on expert-curated tours scored 83% on comprehension quizzes against 57% for AI-only tours. A systematic review of 31 studies found that AI code explanations are often inaccurate or unclear. The expert is still the best source of onboarding material.'
     },
     {
         setup: 'Developers at a large company use generative AI coding tools daily for three weeks and keep a diary.',
@@ -118,9 +104,7 @@ const aiWorkflowMidQuestions = [
         e: 'Work practices',
         mmr: 200,
         tags: ['Workload & Reliance', 'Adoption'],
-        explanation: 'A randomized trial with a diary study found that sustained use significantly raised how useful and ' +
-            'enjoyable developers found the tools, and 84% reported positive changes to their daily work. Their view of ' +
-            'how trustworthy the generated code was did not change. Familiarity builds liking, not trust.'
+        explanation: 'A randomized trial with a diary study found that sustained use significantly raised how useful and enjoyable developers found the tools. Their view of how trustworthy the generated code was did not change. Familiarity builds liking, not trust.'
     },
     {
         setup: 'Two years of telemetry, the usage data an editor records, compares 800 developers who use AI or not.',
@@ -131,9 +115,7 @@ const aiWorkflowMidQuestions = [
         e: 'Shorter sessions',
         mmr: 200,
         tags: ['Productivity & Measurement', 'Workflow Change'],
-        explanation: 'AI users produced substantially more code and also deleted significantly more of it. A survey of the ' +
-            'same population reported productivity gains and little change anywhere else. The workflow was restructured ' +
-            'in ways the developers did not notice or report.'
+        explanation: 'AI users produced substantially more code and also deleted significantly more of it. A survey of 62 of the same developers showed little change in self-reports. The workflow was restructured in ways the developers did not notice or report.'
     },
     {
         setup: 'Open-source projects adopt 2022 to 2023 GitHub Copilot, and researchers join its usage data to project records.',
@@ -287,7 +269,7 @@ const aiWorkflowMidQuestions = [
         e: 'Simple scoped issues',
         mmr: 200,
         tags: ['Comprehension & Onboarding', 'Issue Resolution'],
-        explanation: 'In 686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, only 62% helped resolve the issue. Conversations that asked for code explanations were among the least helpful, while code generation and library recommendations on simple, well-scoped issues helped most.'
+        explanation: 'In 686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, only 62% helped resolve the issue. Conversations that asked for code explanations were among the least helpful.'
     },
     {
         setup: 'Developers finish a task with an assistant, then answer technical questions about the code they just wrote.',
@@ -358,10 +340,10 @@ const aiWorkflowMidQuestions = [
     {
         setup: 'An IBM report says many developers who used watsonx Code Assistant in 2024 report a net productivity gain.',
         question: 'What does the same study say about every user?',
-        a: 'All benefited equally',
-        b: 'All gained measurably',
-        c: 'Most, not all',
-        e: 'All lost time',
+        a: 'Equal benefit',
+        b: 'Measured gains',
+        c: 'Uneven benefit',
+        e: 'Lost time',
         mmr: 200,
         tags: ['Productivity & Measurement', 'Self-Estimates'],
         explanation: 'Surveys of 669 IBM developers and 15 usability sessions with watsonx Code Assistant in 2024 found a net productivity increase reported often, but not every user experienced the benefit. The gains are perceived, not measured.'
@@ -796,7 +778,7 @@ const aiWorkflowMidQuestions = [
         explanation: 'A survey of 481 programmers on five activities, 2023 assistants, found them most wanting to delegate tests and natural-language artifacts such as docstrings, and naming trust, company policy and missing project context as reasons not to use an assistant.'
     },
     {
-        setup: 'A grounded theory of 20 programmers using 2022 Copilot names two modes of interaction.',
+        setup: 'Copilot users show two modes in one study, and a 2023 survey asks 410 developers which they use.',
         question: 'Which mode did developers use most?',
         a: 'Exploration mode',
         b: 'Review mode',
@@ -818,7 +800,7 @@ const aiWorkflowMidQuestions = [
         explanation: 'A meta-analysis of learning outcomes, g = 0.14 with an interval crossing zero, a randomized trial with 275 students and 2024 to 2025 ChatGPT, and a 2025 Copilot study agree: exercise scores rise while knowledge gain and comprehension do not.'
     },
     {
-        setup: 'Students over a semester pair with Copilot and ChatGPT, with a classmate, or work alone.',
+        setup: 'Over two years, 234 undergraduates pair with GPT-3.5 Turbo or Claude 3 Opus, pair with a classmate, or work alone.',
         question: 'How did motivation compare with working alone?',
         a: 'Lower with AI',
         b: 'Equal both ways',
@@ -851,7 +833,7 @@ const aiWorkflowMidQuestions = [
         explanation: '30 industrial developers by experience sampling and 131 by survey, 2025 to 2026, turned to generative AI instead of teammates for low-level technical questions and still sought colleagues for context, mentorship and social connection.'
     },
     {
-        setup: 'Developers explore code with a hierarchical map linked to LLM explanations in a 2025 study.',
+        setup: 'In a 2026 study, 16 developers explore code with LLM explanations linked to a visual map, or with chat.',
         question: 'Compared with chat alone, what did the map improve?',
         a: 'Typing speed',
         b: 'Build times',
@@ -994,7 +976,7 @@ const aiWorkflowMidQuestions = [
         explanation: '16 interviews with professionals who used LLM tools in early to mid 2023 found heavy use for implementation and debugging, little for requirements gathering and collaborative work, and generated code often discarded.'
     },
     {
-        setup: 'One rubric grades a course over four years, two before and two after generative AI tools arrived.',
+        setup: 'One rubric grades an engineering course in 2021 to 2022, before generative AI tools, and in 2023 to 2025, after them.',
         question: 'Where on the scale did later marks cluster?',
         a: 'Near the bottom',
         b: 'In the middle',

@@ -42,7 +42,7 @@ const aiWorkflowSeniorQuestions = [
             'spent typing code, so generating it touches a small part of the job.'
     },
     {
-        setup: 'Before a randomized trial of early-2025 AI tools, economists and machine learning experts forecast its result.',
+        setup: 'Before a randomized trial of early-2025 AI tools, experts forecast its result.',
         question: 'How did their forecasts compare with the measurement?',
         a: 'Close to right',
         b: 'Too pessimistic',
@@ -50,12 +50,10 @@ const aiWorkflowSeniorQuestions = [
         e: 'Slightly optimistic',
         mmr: 300,
         tags: ['Productivity & Measurement', 'Forecasting'],
-        explanation: 'Economists predicted 39% shorter completion times and machine learning experts 38% shorter. The trial ' +
-            'measured 19% longer. The developers themselves also believed they had been sped up. Expertise in AI or in ' +
-            'economics did not substitute for measuring.'
+        explanation: 'Experts forecast about 38% faster completion. The trial measured 19% longer. The developers themselves also believed they had been sped up. Expertise did not substitute for measuring.'
     },
     {
-        setup: 'A meta-analysis also pools studies of what AI coding assistance does to learning, measured by exam performance.',
+        setup: 'A meta-analysis pools studies of what AI coding assistance does to learning outcomes.',
         question: 'What effect on learning did it find?',
         a: 'Large positive',
         b: 'Large negative',
@@ -63,12 +61,10 @@ const aiWorkflowSeniorQuestions = [
         e: 'Moderate positive',
         mmr: 300,
         tags: ['Learning & Skill Formation', 'Meta-Analysis'],
-        explanation: 'The learning effect was g = 0.14 with a confidence interval running from -0.18 to 0.47, so it was not ' +
-            'significant, while the productivity effect in the same analysis was. A randomized trial with 275 students ' +
-            'showed the same split: higher exercise scores and no greater knowledge gain.'
+        explanation: 'The learning effect was g = 0.14 with an interval crossing zero, so it was not significant. A randomized trial with 275 students showed the same split: higher exercise scores and no greater knowledge gain.'
     },
     {
-        setup: 'High-school students practice mathematics with GPT-4, either through plain chat or through a tutor prompted to withhold answers.',
+        setup: 'Students practice with GPT-4, either through plain chat or through a tutor prompted to withhold answers.',
         question: 'Which group was hurt once access ended?',
         a: 'Both groups equally',
         b: 'Tutor group only',
@@ -76,24 +72,18 @@ const aiWorkflowSeniorQuestions = [
         e: 'Neither group',
         mmr: 300,
         tags: ['Learning & Skill Formation', 'Usage Patterns'],
-        explanation: 'With access, grades rose 48% for the plain interface and 127% for the tutor. Once access was removed, the ' +
-            'plain-chat group scored 17% lower than students who never had it, and the tutor safeguards largely removed ' +
-            'that harm. The domain is mathematics, not code, and the lesson about design carries: an assistant that hands ' +
-            'out answers becomes a crutch.'
+        explanation: 'Once access ended, the plain-chat group was harmed, and a tutor prompted to withhold answers largely removed that harm. How the assistant is used, not whether it is used, decides whether learning survives.'
     },
     {
         setup: 'A study sorts developers who used AI on two realistic change tasks by how they relied on it.',
-        question: 'Which reliance pattern finished fast without comprehension?',
+        question: 'Which reliance pattern was fastest and understood least?',
         a: 'Verifying each step',
         b: 'Seeking explanations',
         c: 'Following the assistant',
         e: 'Avoiding the assistant',
         mmr: 300,
         tags: ['Comprehension & Onboarding', 'Reliance'],
-        explanation: 'Three patterns emerged. Self-sufficient developers understood the code deeply, developers who gated on ' +
-            'understanding kept the concepts and let AI execute, and AI-steered developers finished quickly without ' +
-            'meaningful comprehension. Averaging AI users against non-users hid these differences, which is how a short-term ' +
-            'gain can mask a growing comprehension debt.'
+        explanation: 'In a study of 21 developers on change tasks, the AI-steered developers were fastest and least comprehending. A second study found users less able to explain their code, by 12.5% on technical questions.'
     },
     {
         setup: 'You measure how often an AI assistant solves LeetCode problems, a site of graded coding interview problems, grouped by difficulty.',
@@ -104,9 +94,7 @@ const aiWorkflowSeniorQuestions = [
         e: 'Falls slightly',
         mmr: 300,
         tags: ['Task & Setting Fit', 'Difficulty'],
-        explanation: 'Across 2,033 LeetCode problems, Copilot suggestions passed at 89.3% on easy problems, 72.1% on medium and ' +
-            '43.4% on hard. Real Java methods tell the same story: accuracy collapses once a method depends on code outside ' +
-            'its class. The harder or less contained the task, the less the tool delivers.'
+        explanation: 'Across 2,033 LeetCode problems, Copilot suggestions passed at 89.3% on easy problems and 43.4% on hard. Real Java methods tell the same story: accuracy falls sharply once a method depends on code outside its class. The harder or less contained the task, the less the tool delivers.'
     },
     {
         setup: 'An early study of an AI pair programmer tracks where developer time goes once a team adopts it.',
@@ -130,9 +118,7 @@ const aiWorkflowSeniorQuestions = [
         e: 'Time of year',
         mmr: 300,
         tags: ['Task & Setting Fit', 'Experienced Developers'],
-        explanation: 'The slowdown came from developers with about five years on large, high-standard projects. The large ' +
-            'speed-ups came from bounded, greenfield tasks with no prior familiarity to draw on. When the developer already ' +
-            'knows the code well, the assistant has less to add and more to check.'
+        explanation: 'The slowdown came from experienced developers on mature projects they knew well. The large speed-ups came from bounded greenfield tasks, the opposite setting.'
     },
     {
         setup: 'In one public-sector organization, Copilot adopters out-commit non-users. Their commit history goes back two years before adoption.',
@@ -256,15 +242,15 @@ const aiWorkflowSeniorQuestions = [
         explanation: 'A 2025 study on C and C++ files found that comments generated by an LLM pipeline guided by expert context improved developer comprehension by up to 13%, and developers preferred them to plain ChatGPT comments for most snippets. The gain belongs to the guided pipeline, not to an unguided chat assistant.'
     },
     {
-        setup: 'A systematic review covers 31 studies of AI-generated code explanations from 2022 to 2024 models.',
-        question: 'What weakness did the review find recurring?',
-        a: 'Excessive cost',
-        b: 'Slow responses',
-        c: 'Frequent inaccuracy',
-        e: 'Outdated syntax',
+        setup: 'A team plans to onboard newcomers to a 30,000-line legacy system with AI-generated explanations alone.',
+        question: 'How good an onboarding aid will those explanations be?',
+        a: 'Better than experts',
+        b: 'Equal to experts',
+        c: 'Weaker than experts',
+        e: 'Strong by itself',
         mmr: 300,
         tags: ['Comprehension & Onboarding', 'Code Explanations'],
-        explanation: 'A systematic review of 31 studies with 2022 to 2024 models found AI code explanations often inaccurate or unclear. An industrial study on a legacy system found expert-curated material beating AI explanations, 83% against 57% on comprehension quizzes.'
+        explanation: 'One industrial study on a 30,000-line legacy system, 2025 to 2026, found expert-curated material producing better comprehension than AI-generated explanations alone, 83% against 57% on quizzes. A systematic review of 31 studies found AI code explanations often inaccurate or unclear.'
     },
     {
         setup: 'GitHub Copilot arrives in open-source projects, and a panel study tracks what core developers do afterwards.',
@@ -322,15 +308,15 @@ const aiWorkflowSeniorQuestions = [
         explanation: 'In a 2026 controlled study with 40 developers, time pressure raised how much programming work was offloaded to AI by 43%, measured against a counterfactual. Usage counts and self-reports did not detect the rise. A preprint.'
     },
     {
-        setup: 'A longitudinal survey follows developers through months of AI assistant use and measures their flow and cognitive load.',
-        question: 'What held steady while flow and load eroded?',
-        a: 'Code quality',
-        b: 'Sleep hours',
-        c: 'Perceived productivity',
-        e: 'Team trust',
+        setup: 'In a controlled study, AI assistance cuts task time by 22%, yet stress and fatigue rise across the tasks.',
+        question: 'What builds up and drives that rise?',
+        a: 'Typing effort',
+        b: 'Task time',
+        c: 'Verification load',
+        e: 'Meeting load',
         mmr: 300,
         tags: ['Workload & Reliance', 'Cognitive Load'],
-        explanation: 'A longitudinal survey found flow and cognitive load eroding while perceived productivity held. In a controlled study with one fixed 2025 to 2026 model, AI cut task time by 22% while a verification load built up and raised stress and fatigue.'
+        explanation: 'One controlled study of 60 participants with a single fixed 2025 to 2026 model found AI cutting task time by 22% while a verification load built up and raised stress and fatigue across tasks. A verification-load index partly mediated the rising stress.'
     },
     {
         setup: 'After a 2026 Copilot rollout, engineers report more motivation and fewer hours, yet pull requests stay flat.',
@@ -873,7 +859,7 @@ const aiWorkflowSeniorQuestions = [
     },
     {
         setup: 'Researchers judge 686 ChatGPT conversations shared in GitHub issues against the outcome of each thread.',
-        question: 'Which request type rarely resolved the issue?',
+        question: 'Which request type was among the least helpful?',
         a: 'Code generation',
         b: 'Library recommendations',
         c: 'Code explanations',
@@ -1026,7 +1012,7 @@ const aiWorkflowSeniorQuestions = [
         explanation: 'One paper with three studies in coding classes and 21 observed lab sessions with 2023 tools found self-perceived learning benefit exceeding the measured benefit and struggling novices finishing with an illusion of competence.'
     },
     {
-        setup: 'Two learners solve Python graphing tasks with ChatGPT. One is eager to use it, the other is AI-literate.',
+        setup: 'Two learners with equal Python knowledge solve graphing tasks with ChatGPT. One is eager to use it, the other is AI-literate.',
         question: 'Whose problem solving will likely go better?',
         a: 'The eager one',
         b: 'Both the same',
@@ -1037,7 +1023,7 @@ const aiWorkflowSeniorQuestions = [
         explanation: 'A quasi-experiment on Python graphing tasks, 2024, ChatGPT, found success depending on AI literacy and programming language knowledge, not on how much learners intended to use it.'
     },
     {
-        setup: 'Undergraduates add features to an unfamiliar legacy web application with GitHub Copilot.',
+        setup: 'Graduate students add features to an unfamiliar codebase with GitHub Copilot.',
         question: 'What did Copilot do to their understanding of the code?',
         a: 'Improved it greatly',
         b: 'Improved it slightly',
