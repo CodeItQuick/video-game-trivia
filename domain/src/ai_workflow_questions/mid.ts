@@ -331,6 +331,204 @@ const aiWorkflowMidQuestions = [
         tags: ['Workload & Reliance', 'Pair Programming'],
         explanation: 'In a 2026 within-subjects study with 20 participants, adding a human peer to a human-AI pair cut reliance on AI-generated code and raised collaborative learning and social presence. The effect was strongest when the AI was shared, which raised the felt responsibility to understand a suggestion first.'
     },
+    {
+        setup: 'A 2025 survey of 238 developers models what predicts their adoption of generative AI tools.',
+        question: 'What predicted adoption intention together with trust?',
+        a: 'Team size',
+        b: 'Salary level',
+        c: 'Cognitive style',
+        e: 'Years of tenure',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'Structural equation modeling on 238 developers at GitHub and Microsoft, 2025, found trust together with cognitive style predicting adoption intention and then reported use. Risk tolerance, technophilic motivation and computer self-efficacy shaped adoption. Tools not named, self-report.'
+    },
+    {
+        setup: 'A 2025 practitioner survey asks organizations how they adopt generative AI in software work.',
+        question: 'What did organizations institutionalize most?',
+        a: 'Formal training',
+        b: 'AI governance',
+        c: 'Tool access',
+        e: 'Impact measurement',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A 2025 practitioner survey, a preprint with tools not named, found organizations institutionalizing tool access more than training or governance, and objective measurement of productivity and quality rare.'
+    },
+    {
+        setup: 'An IBM report says many developers who used watsonx Code Assistant in 2024 report a net productivity gain.',
+        question: 'What does the same study say about every user?',
+        a: 'All benefited equally',
+        b: 'All gained measurably',
+        c: 'Most, not all',
+        e: 'All lost time',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Surveys of 669 IBM developers and 15 usability sessions with watsonx Code Assistant in 2024 found a net productivity increase reported often, but not every user experienced the benefit. The gains are perceived, not measured.'
+    },
+    {
+        setup: 'Two firms buy the same AI pair-coding tool in 2024, and one gains far more productivity.',
+        question: 'What does a cross-firm study tie the gain to?',
+        a: 'Licenses alone',
+        b: 'Office location',
+        c: 'AI capabilities',
+        e: 'Company age',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A cross-sectional sample of global firms in 2024 found the productivity gain from AI pair coding depending on the firm\'s AI capabilities: data, skills upgrade and AI governance. Buying the same licenses does not buy the same gain.'
+    },
+    {
+        setup: 'Requirements engineering professionals at one manufacturer use generative AI on tasks of varying complexity in 2026.',
+        question: 'Where did AI raise requirements quality most?',
+        a: 'Complex tasks',
+        b: 'Medium tasks',
+        c: 'Simpler tasks',
+        e: 'Complex and medium',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Requirements'],
+        explanation: 'An online experiment with 41 requirements engineering professionals at one manufacturing company, 2026, found generative AI cutting task time at every complexity level and raising requirements quality mainly on the simpler tasks. Not randomized, tool not named.'
+    },
+    {
+        setup: 'German developers interviewed and surveyed in 2026 name the barriers to using generative AI in their work.',
+        question: 'What was the largest barrier?',
+        a: 'Licence cost',
+        b: 'Slow responses',
+        c: 'Limited context',
+        e: 'Language support',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: '18 interviews and a survey of 109 German developers, 2026, tools not named, found limited awareness of project context the largest barrier. Experience level moderated the perceived benefit, and organization size shaped tool choice.'
+    },
+    {
+        setup: 'Users of NetLogo, a niche agent-based modeling language, try ChatGPT and a purpose-built assistant in 2024.',
+        question: 'Who reported more benefit from the LLM assistant?',
+        a: 'The novices',
+        b: 'Both equally',
+        c: 'The experts',
+        e: 'Neither group',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Languages'],
+        explanation: '30 interviews with users of ChatGPT and a purpose-built NetLogo assistant, 2024, GPT-era models, found experts reporting more benefit than novices and more willing to adopt it. The authors trace the gap to knowledge that novices lack. Perceived benefit only.'
+    },
+    {
+        setup: 'You analyze developer conversations with ChatGPT that were shared on GitHub from 2023 to 2024.',
+        question: 'Which activities did they serve far more than others?',
+        a: 'Requirements and design',
+        b: 'Testing and deployment',
+        c: 'Implementation and maintenance',
+        e: 'Planning and documentation',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: '2,547 shared ChatGPT conversation links, May 2023 to June 2024, were short and task-focused and served implementation and maintenance far more than other activities. Code generation and code modification were the most common tasks. Observational, shared conversations only.'
+    },
+    {
+        setup: 'In a 2024 study, college students get ChatGPT either with guiding prompts or with no guidance.',
+        question: 'What did the unguided students tend to do?',
+        a: 'Debug it themselves',
+        b: 'Ask deeper questions',
+        c: 'Paste in code',
+        e: 'Code it themselves',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
+        explanation: 'A randomized 2024 study with 30 college students found those given guiding prompts writing and debugging code themselves and asking more complex questions, while unguided students pasted their code into ChatGPT and asked new questions there. Small.'
+    },
+    {
+        setup: 'Learners solve Python graphing problems with ChatGPT in a 2024 quasi-experiment.',
+        question: 'Which factor did not predict their success?',
+        a: 'AI literacy',
+        b: 'Language knowledge',
+        c: 'Usage intention',
+        e: 'Literacy and knowledge',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A 2024 quasi-experiment on Python graphing tasks with ChatGPT found problem-solving success depending on AI literacy and knowledge of the programming language, not on how much learners intended to use it. Learners, not professionals.'
+    },
+    {
+        setup: 'An undergraduate class gets structured guidance on how to use an LLM for its assignments in 2023 to 2024.',
+        question: 'What happened to pasting whole assignment questions?',
+        a: 'It rose',
+        b: 'It doubled',
+        c: 'It fell',
+        e: 'It stayed level',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: 'A classroom study with 145 undergraduates and an experiment with 356 online participants, 2023 to 2024, GPT-era models, found structured guidance cutting random queries and the pasting of whole assignment questions. Direct LLM answers improved performance only marginally.'
+    },
+    {
+        setup: 'Developers new to an open-source project use a project-specific LLM question-answering tool in 2025.',
+        question: 'What did the tool help them write better?',
+        a: 'Commit messages',
+        b: 'Release notes',
+        c: 'Resolution plans',
+        e: 'Code reviews',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Open Source'],
+        explanation: 'A 2025 case study on two open-source projects and an experiment with 10 developers found an author-built project-specific question-answering tool helping newcomers write better plans for resolving real issues. Small, model not named.'
+    },
+    {
+        setup: 'Developers debug an unfamiliar Java codebase with code tours written by open-weight LLMs in 2026.',
+        question: 'Which perceived author raised their trust?',
+        a: 'AI authors',
+        b: 'Neither author',
+        c: 'Human authors',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A 2026 think-aloud study with 26 developers, a preprint, found developers trusting tour descriptions they believed a human wrote more than the ones they believed were AI-generated. The tours came from open-weight LLMs on real Java bugs.'
+    },
+    {
+        setup: 'An LLM grades students\' plain-English code explanations in 2025 by generating code from them.',
+        question: 'How did some students change their explanations?',
+        a: 'Stated the purpose',
+        b: 'Added test cases',
+        c: 'Recited the code',
+        e: 'Drew flow diagrams',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Assessment'],
+        explanation: '177 attempts from 21 students on four explain-in-plain-English exercises, 2025, found some students dropping the purpose and reciting the code line by line once an LLM graded by generating code. Some misconceptions were reinforced. Small, LLM not named.'
+    },
+    {
+        setup: 'First-year computing students get either one generic LLM explanation of a program or several aspect-focused ones in 2026.',
+        question: 'How did comprehension accuracy compare?',
+        a: 'Generic was higher',
+        b: 'Both were equal',
+        c: 'Several were higher',
+        e: 'Several were lower',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A randomized 2026 study with 971 first-year computing students, a preprint, found several aspect-focused LLM explanations raising open-ended comprehension accuracy by about 7.7% over one generic explanation, with no rise in cognitive load. Both arms used an LLM.'
+    },
+    {
+        setup: 'Novices program under time pressure with AI-driven development environments in a 2026 study.',
+        question: 'What did following the AI go with?',
+        a: 'Weaker performance',
+        b: 'Lower trust',
+        c: 'Stronger performance',
+        e: 'More errors',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'A 2026 preprint with 27 novices at two sites found that trust did not predict how much they followed the AI tool. Following it went with stronger performance, and stronger performance raised trust. Small.'
+    },
+    {
+        setup: 'A 2026 survey asks working developers with under four years of experience about their generative AI use.',
+        question: 'What did their AI use raise?',
+        a: 'Job satisfaction',
+        b: 'Team conflict',
+        c: 'Cognitive offloading',
+        e: 'AI literacy',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 96 novice developers found generative AI use raising cognitive offloading with no significant direct effect on job satisfaction. AI literacy strengthened the link between offloading and critical thinking. Cross-sectional and self-reported.'
+    },
+    {
+        setup: 'A 2025 study collects 936 examples from 319 knowledge workers who use generative AI.',
+        question: 'Which confidence went with less critical thinking?',
+        a: 'Confidence in self',
+        b: 'Neither kind',
+        c: 'Confidence in AI',
+        e: 'Both kinds',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'A 2025 study of 319 knowledge workers and 936 examples found that more confidence in generative AI went with less critical thinking on AI-assisted tasks, and more self-confidence went with more. Not developers only, self-report.'
+    },
 ];
 
 export default aiWorkflowMidQuestions;

@@ -336,5 +336,203 @@ const aiWorkflowJuniorQuestions = [
         tags: ['Workload & Reliance', 'Trust'],
         explanation: 'In a 2023 to 2024 class with a GPT-based assistant, 92% of the students shown an incorrect AI answer got the question wrong, and most pasted the answer in unchanged. With 432 students and a 2025 to 2026 chatbot, higher trust went with accepting more planted errors. Students, not professionals.'
     },
+    {
+        setup: 'Researchers survey developers at GitHub and Microsoft in 2025 about what makes them trust generative AI tools.',
+        question: 'Which factor shaped their trust in the tools?',
+        a: 'Brand reputation',
+        b: 'Peer popularity',
+        c: 'Output quality',
+        e: 'Subscription price',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A 2025 survey of 238 developers at GitHub and Microsoft, analysed with structural equation modeling, found trust in generative AI following output quality, functional value and goal maintenance. Trust and cognitive style then predicted adoption intention and reported use. The tools are not named, and the data are self-report.'
+    },
+    {
+        setup: 'A company rolls out GitHub Copilot. Engineers report more motivation and work fewer hours.',
+        question: 'What happened to monthly pull requests and lines of code?',
+        a: 'About 50% higher',
+        b: 'About 25% higher',
+        c: 'About the same',
+        e: 'Roughly double',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A 2026 field study of one enterprise GitHub Copilot rollout, with surveys, usage data and engineering metrics, found engineers reporting more motivation and perceived skill and working fewer hours. Monthly pull requests and lines of code did not rise significantly. The authors call it an efficiency-throughput gap. One company.'
+    },
+    {
+        setup: 'IBM surveys 669 developers who use watsonx Code Assistant, an enterprise LLM code assistant, in 2024.',
+        question: 'What did the surveys find about productivity?',
+        a: 'Uniform large gain',
+        b: 'Uniform net loss',
+        c: 'Uneven net gain',
+        e: 'Uneven net loss',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Surveys of two cohorts of 669 IBM developers and 15 usability sessions with watsonx Code Assistant in 2024 found developers often reporting a net productivity increase, but not every user experienced the benefit. The gain is perceived, not measured.'
+    },
+    {
+        setup: 'In early 2026, tens of thousands of Microsoft engineers get access to Claude Code and GitHub Copilot CLI.',
+        question: 'How did first use of the agents mainly spread?',
+        a: 'Management mandates',
+        b: 'Formal training',
+        c: 'Social networks',
+        e: 'Email campaigns',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A preprint on a four-month rollout of command-line coding agents in early 2026, Claude Code and GitHub Copilot CLI, found first use spreading mainly through social networks. Retention followed coding activity more than demographics, and adopters merged about 24% more pull requests, an output proxy.'
+    },
+    {
+        setup: 'Professionals who used ChatGPT-era LLM tools in 2023 describe which parts of their work they used them for.',
+        question: 'Where did they use the LLMs heavily?',
+        a: 'Requirements and planning',
+        b: 'Collaboration and meetings',
+        c: 'Implementation and debugging',
+        e: 'Requirements and collaboration',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'Sixteen interviews with professionals who used LLM tools in early to mid 2023 found heavy use for implementation and debugging and little use for requirements gathering and collaborative work. They often discarded the generated code. Self-report from ChatGPT-era tools.'
+    },
+    {
+        setup: 'Researchers study 2,547 developer conversations with ChatGPT that were shared on GitHub between 2023 and 2024.',
+        question: 'How long were most of these conversations?',
+        a: 'Over ten turns',
+        b: 'Around twenty turns',
+        c: 'Under four turns',
+        e: 'Over fifty turns',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'An analysis of 2,547 shared ChatGPT conversation links, May 2023 to June 2024, found them short and task-focused, mostly one to three turns, and serving implementation and maintenance far more than other activities. It covers only conversations that developers chose to share.'
+    },
+    {
+        setup: 'In a 2025 survey, 72 practitioners who use generative AI rate how reliable it is for different tasks.',
+        question: 'Which use did they rate most reliable?',
+        a: 'Complex code generation',
+        b: 'Production debugging',
+        c: 'Documentation work',
+        e: 'Architecture design',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'A 2025 survey of 72 practitioners, a preprint with tools not named, found documentation rated the most reliable use of generative AI, and complex code generation and debugging the hardest. The more proficient practitioners also used it for debugging and code review. Self-report.'
+    },
+    {
+        setup: 'Two groups of students solve programming tasks in 2023, one with ChatGPT and one with Stack Overflow.',
+        question: 'Which task type went better with Stack Overflow?',
+        a: 'Algorithmic tasks',
+        b: 'Library tasks',
+        c: 'Bug-fix tasks',
+        e: 'Library and algorithmic',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'An exploratory 2023 user study, a preprint, found ChatGPT giving better code on algorithmic and library tasks and faster only on algorithmic ones, while Stack Overflow did better on debugging. The groups were small and not randomized. The task decides the benefit.'
+    },
+    {
+        setup: 'Students in a 2025 programming course teach a ChatGPT agent as if it were their tutee.',
+        question: 'Which outcome showed no gain?',
+        a: 'Programming knowledge',
+        b: 'Code readability',
+        c: 'Error correction',
+        e: 'Knowledge and readability',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'A 2025 quasi-experiment with ChatGPT as a teachable agent found students gaining more programming knowledge and writing more readable code, but their error-correction skill did not improve. The authors link that to ChatGPT writing correct code. Learners, not professionals.'
+    },
+    {
+        setup: 'Over seven weeks in 2025, programming students get ChatGPT support or none, and the researchers compare outcomes.',
+        question: 'What did ChatGPT support leave unchanged?',
+        a: 'Student motivation',
+        b: 'Student engagement',
+        c: 'Knowledge of programming',
+        e: 'Motivation and engagement',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'A randomized 2025 study with 83 sophomores in three arms found ChatGPT support raising motivation and engagement over seven weeks but making no difference to programming knowledge. Adding self-regulated learning strategies also raised self-efficacy. Learners, not professionals.'
+    },
+    {
+        setup: 'Novices in 2024 solve programming problems, some with ChatGPT running GPT-4o and some without it.',
+        question: 'Which group gained more on the post-test?',
+        a: 'Students with ChatGPT',
+        b: 'Both groups equally',
+        c: 'Students without ChatGPT',
+        e: 'Neither group',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A randomized study with 30 sophomores in July 2024, ChatGPT defaulting to GPT-4o, found the ChatGPT group finishing more problems and writing more advanced code, while the group without it gained significantly more on the post-test. Small, one rural university.'
+    },
+    {
+        setup: 'A first-year object-oriented programming course lets some students use ChatGPT on practical assignments in 2023 to 2024.',
+        question: 'Did ChatGPT on assignments shift exam results?',
+        a: 'Raised them sharply',
+        b: 'Lowered them sharply',
+        c: 'Barely moved them',
+        e: 'Doubled them',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'A controlled experiment with 182 students and 2023 to 2024 ChatGPT found its use on practical assignments making no significant difference to assignment grades or midterm results. One course. Access alone did not raise learning.'
+    },
+    {
+        setup: 'Students in a 2026 C and C++ course receive compiler error messages that ChatGPT enhanced with explanations.',
+        question: 'What improved over seven weeks?',
+        a: 'Compile times',
+        b: 'Code length',
+        c: 'Error understanding',
+        e: 'Test coverage',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Feedback'],
+        explanation: 'A 2026 controlled experiment in an undergraduate C and C++ course found ChatGPT-enhanced error feedback improving students\' understanding of compiler error messages and the precision of their fixes over seven weeks. Learners, not professionals.'
+    },
+    {
+        setup: 'A 2022 web development e-book adds code explanations generated by GPT-3, and students rate them.',
+        question: 'How did most students rate the explanations?',
+        a: 'Mostly unhelpful',
+        b: 'Mostly misleading',
+        c: 'Mostly helpful',
+        e: 'Mostly ignored',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In one 2022 web development course, most students rated the GPT-3 code explanations in the e-book helpful, and their use varied with code complexity, snippet length and explanation type. Perceived help, not measured comprehension.'
+    },
+    {
+        setup: 'Programmers in a 2022 within-subjects study solve tasks both with and without Copilot.',
+        question: 'How did Copilot change their completion time?',
+        a: 'Cut it sharply',
+        b: 'Halved it',
+        c: 'Left it unimproved',
+        e: 'Cut it moderately',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'A within-subjects study with 24 participants and 2022 Copilot found that Copilot did not improve completion time or success rate. Programmers often could not understand, edit or debug its snippets, and most still preferred to use it. Small, and an early generation.'
+    },
+    {
+        setup: 'Upper-division students work on a legacy code base with 2025 GitHub Copilot for ten days.',
+        question: 'What was their main reason to trust it less?',
+        a: 'Slow responses',
+        b: 'Licence costs',
+        c: 'Incorrect suggestions',
+        e: 'Privacy worries',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: '71 upper-division students surveyed after one hour and after ten days with 2025 GitHub Copilot trusted it more over time, and incorrect suggestions were their main reason for trusting it less.'
+    },
+    {
+        setup: 'A 2026 quasi-experiment compares how undergraduates with and without LLM assistants work through programming tasks.',
+        question: 'How did students with AI help enter a task?',
+        a: 'Through documentation',
+        b: 'Through templates',
+        c: 'Through AI',
+        e: 'Through experimentation',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 157 undergraduates and a quasi-experiment with 20 of them found students with AI help entering tasks through the AI, copying its output across and debugging through the AI. Students without it relied on documentation, templates and trial and error. Students, not professionals.'
+    },
+    {
+        setup: 'Researchers who code describe in a 2025 survey how they check AI-written code and how far they trust it.',
+        question: 'How did experience relate to trusting the AI?',
+        a: 'Experts trusted more',
+        b: 'Trust stayed equal',
+        c: 'Novices trusted more',
+        e: 'Nobody trusted it',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: '527 free-text accounts from a 2025 survey of researchers who code found that most simply run AI-written code, with automated tests and peer review rare, and less experienced programmers trusting the AI more than themselves. Not professional software teams.'
+    },
 ];
 exports.default = aiWorkflowJuniorQuestions;

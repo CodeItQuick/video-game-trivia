@@ -63,8 +63,10 @@ describe('the floor under each AI-Assisted Workflow category', () => {
     // bought cannot be quietly spent later. QUIZ-411 filed it at 6, the size
     // of Learning & Skill Formation after the retag in QUIZ-410. QUIZ-417
     // raised it to 22, the size of Task & Setting Fit, Learning & Skill
-    // Formation and Comprehension & Onboarding after round 1.
-    const QUESTIONS_PER_CATEGORY = 22;
+    // Formation and Comprehension & Onboarding after round 1. QUIZ-419 raised
+    // it to 36, the size of Learning & Skill Formation and Comprehension &
+    // Onboarding after round 2.
+    const QUESTIONS_PER_CATEGORY = 36;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

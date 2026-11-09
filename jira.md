@@ -21024,8 +21024,46 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-419 · Grow the AI-Assisted Workflow bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-417
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 112 to 184.** The floor is ratcheted to 36. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 10 | 10 | 9 | 9 | 38 |
+| Task & Setting Fit | 9 | 9 | 9 | 10 | 37 |
+| Learning & Skill Formation | 9 | 9 | 9 | 9 | 36 |
+| Comprehension & Onboarding | 9 | 9 | 9 | 9 | 36 |
+| Workload & Reliance | 9 | 9 | 10 | 9 | 37 |
+
+**Zero empty cells of 20, floor 36, tier spread 1.00x.** Each of the 30 newest
+rows, `-99` to `-128`, now keys two questions in two tiers. The other 12
+questions key a claim a second time: `-62`, `-75`, `-78`, `-81`, `-83`, `-85`,
+`-86`, `-87`, `-90`, `-92`, `-96` and `-98`. All 113 keyable claims now key a
+question: 50 key one, 55 key two and 8 key three, and no claim rose above
+three. `claim-usage.mjs` reports zero at the ceiling of five in every line.
+Two new questions record a folklore distractor (`-27` and `-15`). `-56` and
+`-61` still serve none, so the folklore test literal is unchanged.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma this round. The first
+gate run flagged 11 lengths, 20 short-form shapes and 16 parallelism shapes.
+Those drafts were rewritten in the builder and appended again from a clean
+tree, so the levelling script had no length work. Length, short form, friction,
+parallelism and stems now read 0 on all 184 questions, and no file holds an em
+or en dash. The hand read changed four answers: two distractors through
+`level-answers.mjs --from 29` (mid `#45` offered `Critical thinking`, which the
+`-126` row does not rule out, and staff `#30` offered `Late merges`, which a
+rise in volume could make true), and two keys (mid `#34` to `Limited context`,
+because `Context awareness` read as the opposite of the barrier, and senior
+`#37` to `Matched the control`, because `Stayed level` read as no learning at
+all). Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-417 apply, less the
@@ -24731,7 +24769,7 @@ L4, as `evidence-based-practice-questions` defines it.
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |

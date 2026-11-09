@@ -330,5 +330,203 @@ const aiWorkflowStaffQuestions = [
         tags: ['Workload & Reliance', 'Adoption'],
         explanation: 'In a randomized trial with a three-week diary study at a large company, 2024 tools, sustained use raised how useful and enjoyable developers found AI tools but did not change how trustworthy they found the generated code. Rising usefulness ratings are not evidence that the code deserves less review.'
     },
+    {
+        setup: 'Practitioners at your company report cycle time and quality gains from generative AI tools.',
+        question: 'What does a 2025 survey find stays rare?',
+        a: 'Tool access',
+        b: 'Reported gains',
+        c: 'Objective measurement',
+        e: 'License purchases',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A 2025 practitioner survey, a preprint, found reported gains in cycle time, quality and productivity, while objective measurement of productivity and quality stayed rare. Organizations institutionalized tool access more than training or governance.'
+    },
+    {
+        setup: 'Copilot raised project-level contributions in open-source projects by 5.9% in 2022 to 2023.',
+        question: 'What rose alongside the contributions?',
+        a: 'Test failures',
+        b: 'Fork counts',
+        c: 'Coordination time',
+        e: 'Star counts',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Open Source'],
+        explanation: 'GitHub Copilot usage data joined to public project data, 2022 to 2023, found project-level contributions up 5.9% while coordination time rose 8%. Peripheral developers gained less output and more coordination time than core developers. Timely merges still rose. A 2024 preprint.'
+    },
+    {
+        setup: 'Seven European software companies adopt ChatGPT-era and Copilot-era tools, and researchers follow them over time.',
+        question: 'Which adoption challenge do they name as key?',
+        a: 'Hardware shortages',
+        b: 'Vendor lock-in',
+        c: 'Impact measurement',
+        e: 'Licence pricing',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A 2025 multiple case study of seven European companies, with 15 interviews and longitudinal observation, found the difficulty of measuring the positive impact of generative AI named as a key adoption challenge.'
+    },
+    {
+        setup: 'You plan where to push generative AI first, and a 2025 practitioner survey reports who uses it beyond documentation.',
+        question: 'Who also used it for debugging and review?',
+        a: 'The least proficient',
+        b: 'Only newcomers',
+        c: 'The more proficient',
+        e: 'Only managers',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'A 2025 survey of 72 practitioners, a preprint, found documentation rated the most reliable use and complex code generation and debugging the hardest. The more proficient practitioners also used generative AI for debugging and code review.'
+    },
+    {
+        setup: 'You set generative AI policy for German engineering teams in both small and large companies.',
+        question: 'What did organization size shape?',
+        a: 'Hiring rates',
+        b: 'Salary levels',
+        c: 'Tool choice',
+        e: 'Team morale',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: '18 interviews and a survey of 109 German developers, 2026, tools not named, found organization size shaping tool choice and intensity of use, experience moderating the perceived benefit, and missing project context the largest barrier.'
+    },
+    {
+        setup: 'You deploy an LLM assistant for NetLogo, a niche modeling language, to experts and novices alike.',
+        question: 'Why did novices report less benefit?',
+        a: 'Slower hardware',
+        b: 'Older models',
+        c: 'Knowledge gaps',
+        e: 'Stricter policies',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Languages'],
+        explanation: '30 interviews with users of ChatGPT and a purpose-built NetLogo assistant, 2024, found experts reporting more benefit than novices. The authors trace the gap to the knowledge that novices lack. Perceived benefit only.'
+    },
+    {
+        setup: 'Your team members say they keep AI out of security-critical and system-defining work.',
+        question: 'What reason do interviewed developers give?',
+        a: 'Tool cost',
+        b: 'Slow output',
+        c: 'Own accountability',
+        e: 'Vendor rules',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Accountability'],
+        explanation: '11 interviews with developers in teams, 2026, tools not named, found AI used mainly for low-complexity, low-accountability tasks and deliberately limited in security-critical or system-defining work, because the developers hold responsibility for correctness themselves.'
+    },
+    {
+        setup: 'You give students ChatGPT for a programming course and consider guiding prompts, as a 2024 trial did.',
+        question: 'What did the guided students do?',
+        a: 'Pasted in code',
+        b: 'Skipped debugging',
+        c: 'Debugged code themselves',
+        e: 'Copied full solutions',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
+        explanation: 'A randomized 2024 study with 30 college students found those given guiding prompts writing and debugging code themselves and asking more complex questions. Unguided students pasted their code into ChatGPT. Small.'
+    },
+    {
+        setup: 'You plan a ChatGPT programming module and measure how much learners intend to use it.',
+        question: 'What does a 2024 study say predicts success instead?',
+        a: 'Usage intention',
+        b: 'Typing speed',
+        c: 'AI literacy',
+        e: 'Session length',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A 2024 quasi-experiment on Python graphing tasks with ChatGPT found success depending on AI literacy and knowledge of the programming language, not on intention to use. Learners, not professionals.'
+    },
+    {
+        setup: 'Your course offers direct LLM answers, and you weigh structured guidance on LLM use instead.',
+        question: 'How much did direct answers improve performance?',
+        a: 'Very substantially',
+        b: 'Doubled it',
+        c: 'Only marginally',
+        e: 'Not at all',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: 'A classroom study with 145 undergraduates and an experiment with 356 online participants, 2023 to 2024, GPT-era models, found direct LLM answers improving performance only marginally, while structured guidance cut random queries and pasted assignment questions.'
+    },
+    {
+        setup: 'You onboard newcomers to two open-source projects with a project-specific LLM question-answering tool.',
+        question: 'What did a 2025 experiment find it improved?',
+        a: 'Review speed',
+        b: 'Test coverage',
+        c: 'Resolution plans',
+        e: 'Commit volume',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: 'A 2025 case study on two open-source projects and an experiment with 10 developers found the author-built tool helping newcomers write better plans for resolving real issues. Small, model not named.'
+    },
+    {
+        setup: 'You use LLMs to rate the quality of LLM-written code tours before you show them to developers.',
+        question: 'How reliable were LLM ratings of tour quality?',
+        a: 'Highly reliable',
+        b: 'Perfectly reliable',
+        c: 'Quite unreliable',
+        e: 'Reliable enough',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A 2026 think-aloud study with 26 developers and tours from open-weight LLMs on real Java bugs, a preprint, found LLM ratings of tour quality unreliable. Developers also trusted descriptions they believed human-written more.'
+    },
+    {
+        setup: 'You consider grading code explanations by having an LLM generate code from them, as a 2025 study did.',
+        question: 'What did the study see reinforced in some students?',
+        a: 'Correct models',
+        b: 'Good habits',
+        c: 'Student misconceptions',
+        e: 'Code style',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Assessment'],
+        explanation: '177 attempts from 21 students on explain-in-plain-English exercises, 2025, found that grading by generated code led some students to recite code line by line and reinforced some misconceptions. Small, LLM not named.'
+    },
+    {
+        setup: 'You plan to raise novices\' trust in an AI tool so they follow its suggestions under time pressure.',
+        question: 'What raised the novices\' trust in the tool?',
+        a: 'Tool branding',
+        b: 'Peer advice',
+        c: 'Stronger performance',
+        e: 'Longer sessions',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'A 2026 preprint with 27 novices at two sites found that trust did not predict how much they followed the AI tool. Following it went with stronger performance, and stronger performance raised trust. Small.'
+    },
+    {
+        setup: 'A 2026 quasi-experiment watches students with LLM assistants work through and debug programming tasks.',
+        question: 'What did they debug through?',
+        a: 'Through documentation',
+        b: 'Through classmates',
+        c: 'Through AI',
+        e: 'Through trial runs',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 157 undergraduates and a quasi-experiment with 20 found students with AI help entering tasks through the AI, copying its output across and debugging through the AI. Students without it relied on documentation, templates and trial and error.'
+    },
+    {
+        setup: 'Your junior developers offload more thinking to generative AI, and you consider AI literacy training.',
+        question: 'Which link to offloading did AI literacy strengthen?',
+        a: 'Satisfaction link',
+        b: 'Productivity link',
+        c: 'Critical-thinking link',
+        e: 'Learning link',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A 2026 survey of 96 developers with under four years of experience found AI use raising cognitive offloading, with no significant direct effect on job satisfaction, and AI literacy strengthening the link between offloading and critical thinking. Cross-sectional.'
+    },
+    {
+        setup: 'You want engineers to stay critical when they use generative AI on everyday tasks.',
+        question: 'Which confidence went with more critical thinking?',
+        a: 'Confidence in AI',
+        b: 'Neither kind',
+        c: 'Own self-confidence',
+        e: 'Both kinds',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'A 2025 study of 319 knowledge workers and 936 examples found more self-confidence going with more critical thinking and more confidence in generative AI going with less. Not developers only, self-report.'
+    },
+    {
+        setup: 'You expect students with prior AI experience to stay engaged though they trust and use AI routinely.',
+        question: 'What does a 2026 survey of 299 students find?',
+        a: 'Full protection',
+        b: 'Partial protection',
+        c: 'Zero protection',
+        e: 'Higher engagement',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'A 2026 survey of 299 STEM students found routine, trusting use of generative AI going with lower cognitive engagement, and prior AI experience did not protect them. Students with higher risk tolerance and self-efficacy were more affected. Cross-sectional.'
+    },
 ];
 exports.default = aiWorkflowStaffQuestions;
