@@ -50,7 +50,7 @@
 | E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
-| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -20585,6 +20585,22 @@ Measured on 2026-11-01, before any change:
 | Claims | **31**: 3 `strong`, 20 `moderate`, 5 `folklore` |
 | Keyable claims | **23** |
 
+**E32 is complete, 2026-11-09.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each, 20 a cell. The ledger holds 128 rows at L4,
+with 113 keyable (3 `strong`, 110 `moderate`), 9 folklore, 4 contested and 2
+retired. It started at 23 keyable and 5 folklore. Six research passes ran 44
+queries, for 8 passes and 52 queries in all. Every one of the 400 questions
+keys a `strong` or `moderate` claim, at **3.54 questions a claim** over 113
+keyed claims, and no claim keys more than four. 25 folklore distractor
+references cover all 9 folklore rows. The epic filed QUIZ-590 to QUIZ-594.
+QUIZ-593 and QUIZ-594 are done, and QUIZ-590 to QUIZ-592 stay open. Four
+reviewers read every key against its claim. The review found no wrong key, and
+it fixed 40 questions in place, two of them keyed to a Boundary side note.
+**Productivity & Measurement, Comprehension & Onboarding and Workload &
+Reliance are nearest their ceiling**, tied at 22 claims and 30 free slots
+each. The next pass on this bank starts on those three lines, and it needs
+research first.
+
 The tier order is junior, mid, senior, staff, which is the order
 `AIWorkflowQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
 extreme. The ledger sits at L2 and its claims spread over every candidate
@@ -21217,6 +21233,35 @@ compare against a human partner; and staff `#93` dropped `Lower AI usage`.
 Senior `#100` was moved from `-123` to `-40`, because all three findings
 of `-123` already carry a question. Entry diff **72 added, 0 changed, 0
 removed**.
+
+**The full review read all 400 questions** against the keyed claim and its
+boundary. Four read-only reviewers took one tier each. They found no wrong
+key and 40 findings, and every finding was fixed in place, with no index,
+claim reference or category moved:
+
+- Junior 9: `#3`, `#4`, `#5`, `#8`, `#28`, `#48`, `#98` and `#100` lost a
+  fact the row does not state, and `#74` option a now names the
+  teaching-assistant group
+- Mid 14: `#1`, `#3`, `#4`, `#5`, `#7`, `#8`, `#9`, `#10`, `#24` and `#89`
+  lost a fact or a wrong span, `#31` now keys `Uneven benefit`, and the
+  setups of `#71`, `#73` and `#76` now name the study that answers the
+  question
+- Senior 11: `#4`, `#5`, `#6`, `#7`, `#8`, `#10` and `#93` lost a fact,
+  `#78` asks for the least helpful request type, and `#92` holds language
+  knowledge equal. `#22` and `#28` keyed a Boundary side note, and now key
+  the claim text of `-18` and `-09`
+- Staff 6: `#5`, `#7`, `#9`, `#23` and `#78` lost a fact, and `#46` now
+  keys `Lower engagement`
+
+The rewrites of senior `#22` and `#28` differ from the reviewer drafts,
+which repeated junior `#94` and mid `#4`. Mid `#31` and staff `#46` took a
+different option wording from the drafts, and mid `#71` and `#76` took
+shorter setups, so that the short-form, parallelism and friction gates
+pass. Entry diff against round 5 reads **4 added, 0 changed, 4 removed**,
+the four reworded senior stems. Length, short form, friction, parallelism and
+stems read 0 on all 400 questions, no near-duplicate pair is reported, and no
+file holds an em or en dash. Domain 541 and server 329 passing, the domain
+build is clean and the domain linter reports 0 errors.
 **Discovered by:** planning E32 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E32 row
