@@ -6,7 +6,8 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * both the group and the order, so a new order is an edit here alone. An area
  * with no entry lists its lessons in `allLessons` order, under no heading.
  * The Prompting order and its reasons are in
- * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585).
+ * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
+ * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -20,7 +21,16 @@ const [chainOfThought, formatWording, instructionsExamples, personasTone, multiT
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
         agenticGroup(loopsTools, [
-            'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'tool-selection',
+            'what-drives-agent-result', 'why-agents-fail', 'tool-selection', 'tool-returns-and-server-claims',
+            'agent-loop-cost',
+        ]),
+        agenticGroup(contextMemory, [
+            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps',
+            'how-agents-use-skills',
+        ]),
+        agenticGroup(delegationOversight, [
+            'step-by-step-or-all-at-once', 'later-turn-breaks', 'who-catches-the-misalignment',
+            'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted',
         ]),
         agenticGroup(verificationBenchmarks, [
             'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier',
@@ -30,15 +40,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost',
             'what-an-approval-covers',
         ]),
-        agenticGroup(contextMemory, [
-            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills',
-        ]),
-        agenticGroup(delegationOversight, [
-            'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in',
-            'recovering-a-run-that-drifted', 'later-turn-breaks',
-        ]),
         agenticGroup(multiAgent, [
-            'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'group-of-agents',
+            'group-of-agents', 'when-a-team-of-agents-helps', 'parallel-agents-in-one-repository',
+            'what-orchestration-costs',
         ]),
     ],
     prompting: [

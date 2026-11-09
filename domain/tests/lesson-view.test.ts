@@ -128,12 +128,12 @@ describe('lessonSummaries groups', () => {
 });
 
 describe('lessonSummaries Agents & Tool Use groups', () => {
-    it('puts the six Agents & Tool Use groups in order on real data', () => {
+    it('puts the six Agents & Tool Use groups in reading order on real data', () => {
         const titles = lessonSummaries(allLessons, 'agentic_coding', citationsByStem).map(s => s.group);
 
         expect([...new Set(titles)]).toEqual([
-            'Agent Loops & Tools', 'Verification & Benchmarks', 'Guardrails & Permissions',
-            'Context Files & Memory', 'Delegation & Oversight', 'Multi-Agent Coordination',
+            'Agent Loops & Tools', 'Context Files & Memory', 'Delegation & Oversight',
+            'Verification & Benchmarks', 'Guardrails & Permissions', 'Multi-Agent Coordination',
         ]);
     });
 });

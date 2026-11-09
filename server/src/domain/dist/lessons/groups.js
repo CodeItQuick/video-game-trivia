@@ -10,7 +10,16 @@ const [chainOfThought, formatWording, instructionsExamples, personasTone, multiT
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
-            'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'tool-selection',
+            'what-drives-agent-result', 'why-agents-fail', 'tool-selection', 'tool-returns-and-server-claims',
+            'agent-loop-cost',
+        ]),
+        agenticGroup(contextMemory, [
+            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps',
+            'how-agents-use-skills',
+        ]),
+        agenticGroup(delegationOversight, [
+            'step-by-step-or-all-at-once', 'later-turn-breaks', 'who-catches-the-misalignment',
+            'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted',
         ]),
         agenticGroup(verificationBenchmarks, [
             'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier',
@@ -20,15 +29,9 @@ exports.lessonGroups = {
             'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost',
             'what-an-approval-covers',
         ]),
-        agenticGroup(contextMemory, [
-            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills',
-        ]),
-        agenticGroup(delegationOversight, [
-            'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in',
-            'recovering-a-run-that-drifted', 'later-turn-breaks',
-        ]),
         agenticGroup(multiAgent, [
-            'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'group-of-agents',
+            'group-of-agents', 'when-a-team-of-agents-helps', 'parallel-agents-in-one-repository',
+            'what-orchestration-costs',
         ]),
     ],
     prompting: [
