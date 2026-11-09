@@ -21170,8 +21170,53 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-422 · Grow the AI-Assisted Workflow bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-421
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 328 to 400.** The floor is ratcheted to 80. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 20 | 20 | 20 | 20 | 80 |
+| Task & Setting Fit | 20 | 20 | 20 | 20 | 80 |
+| Learning & Skill Formation | 20 | 20 | 20 | 20 | 80 |
+| Comprehension & Onboarding | 20 | 20 | 20 | 20 | 80 |
+| Workload & Reliance | 20 | 20 | 20 | 20 | 80 |
+
+**Zero empty cells of 20, every cell at 20, tier spread 1.00x.** The 11
+claims at two questions each gained one, so no keyable claim is below three.
+The other 61 new questions took 61 claims from three to four. Of the 113
+keyable claims, 52 key three questions and 61 key four, and no claim is above
+four against a ceiling of five. Each new question sits in a tier that its
+claim did not use yet. `-38` gained a junior question that keys only the
+direction of the mentorship effect. Each question keys the claim text of its
+row. Five new questions record a folklore distractor: `-27` (junior `#84`),
+`-15` (mid `#91`), `-20` (mid `#94`), `-52` (senior `#91`) and `-56`
+(staff `#92`). The bank now carries 25 folklore distractor references over
+all 9 folklore rows.
+
+**The scripts ran the round.** The scratch builder checked each draft against
+the friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 4 lengths, 9 parallelism shapes and 11 short-form shapes, and
+reported 5 near-duplicate pairs. The second run flagged 1 parallelism shape
+and 2 near-duplicate pairs. Those drafts were rewritten in the builder and
+appended again from a clean tree, so the levelling script had no length work.
+Length, short form, friction, parallelism and stems now read 0 on all 400
+questions, no near-duplicate pair is reported, and no file holds an em or en
+dash. The hand read before the append changed five distractors that were
+true or nearly true for their row: junior `#86` dropped `Team size`, which
+a within-engineer comparison also holds equal; mid `#88` dropped
+`Error diagnosis` beside `Bug debugging`; senior `#90` dropped
+`Tool use`; staff `#92` dropped `Their motivation`, which the row does not
+compare against a human partner; and staff `#93` dropped `Lower AI usage`.
+Senior `#100` was moved from `-123` to `-40`, because all three findings
+of `-123` already carry a question. Entry diff **72 added, 0 changed, 0
+removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E32 row
@@ -24870,7 +24915,7 @@ place.
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |

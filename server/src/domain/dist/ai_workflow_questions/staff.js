@@ -924,5 +924,203 @@ const aiWorkflowStaffQuestions = [
         tags: ['Workload & Reliance', 'Offloading'],
         explanation: '74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, show developers handing diagnosis, comprehension and validation to the AI instead of engaging with the code directly. Descriptive.'
     },
+    {
+        setup: 'You plan to judge your AI rollout by one survey question on how useful developers find it.',
+        question: 'Which long-term factors did interviewed developers name?',
+        a: 'Typing and speed',
+        b: 'Licences and seats',
+        c: 'Expertise and ownership',
+        e: 'Meetings and email',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: '2,989 survey responses and 11 interviews at one bank, 2025, found developers disagreeing on usefulness and naming long-term factors such as technical expertise and ownership of work. One measure cannot capture the effect.'
+    },
+    {
+        setup: 'You want evidence on AI help for feature work before contractors join your Java web application.',
+        question: 'Where was the 30.7% time cut measured?',
+        a: 'A familiar codebase',
+        b: 'A greenfield project',
+        c: 'An unfamiliar codebase',
+        e: 'A toy exercise',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Unfamiliar Code'],
+        explanation: '151 participants, 95% professional, 2026, Copilot and Cursor, found AI assistance cutting median completion time by 30.7% on a feature task in an unfamiliar Java web application. Phase 1 is observational.'
+    },
+    {
+        setup: 'You roll out Copilot company-wide and survey engineers alongside your usage data and engineering metrics.',
+        question: 'What will engineers likely report rising?',
+        a: 'Pull request volume',
+        b: 'Lines of code',
+        c: 'Motivation and skill',
+        e: 'Working hours',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'One enterprise field study of a GitHub Copilot rollout, 2026, found engineers reporting more motivation and perceived skill and working fewer hours, while monthly pull requests and lines of code did not rise significantly.'
+    },
+    {
+        setup: 'You deploy an enterprise LLM code assistant, as IBM did, and expect a uniform productivity lift.',
+        question: 'How will the benefit spread across developers?',
+        a: 'Uniform across users',
+        b: 'Absent for most',
+        c: 'Uneven across users',
+        e: 'Universal after training',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Surveys of 669 IBM developers and 15 usability sessions, watsonx Code Assistant, 2024, found developers often reporting a net productivity increase, but not every user experienced the benefit.'
+    },
+    {
+        setup: 'You plan to give AI tools to your most experienced maintainers on the mature codebase they know well.',
+        question: 'What does a 2025 trial predict for their speed?',
+        a: 'Much faster',
+        b: 'Unchanged speed',
+        c: 'Slower overall',
+        e: 'Slightly faster',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Experienced Developers'],
+        explanation: '16 experienced developers on 246 randomized tasks in mature open-source projects they knew well, Cursor with Claude 3.5 and 3.7 Sonnet, February to June 2025, were 19% slower with AI tools.'
+    },
+    {
+        setup: 'You survey your programmers about delegating work to an AI assistant, as a 2023 study of 481 did.',
+        question: 'Besides trust and context, which reason holds them back?',
+        a: 'Licence cost',
+        b: 'Slow responses',
+        c: 'Company policy',
+        e: 'Editor support',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Delegation'],
+        explanation: 'A survey of 481 programmers, 2023 assistants, found tests and natural-language artifacts most wanted for delegation, and trust, company policy and missing project context named as reasons not to use an assistant.'
+    },
+    {
+        setup: 'You hope an AI code assistant will help your team explore new solution designs.',
+        question: 'What do developers mostly use assistants for instead?',
+        a: 'Exploring design options',
+        b: 'Brainstorming new approaches',
+        c: 'Accelerating known work',
+        e: 'Reviewing teammate code',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'A grounded theory of 20 programmers with 2022 Copilot and a survey of 410 developers, 2023, found assistants used mostly to go faster on known work and much less to explore or brainstorm.'
+    },
+    {
+        setup: 'You plan developer training around long, exploratory ChatGPT dialogues.',
+        question: 'What do 2,547 shared conversations show instead?',
+        a: 'Long exploratory dialogues',
+        b: 'Open-ended design debates',
+        c: 'Short task-focused exchanges',
+        e: 'Mostly social chat',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: '2,547 ChatGPT conversation links shared on GitHub, May 2023 to June 2024, were short and task-focused, mostly one to three turns, and served implementation and maintenance far more than other activities.'
+    },
+    {
+        setup: 'You plan to allow ChatGPT on practical assignments in your first-year object-oriented programming course.',
+        question: 'What does a controlled experiment predict for grades?',
+        a: 'Clearly higher grades',
+        b: 'Clearly lower grades',
+        c: 'Statistically similar grades',
+        e: 'Higher midterms only',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'A controlled experiment with 182 students, 2023 to 2024 ChatGPT, found its use on practical assignments making no significant difference to assignment grades or midterm exam results. One course.'
+    },
+    {
+        setup: 'You replace human pair partners with an AI pair partner in your programming course.',
+        question: 'What will students lose against a human partner?',
+        a: 'Task performance',
+        b: 'Syntax help',
+        c: 'Felt collaboration',
+        e: 'Nothing measurable',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Pair Programming'],
+        explanation: '234 undergraduates over two years with GPT-3.5 Turbo and Claude 3 Opus, and 39 students with Copilot and ChatGPT, found AI pairing beating solo work but giving less collaboration and social presence than a human.'
+    },
+    {
+        setup: 'You add AI help to your Python course and consider adding prompts about planning and reflection.',
+        question: 'What does a 2026 trial say the prompts add?',
+        a: 'Slower task progress',
+        b: 'Faster typing',
+        c: 'Better debugging skills',
+        e: 'Nothing measurable',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Metacognition'],
+        explanation: 'Two randomized trials, 2026, with 40 students using customized ChatGPT and 122 undergraduates with an AI agent, found process-oriented metacognitive prompts improving novices\' planning, debugging and task performance.'
+    },
+    {
+        setup: 'You consider having students teach a ChatGPT agent as a tutee in your programming course.',
+        question: 'Which gain will learning by teaching likely bring?',
+        a: 'Error correction',
+        b: 'Debugging speed',
+        c: 'Programming knowledge',
+        e: 'Typing accuracy',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'A quasi-experiment in a programming course, 2025, found students who taught a ChatGPT agent gaining more programming knowledge and writing more readable code, while their error-correction skill did not improve.'
+    },
+    {
+        setup: 'You compare 69 developers with and without a Copilot-class assistant on completeness and on explaining their code.',
+        question: 'How did task completeness change with the assistant?',
+        a: 'Fell by half',
+        b: 'Stayed level',
+        c: 'More than doubled',
+        e: 'Rose slightly',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Ownership'],
+        explanation: '69 students and professionals with a 2024 to 2025 Copilot-class assistant were 12.5% less able to explain the code they had just produced, while task completeness more than doubled.'
+    },
+    {
+        setup: 'You expect AI assistants to replace most of the questions your developers ask teammates.',
+        question: 'What will developers still seek from colleagues?',
+        a: 'Syntax answers',
+        b: 'API lookups',
+        c: 'Social connection',
+        e: 'Error decoding',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Team Knowledge'],
+        explanation: '30 developers by experience sampling and 131 by survey, 2025 to 2026, turned to AI for low-level technical questions and still sought colleagues for context, mentorship and social connection.'
+    },
+    {
+        setup: 'You plan one LLM explanation rollout for both student interns and professional developers.',
+        question: 'What does the evidence say about the benefit?',
+        a: 'Identical for all',
+        b: 'Only for students',
+        c: 'Differs by group',
+        e: 'Only for professionals',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A 2023 study with 32 participants and an in-IDE GPT-3.5-turbo plugin found it helping code understanding more than web search, with the benefit differing between students and professionals. Short tasks.'
+    },
+    {
+        setup: 'You add GPT-3 code explanations to your web development course e-book and plan to track their use.',
+        question: 'Besides complexity and length, what shaped their use?',
+        a: 'Student age',
+        b: 'Device type',
+        c: 'Explanation type',
+        e: 'Time of day',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'One web development course, 2022, GPT-3 explanations, found most students rating them helpful, with their use varying with code complexity, snippet length and explanation type. Perceived help.'
+    },
+    {
+        setup: 'You notice your most trusting developers accept AI suggestions faster than anyone else.',
+        question: 'What does higher trust do to error detection?',
+        a: 'Sharpens it',
+        b: 'Leaves it unchanged',
+        c: 'Weakens it',
+        e: 'Speeds it up',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: '432 undergraduates with a 2025 to 2026 chatbot carrying planted errors showed higher trust going with worse discrimination between correct and incorrect suggestions, so more wrong suggestions were accepted.'
+    },
+    {
+        setup: 'You consider adding a second developer to each developer-plus-AI pair on your team.',
+        question: 'What does a 2026 study say this does to reliance?',
+        a: 'Higher AI reliance',
+        b: 'Unchanged reliance',
+        c: 'Lower AI reliance',
+        e: 'Doubled AI reliance',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Pair Programming'],
+        explanation: 'A within-subjects study with 20 participants, 2026, found adding a human peer to a human-AI pair cutting reliance on AI-generated code and raising collaborative learning and social presence.'
+    },
 ];
 exports.default = aiWorkflowStaffQuestions;

@@ -930,5 +930,203 @@ const aiWorkflowJuniorQuestions = [
         tags: ['Workload & Reliance', 'Trust'],
         explanation: 'A 2026 survey of 299 STEM students at five North American universities found routine, trusting use of generative AI going with lower cognitive engagement, and prior AI experience did not protect them. Cross-sectional.'
     },
+    {
+        setup: 'Two years of editor telemetry from 800 developers compares AI assistant users with non-users.',
+        question: 'How much code did the AI users produce?',
+        a: 'Substantially less',
+        b: 'Similar amounts',
+        c: 'Substantially more',
+        e: 'Slightly less',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Workflow Change'],
+        explanation: 'Two years of IDE telemetry from 800 developers, 2023 to 2025 in-IDE assistants, found AI users producing substantially more code and also deleting significantly more of it, while their self-reports showed little change.'
+    },
+    {
+        setup: 'A company buys AI coding licences for every developer and changes nothing else about how teams work.',
+        question: 'What decides the value developers get from them?',
+        a: 'Licence count alone',
+        b: 'Model version alone',
+        c: 'Team-level adoption',
+        e: 'Seat price alone',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A Microsoft study of more than 500 developers, 2025, found team-level adoption, organizational support and peer learning deciding the value developers got, and a 2026 survey of 412 professionals found governance maturity moderating the gain.'
+    },
+    {
+        setup: 'Seven European software companies describe their first years of adopting generative AI tools.',
+        question: 'Which kind of evidence did they struggle to produce?',
+        a: 'Security audit reports',
+        b: 'Licence cost figures',
+        c: 'Positive impact measures',
+        e: 'Uptime statistics',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A multiple case study of seven European companies with 15 interviews and longitudinal observation, 2025, found the difficulty of measuring the positive impact of generative AI named as a key adoption challenge.'
+    },
+    {
+        setup: 'Telemetry compares each Microsoft engineer\'s weeks of heavy Copilot use with that engineer\'s weeks without it.',
+        question: 'What did the comparison hold equal?',
+        a: 'Copilot use',
+        b: 'Pull requests',
+        c: 'Time coding',
+        e: 'Review counts',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Telemetry'],
+        explanation: '43 weeks of telemetry from 16,223 Microsoft engineers, 2025 to 2026 Copilot, found weeks of heavy use completing about 40% more pull requests than the same engineer\'s weeks without it at the same coding time. A vendor preprint.'
+    },
+    {
+        setup: 'Engineers convert Java code into Python, some alone and some starting from rough AI output.',
+        question: 'How did the rough AI output change their mistakes?',
+        a: 'More mistakes',
+        b: 'Same mistakes',
+        c: 'Fewer mistakes',
+        e: 'Copied mistakes',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Code Translation'],
+        explanation: '32 software engineers with a 2021 code translation model, before chat assistants, made fewer errors with even imperfect AI translations than working alone. Several candidate translations changed the work more than better ones.'
+    },
+    {
+        setup: 'Data scientists rate AI code recommendations on descriptive tasks and on predictive tasks.',
+        question: 'Did the task type change how useful they were?',
+        a: 'Not at all',
+        b: 'Only slightly',
+        c: 'Yes, significantly',
+        e: 'Only for experts',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Data Science'],
+        explanation: 'One mixed-methods study with data scientists, 2025, model not named, found the acceptance and usefulness of AI code recommendations differing significantly between descriptive and predictive tasks.'
+    },
+    {
+        setup: 'Two trials measure AI speed-ups, one on a from-scratch HTTP server and one on a complex enterprise task.',
+        question: 'Where was the speed-up smaller?',
+        a: 'From-scratch HTTP server',
+        b: 'Bounded greenfield task',
+        c: 'Complex enterprise task',
+        e: 'Small isolated script',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Productivity'],
+        explanation: 'A cross-study comparison: 55.8% faster on a from-scratch HTTP server with 2022 Copilot, and about 21% with a wide interval on an enterprise task with 2024 Google internal tools. The designs differ in more than task type.'
+    },
+    {
+        setup: '41 requirements engineers at a manufacturing company write requirements with and without generative AI.',
+        question: 'What did AI raise mainly on simpler tasks?',
+        a: 'Task time',
+        b: 'Meeting count',
+        c: 'Requirements quality',
+        e: 'Error count',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Requirements'],
+        explanation: 'An online experiment with 41 requirements engineering professionals, 2026, not randomized, found generative AI cutting task time at every complexity level and raising requirements quality mainly on the simpler tasks.'
+    },
+    {
+        setup: 'Early-career engineers using agentic coding assistants also join a structured mentorship programme.',
+        question: 'How did their time to competency change?',
+        a: 'It got longer',
+        b: 'It stayed level',
+        c: 'It got shorter',
+        e: 'It roughly doubled',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Mentorship'],
+        explanation: 'One 14-month quasi-experiment in a 200-engineer organization, 2025 to 2026, found structured mentorship cutting the time to competency, while adoption without mentorship lengthened it. Not randomized, and the effect sizes are preliminary.'
+    },
+    {
+        setup: 'Some students in a programming course say that they use an AI chatbot many times a week.',
+        question: 'What does survey data show about heavy users\' results?',
+        a: 'Clearly better results',
+        b: 'Slightly better results',
+        c: 'Worse or unchanged',
+        e: 'Better exam results',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'Surveys of 231 students, 2023 to 2024, and 855 students, 2025, found reported chatbot use linked negatively or not at all to course results. Cross-sectional, so weaker students may simply use more.'
+    },
+    {
+        setup: 'Developers debug real Java bugs with code tours. Some descriptions they believe human-written and some AI-generated.',
+        question: 'Which descriptions did they trust more?',
+        a: 'Believed AI-generated',
+        b: 'Both equally',
+        c: 'Believed human-written',
+        e: 'Neither kind',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A 2026 think-aloud study with 26 developers and tours from open-weight LLMs, a preprint, found them trusting the descriptions they believed human-written more than the ones they believed AI-generated.'
+    },
+    {
+        setup: 'Newcomers learn a 30,000-line legacy system from AI-generated explanations or from expert-curated material.',
+        question: 'Which group scored higher on comprehension quizzes?',
+        a: 'The AI-explanation group',
+        b: 'Both scored equally',
+        c: 'The expert-material group',
+        e: 'Neither group passed',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'One industrial study on a 30,000-line legacy system, 2025 to 2026, found 83% against 57% on quizzes for expert-curated material. A review of 31 studies found AI code explanations often inaccurate or unclear.'
+    },
+    {
+        setup: 'Developers study unfamiliar code with a chat assistant alone, or with LLM explanations linked to a visual code map.',
+        question: 'Which setup helps them understand the code more?',
+        a: 'Chat alone',
+        b: 'Neither setup',
+        c: 'Map-linked chat',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A 2026 within-subjects study with 16 participants and a 2025 study with 15 developers found LLM explanations paired with an interactive visual code map improving comprehension over a chat-only assistant. Author-built tools.'
+    },
+    {
+        setup: 'A developer pastes a GitHub issue\'s code into ChatGPT and asks it to explain the code.',
+        question: 'How helpful is that request type, against other requests?',
+        a: 'More helpful',
+        b: 'Equally helpful',
+        c: 'Less helpful',
+        e: 'Far more helpful',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: '686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, found the conversations asking for code explanations among the least helpful for resolving the issue.'
+    },
+    {
+        setup: 'A team of developers starts using AI coding assistants for most of their daily work.',
+        question: 'Which activity shrinks as a share of their time?',
+        a: 'Reviewing output',
+        b: 'Verifying output',
+        c: 'Writing code',
+        e: 'Correcting output',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'A 2022 Copilot study found more time reviewing than writing, and a 2025 to 2026 cohort of 95 engineers reported a shift from writing code toward verifying and correcting AI output.'
+    },
+    {
+        setup: 'In a 2026 study, 60 participants work through a series of tasks with one fixed AI model.',
+        question: 'What happened to the time each task took?',
+        a: 'It grew',
+        b: 'It held steady',
+        c: 'It shrank',
+        e: 'It doubled',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'One controlled study of 60 participants with a single fixed model found AI assistance cutting task time by 22% while a verification load built up and raised stress and fatigue across tasks.'
+    },
+    {
+        setup: 'A 2025 survey of 442 developers links generative AI adoption to rising burnout.',
+        question: 'Through what did adoption raise burnout?',
+        a: 'Fewer job demands',
+        b: 'Lower pay',
+        c: 'Added job demands',
+        e: 'Longer commutes',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Burnout'],
+        explanation: 'A survey of 442 developers with structural equation modeling, 2025, found generative AI adoption raising burnout through added job demands, with job resources and organizational support buffering the effect. Cross-sectional.'
+    },
+    {
+        setup: '294 students say that AI code needs no further checking once it runs.',
+        question: 'What else did those students do less?',
+        a: 'Use AI daily',
+        b: 'Ask AI questions',
+        c: 'Practice without AI',
+        e: 'Submit assignments',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: '294 computer-science students at one university, 2026, who believed further checking of AI code unnecessary checked line by line less and practised less without AI. Cross-sectional and self-reported.'
+    },
 ];
 exports.default = aiWorkflowJuniorQuestions;

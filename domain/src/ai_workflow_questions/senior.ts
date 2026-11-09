@@ -924,6 +924,204 @@ const aiWorkflowSeniorQuestions = [
         tags: ['Workload & Reliance', 'Offloading'],
         explanation: 'A 2026 survey of 96 developers with under four years of experience found AI use raising cognitive offloading, with no significant direct effect on job satisfaction, and AI literacy strengthening the link between offloading and critical thinking. Cross-sectional.'
     },
+    {
+        setup: 'Three field randomized trials at large firms give 4,867 developers access to an AI code completion tool.',
+        question: 'Which outcome rose about 26% in the pooled result?',
+        a: 'Lines written',
+        b: 'Code reviews',
+        c: 'Completed tasks',
+        e: 'Test coverage',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Field Trials'],
+        explanation: 'Three field randomized trials with 4,867 developers, Copilot-era completion in 2022 to 2023, found completed tasks up 26.08% when pooled, with a standard error of 10.3 points and results varying between firms.'
+    },
+    {
+        setup: 'A matched event study follows over 100,000 developers using AI coding tools, from commits through to releases.',
+        question: 'How much did commits rise at the chain\'s start?',
+        a: 'About 18%',
+        b: 'About 30%',
+        c: 'About 180%',
+        e: 'About 1,800%',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Delivery'],
+        explanation: 'Over 100,000 developers with usage telemetry, a matched event study to 2026, found a 180% rise in commits becoming 50% more projects and 30% more releases, consistent with human review being the binding constraint.'
+    },
+    {
+        setup: 'A 2022 Copilot study compares the acceptance rate with how long completions persist in the code.',
+        question: 'Which one tracked perceived productivity more?',
+        a: 'Persistence time',
+        b: 'Both equally',
+        c: 'Acceptance rate',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'A GitHub Copilot study, 2022, found the acceptance rate driving perceived productivity more than how long completions persisted. A 2025 survey of 868 scientists found perceived productivity following accepted code.'
+    },
+    {
+        setup: 'Experts and newcomers in a rarely used simulation language interview about LLM help in 2024.',
+        question: 'Which group wanted to keep using the assistant?',
+        a: 'The novice users',
+        b: 'Both groups equally',
+        c: 'The expert users',
+        e: 'Neither user group',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Languages'],
+        explanation: '30 interviews with users of ChatGPT and a purpose-built NetLogo assistant, 2024, found experts reporting more benefit and more willing to adopt it, a gap the authors trace to knowledge that novices lack.'
+    },
+    {
+        setup: 'Before an enterprise AI trial, researchers record how 96 Google engineers spend a typical working day.',
+        question: 'Which daily pattern predicted a bigger AI speed gain?',
+        a: 'More meeting hours',
+        b: 'Fewer coding hours',
+        c: 'More coding hours',
+        e: 'More planning hours',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Enterprise Trials'],
+        explanation: 'A randomized trial with 96 Google engineers on one enterprise task, 2024 internal tools, found those who spent more hours a day on code-related work gaining more speed from AI.'
+    },
+    {
+        setup: 'A 2026 survey of 65 developers asks where AI cuts their time and where it barely helps.',
+        question: 'Which work shows small reported savings?',
+        a: 'Writing documentation',
+        b: 'Generating tests',
+        c: 'Requirements planning',
+        e: 'Boilerplate code',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'A survey of 65 developers with a review, 2026, and a 2024 Copilot field study found reported savings concentrated in documentation, boilerplate and tests, and shrinking on multi-file work and on planning and requirements.'
+    },
+    {
+        setup: '22 novices program under time pressure, some with GitHub Copilot and some paired with a person.',
+        question: 'How did the Copilot group perform at first?',
+        a: 'Worse at first',
+        b: 'Equal at first',
+        c: 'Better at first',
+        e: 'Never ahead',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Retention'],
+        explanation: 'A 2026 study with 22 participants under time pressure found novices with Copilot doing better at first but losing more of that advantage on a retest a week later than novices who paired with a person.'
+    },
+    {
+        setup: 'Some developers learn an asynchronous Python library with a late-2025 chat assistant, and others learn it without one.',
+        question: 'Besides debugging, which skill scored lower with the assistant?',
+        a: 'Typing speed',
+        b: 'Task speed',
+        c: 'Code reading',
+        e: 'Prompt writing',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Skill Formation'],
+        explanation: 'Randomized experiments on an asynchronous Python library with a late-2025 chat assistant found the assisted group scoring lower on conceptual understanding, code reading and debugging, with no significant average speed gain.'
+    },
+    {
+        setup: 'Researchers observe 21 lab sessions in which struggling novices use 2023 generative AI tools.',
+        question: 'What did the struggling novices finish with?',
+        a: 'Accurate self-knowledge',
+        b: 'Excess self-doubt',
+        c: 'Illusory competence',
+        e: 'Measured mastery',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Self-Assessment'],
+        explanation: 'One paper with three studies in coding classes and 21 observed lab sessions with 2023 tools found self-perceived learning benefit exceeding the measured benefit and struggling novices finishing with an illusion of competence.'
+    },
+    {
+        setup: 'Two learners solve Python graphing tasks with ChatGPT. One is eager to use it, the other is AI-literate.',
+        question: 'Whose problem solving will likely go better?',
+        a: 'The eager one',
+        b: 'Both the same',
+        c: 'The AI-literate one',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A quasi-experiment on Python graphing tasks, 2024, ChatGPT, found success depending on AI literacy and programming language knowledge, not on how much learners intended to use it.'
+    },
+    {
+        setup: 'Undergraduates add features to an unfamiliar legacy web application with GitHub Copilot.',
+        question: 'What did Copilot do to their understanding of the code?',
+        a: 'Improved it greatly',
+        b: 'Improved it slightly',
+        c: 'Left it unimproved',
+        e: 'Doubled it',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'Two small studies with 2024 to 2025 Copilot found undergraduates 34.9% faster on a legacy web application and graduate students faster with no comprehension gain. Students, the onboarding population.'
+    },
+    {
+        setup: 'An eye-tracking study watches novice programmers summarize code with and without AI help.',
+        question: 'How did their summaries change with AI help?',
+        a: 'Shorter and better',
+        b: 'Longer and better',
+        c: 'Longer, not better',
+        e: 'Shorter, not better',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Code Summaries'],
+        explanation: 'One eye-tracking study of novice programmers, 2026, found AI help changing where they looked in the code and lengthening their summaries without changing summary quality.'
+    },
+    {
+        setup: 'Interns and junior developers explain how they decide between AI help and doing a task by hand.',
+        question: 'Which factor mattered more than task complexity?',
+        a: 'Team policy',
+        b: 'Tool cost',
+        c: 'Checkable results',
+        e: 'Peer usage',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Junior Developers'],
+        explanation: '13 interns and junior developers interviewed, 2026, a preprint, chose between AI help and manual work by whether they could check the result, more than by deadline or task complexity. Self-report.'
+    },
+    {
+        setup: 'A project-specific LLM question-answering tool is tested on real issues in two open-source projects.',
+        question: 'Which developers wrote better issue plans with it?',
+        a: 'Core maintainers',
+        b: 'Release managers',
+        c: 'Project newcomers',
+        e: 'Security reviewers',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Open Source'],
+        explanation: 'A case study on two open-source projects and an experiment with 10 developers, 2025, found the tool helping developers new to the project write better plans for resolving real issues. Small.'
+    },
+    {
+        setup: 'In a three-week diary study at a large company, developers use AI coding tools every day.',
+        question: 'What happened to how enjoyable they found the tools?',
+        a: 'It went down',
+        b: 'It stayed flat',
+        c: 'It went up',
+        e: 'It vanished',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Adoption'],
+        explanation: 'One randomized trial with a three-week diary study at a large company, 2024 tools, found sustained use raising how useful and enjoyable developers found the tools, with trust in the generated code unchanged.'
+    },
+    {
+        setup: 'Some developers pair with another person, and others work alone with GitHub Copilot, on the same task.',
+        question: 'Whose suggestions got the closer scrutiny?',
+        a: 'GitHub Copilot\'s',
+        b: 'Both got equal',
+        c: 'Human partner\'s',
+        e: 'Neither got any',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Pair Programming'],
+        explanation: 'One 2025 study found developers accepting Copilot\'s suggestions with less scrutiny than a human partner\'s, while knowledge transfer happened about as often.'
+    },
+    {
+        setup: 'Developers interviewed in Romania in 2026 describe what happened to the time that AI saved them.',
+        question: 'What took up much of that saved time?',
+        a: 'Longer breaks',
+        b: 'Side projects',
+        c: 'Higher expectations',
+        e: 'Family time',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Time Allocation'],
+        explanation: '21 interviews with experienced AI users and developers in Romania, 2026, found freed time partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer.'
+    },
+    {
+        setup: 'A 2025 survey of 415 practitioners on the SPACE framework compares frequent and infrequent AI users.',
+        question: 'What effort persisted alongside their faster work?',
+        a: 'Documentation effort',
+        b: 'Design effort',
+        c: 'Verification effort',
+        e: 'Estimation effort',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'A survey of 415 practitioners on the SPACE framework, 2025, and a Microsoft study of more than 500 developers found frequent AI users faster with more output, offset by heavier review load and persistent verification effort. Self-report.'
+    },
 ];
 
 export default aiWorkflowSeniorQuestions;

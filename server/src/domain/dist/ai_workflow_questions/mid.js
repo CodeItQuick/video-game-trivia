@@ -927,5 +927,203 @@ const aiWorkflowMidQuestions = [
         tags: ['Workload & Reliance', 'Offloading'],
         explanation: 'One controlled study with 40 developers, 2026, a preprint, found time pressure raising offloaded programming work by 43%, measured with a counterfactual of offloaded steps. Usage counts and self-reports did not detect the rise.'
     },
+    {
+        setup: 'A 2025 meta-analysis pools 27 effect sizes on AI coding help from labs, open-source projects and enterprises.',
+        question: 'In which settings was the effect smaller?',
+        a: 'Controlled lab experiments',
+        b: 'Short timed tasks',
+        c: 'Open-source and enterprise',
+        e: 'Student lab studies',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Meta-Analysis'],
+        explanation: 'A meta-analysis of 23 studies and 27 effect sizes, 2019 to 2025, found a moderate effect, g = 0.33, larger in controlled experiments and smaller in open-source and enterprise settings, with substantial heterogeneity.'
+    },
+    {
+        setup: 'Before a 2025 trial, outside experts predict how much AI tools will speed up experienced open-source developers.',
+        question: 'What speed-up did the experts forecast?',
+        a: 'About 38% slower',
+        b: 'About 4% faster',
+        c: 'About 38% faster',
+        e: 'About 19% slower',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'One trial on early-2025 tools found experts forecasting about 38% faster and developers forecasting 24% faster, while the developers were measured 19% slower.'
+    },
+    {
+        setup: 'A public-sector agile organization tracks 26,317 commits from Copilot adopters and non-users over two years.',
+        question: 'How did adopters rate their own productivity?',
+        a: 'Lower than before',
+        b: 'Same as before',
+        c: 'Higher than before',
+        e: 'Unsure either way',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Selection Effects'],
+        explanation: 'One public-sector organization, 2023 to 2025 Copilot, found adopters more active than non-users before adoption, their commit activity unchanged after it, and their reported productivity higher. Small groups.'
+    },
+    {
+        setup: 'In 2024, GitHub Copilot attempts 2,033 LeetCode problems that are graded easy, medium or hard.',
+        question: 'What share of the hard problems did it solve?',
+        a: 'About 89%',
+        b: 'About 65%',
+        c: 'About 43%',
+        e: 'About 95%',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: 'GitHub Copilot on 2,033 LeetCode problems, 2024, scored 89.3% on easy and 43.4% on hard problems. Four 2023 assistants on 100 real Java methods fell sharply on code that depended on other classes.'
+    },
+    {
+        setup: 'Developers share their ChatGPT conversations in GitHub issues, and each thread shows whether the issue got resolved.',
+        question: 'What did the issues ChatGPT helped less with need?',
+        a: 'General language syntax',
+        b: 'Library API names',
+        c: 'Project-specific understanding',
+        e: 'Basic algorithm knowledge',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Issue Resolution'],
+        explanation: 'The same 686 shared conversations, 2023 to 2024 ChatGPT, found it helping most with code generation and library recommendations on simple, well-scoped issues and less on complex issues needing project-specific understanding.'
+    },
+    {
+        setup: '16 professionals describe how they used LLM tools in their work during early 2023.',
+        question: 'Which project phase got little LLM use?',
+        a: 'Feature implementation',
+        b: 'Code generation',
+        c: 'Requirements gathering',
+        e: 'Bug debugging',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: '16 interviews with professionals who used LLM tools in early to mid 2023 found heavy use for implementation and debugging, little for requirements gathering and collaborative work, and generated code often discarded.'
+    },
+    {
+        setup: 'One rubric grades a course over four years, two before and two after generative AI tools arrived.',
+        question: 'Where on the scale did later marks cluster?',
+        a: 'Near the bottom',
+        b: 'In the middle',
+        c: 'Near the top',
+        e: 'Spread evenly',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Assessment'],
+        explanation: 'One retrospective comparison of an engineering course, 2021 to 2022 against 2023 to 2025, found project scores rising and bunching near the top, so the same rubric told students apart less well. Descriptive.'
+    },
+    {
+        setup: 'One large introductory programming course compares semesters before and during the 2023 arrival of ChatGPT.',
+        question: 'What happened to presumed plagiarism overall?',
+        a: 'It dropped',
+        b: 'It stayed flat',
+        c: 'It rose',
+        e: 'It disappeared',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Academic Integrity'],
+        explanation: 'One large course compared across semesters, ChatGPT 3.5 era, found presumed plagiarism rising and moving from answer sites to ChatGPT, with final-exam losses staying proportional to the amount plagiarized.'
+    },
+    {
+        setup: 'Novices solve programming problems in a 2024 study, some with ChatGPT and some without it.',
+        question: 'What did the ChatGPT group do better?',
+        a: 'Gained more knowledge',
+        b: 'Wrote simpler code',
+        c: 'Finished more problems',
+        e: 'Scored higher later',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: 'A randomized study with 30 sophomores, July 2024, ChatGPT on GPT-4o, found the ChatGPT group finishing more and writing more advanced code, while the group without it gained significantly more on the post-test.'
+    },
+    {
+        setup: 'Late-2025 experiments sort the ways developers interact with an AI assistant while learning a new library.',
+        question: 'How many of six interaction patterns preserved learning?',
+        a: 'None of six',
+        b: 'All six patterns',
+        c: 'Three of six',
+        e: 'One of six',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
+        explanation: 'Late-2025 randomized experiments found three of six interaction patterns preserving learning through cognitive engagement. A GPT-4 tutor that withheld answers largely removed the harm of plain chat.'
+    },
+    {
+        setup: 'A 2025 Python course compares a graded-hint AI tool, from flowcharts to full solutions, with teaching-assistant support.',
+        question: 'How did concept understanding compare?',
+        a: 'Clearly higher',
+        b: 'Clearly lower',
+        c: 'Comparable level',
+        e: 'Far lower',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'One controlled study in a Python course, 2025, a purpose-built tool, found graded scaffolds raising coding scores over teaching-assistant support, with comparable concept understanding and lower extraneous cognitive load.'
+    },
+    {
+        setup: '603 open-source projects that adopted agents such as Cursor and Claude Code are compared with matched controls.',
+        question: 'What happened to newcomer onboarding after adoption?',
+        a: 'A sharp decline',
+        b: 'A slight decline',
+        c: 'An unchanged level',
+        e: 'A sharp rise',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Open Source'],
+        explanation: 'One difference-in-differences study of 603 adopting projects against matched controls, 2025 to 2026, found no significant decline in newcomer inflow, onboarding or retention. Established projects only.'
+    },
+    {
+        setup: 'About 1,000 students rate explanations of short code snippets, some written by GPT-3 and some by classmates.',
+        question: 'Which explanations did students rate higher overall?',
+        a: 'Classmates\' explanations',
+        b: 'Both equally',
+        c: 'AI explanations',
+        e: 'Neither set',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'One course of about 1,000 students, 2023, GPT-3, found LLM-written code explanations rated easier to understand and more accurate than explanations written by students. Ratings, not measured learning.'
+    },
+    {
+        setup: 'An undergraduate C and C++ course adds ChatGPT-enhanced feedback to error output for seven weeks.',
+        question: 'Which messages did the students come to understand better?',
+        a: 'Commit log messages',
+        b: 'Code review comments',
+        c: 'Compiler error messages',
+        e: 'Linter style warnings',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Feedback'],
+        explanation: 'One controlled experiment in an undergraduate C and C++ course, 2026, ChatGPT, found enhanced error feedback improving students\' understanding of compiler error messages and the precision of their fixes over seven weeks.'
+    },
+    {
+        setup: 'A panel study of open-source projects follows who does which work after GitHub Copilot arrives.',
+        question: 'Which developers took on more code review?',
+        a: 'Peripheral developers',
+        b: 'New contributors',
+        c: 'Core developers',
+        e: 'Bot accounts',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'One panel study of open-source projects around the Copilot launch, 2025 preprint, found core developers reviewing 6.5% more code while their own original code output fell 19%.'
+    },
+    {
+        setup: 'Engineering-platform data from four companies compare Copilot users with a control group.',
+        question: 'What did the size of the benefit vary by?',
+        a: 'By language',
+        b: 'By weekday',
+        c: 'By company',
+        e: 'By editor',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Time Allocation'],
+        explanation: 'Engineering-platform data from four companies with a control group, 2023 to 2024 Copilot, found coding share down about 3%, ticket size down 16% and cycle time down 8%, with the benefit varying by company.'
+    },
+    {
+        setup: 'A proactive AI agent starts helping from editor activity instead of waiting for a prompt.',
+        question: 'How did the proactive agent affect the workflow?',
+        a: 'Smoothed it',
+        b: 'Left it alone',
+        c: 'Disrupted it',
+        e: 'Simplified it',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Proactive Agents'],
+        explanation: 'A within-subjects study with 18 participants, 2025, an LLM design probe, found the proactive agent raising efficiency over prompt-only help but disrupting the workflow. Showing the agent\'s presence and context reduced the disruption.'
+    },
+    {
+        setup: 'Undergraduates with an LLM assistant are compared with peers who rely on documentation and templates.',
+        question: 'What did the AI-assisted students do with its output?',
+        a: 'Retyped it carefully',
+        b: 'Rewrote it fully',
+        c: 'Copied it across',
+        e: 'Mostly ignored it',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: 'A survey of 157 undergraduates and a quasi-experiment with 20, 2026, found students with AI entering tasks through the AI, copying its output across and debugging through it. Students without it used documentation and templates.'
+    },
 ];
 exports.default = aiWorkflowMidQuestions;
