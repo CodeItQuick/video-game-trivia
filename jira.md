@@ -24263,6 +24263,45 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 
 ---
 
+### QUIZ-593 · Deepen the AI-Assisted Workflow ledger before rounds 2 to 5
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-09 as pass 8 of `docs/research/practice/ai_workflow.md`.
+Twelve queries, 30 sources (`[122]` to `[151]`), **30 keyable claims**
+(`-99` to `-128`, all moderate). Keyable claims per line, by hand count:
+Productivity & Measurement 22, Task & Setting Fit 23, Learning & Skill
+Formation 24, Comprehension & Onboarding 22, Workload & Reliance 22. Every
+line is past 21. Keyable 113 (3 strong, 110 moderate), folklore 9, contested
+4. **Rate 2.5 keyable claims a query.** At 113 claims, the remaining 288
+questions average 2.5 a claim. No folklore row and no regrade. The rung stays
+L4. Sources already cited in `agentic_coding`, `prompting`, `ai_code_review`
+and `ai_governance` were left there, and no other ledger was edited. No
+question file changed. `validate-ledger.mjs` passes at L4.
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+Domain 541 and server 329 passing, the domain build is clean and the domain
+linter reports 0 errors.
+**Discovered by:** the coordinator after round 1 (commit 9220d41). Four of
+five lines hold 16 or 17 keyable claims against a ceiling of 5 questions a
+claim, so 80 questions a line would put every claim at the ceiling,
+including one-study rows such as `-38` that its boundary limits to a
+direction.
+
+Hand counts after round 1: Productivity & Measurement 17, Task & Setting
+Fit 16, Learning & Skill Formation 18, Comprehension & Onboarding 16,
+Workload & Reliance 16. The remaining 288 questions need at least 21
+keyable claims a line to average under 4 a claim. It is a deepening pass at
+L4, as `evidence-based-practice-questions` defines it.
+
+**Acceptance Criteria:**
+- Every line holds at least 21 keyable claims, or the ticket reports the
+  count and the queries run for a line that cannot reach it
+- No query in `### Queries already run` is repeated
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- No question file changes, and `citation-entry-diff.mjs --area ai_workflow`
+  reads 0 changed, 0 removed
+- `validate-ledger.mjs` passes at L4
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24859,3 +24898,4 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
