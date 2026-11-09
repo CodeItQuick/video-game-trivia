@@ -157,3 +157,5 @@ in any order. The sentences below name a position.
 | The other 22 lessons that close with "the next lesson covers that" | That sentence, inside a group | True |
 
 So the new order changes two sentences.
+
+QUIZ-586 found seven more sentences that name a lesson in other words: "The lesson on format" (twice), "The lesson on choosing few-shot examples", and four that say a lesson opens or closes the lessons of its group. Each stays true, because the order inside each group stays. The changed `reading-a-models-reasoning` close came to 901 words, so it names "long multi-turn conversations" in place of a longer phrase.
