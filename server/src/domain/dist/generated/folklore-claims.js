@@ -746,7 +746,7 @@ exports.folkloreByArea = {
         {
             "claimId": "ai_workflow-27",
             "claim": "Buying AI coding licenses delivers productivity gains without changes to the workflow",
-            "boundary": "Searched for. A practitioner article written from studies names it a myth, and the meta-analysis in `-02` finds enterprise gains smaller than lab gains. Weak sourcing: the article has one citation. Do not grade higher without corroboration"
+            "boundary": "Searched for and contradicted. A practitioner article written from studies names it a myth, and the meta-analysis in `-02` finds enterprise gains smaller than lab gains. Corroborated at L3 by `-47`: a Microsoft survey of more than 500 developers found the value depending on team adoption, organizational support and peer learning, and a survey of 412 professionals found governance maturity moderating the gain. 2024 to 2026 assistants. Serves Productivity & Measurement"
         },
         {
             "claimId": "ai_workflow-28",

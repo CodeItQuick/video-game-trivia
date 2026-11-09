@@ -20749,7 +20749,28 @@ no staff question. The `writing-tests` validator reports no failure. Domain
 ---
 
 ### QUIZ-412 · Take the AI-Assisted Workflow ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09 as pass 3. `docs/research/practice/ai_workflow.md`
+is at L3. Every `strong` and `moderate` row already carried a Boundary with
+its model generation, so the pass aimed its eight queries at the three
+contested rows and at the thin lines. **19 new keyable claims** (`-33` to
+`-51`, all `moderate`), 25 new sources, a measured rate of **2.4 keyable
+claims a query**. The contested rows stay contested, each with its moderator
+logged: `-05` on the measure, `-13` on the outcome measured, `-21` on the
+country and the data source. `-27` (folklore) gained corroboration from two
+new sources. Grades: 3 strong, 38 moderate, 3 contested, 5 folklore, 2
+retired. Left to other ledgers, none edited: prompt patterns to `prompting`,
+agent delegation to `agentic_coding`, correcting AI code to
+`ai_code_review`. Skill atrophy in professionals is still unreached: the
+query returned only perspectives and student studies.
+**Keyable claims per line, by hand count:** Productivity & Measurement 9,
+Task & Setting Fit 8, Learning & Skill Formation 9, Comprehension &
+Onboarding 8, Workload & Reliance 7. 41 against a gate of 80.
+`claim-budget.mjs` still reports 6, 5, 3, 4 and 4, because it counts only
+keyed claims and the new rows key nothing until the rounds. Citations
+unchanged: `citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed,
+0 removed. Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -24530,7 +24551,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
+| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
