@@ -20724,8 +20724,16 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-411 · Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-410
+
+**Shipped:** 2026-11-09. `domain/tests/ai-workflow-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 6 and the tiers within a tenth, with `TOLERANCE = 1.1`.
+The floor is the size of Learning & Skill Formation after QUIZ-410.
+No-empty-cell is left for round 1, QUIZ-417, because Task & Setting Fit holds
+no staff question. The `writing-tests` validator reports no failure. Domain
+540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 `domain/tests/ai-workflow-bank.test.ts`, modelled on
@@ -24521,7 +24529,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
