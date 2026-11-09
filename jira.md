@@ -60,6 +60,7 @@
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
 | E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. |
+| E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. |
 
 ---
 
@@ -23789,6 +23790,116 @@ names a neighbor is true.
 
 ---
 
+## E42 — Agents & Tool Use Lesson Order
+
+Filed on 2026-11-09, after E41. The user asked for the same grouping and order
+for the Agents & Tool Use lessons that E41 gave the Prompting lessons.
+
+**The measure.** The Agents & Tool Use list shows 26 cards under no heading, in
+the order of `domain/src/lessons/agentic_coding.ts`. E41 already built the
+mechanism: `domain/src/lessons/groups.ts` holds the groups and their order, the
+summary carries its group, the list draws a heading for each group, and the
+domain build fails a lesson in no group or in two. So this epic changes data
+and lesson text, and no code.
+
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md` gives 23 of the 26
+lessons one of the six categories of
+`domain/src/agentic_coding_questions/agentic-coding-categories.ts`. The three
+lessons of QUIZ-542 and QUIZ-550 came before that plan and have none:
+`tool-selection` (claims -26, -31 and `llm_apis-01`), `later-turn-breaks` (-12
+and -13) and `group-of-agents` (-21 to -23 and -25).
+
+**The cost of an order.** 51 sentences in `agentic_coding.ts` name a lesson.
+Most say "this lesson" or name another lesson by its topic, so they stay true
+in any order. Two name a position: `what-a-benchmark-score-hides` says the next
+lesson in the branch audits a benchmark, and `enforce-it-do-not-ask-for-it`
+says "The next lesson, on monitors and confinement". The order decides
+whether those two stay true.
+
+**Order.** As E41: QUIZ-587 groups, QUIZ-588 decides the order and stops for
+the user, and QUIZ-589 applies it.
+
+**Value:** a player reads the Agents & Tool Use lessons as six topics in a path,
+in place of 26 cards in batch order.
+
+---
+
+### QUIZ-587 · Group the Agents & Tool Use lessons under their categories
+**Type:** Content | **Priority:** P3
+**Discovered by:** the user, on 2026-11-09, after E41 grouped the Prompting lessons.
+
+Add an `agentic_coding` entry to `lessonGroups` in `domain/src/lessons/groups.ts`,
+with the six groups in the order of `AGENTIC_CODING_CATEGORIES` and the lessons
+in plan order. Place the three lessons that the plan does not name in the
+category that the first tag of their keyed questions names, and log each
+placement in the plan note.
+
+**Value alone:** the Agents & Tool Use list reads as six topics, with no change
+to any lesson text.
+
+**Acceptance Criteria:**
+- Each of the 26 lessons is in exactly one group, so the domain build passes
+- The six group titles are the six names of `agentic-coding-categories.ts`
+- `tool-selection`, `later-turn-breaks` and `group-of-agents` each sit in a group, with the reason in the plan note
+- A domain test checks the six titles in order on real data
+- At 375 px and 1280 px the list shows six headings and no sideways scroll
+
+**Commit:** `! C Group the Agents & Tool Use lessons under their categories`
+
+---
+
+### QUIZ-588 · Decide the reading order of the Agents & Tool Use lessons
+**Type:** Spike | **Priority:** P3
+**Depends on:** QUIZ-587
+**Discovered by:** planning E42 on 2026-11-09. The present order follows the category order of the bank, not what a reader needs first.
+
+Write the order in a new section of
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md`, as E41 did for
+Prompting: the six groups in order, the lessons in order in each group, one
+reason for each move, and the state of each sentence that names a position.
+Search for other phrases that name a lesson too, such as "The lesson on", as
+QUIZ-586 found seven that a first search missed.
+
+**Stop here.** The user reads the order before QUIZ-589 applies it. Do not
+apply it in the same run, as E41 did.
+
+**Value alone:** the user can accept or change the order before any file
+changes.
+
+**Acceptance Criteria:**
+- The note gives the order of the six groups and of the lessons in each group
+- Each move from the present order has one reason
+- The note lists each sentence that names a position, with its new state: true, false or changed
+- The user accepts the order in a message
+
+**Commit:** `. s Decide the reading order of the Agents & Tool Use lessons`
+
+---
+
+### QUIZ-589 · Put the Agents & Tool Use lessons in their reading order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-588
+**Discovered by:** planning E42 on 2026-11-09.
+
+Apply the accepted order to the `agentic_coding` groups in `groups.ts`. Change
+each sentence that the note marks false, so that it names the right neighbor or
+no neighbor. Keep each changed lesson within 600 to 900 words: QUIZ-586 put a
+lesson at 901 words with a longer close.
+
+**Value alone:** the Agents & Tool Use list reads in a path, and each sentence
+that names a position is true.
+
+**Acceptance Criteria:**
+- The list shows the groups and lessons in the accepted order
+- Each sentence that names a position is true in the new order
+- `npm run build` in `domain/` exits 0
+- The lesson ids and the claims of each lesson do not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! C Put the Agents & Tool Use lessons in their reading order`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24379,3 +24490,6 @@ names a neighbor is true.
 | QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | Yes       |
 | QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | No        |
 | QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | No        |
+| QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | No        |
+| QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | No        |
