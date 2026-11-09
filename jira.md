@@ -59,7 +59,7 @@
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
-| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. |
+| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 |
 | E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. |
 
 ---
@@ -23676,7 +23676,7 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 
 ## E41 — Prompting Lesson Order
 
-**E41 waits on the user, 2026-11-09.** QUIZ-585 is open until the user accepts the order. The Prompting list shows six groups in a reading order: Prompt Format & Wording, Instructions & Examples, Personas & Tone, Chain of Thought & Faithfulness, Multi-Turn & Long Runs, and Technique Choice & Portability. `groups.ts` holds the order, so a new order is one edit. Two sentences that named a neighbor changed.
+**E41 is complete, 2026-11-09.** The user accepted the reading order. The Prompting list shows six groups in a reading order: Prompt Format & Wording, Instructions & Examples, Personas & Tone, Chain of Thought & Faithfulness, Multi-Turn & Long Runs, and Technique Choice & Portability. `groups.ts` holds the order, so a new order is one edit. Two sentences that named a neighbor changed.
 
 Filed on 2026-11-09, after E40. The user asked for the Prompting lessons to be
 grouped, and then put in a logical order.
@@ -23737,8 +23737,8 @@ lesson text.
 ---
 
 ### QUIZ-585 · Decide the reading order of the Prompting lessons
-**Type:** Spike | **Priority:** P3
-**Work so far:** commits `d72c751`, `334aeaf` and `6269911`. "The reading order" in `docs/notes/2026-11-08-prompting-lesson-plan.md` puts Prompt Format & Wording first and moves Chain of Thought & Faithfulness from first to fourth, with one reason for each move. The order inside each group stays, because each group runs as a chain of "the next lesson covers that" sentences. The note lists the 47 sentences that name another lesson, and 7 more that QUIZ-586 found. Two become false. The user set the goal to complete E41, so the order was applied without a separate read.
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `d72c751`, `334aeaf` and `6269911`. "The reading order" in `docs/notes/2026-11-08-prompting-lesson-plan.md` puts Prompt Format & Wording first and moves Chain of Thought & Faithfulness from first to fourth, with one reason for each move. The order inside each group stays, because each group runs as a chain of "the next lesson covers that" sentences. The note lists the 47 sentences that name another lesson, and 7 more that QUIZ-586 found. Two become false. QUIZ-586 applied the order before the user read it, so commit `abb21d3` reopened this ticket. The user accepted the order on 2026-11-09.
 **Depends on:** QUIZ-584
 **Discovered by:** planning E41 on 2026-11-09. The present order follows the E39 batches, not what a reader needs first.
 
@@ -24488,7 +24488,7 @@ that names a position is true.
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
 | QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | Yes       |
 | QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | Yes       |
-| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | No        |
+| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | Yes       |
 | QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | Yes       |
 | QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | No        |
 | QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | No        |
