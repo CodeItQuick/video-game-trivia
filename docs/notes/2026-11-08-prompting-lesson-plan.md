@@ -106,3 +106,56 @@ lesson.
   states no finding, and a batch can merge two short lessons instead.
 - **The myth column is a guess.** Each myth needs a boundary that contradicts
   the lesson claims directly, and a batch drops a myth that does not.
+
+## The reading order
+
+Added on 2026-11-09 by QUIZ-585. QUIZ-584 grouped the lessons under the six
+bank categories in plan order. This section decides the order that a reader
+meets them in. `domain/src/lessons/groups.ts` holds the order, and QUIZ-586
+applies it.
+
+**The groups, in order:**
+
+1. Prompt Format & Wording, lessons 8 to 12. It moves from 2 to 1. A reader
+   learns first that the surface of one prompt moves a model, because every
+   later lesson changes a prompt and reports what moved.
+2. Instructions & Examples, lessons 13 to 18. It moves from 3 to 2. It is
+   what a reader puts into a prompt, after the form of the prompt.
+3. Personas & Tone, lessons 19 to 24. It moves from 4 to 3. It is the voice of
+   a prompt, after its content.
+4. Chain of Thought & Faithfulness, lessons 1 to 7. It moves from 1 to 4. It
+   asks a model to reason, and three of its seven lessons ask whether the
+   stated reason is the real one. That is a deeper question than the form,
+   the content or the voice of one prompt.
+5. Multi-Turn & Long Runs, lessons 25 to 29. It stays at 5. It moves from
+   one prompt to many turns.
+6. Technique Choice & Portability, lessons 30 to 35. It stays at 6. It asks
+   which technique to use, whether a prompt travels to another model, and who
+   writes the prompt, so it closes the path.
+
+**Inside each group, the plan order stays.** Each group already runs as a
+chain: each lesson closes with "the next lesson covers that", and each of those
+sentences names the lesson after it. A new order inside a group would break
+that chain with no gain for the reader.
+
+**The sentences that name a neighbor.** The prompting lessons hold 47 such
+sentences. Each "another lesson" sentence names no position, so it stays true
+in any order. The sentences below name a position.
+
+| Lesson | Sentence | New state |
+|--------|----------|-----------|
+| `wording-and-structure-that-help` | "The lessons before this one measured how format and wording can move a model, and how to make a prompt less fragile." | True |
+| `wording-and-structure-that-help` | "This lesson closes the format and wording lessons and does not cover few-shot examples, which the next lessons cover." | True |
+| `making-a-prompt-less-fragile` | "The last three lessons measured how much the format and the wording of a prompt move a model, and what that does to a score." | True |
+| `what-examples-teach` | "The last lesson asked which examples to choose and in what order." | True |
+| `persona-wording-and-simulated-people` | "The last two lessons looked mostly at expert and role-play personas." | True |
+| `pressure-and-authority` | "The last lesson looked at emotion, tips and threats." | True |
+| `pressure-and-authority` | "This lesson does not cover how a model holds up across many turns, because the next lesson covers that." | False: the next lesson is `when-chain-of-thought-helps`. Change it to name when chain of thought helps. |
+| `reading-a-models-reasoning` | "This lesson closes the chain of thought lessons and does not cover prompt format, which the next lessons cover." | False: the next lessons are Multi-Turn & Long Runs. Change it to name how a model holds up across many turns. |
+| `retrieval-handoffs-and-branches` | "This lesson does not cover how prompting techniques age across models, because the next lesson covers that." | True |
+| `prompts-do-not-travel-between-models`, `a-model-upgrade-breaks-prompts`, `machine-written-prompts`, `what-makes-someone-good-at-prompting` | Each "The previous lesson ..." sentence | True |
+| The other 22 lessons that close with "the next lesson covers that" | That sentence, inside a group | True |
+
+So the new order changes two sentences.
+
+QUIZ-586 found seven more sentences that name a lesson in other words: "The lesson on format" (twice), "The lesson on choosing few-shot examples", and four that say a lesson opens or closes the lessons of its group. Each stays true, because the order inside each group stays. The changed `reading-a-models-reasoning` close came to 901 words, so it names "long multi-turn conversations" in place of a longer phrase.

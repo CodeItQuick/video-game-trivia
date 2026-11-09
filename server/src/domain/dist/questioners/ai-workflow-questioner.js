@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../ai_workflow_questions/junior.js"
 const mid_js_1 = __importDefault(require("../ai_workflow_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../ai_workflow_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../ai_workflow_questions/staff.js"));
+const ai_workflow_categories_js_1 = require("../ai_workflow_questions/ai-workflow-categories.js");
 class AIWorkflowQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is AI-Assisted Workflow (Junior AI Pair Programmer)',

@@ -50,7 +50,7 @@
 | E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
-| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -59,6 +59,8 @@
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
+| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 |
+| E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. Complete 2026-11-09 |
 
 ---
 
@@ -17179,8 +17181,8 @@ of every other AI ledger, before the lines below were drawn.
 | Retrieval augmentation and hallucination under retrieval | **context_retrieval** | QUIZ-487 retired `prompting-52` to `-55` and moved `-53` and `-54` there |
 | Where a long input loses accuracy | **context_retrieval** | that ledger's own header. `prompting-34` keeps irrelevant padding inside one prompt, and `-38` keeps compression of a prompt |
 | Tokens, hallucination and a reasoning model's own thinking budget | **llm_fundamentals** | that ledger's own header. `prompting-07` keeps asking a reasoning model for chain of thought |
-| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. `prompting-20` to `-28` stay here, graded once, and no round adds a question to them |
-| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here, graded once, and no round adds a question to them |
+| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. QUIZ-493 retired `prompting-20` to `-23`, `-25`, `-28` and `-31`, and moved `-24` there |
+| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here until QUIZ-590, and no round adds a question to them |
 | The agent loop, context files and human checkpoints | **agentic_coding** | that ledger's header, which cedes the decay with step count, `prompting-58` to `-70`, to this bank |
 | Eval design, judges and benchmark validity | **llm_evaluation** | that ledger's header. `prompting-71` and `-72` stay here: they measure what a prompt template does to a score, and `llm_evaluation` grades no prompt-template row |
 | One tool call and the schema that forces an output format | **llm_apis** | that ledger's header |
@@ -20444,7 +20446,7 @@ its ceiling, which is where the next pass on this bank starts.
 ---
 
 ### QUIZ-493 · Three AI ledgers grade findings that the AI workflow ledger also grades
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** E26 and E31 on 2026-11-01. Each agent reported the overlap and drew a hand seam.
 
 ADR 0003 says that two banks may not own one subject. These rows grade the
@@ -20462,6 +20464,42 @@ E32 can key new questions to a finding that two banks already own.
 - The other ledger retires its row. Its questions are rewritten in place, never moved
 - `citation-entry-diff.mjs` reads 0 changed for each touched area
 - `validate-ledger.mjs` passes for every touched ledger
+
+**Shipped:** 2026-11-09. Each finding went to the ledger that grades its
+subject across more claims, under ADR 0003.
+
+- `ai_workflow` owns measured productivity, learning and self-estimates.
+  `prompting-20` to `-23`, `-25`, `-28` and `-31` are `retired` as
+  duplicates of `ai_workflow-01`, `-02`, `-03`, `-06`, `-10`, `-12` and
+  `-07`. `prompting-24` had no twin, so it moved to `ai_workflow` as `-32`
+  with its one source. Five prompting questions are rewritten in place:
+  `junior.ts#6` and `#7`, `senior.ts#4`, `staff.ts#1` and `#5` now key
+  `-136`, `-135`, `-132`, `-164` and `-188`, all inside Technique Choice
+  & Portability.
+- `ai_workflow` owns where developer time goes. `ai_code_review-24` is
+  `retired` as a duplicate of `ai_workflow-08`, and `junior.ts#9` there now
+  keys `ai_code_review-92`, inside Human Review.
+- `ai_code_review` owns suggestion acceptance and pull request outcomes, which
+  are its Trust & Acceptance and Pull Request Outcomes lines. `ai_workflow-31`
+  and `-22` are `retired` as duplicates of `ai_code_review-22` and `-33`.
+  `ai_workflow` `junior.ts#7`, `mid.ts#6` and `staff.ts#8` now key `-29`,
+  `-25` and `-32`.
+- All three ledger headers record each owner, and the `prompting-categories.ts`
+  comment now names three provisional questions, not eight. No lesson listed a
+  retired claim.
+
+**The diff criterion reads as QUIZ-487 found.** Citations are keyed by stem,
+so a reworded stem reads as one entry removed and one added.
+`citation-entry-diff.mjs` reads 0 changed in all three areas: prompting 5
+added and 5 removed, ai_workflow 3 and 3, ai_code_review 1 and 1. The nine
+removed entries are exactly the nine reworded stems. `validate-ledger.mjs`
+passes for all three ledgers. Its one warning, that `prompting-75` keys no
+question, was there before. Friction, length, parallelism and short-form gates
+report the same counts as before, and none flags a rewritten question.
+
+**Out of scope, filed as QUIZ-590.** `prompting-26`, `-27` and `-73` to `-76`
+grade the quality of AI-written code, not productivity, and `prompting-73`
+duplicates `ai_code_review-06`.
 
 ---
 
@@ -20547,19 +20585,136 @@ Measured on 2026-11-01, before any change:
 | Claims | **31**: 3 `strong`, 20 `moderate`, 5 `folklore` |
 | Keyable claims | **23** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E32 is complete, 2026-11-09.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each, 20 a cell. The ledger holds 128 rows at L4,
+with 113 keyable (3 `strong`, 110 `moderate`), 9 folklore, 4 contested and 2
+retired. It started at 23 keyable and 5 folklore. Six research passes ran 44
+queries, for 8 passes and 52 queries in all. Every one of the 400 questions
+keys a `strong` or `moderate` claim, at **3.54 questions a claim** over 113
+keyed claims, and no claim keys more than four. 25 folklore distractor
+references cover all 9 folklore rows. The epic filed QUIZ-590 to QUIZ-594.
+QUIZ-593 and QUIZ-594 are done, and QUIZ-590 to QUIZ-592 stay open. Four
+reviewers read every key against its claim. The review found no wrong key, and
+it fixed 40 questions in place, two of them keyed to a Boundary side note.
+**Productivity & Measurement, Comprehension & Onboarding and Workload &
+Reliance are nearest their ceiling**, tied at 22 claims and 30 free slots
+each. The next pass on this bank starts on those three lines, and it needs
+research first.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AIWorkflowQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. QUIZ-493 settled
+the productivity and acceptance rows on 2026-11-09.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Measured productivity, learning, self-estimates and where developer time goes | **ai_workflow** | QUIZ-493 retired `prompting-20` to `-23`, `-25`, `-28`, `-31` and `ai_code_review-24` as duplicates of rows here, and moved `prompting-24` here as `-32` |
+| Suggestion acceptance and pull request outcomes | **ai_code_review** | `ai_code_review-22` and `-33`. QUIZ-493 retired `ai_workflow-22` and `-31` |
+| Trust as a review decision, and what a check of AI output catches | **ai_code_review** | Trust & Acceptance and Verification & Tests. Its pass 5 note leaves trust while authoring to `ai_workflow-16` and `-29` |
+| Defect density, complexity and smells of AI-written code | **code_quality** | `code_quality-29`, `-84`, `-104` |
+| Repository quality costs of agent code | **prompting**, until QUIZ-590 | `prompting-26`, `-27`, `-73` to `-76`. No row here grades them |
+| Security of generated code | **security** | `security-48`, `-68`, `-75`, `-135` |
+| Agent loops, guardrails and delegation | **agentic_coding** | that ledger's own header. It gives the productivity of agent generations to this bank |
+| The built result of never reading the code | **vibe_coding** | that ledger's own header. It gives productivity and comprehension of one's own AI-assisted code to this bank |
+
+### The vocabulary
+
+Five lines, cut by what a developer or a lead asks when an AI coding tool
+enters the daily workflow: how large the gain is and how to measure it, which
+tasks and settings gain, what happens to learning, what happens to the
+understanding of code and to newcomers, and where the time and the reliance
+go. Each line passes the three tests in `CONTEXT.md`. The keyable counts are a
+hand read of the `strong` and `moderate` rows, and `claim-budget.mjs` agrees.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Productivity & Measurement | how much weight does a teammate's self-estimate of speed deserve? | a 180 percent rise in commits became 30 percent more releases | **6**, -01, -02, -06, -26, -30, -32 |
+| Task & Setting Fit | when does assistant accuracy fall most sharply? | which setting feature separates a measured slowdown from a speed-up? | **5**, -03, -04, -23, -24, -25 |
+| Learning & Skill Formation | what happened to the knowledge gain of students who practised with a chat assistant? | what does the evidence predict for the skills of a team that learns a new library with AI? | **3**, -10, -11, -14 |
+| Comprehension & Onboarding | what drops when task completeness more than doubles? | what does the evidence predict for newcomer comprehension from AI explanations alone? | **4**, -12, -17, -18, -19 |
+| Workload & Reliance | how does higher trust in an assistant affect which suggestions a developer accepts? | which measure belongs beside task time when verification load builds up? | **4**, -08, -09, -16, -29 |
+
+**Five and not six.** The ledger holds 22 keyable claims, and no sixth
+candidate had a keyable claim of its own.
+
+**Productivity was renamed** Productivity & Measurement. As a bare word it
+covered every line.
+
+**Trust, Verification, Suggestion Acceptance & Pull Request Outcomes, Quality
+of AI-Written Code, Security of Generated Code and Agent Workflows were
+rejected** under ADR 0003, as the table above says.
+
+**Interaction Modes was rejected.** Inline completion and chat are tool
+features, the second test. Mode choice sits under Task & Setting Fit.
+
+**Developer Experience was rejected as a line.** It names a survey construct
+that spans every line.
+
+**Skill Atrophy was rejected as a line.** It is one facet of Learning & Skill
+Formation, and no claim yet measures a professional who loses a skill.
+
+**Hiring & Careers was rejected.** Its only row, `-21`, is `contested`.
+
+**AI Makes Experts Slower and Self-Estimates Mislead were rejected.** Each one
+states a finding, the third test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **58 keyable claims away from 22**.
+Learning & Skill Formation, at 3, is the line that can sink the epic. Folklore
+buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells, as E23 ran them.
+Productivity & Measurement already holds 12 questions, so it takes less of
+each round, and Learning & Skill Formation at 6 takes more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-410 · Group the AI-Assisted Workflow bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09. `ai-workflow-categories.ts` declares the five
+lines and the eleven rejected ones, the questioner exposes them, and all forty
+questions carry the category first. The second tag is the old second tag, or
+the old first tag when the old second tag repeats a word of the category.
+`'ai-workflow'` is in `UNDER_CONVERSION`. Domain 534 and server 329 passing.
+The citation dry run reports 40 questions cited, unchanged, and the entry diff
+reads 0 added, 0 changed, 0 removed. One full domain run failed
+`game.test.ts` once and passed on the rerun, filed as QUIZ-592. The read of
+the AI ledger headers found the `ai_governance` header stale, filed as
+QUIZ-591.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 2 | 1 | 3 | 6 | 12 |
+| Task & Setting Fit | 2 | 4 | 2 | **0** | 8 |
+| Learning & Skill Formation | 2 | 1 | 2 | 1 | 6 |
+| Comprehension & Onboarding | 2 | 1 | 2 | 2 | 7 |
+| Workload & Reliance | 2 | 3 | 1 | 1 | 7 |
+
+**One empty cell of 20, a per-category floor of 6, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Productivity & Measurement 6, Task &
+Setting Fit 5, Learning & Skill Formation 3, Comprehension & Onboarding 4,
+Workload & Reliance 4. Each line needs 16, so the ledger is short by 58. The
+hand count of keyable rows agrees.
+
+**`answer-length-stats.mjs`:** junior 0 of 10, mid 1 (`Q4`, a key of 3 words
+against distractors of 2), senior 0, staff 0. It is levelled in round 1.
+
 **Discovered by:** planning E32 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_workflow_questions/`, declare them, retag all forty
@@ -20585,8 +20740,16 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-411 · Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-410
+
+**Shipped:** 2026-11-09. `domain/tests/ai-workflow-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 6 and the tiers within a tenth, with `TOLERANCE = 1.1`.
+The floor is the size of Learning & Skill Formation after QUIZ-410.
+No-empty-cell is left for round 1, QUIZ-417, because Task & Setting Fit holds
+no staff question. The `writing-tests` validator reports no failure. Domain
+540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 `domain/tests/ai-workflow-bank.test.ts`, modelled on
@@ -20602,7 +20765,28 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-412 · Take the AI-Assisted Workflow ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09 as pass 3. `docs/research/practice/ai_workflow.md`
+is at L3. Every `strong` and `moderate` row already carried a Boundary with
+its model generation, so the pass aimed its eight queries at the three
+contested rows and at the thin lines. **19 new keyable claims** (`-33` to
+`-51`, all `moderate`), 25 new sources, a measured rate of **2.4 keyable
+claims a query**. The contested rows stay contested, each with its moderator
+logged: `-05` on the measure, `-13` on the outcome measured, `-21` on the
+country and the data source. `-27` (folklore) gained corroboration from two
+new sources. Grades: 3 strong, 38 moderate, 3 contested, 5 folklore, 2
+retired. Left to other ledgers, none edited: prompt patterns to `prompting`,
+agent delegation to `agentic_coding`, correcting AI code to
+`ai_code_review`. Skill atrophy in professionals is still unreached: the
+query returned only perspectives and student studies.
+**Keyable claims per line, by hand count:** Productivity & Measurement 9,
+Task & Setting Fit 8, Learning & Skill Formation 9, Comprehension &
+Onboarding 8, Workload & Reliance 7. 41 against a gate of 80.
+`claim-budget.mjs` still reports 6, 5, 3, 4 and 4, because it counts only
+keyed claims and the new rows key nothing until the rounds. Citations
+unchanged: `citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed,
+0 removed. Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -20620,7 +20804,32 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-413 · Harvest the folklore the AI-Assisted Workflow distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09 as pass 4 of `docs/research/practice/ai_workflow.md`.
+Eight queries aimed at the disconnect between belief and evidence, 23 new
+sources, **four folklore rows** (`-52`, `-54`, `-56`, `-61`), each beside the
+finding that corrects it, and **16 keyable findings** banked on the way. The
+beliefs: that a learner's sense of what AI taught them is reliable, that the
+assistant learners find most helpful teaches most, that an AI can replace a
+human pair-programming partner, and that confidence in a check of AI code
+reflects the check. `-35` was regraded to contested, because a 2024 paper
+found the prior-knowledge effect reversed on a different outcome. Left to
+other ledgers, none edited: the 2x-mandate study and the assertion-judging
+study were already in `ai_code_review`, and whole-codebase generation goes
+to `vibe_coding`. Folklore goes from 5 to 9, keyable from 41 to 56.
+**Folklore per line:** Productivity & Measurement 3, Task & Setting Fit 0,
+Learning & Skill Formation 4, Comprehension & Onboarding 1, Workload &
+Reliance 1. The onboarding and task-fit queries returned no source that names
+a belief and then tests it, and no row was made to fill them.
+**Keyable claims per line, by hand count:** Productivity & Measurement 10,
+Task & Setting Fit 13, Learning & Skill Formation 12, Comprehension &
+Onboarding 8, Workload & Reliance 13. Measured rate: 2.0 keyable claims a
+query, 0.5 folklore rows a query. `claim-budget.mjs` still reports 6, 5, 3,
+4 and 4, because the new rows key nothing yet. Citations unchanged:
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+`folklore-claims.ts` regenerated with the four rows. Domain 540 and server
+329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 5 folklore rows serve forty questions today, and 400 questions need
@@ -20636,8 +20845,36 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-414 · Evidence for the thinnest AI-Assisted Workflow categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-410, QUIZ-412
+
+**Shipped:** 2026-11-09 as pass 5 of `docs/research/practice/ai_workflow.md`.
+Ten queries, 18 sources, **17 keyable claims** (`-72` to `-88`, all
+moderate). The pass aimed at the two lines furthest from the gate.
+Comprehension & Onboarding went from 8 to 16: juniors who use AI only where
+they can check the result, the reported cost to peer learning, LLM code
+explanations and guided comments, a flow-tracing agent, entry-level work
+absorbed into senior-plus-AI workflows, generated code that programmers could
+not debug, and weak ChatGPT help on code explanations. Productivity &
+Measurement went from 10 to 17: open-source contribution against coordination
+time, team drivers of uneven use, measurement as an adoption challenge,
+workflow fit as the adoption driver, firm AI capabilities, a selection effect
+in user against non-user comparisons, and a within-engineer dose-response.
+Task & Setting Fit went from 13 to 14 and Workload & Reliance from 13 to 14
+on the way. No folklore row and no regrade. Repository question answering was
+left to `context_retrieval`, and judging generated code or patches to
+`ai_code_review`. A student-team onboarding GPT and a one-company review-cycle
+report were not graded. No other ledger was edited.
+**Keyable claims per line, by hand count:** Productivity & Measurement 17,
+Task & Setting Fit 14, Learning & Skill Formation 12, Comprehension &
+Onboarding 16, Workload & Reliance 14. Keyable 73 (3 strong, 70 moderate),
+folklore 9, contested 4. **Rate 1.7 keyable claims a query.** QUIZ-415 needs 8
+more claims (2, 4 and 2 on the three lines below 16), about five queries at
+that rate, so it is not re-sliced. It aims at Learning & Skill Formation first.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+ai_workflow` 0 added, 0 changed, 0 removed. Domain 539 of 540 passing: the one
+failure is the known random `game.test.ts` citation test (QUIZ-490, QUIZ-592),
+which passed on eight reruns. Server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -20652,8 +20889,31 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-415 · Take the remaining AI-Assisted Workflow categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-414
+
+**Shipped:** 2026-11-09 as pass 6 of `docs/research/practice/ai_workflow.md`.
+Six queries, 12 sources, **10 keyable claims** (`-89` to `-98`, all
+moderate). Learning & Skill Formation went from 12 to 18: metacognitive
+prompts with AI help, who uses AI less and later, graded AI hints against a
+teaching assistant, a course where ChatGPT made no grade difference,
+plagiarism moving to ChatGPT with the same learning loss, and reported use
+that does not predict results. Workload & Reliance went from 14 to 16: a
+proactive agent that disrupts the workflow, and time pressure that raises
+offloading where usage counts do not see it. Task & Setting Fit went from 14
+to 16: data science recommendations that differ by task type, and AI kept to
+low-accountability work. No folklore row and no regrade. Suggestion-level
+studies already in `ai_code_review` stayed there. Data science benchmarks
+and three exam-cohort studies that bear on the contested `-13` were not
+graded. No other ledger was edited. **Keyable claims 83 (3 strong, 80
+moderate), every line at 16 or more by hand count:** Productivity &
+Measurement 17, Task & Setting Fit 16, Learning & Skill Formation 18,
+Comprehension & Onboarding 16, Workload & Reliance 16. Folklore 9, contested
+4. `claim-budget.mjs` still reports the referenced claims only (5, 4, 4, 6
+and 3), as QUIZ-288 recorded for E23, so the gate was counted by hand.
+**Rate 1.7 keyable claims a query.** `validate-ledger.mjs` passes at L3.
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -20666,8 +20926,20 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-416 · Map the AI-Assisted Workflow ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-413, QUIZ-415
+
+**Shipped:** 2026-11-09 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or on
+a contested row, so nothing was rewritten and no index moved. `-35`, regraded
+to contested at pass 4, keys no question. **61 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Productivity & Measurement 11, Task & Setting Fit 11, Learning & Skill
+Formation 15, Comprehension & Onboarding 12, Workload & Reliance 12. The line
+of each row comes from the pass 6 hand count. The validator names each
+uncovered claim as a warning and passes. `validate-citation-wiring.mjs`
+passes, and the entry diff reads **0 added, 0 changed, 0 removed**.
+Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -20683,8 +20955,47 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-417 · Grow the AI-Assisted Workflow bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-411, QUIZ-416
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 22. Domain 541 and server 329 passing, the domain build is clean
+and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 6 | 6 | 5 | 6 | 23 |
+| Task & Setting Fit | 5 | 5 | 6 | 6 | 22 |
+| Learning & Skill Formation | 5 | 6 | 5 | 6 | 22 |
+| Comprehension & Onboarding | 6 | 5 | 5 | 6 | 22 |
+| Workload & Reliance | 6 | 6 | 7 | 4 | 23 |
+
+**Zero empty cells of 20, floor 22, tier spread 1.00x.** Every line is past
+ten, so QUIZ-418 can run. Each of the 61 uncovered keyable claims now keys one
+question. The other 11 questions key a claim a second or third time: `-04`,
+`-08`, `-09`, `-12`, `-14`, `-16`, `-17`, `-18`, `-23`, `-24` and `-29`. Of the
+83 keyable claims, 62 key one question, 13 key two and 8 key three, and
+`claim-usage.mjs` reports zero at the ceiling of five in every line. **6 new
+questions record a folklore distractor** (`-07`, `-15`, `-27`, `-28`, `-52`,
+`-54`), so 7 of the 9 folklore rows now serve a question. `-56` and `-61` serve
+none. Questions keyed to `-38` ask about the direction only, as its boundary
+says.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget before the append, and the append refused nothing. QUIZ-296
+fired again: each tier file's tenth question ended without a comma and was
+fixed after the append. The answer that QUIZ-410 flagged, mid `#4`, was levelled
+in place with no key touched. The first gate run flagged 4 lengths, 13 short-form
+shapes and 10 parallelism shapes in the new questions. The distractors were
+levelled with `level-answers.mjs --from 11`, and three new keys were reworded
+before the commit (mid `#20`, senior `#27`, staff `#28`). Length, short form,
+friction, parallelism and stems now read 0 on all 112 questions, and no file
+holds an em or en dash. The hand read changed one distractor: junior `#20`
+offered `Task performance`, which the `-57` row does not rule out against a
+human partner. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -20706,8 +21017,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-418 · Offer the AI-Assisted Workflow topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-417
+
+**Shipped:** 2026-11-09. `ai-workflow-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 22 or more and no empty cell.
+Server 329 and frontend 876 passing. The rebuilt `server/public` bundle ships
+in its own commit. No component work: the picker is one component since
+QUIZ-162.
 **Discovered by:** planning E32 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -20722,8 +21040,46 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-419 · Grow the AI-Assisted Workflow bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-417
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 112 to 184.** The floor is ratcheted to 36. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 10 | 10 | 9 | 9 | 38 |
+| Task & Setting Fit | 9 | 9 | 9 | 10 | 37 |
+| Learning & Skill Formation | 9 | 9 | 9 | 9 | 36 |
+| Comprehension & Onboarding | 9 | 9 | 9 | 9 | 36 |
+| Workload & Reliance | 9 | 9 | 10 | 9 | 37 |
+
+**Zero empty cells of 20, floor 36, tier spread 1.00x.** Each of the 30 newest
+rows, `-99` to `-128`, now keys two questions in two tiers. The other 12
+questions key a claim a second time: `-62`, `-75`, `-78`, `-81`, `-83`, `-85`,
+`-86`, `-87`, `-90`, `-92`, `-96` and `-98`. All 113 keyable claims now key a
+question: 50 key one, 55 key two and 8 key three, and no claim rose above
+three. `claim-usage.mjs` reports zero at the ceiling of five in every line.
+Two new questions record a folklore distractor (`-27` and `-15`). `-56` and
+`-61` still serve none, so the folklore test literal is unchanged.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma this round. The first
+gate run flagged 11 lengths, 20 short-form shapes and 16 parallelism shapes.
+Those drafts were rewritten in the builder and appended again from a clean
+tree, so the levelling script had no length work. Length, short form, friction,
+parallelism and stems now read 0 on all 184 questions, and no file holds an em
+or en dash. The hand read changed four answers: two distractors through
+`level-answers.mjs --from 29` (mid `#45` offered `Critical thinking`, which the
+`-126` row does not rule out, and staff `#30` offered `Late merges`, which a
+rise in volume could make true), and two keys (mid `#34` to `Limited context`,
+because `Context awareness` read as the opposite of the barrier, and senior
+`#37` to `Matched the control`, because `Stayed level` read as no learning at
+all). Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-417 apply, less the
@@ -20732,8 +21088,50 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-420 · Grow the AI-Assisted Workflow bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-419
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 184 to 256.** The floor is ratcheted to 50. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 13 | 14 | 13 | 13 | 53 |
+| Task & Setting Fit | 13 | 13 | 13 | 13 | 52 |
+| Learning & Skill Formation | 13 | 12 | 13 | 12 | 50 |
+| Comprehension & Onboarding | 12 | 13 | 12 | 13 | 50 |
+| Workload & Reliance | 13 | 12 | 13 | 13 | 51 |
+
+**Zero empty cells of 20, floor 50, tier spread 1.00x.** Each of the 50 claims
+that keyed one question now keys two, each new question in a tier that the
+claim did not use yet where one was free. The other 22 questions key a claim a
+third time: `-01`, `-02`, `-03`, `-04`, `-16`, `-17`, `-19`, `-25`,
+`-26`, `-30`, `-85`, `-87`, `-99`, `-101`, `-106`, `-108`, `-113`,
+`-121`, `-122`, `-123`, `-124` and `-127`. Of the 113 keyable claims, 83
+key two questions and 30 key three. No claim keys one, and none rose above
+three. Each question keys the claim text of its row, not a side finding of the
+Boundary. Three new questions record a folklore distractor: `-20`, `-27` and
+`-56`. `-56` now serves a question, so 8 of the 9 folklore rows do, and
+`-61` still serves none. No test names an ai_workflow folklore row, so no
+test literal changed.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 3 lengths, 12 short-form shapes and 5 parallelism shapes, and reported
+3 near-duplicate pairs. Those drafts were rewritten in the builder and appended
+again from a clean tree, so the levelling script had no length work. Length,
+short form, friction, parallelism and stems now read 0 on all 256 questions,
+no near-duplicate pair is reported, and no file holds an em or en dash. The
+hand read changed two questions before the last append: staff `#53` asked
+where requirements quality rose least and offered three wordings of "simpler
+tasks" as distractors, so it now asks what AI did to time on complex tasks
+(key `Cut it`), and senior `#63` offered `Nothing about checking` against
+three quantities, so its options now name a relation (key `Essentially
+unrelated`). Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-417 apply, less the
@@ -20742,8 +21140,44 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-421 · Grow the AI-Assisted Workflow bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-420
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 256 to 328.** The floor is ratcheted to 65. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 16 | 17 | 17 | 16 | 66 |
+| Task & Setting Fit | 16 | 17 | 17 | 16 | 66 |
+| Learning & Skill Formation | 18 | 15 | 16 | 16 | 65 |
+| Comprehension & Onboarding | 16 | 17 | 16 | 16 | 65 |
+| Workload & Reliance | 16 | 16 | 16 | 18 | 66 |
+
+**Zero empty cells of 20, floor 65, tier spread 1.00x.** Each of the 72 new
+questions takes a claim from two questions to three, in a tier that the claim
+did not use yet. Of the 113 keyable claims, 102 now key three questions and 11
+key two, and no claim rose above three. The 11 at two are the narrowest rows,
+left for round 5: `-37`, `-38`, `-58`, `-69`, `-92`, `-93`, `-94`, `-97`,
+`-110`, `-116` and `-118`. Each question keys the claim text of its row.
+Two new questions record a folklore distractor: `-52` (staff `#72`) and
+`-61` (staff `#80`), so all 9 folklore rows now serve a question.
+
+**The scripts ran the round.** The scratch builder checked each draft against
+the friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 10 lengths, 6 short-form shapes and 2 parallelism shapes, and reported
+7 near-duplicate pairs. Those drafts were rewritten in the builder and appended
+again from a clean tree, so the levelling script had no length work. Length,
+short form, friction, parallelism and stems now read 0 on all 328 questions,
+no near-duplicate pair is reported, and no file holds an em or en dash. The
+hand read changed one distractor before the append: senior `#81` offered
+`Peers and teachers` beside `Classmates and tutors`, two wordings of one
+answer, and now offers `Notes and flashcards`. Entry diff **72 added, 0
+changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-417 apply, less the
@@ -20752,8 +21186,82 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-422 · Grow the AI-Assisted Workflow bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-421
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 328 to 400.** The floor is ratcheted to 80. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 20 | 20 | 20 | 20 | 80 |
+| Task & Setting Fit | 20 | 20 | 20 | 20 | 80 |
+| Learning & Skill Formation | 20 | 20 | 20 | 20 | 80 |
+| Comprehension & Onboarding | 20 | 20 | 20 | 20 | 80 |
+| Workload & Reliance | 20 | 20 | 20 | 20 | 80 |
+
+**Zero empty cells of 20, every cell at 20, tier spread 1.00x.** The 11
+claims at two questions each gained one, so no keyable claim is below three.
+The other 61 new questions took 61 claims from three to four. Of the 113
+keyable claims, 52 key three questions and 61 key four, and no claim is above
+four against a ceiling of five. Each new question sits in a tier that its
+claim did not use yet. `-38` gained a junior question that keys only the
+direction of the mentorship effect. Each question keys the claim text of its
+row. Five new questions record a folklore distractor: `-27` (junior `#84`),
+`-15` (mid `#91`), `-20` (mid `#94`), `-52` (senior `#91`) and `-56`
+(staff `#92`). The bank now carries 25 folklore distractor references over
+all 9 folklore rows.
+
+**The scripts ran the round.** The scratch builder checked each draft against
+the friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 4 lengths, 9 parallelism shapes and 11 short-form shapes, and
+reported 5 near-duplicate pairs. The second run flagged 1 parallelism shape
+and 2 near-duplicate pairs. Those drafts were rewritten in the builder and
+appended again from a clean tree, so the levelling script had no length work.
+Length, short form, friction, parallelism and stems now read 0 on all 400
+questions, no near-duplicate pair is reported, and no file holds an em or en
+dash. The hand read before the append changed five distractors that were
+true or nearly true for their row: junior `#86` dropped `Team size`, which
+a within-engineer comparison also holds equal; mid `#88` dropped
+`Error diagnosis` beside `Bug debugging`; senior `#90` dropped
+`Tool use`; staff `#92` dropped `Their motivation`, which the row does not
+compare against a human partner; and staff `#93` dropped `Lower AI usage`.
+Senior `#100` was moved from `-123` to `-40`, because all three findings
+of `-123` already carry a question. Entry diff **72 added, 0 changed, 0
+removed**.
+
+**The full review read all 400 questions** against the keyed claim and its
+boundary. Four read-only reviewers took one tier each. They found no wrong
+key and 40 findings, and every finding was fixed in place, with no index,
+claim reference or category moved:
+
+- Junior 9: `#3`, `#4`, `#5`, `#8`, `#28`, `#48`, `#98` and `#100` lost a
+  fact the row does not state, and `#74` option a now names the
+  teaching-assistant group
+- Mid 14: `#1`, `#3`, `#4`, `#5`, `#7`, `#8`, `#9`, `#10`, `#24` and `#89`
+  lost a fact or a wrong span, `#31` now keys `Uneven benefit`, and the
+  setups of `#71`, `#73` and `#76` now name the study that answers the
+  question
+- Senior 11: `#4`, `#5`, `#6`, `#7`, `#8`, `#10` and `#93` lost a fact,
+  `#78` asks for the least helpful request type, and `#92` holds language
+  knowledge equal. `#22` and `#28` keyed a Boundary side note, and now key
+  the claim text of `-18` and `-09`
+- Staff 6: `#5`, `#7`, `#9`, `#23` and `#78` lost a fact, and `#46` now
+  keys `Lower engagement`
+
+The rewrites of senior `#22` and `#28` differ from the reviewer drafts,
+which repeated junior `#94` and mid `#4`. Mid `#31` and staff `#46` took a
+different option wording from the drafts, and mid `#71` and `#76` took
+shorter setups, so that the short-form, parallelism and friction gates
+pass. Entry diff against round 5 reads **4 added, 0 changed, 4 removed**,
+the four reworded senior stems. Length, short form, friction, parallelism and
+stems read 0 on all 400 questions, no near-duplicate pair is reported, and no
+file holds an em or en dash. Domain 541 and server 329 passing, the domain
+build is clean and the domain linter reports 0 errors.
 **Discovered by:** planning E32 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E32 row
@@ -23672,6 +24180,361 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 
 ---
 
+## E41 — Prompting Lesson Order
+
+**E41 is complete, 2026-11-09.** The user accepted the reading order. The Prompting list shows six groups in a reading order: Prompt Format & Wording, Instructions & Examples, Personas & Tone, Chain of Thought & Faithfulness, Multi-Turn & Long Runs, and Technique Choice & Portability. `groups.ts` holds the order, so a new order is one edit. Two sentences that named a neighbor changed.
+
+Filed on 2026-11-09, after E40. The user asked for the Prompting lessons to be
+grouped, and then put in a logical order.
+
+**The measure.** The Prompting list shows 35 cards in one run, in the order of
+`domain/src/lessons/prompting.ts`. That order is the plan order of E39, which
+followed the batches. `docs/notes/2026-11-08-prompting-lesson-plan.md` already
+gives each lesson one of the six bank categories of
+`domain/src/prompting_questions/prompting-categories.ts`, from Chain of Thought
+& Faithfulness to Technique Choice & Portability. The page does not show them.
+
+**The cost of an order.** The lesson text refers to its neighbors. In
+`prompting.ts`, 7 sentences open with "The previous lesson" or "The last
+lesson", and about 28 close with "the next lesson covers that". Each one is true
+only in the present order, so a new order must read each one again.
+
+**Order.** QUIZ-584 groups the lessons and keeps the present order inside each
+group, so no sentence changes. QUIZ-585 decides the order of the groups and of
+the lessons in each group, and the user reads it before it is applied. QUIZ-586
+applies it and fixes each sentence that names a neighbor.
+
+**Not in scope.** The Agents & Tool Use list stays as it is, because the user
+asked for Prompting. A "Next lesson" link on the lesson page is a separate
+feature.
+
+**Value:** a player reads the Prompting lessons as six topics in a path, in
+place of 35 cards in batch order.
+
+---
+
+### QUIZ-584 · Group the Prompting lessons under their categories
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `0e93410`, `aa7e44b` and `ef6eb17` (bundle). `domain/src/lessons/groups.ts` holds the six Prompting groups, each titled from `PROMPTING_CATEGORIES`. `LessonSummary` carries `group`, and `lessonSummaries` returns the lessons in group order. `LessonList.vue` draws a heading where the group changes. The domain build fails a lesson in no group, a lesson in two, and an unknown id. The Agents & Tool Use list has no group and draws 26 cards under no heading. At 1280 px and 375 px no page scrolls sideways. `0e93410` used `Array.prototype.at`, which the frontend lib target does not type, so `npm run build` failed there while the tests passed. `aa7e44b` fixes it.
+**Discovered by:** the user, on 2026-11-09, after E40 put the 35 Prompting lessons on cards.
+
+Add `domain/src/lessons/groups.ts`: for each area that has groups, a list of
+groups, each with a title and its lesson ids in order. Prompting gets the six
+groups of the plan table, with the lessons in their present order. The lesson
+list endpoint returns the groups with the summaries, and `LessonList.vue`
+draws a heading for each group above its cards. An area with no groups, such
+as `agentic_coding`, draws one run of cards as today.
+
+**One list holds both the group and the order**, so QUIZ-586 changes the order
+by editing this list alone.
+
+**Value alone:** the Prompting list reads as six topics, with no change to any
+lesson text.
+
+**Acceptance Criteria:**
+- Each Prompting lesson is in exactly one group, and the domain build fails a lesson in no group or in two
+- The six group titles are the six category names of `prompting-categories.ts`
+- The list draws each group heading above its cards, in the order of the list
+- The Agents & Tool Use list does not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! F Group the Prompting lessons under their categories`
+
+---
+
+### QUIZ-585 · Decide the reading order of the Prompting lessons
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `d72c751`, `334aeaf` and `6269911`. "The reading order" in `docs/notes/2026-11-08-prompting-lesson-plan.md` puts Prompt Format & Wording first and moves Chain of Thought & Faithfulness from first to fourth, with one reason for each move. The order inside each group stays, because each group runs as a chain of "the next lesson covers that" sentences. The note lists the 47 sentences that name another lesson, and 7 more that QUIZ-586 found. Two become false. QUIZ-586 applied the order before the user read it, so commit `abb21d3` reopened this ticket. The user accepted the order on 2026-11-09.
+**Depends on:** QUIZ-584
+**Discovered by:** planning E41 on 2026-11-09. The present order follows the E39 batches, not what a reader needs first.
+
+Write the order in a new section of
+`docs/notes/2026-11-08-prompting-lesson-plan.md`: the six groups in order, and
+the lessons in order in each group. Give one reason for each move. A lesson
+that the text of another lesson builds on comes first. List each sentence of
+`prompting.ts` that names a neighbor, and say whether the new order keeps it
+true.
+
+**Stop here.** The user reads the order before QUIZ-586 applies it, as the user
+read each lesson batch in E39.
+
+**Value alone:** the user can accept or change the order before any file
+changes.
+
+**Acceptance Criteria:**
+- The note gives the order of the six groups and of the lessons in each group
+- Each move from the present order has one reason
+- The note lists each sentence that names a neighbor, with its new state: true, false or changed
+- The user accepts the order
+
+**Commit:** `. s Decide the reading order of the Prompting lessons`
+
+---
+
+### QUIZ-586 · Put the Prompting lessons in their reading order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `50febc7`. The Chain of Thought group moves to fourth in `groups.ts`. Two closing sentences now name the right neighbor: `pressure-and-authority` names when chain of thought helps, and `reading-a-models-reasoning` names long multi-turn conversations. The first wording put that lesson at 901 words, so it was cut. No lesson id or claim changed. Domain 533/533, server 329/329, frontend 876/876, lint 0. The list draws the six headings in the new order at 1280 px and 375 px, with no sideways scroll.
+**Depends on:** QUIZ-585
+**Discovered by:** planning E41 on 2026-11-09.
+
+Apply the order of QUIZ-585 to the Prompting groups in `groups.ts`. Change each
+sentence that the note marks false, so that it names the right neighbor, or
+names no neighbor. Do not move the lessons in `prompting.ts`, because the
+groups list holds the order.
+
+**Value alone:** the Prompting list reads in a path, and each sentence that
+names a neighbor is true.
+
+**Acceptance Criteria:**
+- The list shows the groups and lessons in the order of the note
+- Each sentence that names a neighbor is true in the new order
+- `npm run build` in `domain/` exits 0, so each changed lesson stays within 600 to 900 words and 3 to 5 sentences a paragraph
+- The lesson ids and the claims of each lesson do not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! C Put the Prompting lessons in their reading order`
+
+---
+
+## E42 — Agents & Tool Use Lesson Order
+
+**E42 is complete, 2026-11-09.** The Agents & Tool Use list shows six groups in a reading order that follows one agent run, from Agent Loops & Tools to Multi-Agent Coordination. The user accepted the order before it was applied, and no lesson text changed.
+
+Filed on 2026-11-09, after E41. The user asked for the same grouping and order
+for the Agents & Tool Use lessons that E41 gave the Prompting lessons.
+
+**The measure.** The Agents & Tool Use list shows 26 cards under no heading, in
+the order of `domain/src/lessons/agentic_coding.ts`. E41 already built the
+mechanism: `domain/src/lessons/groups.ts` holds the groups and their order, the
+summary carries its group, the list draws a heading for each group, and the
+domain build fails a lesson in no group or in two. So this epic changes data
+and lesson text, and no code.
+
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md` gives 23 of the 26
+lessons one of the six categories of
+`domain/src/agentic_coding_questions/agentic-coding-categories.ts`. The three
+lessons of QUIZ-542 and QUIZ-550 came before that plan and have none:
+`tool-selection` (claims -26, -31 and `llm_apis-01`), `later-turn-breaks` (-12
+and -13) and `group-of-agents` (-21 to -23 and -25).
+
+**The cost of an order.** 51 sentences in `agentic_coding.ts` name a lesson.
+Most say "this lesson" or name another lesson by its topic, so they stay true
+in any order. Two name a position: `what-a-benchmark-score-hides` says the next
+lesson in the branch audits a benchmark, and `enforce-it-do-not-ask-for-it`
+says "The next lesson, on monitors and confinement". The order decides
+whether those two stay true.
+
+**Order.** As E41: QUIZ-587 groups, QUIZ-588 decides the order and stops for
+the user, and QUIZ-589 applies it.
+
+**Value:** a player reads the Agents & Tool Use lessons as six topics in a path,
+in place of 26 cards in batch order.
+
+---
+
+### QUIZ-587 · Group the Agents & Tool Use lessons under their categories
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `cd7f8a0`. An `agentic_coding` entry in `domain/src/lessons/groups.ts` holds the six groups in the order of `AGENTIC_CODING_CATEGORIES`, with the lessons in plan order. `tool-selection` goes under Agent Loops & Tools (1 keyed question), `later-turn-breaks` under Delegation & Oversight (5 of its 8 keyed questions), and `group-of-agents` under Multi-Agent Coordination (13 of 13), each logged in "The groups" of the plan note. A domain test checks the six titles on real data. The server test of `/api/lessons` read the first lesson and now finds `tool-selection` by id. Domain 534/534, server 329/329, frontend 876/876. At 1280 px and 375 px the list shows six headings and no sideways scroll.
+**Discovered by:** the user, on 2026-11-09, after E41 grouped the Prompting lessons.
+
+Add an `agentic_coding` entry to `lessonGroups` in `domain/src/lessons/groups.ts`,
+with the six groups in the order of `AGENTIC_CODING_CATEGORIES` and the lessons
+in plan order. Place the three lessons that the plan does not name in the
+category that the first tag of their keyed questions names, and log each
+placement in the plan note.
+
+**Value alone:** the Agents & Tool Use list reads as six topics, with no change
+to any lesson text.
+
+**Acceptance Criteria:**
+- Each of the 26 lessons is in exactly one group, so the domain build passes
+- The six group titles are the six names of `agentic-coding-categories.ts`
+- `tool-selection`, `later-turn-breaks` and `group-of-agents` each sit in a group, with the reason in the plan note
+- A domain test checks the six titles in order on real data
+- At 375 px and 1280 px the list shows six headings and no sideways scroll
+
+**Commit:** `! C Group the Agents & Tool Use lessons under their categories`
+
+---
+
+### QUIZ-588 · Decide the reading order of the Agents & Tool Use lessons
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `9855cd4` and `ce4e354`. "The reading order" in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` follows one agent run: Agent Loops & Tools, Context Files & Memory, Delegation & Oversight, Verification & Benchmarks, Guardrails & Permissions, and Multi-Agent Coordination. Three groups reorder inside, each with one reason. Four sentences name another lesson, and all four stay true. The user accepted the order on 2026-11-09, before QUIZ-589 applied it.
+**Depends on:** QUIZ-587
+**Discovered by:** planning E42 on 2026-11-09. The present order follows the category order of the bank, not what a reader needs first.
+
+Write the order in a new section of
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md`, as E41 did for
+Prompting: the six groups in order, the lessons in order in each group, one
+reason for each move, and the state of each sentence that names a position.
+Search for other phrases that name a lesson too, such as "The lesson on", as
+QUIZ-586 found seven that a first search missed.
+
+**Stop here.** The user reads the order before QUIZ-589 applies it. Do not
+apply it in the same run, as E41 did.
+
+**Value alone:** the user can accept or change the order before any file
+changes.
+
+**Acceptance Criteria:**
+- The note gives the order of the six groups and of the lessons in each group
+- Each move from the present order has one reason
+- The note lists each sentence that names a position, with its new state: true, false or changed
+- The user accepts the order in a message
+
+**Commit:** `. s Decide the reading order of the Agents & Tool Use lessons`
+
+---
+
+### QUIZ-589 · Put the Agents & Tool Use lessons in their reading order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `df55b77`. The `agentic_coding` groups in `groups.ts` follow the accepted order, and `/api/lessons?area=agentic_coding` serves the 26 lessons in it. No lesson text, id or claim changed: `what-a-benchmark-score-hides` still comes before `auditing-an-agent-benchmark`, and `enforce-it-do-not-ask-for-it` before `monitors-confinement-and-their-cost`. Domain 534/534, server 329/329, frontend 876/876, lint 0. At 1280 px and 375 px the list shows the six headings in the new order with no sideways scroll.
+**Depends on:** QUIZ-588
+**Discovered by:** planning E42 on 2026-11-09.
+
+Apply the accepted order to the `agentic_coding` groups in `groups.ts`. Change
+each sentence that the note marks false, so that it names the right neighbor or
+no neighbor. Keep each changed lesson within 600 to 900 words: QUIZ-586 put a
+lesson at 901 words with a longer close.
+
+**Value alone:** the Agents & Tool Use list reads in a path, and each sentence
+that names a position is true.
+
+**Acceptance Criteria:**
+- The list shows the groups and lessons in the accepted order
+- Each sentence that names a position is true in the new order
+- `npm run build` in `domain/` exits 0
+- The lesson ids and the claims of each lesson do not change
+- At 375 px and 1280 px the page has no sideways scroll
+
+**Commit:** `! C Put the Agents & Tool Use lessons in their reading order`
+
+---
+
+### QUIZ-590 · The prompting ledger still grades the quality of AI-written code
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-493 on 2026-11-09, while it settled the productivity
+rows. Its ticket named only the rows that duplicate `ai_workflow`.
+
+ADR 0003 says that two banks may not own one subject. These `prompting` rows
+grade the quality of AI-written code, which `ai_code_review` and
+`code_quality` own:
+
+- `prompting-73` grades the same finding as `ai_code_review-06`: 22.7 percent
+  of AI-introduced issues survive, from the same 302,600 commits.
+- `prompting-74` and `-76` grade agent code survival, which
+  `ai_code_review-56` grades as `contested` from the same survival analysis.
+- `prompting-26`, `-27` and `-75` grade repository quality costs,
+  evolvability and code-level differences. `ai_code_review` left out a
+  finding in pass 8 because `prompting-26` grades it.
+
+**The cost:** a regrade in one ledger leaves the other unchanged, and
+`prompting-73` and `ai_code_review-06` can show a player two grades for one
+finding. Three prompting questions, `senior.ts#9` and `#10` and
+`staff.ts#4`, stay tagged provisionally.
+
+**Acceptance Criteria:**
+- Each row has one owning ledger, recorded in both ledger headers
+- The other ledger retires its row. Its questions are rewritten in place,
+  never moved
+- `citation-entry-diff.mjs` reads 0 changed for each touched area
+- `validate-ledger.mjs` passes for every touched ledger
+
+---
+
+### QUIZ-591 · The ai_governance ledger header still gives productivity to prompting
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-410 on 2026-11-09, while it read every AI ledger
+header before it drew the AI-Assisted Workflow lines.
+
+The header of `docs/research/practice/ai_governance.md` says that the
+productivity and quality effects of AI-assisted coding belong to `prompting`
+and `code_quality`. QUIZ-493 gave measured productivity to `ai_workflow` and
+retired the `prompting` rows. **The cost:** the next author who reads that
+header to draw a seam under ADR 0003 sends a productivity claim to the wrong
+ledger.
+
+**Acceptance Criteria:**
+- The header names `ai_workflow` as the owner of measured productivity
+- `validate-ledger.mjs` passes for `ai_governance`
+
+---
+
+### QUIZ-592 · The game citation test failed once in a full domain run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-410 on 2026-11-09. One full `npm test -- --run` in
+`domain/` failed it, and the next full run and a run of the test alone passed.
+
+`domain/tests/game.test.ts`, "getLastQuestionDetails() carries citations for
+a researched bank", asks until a cited question comes up, at most 200 times.
+The failure output was not kept, so the cause is not known. **The cost:** a
+red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
+
+**Acceptance Criteria:**
+- The cause of the failure is found and written in the Shipped note
+- The test passes in 50 consecutive full domain runs
+
+---
+
+### QUIZ-593 · Deepen the AI-Assisted Workflow ledger before rounds 2 to 5
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-09 as pass 8 of `docs/research/practice/ai_workflow.md`.
+Twelve queries, 30 sources (`[122]` to `[151]`), **30 keyable claims**
+(`-99` to `-128`, all moderate). Keyable claims per line, by hand count:
+Productivity & Measurement 22, Task & Setting Fit 23, Learning & Skill
+Formation 24, Comprehension & Onboarding 22, Workload & Reliance 22. Every
+line is past 21. Keyable 113 (3 strong, 110 moderate), folklore 9, contested
+4. **Rate 2.5 keyable claims a query.** At 113 claims, the remaining 288
+questions average 2.5 a claim. No folklore row and no regrade. The rung stays
+L4. Sources already cited in `agentic_coding`, `prompting`, `ai_code_review`
+and `ai_governance` were left there, and no other ledger was edited. No
+question file changed. `validate-ledger.mjs` passes at L4.
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+Domain 541 and server 329 passing, the domain build is clean and the domain
+linter reports 0 errors.
+**Discovered by:** the coordinator after round 1 (commit 9220d41). Four of
+five lines hold 16 or 17 keyable claims against a ceiling of 5 questions a
+claim, so 80 questions a line would put every claim at the ceiling,
+including one-study rows such as `-38` that its boundary limits to a
+direction.
+
+Hand counts after round 1: Productivity & Measurement 17, Task & Setting
+Fit 16, Learning & Skill Formation 18, Comprehension & Onboarding 16,
+Workload & Reliance 16. The remaining 288 questions need at least 21
+keyable claims a line to average under 4 a claim. It is a deepening pass at
+L4, as `evidence-based-practice-questions` defines it.
+
+**Acceptance Criteria:**
+- Every line holds at least 21 keyable claims, or the ticket reports the
+  count and the queries run for a line that cannot reach it
+- No query in `### Queries already run` is repeated
+- A claim that another ledger owns under ADR 0003 goes to that ledger
+- No question file changes, and `citation-entry-diff.mjs --area ai_workflow`
+  reads 0 changed, 0 removed
+- `validate-ledger.mjs` passes at L4
+
+---
+
+### QUIZ-594 · An AI-Assisted Workflow question keys a Boundary finding of `-118`
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-09. `staff.ts#40` is rewritten in place and keeps its index and its `ai_workflow-118:key` reference. It now tells the player that LLM-written code tours carry an AI-generated label and asks what happens to trust against a human-author label. The key is `Lower trust`, which is the claim text of `-118`. The distractors are `Higher trust`, `Equal trust` and `Accuracy alone decides`. The old stem keyed the unreliable LLM ratings, which appear only in the Boundary. `citation-entry-diff.mjs --area ai_workflow` reads 1 added, 0 changed, 1 removed. The one removed entry is the old stem and the one added entry is the new stem of the same question, so no reference moved. Length, short form, parallelism, friction and stems read 0 on `staff.ts`, and no near-duplicate pair is reported across the bank. Domain 541 and server 329 passing, the domain build is clean and the domain linter reports 0 errors.
+**Discovered by:** the coordinator's read of round 2 (QUIZ-419), filed during
+QUIZ-420 on 2026-11-09.
+
+`staff.ts#40` asks how reliable LLM ratings of tour quality were, and keys
+`ai_workflow-118`. That row's claim is about trust in descriptions that
+developers believed human-written. The unreliable LLM ratings appear only in
+its Boundary. **The cost:** the Evidence panel shows a claim that does not
+state the keyed answer. The index cannot move, so the fix is a rewrite in
+place.
+
+**Acceptance Criteria:**
+- `staff.ts#40` is rewritten in place to ask what the claim text of `-118`
+  states, and keeps its index
+- `citation-entry-diff.mjs --area ai_workflow` reads 0 removed
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24085,19 +24948,19 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 | QUIZ-407 | Grow the Reviewing AI-Generated Code bank, round 3 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-408 | Grow the Reviewing AI-Generated Code bank, round 4 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-409 | Grow the Reviewing AI-Generated Code bank, round 5 of five                                                                    | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
-| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
-| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
-| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
-| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
+| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
+| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
@@ -24168,7 +25031,7 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth           | P3 | No        |
 | QUIZ-491 | Generate a study page for each category of a ledger-backed bank                                                               | E38 Study Material                           | P3 | Skipped   |
 | QUIZ-492 | Show the folklore an area's distractors encode                                                                                | E38 Study Material                           | P3 | Yes       |
-| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
+| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
 | QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
@@ -24259,3 +25122,14 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 | QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
 | QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | Yes       |
+| QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
+| QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
+| QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
+| QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |

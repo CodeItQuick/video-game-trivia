@@ -17,14 +17,14 @@ exports.PROMPTING_CATEGORIES = void 0;
  * up over many turns, and which technique to pick and whether it travels to
  * another model. Each one passes all three tests in CONTEXT.md.
  *
- * **One seam is drawn by hand.** The ledger grades AI-assisted development
- * outcomes at prompting-20 to -28 and -73 to -76, and those rows stay here
- * because QUIZ-084 graded them first. The subject belongs to ai_workflow,
- * ai_code_review and code_quality under ADR 0003, so it is not a line here.
- * The eight questions that key those rows (junior#6, junior#7, senior#4,
- * senior#9, senior#10, staff#1, staff#4 and staff#5) are tagged
- * provisionally into Technique Choice & Portability, and no round adds to
- * them.
+ * **One seam is drawn by hand.** The ledger grades the quality of AI-written
+ * code at prompting-26, -27 and -73 to -76. The subject belongs to
+ * ai_code_review and code_quality under ADR 0003, so it is not a line here,
+ * and QUIZ-590 settles those rows. The three questions that key them
+ * (senior#9, senior#10 and staff#4) are tagged provisionally into Technique
+ * Choice & Portability, and no round adds to them. QUIZ-493 retired or moved
+ * the productivity rows -20 to -25, -28 and -31 to ai_workflow, and rewrote
+ * their five questions in place to key prompting claims.
  *
  * **Explanations & Faithfulness was merged into Chain of Thought.** The
  * faithfulness rows measure whether the stated chain of thought is the real

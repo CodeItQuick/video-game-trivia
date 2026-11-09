@@ -2,17 +2,17 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const staffPromptingQuestions = [
     {
-        setup: 'Leadership wants one productivity number for AI coding tools, drawn from 23 studies.',
-        question: 'What did the meta-analysis report?',
-        a: 'Large and uniform',
-        b: 'Zero overall',
-        c: 'Moderate, highly variable',
-        e: 'Negative overall',
+        setup: 'Leadership wants to approve a model upgrade because its aggregate benchmark score rose by 7.3 points.',
+        question: 'What did four studies find such upgrades still do?',
+        a: 'Improve every item',
+        b: 'Change only latency',
+        c: 'Break working items',
+        e: 'Lower total accuracy',
         mmr: 400,
-        tags: ['Technique Choice & Portability', 'Evidence Quality'],
-        explanation: 'The meta-analysis put the effect at moderate, g = 0.33, with substantial heterogeneity: larger in ' +
-            'controlled experiments and smaller in open-source and enterprise settings. The same analysis found no ' +
-            'significant effect on learning outcomes. Quote the range and the setting, not a headline number.'
+        tags: ['Technique Choice & Portability', 'Model Upgrades'],
+        explanation: 'Four independent studies from 2024 to 2026 found that an upgrade that raises the aggregate score ' +
+            'still breaks items that used to work. On one upgrade, a gain of 7.3 points hid up to 8.3 percent of items ' +
+            'that reliably regressed. Approve an upgrade on the items the product depends on, not on the total.'
     },
     {
         setup: 'A proposal mandates one prompting technique, from a shared prompt library, for every team and task.',
@@ -54,17 +54,17 @@ const staffPromptingQuestions = [
             'effects did not. Budget for the second effect, not only the first.'
     },
     {
-        setup: 'Developers using an assistant completed far more of the task in one controlled experiment.',
-        question: 'What happened to their grasp of the code they produced?',
-        a: 'It improved',
-        b: 'It held steady',
-        c: 'It fell',
-        e: 'It doubled',
+        setup: 'Your team must generate JSON workflow definitions for a low-code platform. It plans to prompt GPT-4o.',
+        question: 'How did a fine-tuned small model compare in 2025?',
+        a: 'About 40% worse',
+        b: 'About the same',
+        c: 'About 10% better',
+        e: 'About 50% better',
         mmr: 400,
-        tags: ['Technique Choice & Portability', 'AI Assistants'],
-        explanation: 'Developers who used the assistant were 12.5 percent less able to answer questions about the code ' +
-            'they had just produced, while task completeness more than doubled. It is a cost beside a benefit, measured ' +
-            'on 69 students and professionals over two tasks.'
+        tags: ['Technique Choice & Portability', 'Fine-Tuning'],
+        explanation: 'A fine-tuned small model beat prompted GPT-4o by 10 percent on low-code JSON workflows in 2025. In ' +
+            '2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting on fixed-label ' +
+            'classification at one to two orders of magnitude lower cost. For structured output, weigh fine-tuning first.'
     },
     {
         setup: 'A vendor recommends prompting techniques that won on earlier models for your rollout of an advanced model.',

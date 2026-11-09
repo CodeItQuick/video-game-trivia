@@ -83,3 +83,69 @@ starts.
 - **Lessons 8, 13, 14, 19 and 20 hold three claims each.** A lesson needs
   600 words, so one of them can come out short. The skill allows framing that
   states no finding, and a batch can merge two short lessons instead.
+
+## The groups
+
+Added on 2026-11-09 by QUIZ-587. `domain/src/lessons/groups.ts` puts each lesson
+under the category of the plan table. The three lessons of QUIZ-542 and QUIZ-550
+are not in the table, so each goes under the first tag of the questions that its
+claims key:
+
+- `tool-selection` keys 1 question, in Agent Loops & Tools.
+- `later-turn-breaks` keys 5 questions in Delegation & Oversight and 3 in
+  Verification & Benchmarks, so it goes under Delegation & Oversight.
+- `group-of-agents` keys 13 questions, all in Multi-Agent Coordination.
+
+Each one sits at the end of its group until QUIZ-588 decides the order.
+
+## The reading order
+
+Added on 2026-11-09 by QUIZ-588. The user reads this order before QUIZ-589
+applies it. `domain/src/lessons/groups.ts` holds the order.
+
+**The groups, in order.** The path follows one agent run: what an agent is,
+what we give it, how we hand work to it, how we check the result, how we limit
+what it can do, and then more than one agent.
+
+1. Agent Loops & Tools. It stays at 1. It says what an agent does and what it
+   costs, so every later group builds on it.
+2. Context Files & Memory. It moves from 4 to 2. Rule files, memory and skills
+   are what we give an agent before a run starts.
+3. Delegation & Oversight. It moves from 5 to 3. It covers how we hand a task
+   to an agent and watch the run.
+4. Verification & Benchmarks. It moves from 2 to 4. It checks the result of a
+   run, so it comes after the run.
+5. Guardrails & Permissions. It moves from 3 to 5. It limits what an agent can
+   do, which matters most once a reader knows what agents get wrong.
+6. Multi-Agent Coordination. It stays at 6. It moves from one agent to many.
+
+**Inside the groups.** Three groups change, and three keep plan order.
+
+- Agent Loops & Tools: `what-drives-agent-result`, `why-agents-fail`,
+  `tool-selection`, `tool-returns-and-server-claims`, `agent-loop-cost`. Tool
+  selection comes before what a tool returns, because an agent picks a tool
+  before it reads the result. The cost lesson goes last, because it is the bill
+  for the whole loop, and it names "The lesson on tool selection".
+- Delegation & Oversight: `step-by-step-or-all-at-once`, `later-turn-breaks`,
+  `who-catches-the-misalignment`, `checking-a-plan-and-stepping-in`,
+  `recovering-a-run-that-drifted`. `later-turn-breaks` measures what a later
+  turn does to code that an earlier turn got right, so it follows the lesson
+  that asks whether to work step by step.
+- Multi-Agent Coordination: `group-of-agents`, `when-a-team-of-agents-helps`,
+  `parallel-agents-in-one-repository`, `what-orchestration-costs`. The path
+  first asks whether a group of agents beats one agent, then when a team helps,
+  and then what it takes to run one.
+- Verification & Benchmarks, Guardrails & Permissions, and Context Files &
+  Memory keep plan order.
+
+**The sentences that name a lesson.** Most sentences in `agentic_coding.ts` with
+the word "lesson" say "this lesson", or "another lesson" with no position. Four name another lesson:
+
+| Lesson | Sentence | New state |
+|--------|----------|-----------|
+| `agent-loop-cost` | "The lesson on tool selection covers how the list of tools shapes the choice." | True: it names a topic, and `tool-selection` now comes before it |
+| `when-an-agent-says-it-is-done` | "... the lesson on verifier gaming covers that case." | True: it names a topic |
+| `what-a-benchmark-score-hides` | "This lesson does not cover how to audit a benchmark, which is the topic of the next lesson in this branch." | True: `auditing-an-agent-benchmark` still follows it |
+| `enforce-it-do-not-ask-for-it` | "The next lesson, on monitors and confinement, returns to this kind of gap." | True: `monitors-confinement-and-their-cost` still follows it |
+
+So the order changes no sentence.

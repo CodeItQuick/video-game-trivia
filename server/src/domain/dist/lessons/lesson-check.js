@@ -4,6 +4,7 @@ exports.sentenceCount = void 0;
 exports.lessonProblems = lessonProblems;
 exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
+const groups_js_1 = require("./groups.js");
 const lesson_text_js_1 = require("./lesson-text.js");
 Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
 /** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
@@ -25,7 +26,7 @@ function graphicsOf(lesson) {
     return [lesson.show.graphic, ...lesson.evidence.flatMap(e => (e.graphic ? [e.graphic] : []))];
 }
 /** Every rule of the lesson design, as one message per breach. Empty means valid. */
-function lessonProblems(lessons, citations) {
+function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
     const byId = (0, lesson_view_js_1.claimsById)(citations);
     const stems = Object.keys(citations);
     const problems = [];
@@ -100,7 +101,21 @@ function lessonProblems(lessons, citations) {
                 problems.push(`${id}: claim ${claimId} is also in ${other.id}`);
         }
     });
-    return problems;
+    return [...problems, ...groupProblems(lessons, groups)];
+}
+/** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
+function groupProblems(lessons, groups) {
+    return Object.entries(groups).flatMap(([area, areaGroups]) => {
+        const placed = areaGroups.flatMap(group => group.lessonIds);
+        const ofArea = lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id);
+        if (ofArea.length === 0)
+            return [];
+        return [
+            ...ofArea.filter(id => !placed.includes(id)).map(id => `${id}: in no ${area} group`),
+            ...ofArea.filter(id => placed.filter(p => p === id).length > 1).map(id => `${id}: in two ${area} groups`),
+            ...placed.filter(id => !ofArea.includes(id)).map(id => `${area} groups: unknown lesson ${id}`),
+        ];
+    });
 }
 /** Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson. */
 function claimsWithoutLesson(lessons, citations, area) {

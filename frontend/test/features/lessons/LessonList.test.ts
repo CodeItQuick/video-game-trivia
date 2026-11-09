@@ -10,8 +10,8 @@ afterEach(() => {
 
 const LISTING = {
   lessons: [
-    { id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1, opening: 'Have you ever opened a drawer?', minutes: 4 },
-    { id: 'other', title: 'Another lesson', questionCount: 3, opening: 'It starts here.', minutes: 5 },
+    { id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1, opening: 'Have you ever opened a drawer?', minutes: 4, group: null },
+    { id: 'other', title: 'Another lesson', questionCount: 3, opening: 'It starts here.', minutes: 5, group: null },
   ],
   branchId: 'agentic-coding',
   trackId: 'ai-assisted-developer',
@@ -68,6 +68,26 @@ describe('LessonList', () => {
 
     expect(wrapper.findAll('.lesson-card').map(card => [card.find('.lesson-list-opening').text(), card.find('.lesson-list-minutes').text()]))
       .toEqual([['Have you ever opened a drawer?', '4 min read'], ['It starts here.', '5 min read']]);
+  });
+
+  it('draws no group heading for an area with no groups', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-group-title')).toHaveLength(0);
+  });
+
+  it('draws each group heading above its own cards', async () => {
+    mockFetchJson({ ...LISTING, lessons: [
+      { ...LISTING.lessons[0], group: 'Chain of Thought' },
+      { ...LISTING.lessons[1], group: 'Personas & Tone' },
+    ] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-list-title').map(title => title.text())]))
+      .toEqual([['Chain of Thought', ['How an agent chooses a tool']], ['Personas & Tone', ['Another lesson']]]);
   });
 
   it('links back to the track', async () => {

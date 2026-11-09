@@ -1,5 +1,6 @@
 import type { Graphic, Lesson } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
+import { lessonGroups, type LessonGroup } from './groups.js';
 import { lessonWordCount, paragraphsOf, sentenceCount } from './lesson-text.js';
 
 export { sentenceCount };
@@ -25,7 +26,9 @@ function graphicsOf(lesson: Lesson): Graphic[] {
 }
 
 /** Every rule of the lesson design, as one message per breach. Empty means valid. */
-export function lessonProblems(lessons: readonly Lesson[], citations: Citations): string[] {
+export function lessonProblems(
+    lessons: readonly Lesson[], citations: Citations, groups: Readonly<Record<string, readonly LessonGroup[]>> = lessonGroups,
+): string[] {
     const byId = claimsById(citations);
     const stems = Object.keys(citations);
     const problems: string[] = [];
@@ -105,7 +108,21 @@ export function lessonProblems(lessons: readonly Lesson[], citations: Citations)
         }
     });
 
-    return problems;
+    return [...problems, ...groupProblems(lessons, groups)];
+}
+
+/** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
+function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<string, readonly LessonGroup[]>>): string[] {
+    return Object.entries(groups).flatMap(([area, areaGroups]) => {
+        const placed = areaGroups.flatMap(group => group.lessonIds);
+        const ofArea = lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id);
+        if (ofArea.length === 0) return [];
+        return [
+            ...ofArea.filter(id => !placed.includes(id)).map(id => `${id}: in no ${area} group`),
+            ...ofArea.filter(id => placed.filter(p => p === id).length > 1).map(id => `${id}: in two ${area} groups`),
+            ...placed.filter(id => !ofArea.includes(id)).map(id => `${area} groups: unknown lesson ${id}`),
+        ];
+    });
 }
 
 /** Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson. */

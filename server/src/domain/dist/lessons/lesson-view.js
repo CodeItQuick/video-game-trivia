@@ -7,6 +7,7 @@ exports.lessonSummaries = lessonSummaries;
 exports.lessonIndex = lessonIndex;
 exports.lessonCountFor = lessonCountFor;
 const lesson_text_js_1 = require("./lesson-text.js");
+const groups_js_1 = require("./groups.js");
 /** The first citation seen for each claim id. */
 function claimsById(citations) {
     const byId = new Map();
@@ -44,16 +45,19 @@ function buildLessonView(lesson, citations, tracks) {
     }
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
-/** The lessons of one area, as list rows. Reuses the view's question count. */
-function lessonSummaries(lessons, area, citations) {
-    return lessons
-        .filter(lesson => lesson.area === area)
-        .map(lesson => ({
+/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    const placed = groups.length === 0
+        ? ofArea.map(lesson => ({ lesson, group: null }))
+        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
+    return placed.map(({ lesson, group }) => ({
         id: lesson.id,
         title: lesson.title,
         questionCount: buildLessonView(lesson, citations, []).questionCount,
         opening: (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0],
         minutes: (0, lesson_text_js_1.readMinutes)(lesson),
+        group,
     }));
 }
 /** The lessons that teach each claim, in lesson order. */

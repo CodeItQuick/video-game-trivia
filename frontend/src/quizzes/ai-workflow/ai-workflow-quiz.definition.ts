@@ -13,6 +13,7 @@ export const aIWorkflowQuizDefinition: QuizDefinition = {
   questionerType: 'ai-workflow',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: aIWorkflowGameOver,
   statisticsComponent: aIWorkflowStatistics,
 };

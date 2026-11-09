@@ -1,0 +1,75 @@
+import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
+import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
+
+/**
+ * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
+ * both the group and the order, so a new order is an edit here alone. An area
+ * with no entry lists its lessons in `allLessons` order, under no heading.
+ * The Prompting order and its reasons are in
+ * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
+ * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
+ */
+export type LessonGroup = { title: string; lessonIds: readonly string[] };
+
+const promptingGroup = (title: PromptingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const agenticGroup = (title: AgenticCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
+const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
+
+export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
+    agentic_coding: [
+        agenticGroup(loopsTools, [
+            'what-drives-agent-result', 'why-agents-fail', 'tool-selection', 'tool-returns-and-server-claims',
+            'agent-loop-cost',
+        ]),
+        agenticGroup(contextMemory, [
+            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps',
+            'how-agents-use-skills',
+        ]),
+        agenticGroup(delegationOversight, [
+            'step-by-step-or-all-at-once', 'later-turn-breaks', 'who-catches-the-misalignment',
+            'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted',
+        ]),
+        agenticGroup(verificationBenchmarks, [
+            'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier',
+            'when-an-agent-says-it-is-done',
+        ]),
+        agenticGroup(guardrailsPermissions, [
+            'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost',
+            'what-an-approval-covers',
+        ]),
+        agenticGroup(multiAgent, [
+            'group-of-agents', 'when-a-team-of-agents-helps', 'parallel-agents-in-one-repository',
+            'what-orchestration-costs',
+        ]),
+    ],
+    prompting: [
+        promptingGroup(formatWording, [
+            'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score',
+            'making-a-prompt-less-fragile', 'wording-and-structure-that-help',
+        ]),
+        promptingGroup(instructionsExamples, [
+            'choosing-few-shot-examples', 'what-examples-teach', 'how-many-examples', 'how-many-rules-a-prompt-holds',
+            'specific-is-not-the-same-as-long', 'prompts-for-code',
+        ]),
+        promptingGroup(personasTone, [
+            'what-an-expert-persona-does', 'when-a-persona-hurts', 'persona-wording-and-simulated-people',
+            'politeness-and-tone', 'emotion-tips-and-threats', 'pressure-and-authority',
+        ]),
+        promptingGroup(chainOfThought, [
+            'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters',
+            'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful',
+            'reading-a-models-reasoning',
+        ]),
+        promptingGroup(multiTurn, [
+            'lost-across-turns', 'instructions-fade-over-turns', 'feedback-topics-and-stale-requirements',
+            'agent-drift-over-long-runs', 'retrieval-handoffs-and-branches',
+        ]),
+        promptingGroup(techniqueChoice, [
+            'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts',
+            'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting',
+        ]),
+    ],
+};

@@ -5,6 +5,7 @@ import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import { roleTracks } from '../src/role-track.js';
 import type { Lesson } from '../src/lessons/lesson.js';
+import { allLessons } from '../src/lessons/index.js';
 
 const citation = (claimId: string, area: string): PracticeCitation => ({
     area,
@@ -62,6 +63,7 @@ describe('lessonSummaries', () => {
                 questionCount: 1,
                 opening: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them?',
                 minutes: 4,
+                group: 'Agent Loops & Tools',
             }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
     });
@@ -102,5 +104,36 @@ describe('lessonSummaries opening', () => {
         const lesson = { ...toolSelection, idea: 'Smith et al. found it. It held.' };
 
         expect(lessonSummaries([lesson], 'agentic_coding', {})[0].opening).toBe('Smith et al. found it.');
+    });
+});
+
+describe('lessonSummaries groups', () => {
+    const first = { ...toolSelection, id: 'first', title: 'First' };
+    const second = { ...toolSelection, id: 'second', title: 'Second' };
+    const groups = [{ title: 'Later', lessonIds: ['second'] }, { title: 'Earlier', lessonIds: ['first'] }];
+
+    it('lists the lessons in group order, each with its group title', () => {
+        expect(lessonSummaries([first, second], 'agentic_coding', {}, groups).map(s => [s.id, s.group]))
+            .toEqual([['second', 'Later'], ['first', 'Earlier']]);
+    });
+
+    it('puts the six Prompting groups in reading order on real data', () => {
+        const titles = lessonSummaries(allLessons, 'prompting', citationsByStem).map(s => s.group);
+
+        expect([...new Set(titles)]).toEqual([
+            'Prompt Format & Wording', 'Instructions & Examples', 'Personas & Tone',
+            'Chain of Thought & Faithfulness', 'Multi-Turn & Long Runs', 'Technique Choice & Portability',
+        ]);
+    });
+});
+
+describe('lessonSummaries Agents & Tool Use groups', () => {
+    it('puts the six Agents & Tool Use groups in reading order on real data', () => {
+        const titles = lessonSummaries(allLessons, 'agentic_coding', citationsByStem).map(s => s.group);
+
+        expect([...new Set(titles)]).toEqual([
+            'Agent Loops & Tools', 'Context Files & Memory', 'Delegation & Oversight',
+            'Verification & Benchmarks', 'Guardrails & Permissions', 'Multi-Agent Coordination',
+        ]);
     });
 });
