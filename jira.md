@@ -24426,7 +24426,8 @@ L4, as `evidence-based-practice-questions` defines it.
 ---
 
 ### QUIZ-594 · An AI-Assisted Workflow question keys a Boundary finding of `-118`
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-09. `staff.ts#40` is rewritten in place and keeps its index and its `ai_workflow-118:key` reference. It now tells the player that LLM-written code tours carry an AI-generated label and asks what happens to trust against a human-author label. The key is `Lower trust`, which is the claim text of `-118`. The distractors are `Higher trust`, `Equal trust` and `Accuracy alone decides`. The old stem keyed the unreliable LLM ratings, which appear only in the Boundary. `citation-entry-diff.mjs --area ai_workflow` reads 1 added, 0 changed, 1 removed. The one removed entry is the old stem and the one added entry is the new stem of the same question, so no reference moved. Length, short form, parallelism, friction and stems read 0 on `staff.ts`, and no near-duplicate pair is reported across the bank. Domain 541 and server 329 passing, the domain build is clean and the domain linter reports 0 errors.
 **Discovered by:** the coordinator's read of round 2 (QUIZ-419), filed during
 QUIZ-420 on 2026-11-09.
 
@@ -25041,4 +25042,4 @@ place.
 | QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |

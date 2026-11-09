@@ -452,15 +452,15 @@ const aiWorkflowStaffQuestions = [
         explanation: 'A 2025 case study on two open-source projects and an experiment with 10 developers found the author-built tool helping newcomers write better plans for resolving real issues. Small, model not named.'
     },
     {
-        setup: 'You use LLMs to rate the quality of LLM-written code tours before you show them to developers.',
-        question: 'How reliable were LLM ratings of tour quality?',
-        a: 'Highly reliable',
-        b: 'Perfectly reliable',
-        c: 'Quite unreliable',
-        e: 'Reliable enough',
+        setup: 'Developers will debug an unfamiliar codebase with LLM-written code tours that you label as AI-generated.',
+        question: 'Against a human-author label, what happens to trust?',
+        a: 'Higher trust',
+        b: 'Equal trust',
+        c: 'Lower trust',
+        e: 'Accuracy alone decides',
         mmr: 400,
         tags: ['Comprehension & Onboarding', 'Code Explanations'],
-        explanation: 'A 2026 think-aloud study with 26 developers and tours from open-weight LLMs on real Java bugs, a preprint, found LLM ratings of tour quality unreliable. Developers also trusted descriptions they believed human-written more.'
+        explanation: 'A 2026 think-aloud study with 26 developers debugging real Java bugs with tours from open-weight LLMs, a preprint, found them trusting descriptions they believed human-written more than ones they believed AI-generated.'
     },
     {
         setup: 'You consider grading code explanations by having an LLM generate code from them, as a 2025 study did.',

@@ -300,6 +300,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Against a human-author label, what happens to trust?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-118",
+            "claim": "Developers debugging an unfamiliar codebase with LLM-written code tours trusted the descriptions that they believed were written by a human more than the ones they believed were AI-generated",
+            "grade": "moderate",
+            "boundary": "26 developers in a think-aloud study, 2026, tours from open-weight LLMs on real Java bugs, a preprint. LLM ratings of tour quality were unreliable. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "How Developers Experience Debugging Unfamiliar Codebases with Code Tours Generated and Evaluated by Local LLMs",
+                    "url": "https://consensus.app/papers/details/8cb7027cbf63575dace36639d84bb82d/?utm_source=claude_desktop",
+                    "authors": "Martin Balfroid et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Against one fully specified prompt, what happens to performance?": [
         {
             "area": "prompting",
@@ -23794,25 +23813,6 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b2354bf22eef5b10bdf0eb1f8cb35ffd/?utm_source=claude_desktop",
                     "authors": "Giuseppe Crupi et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "How reliable were LLM ratings of tour quality?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-118",
-            "claim": "Developers debugging an unfamiliar codebase with LLM-written code tours trusted the descriptions that they believed were written by a human more than the ones they believed were AI-generated",
-            "grade": "moderate",
-            "boundary": "26 developers in a think-aloud study, 2026, tours from open-weight LLMs on real Java bugs, a preprint. LLM ratings of tour quality were unreliable. Comprehension & Onboarding",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 141,
-                    "title": "How Developers Experience Debugging Unfamiliar Codebases with Code Tours Generated and Evaluated by Local LLMs",
-                    "url": "https://consensus.app/papers/details/8cb7027cbf63575dace36639d84bb82d/?utm_source=claude_desktop",
-                    "authors": "Martin Balfroid et al.",
-                    "year": 2026
                 }
             ]
         }
