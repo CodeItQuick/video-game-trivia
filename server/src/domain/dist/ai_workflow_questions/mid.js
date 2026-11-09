@@ -69,18 +69,17 @@ const aiWorkflowMidQuestions = [
             'that mixing both modes inside one task reduced the benefit of each. Match the mode to the task.'
     },
     {
-        setup: 'You study thousands of pull requests opened by AI coding agents across open-source projects.',
-        question: 'Which factor moves acceptance rates most?',
-        a: 'Agent vendor',
-        b: 'Repository size',
-        c: 'Task type',
-        e: 'Time of day',
+        setup: 'A 2025 field study watched developers switch between inline completion and chat inside a single task.',
+        question: 'What did mixing both modes in one task do?',
+        a: 'Doubled the benefit',
+        b: 'Had no effect',
+        c: 'Reduced the benefit',
+        e: 'Removed every error',
         mmr: 200,
-        tags: ['Task Fit', 'Coding Agents'],
-        explanation: 'Across 7,156 pull requests from five 2025 agents, documentation tasks were accepted 82.1% of the time and ' +
-            'new features 66.1%, a gap larger than the typical difference between agents. Claude Code pull requests were ' +
-            'used mostly for refactoring, documentation and tests, and 83.8% were merged. What the agent is asked to do ' +
-            'matters more than which agent does it.'
+        tags: ['Task Fit', 'Interaction Modes'],
+        explanation: 'A 2025 field study with Copilot found that mixing inline completion and chat inside one task reduced ' +
+            'the benefit of each. A controlled study with one fixed model found inline completion best on simple work and ' +
+            'chat best on complex work. Pick one mode per task, by its complexity.'
     },
     {
         setup: 'Developers learn a new asynchronous library, some with an AI assistant and some without, and then take a skills test.',

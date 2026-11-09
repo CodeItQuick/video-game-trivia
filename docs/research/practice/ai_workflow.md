@@ -33,12 +33,18 @@ different results.
 - **`ai_code_review` keeps the review of AI output as a review task**:
   reviewers accepting incorrect suggested revisions, and programmers judging
   generated assertions. This ledger keeps reliance while authoring.
-- **Unsettled: `prompting.md` rows `-20` to `-28` and `-31`.** That ledger
-  graded the productivity, learning and self-estimate claims at L1, before E24
-  gave measured productivity to this branch. Rows `-01`, `-02`, `-03`, `-06`,
-  `-07`, `-10` and `-12` here grade the same subjects from this pass's own
-  queries. The E24 table assigns the subject here. The coordinator decides
-  whether `prompting` retires those rows or this ledger cedes them.
+- **This ledger owns measured productivity, learning and self-estimates.**
+  QUIZ-493 settled the overlap on 2026-11-09. `prompting-20` to `-23`, `-25`,
+  `-28` and `-31` are retired as duplicates of `-01`, `-02`, `-03`, `-06`,
+  `-10`, `-12` and `-07` here. `prompting-24` moved here as `-32`.
+  `prompting-26` and `-27` grade the quality of agent code, not productivity,
+  so they are not this ledger's subject.
+- **This ledger owns where developer time goes.** `ai_code_review-24` is
+  retired as a duplicate of `-08`.
+- **`ai_code_review` owns suggestion acceptance and pull request outcomes.**
+  `-31` here is retired as a duplicate of `ai_code_review-22`, and `-22` here
+  as a duplicate of `ai_code_review-33`. That ledger grades both subjects across
+  a whole category line. E32 keys no question to either finding.
 
 ## Claims ledger
 
@@ -65,16 +71,17 @@ different results.
 | ai_workflow-19 | Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention | moderate | One difference-in-differences study of 603 adopters against matched controls, agents such as Cursor and Claude Code, 2025 to 2026. Established projects only | [17] | `senior.ts#2:key`, `staff.ts#6:key` |
 | ai_workflow-20 | AI coding agents crowd newcomers out of open-source projects | folklore | Searched for and contradicted by the causal study in `-19` on 2025 to 2026 agents. The source names the belief as a growing concern before testing it | [17] | `senior.ts#2:distractor`, `staff.ts#6:distractor` |
 | ai_workflow-21 | Generative AI is the cause of the fall in entry-level developer hiring | contested | Job postings for high-substitution occupations fell 12 percent after November 2022, 18 to 20 percent at entry level. Norwegian registers find no robust displacement, unemployment risk rose before ChatGPT, remote work predicts the junior decline better than AI exposure, and Federal Reserve analysis of postings finds little sign of an AI-driven drop. The generation is the post-ChatGPT period, not a model | [31][32][33][34][35] | — |
-| ai_workflow-22 | For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features | moderate | 7,156 pull requests from five 2025 agents: documentation 82.1 percent, features 66.1 percent, and no agent best everywhere. 567 Claude Code pull requests in 2025 were used mostly for refactoring, documentation and tests, with 83.8 percent merged | [22][23] | `mid.ts#6:key`, `staff.ts#8:key` |
+| ai_workflow-22 | For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features | retired | Retired on 2026-11-09 by QUIZ-493 as a duplicate of `ai_code_review-33`, which owns the finding under ADR 0003. Kept so that the ID is never reused | [22][23] | — |
 | ai_workflow-23 | AI assistant accuracy falls sharply as a task gets harder or depends on code outside the immediate class | moderate | Four 2023 assistants on 100 real Java methods, and 2024 Copilot on 2,033 LeetCode problems, 89.3 percent on easy and 43.4 percent on hard | [20][21] | `junior.ts#8:key`, `senior.ts#8:key` |
 | ai_workflow-24 | Developers find AI assistants most valuable on monotonous, repetitive and structured tasks | moderate | A 2025 field study with Copilot, and a systematic review of 39 studies to 2024 listing automation of trivial and repetitive tasks among the most reported gains. Satisfaction and reported gains, not measured speed | [24][27] | `junior.ts#6:key` |
-| ai_workflow-25 | The best interaction mode depends on task complexity: inline completion wins on simple work and chat on complex work, and mixing both in one task reduces the benefit | moderate | A controlled study with one fixed 2025 to 2026 model and 60 participants, and a 2025 Copilot field study | [24][25] | `mid.ts#5:key` |
+| ai_workflow-25 | The best interaction mode depends on task complexity: inline completion wins on simple work and chat on complex work, and mixing both in one task reduces the benefit | moderate | A controlled study with one fixed 2025 to 2026 model and 60 participants, and a 2025 Copilot field study | [24][25] | `mid.ts#5:key`, `mid.ts#6:key` |
 | ai_workflow-26 | AI users produce substantially more code and also delete significantly more of it, while their self-reports show little change | moderate | Two years of IDE telemetry from 800 developers, 2023 to 2025 in-IDE assistants, with a survey of 62 | [30] | `mid.ts#10:key`, `staff.ts#4:key` |
 | ai_workflow-27 | Buying AI coding licenses delivers productivity gains without changes to the workflow | folklore | Searched for. A practitioner article written from studies names it a myth, and the meta-analysis in `-02` finds enterprise gains smaller than lab gains. Weak sourcing: the article has one citation. Do not grade higher without corroboration | [6][29] | — |
 | ai_workflow-28 | Code generation speeds up most of a developer's job | folklore | Searched for and contradicted: developers spend about 14 percent of their time writing code. Weak sourcing: one practitioner article. `code_quality-84` cites the same article for a different claim, lines of code as a measure, which stays there | [29] | `staff.ts#3:distractor` |
-| ai_workflow-29 | Sustained use of AI coding tools raises how useful and enjoyable developers find them but does not change how trustworthy they find the generated code | moderate | One randomized trial with a three-week diary study at a large company, 2024 tools | [9] | `mid.ts#9:key` |
+| ai_workflow-29 | Sustained use of AI coding tools raises how useful and enjoyable developers find them but does not change how trustworthy they find the generated code | moderate | One randomized trial with a three-week diary study at a large company, 2024 tools | [9] | `mid.ts#9:key`, `junior.ts#7:key` |
 | ai_workflow-30 | Population-level output gains are far smaller than trial gains: AI writing about 29 percent of new US Python functions went with a 3.6 percent rise in quarterly output | moderate | One study of 30 million commits by 160,097 developers through 2024, mixed tools detected by a classifier | [28] | `senior.ts#3:key`, `staff.ts#3:key` |
-| ai_workflow-31 | Developers keep only about half of the AI code suggestions they are first shown | moderate | An observation study found 52 percent of original suggestions kept, and a survey of 410 developers in 2022 to 2023 found initial suggestions not accepted at a high rate | [39][40] | `junior.ts#7:key` |
+| ai_workflow-31 | Developers keep only about half of the AI code suggestions they are first shown | retired | Retired on 2026-11-09 by QUIZ-493 as a duplicate of `ai_code_review-22`, which owns the finding under ADR 0003. Kept so that the ID is never reused | [39][40] | — |
+| ai_workflow-32 | Task-level gains attenuate sharply along the production chain: a 180 percent increase in commits becomes 50 percent more projects and 30 percent more releases | moderate | Over 100,000 developers with usage telemetry, matched event study, across generations of AI coding tools to 2026. Consistent with human review being the binding constraint. Moved from `prompting-24` on 2026-11-09 by QUIZ-493 | [43] | `staff.ts#8:key` |
 
 ## Research log
 
@@ -126,8 +133,9 @@ claim is bound to the generation it measured, and a question written from a
 2022 Copilot number must say so.
 
 **Questions.** All 40 questions key a `strong` or `moderate` claim. No question
-was left unkeyed. Uncovered keyable claims: none. `-04`, `-16`, `-17`, `-24`,
-`-25`, `-29` and `-31` key one question each.
+was left unkeyed. Uncovered keyable claims: none. `-04`, `-16`, `-17`, `-24`
+and `-32` key one question each. QUIZ-493 rewrote `junior.ts#7`, `mid.ts#6` and
+`staff.ts#8` in place to key `-29`, `-25` and `-32`.
 
 ## Sources
 
@@ -173,3 +181,4 @@ was left unkeyed. Uncovered keyable claims: none. `-04`, `-16`, `-17`, `-24`,
 40. [Trust Dynamics in AI-Assisted Development: Definitions, Factors, and Implications](https://consensus.app/papers/details/ded8d4328fcc52ac8660f129e5fbf6e6/?utm_source=claude_desktop) (Sadra Sabouri et al., 2025, 17 citations, ICSE 2025, DOI: 10.1109/icse55347.2025.00199)
 41. [Generative artificial intelligence-supported programming education: Effects on learning performance, self-efficacy and processes](https://consensus.app/papers/details/58de0096d2da58cfab4a6611f8734050/?utm_source=claude_desktop) (Siran Li et al., 2025, 50 citations, Australasian Journal of Educational Technology, DOI: 10.14742/ajet.9932)
 42. [Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers?](https://consensus.app/papers/details/412cc2f09a715e30ab3c47ba08a5cea5/?utm_source=claude_desktop) (Guohou Shan et al., 2026, 1 citations, Journal of Management Information Systems, DOI: 10.1080/07421222.2026.2692282)
+43. [Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools](https://consensus.app/papers/details/896bfa4a9e9d546199be0a888f9189d2/?utm_source=claude_desktop) (Mert Demirer et al., 2026, 4 citations, SSRN Electronic Journal, DOI: 10.3386/w35275)

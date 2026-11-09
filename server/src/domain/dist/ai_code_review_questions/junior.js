@@ -114,18 +114,18 @@ const aiCodeReviewJuniorQuestions = [
             'when you are done.'
     },
     {
-        setup: 'A developer adopts an AI coding assistant and logs where their time goes for six months.',
-        question: 'Which activity grows its share of the log?',
-        a: 'Writing new code',
-        b: 'Planning meetings',
-        c: 'Verifying output',
-        e: 'Writing documentation',
+        setup: 'In a 2026 review study, a label told reviewers which code an LLM wrote.',
+        question: 'Which part of their review stayed the same?',
+        a: 'Time spent looking',
+        b: 'Their workload',
+        c: 'Its thoroughness',
+        e: 'Their attention',
         mmr: 100,
-        tags: ['Human Review', 'Verification Work'],
-        explanation: 'Telemetry from early Copilot use found developers spending more time reviewing suggestions than writing ' +
-            'code, and a longitudinal cohort of engineers in 2025-26 reported less time writing and more time directing, ' +
-            'evaluating and correcting AI output. The work does not disappear. It moves from authoring to verification, ' +
-            'which is why review skill matters more with an assistant, not less.'
+        tags: ['Human Review', 'Provenance Labels'],
+        explanation: 'A provenance label raised reviewers\' attention and workload, and in a 2026 review study fixation ' +
+            'time rose while the thoroughness of the review did not change. A 2024 eye-tracking study found that, ' +
+            'without a label, developers often fail to recognize code that Copilot wrote. A label makes reviewers look ' +
+            'longer, not deeper.'
     },
     {
         setup: 'Eye tracking followed 33 developers through real tasks with inline AI suggestions turned on.',

@@ -711,25 +711,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "By how much did software releases rise?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-24",
-            "claim": "Task-level gains attenuate sharply along the production chain: a 180 percent increase in commits becomes 50 percent more projects and 30 percent more releases",
-            "grade": "moderate",
-            "boundary": "Over 100,000 developers with usage telemetry, matched event study. Consistent with human review being the binding constraint",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 27,
-                    "title": "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools",
-                    "url": "https://consensus.app/papers/details/896bfa4a9e9d546199be0a888f9189d2/?utm_source=claude_desktop",
-                    "authors": "Mert Demirer et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "By how much?": [
         {
             "area": "agile",
@@ -4268,6 +4249,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
                     "url": "https://consensus.app/papers/details/dc7ae679d60855b79cda07b3cb024b17/?utm_source=claude_desktop",
                     "authors": "Sadman Kabir Soumik",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did a fine-tuned small model compare in 2025?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-188",
+            "claim": "For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost",
+            "grade": "moderate",
+            "boundary": "A fine-tuned small model beat prompted GPT-4o by 10 percent on low-code JSON workflows in 2025, and fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 201,
+                    "title": "Fine-Tune an SLM or Prompt an LLM? The Case of Generating Low-Code Workflows",
+                    "url": "https://consensus.app/papers/details/261b70ee02fb5d5fb4f3302a94bdccb5/?utm_source=claude_desktop",
+                    "authors": "Orlando Marquez Ayala et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 202,
+                    "title": "Cost-Aware Model Selection for Text Classification: Multi-Objective Trade-offs Between Fine-Tuned Encoders and LLM Prompting in Production",
+                    "url": "https://consensus.app/papers/details/86d2a2f995ef5da4a72579e6f4ed20ca/?utm_source=claude_desktop",
+                    "authors": "A. González",
                     "year": 2026
                 }
             ]
@@ -8253,39 +8260,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/05c05083c0555579b2312b490a8b5833/?utm_source=claude_desktop",
                     "authors": "Alexi Turcotte et al.",
                     "year": 2022
-                }
-            ]
-        }
-    ],
-    "How did the number of completed tasks change?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-20",
-            "claim": "Access to an AI coding assistant increases completed development tasks, by 26.08 percent pooled across three randomized controlled trials with 4,867 developers",
-            "grade": "strong",
-            "boundary": "Three field experiments at large firms, plus two further randomized trials reporting 55.8 percent on a single greenfield task and about 21 percent on an enterprise task. The standard error is 10.3 points and results vary across the three",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 21,
-                    "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
-                    "url": "https://consensus.app/papers/details/ace1b73bbf0157bc8c3e59da5c6e1c94/?utm_source=claude_desktop",
-                    "authors": "Kevin Cui et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 22,
-                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
-                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
-                    "authors": "Sida Peng et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 23,
-                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
-                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
-                    "authors": "Elise Paradis et al.",
-                    "year": 2024
                 }
             ]
         }
@@ -17793,6 +17767,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/61b06e4418e759c9a695187448c2a317/?utm_source=claude_desktop",
                     "authors": "Xuan-Chang Zhang et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much did releases rise in that study?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-32",
+            "claim": "Task-level gains attenuate sharply along the production chain: a 180 percent increase in commits becomes 50 percent more projects and 30 percent more releases",
+            "grade": "moderate",
+            "boundary": "Over 100,000 developers with usage telemetry, matched event study, across generations of AI coding tools to 2026. Consistent with human review being the binding constraint. Moved from `prompting-24` on 2026-11-09 by QUIZ-493",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools",
+                    "url": "https://consensus.app/papers/details/896bfa4a9e9d546199be0a888f9189d2/?utm_source=claude_desktop",
+                    "authors": "Mert Demirer et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -27313,32 +27306,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/31a3f6894b07585aacd5ffa8821bdd92/?utm_source=claude_desktop",
                     "authors": "H. Tamba",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Roughly what share of original suggestions survive?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-31",
-            "claim": "Developers keep only about half of the AI code suggestions they are first shown",
-            "grade": "moderate",
-            "boundary": "An observation study found 52 percent of original suggestions kept, and a survey of 410 developers in 2022 to 2023 found initial suggestions not accepted at a high rate",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 39,
-                    "title": "A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and Challenges",
-                    "url": "https://consensus.app/papers/details/64fb4f3a5e665074b57a5567e0867304/?utm_source=claude_desktop",
-                    "authors": "Jenny T Liang et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 40,
-                    "title": "Trust Dynamics in AI-Assisted Development: Definitions, Factors, and Implications",
-                    "url": "https://consensus.app/papers/details/ded8d4328fcc52ac8660f129e5fbf6e6/?utm_source=claude_desktop",
-                    "authors": "Sadra Sabouri et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -37486,6 +37453,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Sources of Hallucination by Large Language Models on Inference Tasks",
                     "url": "https://consensus.app/papers/details/5ac783dac5885adeadb90a6edcf892a4/?utm_source=claude_desktop",
                     "authors": "Nick McKenna et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a 2023 study find non-experts tend to do?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-135",
+            "claim": "Developers who have written dozens of prompts still struggle to form a reliable mental model of how the model will respond",
+            "grade": "moderate",
+            "boundary": "Interviews with 20 prompt developers in 2024, across several models. A 2023 study of non-experts with GPT-3 found they overgeneralized from single successes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Prompts Are Programs Too! Understanding How Developers Build Software Containing Prompts",
+                    "url": "https://consensus.app/papers/details/7e777eb8d2ea55e680602d083a0defa9/?utm_source=claude_desktop",
+                    "authors": "Jenny T. Liang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 141,
+                    "title": "Why Johnny Can’t Prompt: How Non-AI Experts Try (and Fail) to Design LLM Prompts",
+                    "url": "https://consensus.app/papers/details/13e5c3716aa95e1aa51e92498fc54d23/?utm_source=claude_desktop",
+                    "authors": "J.D. Zamfirescu-Pereira et al.",
                     "year": 2023
                 }
             ]
@@ -52197,6 +52190,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did four studies find such upgrades still do?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-164",
+            "claim": "A model upgrade that raises the aggregate score still breaks items that used to work: up to 8.3 percent of items reliably regressed on an upgrade that gained 7.3 points",
+            "grade": "strong",
+            "boundary": "Four independent studies: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "MUSCLE: A Model Update Strategy for Compatible LLM Evolution",
+                    "url": "https://consensus.app/papers/details/12d0be6faae756958d8fb0050a030f96/?utm_source=claude_desktop",
+                    "authors": "J. Echterhoff et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 172,
+                    "title": "What Aggregate Scores Miss: Measuring Item-Level Regressions in Commercial LLM API Migrations",
+                    "url": "https://consensus.app/papers/details/961d2490743f57faa109b2e431aeb650/?utm_source=claude_desktop",
+                    "authors": "Xiaonan Xu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 173,
+                    "title": "No Universal Signal Predicts Sample-Level LLM Regression under Version Updates",
+                    "url": "https://consensus.app/papers/details/bbb6606d60c755c39e18cc2357741da6/?utm_source=claude_desktop",
+                    "authors": "Jiang-li Sheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 174,
+                    "title": "The Impact of Backbone Evolution on LLM-Based Relevance Assessments",
+                    "url": "https://consensus.app/papers/details/660337092d825655abfae5797015d4a0/?utm_source=claude_desktop",
+                    "authors": "Chu-Chun Yu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did fragmentation cost before OPTIMIZE TABLE?": [
         {
             "area": "databases",
@@ -54605,6 +54638,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9040ac72b3175022afd6d56bcf6d16e2/?utm_source=claude_desktop",
                     "authors": "Shudi Shao et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did mixing both modes in one task do?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-25",
+            "claim": "The best interaction mode depends on task complexity: inline completion wins on simple work and chat on complex work, and mixing both in one task reduces the benefit",
+            "grade": "moderate",
+            "boundary": "A controlled study with one fixed 2025 to 2026 model and 60 participants, and a 2025 Copilot field study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+                    "url": "https://consensus.app/papers/details/1cc8098c325e5335aa03a1a0d0d5cc79/?utm_source=claude_desktop",
+                    "authors": "Charlotte Brandebusemeyer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -57608,6 +57667,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "[84] found five connections an instance best, and [82] found the right pool size changes with the hardware and can be an over-allocation",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did some of those edits introduce?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-136",
+            "claim": "Prompts inside software are managed ad hoc: only 21.9 percent of prompt changes are explained in a commit message, and prompts are rarely reused",
+            "grade": "moderate",
+            "boundary": "1,262 prompt changes in 243 GitHub repositories in 2024, plus a 2025 survey of 74 software professionals. Changes also introduced logical inconsistencies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Prompting in the Wild: An Empirical Study of Prompt Evolution in Software Repositories",
+                    "url": "https://consensus.app/papers/details/8c6f173e8c345deea3b9b812a76c974f/?utm_source=claude_desktop",
+                    "authors": "Mahan Tafreshipour et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 143,
+                    "title": "Prompts as Software Engineering Artifacts: A Research Agenda and Preliminary Findings",
+                    "url": "https://consensus.app/papers/details/9864adac7901576f8b93b50f7de137ce/?utm_source=claude_desktop",
+                    "authors": "Hugo Villamizar et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What did staging let agents do with hidden side effects?": [
@@ -63178,25 +63263,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
-        }
-    ],
-    "What did the meta-analysis report?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-21",
-            "claim": "Meta-analysis puts the productivity effect at moderate, g = 0.33, with substantial heterogeneity: gains are larger in controlled experiments and smaller in open-source and enterprise settings",
-            "grade": "strong",
-            "boundary": "23 studies, 27 effect sizes, risk of bias assessed. This is the number to quote, not any single trial",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 24,
-                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
-                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
-                    "authors": "Sebastian Maier et al.",
-                    "year": 2026
-                }
-            ]
         }
     ],
     "What did the meta-analysis say about attitudes?": [
@@ -76287,32 +76353,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a2b528cc3c3253e3968552300249a59b/",
                     "authors": "Ding et al.",
                     "year": 2019
-                }
-            ]
-        }
-    ],
-    "What does pull request data say about one best agent?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-22",
-            "claim": "For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features",
-            "grade": "moderate",
-            "boundary": "7,156 pull requests from five 2025 agents: documentation 82.1 percent, features 66.1 percent, and no agent best everywhere. 567 Claude Code pull requests in 2025 were used mostly for refactoring, documentation and tests, with 83.8 percent merged",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 22,
-                    "title": "Comparing AI Coding Agents: A Task-Stratified Analysis of Pull Request Acceptance",
-                    "url": "https://consensus.app/papers/details/96d331fab0c451d1a0545851e57756a1/?utm_source=claude_desktop",
-                    "authors": "Giovanni Pinna et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 23,
-                    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
-                    "url": "https://consensus.app/papers/details/4e69ad3f723e50b98ad34aa0131a2a41/?utm_source=claude_desktop",
-                    "authors": "Miku Watanabe et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -93861,6 +93901,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What happened to how useful they found the tools?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-29",
+            "claim": "Sustained use of AI coding tools raises how useful and enjoyable developers find them but does not change how trustworthy they find the generated code",
+            "grade": "moderate",
+            "boundary": "One randomized trial with a three-week diary study at a large company, 2024 tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Dear Diary: A Randomized Controlled Trial of Generative AI Coding Tools in the Workplace",
+                    "url": "https://consensus.app/papers/details/115e86dafea05f56a6969af8018ed2e7/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What happened to how well they evaluated the code?": [
         {
             "area": "ai_code_review",
@@ -95166,25 +95225,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
-        }
-    ],
-    "What happened to their grasp of the code they produced?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-28",
-            "claim": "Developers who used an assistant were 12.5 percent less able to answer questions about the code they had just produced",
-            "grade": "moderate",
-            "boundary": "69 participants, mixed students and professionals, two tasks. Task completeness more than doubled in the same experiment, so this is a cost beside a benefit",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "More Code, Less Understanding? On the Impact of AI Assistants on Developers Productivity and Code Ownership",
-                    "url": "https://consensus.app/papers/details/a33237af818254beaaf3e90a3e5459f8/?utm_source=claude_desktop",
-                    "authors": "Alberto Martin-Lopez et al.",
-                    "year": 2026
-                }
-            ]
         }
     ],
     "What happened to their knowledge gain?": [
@@ -121437,56 +121477,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What speed did the trial measure?": [
-        {
-            "area": "prompting",
-            "claimId": "prompting-23",
-            "claim": "Self-estimated AI speed-up does not track the measured one: the same developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower",
-            "grade": "moderate",
-            "boundary": "One trial, and the size of the estimation error is the robust part rather than the direction. Experts in economics and machine learning predicted about 38 percent faster and were also wrong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 25,
-                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
-                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
-                    "authors": "Joel Becker et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 26,
-                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
-                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
-                    "authors": "Annie Vella et al.",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "prompting",
-            "claimId": "prompting-31",
-            "claim": "A developer can tell how much an AI assistant sped them up",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign, not merely the size. A longitudinal cohort held steady at 84 percent reporting improvement while the proportion reporting a worse development experience nearly doubled",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 25,
-                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
-                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
-                    "authors": "Joel Becker et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 26,
-                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
-                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
-                    "authors": "Annie Vella et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What splits the measurement?": [
         {
             "area": "code_quality",
@@ -131770,32 +131760,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which activity grows its share of the log?": [
-        {
-            "area": "ai_code_review",
-            "claimId": "ai_code_review-24",
-            "claim": "AI assistance shifts developer time from writing code toward reviewing and verifying it",
-            "grade": "moderate",
-            "boundary": "Copilot telemetry in 2022 in [40], and a matched longitudinal cohort of 95 engineers in 2025-26 in [41]",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 40,
-                    "title": "Taking Flight with Copilot",
-                    "url": "https://consensus.app/papers/details/69d20df55c0258ed8572a311fca47185/?utm_source=claude_desktop",
-                    "authors": "Christian Bird et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 41,
-                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
-                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
-                    "authors": "Annie Vella et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which activity had a security rationale?": [
         {
             "area": "security",
@@ -138559,32 +138523,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/96f5235d099456939e20dcd51c4a0f5e/?utm_source=claude_desktop",
                     "authors": "C. Melo et al.",
                     "year": 2013
-                }
-            ]
-        }
-    ],
-    "Which factor moves acceptance rates most?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-22",
-            "claim": "For AI coding agents, the task type moves pull request acceptance more than the choice of agent, with documentation accepted more often than new features",
-            "grade": "moderate",
-            "boundary": "7,156 pull requests from five 2025 agents: documentation 82.1 percent, features 66.1 percent, and no agent best everywhere. 567 Claude Code pull requests in 2025 were used mostly for refactoring, documentation and tests, with 83.8 percent merged",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 22,
-                    "title": "Comparing AI Coding Agents: A Task-Stratified Analysis of Pull Request Acceptance",
-                    "url": "https://consensus.app/papers/details/96d331fab0c451d1a0545851e57756a1/?utm_source=claude_desktop",
-                    "authors": "Giovanni Pinna et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 23,
-                    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
-                    "url": "https://consensus.app/papers/details/4e69ad3f723e50b98ad34aa0131a2a41/?utm_source=claude_desktop",
-                    "authors": "Miku Watanabe et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -146384,6 +146322,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which part of their review stayed the same?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-92",
+            "claim": "Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review",
+            "grade": "moderate",
+            "boundary": "Eye tracking on 28 participants validating Copilot code in 2024 in [122], where awareness also raised performance and search, and a Wizard-of-Oz review study in 2026 in [123], where thoroughness did not change but fixation time rose",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions",
+                    "url": "https://consensus.app/papers/details/f6cfc3e3c7de556e961b8a0fcb9dcfae/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 123,
+                    "title": "Same Scrutiny, More Time: Eye Tracking Insights into Reviewing LLM-Labelled Code",
+                    "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which pattern recurs across model generations?": [
         {
             "area": "ai_code_review",
@@ -147324,6 +147288,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6b16c9169c1c5925b222de223b3f5a49/?utm_source=claude_desktop",
                     "authors": "Ranim Khojah et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which property of their work tracked output quality?": [
+        {
+            "area": "prompting",
+            "claimId": "prompting-132",
+            "claim": "Training people to write clear, complete requirements improves their prompts far more than training them in prompting tricks",
+            "grade": "moderate",
+            "boundary": "A 2024 randomized experiment with 30 novices: 20 percent gains against 1 percent, a gap automatic prompt optimization did not close. Requirement quality tracked output quality",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use",
+                    "url": "https://consensus.app/papers/details/9ceab5344cde5be58301dfdb030ab96f/?utm_source=claude_desktop",
+                    "authors": "Qianou Ma et al.",
+                    "year": 2024
                 }
             ]
         }

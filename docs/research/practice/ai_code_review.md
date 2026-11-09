@@ -34,9 +34,15 @@ on AI-generated code:
   work), `-84` (lines of code as an impact measure) and `-104` (LLM
   refactoring). This ledger grades *what kind* of defect generated code carries
   and *whether review finds it*, not how many defects a team ships per line.
-- **`prompting` keeps** `prompting-26` to `-28` (repository quality costs of
-  agents, later evolvability, comprehension of one's own AI-assisted code) and
-  `-30` (test cases in the prompt).
+- **`prompting` keeps** `prompting-26` and `-27` (repository quality costs of
+  agents, later evolvability) and `-30` (test cases in the prompt). QUIZ-493
+  retired `prompting-28` as a duplicate of `ai_workflow-12`. QUIZ-590 settles
+  `prompting-73` to `-76` against `-06` and `-56` here.
+- **QUIZ-493 settled the overlap with `ai_workflow` on 2026-11-09.** This ledger
+  owns suggestion acceptance (`-22`) and pull request outcomes (`-33`), so
+  `ai_workflow-31` and `-22` are retired as their duplicates. `ai_workflow`
+  owns where developer time goes, so `-24` here is retired as a duplicate of
+  `ai_workflow-08`.
 
 Definitional facts stay out: what a pull request, a hallucination or a code
 review agent is. The ledger holds what happens when a developer or a team
@@ -69,7 +75,7 @@ reviews generated code.
 | ai_code_review-21 | Acceptance of an AI suggestion is a poor measure of its quality or of trust: when acceptance was used as the reward for showing suggestions, suggestion quality fell | moderate | Copilot telemetry from 535 programmers in 2023 in [33], a critical review of trust research in [32], and 645 ChatGPT snippets whose integration followed contextual fit rather than correctness in [34] | [32][33][34] | `staff.ts#1:key`, `senior.ts#38:key`, `staff.ts#58:key`, `junior.ts#75:key`, `staff.ts#93:key` |
 | ai_code_review-22 | Developers revise trust decisions after accepting a suggestion and keep about half, and their acceptance depends on the suggestion, their own expertise in the language and the file they are in | moderate | Survey and observation with 29 and 10 developers in [35], and mixed methods on 2023 code completion in [36] | [35][36] | `mid.ts#9:key` |
 | ai_code_review-23 | Making AI code cheaper to validate by execution, through live runtime values or tests that clarify intent, reduces over- and under-reliance and improves correct evaluation | moderate | 17 participants with a 2023 assistant in [38], and 15 programmers plus four 2023 models in [37] | [37][38] | `mid.ts#10:key`, `staff.ts#22:key`, `mid.ts#57:key`, `senior.ts#75:key`, `junior.ts#91:key` |
-| ai_code_review-24 | AI assistance shifts developer time from writing code toward reviewing and verifying it | moderate | Copilot telemetry in 2022 in [40], and a matched longitudinal cohort of 95 engineers in 2025-26 in [41] | [40][41] | `junior.ts#9:key` |
+| ai_code_review-24 | AI assistance shifts developer time from writing code toward reviewing and verifying it | retired | Retired on 2026-11-09 by QUIZ-493 as a duplicate of `ai_workflow-08`, which owns the finding under ADR 0003. Kept so that the ID is never reused | [40][41] | — |
 | ai_code_review-25 | Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded | moderate | Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate | [26][39] | `junior.ts#10:key`, `junior.ts#38:key`, `senior.ts#56:key`, `mid.ts#76:key`, `senior.ts#96:key` |
 | ai_code_review-26 | Whether an AI review comment leads to a code change depends on its form: concise comments carrying an inline code suggestion are acted on, and long, complex ones are not | moderate | 22,000 comments from 16 review actions in [42], and 54,791 comments from five 2025 agents in [43] | [42][43] | `senior.ts#5:key`, `junior.ts#41:key`, `senior.ts#61:key`, `mid.ts#94:key` |
 | ai_code_review-27 | In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes | moderate | 4,335 pull requests in three projects at one company, a 2024 tool built on Qodo PR Agent. The trend varied by project | [44] | `senior.ts#6:key`, `mid.ts#42:key`, `staff.ts#60:key`, `junior.ts#93:key` |
@@ -137,7 +143,7 @@ reviews generated code.
 | ai_code_review-89 | LLM-generated code is less efficient than human-written code | contested | Slower than expert canonical solutions in [115] and [116], yet faster on average than typical human submissions in [118] and [119]. The human baseline decides. Serves Generated Code Defects | [115][116][118][119] | `mid.ts#13:distractor`, `staff.ts#31:distractor`, `senior.ts#65:distractor`, `staff.ts#84:distractor` |
 | ai_code_review-90 | Correct solutions from the same model to the same task can differ widely in memory behavior at runtime, and the spread grows with sampling temperature even as pass rates rise | moderate | Several 2025-26 models on BigOBench and CodeContests, one study | [121] | `senior.ts#13:key`, `junior.ts#49:key`, `mid.ts#66:key`, `mid.ts#85:key` |
 | ai_code_review-91 | On real performance work, LLM optimizations are volatile and lag human developers, because the models struggle to find the hotspot, and merged agent performance fixes often did not deliver | moderate | 65 performance tasks from open-source Java projects with JMH benchmarks in 2025 in [120], and re-executed agent performance fixes in 2026 in [56] | [56][120] | `staff.ts#11:key`, `mid.ts#48:key`, `senior.ts#66:key`, `staff.ts#85:key` |
-| ai_code_review-92 | Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review | moderate | Eye tracking on 28 participants validating Copilot code in 2024 in [122], where awareness also raised performance and search, and a Wizard-of-Oz review study in 2026 in [123], where thoroughness did not change but fixation time rose | [122][123] | `junior.ts#18:key`, `mid.ts#36:key`, `senior.ts#55:key`, `staff.ts#73:key` |
+| ai_code_review-92 | Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review | moderate | Eye tracking on 28 participants validating Copilot code in 2024 in [122], where awareness also raised performance and search, and a Wizard-of-Oz review study in 2026 in [123], where thoroughness did not change but fixation time rose | [122][123] | `junior.ts#18:key`, `mid.ts#36:key`, `senior.ts#55:key`, `staff.ts#73:key`, `junior.ts#9:key` |
 | ai_code_review-93 | Beginning programmers judge LLM-generated code poorly: CS1 students understood the generated implementation on only 32.5 percent of tasks, and automation bias was one of the named barriers | moderate | 32 CS1 students on 160 tasks in 2025 in [124], and 120 beginners evaluating code from a 2023 model in [125]. Students, not professional reviewers | [124][125] | `junior.ts#17:key`, `senior.ts#35:key`, `mid.ts#54:key`, `senior.ts#73:key`, `staff.ts#91:key` |
 | ai_code_review-94 | Agent pull request descriptions sometimes claim changes the diff does not contain, and such pull requests are accepted far less often: 28.3 against 80.0 percent, and 3.5 times slower to merge | moderate | 23,247 agentic pull requests from five 2025 agents, one study. 1.7 percent showed high inconsistency, and unimplemented claims were 45.4 percent of those | [126] | `mid.ts#18:key`, `junior.ts#36:key`, `senior.ts#54:key`, `senior.ts#89:key` |
 | ai_code_review-95 | Generated review comments about refactoring are accepted far more often than comments about functionality, about 18 against 5 percent, and few generated comments are accepted overall | moderate | RevMate at Mozilla and Ubisoft on 587 patch reviews in 2024, one study. 8.1 and 7.2 percent accepted overall, and accepted ones were as likely as human comments to lead to a revision | [127] | `mid.ts#24:key`, `junior.ts#42:key`, `senior.ts#78:key`, `staff.ts#96:key` |
@@ -228,8 +234,10 @@ behavior on agent pull requests outside AIDev, and trust calibration measured
 on code rather than on annotation or maze tasks (`-38`, `-81`, `-82` and
 `-85` all rest on non-code tasks).
 
-**Three rows duplicate another ledger and take no new question:** `-22`
-(`ai_workflow-31`), `-24` (`ai_workflow-08`) and `-33` (`ai_workflow-22`).
+**QUIZ-493 settled three duplicated rows:** `-22` and `-33` own their findings,
+and `ai_workflow-31` and `-22` are retired. `-24` is retired as a duplicate of
+`ai_workflow-08`, and its one question, `junior.ts#9`, is rewritten in place to
+key `-92`.
 `-10` duplicates `llm_fundamentals-32` and keeps its two existing questions.
 The coordinator settles the pairs.
 

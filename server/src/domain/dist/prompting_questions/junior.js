@@ -67,30 +67,30 @@ const juniorPromptingQuestions = [
             'models in 2024 and on reasoning models in 2026. A plausible explanation is not evidence of the real cause.'
     },
     {
-        setup: 'Three field trials at large firms gave 4,867 developers access to an AI coding assistant.',
-        question: 'How did the number of completed tasks change?',
-        a: 'Roughly doubled',
-        b: 'No real change',
-        c: 'About 26% more',
-        e: 'About 10% fewer',
+        setup: 'A 2024 study read the history of prompts that developers edited inside their software.',
+        question: 'What did some of those edits introduce?',
+        a: 'Faster responses',
+        b: 'Lower token costs',
+        c: 'Logical inconsistencies',
+        e: 'Broader test coverage',
         mmr: 100,
-        tags: ['Technique Choice & Portability', 'AI Assistants'],
-        explanation: 'Pooled across the three randomized trials, completed tasks rose by 26.08 percent, with a standard ' +
-            'error of 10.3 points and real variation between the trials. Single-task trials report larger numbers, such ' +
-            'as 55.8 percent on one greenfield task, which is why the pooled figure is the one to quote.'
+        tags: ['Technique Choice & Portability', 'Prompt Maintenance'],
+        explanation: 'A study of 1,262 prompt changes in 243 GitHub repositories found that only 21.9 percent were ' +
+            'explained in a commit message, and some changes introduced logical inconsistencies. A 2025 survey of 74 ' +
+            'software professionals found that prompts are rarely reused. A prompt edit is a code change.'
     },
     {
-        setup: 'Experienced developers felt about 20% faster after a week with early-2025 AI tools on code they knew well.',
-        question: 'What speed did the trial measure?',
-        a: 'About 20% faster',
-        b: 'About 40% faster',
-        c: 'About 19% slower',
-        e: 'About 5% faster',
+        setup: 'A newcomer gets one excellent answer from a new prompt and decides the prompt is finished.',
+        question: 'What did a 2023 study find non-experts tend to do?',
+        a: 'Test varied inputs',
+        b: 'Consult model documentation',
+        c: 'Overgeneralize single successes',
+        e: 'Ask expert reviewers',
         mmr: 100,
-        tags: ['Technique Choice & Portability', 'Self-Assessment'],
-        explanation: 'The same developers forecast 24 percent faster, reported 20 percent faster afterwards, and were ' +
-            'measured 19 percent slower. The sample was small, so the robust finding is the size of the estimation ' +
-            'error rather than its direction. Feeling faster is not a measurement.'
+        tags: ['Technique Choice & Portability', 'Mental Models'],
+        explanation: 'A 2023 study of non-experts prompting GPT-3 found that they overgeneralized from single successes. In ' +
+            '2024 interviews, even developers who had written dozens of prompts still struggled to form a reliable ' +
+            'mental model of how the model would respond. One good answer does not show that a prompt works.'
     },
     {
         setup: 'A prompt tuned carefully on one model moves, unchanged, to a different model.',

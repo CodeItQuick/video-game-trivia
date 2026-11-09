@@ -94,17 +94,17 @@ const aiWorkflowStaffQuestions = [
             'verification load beside outcomes. Time saved writing can be spent again checking.'
     },
     {
-        setup: 'You must choose one AI coding agent for every kind of pull request your organization opens.',
-        question: 'What does pull request data say about one best agent?',
-        a: 'Clear overall leader',
-        b: 'Newest agent wins',
-        c: 'Task-dependent winner',
-        e: 'Cheapest agent wins',
+        setup: 'Telemetry from over 100,000 developers shows commits up 180% after AI tools arrived. Your board wants a release forecast.',
+        question: 'How much did releases rise in that study?',
+        a: 'About 180%',
+        b: 'About 120%',
+        c: 'About 30%',
+        e: 'About 5%',
         mmr: 400,
-        tags: ['Task Fit', 'Coding Agents'],
-        explanation: 'Across 7,156 agent pull requests, no single agent performed best on every task type, and task type moved ' +
-            'acceptance more than the choice of agent did. Documentation was accepted far more often than new features. ' +
-            'Choose by the work, not by the leaderboard.'
+        tags: ['Measurement', 'Delivery'],
+        explanation: 'In a matched event study of over 100,000 developers, a 180% rise in commits became 50% more projects and ' +
+            '30% more releases. The gain shrinks along the production chain, consistent with human review being the ' +
+            'binding constraint. Forecast delivery from delivery data, not from activity at the keyboard.'
     },
     {
         setup: 'You plan to replace the onboarding walkthroughs that senior engineers give with AI-generated codebase explanations.',

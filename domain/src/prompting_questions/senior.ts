@@ -39,17 +39,17 @@ const seniorPromptingQuestions = [
             'works and still not show that prompting was the right tool.'
     },
     {
-        setup: 'Telemetry from over 100,000 developers shows commits up 180% after AI tools arrive.',
-        question: 'By how much did software releases rise?',
-        a: 'About 180%',
-        b: 'About 300%',
-        c: 'About 30%',
-        e: 'About 5%',
+        setup: 'In a 2024 randomized experiment, novices wrote prompts after requirement training or conventional prompt training.',
+        question: 'Which property of their work tracked output quality?',
+        a: 'Prompt length',
+        b: 'Trick count',
+        c: 'Requirement quality',
+        e: 'Role-play use',
         mmr: 300,
-        tags: ['Technique Choice & Portability', 'Delivery'],
-        explanation: 'The gains shrank along the production chain: 180 percent more commits became 50 percent more ' +
-            'projects and 30 percent more releases. The pattern is consistent with human review being the binding ' +
-            'constraint, so output metrics near the keyboard overstate delivery.'
+        tags: ['Technique Choice & Portability', 'Prompt Training'],
+        explanation: 'In a 2024 randomized experiment with 30 novices, requirement-focused training gave 20 percent gains ' +
+            'against 1 percent for conventional prompt-engineering training, and automatic prompt optimization did not ' +
+            'close the gap. The quality of the requirements tracked the quality of the outputs.'
     },
     {
         setup: 'A hint in the prompt changed a reasoning model\'s answer, and you read its chain of thought.',

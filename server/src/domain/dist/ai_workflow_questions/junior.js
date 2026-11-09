@@ -86,18 +86,17 @@ const aiWorkflowJuniorQuestions = [
             'of the job first.'
     },
     {
-        setup: 'An observation study tracks what developers do with each code suggestion that an AI assistant offers.',
-        question: 'Roughly what share of original suggestions survive?',
-        a: 'Nearly all',
-        b: 'About three quarters',
-        c: 'About half',
-        e: 'Almost none',
+        setup: 'A team adopts generative AI coding tools and uses them every day for three weeks.',
+        question: 'What happened to how useful they found the tools?',
+        a: 'It fell sharply',
+        b: 'It stayed flat',
+        c: 'It went up',
+        e: 'It fell slightly',
         mmr: 100,
-        tags: ['Trust', 'Suggestions'],
-        explanation: 'Developers kept only 52% of the original suggestions they were shown, and often changed their mind about ' +
-            'one after accepting it. A survey of 410 developers likewise found that initial suggestions are not accepted ' +
-            'at a high rate, mostly because they miss requirements or the tool is hard to steer. Rejecting a suggestion is ' +
-            'normal use, not a failure.'
+        tags: ['Trust', 'Adoption'],
+        explanation: 'A randomized trial with a three-week diary study of 2024 tools found that sustained use raised how ' +
+            'useful and enjoyable developers found the tools. Their view of how trustworthy the generated code was did ' +
+            'not change. Getting used to a tool builds liking, not trust in its output.'
     },
     {
         setup: 'You ask four AI assistants to write Java methods taken from real open-source projects.',

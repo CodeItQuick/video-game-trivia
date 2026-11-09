@@ -17181,8 +17181,8 @@ of every other AI ledger, before the lines below were drawn.
 | Retrieval augmentation and hallucination under retrieval | **context_retrieval** | QUIZ-487 retired `prompting-52` to `-55` and moved `-53` and `-54` there |
 | Where a long input loses accuracy | **context_retrieval** | that ledger's own header. `prompting-34` keeps irrelevant padding inside one prompt, and `-38` keeps compression of a prompt |
 | Tokens, hallucination and a reasoning model's own thinking budget | **llm_fundamentals** | that ledger's own header. `prompting-07` keeps asking a reasoning model for chain of thought |
-| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. `prompting-20` to `-28` stay here, graded once, and no round adds a question to them |
-| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here, graded once, and no round adds a question to them |
+| Measured productivity, learning and self-estimates of AI-assisted developers | **ai_workflow** | the E24 table. QUIZ-493 retired `prompting-20` to `-23`, `-25`, `-28` and `-31`, and moved `-24` there |
+| Repository quality and survival of AI-written code | **ai_code_review**, **code_quality** | `prompting-26`, `-27` and `-73` to `-76` stay here until QUIZ-590, and no round adds a question to them |
 | The agent loop, context files and human checkpoints | **agentic_coding** | that ledger's header, which cedes the decay with step count, `prompting-58` to `-70`, to this bank |
 | Eval design, judges and benchmark validity | **llm_evaluation** | that ledger's header. `prompting-71` and `-72` stay here: they measure what a prompt template does to a score, and `llm_evaluation` grades no prompt-template row |
 | One tool call and the schema that forces an output format | **llm_apis** | that ledger's header |
@@ -20446,7 +20446,7 @@ its ceiling, which is where the next pass on this bank starts.
 ---
 
 ### QUIZ-493 · Three AI ledgers grade findings that the AI workflow ledger also grades
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** E26 and E31 on 2026-11-01. Each agent reported the overlap and drew a hand seam.
 
 ADR 0003 says that two banks may not own one subject. These rows grade the
@@ -20464,6 +20464,42 @@ E32 can key new questions to a finding that two banks already own.
 - The other ledger retires its row. Its questions are rewritten in place, never moved
 - `citation-entry-diff.mjs` reads 0 changed for each touched area
 - `validate-ledger.mjs` passes for every touched ledger
+
+**Shipped:** 2026-11-09. Each finding went to the ledger that grades its
+subject across more claims, under ADR 0003.
+
+- `ai_workflow` owns measured productivity, learning and self-estimates.
+  `prompting-20` to `-23`, `-25`, `-28` and `-31` are `retired` as
+  duplicates of `ai_workflow-01`, `-02`, `-03`, `-06`, `-10`, `-12` and
+  `-07`. `prompting-24` had no twin, so it moved to `ai_workflow` as `-32`
+  with its one source. Five prompting questions are rewritten in place:
+  `junior.ts#6` and `#7`, `senior.ts#4`, `staff.ts#1` and `#5` now key
+  `-136`, `-135`, `-132`, `-164` and `-188`, all inside Technique Choice
+  & Portability.
+- `ai_workflow` owns where developer time goes. `ai_code_review-24` is
+  `retired` as a duplicate of `ai_workflow-08`, and `junior.ts#9` there now
+  keys `ai_code_review-92`, inside Human Review.
+- `ai_code_review` owns suggestion acceptance and pull request outcomes, which
+  are its Trust & Acceptance and Pull Request Outcomes lines. `ai_workflow-31`
+  and `-22` are `retired` as duplicates of `ai_code_review-22` and `-33`.
+  `ai_workflow` `junior.ts#7`, `mid.ts#6` and `staff.ts#8` now key `-29`,
+  `-25` and `-32`.
+- All three ledger headers record each owner, and the `prompting-categories.ts`
+  comment now names three provisional questions, not eight. No lesson listed a
+  retired claim.
+
+**The diff criterion reads as QUIZ-487 found.** Citations are keyed by stem,
+so a reworded stem reads as one entry removed and one added.
+`citation-entry-diff.mjs` reads 0 changed in all three areas: prompting 5
+added and 5 removed, ai_workflow 3 and 3, ai_code_review 1 and 1. The nine
+removed entries are exactly the nine reworded stems. `validate-ledger.mjs`
+passes for all three ledgers. Its one warning, that `prompting-75` keys no
+question, was there before. Friction, length, parallelism and short-form gates
+report the same counts as before, and none flags a rewritten question.
+
+**Out of scope, filed as QUIZ-590.** `prompting-26`, `-27` and `-73` to `-76`
+grade the quality of AI-written code, not productivity, and `prompting-73`
+duplicates `ai_code_review-06`.
 
 ---
 
@@ -23905,6 +23941,37 @@ that names a position is true.
 
 ---
 
+### QUIZ-590 · The prompting ledger still grades the quality of AI-written code
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-493 on 2026-11-09, while it settled the productivity
+rows. Its ticket named only the rows that duplicate `ai_workflow`.
+
+ADR 0003 says that two banks may not own one subject. These `prompting` rows
+grade the quality of AI-written code, which `ai_code_review` and
+`code_quality` own:
+
+- `prompting-73` grades the same finding as `ai_code_review-06`: 22.7 percent
+  of AI-introduced issues survive, from the same 302,600 commits.
+- `prompting-74` and `-76` grade agent code survival, which
+  `ai_code_review-56` grades as `contested` from the same survival analysis.
+- `prompting-26`, `-27` and `-75` grade repository quality costs,
+  evolvability and code-level differences. `ai_code_review` left out a
+  finding in pass 8 because `prompting-26` grades it.
+
+**The cost:** a regrade in one ledger leaves the other unchanged, and
+`prompting-73` and `ai_code_review-06` can show a player two grades for one
+finding. Three prompting questions, `senior.ts#9` and `#10` and
+`staff.ts#4`, stay tagged provisionally.
+
+**Acceptance Criteria:**
+- Each row has one owning ledger, recorded in both ledger headers
+- The other ledger retires its row. Its questions are rewritten in place,
+  never moved
+- `citation-entry-diff.mjs` reads 0 changed for each touched area
+- `validate-ledger.mjs` passes for every touched ledger
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24401,7 +24468,7 @@ that names a position is true.
 | QUIZ-490 | A citation test fails at random although every question it draws is cited                                                     | E28 Context & Retrieval Bank Depth           | P3 | No        |
 | QUIZ-491 | Generate a study page for each category of a ledger-backed bank                                                               | E38 Study Material                           | P3 | Skipped   |
 | QUIZ-492 | Show the folklore an area's distractors encode                                                                                | E38 Study Material                           | P3 | Yes       |
-| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
+| QUIZ-493 | Three AI ledgers grade findings that the AI workflow ledger also grades                                                       | E31 Reviewing AI-Generated Code Bank Depth   | P2 | Yes       |
 | QUIZ-494 | Four AI ledgers grade findings that a neighbouring AI ledger also grades                                                      | E31 Reviewing AI-Generated Code Bank Depth   | P2 | No        |
 | QUIZ-495 | The friction gate does not read a setup split across string parts                                                             | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
 | QUIZ-496 | The option gate flags "is often" as a passive verb                                                                            | E31 Reviewing AI-Generated Code Bank Depth   | P3 | No        |
@@ -24498,3 +24565,4 @@ that names a position is true.
 | QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
+| QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |

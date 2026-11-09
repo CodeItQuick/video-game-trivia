@@ -756,11 +756,6 @@ exports.folkloreByArea = {
     ],
     "prompting": [
         {
-            "claimId": "prompting-31",
-            "claim": "A developer can tell how much an AI assistant sped them up",
-            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign, not merely the size. A longitudinal cohort held steady at 84 percent reporting improvement while the proportion reporting a worse development experience nearly doubled"
-        },
-        {
             "claimId": "prompting-32",
             "claim": "A prompt that performs well on one model performs well on another",
             "boundary": "Searched for and contradicted. Format performance correlates only weakly between models, and a single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better"
