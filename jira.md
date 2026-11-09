@@ -23825,7 +23825,8 @@ in place of 26 cards in batch order.
 ---
 
 ### QUIZ-587 · Group the Agents & Tool Use lessons under their categories
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `cd7f8a0`. An `agentic_coding` entry in `domain/src/lessons/groups.ts` holds the six groups in the order of `AGENTIC_CODING_CATEGORIES`, with the lessons in plan order. `tool-selection` goes under Agent Loops & Tools (1 keyed question), `later-turn-breaks` under Delegation & Oversight (5 of its 8 keyed questions), and `group-of-agents` under Multi-Agent Coordination (13 of 13), each logged in "The groups" of the plan note. A domain test checks the six titles on real data. The server test of `/api/lessons` read the first lesson and now finds `tool-selection` by id. Domain 534/534, server 329/329, frontend 876/876. At 1280 px and 375 px the list shows six headings and no sideways scroll.
 **Discovered by:** the user, on 2026-11-09, after E41 grouped the Prompting lessons.
 
 Add an `agentic_coding` entry to `lessonGroups` in `domain/src/lessons/groups.ts`,
@@ -24490,6 +24491,6 @@ that names a position is true.
 | QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | Yes       |
 | QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | Yes       |
 | QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | Yes       |
-| QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | No        |
+| QUIZ-587 | Group the Agents & Tool Use lessons under their categories                                                                    | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-588 | Decide the reading order of the Agents & Tool Use lessons                                                                     | E42 Agents & Tool Use Lesson Order           | P3 | No        |
 | QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | No        |
