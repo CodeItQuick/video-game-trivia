@@ -531,5 +531,203 @@ const aiWorkflowMidQuestions = [
         tags: ['Workload & Reliance', 'Verification'],
         explanation: 'A 2025 study of 319 knowledge workers and 936 examples found that more confidence in generative AI went with less critical thinking on AI-assisted tasks, and more self-confidence went with more. Not developers only, self-report.'
     },
+    {
+        setup: 'Researchers model in 2023 why software engineers first adopt ChatGPT-era generative AI tools.',
+        question: 'What drove early adoption more than perceived usefulness?',
+        a: 'Social pressure',
+        b: 'Management mandates',
+        c: 'Workflow compatibility',
+        e: 'Vendor marketing',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A survey of 100 engineers to build the model and 183 to validate it, 2023, found early adoption of generative AI driven mainly by compatibility with existing workflows, more than by perceived usefulness or social factors. Early adoption only.'
+    },
+    {
+        setup: 'Three field randomized trials at three firms give 4,867 developers a 2022 to 2023 code completion tool.',
+        question: 'What did access do to completed tasks?',
+        a: 'Rose about 5%',
+        b: 'Rose about 80%',
+        c: 'Rose about 25%',
+        e: 'Fell about 10%',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'Pooled across three field randomized trials with 4,867 developers and Copilot-era code completion, access raised completed tasks by 26.08%, with a standard error of 10.3 points and results varying between firms.'
+    },
+    {
+        setup: 'A 2025 survey of 868 scientists who program asks how productive their AI assistants make them.',
+        question: 'Who reported the highest perceived productivity?',
+        a: 'Expert programmers',
+        b: 'Careful reviewers',
+        c: 'Inexperienced users',
+        e: 'Rigorous testers',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: '868 scientists who program, 2025, mostly with general-purpose chat tools, reported productivity following how much generated code they accepted. It was highest among inexperienced users and those who skip tests, review and version control. Perceived, not measured.'
+    },
+    {
+        setup: 'Over four months of early 2026, Microsoft engineers adopt the coding agents Claude Code and GitHub Copilot CLI.',
+        question: 'How many more pull requests did adopters merge?',
+        a: 'About 2% more',
+        b: 'About 90% more',
+        c: 'About 24% more',
+        e: 'About 10% fewer',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A preprint on a four-month rollout to tens of thousands of Microsoft engineers in early 2026 found adopters merging about 24% more pull requests. Merged pull requests are an output proxy, not a measure of value.'
+    },
+    {
+        setup: 'Google engineers do one enterprise task with and without 2024 internal AI tools in a randomized trial.',
+        question: 'Which engineers gained the most speed?',
+        a: 'Most email hours',
+        b: 'Most meeting hours',
+        c: 'Most coding hours',
+        e: 'Most design hours',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: 'A randomized trial with 96 Google engineers on one enterprise task, 2024 internal tools, found those who spent more hours a day on code-related work gaining more speed from AI. The overall gain was about 21%, with a wide interval.'
+    },
+    {
+        setup: 'Engineers translate Java to Python with help from a 2021 code translation model that makes mistakes.',
+        question: 'What changed their work more than better translations?',
+        a: 'Longer code comments',
+        b: 'Faster model responses',
+        c: 'Several candidate translations',
+        e: 'Stricter style rules',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: '32 software engineers with a 2021 code translation model, before chat assistants, made fewer errors with imperfect AI translations than alone, and seeing several candidate translations changed the work more than better ones did. One study.'
+    },
+    {
+        setup: 'Researchers observe 24 professional engineers using ChatGPT in their own work for one week in 2023.',
+        question: 'How often did they ask for ready-to-use code?',
+        a: 'More than guidance',
+        b: 'Same as guidance',
+        c: 'Less than guidance',
+        e: 'Above all else',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: '24 professionals observed over one week of their own work with 2023 ChatGPT used it more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code. Small and short.'
+    },
+    {
+        setup: 'Data scientists rate AI code recommendations from a research assistant tool across different analysis tasks.',
+        question: 'Between which tasks did acceptance differ significantly?',
+        a: 'Cleaning and plotting',
+        b: 'Loading and exporting',
+        c: 'Descriptive and predictive',
+        e: 'Short and long',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'One mixed-methods study with a research assistant interface, 2025, model not named, found the acceptance and usefulness of AI code recommendations differing significantly between descriptive and predictive data science tasks.'
+    },
+    {
+        setup: 'Early-career engineers adopt agentic coding assistants without structured mentorship in a 200-engineer organization.',
+        question: 'How fast did they reach competency?',
+        a: 'Faster than before',
+        b: 'Same as before',
+        c: 'Slower than before',
+        e: 'Twice as fast',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Mentorship'],
+        explanation: 'A 14-month quasi-experiment in one 200-engineer organization, 2025 to 2026, tools not named, found engineers without structured mentorship taking longer to reach competency than pre-AI baselines, and a mentorship programme cutting that time. Not randomized, effects preliminary.'
+    },
+    {
+        setup: 'Python course novices get AI help, and some also receive process-oriented metacognitive prompts during the work.',
+        question: 'Which outcome did the metacognitive prompts improve?',
+        a: 'Typing speed',
+        b: 'Lecture attendance',
+        c: 'Task performance',
+        e: 'Only confidence',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'Two randomized trials, 2026, with 40 students using customized ChatGPT and 122 undergraduates with an AI agent prompting from activity logs, found process-oriented metacognitive prompts improving novices\' planning, debugging and task performance. Learners, not professionals.'
+    },
+    {
+        setup: 'Two surveys ask programming students how often they use an AI chatbot and compare that with course results.',
+        question: 'Did heavier chatbot use predict better results?',
+        a: 'Strongly positive',
+        b: 'Mildly positive',
+        c: 'Negative or absent',
+        e: 'Positive for experts',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: '231 students in an object-oriented course, 2023 to 2024 chatbots, showed a negative correlation, and in 855 students in 2025 usage and perceptions explained under 1% of final scores. Cross-sectional, so weaker students may simply use more.'
+    },
+    {
+        setup: 'Interview studies ask developers what changes when they consult AI instead of their colleagues.',
+        question: 'Which team practice do they say suffers?',
+        a: 'Release cadence',
+        b: 'Test coverage',
+        c: 'Peer mentoring',
+        e: 'Sprint planning',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Team Learning'],
+        explanation: 'Three interview studies, 2025 to 2026, with 11 to 30 professionals each and ChatGPT-era and Copilot-era assistants, found consulting AI instead of colleagues reported as weakening peer learning, mentoring and team communication. Perceptions, not measured outcomes.'
+    },
+    {
+        setup: 'Developers answer cross-codebase questions with an AI agent that traces program flow or with plain AI question answering.',
+        question: 'Which tool left them more familiar with the flow?',
+        a: 'The plain tool',
+        b: 'Both equally',
+        c: 'The tracing agent',
+        e: 'Neither tool',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'One lab study, 2025, with a research tool on 2024 to 2025 models, found an agent returning annotated traces helping developers answer cross-codebase questions faster and leaving them more familiar with the flow than a plain AI question-answering tool.'
+    },
+    {
+        setup: 'Undergraduates add features to a legacy web application they have never seen, some with 2024 to 2025 Copilot.',
+        question: 'What did Copilot do to speed and understanding?',
+        a: 'Faster, deeper understanding',
+        b: 'Slower, deeper understanding',
+        c: 'Faster, same understanding',
+        e: 'Slower, same understanding',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Onboarding'],
+        explanation: 'Two small studies with 2024 to 2025 Copilot found undergraduates 34.9% faster on a legacy web application and graduate students faster with no comprehension gain. In an unfamiliar codebase the assistant sped up feature work without improving understanding.'
+    },
+    {
+        setup: 'A 2022 web development e-book offers GPT-3 code explanations, and researchers log how much students use them.',
+        question: 'Besides code complexity, what shaped how often they used them?',
+        a: 'Browser choice',
+        b: 'Screen size',
+        c: 'Snippet length',
+        e: 'Day of week',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In one 2022 web development course, most students rated GPT-3 code explanations in the e-book helpful, and their use varied with code complexity, snippet length and explanation type. Perceived help, not measured comprehension.'
+    },
+    {
+        setup: 'A 2025 survey of 415 practitioners compares frequent AI users with others on the SPACE framework.',
+        question: 'What did frequent use leave unchanged?',
+        a: 'Task speed',
+        b: 'Review load',
+        c: 'Team collaboration',
+        e: 'Output volume',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'A 2025 survey of 415 practitioners on the SPACE framework and a Microsoft study of more than 500 developers found frequent AI users faster with more output, offset by heavier review load and verification effort, while collaboration did not change. Self-report.'
+    },
+    {
+        setup: 'Researchers read 74,998 IDE chat messages from developers using Cursor and GitHub Copilot in 2025 to 2026.',
+        question: 'How do developers refine the AI\'s output?',
+        a: 'In one pass',
+        b: 'At the end',
+        c: 'Step by step',
+        e: 'By hand',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Offloading'],
+        explanation: '74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, show developers handing diagnosis, comprehension and validation to the AI and refining its output step by step. Descriptive.'
+    },
+    {
+        setup: 'Undergraduates work with a 2025 to 2026 chatbot that carries planted errors, and researchers measure their trust.',
+        question: 'How well did trusting students spot the errors?',
+        a: 'Much better',
+        b: 'Slightly better',
+        c: 'Less well',
+        e: 'Equally well',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: '432 undergraduates with a 2025 to 2026 chatbot carrying planted errors showed higher trust going with worse discrimination between correct and incorrect suggestions, so they accepted more wrong ones. Students, not professionals.'
+    },
 ];
 exports.default = aiWorkflowMidQuestions;

@@ -21072,8 +21072,50 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-420 · Grow the AI-Assisted Workflow bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-419
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 184 to 256.** The floor is ratcheted to 50. Domain 541 and server 329
+passing, the domain build is clean and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 13 | 14 | 13 | 13 | 53 |
+| Task & Setting Fit | 13 | 13 | 13 | 13 | 52 |
+| Learning & Skill Formation | 13 | 12 | 13 | 12 | 50 |
+| Comprehension & Onboarding | 12 | 13 | 12 | 13 | 50 |
+| Workload & Reliance | 13 | 12 | 13 | 13 | 51 |
+
+**Zero empty cells of 20, floor 50, tier spread 1.00x.** Each of the 50 claims
+that keyed one question now keys two, each new question in a tier that the
+claim did not use yet where one was free. The other 22 questions key a claim a
+third time: `-01`, `-02`, `-03`, `-04`, `-16`, `-17`, `-19`, `-25`,
+`-26`, `-30`, `-85`, `-87`, `-99`, `-101`, `-106`, `-108`, `-113`,
+`-121`, `-122`, `-123`, `-124` and `-127`. Of the 113 keyable claims, 83
+key two questions and 30 key three. No claim keys one, and none rose above
+three. Each question keys the claim text of its row, not a side finding of the
+Boundary. Three new questions record a folklore distractor: `-20`, `-27` and
+`-56`. `-56` now serves a question, so 8 of the 9 folklore rows do, and
+`-61` still serves none. No test names an ai_workflow folklore row, so no
+test literal changed.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction and short-form budgets before the append, and the append refused
+nothing. The QUIZ-296 comma check found no missing comma. The first gate run
+flagged 3 lengths, 12 short-form shapes and 5 parallelism shapes, and reported
+3 near-duplicate pairs. Those drafts were rewritten in the builder and appended
+again from a clean tree, so the levelling script had no length work. Length,
+short form, friction, parallelism and stems now read 0 on all 256 questions,
+no near-duplicate pair is reported, and no file holds an em or en dash. The
+hand read changed two questions before the last append: staff `#53` asked
+where requirements quality rose least and offered three wordings of "simpler
+tasks" as distractors, so it now asks what AI did to time on complex tasks
+(key `Cut it`), and senior `#63` offered `Nothing about checking` against
+three quantities, so its options now name a relation (key `Essentially
+unrelated`). Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-417 apply, less the
@@ -24347,6 +24389,25 @@ L4, as `evidence-based-practice-questions` defines it.
 
 ---
 
+### QUIZ-594 · An AI-Assisted Workflow question keys a Boundary finding of `-118`
+**Type:** Content | **Priority:** P3
+**Discovered by:** the coordinator's read of round 2 (QUIZ-419), filed during
+QUIZ-420 on 2026-11-09.
+
+`staff.ts#40` asks how reliable LLM ratings of tour quality were, and keys
+`ai_workflow-118`. That row's claim is about trust in descriptions that
+developers believed human-written. The unreliable LLM ratings appear only in
+its Boundary. **The cost:** the Evidence panel shows a claim that does not
+state the keyed answer. The index cannot move, so the fix is a rewrite in
+place.
+
+**Acceptance Criteria:**
+- `staff.ts#40` is rewritten in place to ask what the claim text of `-118`
+  states, and keeps its index
+- `citation-entry-diff.mjs --area ai_workflow` reads 0 removed
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -24770,7 +24831,7 @@ L4, as `evidence-based-practice-questions` defines it.
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
@@ -24944,3 +25005,4 @@ L4, as `evidence-based-practice-questions` defines it.
 | QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
+| QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |

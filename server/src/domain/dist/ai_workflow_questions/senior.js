@@ -530,5 +530,203 @@ const aiWorkflowSeniorQuestions = [
         tags: ['Workload & Reliance', 'Offloading'],
         explanation: 'A 2026 controlled study with 40 developers, a preprint, found time pressure raising offloaded programming work by 43%, measured by a counterfactual count of offloaded steps. Usage counts and self-reports did not detect the rise.'
     },
+    {
+        setup: 'A bank surveys 2,989 developers on AI assistants, and they disagree widely on how useful the tools are.',
+        question: 'What does the study say measurement needs?',
+        a: 'Survey scores alone',
+        b: 'Acceptance rates alone',
+        c: 'Several distinct measures',
+        e: 'Lines of code',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: '2,989 survey responses and 11 interviews at one bank, 2025, assistants not named, found developers disagreeing on usefulness and naming long-term factors such as expertise and ownership in interviews. One measure cannot capture the effect.'
+    },
+    {
+        setup: 'Professionals add a feature to an unfamiliar Java web application, with and without assistants such as Copilot.',
+        question: 'Which participants gained the most time?',
+        a: 'Occasional AI users',
+        b: 'Brand-new AI users',
+        c: 'Habitual AI users',
+        e: 'Lapsed AI users',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: '151 participants, 95% professional, 2026, with assistants such as Copilot and Cursor, cut median completion time by 30.7% with AI, and habitual AI users gained an estimated 55.9%. Phase 1 is observational.'
+    },
+    {
+        setup: 'Two years of IDE telemetry from 800 developers show AI users writing substantially more code.',
+        question: 'What did the developers\' own self-reports show?',
+        a: 'Large gains',
+        b: 'Large losses',
+        c: 'Little change',
+        e: 'Moderate gains',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Two years of IDE telemetry from 800 developers with 2023 to 2025 in-IDE assistants, and a survey of 62, found AI users producing more code and deleting more of it, while their self-reports showed little change.'
+    },
+    {
+        setup: 'A 2025 survey of 238 GitHub and Microsoft developers models what builds their trust in generative AI tools.',
+        question: 'Besides output quality, what shaped their trust?',
+        a: 'Vendor reputation',
+        b: 'Colleague popularity',
+        c: 'Functional value',
+        e: 'Low price',
+        mmr: 300,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'Structural equation modeling on 238 developers at GitHub and Microsoft, 2025, tools not named, found trust following output quality, functional value and goal maintenance. Trust with cognitive style then predicted adoption intention and reported use. Self-report.'
+    },
+    {
+        setup: 'A 2023 survey asks 481 programmers which activities they would hand to an AI assistant, and why not.',
+        question: 'Which reason did they give for not using one?',
+        a: 'Slow response times',
+        b: 'Excessive licence costs',
+        c: 'Absent project context',
+        e: 'Poor editor integration',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Delegation'],
+        explanation: 'A survey of 481 programmers on five activities, 2023 assistants, found them most wanting to delegate tests and natural-language artifacts such as docstrings, and naming trust, company policy and missing project context as reasons not to use an assistant.'
+    },
+    {
+        setup: 'A 2023 survey of 410 developers asks what they use code assistants for.',
+        question: 'What did they use the assistants for less?',
+        a: 'Saving keystrokes',
+        b: 'Recalling syntax',
+        c: 'Brainstorming solutions',
+        e: 'Finishing faster',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'A grounded theory of 20 programmers with 2022 Copilot and a survey of 410 developers in 2023 found assistants used mostly to go faster on known work: saving keystrokes, finishing faster and recalling syntax. Exploring or brainstorming a solution came much less.'
+    },
+    {
+        setup: 'One trial times a from-scratch HTTP server task and another a complex enterprise task, both with AI.',
+        question: 'Which task type showed the larger speed-up?',
+        a: 'Complex enterprise task',
+        b: 'Both about equal',
+        c: 'Bounded greenfield task',
+        e: 'Neither showed one',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'A cross-study comparison found 55.8% on a from-scratch HTTP server with 2022 Copilot and about 21%, with a wide interval, on an enterprise task with 2024 Google internal tools. The two designs differ in more than task type.'
+    },
+    {
+        setup: 'Interviews and a survey of German software engineers in 2026 ask who benefits from generative AI.',
+        question: 'What moderated the perceived benefit?',
+        a: 'Programming language',
+        b: 'Office location',
+        c: 'Experience level',
+        e: 'Operating system',
+        mmr: 300,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: '18 interviews and a survey of 109 German developers, 2026, tools not named, found experience moderating the perceived benefit of generative AI, organization size shaping tool choice and intensity of use, and missing project context the largest barrier.'
+    },
+    {
+        setup: 'Undergraduates code introductory C tasks with ChatGPT-4.5 or with web search in 2026.',
+        question: 'How did their ownership claims compare with searchers\'?',
+        a: 'Claimed more',
+        b: 'Claimed the same',
+        c: 'Claimed less',
+        e: 'Claimed all',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Performance'],
+        explanation: '55 undergraduates on introductory C tasks with ChatGPT-4.5 against web search, 2026, scored 89% against 69% on the tasks but recalled less, and claimed 45% against 81% of the submitted code as their own. Students, not professionals.'
+    },
+    {
+        setup: 'An engineering course compares programming project scores from 2021 to 2022 with those after generative AI arrived.',
+        question: 'What happened to the project scores?',
+        a: 'Fell and spread',
+        b: 'Stayed level',
+        c: 'Rose and bunched',
+        e: 'Rose and spread',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Assessment'],
+        explanation: 'One retrospective comparison of an engineering course, 2021 to 2022 against 2023 to 2025, tools not named, found project scores rising and bunching near the top, so the same rubric told students apart less well. Descriptive, with no control.'
+    },
+    {
+        setup: 'Undergraduates pair-program with GPT-3.5 Turbo or Claude 3 Opus, with a human partner, or work alone.',
+        question: 'How did pairing with AI compare with working alone?',
+        a: 'Worse performance',
+        b: 'Equal performance',
+        c: 'Better performance',
+        e: 'Lower motivation',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Pairing'],
+        explanation: '234 undergraduates over two years, GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024, performed better and were more motivated pairing with AI than alone, but felt less collaboration and social presence than with a human partner.'
+    },
+    {
+        setup: 'In a 2024 trial, some students get guiding prompts for using ChatGPT and others use it unguided.',
+        question: 'What kind of questions did the guided students ask?',
+        a: 'Simpler ones',
+        b: 'The same ones',
+        c: 'More complex ones',
+        e: 'Fewer, shorter ones',
+        mmr: 300,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'A randomized study with 30 college students, 2024 ChatGPT, found students given guiding prompts writing and debugging code themselves and asking more complex questions. Unguided students pasted their code into ChatGPT. Small.'
+    },
+    {
+        setup: 'Experience sampling follows industrial developers who ask generative AI instead of teammates for some questions.',
+        question: 'Which questions do they now take to AI?',
+        a: 'Project context questions',
+        b: 'Mentorship questions',
+        c: 'Low-level technical questions',
+        e: 'Social questions',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Team Learning'],
+        explanation: '30 industrial developers by experience sampling and 131 by survey, 2025 to 2026, turned to generative AI instead of teammates for low-level technical questions and still sought colleagues for context, mentorship and social connection.'
+    },
+    {
+        setup: 'A course of about 1,000 students rates code explanations written by GPT-3 against ones written by students.',
+        question: 'Which explanations did students rate more accurate?',
+        a: 'The students\' ones',
+        b: 'Both equally',
+        c: 'The model\'s ones',
+        e: 'Neither set',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In one course of about 1,000 students, 2023, GPT-3 code explanations were rated easier to understand and more accurate than student-written ones. Ratings on short introductory snippets, not measured learning.'
+    },
+    {
+        setup: 'Juniors and seniors in South Korea describe how generative AI changes the entry-level work at their companies.',
+        question: 'Where are entry-level tasks moving?',
+        a: 'Offshore contractors',
+        b: 'Junior-only teams',
+        c: 'Senior-plus-AI workflows',
+        e: 'Dedicated AI teams',
+        mmr: 300,
+        tags: ['Comprehension & Onboarding', 'Onboarding'],
+        explanation: '14 interviews with juniors and seniors in South Korea and a 13-junior interview study, 2026, describe generative AI absorbing entry-level tasks into senior-plus-AI workflows, removing the productive struggle juniors learned from. Perceptions only.'
+    },
+    {
+        setup: 'Surveys of developers and young technology professionals in 2025 model how generative AI adoption affects wellbeing.',
+        question: 'What did adoption raise through added job demands?',
+        a: 'Job satisfaction',
+        b: 'Team cohesion',
+        c: 'Developer burnout',
+        e: 'Salary growth',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Wellbeing'],
+        explanation: 'A survey of 442 developers with structural equation modeling and a survey of 683 technology professionals aged 21 to 35, 2025, found AI adoption raising burnout through added job demands, buffered by job resources and organizational support. Cross-sectional.'
+    },
+    {
+        setup: 'A 2026 survey asks 294 computer-science students how they check AI-written code.',
+        question: 'How did tasks handed to AI relate to checking?',
+        a: 'Inversely related',
+        b: 'Directly related',
+        c: 'Essentially unrelated',
+        e: 'Strongly related',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: '294 computer-science students at one university, 2026, who believed further checking of AI code unnecessary checked line by line less and practised less without AI. The number of tasks they handed to AI said nothing about their checking. Self-reported.'
+    },
+    {
+        setup: 'In 2025, 319 knowledge workers describe 936 AI-assisted tasks and how they handled each one.',
+        question: 'Whose critical thinking was higher?',
+        a: 'AI-confident workers',
+        b: 'Self-doubting workers',
+        c: 'Self-confident workers',
+        e: 'Neither group',
+        mmr: 300,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: '319 knowledge workers with 936 examples, 2025, generative AI tools not named, enacted less critical thinking with more confidence in generative AI and more with more self-confidence. Not developers only. Self-report.'
+    },
 ];
 exports.default = aiWorkflowSeniorQuestions;

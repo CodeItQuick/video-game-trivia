@@ -526,6 +526,204 @@ const aiWorkflowStaffQuestions = [
         tags: ['Workload & Reliance', 'Trust'],
         explanation: 'A 2026 survey of 299 STEM students found routine, trusting use of generative AI going with lower cognitive engagement, and prior AI experience did not protect them. Students with higher risk tolerance and self-efficacy were more affected. Cross-sectional.'
     },
+    {
+        setup: 'You roll out AI coding tools to several teams and plan how to get value from them.',
+        question: 'What does a Microsoft study say decides that value?',
+        a: 'Model version',
+        b: 'Seat count',
+        c: 'Team-level adoption',
+        e: 'Prompt templates',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A Microsoft study with more than 500 survey responses, interviews and observation, 2025, found team-level adoption, organizational support and peer learning deciding the value developers got. A 2026 survey of 412 professionals found governance maturity the key moderator.'
+    },
+    {
+        setup: 'You want a team to adopt AI tools fast and expect quick gains with no time set aside to learn.',
+        question: 'What do paired interviews say that pressure does?',
+        a: 'Speeds adoption',
+        b: 'Has no effect',
+        c: 'Undermines adoption',
+        e: 'Evens out use',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'Paired interviews with 54 developers in 27 teams, 2025, tools not named, found uneven use following how each developer saw the tool and met early failures, and pressure for quick gains without time to learn undermining adoption. Qualitative.'
+    },
+    {
+        setup: 'You compare firms to predict what your company will gain from AI pair coding.',
+        question: 'What does a cross-firm study list as AI capabilities?',
+        a: 'Seats, licences, models',
+        b: 'Hardware, cloud, budget',
+        c: 'Data, skills, governance',
+        e: 'Headcount, revenue, age',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A cross-sectional sample of global firms, 2024, tools not named, found the productivity gain from AI pair coding depending on the firm\'s AI capabilities: data, skills upgrade and AI governance.'
+    },
+    {
+        setup: 'You read 43 weeks of telemetry on 16,223 Microsoft engineers to decide how hard to push Copilot use.',
+        question: 'Which comparison did the study make?',
+        a: 'Users versus non-users',
+        b: 'Teams versus teams',
+        c: 'Same engineer\'s weeks',
+        e: 'Firms versus firms',
+        mmr: 400,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: '43 weeks of telemetry from 16,223 Microsoft engineers with 2025 to 2026 Copilot compared each engineer\'s heavy-use weeks with their weeks without it, at the same coding time. Heavy weeks completed about 40% more pull requests, with diminishing returns. Observational.'
+    },
+    {
+        setup: 'You plan where AI will save your team time on a large proprietary C and C++ code base.',
+        question: 'Where will reported savings likely shrink?',
+        a: 'Documentation work',
+        b: 'Boilerplate code',
+        c: 'Multi-file changes',
+        e: 'Test generation',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'Copilot on large proprietary code bases at one company, 2024, saved up to 50% on documentation and was weak on C and C++ across several files. A 2026 survey of 65 developers reported halving the time for boilerplate and documentation.'
+    },
+    {
+        setup: 'Your team uses both inline completion and chat, and you write guidance on which mode suits which task.',
+        question: 'Which mode suits simple tasks best?',
+        a: 'Chat prompting',
+        b: 'Both combined',
+        c: 'Inline completion',
+        e: 'Either equally',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Interaction Modes'],
+        explanation: 'A controlled study with 60 participants and one fixed 2025 to 2026 model, and a 2025 Copilot field study, found inline completion winning on simple work and chat on complex work. Mixing both modes in one task reduced the benefit.'
+    },
+    {
+        setup: 'You give requirements engineers generative AI for tasks of mixed complexity and track both time and quality.',
+        question: 'On complex tasks, what did AI do to task time?',
+        a: 'Raised it',
+        b: 'Doubled it',
+        c: 'Cut it',
+        e: 'Held it level',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'An online experiment with 41 requirements engineering professionals at one manufacturing company, 2026, found generative AI cutting task time at every complexity level and raising requirements quality mainly on the simpler tasks. Not randomized.'
+    },
+    {
+        setup: 'You choose between a full-solution chat assistant and a hint-only tutor for your course.',
+        question: 'Which one did students rate more helpful?',
+        a: 'The hint-only tutor',
+        b: 'Both equally',
+        c: 'The full-solution assistant',
+        e: 'Neither one',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'One three-arm randomized trial with 275 CS1 students, 2024 to 2025 ChatGPT, found learners rating unrestricted ChatGPT easier and more helpful than a hint-only tutor, and neither produced more learning than no AI. The authors call it a comfort trap.'
+    },
+    {
+        setup: 'You consider pairing novices with Copilot instead of with each other under time pressure.',
+        question: 'How did Copilot pairs fare on a one-week retest?',
+        a: 'Kept the advantage',
+        b: 'Matched human pairs',
+        c: 'Lost more ground',
+        e: 'Gained further',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Pairing'],
+        explanation: '22 novices under time pressure with GitHub Copilot, 2026, did better at first than novices pairing with a person but lost more of that advantage on a retest a week later. A small study.'
+    },
+    {
+        setup: 'You weigh a generative AI hint tool with graded scaffolds against teaching-assistant support for novices.',
+        question: 'How did the hint tool affect cognitive load?',
+        a: 'Raised extraneous load',
+        b: 'Left load unchanged',
+        c: 'Lowered extraneous load',
+        e: 'Doubled total load',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'One controlled study in a 2025 Python course, a purpose-built tool, model not named, found graded scaffolds from flowcharts to full solutions raising coding scores over teaching-assistant support, with comparable concept understanding and lower extraneous cognitive load.'
+    },
+    {
+        setup: 'You choose an onboarding tool and compare a chat-only assistant with LLM explanations tied to a visual code map.',
+        question: 'Which one improves comprehension more?',
+        a: 'Chat-only assistant',
+        b: 'Neither tool',
+        c: 'Map-linked explanations',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Tooling'],
+        explanation: 'A within-subjects study with 16 participants against a widely used chat assistant, 2026, and a user study with 15 developers, 2025, found LLM explanations paired with an interactive code map improving comprehension. Author-built tools, models not named.'
+    },
+    {
+        setup: 'You set AI guidance for interns and junior developers, who choose between AI help and manual work.',
+        question: 'What do juniors say drives that choice most?',
+        a: 'Deadline pressure',
+        b: 'Task complexity',
+        c: 'Result verifiability',
+        e: 'Peer usage',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Onboarding'],
+        explanation: '13 interns and junior developers interviewed in 2026, a preprint, chose AI help or manual work by whether they could check the result, more than by deadline or task complexity. They felt more capable yet less in ownership. Self-report.'
+    },
+    {
+        setup: 'You consider pointing newcomers to ChatGPT for code explanations when they work through GitHub issues.',
+        question: 'How helpful were explanation conversations in issue threads?',
+        a: 'Among the most',
+        b: 'In the middle',
+        c: 'Among the least',
+        e: 'Universally helpful',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: '686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, judged from the thread, found conversations asking for code explanations among the least helpful for resolving the issue. Only 62% of all conversations helped.'
+    },
+    {
+        setup: 'You give first-year students several LLM explanations, each stressing a different aspect of a program.',
+        question: 'By about how much did comprehension accuracy rise?',
+        a: 'About 40%',
+        b: 'About 80%',
+        c: 'About 8%',
+        e: 'About 1%',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'A randomized study with 971 first-year computing students, 2026, a preprint, model not named, found several aspect-focused LLM explanations raising open-ended comprehension accuracy by about 7.7% over one generic explanation, with no rise in cognitive load.'
+    },
+    {
+        setup: 'You adopt Copilot in an open-source project and plan the time of its core developers.',
+        question: 'What happened to core developers\' review work?',
+        a: 'Fell about 6%',
+        b: 'Rose about 60%',
+        c: 'Rose about 6%',
+        e: 'Fell about 60%',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'One panel study of open-source projects around the Copilot launch, a 2025 preprint, found core developers reviewing 6.5% more code and their own original code output falling 19%.'
+    },
+    {
+        setup: 'You compare developer pairs without AI against single developers working with GitHub Copilot on one task.',
+        question: 'How often did knowledge transfer happen with Copilot?',
+        a: 'Half as often',
+        b: 'Roughly double that',
+        c: 'About as often',
+        e: 'Almost never',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Collaboration'],
+        explanation: 'One 2025 study of developer pairs without AI against single developers with GitHub Copilot found Copilot\'s suggestions accepted with less scrutiny than a human partner\'s, while knowledge transfer happened about as often.'
+    },
+    {
+        setup: 'You consider a proactive AI agent that starts helping from editor activity instead of waiting for prompts.',
+        question: 'What reduced the disruption it caused?',
+        a: 'Hiding its presence',
+        b: 'Longer suggestions',
+        c: 'Showing its context',
+        e: 'Louder notifications',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Proactive Agents'],
+        explanation: 'A within-subjects study with 18 participants and an LLM design probe, 2025, found a proactive agent raising efficiency over prompt-only help but disrupting the workflow. Showing the agent\'s presence and context reduced the disruption.'
+    },
+    {
+        setup: 'You give students about to join the workforce GitHub Copilot for ten days on a legacy code base.',
+        question: 'What happened to their trust by day ten?',
+        a: 'It had fallen',
+        b: 'It stayed flat',
+        c: 'It had risen',
+        e: 'It had collapsed',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: '71 upper-division students surveyed after one hour and after ten days with 2025 GitHub Copilot on a legacy code base trusted it more over time. Incorrect suggestions were their main reason for trusting it less.'
+    },
 ];
 
 export default aiWorkflowStaffQuestions;

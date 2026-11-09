@@ -534,5 +534,203 @@ const aiWorkflowJuniorQuestions = [
         tags: ['Workload & Reliance', 'Verification'],
         explanation: '527 free-text accounts from a 2025 survey of researchers who code found that most simply run AI-written code, with automated tests and peer review rare, and less experienced programmers trusting the AI more than themselves. Not professional software teams.'
     },
+    {
+        setup: 'A study of over 100,000 developers follows AI tool use from commits through to software releases.',
+        question: 'How did the gain change along that chain?',
+        a: 'Grew sharply',
+        b: 'Held constant',
+        c: 'Shrank sharply',
+        e: 'Grew slightly',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A matched event study of over 100,000 developers with usage telemetry, across AI coding tool generations to 2026, found a 180% rise in commits becoming 50% more projects and 30% more releases. The authors read human review as the binding constraint.'
+    },
+    {
+        setup: 'A 2025 meta-analysis pools 27 effect sizes on how AI coding assistance changes developer productivity.',
+        question: 'Where was the productivity effect larger?',
+        a: 'Enterprise settings',
+        b: 'Open-source settings',
+        c: 'Controlled experiments',
+        e: 'Production deployments',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A meta-analysis of 23 studies, 2019 to 2025 and from Codex to 2025 assistants, found a moderate effect, g = 0.33, with wide heterogeneity. It was larger in controlled experiments and smaller in open-source and enterprise settings.'
+    },
+    {
+        setup: 'A study of 30 million GitHub commits through 2024 estimates how much new US Python code AI writes.',
+        question: 'About what share of new functions did AI write?',
+        a: 'About 3%',
+        b: 'About 75%',
+        c: 'About 29%',
+        e: 'About 95%',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A study of 30 million commits by 160,097 developers through 2024, with AI code detected by a classifier, found AI writing about 29% of new US Python functions. Quarterly output rose only about 3.6%, far below trial gains.'
+    },
+    {
+        setup: 'Programmers solve Python tasks with Copilot autocomplete, a GPT-3 chat tool, or a browser alone.',
+        question: 'How did their ways of using each assistant compare?',
+        a: 'Identical patterns',
+        b: 'Converging patterns',
+        c: 'Distinct patterns',
+        e: 'Alternating patterns',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Interaction Modes'],
+        explanation: '24 programmers with 2022 to 2023 Copilot autocomplete and a GPT-3 chat interface were more productive with either assistant than with a web browser alone, and each assistant produced its own usage pattern. One small study.'
+    },
+    {
+        setup: 'A 2025 experiment runs AI models on thousands of coding tasks in mainstream and niche languages and frameworks.',
+        question: 'Where did AI coding help fail more often?',
+        a: 'Mainstream languages',
+        b: 'Neither kind',
+        c: 'Niche languages',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Languages'],
+        explanation: 'Thousands of algorithmic tasks and hundreds of framework-selection tasks with 2025 models found AI coding help succeeding far more often in mainstream languages and frameworks than in niche ones. A model experiment. A 2024 Copilot field evaluation also saw C and C++ work lag.'
+    },
+    {
+        setup: 'Experienced open-source developers fix issues in projects they know well, with and without early-2025 AI tools.',
+        question: 'Were they faster or slower with AI?',
+        a: 'Faster overall',
+        b: 'Equally fast',
+        c: 'Slower overall',
+        e: 'Twice as fast',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: 'A randomized trial with 16 experienced developers and 246 tasks, Cursor with Claude 3.5 and 3.7 Sonnet, February to June 2025, found them 19% slower with AI on mature projects they knew well. Greenfield trials point the other way.'
+    },
+    {
+        setup: 'Researchers judge 686 developer conversations with ChatGPT, shared in GitHub issues, for how much they helped.',
+        question: 'Which issues did ChatGPT help with least?',
+        a: 'Simple scoped issues',
+        b: 'Library recommendation requests',
+        c: 'Complex project-specific issues',
+        e: 'Code generation requests',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: '686 shared conversations, 2023 to 2024 ChatGPT, found it most helpful for code generation and library recommendations on simple, well-scoped issues, and less helpful on complex issues that need project-specific understanding. Observational.'
+    },
+    {
+        setup: 'Two programming classes use a generative AI chatbot, one inside a structured teaching design and one openly.',
+        question: 'Which class learned programming better?',
+        a: 'The open-use class',
+        b: 'Both equally',
+        c: 'The structured class',
+        e: 'Neither class',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: '111 seventh-graders with mind maps and a chatbot against a plain chatbot, 2025, and 124 undergraduates over seven weeks with a structured framework, 2026, both learned more with the structured design. Hedges g was 0.80 on higher-order thinking. Models not named.'
+    },
+    {
+        setup: 'Struggling novices finish programming lab sessions with help from 2023 generative AI tools.',
+        question: 'How did they judge their own competence?',
+        a: 'Accurate',
+        b: 'Too low',
+        c: 'Too high',
+        e: 'Very low',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Self-Estimates'],
+        explanation: '21 observed lab sessions with novices and 2023 generative AI tools, and three studies in coding classes with 2023 to 2024 LLMs, found the perceived learning benefit exceeding the measured one, and struggling novices finishing with an illusion of competence.'
+    },
+    {
+        setup: 'A 2024 Java course gives some students instructor feedback and others AI-generated feedback on the same rubric.',
+        question: 'Which feedback did students rate more useful?',
+        a: 'The AI\'s',
+        b: 'Both equally',
+        c: 'The instructor\'s',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Feedback'],
+        explanation: 'One randomized study in a Java course, 2024, LLM not named, found instructor feedback raising lab scores more than AI-generated feedback on the same rubric, and students rated it more useful. Gains held after control for initial knowledge.'
+    },
+    {
+        setup: 'An introductory programming course compares presumed plagiarism before and during 2023, when ChatGPT 3.5 arrived.',
+        question: 'Where did presumed plagiarism shift to?',
+        a: 'Toward answer sites',
+        b: 'Toward classmates',
+        c: 'Toward ChatGPT',
+        e: 'Toward tutors',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'One large course compared across semesters before and during 2023 found presumed plagiarism rising and moving from answer sites to ChatGPT, with final-exam losses staying proportional to the amount plagiarized. Plagiarism is inferred from markers.'
+    },
+    {
+        setup: 'Students and professionals read unfamiliar code with an in-IDE GPT-3.5-turbo explanation plugin or with web search.',
+        question: 'How did the benefit compare across the two groups?',
+        a: 'Identical for both',
+        b: 'Neither group benefited',
+        c: 'Differed between them',
+        e: 'Both groups lost',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: '32 participants with an in-IDE GPT-3.5-turbo plugin, 2023, did better on code-understanding tasks than with web search, and the benefit differed between students and professionals. Short tasks.'
+    },
+    {
+        setup: 'With AI help in 2026, novices write code summaries while an eye tracker follows their gaze.',
+        question: 'What did AI help do to summary length?',
+        a: 'Grew shorter',
+        b: 'Stayed the same',
+        c: 'Grew longer',
+        e: 'Fell by half',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'One eye-tracking study of novice programmers, 2026, model not named, found AI help changing where they looked in the code and lengthening their summaries without changing summary quality.'
+    },
+    {
+        setup: 'Open-source projects adopt AI coding agents such as Cursor and Claude Code, and researchers compare matched controls.',
+        question: 'What happened to newcomer retention?',
+        a: 'A sharp decline',
+        b: 'A total collapse',
+        c: 'A stable level',
+        e: 'A large rise',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Onboarding'],
+        explanation: 'One difference-in-differences study of 603 adopting projects against matched controls, 2025 to 2026 agents such as Cursor and Claude Code, found no significant decline in newcomer inflow, onboarding or retention. Established projects only.'
+    },
+    {
+        setup: 'A human peer joins a programmer and an AI assistant in 2026, and the pair shares the AI suggestions.',
+        question: 'What happened to collaborative learning?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose',
+        e: 'It vanished',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Collaboration'],
+        explanation: 'A within-subjects study with 20 participants, 2026, model not named, found adding a human peer to a human-AI pair cutting reliance on AI-generated code and raising collaborative learning and social presence, most when the AI was shared.'
+    },
+    {
+        setup: 'Four companies track Copilot users against a control group on engineering-platform data in 2023 to 2024.',
+        question: 'What happened to cycle time?',
+        a: 'Rose about 8%',
+        b: 'Fell about 60%',
+        c: 'Fell about 8%',
+        e: 'Rose about 30%',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Time Use'],
+        explanation: 'Engineering-platform data from four companies with a control group, 2023 to 2024 Copilot, found the share of coding time down about 3%, ticket size down 16% and cycle time down 8%, with the benefit varying by company.'
+    },
+    {
+        setup: 'Experienced generative AI users in Romania describe what happens in 2026 to the time the tools free up.',
+        question: 'Besides rising expectations, what absorbs freed time?',
+        a: 'Longer meetings',
+        b: 'Extra rest',
+        c: 'Verification overheads',
+        e: 'Social media',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Time Use'],
+        explanation: '21 interviews with experienced AI users and developers in Romania, 2026, tools not named, found freed time partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer. Qualitative.'
+    },
+    {
+        setup: 'Novices program under time pressure in an AI-driven environment, and researchers track their trust in it.',
+        question: 'Did their trust predict how much they followed it?',
+        a: 'Strongly predicted it',
+        b: 'Weakly predicted it',
+        c: 'Did not predict',
+        e: 'Inversely predicted it',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'A 2026 preprint with 27 novices at two sites found trust in the AI tool not predicting how much they followed it. Following it went with stronger performance, and stronger performance raised trust. Small.'
+    },
 ];
 exports.default = aiWorkflowJuniorQuestions;
