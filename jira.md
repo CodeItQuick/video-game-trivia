@@ -21001,8 +21001,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-418 · Offer the AI-Assisted Workflow topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-417
+
+**Shipped:** 2026-11-09. `ai-workflow-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 22 or more and no empty cell.
+Server 329 and frontend 876 passing. The rebuilt `server/public` bundle ships
+in its own commit. No component work: the picker is one component since
+QUIZ-162.
 **Discovered by:** planning E32 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -24723,7 +24730,7 @@ L4, as `evidence-based-practice-questions` defines it.
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |

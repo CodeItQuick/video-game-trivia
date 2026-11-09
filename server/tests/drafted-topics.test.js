@@ -209,7 +209,7 @@ describe('the banks that offer a topic picker', () => {
      * QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
      * QUIZ-384 and QUIZ-392, and `llm-evaluation` between QUIZ-371 and QUIZ-379.
      */
-    const UNDER_CONVERSION = ['ai-workflow'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())
