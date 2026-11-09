@@ -20829,8 +20829,36 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-414 · Evidence for the thinnest AI-Assisted Workflow categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-410, QUIZ-412
+
+**Shipped:** 2026-11-09 as pass 5 of `docs/research/practice/ai_workflow.md`.
+Ten queries, 18 sources, **17 keyable claims** (`-72` to `-88`, all
+moderate). The pass aimed at the two lines furthest from the gate.
+Comprehension & Onboarding went from 8 to 16: juniors who use AI only where
+they can check the result, the reported cost to peer learning, LLM code
+explanations and guided comments, a flow-tracing agent, entry-level work
+absorbed into senior-plus-AI workflows, generated code that programmers could
+not debug, and weak ChatGPT help on code explanations. Productivity &
+Measurement went from 10 to 17: open-source contribution against coordination
+time, team drivers of uneven use, measurement as an adoption challenge,
+workflow fit as the adoption driver, firm AI capabilities, a selection effect
+in user against non-user comparisons, and a within-engineer dose-response.
+Task & Setting Fit went from 13 to 14 and Workload & Reliance from 13 to 14
+on the way. No folklore row and no regrade. Repository question answering was
+left to `context_retrieval`, and judging generated code or patches to
+`ai_code_review`. A student-team onboarding GPT and a one-company review-cycle
+report were not graded. No other ledger was edited.
+**Keyable claims per line, by hand count:** Productivity & Measurement 17,
+Task & Setting Fit 14, Learning & Skill Formation 12, Comprehension &
+Onboarding 16, Workload & Reliance 14. Keyable 73 (3 strong, 70 moderate),
+folklore 9, contested 4. **Rate 1.7 keyable claims a query.** QUIZ-415 needs 8
+more claims (2, 4 and 2 on the three lines below 16), about five queries at
+that rate, so it is not re-sliced. It aims at Learning & Skill Formation first.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+ai_workflow` 0 added, 0 changed, 0 removed. Domain 539 of 540 passing: the one
+failure is the known random `game.test.ts` citation test (QUIZ-490, QUIZ-592),
+which passed on eight reruns. Server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -24578,7 +24606,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
