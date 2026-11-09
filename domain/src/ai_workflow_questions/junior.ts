@@ -135,7 +135,205 @@ const aiWorkflowJuniorQuestions = [
         explanation: 'Pooled across three field experiments with 4,867 developers using Copilot-era code completion, completed ' +
             'tasks rose by 26.08%, with a standard error of 10.3 points and results that varied between the companies. ' +
             'Single-task lab studies report larger numbers, and the field number is the one to quote.'
-    }
+    },
+    {
+        setup: 'Professionals add a feature to an unfamiliar Java web application, some with AI assistants such as Copilot or Cursor.',
+        question: 'How did AI change their median completion time?',
+        a: 'About 30% slower',
+        b: 'About the same',
+        c: 'About 30% faster',
+        e: 'About 90% faster',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Unfamiliar Code'],
+        explanation: 'In a 2026 study of 151 participants, mostly professionals, AI assistance cut median completion time by 30.7% on a feature task in an unfamiliar Java web application, and habitual AI users gained more. The first phase was observational, not randomized, so it shows the direction and the rough size, not a precise effect.'
+    },
+    {
+        setup: 'Scientists who program rate how much an AI assistant raises their productivity.',
+        question: 'Which measure tracks their sense of being productive?',
+        a: 'Measured time saved',
+        b: 'Code review time',
+        c: 'Accepted code volume',
+        e: 'Test pass rate',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Self-Estimates'],
+        explanation: 'Among 868 scientists who program, mostly with general-purpose chat tools in 2025, perceived productivity followed how much generated code they accepted. It was highest among inexperienced users and those who skipped tests, review and version control. A 2022 Copilot study also found that the acceptance rate drove perceived productivity. Feeling productive tracks what was accepted, not a measured gain.'
+    },
+    {
+        setup: 'In 2023, software engineers explain why they started to use ChatGPT-era generative AI tools at work.',
+        question: 'What drove their early adoption most?',
+        a: 'Peer pressure',
+        b: 'Management mandates',
+        c: 'Workflow compatibility',
+        e: 'Perceived usefulness',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A 2023 survey of 100 engineers, with 183 more to validate the model, found early adoption of generative AI driven mainly by compatibility with existing workflows, more than by perceived usefulness or social factors. The finding covers early adoption only.'
+    },
+    {
+        setup: 'In one team, a developer uses AI tools every day while a teammate on the same work rarely does.',
+        question: 'What explains the uneven use within the team?',
+        a: 'Differences in salary',
+        b: 'Differences in hardware',
+        c: 'Responses to failures',
+        e: 'Differences in language',
+        mmr: 100,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'Paired interviews with 54 developers in 27 teams, one frequent and one infrequent user from each, found that uneven use followed how each developer saw the tool and responded to early failures. Pressure for quick gains without time to learn undermined adoption. The 2025 study is qualitative, and the tools are not named.'
+    },
+    {
+        setup: 'In a 2023 survey, programmers say which development activities they most want an AI assistant to take over.',
+        question: 'Which activity tops their delegation list?',
+        a: 'Designing architecture',
+        b: 'Gathering requirements',
+        c: 'Writing tests',
+        e: 'Debugging production',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Delegation'],
+        explanation: 'A survey of 481 programmers on five activities, with 2023 assistants, found they most wanted to delegate writing tests and natural-language artifacts such as docstrings. They named trust, company policy and missing project context as reasons not to use an assistant. These are preferences, not measured gains.'
+    },
+    {
+        setup: 'Researchers watch programmers use 2022 Copilot, and a later survey asks hundreds of developers about their assistant use.',
+        question: 'What do developers mostly use the assistant for?',
+        a: 'Brainstorming new designs',
+        b: 'Exploring unfamiliar solutions',
+        c: 'Speeding known work',
+        e: 'Reviewing teammate code',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'A grounded theory of 20 programmers with 2022 Copilot found an acceleration mode and an exploration mode, and a 2023 survey of 410 developers found assistants used mostly to save keystrokes, finish faster and recall syntax. They were used much less to brainstorm a solution.'
+    },
+    {
+        setup: 'Professional engineers log how they use 2023 ChatGPT during one week of their own work.',
+        question: 'What do they ask ChatGPT for most often?',
+        a: 'Ready-to-paste code',
+        b: 'Generated test data',
+        c: 'Guidance on approach',
+        e: 'Commit message drafts',
+        mmr: 100,
+        tags: ['Task & Setting Fit', 'Usage Patterns'],
+        explanation: 'Observing 24 professionals over one week of their own work in 2023, researchers found ChatGPT used more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code. The study is small and short.'
+    },
+    {
+        setup: 'Students code introductory C tasks with ChatGPT-4.5 and score higher than students who use web search.',
+        question: 'What happened to their recall of the material?',
+        a: 'Much higher',
+        b: 'Essentially equal',
+        c: 'Noticeably lower',
+        e: 'Slightly higher',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Retention'],
+        explanation: 'With 55 undergraduates in 2026, the ChatGPT-4.5 group scored 89% against 69% on the tasks, but recalled 41% against 53% of the material at once and 39% against 52% after 48 hours. They also claimed less of the submitted code as their own. A better finish is not evidence of learning.'
+    },
+    {
+        setup: 'Beginners rate an assistant that gives full solutions as more helpful than a tutor that gives only hints.',
+        question: 'Which one raised learning above having no AI?',
+        a: 'Solution assistant',
+        b: 'Hint tutor',
+        c: 'Neither one',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Tutoring Design'],
+        explanation: 'In a three-arm randomized trial with 275 CS1 students, 2024 to 2025, learners rated unrestricted ChatGPT easier and more helpful than a scaffolded tutor that withholds solutions. Neither produced more learning than no AI, and only the hint tutor raised intrinsic motivation. The assistant that learners like most is not the one that teaches most.'
+    },
+    {
+        setup: 'Students pair-program with either a human partner or an AI assistant, GPT-3.5 Turbo or Claude 3 Opus.',
+        question: 'What did pairing with the AI give less of?',
+        a: 'Code suggestions',
+        b: 'Syntax help',
+        c: 'Social presence',
+        e: 'Answer speed',
+        mmr: 100,
+        tags: ['Learning & Skill Formation', 'Pair Programming'],
+        explanation: 'Across 234 undergraduates over two years, with GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024, pairing with AI raised performance and motivation over working alone. It gave less sense of collaboration and social presence than a human partner. Students turned to the AI for syntax and to the human for ideas.'
+    },
+    {
+        setup: 'Industrial developers record whom they turn to with questions during the workday after they adopt generative AI.',
+        question: 'What do they still bring to colleagues?',
+        a: 'Syntax questions',
+        b: 'Error messages',
+        c: 'Project context',
+        e: 'API lookups',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Team Knowledge'],
+        explanation: 'Experience sampling of 30 industrial developers and a survey of 131 more, 2025 to 2026, found developers turning to generative AI instead of teammates for low-level technical questions. They still sought colleagues for context, mentorship and social connection.'
+    },
+    {
+        setup: 'Introductory programming students rate explanations of short code snippets, some written by GPT-3 and some by students.',
+        question: 'How did they rate the GPT-3 explanations?',
+        a: 'Harder, less accurate',
+        b: 'Similar, equally accurate',
+        c: 'Easier, more accurate',
+        e: 'Easier, less accurate',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In a course of about 1,000 students in 2023, GPT-3 explanations of introductory code snippets were rated easier to understand and more accurate than explanations written by students. Students did the rating, so the result does not show what a reader learned from them.'
+    },
+    {
+        setup: 'Programmers solve tasks with 2022 Copilot, and many cannot understand or debug the snippets it generates.',
+        question: 'What did most of them still prefer?',
+        a: 'Coding unaided',
+        b: 'Human pairing',
+        c: 'Using Copilot',
+        e: 'Web search',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Code Ownership'],
+        explanation: 'In a within-subjects study with 24 participants and 2022 Copilot, programmers often could not understand, edit or debug the generated snippets, which hindered their task solving. Copilot did not improve completion time or success rate here, and most participants still preferred to use it.'
+    },
+    {
+        setup: 'Interns and junior developers describe how they decide between AI help and doing a task by hand.',
+        question: 'What decides their choice most?',
+        a: 'Deadline pressure',
+        b: 'Task complexity',
+        c: 'Verifiable output',
+        e: 'Team policy',
+        mmr: 100,
+        tags: ['Comprehension & Onboarding', 'Junior Developers'],
+        explanation: 'Interviews with 13 interns and junior developers in 2026 found that they chose between AI help and manual work by whether they could check the result, more than by deadline or task complexity. They felt more capable yet less in ownership of the result. The sample is small and the report is a preprint.'
+    },
+    {
+        setup: 'In a 2025 study, developers pair with GitHub Copilot or with another developer on the same task.',
+        question: 'How did they treat the suggestions from Copilot?',
+        a: 'More scrutiny',
+        b: 'Equal scrutiny',
+        c: 'Less scrutiny',
+        e: 'Rejected most',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Pair Programming'],
+        explanation: 'Comparing developer pairs without AI with single developers using GitHub Copilot, a 2025 study found that suggestions from the AI were accepted with less scrutiny than suggestions from a human partner. Knowledge transfer happened about as often. One study on one task.'
+    },
+    {
+        setup: 'Researchers who write code describe how they check the code that an AI assistant wrote for them.',
+        question: 'What is the most common check they describe?',
+        a: 'Writing tests',
+        b: 'Requesting review',
+        c: 'Running it',
+        e: 'Proving correctness',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'In 527 free-text accounts from a 2025 survey of researchers who code, most checked AI-written code by simply running it. Automated tests and review by another person were rare, and less experienced programmers trusted the AI more than themselves. These are researchers, not professional software teams.'
+    },
+    {
+        setup: 'Frequent AI users answer a survey about how their work changed, on the SPACE developer productivity framework.',
+        question: 'What grew alongside their faster task completion?',
+        a: 'Collaboration time',
+        b: 'Meeting load',
+        c: 'Review load',
+        e: 'Documentation time',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Review Load'],
+        explanation: 'A 2025 survey of 415 practitioners on the SPACE framework found frequent AI users reporting faster completion and more output, offset by a heavier code review load and persistent verification effort. A Microsoft study of more than 500 developers found little impact on collaboration. Self-report, tools not named.'
+    },
+    {
+        setup: 'Students in a class see an incorrect answer from a GPT-based assistant to a programming question.',
+        question: 'How many of them got that question wrong?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'Over nine tenths',
+        e: 'About one half',
+        mmr: 100,
+        tags: ['Workload & Reliance', 'Trust'],
+        explanation: 'In a 2023 to 2024 class with a GPT-based assistant, 92% of the students shown an incorrect AI answer got the question wrong, and most pasted the answer in unchanged. With 432 students and a 2025 to 2026 chatbot, higher trust went with accepting more planted errors. Students, not professionals.'
+    },
 ];
 
 export default aiWorkflowJuniorQuestions;

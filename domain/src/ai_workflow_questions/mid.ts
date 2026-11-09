@@ -42,10 +42,10 @@ const aiWorkflowMidQuestions = [
     {
         setup: 'In a controlled study, an assistant cuts the time for each of three Python tasks by about a fifth.',
         question: 'What rose across the tasks anyway?',
-        a: 'Defect count',
-        b: 'Typing effort',
+        a: 'Defects and rework',
+        b: 'Typing and scrolling',
         c: 'Stress and fatigue',
-        e: 'Task time',
+        e: 'Task completion time',
         mmr: 200,
         tags: ['Workload & Reliance', 'Verification'],
         explanation: 'With one model held fixed, AI cut time by 22% and reduced workload, yet stress and fatigue rose across ' +
@@ -132,7 +132,205 @@ const aiWorkflowMidQuestions = [
         explanation: 'AI users produced substantially more code and also deleted significantly more of it. A survey of the ' +
             'same population reported productivity gains and little change anywhere else. The workflow was restructured ' +
             'in ways the developers did not notice or report.'
-    }
+    },
+    {
+        setup: 'Open-source projects adopt 2022 to 2023 GitHub Copilot, and researchers join its usage data to project records.',
+        question: 'What rose alongside project code contributions?',
+        a: 'Newcomer departures',
+        b: 'Build failures',
+        c: 'Coordination time',
+        e: 'Issue backlog',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Open Source'],
+        explanation: 'Joining 2022 to 2023 Copilot usage to public project data, a 2024 preprint found project-level code contributions up 5.9% while coordination time rose 8%. Peripheral developers gained less output and more coordination time than core developers.'
+    },
+    {
+        setup: 'Seven European software companies describe their challenges as they adopt ChatGPT-era and Copilot-era generative AI tools.',
+        question: 'Which adoption challenge does this study single out?',
+        a: 'Securing hardware',
+        b: 'Reducing latency',
+        c: 'Measuring impact',
+        e: 'Preventing outages',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'A multiple case study of seven European companies, with 15 interviews and longitudinal observation in 2025, found that organizations adopting generative AI named the difficulty of measuring its positive impact as a key adoption challenge.'
+    },
+    {
+        setup: 'Two teams buy the same AI coding licenses, and one team gets much more value from them.',
+        question: 'What does research say decides the difference?',
+        a: 'Seat count',
+        b: 'Model version',
+        c: 'Organizational support',
+        e: 'License tier',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Adoption'],
+        explanation: 'A Microsoft study with more than 500 survey responses, interviews and observation found that team-level adoption, organizational support and peer learning decide how much value developers get from AI tools. A survey of 412 professionals found governance maturity the key moderator. Buying licenses alone does not deliver the gain.'
+    },
+    {
+        setup: 'A bank surveys thousands of its developers on AI assistant usefulness and gets widely split answers.',
+        question: 'What did the follow-up interviews add?',
+        a: 'Code volume',
+        b: 'Acceptance rates',
+        c: 'Long-term factors',
+        e: 'Typing speed',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Measurement'],
+        explanation: 'At one bank in 2025, 2,989 survey responses disagreed on usefulness, and 11 interviews named long-term factors such as technical expertise and ownership of work. Measuring the productivity effect of AI assistants needs several measures, not one.'
+    },
+    {
+        setup: 'Global firms adopt AI pair coding, and the productivity gain varies widely from firm to firm.',
+        question: 'Which firm trait does the gain depend on?',
+        a: 'Firm age',
+        b: 'Office location',
+        c: 'AI capabilities',
+        e: 'Revenue growth',
+        mmr: 200,
+        tags: ['Productivity & Measurement', 'Organizations'],
+        explanation: 'A 2024 cross-sectional sample of global firms found the productivity gain from AI pair coding depending on the firm\'s AI capabilities: data, skills upgrade and AI governance. The data are cross-sectional, so the link is not proven causal.'
+    },
+    {
+        setup: 'At one company, developers use GitHub Copilot on large proprietary code bases and report their time savings.',
+        question: 'Which work showed the largest reported savings?',
+        a: 'Editing multi-file C++',
+        b: 'Planning requirements',
+        c: 'Writing documentation',
+        e: 'Designing systems',
+        mmr: 200,
+        tags: ['Task & Setting Fit', 'Task Types'],
+        explanation: 'GitHub Copilot on large proprietary code bases at one company in 2024 saved up to 50% on documentation and did poorly on C and C++ work across several files. A 2026 survey with a review found most developers reporting halved time for boilerplate and documentation. Savings shrank on planning and requirements.'
+    },
+    {
+        setup: 'Students in coding classes use an LLM and then estimate how much it helped them learn.',
+        question: 'How did their estimates compare with measured learning?',
+        a: 'Fairly accurate',
+        b: 'Too low',
+        c: 'Too high',
+        e: 'Not measurable',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Self-Assessment'],
+        explanation: 'One paper with three studies in university coding classes, with 2023 to 2024 LLMs, found the self-perceived learning benefit exceeding the measured one. In 21 observed lab sessions, struggling novices with 2023 tools finished with an illusion of competence. A learner\'s sense of what the AI taught them is not a reliable guide.'
+    },
+    {
+        setup: 'In a 2024 Java course, students get feedback on their labs from an instructor or from an LLM, on one rubric.',
+        question: 'Whose feedback raised lab scores more?',
+        a: 'The LLM',
+        b: 'Neither one',
+        c: 'The instructor',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Feedback'],
+        explanation: 'In a randomized study in a 2024 Java course, instructor feedback raised lab scores more than AI-generated feedback on the same rubric, and students rated it more useful. The gain held after control for initial knowledge.'
+    },
+    {
+        setup: 'Novices program under time pressure with GitHub Copilot or with a human partner, and retest a week later.',
+        question: 'Which group lost more of its first advantage?',
+        a: 'Human pairs',
+        b: 'Neither group',
+        c: 'Copilot users',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Retention'],
+        explanation: 'In a small 2026 study of 22 participants, novices who programmed with Copilot did better at first, but lost more of that advantage on a retest a week later than novices who paired with a person. The human partner also had a more positive emotional effect.'
+    },
+    {
+        setup: 'A first-year object-oriented course lets some students use 2023 ChatGPT on their practical assignments.',
+        question: 'How did their assignment grades and midterms compare?',
+        a: 'Clearly higher grades',
+        b: 'Clearly lower grades',
+        c: 'Similar grades overall',
+        e: 'Higher midterms only',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Course Outcomes'],
+        explanation: 'A controlled experiment with 182 first-year students, with 2023 to 2024 ChatGPT, found that ChatGPT use on practical assignments made no significant difference to assignment grades or midterm results. Access alone did not raise learning.'
+    },
+    {
+        setup: 'Across a semester of introductory programming, researchers track which novices turn to ChatGPT-era AI early and often.',
+        question: 'Which novices tended to use AI less or later?',
+        a: 'Weaker students',
+        b: 'Anxious students',
+        c: 'Confident students',
+        e: 'Disorganized students',
+        mmr: 200,
+        tags: ['Learning & Skill Formation', 'Self-Efficacy'],
+        explanation: 'A repeated-measures study across a 2024 semester found that novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later and rated it less useful. Their self-regulation strategies did not predict AI use. The data are correlational.'
+    },
+    {
+        setup: 'Developers do code-understanding tasks with an in-IDE GPT-3.5-turbo explanation plugin or with web search.',
+        question: 'Which one helped them understand the code more?',
+        a: 'The web search',
+        b: 'Neither tool',
+        c: 'The plugin',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Explanations'],
+        explanation: 'In a 2023 study with 32 participants, an in-IDE GPT-3.5-turbo explanation plugin helped more with code-understanding tasks than web search, and the benefit differed between students and professionals. The tasks were short.'
+    },
+    {
+        setup: 'Novice programmers summarize code with AI help while an eye tracker records where they look.',
+        question: 'What happened to the quality of their summaries?',
+        a: 'Clearly better',
+        b: 'Clearly worse',
+        c: 'Essentially unchanged',
+        e: 'Much shorter',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Summaries'],
+        explanation: 'A 2026 eye-tracking study found that AI help changed where novices looked in the code and lengthened their summaries without changing summary quality. The least experienced novices asked for a summary outright instead of asking about the code.'
+    },
+    {
+        setup: 'Developers share ChatGPT conversations in GitHub issues, and researchers judge which ones helped resolve the issue.',
+        question: 'Which conversations were among the least helpful?',
+        a: 'Code generation',
+        b: 'Library recommendations',
+        c: 'Code explanations',
+        e: 'Simple scoped issues',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Issue Resolution'],
+        explanation: 'In 686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024, only 62% helped resolve the issue. Conversations that asked for code explanations were among the least helpful, while code generation and library recommendations on simple, well-scoped issues helped most.'
+    },
+    {
+        setup: 'Developers finish a task with an assistant, then answer technical questions about the code they just wrote.',
+        question: 'How did they score against developers without one?',
+        a: 'About 12% higher',
+        b: 'About the same',
+        c: 'About 12% lower',
+        e: 'About 50% lower',
+        mmr: 200,
+        tags: ['Comprehension & Onboarding', 'Code Ownership'],
+        explanation: 'In an experiment with 69 students and professionals using a 2024 to 2025 Copilot-class assistant, task completeness more than doubled with AI while scores on technical questions about the code fell by 12.5%. A second study found the AI-steered developers fastest and least comprehending.'
+    },
+    {
+        setup: 'Students report how many tasks they hand to AI and how they check the code it returns.',
+        question: 'Which belief predicts less line-by-line checking?',
+        a: 'AI often errs',
+        b: 'Checking builds skill',
+        c: 'Checking is unnecessary',
+        e: 'Errors are costly',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Verification'],
+        explanation: 'Among 294 computer-science students in 2026, those who believed further checking of AI code was unnecessary checked it line by line less and practised less without AI. The number of tasks they handed to AI said nothing about their checking. Cross-sectional and self-reported.'
+    },
+    {
+        setup: 'Surveys of developers model how adopting generative AI relates to burnout through job demands and resources.',
+        question: 'What buffered the rise in burnout?',
+        a: 'Heavier AI use',
+        b: 'Longer hours',
+        c: 'Organizational support',
+        e: 'Fewer meetings',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Burnout'],
+        explanation: 'A 2025 survey of 442 developers found that adopting generative AI raised burnout through added job demands, and that job resources and organizational support buffered the effect. In 683 young technology professionals, AI use raised technology stress, then burnout, then turnover intention. Both surveys are cross-sectional.'
+    },
+    {
+        setup: 'A human peer joins a programmer who works with an AI assistant, which forms a group of three.',
+        question: 'What happened to reliance on AI-generated code?',
+        a: 'It rose',
+        b: 'It held',
+        c: 'It fell',
+        e: 'It doubled',
+        mmr: 200,
+        tags: ['Workload & Reliance', 'Pair Programming'],
+        explanation: 'In a 2026 within-subjects study with 20 participants, adding a human peer to a human-AI pair cut reliance on AI-generated code and raised collaborative learning and social presence. The effect was strongest when the AI was shared, which raised the felt responsibility to understand a suggestion first.'
+    },
 ];
 
 export default aiWorkflowMidQuestions;

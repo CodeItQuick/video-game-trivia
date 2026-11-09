@@ -20939,8 +20939,47 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-417 · Grow the AI-Assisted Workflow bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-411, QUIZ-416
+
+**Shipped:** 2026-11-09. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 22. Domain 541 and server 329 passing, the domain build is clean
+and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Productivity & Measurement | 6 | 6 | 5 | 6 | 23 |
+| Task & Setting Fit | 5 | 5 | 6 | 6 | 22 |
+| Learning & Skill Formation | 5 | 6 | 5 | 6 | 22 |
+| Comprehension & Onboarding | 6 | 5 | 5 | 6 | 22 |
+| Workload & Reliance | 6 | 6 | 7 | 4 | 23 |
+
+**Zero empty cells of 20, floor 22, tier spread 1.00x.** Every line is past
+ten, so QUIZ-418 can run. Each of the 61 uncovered keyable claims now keys one
+question. The other 11 questions key a claim a second or third time: `-04`,
+`-08`, `-09`, `-12`, `-14`, `-16`, `-17`, `-18`, `-23`, `-24` and `-29`. Of the
+83 keyable claims, 62 key one question, 13 key two and 8 key three, and
+`claim-usage.mjs` reports zero at the ceiling of five in every line. **6 new
+questions record a folklore distractor** (`-07`, `-15`, `-27`, `-28`, `-52`,
+`-54`), so 7 of the 9 folklore rows now serve a question. `-56` and `-61` serve
+none. Questions keyed to `-38` ask about the direction only, as its boundary
+says.
+
+**The scripts ran the round.** A scratch builder checked each draft against the
+friction budget before the append, and the append refused nothing. QUIZ-296
+fired again: each tier file's tenth question ended without a comma and was
+fixed after the append. The answer that QUIZ-410 flagged, mid `#4`, was levelled
+in place with no key touched. The first gate run flagged 4 lengths, 13 short-form
+shapes and 10 parallelism shapes in the new questions. The distractors were
+levelled with `level-answers.mjs --from 11`, and three new keys were reworded
+before the commit (mid `#20`, senior `#27`, staff `#28`). Length, short form,
+friction, parallelism and stems now read 0 on all 112 questions, and no file
+holds an em or en dash. The hand read changed one distractor: junior `#20`
+offered `Task performance`, which the `-57` row does not rule out against a
+human partner. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E32 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -24644,7 +24683,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
-| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |

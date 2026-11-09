@@ -61,12 +61,10 @@ describe('the AI-Assisted Workflow bank', () => {
 describe('the floor under each AI-Assisted Workflow category', () => {
     // Ratcheted by each step of E32 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-411 filed it at 6, the size
-    // of Learning & Skill Formation after the retag in QUIZ-410.
-    //
-    // No no-empty-cell guard yet. Task & Setting Fit holds no staff question
-    // after the retag, so that guard ships with round 1, in the same diff as
-    // the questions that make it pass.
-    const QUESTIONS_PER_CATEGORY = 6;
+    // of Learning & Skill Formation after the retag in QUIZ-410. QUIZ-417
+    // raised it to 22, the size of Task & Setting Fit, Learning & Skill
+    // Formation and Comprehension & Onboarding after round 1.
+    const QUESTIONS_PER_CATEGORY = 22;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -77,6 +75,25 @@ describe('the floor under each AI-Assisted Workflow category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-411 deliberately left this out and QUIZ-417 adds it here, in the
+        // same diff as the questions that make it pass. Task & Setting Fit held
+        // no staff question after the retag in QUIZ-410.
+        const missing = AI_WORKFLOW_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

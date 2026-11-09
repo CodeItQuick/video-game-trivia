@@ -2768,6 +2768,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Does the pilot evidence justify lighter review?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-29",
+            "claim": "Sustained use of AI coding tools raises how useful and enjoyable developers find them but does not change how trustworthy they find the generated code",
+            "grade": "moderate",
+            "boundary": "One randomized trial with a three-week diary study at a large company, 2024 tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Dear Diary: A Randomized Controlled Trial of Generative AI Coding Tools in the Workplace",
+                    "url": "https://consensus.app/papers/details/115e86dafea05f56a6969af8018ed2e7/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Does the wording of a stated belief affect models?": [
         {
             "area": "prompting",
@@ -4349,6 +4368,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did AI change their median completion time?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-49",
+            "claim": "On a feature task in an unfamiliar Java web application, AI assistance cut median completion time by 30.7 percent, and habitual AI users gained an estimated 55.9 percent",
+            "grade": "moderate",
+            "boundary": "151 participants, 95 percent professional, 2026, assistants such as Copilot and Cursor. Phase 1 of the study is observational, not randomized. The maintainability result of phase 2 stays with `prompting-27`. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Echoes of AI: Investigating the downstream effects of AI assistants on software maintainability",
+                    "url": "https://consensus.app/papers/details/f80e8e7b84c65216851d8d89da3ea21f/?utm_source=claude_desktop",
+                    "authors": "Markus Borg et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did answer quality compare with exact search?": [
         {
             "area": "context_retrieval",
@@ -4953,6 +4991,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion",
                     "url": "https://consensus.app/papers/details/1ee2e7f16d0b50e7b8d4b212863fcb30/?utm_source=claude_desktop",
                     "authors": "Jia-Yi Yao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did exam losses relate to the plagiarism?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-93",
+            "claim": "After ChatGPT arrived, presumed plagiarism in an introductory programming course rose and moved from answer sites to ChatGPT, and final-exam losses stayed proportional to the amount plagiarized",
+            "grade": "moderate",
+            "boundary": "One large course compared across semesters before and during 2023, ChatGPT 3.5 era. Plagiarism is inferred from markers, not confirmed. The loss per unit of plagiarism did not change between semesters. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Plagiarism in the Age of Generative AI: Cheating Method Change and Learning Loss in an Intro to CS Course",
+                    "url": "https://consensus.app/papers/details/4422e34c234f5ca09d6478c415c470ec/?utm_source=claude_desktop",
+                    "authors": "Bing-Lin Chen et al.",
                     "year": 2024
                 }
             ]
@@ -6214,6 +6271,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did novices who used the hint tool fare?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-91",
+            "claim": "A generative AI hint tool with graded scaffolds, from flowcharts to full solutions, raised novices' coding scores over teaching-assistant support with comparable concept understanding and lower extraneous cognitive load",
+            "grade": "moderate",
+            "boundary": "One controlled study in a Python course, 2025, a purpose-built tool, model not named. The comparison is against human assistance, not against no help. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "The impact of GenAI-enabled coding hints on students' programming performance and cognitive load in an SRL-based Python course",
+                    "url": "https://consensus.app/papers/details/4c89eb0f632b5ceb936147982a74c402/?utm_source=claude_desktop",
+                    "authors": "Anna Y. Q. Huang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did o3-mini gain accuracy in a 2025 study?": [
         {
             "area": "llm_fundamentals",
@@ -6550,6 +6626,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How did pull requests change at equal coding time?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-87",
+            "claim": "Within the same engineer, weeks of heavy Copilot use completed about 40 percent more pull requests than weeks without it at the same coding time, with diminishing returns at high use",
+            "grade": "moderate",
+            "boundary": "43 weeks of telemetry from 16,223 Microsoft engineers, 2025 to 2026 GitHub Copilot, with engineer fixed effects and seven robustness tests. Observational, a preprint from the vendor's parent company, and pull requests are an output proxy. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "GitHub Copilot and Developer Productivity: An Observational Dose-Response Analysis",
+                    "url": "https://consensus.app/papers/details/f65ae7f6361f575c9f1577981b0ad6a4/?utm_source=claude_desktop",
+                    "authors": "Alexander Heilman et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "How did Python projects compare?": [
@@ -7977,6 +8072,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did the flow-tracing agent compare?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-76",
+            "claim": "An AI agent that traces program flow and returns annotated traces helped developers answer cross-codebase questions faster, and left them more familiar with the flow, than a plain AI question-answering tool",
+            "grade": "moderate",
+            "boundary": "One lab study, 2025, a research tool on 2024 to 2025 models. The comparison is between two AI tools, not AI against none. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Answering Developer Questions with Annotated Agent-Discovered Program Traces",
+                    "url": "https://consensus.app/papers/details/80146eba30565c8e972dd1c957657b5b/?utm_source=claude_desktop",
+                    "authors": "Litao Yan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did the frontier models hold up?": [
         {
             "area": "context_retrieval",
@@ -8139,6 +8253,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
                     "authors": "Alexandru-Radu Moraru et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did the guided comments affect comprehension?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-75",
+            "claim": "Code comments generated by an LLM guided by expert context improved developer comprehension by up to 13 percent, and developers preferred them to plain ChatGPT comments for most snippets",
+            "grade": "moderate",
+            "boundary": "One study on C and C++ files with a human-subject evaluation, 2025, a pipeline built on 2024 LLMs. The gain belongs to the guided pipeline, not to an unguided chat assistant. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "ComCat: Expertise-Guided Context Generation to Enhance Code Comprehension",
+                    "url": "https://consensus.app/papers/details/cb1d194c1f095b1e9b3b1ec15e00dd45/?utm_source=claude_desktop",
+                    "authors": "Skyler Grandel et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did the imperfect translations affect their work?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-69",
+            "claim": "Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone, and several candidate translations changed the work more than better ones did",
+            "grade": "moderate",
+            "boundary": "32 software engineers with a 2021 code translation model, before chat assistants. One study. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Better Together? An Evaluation of AI-Supported Code Translation",
+                    "url": "https://consensus.app/papers/details/e3798c25dbfd5a1babfa26aa69b3f934/?utm_source=claude_desktop",
+                    "authors": "Justin D. Weisz et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -8752,6 +8904,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did their assignment grades and midterms compare?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-92",
+            "claim": "In a first-year object-oriented programming course, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm exam results",
+            "grade": "moderate",
+            "boundary": "A controlled experiment with 182 students, 2023 to 2024 ChatGPT, run with course measures adapted for AI use. One course. Agrees with `-10` that access alone does not raise learning. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "Computer Science Education in ChatGPT Era: Experiences from an Experiment in a Programming Course for Novice Programmers",
+                    "url": "https://consensus.app/papers/details/6c584200e1db5cdbbb0bc7cf1689606a/?utm_source=claude_desktop",
+                    "authors": "Tomaž Kosar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did their completion time change?": [
         {
             "area": "ai_workflow",
@@ -8774,6 +8945,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a7618aa0e4cc5a3e8f03afeadf252daa/?utm_source=claude_desktop",
                     "authors": "Xin Tan et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did their estimates compare with measured learning?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-53",
+            "claim": "Learners who use an LLM overestimate what it did for them: the self-perceived learning benefit exceeds the measured benefit, and struggling novices finish with an illusion of competence",
+            "grade": "moderate",
+            "boundary": "One paper with three studies in university coding classes, observational and experimental, 2023 to 2024 LLMs, and 21 observed lab sessions with novices and 2023 generative AI tools. Students, not professionals. `-06` grades the same gap for speed. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "AI Meets the Classroom: When Does ChatGPT Harm Learning?",
+                    "url": "https://consensus.app/papers/details/389d301aa6f25b8fbba061f4f144de4c/?utm_source=claude_desktop",
+                    "authors": "Matthias Lehmann et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 70,
+                    "title": "The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers",
+                    "url": "https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop",
+                    "authors": "James Prather et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-52",
+            "claim": "A learner's own sense of how much an AI assistant taught them is a reliable guide to what they learned",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. In a paper with three studies of coding classes the self-perceived learning benefit of an LLM exceeded the measured one, struggling novices with 2023 generative AI finished believing they had done better than they had, an operating-systems course found a calibration gap behind correct-looking code, and a semester-long grounded theory found readiness perceived above independent capability. 2023 to 2026 chat assistants. Serves Learning & Skill Formation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "AI Meets the Classroom: When Does ChatGPT Harm Learning?",
+                    "url": "https://consensus.app/papers/details/389d301aa6f25b8fbba061f4f144de4c/?utm_source=claude_desktop",
+                    "authors": "Matthias Lehmann et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 70,
+                    "title": "The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers",
+                    "url": "https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop",
+                    "authors": "James Prather et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 71,
+                    "title": "When Performance is Not Learning: Evidence from Generative AI Use in Operating Systems Education",
+                    "url": "https://consensus.app/papers/details/4f7d25d577df5c029c44cb4f6a4f62b5/?utm_source=claude_desktop",
+                    "authors": "Daniel Silveira",
+                    "year": 2026
+                },
+                {
+                    "n": 72,
+                    "title": "Tool, tutor, or crutch?: A grounded theory of cognitive scaffolding and offloading in AI-assisted programming education",
+                    "url": "https://consensus.app/papers/details/6b833d2249b35454ad2d8d16d5b1ad28/?utm_source=claude_desktop",
+                    "authors": "Dan-Dan Liu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -9132,6 +9367,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did their share of time spent coding change?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-65",
+            "claim": "Across four companies, Copilot users cut the share of time spent coding by about 3 percent on average, with ticket size down 16 percent and cycle time down 8 percent, and the benefit varied by company",
+            "grade": "moderate",
+            "boundary": "Engineering-platform data from four companies with a control group, 2023 to 2024 Copilot. One company moved up to 17 percent of effort from maintenance to product work. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Impact of AI-tooling on the Engineering Workspace",
+                    "url": "https://consensus.app/papers/details/b856f56d64d85af1b450f90bffbd0fb3/?utm_source=claude_desktop",
+                    "authors": "Lena Chretien et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-28",
+            "claim": "Code generation speeds up most of a developer's job",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: developers spend about 14 percent of their time writing code. Weak sourcing: one practitioner article. `code_quality-84` cites the same article for a different claim, lines of code as a measure, which stays there",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Eight Myths on Software Engineering and GenAI",
+                    "url": "https://consensus.app/papers/details/ae7114f41a3c5f1ab32ff9bc6ba4f3be/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did their users' security compare?": [
         {
             "area": "security",
@@ -9301,6 +9572,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How did they rate the GPT-3 explanations?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-74",
+            "claim": "LLM-written code explanations were rated easier to understand and more accurate than explanations written by students",
+            "grade": "moderate",
+            "boundary": "One course of about 1,000 students, 2023, GPT-3. Short introductory snippets, rated by students, so the row does not measure what a reader learned. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Comparing Code Explanations Created by Students and Large Language Models",
+                    "url": "https://consensus.app/papers/details/cfb9fccb41025d539ef2497b288c64f2/?utm_source=claude_desktop",
+                    "authors": "Juho Leinonen et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did they score against developers without one?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-12",
+            "claim": "Developers who used an assistant were less able to explain the code they had just produced, by 12.5 percent on technical questions, while task completeness more than doubled",
+            "grade": "moderate",
+            "boundary": "69 participants, students and professionals, with a 2024 to 2025 Copilot-class assistant. A second study of 21 developers on change tasks in 2025 to 2026 found the AI-steered developers fastest and least comprehending",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "More Code, Less Understanding? On the Impact of AI Assistants on Developers’ Productivity and Code Ownership",
+                    "url": "https://consensus.app/papers/details/a33237af818254beaaf3e90a3e5459f8/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 16,
+                    "title": "Grasping AI Reliance in Program Comprehension and Coding through the AIRELI Persona Taxonomy",
+                    "url": "https://consensus.app/papers/details/7a80da6fa300599ea5c639742baa9eea/?utm_source=claude_desktop",
+                    "authors": "Tarek Alakmeh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did they score on a more realistic multi-turn benchmark?": [
         {
             "area": "prompting",
@@ -9315,6 +9631,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "MultiChallenge: A Realistic Multi-Turn Conversation Evaluation Benchmark Challenging to Frontier LLMs",
                     "url": "https://consensus.app/papers/details/e327a616fbd359b0b3d4d6922db8e1e5/?utm_source=claude_desktop",
                     "authors": "Ved Sirdeshmukh et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did they treat the suggestions from Copilot?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-59",
+            "claim": "Developers accept an AI pair programmer's suggestions with less scrutiny than a human partner's, while knowledge transfer happens about as often",
+            "grade": "moderate",
+            "boundary": "Developer pairs without AI against single developers with GitHub Copilot on one task, 2025. One study. Reliance while authoring, not a review task. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "An Empirical Study of Knowledge Transfer in AI Pair Programming",
+                    "url": "https://consensus.app/papers/details/d19e3d0eb6a25f5d9e2fc4f68f29a581/?utm_source=claude_desktop",
+                    "authors": "Alisa Welter et al.",
                     "year": 2025
                 }
             ]
@@ -11230,6 +11565,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "The reason engines default to weaker levels. [27] measures serializable execution on a main-memory engine at very little cost over snapshot isolation, and [88] measures PostgreSQL's on disk only slightly below it",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How does reported chatbot use relate to course results?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-94",
+            "claim": "How often students report using an AI chatbot does not predict better programming course results: the link is negative or absent",
+            "grade": "moderate",
+            "boundary": "A survey of 231 students in an object-oriented course with a negative correlation, 2023 to 2024 chatbots, and 855 students in a mandatory course where usage and perceptions explained under 1 percent of final scores, 2025. Cross-sectional and self-reported, so weaker students may simply use more. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "Does Generative AI Help in Learning Programming: Students’ Perceptions, Reported Use and Relation to Performance",
+                    "url": "https://consensus.app/papers/details/659e740511ba56a6815b8d4d9f068750/?utm_source=claude_desktop",
+                    "authors": "M. Lepp et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 117,
+                    "title": "Impact of ChatGPT on learning outcomes and performance of students in computer programming courses: a mixed-method approach",
+                    "url": "https://consensus.app/papers/details/4af8f10960345c4b96c9fa3ea0e9f287/?utm_source=claude_desktop",
+                    "authors": "Omobola O. Gambo et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "How does self-recognition relate to self-preference?": [
@@ -15773,6 +16134,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "\"Should I Give Up Now?\" Investigating LLM Pitfalls in Software Engineering",
                     "url": "https://consensus.app/papers/details/dad08bb768795753ac27d8ee13ddb109/?utm_source=claude_desktop",
                     "authors": "Jiessie Tie et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many of them got that question wrong?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-16",
+            "claim": "Higher trust in an AI coding assistant goes with worse discrimination between its correct and incorrect suggestions, so more wrong suggestions are accepted",
+            "grade": "moderate",
+            "boundary": "432 undergraduates with a 2025 to 2026 chatbot carrying planted errors. In a 2023 to 2024 class with a GPT-based assistant, 92 percent of students shown an incorrect answer got the question wrong. Students, not professionals",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Trust and Reliance on AI in Education: AI Literacy and Need for Cognition as Moderators",
+                    "url": "https://consensus.app/papers/details/70193b599ce85298a60df9ce86986a77/?utm_source=claude_desktop",
+                    "authors": "Griffin Pitts et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "AI chatbots in programming education: guiding success or encouraging plagiarism",
+                    "url": "https://consensus.app/papers/details/e18f2cbd51d951d19b66ded9f05f208c/?utm_source=claude_desktop",
+                    "authors": "Gökhan Akçapınar et al.",
                     "year": 2024
                 }
             ]
@@ -25840,6 +26227,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How will assistant accuracy compare with self-contained methods?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-23",
+            "claim": "AI assistant accuracy falls sharply as a task gets harder or depends on code outside the immediate class",
+            "grade": "moderate",
+            "boundary": "Four 2023 assistants on 100 real Java methods, and 2024 Copilot on 2,033 LeetCode problems, 89.3 percent on easy and 43.4 percent on hard",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Generating Java Methods: An Empirical Assessment of Four AI-Based Code Assistants",
+                    "url": "https://consensus.app/papers/details/05430a428b0c5b91a299ca3ac90ec4c9/?utm_source=claude_desktop",
+                    "authors": "Vincenzo Corso et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "Assessing and Analyzing the Correctness of GitHub Copilot’s Code Suggestions",
+                    "url": "https://consensus.app/papers/details/92528dc3656c50c19468eb7f99219a4f/?utm_source=claude_desktop",
+                    "authors": "Ran Mo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How will it likely do on end-to-end feature tasks?": [
         {
             "area": "agentic_coding",
@@ -29436,6 +29849,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2dfb45589633500db144da3ba6f14283/?utm_source=claude_desktop",
                     "authors": "Wagner Felidré et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What buffered the rise in burnout?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-41",
+            "claim": "Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect",
+            "grade": "moderate",
+            "boundary": "A survey of 442 developers with structural equation modeling, 2025, and a survey of 683 technology professionals aged 21 to 35, 2025, in which AI use raised technology stress, then burnout, then turnover intention. Cross-sectional. Tools not named. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "From Gains to Strains: Modeling Developer Burnout with GenAI Adoption",
+                    "url": "https://consensus.app/papers/details/f3ccbf0395c8569da71063496be3c742/?utm_source=claude_desktop",
+                    "authors": "Zi-Xuan Feng et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 54,
+                    "title": "Generative AI tools and career burnout: The chain mediating effect of technology stress perception on turnover intention among young tech talents",
+                    "url": "https://consensus.app/papers/details/eb3dce5313e0546c892c88ff3473fa1a/?utm_source=claude_desktop",
+                    "authors": "Yi-Ru Jiang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -34007,6 +34446,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
                     "authors": "A. Fekete et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What decides their choice most?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-72",
+            "claim": "Junior developers choose between AI help and manual work by whether they can check the result, more than by deadline or task complexity",
+            "grade": "moderate",
+            "boundary": "13 interns and junior developers interviewed, 2026, assistants not named, a preprint. Self-report from one small sample. The same participants felt more capable yet less in ownership of the result. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Verification-Conditioned Use: A Qualitative Study on How Generative AI Reshapes Learning, Autonomy, and Market Entry for Junior Software Developers",
+                    "url": "https://consensus.app/papers/details/951889412f455bb0a84f0afa59dafbcc/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Andriotte et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -54926,6 +55384,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did most of them still prefer?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-78",
+            "claim": "Programmers often could not understand, edit or debug the snippets that Copilot generated, which hindered their task solving, and most still preferred to use it",
+            "grade": "moderate",
+            "boundary": "A within-subjects study with 24 participants, 2022 Copilot. Copilot did not improve completion time or success rate in this study. Small and an early generation. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Expectation vs. Experience: Evaluating the Usability of Code Generation Tools Powered by Large Language Models",
+                    "url": "https://consensus.app/papers/details/ab6b4e4e472e55e781b1b28919e2f379/?utm_source=claude_desktop",
+                    "authors": "Priyan Vaithilingam et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What did most of those evaluations measure?": [
         {
             "area": "llm_evaluation",
@@ -55585,6 +56062,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/943b33e99ded5a02bce68238c23bb8d1/?utm_source=claude_desktop",
                     "authors": "Mustafa Sertac Turkel et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did pairing with the AI give less of?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-57",
+            "claim": "Pairing with an AI assistant raised student performance and motivation over working alone, but gave less sense of collaboration and social presence than a human partner",
+            "grade": "moderate",
+            "boundary": "234 undergraduates over two years, GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024 with no difference between them, and 39 students over a semester with Copilot and ChatGPT, where pairs with AI scored highest and solo students with AI lowest. Students turned to the AI for syntax and to the human for ideas. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "The impact of AI-assisted pair programming on student motivation, programming anxiety, collaborative learning, and programming performance: a comparative study with traditional pair programming and individual approaches",
+                    "url": "https://consensus.app/papers/details/631a48923c53598faea560e7409bc492/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Will Your Next Pair Programming Partner Be Human? An Empirical Evaluation of Generative AI as a Collaborative Teammate in a Semester-Long Classroom Setting",
+                    "url": "https://consensus.app/papers/details/a7f088b008db5500a7620c64da070225/?utm_source=claude_desktop",
+                    "authors": "Wenhan Lyu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -60112,6 +60615,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did the added prompts improve?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-89",
+            "claim": "Process-oriented metacognitive prompts delivered alongside AI help improved novices' planning, debugging and task performance in Python courses",
+            "grade": "moderate",
+            "boundary": "Two randomized trials, 2026: 40 students using customized ChatGPT with or without the prompts, and 122 undergraduates with an AI agent that prompted from activity logs against a control. Learners, not professionals. `-14` grades the interaction pattern, and this row grades a prompt added to it. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "The effect of metacognitive prompts using generative AI on cognitive load, task performance, and self-efficacy in online self-regulated learning",
+                    "url": "https://consensus.app/papers/details/869a5d29bf245170b6f1fab1264c7c72/?utm_source=claude_desktop",
+                    "authors": "Sewon Joo et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 111,
+                    "title": "Bridging awareness and behavior: decoding implicit metacognitive behaviors in AI-assisted programming via fine-grained log analysis",
+                    "url": "https://consensus.app/papers/details/990fea8043885c73a6f035de4ccc87f3/?utm_source=claude_desktop",
+                    "authors": "Xiaojin Hou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the adversarial study demonstrate about them?": [
         {
             "area": "databases",
@@ -62209,6 +62738,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b8286689f24d5d35b36b865547871b8c/?utm_source=claude_desktop",
                     "authors": "Chun Xia et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did the follow-up interviews add?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-46",
+            "claim": "Measuring the productivity effect of AI assistants needs several measures: developers disagree on usefulness in surveys, and in interviews they name long-term factors such as technical expertise and ownership of work",
+            "grade": "moderate",
+            "boundary": "2,989 survey responses and 11 interviews at one bank, 2025, assistants not named. Consistent with the 187 markers counted in `-02` and the gap between perceived and objective findings in `-06`. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Beyond the Commit: Developer Perspectives on Productivity with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/9df65c498ce55004987310cee29b515b/?utm_source=claude_desktop",
+                    "authors": "Valerie Chen et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -67657,6 +68205,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did usage counts and self-reports detect?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-96",
+            "claim": "Time pressure raised how much programming work developers offloaded to AI by 43 percent, a rise that usage counts and self-reports did not detect",
+            "grade": "moderate",
+            "boundary": "One controlled study with 40 developers, 2026, AI tools not named, with a counterfactual measure of offloaded steps. A preprint. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Offloading Score: Measuring AI Reliance Through Counterfactual Workflows",
+                    "url": "https://consensus.app/papers/details/cd4808cd929d589ea81bcdbf0c5950cf/?utm_source=claude_desktop",
+                    "authors": "Vishakh Padmakumar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did user studies find under mandates?": [
         {
             "area": "security",
@@ -69125,6 +69692,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do developers hand to the AI in these sessions?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-70",
+            "claim": "In real IDE chat sessions, developers hand diagnosis, comprehension and validation to the AI instead of engaging with the code directly, and refine the output step by step",
+            "grade": "moderate",
+            "boundary": "74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, committed to public repositories, 2025 to 2026. Descriptive. The plans and constraints that developers write for the AI stay with `agent_specs`. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions",
+                    "url": "https://consensus.app/papers/details/be53f8f1a48755b5b6f553e577e118d1/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do developers mostly use the assistant for?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-67",
+            "claim": "Developers use a code assistant mostly to go faster on what they already know how to do, and much less to explore or brainstorm a solution",
+            "grade": "moderate",
+            "boundary": "A grounded theory of 20 programmers with 2022 Copilot that found acceleration and exploration modes, and a survey of 410 developers, 2023, who used assistants to save keystrokes, finish faster and recall syntax and less to brainstorm. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "Grounded Copilot: How Programmers Interact with Code-Generating Models",
+                    "url": "https://consensus.app/papers/details/023dbe0c21ac544f87a21f352c7263ee/?utm_source=claude_desktop",
+                    "authors": "Shraddha Barke et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and Challenges",
+                    "url": "https://consensus.app/papers/details/64fb4f3a5e665074b57a5567e0867304/?utm_source=claude_desktop",
+                    "authors": "Jenny T Liang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What do developers rely on instead?": [
         {
             "area": "devops",
@@ -69249,6 +69861,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5188b67b3b4a5b8b9d2e1d897d7ff9b5/?utm_source=claude_desktop",
                     "authors": "Yaxuan Wang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What do experienced AI users report about freed time?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-88",
+            "claim": "Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer",
+            "grade": "moderate",
+            "boundary": "21 interviews with experienced AI users and developers in Romania, 2026, tools not named. Qualitative. Agrees with `-09` on the verification load. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Delegated Time Work: How Professionals Use Generative AI to Reshape Temporal Experience",
+                    "url": "https://consensus.app/papers/details/41112ccd3b1d5b26ae9c043cedf6624c/?utm_source=claude_desktop",
+                    "authors": "Robert Similea et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -69426,6 +70057,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4dc423c77b7958babaff16ec25d3e489/?utm_source=claude_desktop",
                     "authors": "Jason Wei et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do juniors and seniors say juniors lose?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-77",
+            "claim": "Juniors and seniors describe generative AI absorbing entry-level tasks into senior-plus-AI workflows, which removes the productive struggle that juniors learned from",
+            "grade": "moderate",
+            "boundary": "14 interviews with juniors and seniors in South Korea, 2026, a preprint, and a 13-junior interview study that names the same paradox, 2026. Perceptions only, assistants not named. `-38` measures time to competency. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Who Will Become the Next Senior? How Generative AI Erodes the Development Pathway in Software Engineering",
+                    "url": "https://consensus.app/papers/details/9fd5758556ef55d09e7ef65457002ffe/?utm_source=claude_desktop",
+                    "authors": "Su-Min Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 92,
+                    "title": "Verification-Conditioned Use: A Qualitative Study on How Generative AI Reshapes Learning, Autonomy, and Market Entry for Junior Software Developers",
+                    "url": "https://consensus.app/papers/details/951889412f455bb0a84f0afa59dafbcc/?utm_source=claude_desktop",
+                    "authors": "Pedro Henrique Andriotte et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -70169,6 +70826,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
                     "authors": "Roberto Verdecchia et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do practitioners say this weakens?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-73",
+            "claim": "Practitioners report that consulting AI instead of colleagues weakens peer learning, mentoring and team communication",
+            "grade": "moderate",
+            "boundary": "Three interview studies, 2025 to 2026, with 11 to 30 professionals each and ChatGPT-era and Copilot-era assistants. Perceptions, not measured outcomes. `-42` grades the shift itself, and this row grades its reported cost. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "A Preliminary Study on the Impact of AI in the Creativity and Collaboration in Software Teams",
+                    "url": "https://consensus.app/papers/details/3a224b72c84456d29553c2ce8f2ea597/?utm_source=claude_desktop",
+                    "authors": "Danilo Monteiro Ribeiro et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 94,
+                    "title": "Developers’ Dilemma: Opportunities and Pitfalls of Generative AI for Software Development",
+                    "url": "https://consensus.app/papers/details/574ab5919e485995bbb42e1947734ad6/?utm_source=claude_desktop",
+                    "authors": "Jan Zacharias et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 95,
+                    "title": "Generative AI Meets Knowledge Management: Insights From Software Development Practices",
+                    "url": "https://consensus.app/papers/details/7d1dd2ea821c5b709a117de52006548f/?utm_source=claude_desktop",
+                    "authors": "K. Kirchner et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -71472,6 +72162,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do they ask ChatGPT for most often?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-71",
+            "claim": "Professional engineers use ChatGPT more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code",
+            "grade": "moderate",
+            "boundary": "24 professionals observed over one week of their own work, 2023 ChatGPT. Small and short. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Beyond Code Generation: An Observational Study of ChatGPT Usage in Software Engineering Practice",
+                    "url": "https://consensus.app/papers/details/b93446112bc751039f911c7a97a0895b/?utm_source=claude_desktop",
+                    "authors": "Ranim Khojah et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What do they catch?": [
         {
             "area": "agile",
@@ -71738,6 +72447,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/12abdd8cd229563ab9b589f45b5e6b14/?utm_source=claude_desktop",
                     "authors": "Fabio Palomba et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do they still bring to colleagues?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-42",
+            "claim": "Developers turn to generative AI instead of teammates for low-level technical questions, and still seek colleagues for context, mentorship and social connection",
+            "grade": "moderate",
+            "boundary": "30 industrial developers by experience sampling and 131 more by survey, 2025 to 2026, and 13 interviews in agile teams with 2023 ChatGPT and Copilot, which found the shift changing the learning loop of the team. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "From Disruptions to Discussions: How GenAI Impacts Human Interactions in Software Development",
+                    "url": "https://consensus.app/papers/details/03eb72cc215557bea3a203221c90500d/?utm_source=claude_desktop",
+                    "authors": "Marie Salomon et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Transforming Software Development with Generative AI: Empirical Insights on Collaboration and Workflow",
+                    "url": "https://consensus.app/papers/details/14d4c52c79ec5e10b8902e1da5bf6c93/?utm_source=claude_desktop",
+                    "authors": "Rasmus Ulfsnes et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -73327,6 +74062,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ab18f249c2975b40a41a0adb0ccb5f38/",
                     "authors": "Sillito et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does a quasi-experiment link to mentorship?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-38",
+            "claim": "Early-career engineers who adopted agentic coding assistants without structured mentorship took longer to reach competency than before AI, and a structured mentorship programme cut that time",
+            "grade": "moderate",
+            "boundary": "One 14-month quasi-experiment in a 200-engineer organization, 2025 to 2026, tools not named: 25 percent longer without mentorship and 41 percent shorter with it, against pre-AI baselines. Not randomized, and the authors call the effect sizes preliminary. Do not key a number from it. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "From AI Drag to AI Boost: A Preceptorship Framework for Developing Software Engineering Expertise in the Agentic Era",
+                    "url": "https://consensus.app/papers/details/2b7ef2ab25fb52a180aab0977f4221c6/?utm_source=claude_desktop",
+                    "authors": "Satyanarayana Gudimetla et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -76803,6 +77557,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9ebaad7d0b1254e09dd60a08c0e5b557/?utm_source=claude_desktop",
                     "authors": "Leopold Müller et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does research say decides the difference?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-47",
+            "claim": "Team-level adoption, organizational support and peer learning decide how much value developers get from AI tools",
+            "grade": "moderate",
+            "boundary": "A Microsoft study with more than 500 survey responses, interviews and observation, 2025, and a survey of 412 professionals in which governance maturity was the key moderator, Delta R squared 0.14, 2026. Tools from 2024 to 2026, not named. The technical-debt and vulnerability figures in the second study stay with `code_quality` and `security`. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "The SPACE of AI",
+                    "url": "https://consensus.app/papers/details/0b0a1108d7875904ae253d40d086a544/?utm_source=claude_desktop",
+                    "authors": "Brian Houck et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 63,
+                    "title": "Generative AI and Technical Debt in Software Development: Productivity Gains versus Code Quality and Security Risk",
+                    "url": "https://consensus.app/papers/details/685a8b6cfe885e4e8b3d94c6606cb3e1/?utm_source=claude_desktop",
+                    "authors": "Rishu Roy et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-27",
+            "claim": "Buying AI coding licenses delivers productivity gains without changes to the workflow",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A practitioner article written from studies names it a myth, and the meta-analysis in `-02` finds enterprise gains smaller than lab gains. Corroborated at L3 by `-47`: a Microsoft survey of more than 500 developers found the value depending on team adoption, organizational support and peer learning, and a survey of 412 professionals found governance maturity moderating the gain. 2024 to 2026 assistants. Serves Productivity & Measurement",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+                    "url": "https://consensus.app/papers/details/785021dc98955b2e9e58a841308ec237/?utm_source=claude_desktop",
+                    "authors": "Sebastian Maier et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 29,
+                    "title": "Eight Myths on Software Engineering and GenAI",
+                    "url": "https://consensus.app/papers/details/ae7114f41a3c5f1ab32ff9bc6ba4f3be/?utm_source=claude_desktop",
+                    "authors": "Jenna L. Butler et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 52,
+                    "title": "The SPACE of AI",
+                    "url": "https://consensus.app/papers/details/0b0a1108d7875904ae253d40d086a544/?utm_source=claude_desktop",
+                    "authors": "Brian Houck et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 63,
+                    "title": "Generative AI and Technical Debt in Software Development: Productivity Gains versus Code Quality and Security Risk",
+                    "url": "https://consensus.app/papers/details/685a8b6cfe885e4e8b3d94c6606cb3e1/?utm_source=claude_desktop",
+                    "authors": "Rishu Roy et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -82323,6 +83141,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the assistant leave unimproved?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-17",
+            "claim": "In an unfamiliar codebase, an AI assistant speeds up feature work without improving understanding of the code",
+            "grade": "moderate",
+            "boundary": "Two small studies with 2024 to 2025 Copilot: undergraduates 34.9 percent faster on a legacy web application, and graduate students faster with no comprehension gain. Both are students, which is the onboarding population this claim is about",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 15,
+                    "title": "The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks",
+                    "url": "https://consensus.app/papers/details/ef4fe8eca7db52eb916d07bfbb0cfbb2/?utm_source=claude_desktop",
+                    "authors": "Md. Istiak Hossain Shihab et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the assistant often do?": [
         {
             "area": "llm_fundamentals",
@@ -85011,6 +85855,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence say decides their learning?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-14",
+            "claim": "How the assistant is used, not whether it is used, decides whether learning survives",
+            "grade": "moderate",
+            "boundary": "Late-2025 randomized experiments found three of six interaction patterns preserving learning through cognitive engagement. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat. A 2026 field study and experiment found that usage style decides code quality and effort",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+                    "url": "https://consensus.app/papers/details/3fa1c5bedc1a5530bb7ef15044cb4b28/?utm_source=claude_desktop",
+                    "authors": "Hamsa Bastani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 42,
+                    "title": "Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers?",
+                    "url": "https://consensus.app/papers/details/412cc2f09a715e30ab3c47ba08a5cea5/?utm_source=claude_desktop",
+                    "authors": "Guohou Shan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the evidence say developers currently balance?": [
         {
             "area": "observability",
@@ -87130,6 +88007,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
                     "authors": "Kalle Rindell et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does the pre-adoption history reveal?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-86",
+            "claim": "Developers who adopted Copilot were more active by commit metrics than non-users before adoption, and their commit activity did not change significantly after it, while they reported higher productivity",
+            "grade": "moderate",
+            "boundary": "One public-sector agile organization, 26,317 commits from 25 users and 14 non-users over two years, 2023 to 2025 Copilot, with 13 interviews. Small groups. The selection effect shows why a comparison of users against non-users overstates the gain. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Developer Productivity With and Without GitHub Copilot: A Longitudinal Mixed-Methods Case Study",
+                    "url": "https://consensus.app/papers/details/abe40cf6a4cb5975806dc0f66c2f3bd7/?utm_source=claude_desktop",
+                    "authors": "V. Stray et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -90021,6 +90917,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What drove their early adoption most?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-84",
+            "claim": "Early adoption of generative AI by software engineers was driven mainly by compatibility with existing workflows, more than by perceived usefulness or social factors",
+            "grade": "moderate",
+            "boundary": "A survey of 100 engineers to build the model and 183 to validate it with structural equation modeling, 2023, ChatGPT-era tools. Early adoption only. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Navigating the Complexity of Generative AI Adoption in Software Engineering",
+                    "url": "https://consensus.app/papers/details/cff2a0019025515f8864c321b5922e9a/?utm_source=claude_desktop",
+                    "authors": "Daniel Russo",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What effect are you actually buying?": [
         {
             "area": "security",
@@ -91786,6 +92701,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What explains the uneven use within the team?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-82",
+            "claim": "Uneven use of AI tools inside a team follows how each developer sees the tool and responds to early failures, and pressure for quick gains without time to learn undermines adoption",
+            "grade": "moderate",
+            "boundary": "Paired interviews with 54 developers in 27 teams, one frequent and one infrequent user from each, 2025, tools not named. Qualitative. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "\"Maybe We Need Some More Examples:\" Individual and Team Drivers of Developer GenAI Tool Use",
+                    "url": "https://consensus.app/papers/details/1e80e1869824598c8beb26a5d6e3869b/?utm_source=claude_desktop",
+                    "authors": "Courtney Miller et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What explains this in a 2026 study of API evolution?": [
         {
             "area": "context_retrieval",
@@ -92503,6 +93437,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What gain is likelier on your enterprise tasks?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-04",
+            "claim": "Measured speed-ups are largest on bounded greenfield tasks and smaller on complex enterprise tasks",
+            "grade": "moderate",
+            "boundary": "A cross-study comparison: 55.8 percent on a from-scratch HTTP server with 2022 Copilot, about 21 percent with a wide interval on an enterprise task with 2024 Google internal tools. The two designs differ in more than task type",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 4,
+                    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1a2cf1bd0d855faf97982172d00c9c34/?utm_source=claude_desktop",
+                    "authors": "Sida Peng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What gain over the dense model did one study measure?": [
         {
             "area": "context_retrieval",
@@ -92809,6 +93769,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
                     "authors": "Ozan Özkan et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What grew alongside their faster task completion?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-40",
+            "claim": "Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change",
+            "grade": "moderate",
+            "boundary": "A survey of 415 practitioners on the SPACE framework, 2025, and a Microsoft mixed-methods study of more than 500 developers, 2025, which found less evidence of impact on collaboration than on efficiency and satisfaction. Self-report. Tools not named. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "The Fast and Spurious: Developer Productivity with GenAI",
+                    "url": "https://consensus.app/papers/details/b8ea018b718a5982888f83d79d41be12/?utm_source=claude_desktop",
+                    "authors": "Sadia Afroz et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 52,
+                    "title": "The SPACE of AI",
+                    "url": "https://consensus.app/papers/details/0b0a1108d7875904ae253d40d086a544/?utm_source=claude_desktop",
+                    "authors": "Brian Houck et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -94510,6 +95496,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to reliance on AI-generated code?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-60",
+            "claim": "Adding a human peer to a human-AI pair cut reliance on AI-generated code and raised collaborative learning and social presence",
+            "grade": "moderate",
+            "boundary": "A within-subjects study with 20 participants, 2026, model not named. The effect was strongest when the AI was shared, which raised the felt responsibility to understand a suggestion before using it. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Human-Human-AI Triadic Programming: Uncovering the Role of AI Agent and the Value of Human Partner in Collaborative Learning",
+                    "url": "https://consensus.app/papers/details/d2dca324e9c359dabce03c1e517a0797/?utm_source=claude_desktop",
+                    "authors": "T. Daryanto et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What happened to resolution with verified experience?": [
         {
             "area": "agentic_coding",
@@ -95036,6 +96041,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to the original code output of core developers?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-39",
+            "claim": "After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code and their own original code output fell 19 percent",
+            "grade": "moderate",
+            "boundary": "One panel study of open-source projects around the Copilot launch, 2025 preprint. The rise in rework and technical debt in the same study stays with `code_quality`. The time and the output of the core developers stay here. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "AI-Assisted Programming Decreases the Productivity of Experienced Developers by Increasing the Technical Debt and Maintenance Burden",
+                    "url": "https://consensus.app/papers/details/31e123281cdc581ab705e5608bdd375b/?utm_source=claude_desktop",
+                    "authors": "Feiyang Xu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happened to the post-cutoff score drop?": [
         {
             "area": "llm_evaluation",
@@ -95065,6 +96089,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/16cba0afc3c55b7ea9f83f8c90dd6080/?utm_source=claude_desktop",
                     "authors": "Terry Jingchen Zhang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to the quality of their summaries?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-45",
+            "claim": "AI help during code summarization changes where novices look in the code and lengthens their summaries without changing summary quality",
+            "grade": "moderate",
+            "boundary": "One eye-tracking study of novice programmers, 2026, model not named. The least experienced novices asked for a summary outright instead of asking about the code. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Beyond the Prompt: How Novices Engage with AI During Code Summarization",
+                    "url": "https://consensus.app/papers/details/f4115c0678b85fa3aeb135bd2b044746/?utm_source=claude_desktop",
+                    "authors": "Suad Mohamed et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -95300,6 +96343,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What happened to their recall of the material?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-33",
+            "claim": "Students who coded with a chat assistant scored higher on the tasks but recalled less of the material afterwards, and claimed less of the submitted code as their own",
+            "grade": "moderate",
+            "boundary": "55 undergraduates on introductory C tasks with ChatGPT-4.5 against web search, 2026: 89 against 69 percent on the tasks, 41 against 53 percent recall at once and 39 against 52 percent after 48 hours, 45 against 81 percent of the code claimed as their own. A 2026 ChatGPT study on decomposition and abstraction found the faster completion did not carry over to a retention test within a week. Students, not professionals. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Your Programming Students'Cognition with ChatGPT: Higher Performance, Lower Retention, and Reduced Ownership",
+                    "url": "https://consensus.app/papers/details/c635d683be8a506a96bbf5b0e44a3f33/?utm_source=claude_desktop",
+                    "authors": "Christian Bergh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 45,
+                    "title": "Fast and Fleeting: Evaluating ChatGPT’s Impact on Students’ Computational Thinking Skills",
+                    "url": "https://consensus.app/papers/details/2aeaaf0b462a51658202429947adba98/?utm_source=claude_desktop",
+                    "authors": "May Mahmoud et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-15",
+            "claim": "Finishing a task faster with AI shows that the developer has learned the material",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Speed and comprehension decoupled in a 2025 Copilot study, exercise scores rose without knowledge gain with 2024 to 2025 ChatGPT, and learning a new library with a late-2025 assistant impaired understanding",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How AI Impacts Skill Formation",
+                    "url": "https://consensus.app/papers/details/52a2507cfdef5fda93131165d5a87939/?utm_source=claude_desktop",
+                    "authors": "J. Shen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "Faster but Not Wiser: GitHub Copilot Decouples Programming Performance from Code Comprehension in Brownfield Tasks",
+                    "url": "https://consensus.app/papers/details/65395e30456c5aea8de34759c3fc9af8/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What happened to their results after the rewrite?": [
@@ -98552,6 +99652,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has happened to how well the rubric separates students?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-37",
+            "claim": "After generative AI became available, programming project scores rose and bunched near the top, so the same rubric told students apart less well",
+            "grade": "moderate",
+            "boundary": "One retrospective comparison of an engineering course, 2021 to 2022 against 2023 to 2025, tools not named. Descriptive, with no control for other changes between terms. The trial in `-34` also found performance no longer tracking understanding. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "AI as a Procedural Equalizer: Performance Comparison in Programming-Based Engineering Coursework Following the Emergence of Generative AI",
+                    "url": "https://consensus.app/papers/details/d575a166c691572b83b10d4ff369b799/?utm_source=claude_desktop",
+                    "authors": "Ghazal Barari et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What has it consumed?": [
         {
             "area": "devops",
@@ -99881,6 +101007,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f0d88e0dc3757b89c8220dfe0598d90/?utm_source=claude_desktop",
                     "authors": "Taher A. Ghaleb et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What held steady while flow and load eroded?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-09",
+            "claim": "AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks",
+            "grade": "moderate",
+            "boundary": "One controlled study of 60 participants with a single fixed 2025 to 2026 model: 22 percent less time, and a verification-load index partly mediating rising stress. A longitudinal survey found flow and cognitive load eroding while perceived productivity held",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 25,
+                    "title": "When Help Hurts: Verification Load and Fatigue with AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/d7b9b88bffce56c49d3d11d65c0fa425/?utm_source=claude_desktop",
+                    "authors": "Guang-Rui Fan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -104205,6 +105357,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7eb1006aa66f52bca50f4286323045b5/?utm_source=claude_desktop",
                     "authors": "Islem Saidani et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What is the most common check they describe?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-62",
+            "claim": "When researchers check AI-written code, most simply run it, automated tests and review by another person are rare, and less experienced programmers trust the AI more than themselves",
+            "grade": "moderate",
+            "boundary": "527 free-text accounts from a 2025 survey of researchers who code, mostly at US universities. Use cases and checks varied little with experience, confidence did. Not professional software teams. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "How Researchers Use and Verify AI Coding Assistants: Tasks and Validation Practices in Scientific Programming",
+                    "url": "https://consensus.app/papers/details/569a14b1a80d5226a37d0c6b4770abb9/?utm_source=claude_desktop",
+                    "authors": "Gabrielle O'Brien et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -114598,6 +115769,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What rose alongside project code contributions?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-81",
+            "claim": "In open-source projects, Copilot use raised project-level code contributions by 5.9 percent while coordination time rose 8 percent",
+            "grade": "moderate",
+            "boundary": "GitHub Copilot usage data joined to public project data, 2022 to 2023 Copilot, a 2024 preprint. Peripheral developers gained less output and more coordination time than core developers. Timely merges still rose overall. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "The Impact of Generative AI on Collaborative Open-Source Software Development: Evidence from GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/5d54c8141d065a9e85bd870f575bcb38/?utm_source=claude_desktop",
+                    "authors": "Fan Song et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What rose alongside the speed?": [
         {
             "area": "code_quality",
@@ -121276,6 +122466,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What significantly changed how they rated the recommendations?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-97",
+            "claim": "For data scientists, the acceptance and usefulness of AI code recommendations differed significantly between descriptive and predictive tasks",
+            "grade": "moderate",
+            "boundary": "One mixed-methods study with a research assistant interface, 2025, model not named. Naming the data science step in the prompt also raised acceptance, and offering alternatives did not. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "AI support for data scientists: An empirical study on workflow and alternative code recommendations",
+                    "url": "https://consensus.app/papers/details/0951a0d5f81d53d8a09d02453b2a3594/?utm_source=claude_desktop",
+                    "authors": "Dhivyabharathi Ramasamy et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What simple change does lost-in-the-middle research suggest?": [
         {
             "area": "context_retrieval",
@@ -123809,6 +125018,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What was the cost of its efficiency gain?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-95",
+            "claim": "A proactive AI agent that starts helping from editor activity raised efficiency over prompt-only help but disrupted the workflow, and showing the agent's presence and context reduced the disruption",
+            "grade": "moderate",
+            "boundary": "A within-subjects study with 18 participants, 2025, an LLM design probe. Small and short. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "Assistance or Disruption? Exploring and Evaluating the Design and Trade-offs of Proactive AI Programming Support",
+                    "url": "https://consensus.app/papers/details/291f940470495fb99884c5466f4556a5/?utm_source=claude_desktop",
+                    "authors": "Kevin Pu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What was the design?": [
         {
             "area": "agile",
@@ -124293,6 +125521,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
                     "authors": "Jonathan L. Krein et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What weakness did the review find recurring?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-18",
+            "claim": "AI-generated explanations alone are a weak onboarding aid: expert-curated material produces better comprehension",
+            "grade": "moderate",
+            "boundary": "One industrial study on a 30,000-line legacy system in 2025 to 2026, 83 against 57 percent on quizzes. A systematic review of 31 studies, 2022 to 2024 models, found AI code explanations often inaccurate or unclear",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours",
+                    "url": "https://consensus.app/papers/details/17510c889dd85b3ba2de77d73c1f69d0/?utm_source=claude_desktop",
+                    "authors": "Zeynep Begum Kara et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 19,
+                    "title": "A Systematic Literature Review of the Use of GenAI Assistants for Code Comprehension: Implications for Computing Education Research and Practice",
+                    "url": "https://consensus.app/papers/details/190ba79d3d465f05b9c73ecd87b31002/?utm_source=claude_desktop",
+                    "authors": "Yun-Han Qiao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -129046,6 +130300,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Where do they hold back most?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-98",
+            "claim": "Developers rely on AI mainly for low-complexity, low-accountability tasks and deliberately limit it in security-critical or system-defining work, because they hold responsibility for correctness themselves",
+            "grade": "moderate",
+            "boundary": "11 interviews with developers who work in teams, 2026, tools not named. Self-report. What AI code does to security stays with `security`. Agrees with `-24` on the tasks that developers hand over. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "\"AI does not understand the real world.\": AI Augmented Software Development",
+                    "url": "https://consensus.app/papers/details/58e9a78a92f453c284ea238d626805f3/?utm_source=claude_desktop",
+                    "authors": "Eszter Vigh et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where do those traces stop?": [
         {
             "area": "software_testing",
@@ -129181,6 +130454,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does AI coding help succeed far more often?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-68",
+            "claim": "AI coding help succeeds far more often in mainstream languages and frameworks than in niche ones",
+            "grade": "moderate",
+            "boundary": "Thousands of algorithmic tasks and hundreds of framework-selection tasks, 2025 models, a model experiment and not a developer study, and the 2024 Copilot field evaluation in `-66`, where C and C++ work lagged. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "The Matthew Effect of AI Programming Assistants: A Hidden Bias in Software Evolution",
+                    "url": "https://consensus.app/papers/details/f14dd2c6ac1a57f688046884caadabd1/?utm_source=claude_desktop",
+                    "authors": "Fei Gu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 85,
+                    "title": "Transforming Software Development: Evaluating the Efficiency and Challenges of GitHub Copilot in Real-World Projects",
+                    "url": "https://consensus.app/papers/details/dc5355621cca53b3af95a1030d0896c0/?utm_source=claude_desktop",
+                    "authors": "Ruchika Pandey et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Where does alignment fail?": [
         {
             "area": "agile",
@@ -129279,6 +130578,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/efe6dece117e5568920213715acf6bb3/?utm_source=claude_desktop",
                     "authors": "Nils Christian Haugen",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "Where does evidence say developer time shifts?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-08",
+            "claim": "With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output",
+            "grade": "moderate",
+            "boundary": "A 2022 Copilot study found more time reviewing than writing. A 2025 to 2026 longitudinal cohort of 95 engineers reported 82 percent spending less time writing code and a shift from creation to verification",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "Taking Flight with Copilot",
+                    "url": "https://consensus.app/papers/details/69d20df55c0258ed8572a311fca47185/?utm_source=claude_desktop",
+                    "authors": "Christian Bird et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -131805,6 +133130,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which activity tops their delegation list?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-51",
+            "claim": "Developers most want to delegate writing tests and natural-language artifacts such as docstrings to an AI assistant, and they name trust, company policy and missing project context as reasons not to use one",
+            "grade": "moderate",
+            "boundary": "A survey of 481 programmers on five activities, 2023 assistants. Preferences, not measured gains. `-24` grades where developers find value. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Using AI-Based Coding Assistants in Practice: State of Affairs, Perceptions, and Ways Forward",
+                    "url": "https://consensus.app/papers/details/357c1b8d82ff58eba6b7051d710c6a8e/?utm_source=claude_desktop",
+                    "authors": "Agnia Sergeyuk et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which addition did a 2026 study find most useful?": [
         {
             "area": "prompting",
@@ -131924,6 +133268,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which adoption challenge does this study single out?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-83",
+            "claim": "Software organizations adopting generative AI name the difficulty of measuring its positive impact as a key adoption challenge",
+            "grade": "moderate",
+            "boundary": "A multiple case study of seven European companies with 15 interviews and longitudinal observation, 2025, ChatGPT-era and Copilot-era tools. Agrees with `-46` on why one measure is not enough. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Still just personal assistants? - A multiple case study of generative AI adoption in software organizations",
+                    "url": "https://consensus.app/papers/details/2006851b348d5bfd9aed3c6ae8afc1cc/?utm_source=claude_desktop",
+                    "authors": "Kai-Kristian Kemell et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "Which agrees more closely?": [
@@ -132433,6 +133796,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Passes Alone, Fails Together: Benchmarking Semantic Coordination in Parallel LLM-Agent Development",
                     "url": "https://consensus.app/papers/details/99be92fe26ab5178956e3aeae65055fc/?utm_source=claude_desktop",
                     "authors": "Hao-Chen Xia et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which approach produced better programming learning?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-36",
+            "claim": "A structured teaching design around a generative AI tool produces better programming learning than open use of the same kind of tool",
+            "grade": "moderate",
+            "boundary": "111 seventh-grade students, mind maps combined with a chatbot against a plain chatbot, 2025, and 124 undergraduates over seven weeks with a structured framework, 2026: Hedges g 0.80 on higher-order thinking and 0.36 on programming logic. Models not named in the returned abstracts. `-14` grades the individual interaction pattern, this row grades the course design. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Improving students’ programming performance: an integrated mind mapping and generative AI chatbot learning approach",
+                    "url": "https://consensus.app/papers/details/cfc332da48dd50b89ed2937adc7a1a81/?utm_source=claude_desktop",
+                    "authors": "Xin-Dong Ye et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 47,
+                    "title": "An experimental study of structured generative AI integration to mitigate pedagogical, cognitive, and ethical barriers in programming education",
+                    "url": "https://consensus.app/papers/details/8a99b84816ce5a72b4f459b99a520078/?utm_source=claude_desktop",
+                    "authors": "Jemimah Nathaniel et al.",
                     "year": 2026
                 }
             ]
@@ -133012,6 +134401,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure",
                     "url": "https://consensus.app/papers/details/80fc8e76e2875d47a7875748f46da93e/?utm_source=claude_desktop",
                     "authors": "Tural Mehtiyev et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which belief predicts less line-by-line checking?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-63",
+            "claim": "Students who believe that further checking of AI code is unnecessary check it line by line less and practise less without AI, while the number of tasks they hand to AI says nothing about their checking",
+            "grade": "moderate",
+            "boundary": "294 computer-science students at one university with robustness checks and 11 interviews, 2026. Cross-sectional and self-reported. Workload & Reliance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Examining Computer-Science Students’ Metacognitive Beliefs and Reported Practices in Verifying AI-Generated Code: A Concurrent Mixed-Methods Study",
+                    "url": "https://consensus.app/papers/details/96e0f77c45e15f9e9f09b611fa754b0e/?utm_source=claude_desktop",
+                    "authors": "Shan-Shan Li et al.",
                     "year": 2026
                 }
             ]
@@ -136387,6 +137795,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which conversations were among the least helpful?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-79",
+            "claim": "In real issue threads, ChatGPT conversations that asked for code explanations were among the least helpful for resolving the issue",
+            "grade": "moderate",
+            "boundary": "686 developer conversations with ChatGPT shared in GitHub issues, 2023 to 2024 ChatGPT, with helpfulness judged from the issue thread. Only 62 percent of all the conversations helped. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "What characteristics make ChatGPT effective for software issue resolution? An empirical study of task, project, and conversational signals in GitHub issues",
+                    "url": "https://consensus.app/papers/details/04948c6a2fb3572e92b884e150791a5b/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which coordination timing worked better in studies?": [
         {
             "area": "agentic_coding",
@@ -137786,6 +139213,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2dd305e664b850d38a3039ddf2b24739/?utm_source=claude_desktop",
                     "authors": "Yu-Sheng Zheng et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which engineers gained more speed from AI?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-48",
+            "claim": "In an enterprise trial, developers who spent more hours a day on code-related work gained more speed from AI",
+            "grade": "moderate",
+            "boundary": "One randomized trial with 96 Google engineers on one enterprise task, 2024 internal tools. The same trial gives the 21 percent in `-01`, with a wide interval. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "How Much Does AI Impact Development Speed? an Enterprise-Based Randomized Controlled Trial",
+                    "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
+                    "authors": "Elise Paradis et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -139636,6 +141082,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which firm trait does the gain depend on?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-85",
+            "claim": "Across firms, the productivity gain from AI pair coding depends on the firm's AI capabilities: data, skills upgrade and AI governance",
+            "grade": "moderate",
+            "boundary": "A cross-sectional sample of global firms, 2024, tools not named. The finding that quality falls as throughput rises stays with `code_quality`. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The role of firm AI capabilities in generative AI-pair coding",
+                    "url": "https://consensus.app/papers/details/c7c8722472a953da826bc6240a216c3e/?utm_source=claude_desktop",
+                    "authors": "Jacques Bughin",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which fix did a 2026 simulation recommend?": [
         {
             "area": "llm_evaluation",
@@ -140688,6 +142153,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which group lost more of its first advantage?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-58",
+            "claim": "Novices who programmed with Copilot did better at first but lost more of that advantage on a retest a week later than novices who paired with a person",
+            "grade": "moderate",
+            "boundary": "22 participants under time pressure, 2026, GitHub Copilot. A small study. The emotional effect of the human partner was also more positive. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Fast and Forgettable: A Controlled Study of Novices' Performance, Learning, Workload, and Emotion in AI-Assisted and Human Pair Programming Paradigms",
+                    "url": "https://consensus.app/papers/details/1a7173d8ae66552b8d6e8d3badcfd787/?utm_source=claude_desktop",
+                    "authors": "Nicholas Gardella et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which group rated them worse?": [
         {
             "area": "code_quality",
@@ -141666,6 +143150,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1a1442b14a885350a565b0ace6de368f/?utm_source=claude_desktop",
                     "authors": "Cristina Improta et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which issues does that evidence favor?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-80",
+            "claim": "ChatGPT helps most with code generation and library recommendations on simple, well-scoped issues, and less on complex issues that need project-specific understanding",
+            "grade": "moderate",
+            "boundary": "The same 686 shared conversations, 2023 to 2024 ChatGPT. Observational, and limited to the conversations that developers chose to share. Larger projects and experienced developers benefited more. Agrees with `-23` on harder tasks. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "What characteristics make ChatGPT effective for software issue resolution? An empirical study of task, project, and conversational signals in GitHub issues",
+                    "url": "https://consensus.app/papers/details/04948c6a2fb3572e92b884e150791a5b/?utm_source=claude_desktop",
+                    "authors": "Ramtin Ehsani et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -143296,6 +144799,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which measure tracks their sense of being productive?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-64",
+            "claim": "Perceived productivity with an AI assistant follows how much generated code is accepted, and is highest among inexperienced users and those who skip tests, review and version control",
+            "grade": "moderate",
+            "boundary": "868 scientists who program, 2025, mostly with general-purpose chat tools, and a GitHub Copilot study, 2022, in which the acceptance rate drove perceived productivity more than how long completions persisted. What acceptance itself means stays with `ai_code_review`. Productivity & Measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "A survey of generative AI adoption and perceived productivity among scientists who program",
+                    "url": "https://consensus.app/papers/details/adbef492e3565f48b913da87e5f8ac9d/?utm_source=claude_desktop",
+                    "authors": "Gabrielle O'Brien et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 83,
+                    "title": "Productivity assessment of neural code completion",
+                    "url": "https://consensus.app/papers/details/85826cc2ec1c5832b06ccac8d4b18ca9/?utm_source=claude_desktop",
+                    "authors": "Albert Ziegler et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-07",
+            "claim": "A developer can tell from experience how much an AI tool speeds them up",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The one trial that measured both the estimate and the outcome found developers wrong about the sign. A longitudinal cohort held steady at 84 percent reporting improvement while worsened developer experience nearly doubled. Holds across 2024 to 2026 assistants",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+                    "url": "https://consensus.app/papers/details/6e82f3dc55fe5400bd40621b1f0b34df/?utm_source=claude_desktop",
+                    "authors": "Joel Becker et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity",
+                    "url": "https://consensus.app/papers/details/9d498b76f8615ae6b6993af46fd22879/?utm_source=claude_desktop",
+                    "authors": "Annemarie Wittig et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 8,
+                    "title": "The Impact of AI Coding Assistants on Software Engineering: A Longitudinal Study",
+                    "url": "https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=claude_desktop",
+                    "authors": "Annie Vella et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which measurement makes the case?": [
         {
             "area": "software_testing",
@@ -144587,6 +146147,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which novices tended to use AI less or later?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-90",
+            "claim": "Novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later in problem solving and rated it less useful, while their self-regulation strategies did not predict their AI use",
+            "grade": "moderate",
+            "boundary": "One repeated-measures study across a semester of introductory programming, 2024, ChatGPT-era tools. Correlational, so the higher grades of light users likely reflect prior ability. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Self-Regulation, Self-Efficacy, and Fear of Failure Interactions with How Novices Use LLMs to Solve Programming Problems",
+                    "url": "https://consensus.app/papers/details/9a1fdd8ead6a505198971e7835938969/?utm_source=claude_desktop",
+                    "authors": "Lauren E. Margulieux et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which number actually moves?": [
         {
             "area": "software_testing",
@@ -145169,6 +146748,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which one helped them understand the code more?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-43",
+            "claim": "An LLM explanation tool helps developers with code-understanding tasks more than web search, and the benefit differs between students and professionals",
+            "grade": "moderate",
+            "boundary": "32 participants with an in-IDE GPT-3.5-turbo plugin, 2023, and intro-programming students with free LLM use, 2026, whose comprehension scores and confidence rose. Short tasks. `-18` grades AI explanations against expert-curated onboarding material, a different comparison. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Using an LLM to Help with Code Understanding",
+                    "url": "https://consensus.app/papers/details/cef9d92f4f2d55238cca41940746b769/?utm_source=claude_desktop",
+                    "authors": "Daye Nam et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 58,
+                    "title": "A Study on How Free Use of LLMs Assists Novices with Code Comprehension Tasks",
+                    "url": "https://consensus.app/papers/details/6cdd370f1dc35080b2021632f01099e9/?utm_source=claude_desktop",
+                    "authors": "Mahmudul Islam Sajib et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which one is it more likely to get wrong?": [
         {
             "area": "llm_fundamentals",
@@ -145333,6 +146938,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3f15bf39ff0957eab5bf3de6be76c792/?utm_source=claude_desktop",
                     "authors": "Rui-Meng Li et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which one raised learning above having no AI?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-34",
+            "claim": "Learners rate an assistant that gives full solutions as easier and more helpful than a hint-only tutor, although neither one produces more learning than no AI",
+            "grade": "moderate",
+            "boundary": "One three-arm randomized trial with 275 CS1 students, 2024 to 2025 ChatGPT against a scaffolded tutor that withholds solutions. Only the hint-only tutor raised intrinsic motivation. The authors call the preference a comfort trap. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-54",
+            "claim": "The AI assistant that learners find most helpful is the one that teaches them most",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Students rated unrestricted ChatGPT easier and more helpful than a hint-only tutor, and neither raised learning (`-34`). High-school students who expected ChatGPT to help reported it fell short, and the ChatGPT group scored lower on learning achievement than the conventional group. 2023 to 2025 ChatGPT. Serves Learning & Skill Formation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education",
+                    "url": "https://consensus.app/papers/details/4ba657dd763c5dd0b39ce09ededdebba/?utm_source=claude_desktop",
+                    "authors": "Patrick Bassner et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 73,
+                    "title": "The effectiveness of ChatGPT in assisting high school students in programming learning: evidence from a quasi-experimental research",
+                    "url": "https://consensus.app/papers/details/71551a92fd0c5e8997bfc97bb7f82965/?utm_source=claude_desktop",
+                    "authors": "Tzu-Chi Yang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -147759,6 +149407,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which reported gain is among the most common?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-24",
+            "claim": "Developers find AI assistants most valuable on monotonous, repetitive and structured tasks",
+            "grade": "moderate",
+            "boundary": "A 2025 field study with Copilot, and a systematic review of 39 studies to 2024 listing automation of trivial and repetitive tasks among the most reported gains. Satisfaction and reported gains, not measured speed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Developers’ Experience with Generative AI Beyond Productivity Assessment – Insights from an Empirical Mixed-Methods Field Study",
+                    "url": "https://consensus.app/papers/details/1cc8098c325e5335aa03a1a0d0d5cc79/?utm_source=claude_desktop",
+                    "authors": "Charlotte Brandebusemeyer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 27,
+                    "title": "The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study",
+                    "url": "https://consensus.app/papers/details/7446bc1934b256a1a9f1b979f41ad494/?utm_source=claude_desktop",
+                    "authors": "Amr Mohamed et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which representation handled such needs better?": [
         {
             "area": "context_retrieval",
@@ -148936,6 +150610,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness",
                     "url": "https://consensus.app/papers/details/48c20515a8b95107a2b5d1cd124bf963/?utm_source=claude_desktop",
                     "authors": "Yu-He Ke et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which setup improved their comprehension more?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-44",
+            "claim": "Pairing LLM explanations with an interactive visual map of the code improves comprehension over a chat-only assistant",
+            "grade": "moderate",
+            "boundary": "A within-subjects study with 16 participants against a widely used chat assistant, 2026, and a user study with 15 developers in which a hierarchical code map cut reliance on reading LLM responses by 79 percent, 2025. Both tools are author-built and the models are not named. Comprehension & Onboarding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "CodeVoyager: Integrating Interactive Visual Aids with LLMs for Code Comprehension",
+                    "url": "https://consensus.app/papers/details/be6335fe2692556c86103f871c12fcc5/?utm_source=claude_desktop",
+                    "authors": "Yeonjoon Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 60,
+                    "title": "Understanding Codebase like a Professional! Human–AI Collaboration for Code Comprehension",
+                    "url": "https://consensus.app/papers/details/03a7ee9dd5ed528c91a20c40ee61e66d/?utm_source=claude_desktop",
+                    "authors": "Jie Gao et al.",
                     "year": 2025
                 }
             ]
@@ -151711,6 +153411,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which tools raised productivity over the browser?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-50",
+            "claim": "Both an autocomplete assistant and a chat assistant raised productivity on Python tasks over coding with a web browser alone, and each produced its own usage pattern",
+            "grade": "moderate",
+            "boundary": "24 programmers, 2022 to 2023 Copilot autocomplete and a GPT-3 chat interface. One small study. `-25` grades which mode wins by task complexity. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Significant Productivity Gains through Programming with Large Language Models",
+                    "url": "https://consensus.app/papers/details/1afb96aa141056b9b773bb23aa995dd0/?utm_source=claude_desktop",
+                    "authors": "Thomas Weber et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which topic did the files rarely cover?": [
         {
             "area": "agentic_coding",
@@ -152858,6 +154577,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which work showed the largest reported savings?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-66",
+            "claim": "Reported AI time savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work and on planning and requirements",
+            "grade": "moderate",
+            "boundary": "GitHub Copilot on large proprietary code bases at one company, 2024, up to 50 percent on documentation and weak on C and C++ across several files, and a survey of 65 developers with a review, 2026, in which more than 70 percent reported halving the time for boilerplate and documentation. Reported savings. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Transforming Software Development: Evaluating the Efficiency and Challenges of GitHub Copilot in Real-World Projects",
+                    "url": "https://consensus.app/papers/details/dc5355621cca53b3af95a1030d0896c0/?utm_source=claude_desktop",
+                    "authors": "Ruchika Pandey et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 86,
+                    "title": "The State of Generative AI in Software Development: Insights from Literature and a Developer Survey",
+                    "url": "https://consensus.app/papers/details/6490c19956d8583797414d5e298e9d96/?utm_source=claude_desktop",
+                    "authors": "Vincent Gurgul et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which work suits agile less?": [
         {
             "area": "agile",
@@ -153726,6 +155471,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4ff05e32d7c4584c997f5321149de4bb/?utm_source=claude_desktop",
                     "authors": "Ismail Atasoy et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Whose feedback raised lab scores more?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-55",
+            "claim": "Instructor feedback on programming work raised lab scores more than AI-generated feedback on the same rubric, and students rated it more useful",
+            "grade": "moderate",
+            "boundary": "One randomized study in a Java course, 2024, LLM not named in the returned abstract. Gains held after control for initial knowledge. Learning & Skill Formation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Assessing student perceptions and use of instructor versus AI-generated feedback",
+                    "url": "https://consensus.app/papers/details/8ce2f80c9bf751d49271d21148fdafd8/?utm_source=claude_desktop",
+                    "authors": "Erkan Er et al.",
+                    "year": 2024
                 }
             ]
         }

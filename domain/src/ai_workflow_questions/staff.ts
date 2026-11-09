@@ -129,7 +129,205 @@ const aiWorkflowStaffQuestions = [
         explanation: 'The 26.08% figure pools three field experiments with 4,867 developers, carries a standard error of 10.3 ' +
             'points, and comes from experiments whose results varied. A meta-analysis finds enterprise effects smaller than ' +
             'lab effects. The number is real, and it is neither precise nor automatic.'
-    }
+    },
+    {
+        setup: 'In a 2024 enterprise trial at Google, engineers differ in how many hours a day they spend on code.',
+        question: 'Which engineers gained more speed from AI?',
+        a: 'Most planning hours',
+        b: 'Most meeting hours',
+        c: 'Most coding hours',
+        e: 'Most email hours',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Enterprise Trials'],
+        explanation: 'In a randomized trial with 96 Google engineers on one enterprise task, with 2024 internal tools, developers who spent more hours a day on code-related work gained more speed from AI. The same trial gives a gain of about 21% with a wide interval.'
+    },
+    {
+        setup: 'You pick which GitHub issues to try first with ChatGPT, based on 686 conversations that developers shared.',
+        question: 'Which issues does that evidence favor?',
+        a: 'Complex architectural issues',
+        b: 'Large cross-project refactors',
+        c: 'Simple, well-scoped issues',
+        e: 'Urgent security fixes',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Issue Resolution'],
+        explanation: 'In 686 developer conversations shared in GitHub issues, 2023 to 2024 ChatGPT helped most with code generation and library recommendations on simple, well-scoped issues, and less on complex issues that need project-specific understanding. The data cover only the conversations that developers chose to share.'
+    },
+    {
+        setup: 'You interview developers on your teams about where they deliberately limit their use of AI coding tools.',
+        question: 'Where do they hold back most?',
+        a: 'Writing documentation',
+        b: 'Boilerplate code',
+        c: 'Security-critical work',
+        e: 'Test scaffolding',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Accountability'],
+        explanation: 'Interviews with 11 developers in teams in 2026 found that they rely on AI mainly for low-complexity, low-accountability tasks and deliberately limit it in security-critical or system-defining work, because they hold responsibility for correctness. Self-report.'
+    },
+    {
+        setup: 'Your rollout plan quotes a 56% speed-up from a 2022 Copilot trial on a from-scratch HTTP server.',
+        question: 'What gain is likelier on your enterprise tasks?',
+        a: 'A larger gain',
+        b: 'An equal gain',
+        c: 'A smaller gain',
+        e: 'A certain loss',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Greenfield Tasks'],
+        explanation: 'Measured speed-ups are largest on bounded greenfield tasks: 55.8% on a from-scratch HTTP server with 2022 Copilot. On a complex enterprise task with 2024 Google internal tools the gain was about 21%, with a wide interval. The two designs differ in more than task type.'
+    },
+    {
+        setup: 'A systematic review of 39 studies, up to 2024, lists the gains that developers report from AI assistants.',
+        question: 'Which reported gain is among the most common?',
+        a: 'Improving system architecture',
+        b: 'Reducing meeting load',
+        c: 'Automating trivial tasks',
+        e: 'Accelerating team hiring',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Reported Gains'],
+        explanation: 'A systematic review of 39 studies to 2024 lists automation of trivial and repetitive tasks among the most reported gains, and a 2025 Copilot field study found developers valuing assistants most on monotonous, repetitive and structured tasks. These are reported gains and satisfaction, not measured speed.'
+    },
+    {
+        setup: 'Most tasks in your backlog change methods that depend on code in other classes.',
+        question: 'How will assistant accuracy compare with self-contained methods?',
+        a: 'Clearly higher',
+        b: 'Essentially equal',
+        c: 'Clearly lower',
+        e: 'Slightly higher',
+        mmr: 400,
+        tags: ['Task & Setting Fit', 'Context'],
+        explanation: 'Four 2023 assistants on 100 real Java methods lost accuracy sharply when a method depended on code outside its class, and 2024 Copilot solved 89.3% of easy LeetCode problems against 43.4% of hard ones. Accuracy falls as a task gets harder or reaches beyond the immediate class.'
+    },
+    {
+        setup: 'You design a programming course around a generative AI tool and must choose how students use it.',
+        question: 'Which approach produced better programming learning?',
+        a: 'Open use',
+        b: 'Peer-only use',
+        c: 'Structured design',
+        e: 'Answer-first use',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Course Design'],
+        explanation: 'Two studies found a structured teaching design around a generative AI tool producing better programming learning than open use: 111 seventh-graders with mind maps and a chatbot in 2025, and 124 undergraduates over seven weeks in 2026, with Hedges g of 0.80 on higher-order thinking and 0.36 on programming logic.'
+    },
+    {
+        setup: 'Since generative AI arrived, the project scores in your course have risen and bunched near the top.',
+        question: 'What has happened to how well the rubric separates students?',
+        a: 'Discriminates more',
+        b: 'Discriminates equally',
+        c: 'Discriminates less',
+        e: 'Discriminates perfectly',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Assessment'],
+        explanation: 'A retrospective comparison of one engineering course, 2021 to 2022 against 2023 to 2025, found project scores rising and bunching near the top after generative AI arrived, so the same rubric told students apart less well. The comparison is descriptive, with no control for other changes.'
+    },
+    {
+        setup: 'Your organization gives agentic coding assistants to early-career engineers and decides whether to add structured mentorship.',
+        question: 'What does a quasi-experiment link to mentorship?',
+        a: 'Slower competency',
+        b: 'Equal competency',
+        c: 'Faster competency',
+        e: 'Less tool use',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Mentorship'],
+        explanation: 'A 14-month quasi-experiment in a 200-engineer organization, 2025 to 2026, found early-career engineers who adopted agentic assistants without structured mentorship taking longer to reach competency than before AI, while a structured mentorship programme cut that time. It was not randomized, and the effect sizes are preliminary.'
+    },
+    {
+        setup: 'After ChatGPT 3.5 arrived, presumed plagiarism in an introductory programming course moved from answer sites to ChatGPT.',
+        question: 'How did exam losses relate to the plagiarism?',
+        a: 'Vanished entirely',
+        b: 'Doubled in size',
+        c: 'Stayed proportional',
+        e: 'Reversed direction',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Academic Integrity'],
+        explanation: 'Comparing semesters of one large course before and during 2023, presumed plagiarism rose and moved from answer sites to ChatGPT, and final-exam losses stayed proportional to the amount plagiarized. The loss per unit of plagiarism did not change. Plagiarism is inferred from markers.'
+    },
+    {
+        setup: 'You set an AI policy for engineers who learn a new library, and you want their skills preserved.',
+        question: 'What does the evidence say decides their learning?',
+        a: 'Tool access',
+        b: 'Model size',
+        c: 'Interaction pattern',
+        e: 'License tier',
+        mmr: 400,
+        tags: ['Learning & Skill Formation', 'Usage Patterns'],
+        explanation: 'Late-2025 randomized experiments found three of six interaction patterns preserving learning through cognitive engagement, and a GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat. How the assistant is used, not whether it is used, decides whether learning survives.'
+    },
+    {
+        setup: 'Your engineers ask an AI assistant more and their colleagues less. Interview studies report the cost practitioners see.',
+        question: 'What do practitioners say this weakens?',
+        a: 'Typing speed',
+        b: 'Build stability',
+        c: 'Peer learning',
+        e: 'Code formatting',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Team Knowledge'],
+        explanation: 'Three interview studies, 2025 to 2026, with 11 to 30 professionals each and ChatGPT-era and Copilot-era assistants, found practitioners reporting that consulting AI instead of colleagues weakens peer learning, mentoring and team communication. These are perceptions, not measured outcomes.'
+    },
+    {
+        setup: 'Your seniors now finish entry-level tickets themselves with generative AI instead of passing them to juniors.',
+        question: 'What do juniors and seniors say juniors lose?',
+        a: 'Job titles',
+        b: 'Tool access',
+        c: 'Productive struggle',
+        e: 'Meeting time',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Junior Developers'],
+        explanation: 'Interviews with 14 juniors and seniors in South Korea, and a 13-junior study, both 2026 preprints, describe generative AI absorbing entry-level tasks into senior-plus-AI workflows. That removes the productive struggle that juniors learned from. Perceptions only, assistants not named.'
+    },
+    {
+        setup: 'You give new hires an AI assistant so they ship features in an unfamiliar legacy codebase sooner.',
+        question: 'What does the assistant leave unimproved?',
+        a: 'Feature speed',
+        b: 'Typing volume',
+        c: 'Code understanding',
+        e: 'Commit count',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Comprehension'],
+        explanation: 'Two small studies with 2024 to 2025 Copilot found students faster on feature work in unfamiliar codebases, 34.9% faster on a legacy web application, with no gain in understanding of the code. Speed arrived without comprehension.'
+    },
+    {
+        setup: 'Your developers answer cross-codebase questions with a plain AI question-answering tool or with an agent that traces program flow.',
+        question: 'How did the flow-tracing agent compare?',
+        a: 'Slower, less familiar',
+        b: 'Faster, less familiar',
+        c: 'Faster, more familiar',
+        e: 'Slower, more familiar',
+        mmr: 400,
+        tags: ['Comprehension & Onboarding', 'Code Navigation'],
+        explanation: 'In a 2025 lab study on 2024 to 2025 models, an agent that traced program flow and returned annotated traces helped developers answer cross-codebase questions faster, and left them more familiar with the flow, than a plain AI question-answering tool. Both arms used AI.'
+    },
+    {
+        setup: 'You expect AI tools to free the time of your engineers for deeper work.',
+        question: 'What do experienced AI users report about freed time?',
+        a: 'Doing design work',
+        b: 'Taking extra rest',
+        c: 'Rising expectations',
+        e: 'Mentoring the team',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Time Allocation'],
+        explanation: 'Interviews with 21 experienced AI users and developers in 2026 found freed time partly absorbed by rising expectations and by learning and verification overheads, which left them faster but not freer. Qualitative.'
+    },
+    {
+        setup: 'You reshape engineering roles for a team that now uses AI assistants every day.',
+        question: 'Where does evidence say developer time shifts?',
+        a: 'Toward writing code',
+        b: 'Toward more meetings',
+        c: 'Toward verifying output',
+        e: 'Toward writing docs',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Workflow Change'],
+        explanation: 'A 2022 Copilot study found developers spending more time reviewing suggestions than writing code, and a 2025 to 2026 cohort of 95 engineers reported a shift from creation to verification, with 82% spending less time writing code.'
+    },
+    {
+        setup: 'A three-week pilot shows engineers rating AI tools more useful and enjoyable. You consider lighter code review.',
+        question: 'Does the pilot evidence justify lighter review?',
+        a: 'Justified, trust rose',
+        b: 'Justified, usefulness rose',
+        c: 'Unjustified, trust flat',
+        e: 'Unjustified, usefulness fell',
+        mmr: 400,
+        tags: ['Workload & Reliance', 'Adoption'],
+        explanation: 'In a randomized trial with a three-week diary study at a large company, 2024 tools, sustained use raised how useful and enjoyable developers found AI tools but did not change how trustworthy they found the generated code. Rising usefulness ratings are not evidence that the code deserves less review.'
+    },
 ];
 
 export default aiWorkflowStaffQuestions;
