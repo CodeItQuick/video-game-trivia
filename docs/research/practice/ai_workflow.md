@@ -2,8 +2,8 @@
 
 - **Area:** `ai_workflow`
 - **Banks:** `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-09
 
 This area was opened on 2026-10-31 by QUIZ-319, for the AI-Assisted Workflow
@@ -159,6 +159,7 @@ different results.
 | 4 | 2026-11-09 | L3 | 8 | QUIZ-413. Belief-aimed queries: 4 folklore rows (`-52`, `-54`, `-56`, `-61`), each beside the finding that corrects it, and 16 moderate claims (`-53`, `-55`, `-57` to `-60`, `-62` to `-71`). `-35` regraded to contested |
 | 5 | 2026-11-09 | L3 | 10 | QUIZ-414. Queries aimed at the two thinnest lines, Comprehension & Onboarding and Productivity & Measurement: 17 moderate claims (`-72` to `-88`). No folklore row and no regrade |
 | 6 | 2026-11-09 | L3 | 6 | QUIZ-415. Queries aimed at the three lines still below 16: 10 moderate claims (`-89` to `-98`). Every line at 16 or more. No folklore row and no regrade |
+| 7 | 2026-11-09 | L4 | 0 | QUIZ-416. Mapping pass: 40 of 40 questions key a strong or moderate claim, 61 keyable claims uncovered |
 
 ### Queries already run
 
@@ -206,6 +207,23 @@ Verbatim, so a later pass can target what these did not reach.
 - `developer dependence on AI tools during outages or when unavailable reliance habit formation study`
 
 ## Open gaps
+
+**L4 is reached (pass 7).** Every one of the forty questions keys a `strong` or
+`moderate` claim, and none keys a row graded below `moderate`. `-35`, the one
+row regraded to contested since the questions were written, keys no question.
+**61 keyable claims are uncovered**, listed by line below, and they are what
+the authoring rounds draw from:
+
+- **Productivity & Measurement**, 11: `-46`, `-47`, `-49`, `-64`, `-81`, `-82`, `-83`, `-84`, `-85`, `-86`, `-87`
+- **Task & Setting Fit**, 11: `-48`, `-50`, `-51`, `-66`, `-67`, `-68`, `-69`, `-71`, `-80`, `-97`, `-98`
+- **Learning & Skill Formation**, 15: `-33`, `-34`, `-36`, `-37`, `-38`, `-53`, `-55`, `-57`, `-58`, `-89`, `-90`, `-91`, `-92`, `-93`, `-94`
+- **Comprehension & Onboarding**, 12: `-42`, `-43`, `-44`, `-45`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`
+- **Workload & Reliance**, 12: `-39`, `-40`, `-41`, `-59`, `-60`, `-62`, `-63`, `-65`, `-70`, `-88`, `-95`, `-96`
+
+**The covered claims by line.** Productivity & Measurement: `-01`, `-02`,
+`-06`, `-26`, `-30`, `-32`. Task & Setting Fit: `-03`, `-04`, `-23` to `-25`.
+Learning & Skill Formation: `-10`, `-11`, `-14`. Comprehension & Onboarding:
+`-12`, `-17` to `-19`. Workload & Reliance: `-08`, `-09`, `-16`, `-29`.
 
 **Keyable claims by line, by hand count after pass 6.** Productivity &
 Measurement 17 (`-01`, `-02`, `-06`, `-26`, `-30`, `-32`, `-46`, `-47`, `-49`,

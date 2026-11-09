@@ -20910,8 +20910,20 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-416 · Map the AI-Assisted Workflow ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-413, QUIZ-415
+
+**Shipped:** 2026-11-09 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or on
+a contested row, so nothing was rewritten and no index moved. `-35`, regraded
+to contested at pass 4, keys no question. **61 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Productivity & Measurement 11, Task & Setting Fit 11, Learning & Skill
+Formation 15, Comprehension & Onboarding 12, Workload & Reliance 12. The line
+of each row comes from the pass 6 hand count. The validator names each
+uncovered claim as a warning and passes. `validate-citation-wiring.mjs`
+passes, and the entry diff reads **0 added, 0 changed, 0 removed**.
+Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -24631,7 +24643,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
+| QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-419 | Grow the AI-Assisted Workflow bank, round 2 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
