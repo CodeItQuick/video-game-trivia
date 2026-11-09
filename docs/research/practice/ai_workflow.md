@@ -3,7 +3,7 @@
 - **Area:** `ai_workflow`
 - **Banks:** `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-11-09
 
 This area was opened on 2026-10-31 by QUIZ-319, for the AI-Assisted Workflow
@@ -84,7 +84,7 @@ different results.
 | ai_workflow-32 | Task-level gains attenuate sharply along the production chain: a 180 percent increase in commits becomes 50 percent more projects and 30 percent more releases | moderate | Over 100,000 developers with usage telemetry, matched event study, across generations of AI coding tools to 2026. Consistent with human review being the binding constraint. Moved from `prompting-24` on 2026-11-09 by QUIZ-493 | [43] | `staff.ts#8:key` |
 | ai_workflow-33 | Students who coded with a chat assistant scored higher on the tasks but recalled less of the material afterwards, and claimed less of the submitted code as their own | moderate | 55 undergraduates on introductory C tasks with ChatGPT-4.5 against web search, 2026: 89 against 69 percent on the tasks, 41 against 53 percent recall at once and 39 against 52 percent after 48 hours, 45 against 81 percent of the code claimed as their own. A 2026 ChatGPT study on decomposition and abstraction found the faster completion did not carry over to a retention test within a week. Students, not professionals. Learning & Skill Formation | [44][45] | — |
 | ai_workflow-34 | Learners rate an assistant that gives full solutions as easier and more helpful than a hint-only tutor, although neither one produces more learning than no AI | moderate | One three-arm randomized trial with 275 CS1 students, 2024 to 2025 ChatGPT against a scaffolded tutor that withholds solutions. Only the hint-only tutor raised intrinsic motivation. The authors call the preference a comfort trap. Learning & Skill Formation | [12] | — |
-| ai_workflow-35 | Learners who bring more prior knowledge or engage critically with the assistant keep more of what they practised with it | moderate | Novices aged 10 to 17 with 2022 Codex: higher pre-test scores predicted better retention one week later only for those who had Codex access. A 2023 to 2024 ChatGPT quasi-experiment found high performers critiquing and engaging with AI output while low performers offloaded. Learners, not professionals. Learning & Skill Formation | [13][41] | — |
+| ai_workflow-35 | Learners who bring more prior knowledge or engage critically with the assistant keep more of what they practised with it | contested | Novices aged 10 to 17 with 2022 Codex: higher pre-test scores predicted better retention one week later only for those who had Codex access. A 2023 to 2024 ChatGPT quasi-experiment found high performers critiquing and engaging with AI output while low performers offloaded. Regraded at pass 4: a 2024 paper with three studies in coding classes found students without prior domain knowledge gaining more from LLM access. The outcome decides it, retention after practice against learning gain with access. The engagement half is `-14`. Learners, not professionals. Learning & Skill Formation | [13][41][69] | — |
 | ai_workflow-36 | A structured teaching design around a generative AI tool produces better programming learning than open use of the same kind of tool | moderate | 111 seventh-grade students, mind maps combined with a chatbot against a plain chatbot, 2025, and 124 undergraduates over seven weeks with a structured framework, 2026: Hedges g 0.80 on higher-order thinking and 0.36 on programming logic. Models not named in the returned abstracts. `-14` grades the individual interaction pattern, this row grades the course design. Learning & Skill Formation | [46][47] | — |
 | ai_workflow-37 | After generative AI became available, programming project scores rose and bunched near the top, so the same rubric told students apart less well | moderate | One retrospective comparison of an engineering course, 2021 to 2022 against 2023 to 2025, tools not named. Descriptive, with no control for other changes between terms. The trial in `-34` also found performance no longer tracking understanding. Learning & Skill Formation | [48][12] | — |
 | ai_workflow-38 | Early-career engineers who adopted agentic coding assistants without structured mentorship took longer to reach competency than before AI, and a structured mentorship programme cut that time | moderate | One 14-month quasi-experiment in a 200-engineer organization, 2025 to 2026, tools not named: 25 percent longer without mentorship and 41 percent shorter with it, against pre-AI baselines. Not randomized, and the authors call the effect sizes preliminary. Do not key a number from it. Learning & Skill Formation | [49] | — |
@@ -101,6 +101,26 @@ different results.
 | ai_workflow-49 | On a feature task in an unfamiliar Java web application, AI assistance cut median completion time by 30.7 percent, and habitual AI users gained an estimated 55.9 percent | moderate | 151 participants, 95 percent professional, 2026, assistants such as Copilot and Cursor. Phase 1 of the study is observational, not randomized. The maintainability result of phase 2 stays with `prompting-27`. Productivity & Measurement | [64] | — |
 | ai_workflow-50 | Both an autocomplete assistant and a chat assistant raised productivity on Python tasks over coding with a web browser alone, and each produced its own usage pattern | moderate | 24 programmers, 2022 to 2023 Copilot autocomplete and a GPT-3 chat interface. One small study. `-25` grades which mode wins by task complexity. Task & Setting Fit | [65] | — |
 | ai_workflow-51 | Developers most want to delegate writing tests and natural-language artifacts such as docstrings to an AI assistant, and they name trust, company policy and missing project context as reasons not to use one | moderate | A survey of 481 programmers on five activities, 2023 assistants. Preferences, not measured gains. `-24` grades where developers find value. Task & Setting Fit | [66] | — |
+| ai_workflow-52 | A learner's own sense of how much an AI assistant taught them is a reliable guide to what they learned | folklore | Searched for and contradicted. In a paper with three studies of coding classes the self-perceived learning benefit of an LLM exceeded the measured one, struggling novices with 2023 generative AI finished believing they had done better than they had, an operating-systems course found a calibration gap behind correct-looking code, and a semester-long grounded theory found readiness perceived above independent capability. 2023 to 2026 chat assistants. Serves Learning & Skill Formation | [69][70][71][72] | — |
+| ai_workflow-53 | Learners who use an LLM overestimate what it did for them: the self-perceived learning benefit exceeds the measured benefit, and struggling novices finish with an illusion of competence | moderate | One paper with three studies in university coding classes, observational and experimental, 2023 to 2024 LLMs, and 21 observed lab sessions with novices and 2023 generative AI tools. Students, not professionals. `-06` grades the same gap for speed. Learning & Skill Formation | [69][70] | — |
+| ai_workflow-54 | The AI assistant that learners find most helpful is the one that teaches them most | folklore | Searched for and contradicted. Students rated unrestricted ChatGPT easier and more helpful than a hint-only tutor, and neither raised learning (`-34`). High-school students who expected ChatGPT to help reported it fell short, and the ChatGPT group scored lower on learning achievement than the conventional group. 2023 to 2025 ChatGPT. Serves Learning & Skill Formation | [12][73] | — |
+| ai_workflow-55 | Instructor feedback on programming work raised lab scores more than AI-generated feedback on the same rubric, and students rated it more useful | moderate | One randomized study in a Java course, 2024, LLM not named in the returned abstract. Gains held after control for initial knowledge. Learning & Skill Formation | [74] | — |
+| ai_workflow-56 | An AI assistant can replace a human pair-programming partner | folklore | Searched for and contradicted. Two sources name the claim before testing it. Human pairs gave the most collaboration and social presence, novices paired with Copilot lost more of their first advantage on a one-week retest, and developers scrutinized Copilot's suggestions less than a human partner's. GPT-3.5 Turbo, Claude 3 Opus and Copilot, 2023 to 2026. Serves Learning & Skill Formation | [75][76][77][78] | — |
+| ai_workflow-57 | Pairing with an AI assistant raised student performance and motivation over working alone, but gave less sense of collaboration and social presence than a human partner | moderate | 234 undergraduates over two years, GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024 with no difference between them, and 39 students over a semester with Copilot and ChatGPT, where pairs with AI scored highest and solo students with AI lowest. Students turned to the AI for syntax and to the human for ideas. Learning & Skill Formation | [75][78] | — |
+| ai_workflow-58 | Novices who programmed with Copilot did better at first but lost more of that advantage on a retest a week later than novices who paired with a person | moderate | 22 participants under time pressure, 2026, GitHub Copilot. A small study. The emotional effect of the human partner was also more positive. Learning & Skill Formation | [76] | — |
+| ai_workflow-59 | Developers accept an AI pair programmer's suggestions with less scrutiny than a human partner's, while knowledge transfer happens about as often | moderate | Developer pairs without AI against single developers with GitHub Copilot on one task, 2025. One study. Reliance while authoring, not a review task. Workload & Reliance | [77] | — |
+| ai_workflow-60 | Adding a human peer to a human-AI pair cut reliance on AI-generated code and raised collaborative learning and social presence | moderate | A within-subjects study with 20 participants, 2026, model not named. The effect was strongest when the AI was shared, which raised the felt responsibility to understand a suggestion before using it. Workload & Reliance | [79] | — |
+| ai_workflow-61 | A developer's confidence in how well they checked AI-written code reflects how well it was checked | folklore | Searched for and contradicted. Among 527 researchers who code, confidence in their evaluation tracked trust in the tool and in themselves, not the check they used. Among 294 students, interviews showed checking that differed from the self-reported practice, including checks handed to another AI. 2025 to 2026 assistants. Serves Workload & Reliance | [80][81] | — |
+| ai_workflow-62 | When researchers check AI-written code, most simply run it, automated tests and review by another person are rare, and less experienced programmers trust the AI more than themselves | moderate | 527 free-text accounts from a 2025 survey of researchers who code, mostly at US universities. Use cases and checks varied little with experience, confidence did. Not professional software teams. Workload & Reliance | [80] | — |
+| ai_workflow-63 | Students who believe that further checking of AI code is unnecessary check it line by line less and practise less without AI, while the number of tasks they hand to AI says nothing about their checking | moderate | 294 computer-science students at one university with robustness checks and 11 interviews, 2026. Cross-sectional and self-reported. Workload & Reliance | [81] | — |
+| ai_workflow-64 | Perceived productivity with an AI assistant follows how much generated code is accepted, and is highest among inexperienced users and those who skip tests, review and version control | moderate | 868 scientists who program, 2025, mostly with general-purpose chat tools, and a GitHub Copilot study, 2022, in which the acceptance rate drove perceived productivity more than how long completions persisted. What acceptance itself means stays with `ai_code_review`. Productivity & Measurement | [82][83] | — |
+| ai_workflow-65 | Across four companies, Copilot users cut the share of time spent coding by about 3 percent on average, with ticket size down 16 percent and cycle time down 8 percent, and the benefit varied by company | moderate | Engineering-platform data from four companies with a control group, 2023 to 2024 Copilot. One company moved up to 17 percent of effort from maintenance to product work. Workload & Reliance | [84] | — |
+| ai_workflow-66 | Reported AI time savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work and on planning and requirements | moderate | GitHub Copilot on large proprietary code bases at one company, 2024, up to 50 percent on documentation and weak on C and C++ across several files, and a survey of 65 developers with a review, 2026, in which more than 70 percent reported halving the time for boilerplate and documentation. Reported savings. Task & Setting Fit | [85][86] | — |
+| ai_workflow-67 | Developers use a code assistant mostly to go faster on what they already know how to do, and much less to explore or brainstorm a solution | moderate | A grounded theory of 20 programmers with 2022 Copilot that found acceleration and exploration modes, and a survey of 410 developers, 2023, who used assistants to save keystrokes, finish faster and recall syntax and less to brainstorm. Task & Setting Fit | [87][39] | — |
+| ai_workflow-68 | AI coding help succeeds far more often in mainstream languages and frameworks than in niche ones | moderate | Thousands of algorithmic tasks and hundreds of framework-selection tasks, 2025 models, a model experiment and not a developer study, and the 2024 Copilot field evaluation in `-66`, where C and C++ work lagged. Task & Setting Fit | [88][85] | — |
+| ai_workflow-69 | Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone, and several candidate translations changed the work more than better ones did | moderate | 32 software engineers with a 2021 code translation model, before chat assistants. One study. Task & Setting Fit | [89] | — |
+| ai_workflow-70 | In real IDE chat sessions, developers hand diagnosis, comprehension and validation to the AI instead of engaging with the code directly, and refine the output step by step | moderate | 74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, committed to public repositories, 2025 to 2026. Descriptive. The plans and constraints that developers write for the AI stay with `agent_specs`. Workload & Reliance | [90] | — |
+| ai_workflow-71 | Professional engineers use ChatGPT more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code | moderate | 24 professionals observed over one week of their own work, 2023 ChatGPT. Small and short. Task & Setting Fit | [91] | — |
 
 ## Research log
 
@@ -109,6 +129,7 @@ different results.
 | 1 | 2026-10-31 | L1 | 4 | 25 claims enumerated from productivity, learning, onboarding and task-type queries |
 | 2 | 2026-10-31 | L2 | 4 | 6 claims, including 5 folklore and 3 contested rows, and every claim graded; one query aimed at practitioner belief |
 | 3 | 2026-11-09 | L3 | 8 | QUIZ-412. Boundary queries on the contested rows and the thin lines: 19 moderate claims (`-33` to `-51`). `-05`, `-13` and `-21` stay contested with the deciding moderator logged, and `-27` gained corroboration |
+| 4 | 2026-11-09 | L3 | 8 | QUIZ-413. Belief-aimed queries: 4 folklore rows (`-52`, `-54`, `-56`, `-61`), each beside the finding that corrects it, and 16 moderate claims (`-53`, `-55`, `-57` to `-60`, `-62` to `-71`). `-35` regraded to contested |
 
 ### Queries already run
 
@@ -130,41 +151,61 @@ Verbatim, so a later pass can target what these did not reach.
 - `professional developers program comprehension with LLM assistant unfamiliar code controlled experiment code understanding questions`
 - `AI coding assistant debugging versus test writing versus documentation tasks measured benefit differs by activity`
 - `software developers burnout well-being cognitive load after adopting generative AI tools survey moderators`
+- `illusion of competence students overestimate their programming understanding after using AI assistance perceived versus actual learning`
+- `pair programming with an AI assistant compared with human pair programming empirical comparison`
+- `share of code written by AI as a measure of developer productivity misleading metric acceptance rate validity`
+- `newcomers rely on ChatGPT instead of documentation and mentors onboarding open source misconceptions evidence`
+- `expectation that AI coding tools free developers for creative higher-level work versus observed time allocation and workload`
+- `developers assume AI assistant handles complex unfamiliar codebase tasks well; empirical performance on large real-world repositories versus small tasks`
+- `developers report carefully checking AI-generated code but observed behavior shows little verification self-report versus behavior`
+- `AI assistant benefit when programming in an unfamiliar language or framework versus familiar one experiment`
 
 ## Open gaps
 
-**Keyable claims by line, by hand count after pass 3.** Productivity &
-Measurement 9 (`-01`, `-02`, `-06`, `-26`, `-30`, `-32`, `-46`, `-47`, `-49`),
-Task & Setting Fit 8 (`-03`, `-04`, `-23` to `-25`, `-48`, `-50`, `-51`),
-Learning & Skill Formation 9 (`-10`, `-11`, `-14`, `-33` to `-38`),
+**Keyable claims by line, by hand count after pass 4.** Productivity &
+Measurement 10 (`-01`, `-02`, `-06`, `-26`, `-30`, `-32`, `-46`, `-47`, `-49`,
+`-64`), Task & Setting Fit 13 (`-03`, `-04`, `-23` to `-25`, `-48`, `-50`,
+`-51`, `-66` to `-69`, `-71`), Learning & Skill Formation 12 (`-10`, `-11`,
+`-14`, `-33`, `-34`, `-36` to `-38`, `-53`, `-55`, `-57`, `-58`),
 Comprehension & Onboarding 8 (`-12`, `-17` to `-19`, `-42` to `-45`), Workload
-& Reliance 7 (`-08`, `-09`, `-16`, `-29`, `-39` to `-41`). 41 keyable claims
-against a gate of 80. Pass 3 measured 2.4 keyable claims a query.
+& Reliance 13 (`-08`, `-09`, `-16`, `-29`, `-39` to `-41`, `-59`, `-60`, `-62`,
+`-63`, `-65`, `-70`). 56 keyable claims against a gate of 80. Pass 3 measured
+2.4 keyable claims a query and pass 4 measured 2.0, with 0.5 folklore rows a
+query.
 
-**Left to other ledgers at pass 3, under ADR 0003.** Prompt patterns that
+**Folklore per line after pass 4.** Productivity & Measurement 3 (`-07`,
+`-27`, `-28`), Learning & Skill Formation 4 (`-15`, `-52`, `-54`, `-56`),
+Comprehension & Onboarding 1 (`-20`), Workload & Reliance 1 (`-61`), Task &
+Setting Fit 0. The onboarding and task-fit queries at pass 4 returned no
+source that names a belief and then tests it, and no row was made to fill
+the gap. `-28` serves Productivity & Measurement through `staff.ts#3`.
+
+**Left to other ledgers at passes 3 and 4, under ADR 0003.** Prompt patterns that
 improved code comprehension for 30 professionals belong to `prompting`. Junior
 and senior delegation to agentic AI, and professionals who control agents
 rather than vibe, belong to `agentic_coding`. Test-driven intent clarification
 and the difficulty of correcting LLM-generated code in exams belong to
-`ai_code_review`. No other ledger was edited.
+`ai_code_review`. At pass 4, the 2x-mandate study and the study of
+programmers judging generated assertions were already sources in
+`ai_code_review`, and a source on whole-codebase generation was left to
+`vibe_coding`. No other ledger was edited.
 
 **Skill atrophy in professionals is still unreached.** The query aimed at it
 returned only two perspective papers and student studies. `-38` is the
 nearest, and it measures time to competency, not loss of a held skill.
 
-**Folklore is thin and one row rests on one article.** `-28` cites a
-practitioner article with one citation. `-27` gained corroboration at pass 3.
-Beliefs worth aiming at next, none searched:
+**One folklore row rests on one article.** `-28` cites a practitioner
+article with one citation. Beliefs still worth aiming at, none searched:
 
 - that AI tools make code review faster for the team, not only for the author
 - that junior developers no longer need to learn to write code by hand
 - that an agent left running unattended saves the developer's time
-- that pair programming with AI replaces pair programming with a person
 
 **The contested rows had their boundary tested at L3 and stay contested.**
 `-05` (who gains) splits on the measure, `-13` (harm on withdrawal) on the
 outcome measured, and `-21` (entry-level hiring) on the country and the data
-source. Each row names its moderator.
+source. Each row names its moderator. `-35` (prior knowledge and
+retention) became contested at pass 4 and splits on the outcome measured.
 
 **Agentic workflows are thin.** Only `-19`, `-20` and `-22` concern agents, and
 `agentic_coding` is the branch that owns agent behavior. Leave agent capability
@@ -175,8 +216,8 @@ claim is bound to the generation it measured, and a question written from a
 2022 Copilot number must say so.
 
 **Questions.** All 40 questions key a `strong` or `moderate` claim. No question
-was left unkeyed. Uncovered keyable claims: `-33` to `-51`, added at pass 3
-and waiting for the E32 rounds. `-04`, `-16`, `-17`, `-24`
+was left unkeyed. Uncovered keyable claims: the keyable rows from `-33` to
+`-71`, added at passes 3 and 4 and waiting for the E32 rounds. `-04`, `-16`, `-17`, `-24`
 and `-32` key one question each. QUIZ-493 rewrote `junior.ts#7`, `mid.ts#6` and
 `staff.ts#8` in place to key `-29`, `-25` and `-32`.
 
@@ -250,3 +291,26 @@ and `-32` key one question each. QUIZ-493 rewrote `junior.ts#7`, `mid.ts#6` and
 66. [Using AI-Based Coding Assistants in Practice: State of Affairs, Perceptions, and Ways Forward](https://consensus.app/papers/details/357c1b8d82ff58eba6b7051d710c6a8e/?utm_source=claude_desktop) (Agnia Sergeyuk et al., 2024, 162 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2024.107610)
 67. [Labour Market Implications of Generative AI in an Emerging Economy: The Case of Türkiye](https://consensus.app/papers/details/3d33ac0d4bf35ce7ad2803ed4193d659/?utm_source=claude_desktop) (Burcu Gürcihan et al., 2026, 1 citations, Science, Technology and Society, DOI: 10.1177/09717218261480259)
 68. [Assessing early labour market effects of generative AI: evidence from population data](https://consensus.app/papers/details/45f1ad9d51905b4ba76502742704978f/?utm_source=claude_desktop) (A. Kauhanen et al., 2025, 5 citations, Applied Economics Letters, DOI: 10.1080/13504851.2025.2513973)
+69. [AI Meets the Classroom: When Does ChatGPT Harm Learning?](https://consensus.app/papers/details/389d301aa6f25b8fbba061f4f144de4c/?utm_source=claude_desktop) (Matthias Lehmann et al., 2024, 34 citations, ArXiv, DOI: 10.48550/arxiv.2409.09047)
+70. [The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers](https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop) (James Prather et al., 2024, 284 citations, ICER 2024, DOI: 10.1145/3632620.3671116)
+71. [When Performance is Not Learning: Evidence from Generative AI Use in Operating Systems Education](https://consensus.app/papers/details/4f7d25d577df5c029c44cb4f6a4f62b5/?utm_source=claude_desktop) (Daniel Silveira, 2026, 0 citations, ITiCSE 2026, DOI: 10.1145/3803401.3812012)
+72. [Tool, tutor, or crutch?: A grounded theory of cognitive scaffolding and offloading in AI-assisted programming education](https://consensus.app/papers/details/6b833d2249b35454ad2d8d16d5b1ad28/?utm_source=claude_desktop) (Dan-Dan Liu et al., 2026, 20 citations, International Journal of STEM Education, DOI: 10.1186/s40594-025-00592-w)
+73. [The effectiveness of ChatGPT in assisting high school students in programming learning: evidence from a quasi-experimental research](https://consensus.app/papers/details/71551a92fd0c5e8997bfc97bb7f82965/?utm_source=claude_desktop) (Tzu-Chi Yang et al., 2025, 85 citations, Interactive Learning Environments, DOI: 10.1080/10494820.2025.2450659)
+74. [Assessing student perceptions and use of instructor versus AI-generated feedback](https://consensus.app/papers/details/8ce2f80c9bf751d49271d21148fdafd8/?utm_source=claude_desktop) (Erkan Er et al., 2024, 121 citations, Br. J. Educ. Technol., DOI: 10.1111/bjet.13558)
+75. [The impact of AI-assisted pair programming on student motivation, programming anxiety, collaborative learning, and programming performance: a comparative study with traditional pair programming and individual approaches](https://consensus.app/papers/details/631a48923c53598faea560e7409bc492/?utm_source=claude_desktop) (Guang-Rui Fan et al., 2025, 124 citations, International Journal of STEM Education, DOI: 10.1186/s40594-025-00537-3)
+76. [Fast and Forgettable: A Controlled Study of Novices' Performance, Learning, Workload, and Emotion in AI-Assisted and Human Pair Programming Paradigms](https://consensus.app/papers/details/1a7173d8ae66552b8d6e8d3badcfd787/?utm_source=claude_desktop) (Nicholas Gardella et al., 2026, 0 citations, ICER 2026, DOI: 10.48550/arxiv.2604.18538)
+77. [An Empirical Study of Knowledge Transfer in AI Pair Programming](https://consensus.app/papers/details/d19e3d0eb6a25f5d9e2fc4f68f29a581/?utm_source=claude_desktop) (Alisa Welter et al., 2025, 5 citations, ASE 2025, DOI: 10.1109/ase63991.2025.00022)
+78. [Will Your Next Pair Programming Partner Be Human? An Empirical Evaluation of Generative AI as a Collaborative Teammate in a Semester-Long Classroom Setting](https://consensus.app/papers/details/a7f088b008db5500a7620c64da070225/?utm_source=claude_desktop) (Wenhan Lyu et al., 2025, 22 citations, Learning @ Scale 2025, DOI: 10.1145/3698205.3729544)
+79. [Human-Human-AI Triadic Programming: Uncovering the Role of AI Agent and the Value of Human Partner in Collaborative Learning](https://consensus.app/papers/details/d2dca324e9c359dabce03c1e517a0797/?utm_source=claude_desktop) (T. Daryanto et al., 2026, 8 citations, CHI 2026, DOI: 10.1145/3772318.3791773)
+80. [How Researchers Use and Verify AI Coding Assistants: Tasks and Validation Practices in Scientific Programming](https://consensus.app/papers/details/569a14b1a80d5226a37d0c6b4770abb9/?utm_source=claude_desktop) (Gabrielle O'Brien et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2609.22049)
+81. [Examining Computer-Science Students’ Metacognitive Beliefs and Reported Practices in Verifying AI-Generated Code: A Concurrent Mixed-Methods Study](https://consensus.app/papers/details/96e0f77c45e15f9e9f09b611fa754b0e/?utm_source=claude_desktop) (Shan-Shan Li et al., 2026, 0 citations, Journal of Intelligence, DOI: 10.3390/jintelligence14100232)
+82. [A survey of generative AI adoption and perceived productivity among scientists who program](https://consensus.app/papers/details/adbef492e3565f48b913da87e5f8ac9d/?utm_source=claude_desktop) (Gabrielle O'Brien et al., 2025, 8 citations, ArXiv, DOI: 10.48550/arxiv.2512.19644)
+83. [Productivity assessment of neural code completion](https://consensus.app/papers/details/85826cc2ec1c5832b06ccac8d4b18ca9/?utm_source=claude_desktop) (Albert Ziegler et al., 2022, 343 citations, MAPS 2022, DOI: 10.1145/3520312.3534864)
+84. [Impact of AI-tooling on the Engineering Workspace](https://consensus.app/papers/details/b856f56d64d85af1b450f90bffbd0fb3/?utm_source=claude_desktop) (Lena Chretien et al., 2024, 4 citations, ArXiv, DOI: 10.48550/arxiv.2406.07683)
+85. [Transforming Software Development: Evaluating the Efficiency and Challenges of GitHub Copilot in Real-World Projects](https://consensus.app/papers/details/dc5355621cca53b3af95a1030d0896c0/?utm_source=claude_desktop) (Ruchika Pandey et al., 2024, 54 citations, ArXiv, DOI: 10.48550/arxiv.2406.17910)
+86. [The State of Generative AI in Software Development: Insights from Literature and a Developer Survey](https://consensus.app/papers/details/6490c19956d8583797414d5e298e9d96/?utm_source=claude_desktop) (Vincent Gurgul et al., 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2603.16975)
+87. [Grounded Copilot: How Programmers Interact with Code-Generating Models](https://consensus.app/papers/details/023dbe0c21ac544f87a21f352c7263ee/?utm_source=claude_desktop) (Shraddha Barke et al., 2022, 735 citations, Proceedings of the ACM on Programming Languages, DOI: 10.1145/3586030)
+88. [The Matthew Effect of AI Programming Assistants: A Hidden Bias in Software Evolution](https://consensus.app/papers/details/f14dd2c6ac1a57f688046884caadabd1/?utm_source=claude_desktop) (Fei Gu et al., 2025, 7 citations, ArXiv, DOI: 10.48550/arxiv.2509.23261)
+89. [Better Together? An Evaluation of AI-Supported Code Translation](https://consensus.app/papers/details/e3798c25dbfd5a1babfa26aa69b3f934/?utm_source=claude_desktop) (Justin D. Weisz et al., 2022, 95 citations, IUI 2022, DOI: 10.1145/3490099.3511157)
+90. [Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions](https://consensus.app/papers/details/be53f8f1a48755b5b6f553e577e118d1/?utm_source=claude_desktop) (Ningzhi Tang et al., 2026, 20 citations, ASE 2026, DOI: 10.1145/3832783.3834377)
+91. [Beyond Code Generation: An Observational Study of ChatGPT Usage in Software Engineering Practice](https://consensus.app/papers/details/b93446112bc751039f911c7a97a0895b/?utm_source=claude_desktop) (Ranim Khojah et al., 2024, 132 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3660788)

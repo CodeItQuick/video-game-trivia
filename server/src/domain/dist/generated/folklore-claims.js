@@ -752,6 +752,26 @@ exports.folkloreByArea = {
             "claimId": "ai_workflow-28",
             "claim": "Code generation speeds up most of a developer's job",
             "boundary": "Searched for and contradicted: developers spend about 14 percent of their time writing code. Weak sourcing: one practitioner article. `code_quality-84` cites the same article for a different claim, lines of code as a measure, which stays there"
+        },
+        {
+            "claimId": "ai_workflow-52",
+            "claim": "A learner's own sense of how much an AI assistant taught them is a reliable guide to what they learned",
+            "boundary": "Searched for and contradicted. In a paper with three studies of coding classes the self-perceived learning benefit of an LLM exceeded the measured one, struggling novices with 2023 generative AI finished believing they had done better than they had, an operating-systems course found a calibration gap behind correct-looking code, and a semester-long grounded theory found readiness perceived above independent capability. 2023 to 2026 chat assistants. Serves Learning & Skill Formation"
+        },
+        {
+            "claimId": "ai_workflow-54",
+            "claim": "The AI assistant that learners find most helpful is the one that teaches them most",
+            "boundary": "Searched for and contradicted. Students rated unrestricted ChatGPT easier and more helpful than a hint-only tutor, and neither raised learning (`-34`). High-school students who expected ChatGPT to help reported it fell short, and the ChatGPT group scored lower on learning achievement than the conventional group. 2023 to 2025 ChatGPT. Serves Learning & Skill Formation"
+        },
+        {
+            "claimId": "ai_workflow-56",
+            "claim": "An AI assistant can replace a human pair-programming partner",
+            "boundary": "Searched for and contradicted. Two sources name the claim before testing it. Human pairs gave the most collaboration and social presence, novices paired with Copilot lost more of their first advantage on a one-week retest, and developers scrutinized Copilot's suggestions less than a human partner's. GPT-3.5 Turbo, Claude 3 Opus and Copilot, 2023 to 2026. Serves Learning & Skill Formation"
+        },
+        {
+            "claimId": "ai_workflow-61",
+            "claim": "A developer's confidence in how well they checked AI-written code reflects how well it was checked",
+            "boundary": "Searched for and contradicted. Among 527 researchers who code, confidence in their evaluation tracked trust in the tool and in themselves, not the check they used. Among 294 students, interviews showed checking that differed from the self-reported practice, including checks handed to another AI. 2025 to 2026 assistants. Serves Workload & Reliance"
         }
     ],
     "prompting": [

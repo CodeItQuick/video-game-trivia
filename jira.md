@@ -20788,7 +20788,32 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-413 · Harvest the folklore the AI-Assisted Workflow distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-09 as pass 4 of `docs/research/practice/ai_workflow.md`.
+Eight queries aimed at the disconnect between belief and evidence, 23 new
+sources, **four folklore rows** (`-52`, `-54`, `-56`, `-61`), each beside the
+finding that corrects it, and **16 keyable findings** banked on the way. The
+beliefs: that a learner's sense of what AI taught them is reliable, that the
+assistant learners find most helpful teaches most, that an AI can replace a
+human pair-programming partner, and that confidence in a check of AI code
+reflects the check. `-35` was regraded to contested, because a 2024 paper
+found the prior-knowledge effect reversed on a different outcome. Left to
+other ledgers, none edited: the 2x-mandate study and the assertion-judging
+study were already in `ai_code_review`, and whole-codebase generation goes
+to `vibe_coding`. Folklore goes from 5 to 9, keyable from 41 to 56.
+**Folklore per line:** Productivity & Measurement 3, Task & Setting Fit 0,
+Learning & Skill Formation 4, Comprehension & Onboarding 1, Workload &
+Reliance 1. The onboarding and task-fit queries returned no source that names
+a belief and then tests it, and no row was made to fill them.
+**Keyable claims per line, by hand count:** Productivity & Measurement 10,
+Task & Setting Fit 13, Learning & Skill Formation 12, Comprehension &
+Onboarding 8, Workload & Reliance 13. Measured rate: 2.0 keyable claims a
+query, 0.5 folklore rows a query. `claim-budget.mjs` still reports 6, 5, 3,
+4 and 4, because the new rows key nothing yet. Citations unchanged:
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+`folklore-claims.ts` regenerated with the four rows. Domain 540 and server
+329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 5 folklore rows serve forty questions today, and 400 questions need
@@ -24552,7 +24577,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-410 | Group the AI-Assisted Workflow bank into categories                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-411 | Hold the AI-Assisted Workflow tiers level and ratchet a per-category floor                                                    | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
-| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
