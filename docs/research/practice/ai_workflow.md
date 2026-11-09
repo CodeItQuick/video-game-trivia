@@ -3,7 +3,7 @@
 - **Area:** `ai_workflow`
 - **Banks:** `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-09
 
 This area was opened on 2026-10-31 by QUIZ-319, for the AI-Assisted Workflow
@@ -138,6 +138,16 @@ different results.
 | ai_workflow-86 | Developers who adopted Copilot were more active by commit metrics than non-users before adoption, and their commit activity did not change significantly after it, while they reported higher productivity | moderate | One public-sector agile organization, 26,317 commits from 25 users and 14 non-users over two years, 2023 to 2025 Copilot, with 13 interviews. Small groups. The selection effect shows why a comparison of users against non-users overstates the gain. Productivity & Measurement | [107] | — |
 | ai_workflow-87 | Within the same engineer, weeks of heavy Copilot use completed about 40 percent more pull requests than weeks without it at the same coding time, with diminishing returns at high use | moderate | 43 weeks of telemetry from 16,223 Microsoft engineers, 2025 to 2026 GitHub Copilot, with engineer fixed effects and seven robustness tests. Observational, a preprint from the vendor's parent company, and pull requests are an output proxy. Productivity & Measurement | [108] | — |
 | ai_workflow-88 | Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer | moderate | 21 interviews with experienced AI users and developers in Romania, 2026, tools not named. Qualitative. Agrees with `-09` on the verification load. Workload & Reliance | [109] | — |
+| ai_workflow-89 | Process-oriented metacognitive prompts delivered alongside AI help improved novices' planning, debugging and task performance in Python courses | moderate | Two randomized trials, 2026: 40 students using customized ChatGPT with or without the prompts, and 122 undergraduates with an AI agent that prompted from activity logs against a control. Learners, not professionals. `-14` grades the interaction pattern, and this row grades a prompt added to it. Learning & Skill Formation | [110][111] | — |
+| ai_workflow-90 | Novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later in problem solving and rated it less useful, while their self-regulation strategies did not predict their AI use | moderate | One repeated-measures study across a semester of introductory programming, 2024, ChatGPT-era tools. Correlational, so the higher grades of light users likely reflect prior ability. Learning & Skill Formation | [112] | — |
+| ai_workflow-91 | A generative AI hint tool with graded scaffolds, from flowcharts to full solutions, raised novices' coding scores over teaching-assistant support with comparable concept understanding and lower extraneous cognitive load | moderate | One controlled study in a Python course, 2025, a purpose-built tool, model not named. The comparison is against human assistance, not against no help. Learning & Skill Formation | [113] | — |
+| ai_workflow-92 | In a first-year object-oriented programming course, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm exam results | moderate | A controlled experiment with 182 students, 2023 to 2024 ChatGPT, run with course measures adapted for AI use. One course. Agrees with `-10` that access alone does not raise learning. Learning & Skill Formation | [114] | — |
+| ai_workflow-93 | After ChatGPT arrived, presumed plagiarism in an introductory programming course rose and moved from answer sites to ChatGPT, and final-exam losses stayed proportional to the amount plagiarized | moderate | One large course compared across semesters before and during 2023, ChatGPT 3.5 era. Plagiarism is inferred from markers, not confirmed. The loss per unit of plagiarism did not change between semesters. Learning & Skill Formation | [115] | — |
+| ai_workflow-94 | How often students report using an AI chatbot does not predict better programming course results: the link is negative or absent | moderate | A survey of 231 students in an object-oriented course with a negative correlation, 2023 to 2024 chatbots, and 855 students in a mandatory course where usage and perceptions explained under 1 percent of final scores, 2025. Cross-sectional and self-reported, so weaker students may simply use more. Learning & Skill Formation | [116][117] | — |
+| ai_workflow-95 | A proactive AI agent that starts helping from editor activity raised efficiency over prompt-only help but disrupted the workflow, and showing the agent's presence and context reduced the disruption | moderate | A within-subjects study with 18 participants, 2025, an LLM design probe. Small and short. Workload & Reliance | [118] | — |
+| ai_workflow-96 | Time pressure raised how much programming work developers offloaded to AI by 43 percent, a rise that usage counts and self-reports did not detect | moderate | One controlled study with 40 developers, 2026, AI tools not named, with a counterfactual measure of offloaded steps. A preprint. Workload & Reliance | [119] | — |
+| ai_workflow-97 | For data scientists, the acceptance and usefulness of AI code recommendations differed significantly between descriptive and predictive tasks | moderate | One mixed-methods study with a research assistant interface, 2025, model not named. Naming the data science step in the prompt also raised acceptance, and offering alternatives did not. Task & Setting Fit | [120] | — |
+| ai_workflow-98 | Developers rely on AI mainly for low-complexity, low-accountability tasks and deliberately limit it in security-critical or system-defining work, because they hold responsibility for correctness themselves | moderate | 11 interviews with developers who work in teams, 2026, tools not named. Self-report. What AI code does to security stays with `security`. Agrees with `-24` on the tasks that developers hand over. Task & Setting Fit | [121] | — |
 
 ## Research log
 
@@ -148,6 +158,7 @@ different results.
 | 3 | 2026-11-09 | L3 | 8 | QUIZ-412. Boundary queries on the contested rows and the thin lines: 19 moderate claims (`-33` to `-51`). `-05`, `-13` and `-21` stay contested with the deciding moderator logged, and `-27` gained corroboration |
 | 4 | 2026-11-09 | L3 | 8 | QUIZ-413. Belief-aimed queries: 4 folklore rows (`-52`, `-54`, `-56`, `-61`), each beside the finding that corrects it, and 16 moderate claims (`-53`, `-55`, `-57` to `-60`, `-62` to `-71`). `-35` regraded to contested |
 | 5 | 2026-11-09 | L3 | 10 | QUIZ-414. Queries aimed at the two thinnest lines, Comprehension & Onboarding and Productivity & Measurement: 17 moderate claims (`-72` to `-88`). No folklore row and no regrade |
+| 6 | 2026-11-09 | L3 | 6 | QUIZ-415. Queries aimed at the three lines still below 16: 10 moderate claims (`-89` to `-98`). Every line at 16 or more. No folklore row and no regrade |
 
 ### Queries already run
 
@@ -187,21 +198,37 @@ Verbatim, so a later pass can target what these did not reach.
 - `time savings from AI assistance reallocated what developers do with saved time field evidence`
 - `open source newcomers using ChatGPT to make first contribution good first issues empirical study`
 - `developers understanding legacy code with large language model explanations maintenance task experiment`
+- `metacognition self-regulation novice programmers generative AI help-seeking behavior learning outcomes`
+- `professional developers learning new programming skills on the job with AI assistants longitudinal skill growth`
+- `programming exam performance without AI after a semester of permitted ChatGPT use course grades comparison cohorts`
+- `interruptions context switching and attention costs of AI code suggestions developer cognitive workload measurement`
+- `AI coding assistant effectiveness for data science analysis scripts versus application code domain-specific programming study`
+- `developer dependence on AI tools during outages or when unavailable reliance habit formation study`
 
 ## Open gaps
 
-**Keyable claims by line, by hand count after pass 5.** Productivity &
+**Keyable claims by line, by hand count after pass 6.** Productivity &
 Measurement 17 (`-01`, `-02`, `-06`, `-26`, `-30`, `-32`, `-46`, `-47`, `-49`,
-`-64`, `-81` to `-87`), Task & Setting Fit 14 (`-03`, `-04`, `-23` to `-25`,
-`-48`, `-50`, `-51`, `-66` to `-69`, `-71`, `-80`), Learning & Skill Formation
-12 (`-10`, `-11`, `-14`, `-33`, `-34`, `-36` to `-38`, `-53`, `-55`, `-57`,
-`-58`), Comprehension & Onboarding 16 (`-12`, `-17` to `-19`, `-42` to `-45`,
-`-72` to `-79`), Workload & Reliance 14 (`-08`, `-09`, `-16`, `-29`, `-39` to
-`-41`, `-59`, `-60`, `-62`, `-63`, `-65`, `-70`, `-88`). 73 keyable claims
-against a gate of 80, and the gate is 16 a line. Pass 3 measured 2.4 keyable
-claims a query, pass 4 measured 2.0, and pass 5 measured 1.7. Pass 6 needs 2
-more on Task & Setting Fit, 4 on Learning & Skill Formation and 2 on Workload
-& Reliance.
+`-64`, `-81` to `-87`), Task & Setting Fit 16 (`-03`, `-04`, `-23` to `-25`,
+`-48`, `-50`, `-51`, `-66` to `-69`, `-71`, `-80`, `-97`, `-98`), Learning &
+Skill Formation 18 (`-10`, `-11`, `-14`, `-33`, `-34`, `-36` to `-38`, `-53`,
+`-55`, `-57`, `-58`, `-89` to `-94`), Comprehension & Onboarding 16 (`-12`,
+`-17` to `-19`, `-42` to `-45`, `-72` to `-79`), Workload & Reliance 16
+(`-08`, `-09`, `-16`, `-29`, `-39` to `-41`, `-59`, `-60`, `-62`, `-63`,
+`-65`, `-70`, `-88`, `-95`, `-96`). 83 keyable claims, and every line is at
+the gate of 16 or above. Pass 3 measured 2.4 keyable claims a query, pass 4
+measured 2.0, pass 5 measured 1.7 and pass 6 measured 1.7.
+
+**Left to other ledgers or not graded at pass 6.** The eye-tracking study of
+code suggestions, the proactive-suggestion field study and the attention-check
+study of tab accepts are already sources in `ai_code_review`, and an
+industrial study of which suggestions are accepted belongs there too. Two
+data science benchmarks grade model capability, not the workflow, and were
+not graded. Three cohort studies of exam scores with and without AI access
+bear on the contested row `-13` and were not graded at this pass. A small
+randomized study that found ChatGPT use raising self-reported computational
+thinking was not graded, because `[45]` found that such gains did not carry
+over to a retention test. No other ledger was edited.
 
 **Left to other ledgers or not graded at pass 5.** Repository-level question
 answering benchmarks belong to `context_retrieval`, which already cites one of
@@ -256,7 +283,7 @@ claim is bound to the generation it measured, and a question written from a
 
 **Questions.** All 40 questions key a `strong` or `moderate` claim. No question
 was left unkeyed. Uncovered keyable claims: the keyable rows from `-33` to
-`-88`, added at passes 3 to 5 and waiting for the E32 rounds. `-04`, `-16`, `-17`, `-24`
+`-98`, added at passes 3 to 6 and waiting for the E32 rounds. `-04`, `-16`, `-17`, `-24`
 and `-32` key one question each. QUIZ-493 rewrote `junior.ts#7`, `mid.ts#6` and
 `staff.ts#8` in place to key `-29`, `-25` and `-32`.
 
@@ -371,3 +398,15 @@ and `-32` key one question each. QUIZ-493 rewrote `junior.ts#7`, `mid.ts#6` and
 107. [Developer Productivity With and Without GitHub Copilot: A Longitudinal Mixed-Methods Case Study](https://consensus.app/papers/details/abe40cf6a4cb5975806dc0f66c2f3bd7/?utm_source=claude_desktop) (V. Stray et al., 2025, 12 citations, ArXiv, DOI: 10.24251/hicss.2026.880)
 108. [GitHub Copilot and Developer Productivity: An Observational Dose-Response Analysis](https://consensus.app/papers/details/f65ae7f6361f575c9f1577981b0ad6a4/?utm_source=claude_desktop) (Alexander Heilman et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.00438)
 109. [Delegated Time Work: How Professionals Use Generative AI to Reshape Temporal Experience](https://consensus.app/papers/details/41112ccd3b1d5b26ae9c043cedf6624c/?utm_source=claude_desktop) (Robert Similea et al., 2026, 3 citations, Social Sciences, DOI: 10.3390/socsci15070423)
+110. [The effect of metacognitive prompts using generative AI on cognitive load, task performance, and self-efficacy in online self-regulated learning](https://consensus.app/papers/details/869a5d29bf245170b6f1fab1264c7c72/?utm_source=claude_desktop) (Sewon Joo et al., 2026, 6 citations, Educational Psychology, DOI: 10.1080/01443410.2026.2618717)
+111. [Bridging awareness and behavior: decoding implicit metacognitive behaviors in AI-assisted programming via fine-grained log analysis](https://consensus.app/papers/details/990fea8043885c73a6f035de4ccc87f3/?utm_source=claude_desktop) (Xiaojin Hou et al., 2026, 4 citations, Frontiers in Psychology, DOI: 10.3389/fpsyg.2026.1790196)
+112. [Self-Regulation, Self-Efficacy, and Fear of Failure Interactions with How Novices Use LLMs to Solve Programming Problems](https://consensus.app/papers/details/9a1fdd8ead6a505198971e7835938969/?utm_source=claude_desktop) (Lauren E. Margulieux et al., 2024, 88 citations, ITiCSE 2024, DOI: 10.1145/3649217.3653621)
+113. [The impact of GenAI-enabled coding hints on students' programming performance and cognitive load in an SRL-based Python course](https://consensus.app/papers/details/4c89eb0f632b5ceb936147982a74c402/?utm_source=claude_desktop) (Anna Y. Q. Huang et al., 2025, 38 citations, Br. J. Educ. Technol., DOI: 10.1111/bjet.13589)
+114. [Computer Science Education in ChatGPT Era: Experiences from an Experiment in a Programming Course for Novice Programmers](https://consensus.app/papers/details/6c584200e1db5cdbbb0bc7cf1689606a/?utm_source=claude_desktop) (Tomaž Kosar et al., 2024, 111 citations, Mathematics, DOI: 10.3390/math12050629)
+115. [Plagiarism in the Age of Generative AI: Cheating Method Change and Learning Loss in an Intro to CS Course](https://consensus.app/papers/details/4422e34c234f5ca09d6478c415c470ec/?utm_source=claude_desktop) (Bing-Lin Chen et al., 2024, 52 citations, Learning @ Scale 2024, DOI: 10.1145/3657604.3662046)
+116. [Does Generative AI Help in Learning Programming: Students’ Perceptions, Reported Use and Relation to Performance](https://consensus.app/papers/details/659e740511ba56a6815b8d4d9f068750/?utm_source=claude_desktop) (M. Lepp et al., 2025, 55 citations, Computers in Human Behavior Reports, DOI: 10.1016/j.chbr.2025.100642)
+117. [Impact of ChatGPT on learning outcomes and performance of students in computer programming courses: a mixed-method approach](https://consensus.app/papers/details/4af8f10960345c4b96c9fa3ea0e9f287/?utm_source=claude_desktop) (Omobola O. Gambo et al., 2026, 6 citations, Discover Education, DOI: 10.1007/s44217-026-01142-4)
+118. [Assistance or Disruption? Exploring and Evaluating the Design and Trade-offs of Proactive AI Programming Support](https://consensus.app/papers/details/291f940470495fb99884c5466f4556a5/?utm_source=claude_desktop) (Kevin Pu et al., 2025, 88 citations, CHI 2025, DOI: 10.1145/3706598.3713357)
+119. [Offloading Score: Measuring AI Reliance Through Counterfactual Workflows](https://consensus.app/papers/details/cd4808cd929d589ea81bcdbf0c5950cf/?utm_source=claude_desktop) (Vishakh Padmakumar et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2605.29392)
+120. [AI support for data scientists: An empirical study on workflow and alternative code recommendations](https://consensus.app/papers/details/0951a0d5f81d53d8a09d02453b2a3594/?utm_source=claude_desktop) (Dhivyabharathi Ramasamy et al., 2025, 3 citations, Empirical Software Engineering, DOI: 10.1007/s10664-025-10622-4)
+121. ["AI does not understand the real world.": AI Augmented Software Development](https://consensus.app/papers/details/58e9a78a92f453c284ea238d626805f3/?utm_source=claude_desktop) (Eszter Vigh et al., 2026, 2 citations, CHI 2026 Extended Abstracts, DOI: 10.1145/3772363.3799079)

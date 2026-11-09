@@ -20873,8 +20873,31 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-415 · Take the remaining AI-Assisted Workflow categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-414
+
+**Shipped:** 2026-11-09 as pass 6 of `docs/research/practice/ai_workflow.md`.
+Six queries, 12 sources, **10 keyable claims** (`-89` to `-98`, all
+moderate). Learning & Skill Formation went from 12 to 18: metacognitive
+prompts with AI help, who uses AI less and later, graded AI hints against a
+teaching assistant, a course where ChatGPT made no grade difference,
+plagiarism moving to ChatGPT with the same learning loss, and reported use
+that does not predict results. Workload & Reliance went from 14 to 16: a
+proactive agent that disrupts the workflow, and time pressure that raises
+offloading where usage counts do not see it. Task & Setting Fit went from 14
+to 16: data science recommendations that differ by task type, and AI kept to
+low-accountability work. No folklore row and no regrade. Suggestion-level
+studies already in `ai_code_review` stayed there. Data science benchmarks
+and three exam-cohort studies that bear on the contested `-13` were not
+graded. No other ledger was edited. **Keyable claims 83 (3 strong, 80
+moderate), every line at 16 or more by hand count:** Productivity &
+Measurement 17, Task & Setting Fit 16, Learning & Skill Formation 18,
+Comprehension & Onboarding 16, Workload & Reliance 16. Folklore 9, contested
+4. `claim-budget.mjs` still reports the referenced claims only (5, 4, 4, 6
+and 3), as QUIZ-288 recorded for E23, so the gate was counted by hand.
+**Rate 1.7 keyable claims a query.** `validate-ledger.mjs` passes at L3.
+`citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
+Domain 540 and server 329 passing.
 **Discovered by:** planning E32 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -24607,7 +24630,7 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 | QUIZ-412 | Take the AI-Assisted Workflow ledger to L3                                                                                    | E32 AI-Assisted Workflow Bank Depth          | P1 | Yes       |
 | QUIZ-413 | Harvest the folklore the AI-Assisted Workflow distractors need                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-414 | Evidence for the thinnest AI-Assisted Workflow categories                                                                     | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
+| QUIZ-415 | Take the remaining AI-Assisted Workflow categories to the gate                                                                | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-416 | Map the AI-Assisted Workflow ledger to the bank at L4                                                                         | E32 AI-Assisted Workflow Bank Depth          | P1 | No        |
 | QUIZ-417 | Grow the AI-Assisted Workflow bank, round 1 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-418 | Offer the AI-Assisted Workflow topics in the picker                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
