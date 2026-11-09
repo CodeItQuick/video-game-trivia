@@ -138,9 +138,8 @@ what it can do, and then more than one agent.
 - Verification & Benchmarks, Guardrails & Permissions, and Context Files &
   Memory keep plan order.
 
-**The sentences that name a lesson.** `agentic_coding.ts` holds 51 sentences
-with the word "lesson". Most say "this lesson", or "another lesson" with no
-position. Four name another lesson:
+**The sentences that name a lesson.** Most sentences in `agentic_coding.ts` with
+the word "lesson" say "this lesson", or "another lesson" with no position. Four name another lesson:
 
 | Lesson | Sentence | New state |
 |--------|----------|-----------|
