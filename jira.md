@@ -59,7 +59,7 @@
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
-| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. |
+| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 |
 
 ---
 
@@ -23675,6 +23675,8 @@ Add `minutes` to `LessonSummary`: the word count of `lesson-check.ts` divided by
 
 ## E41 — Prompting Lesson Order
 
+**E41 is complete, 2026-11-09.** The Prompting list shows six groups in a reading order: Prompt Format & Wording, Instructions & Examples, Personas & Tone, Chain of Thought & Faithfulness, Multi-Turn & Long Runs, and Technique Choice & Portability. `groups.ts` holds the order, so a new order is one edit. Two sentences that named a neighbor changed.
+
 Filed on 2026-11-09, after E40. The user asked for the Prompting lessons to be
 grouped, and then put in a logical order.
 
@@ -23705,7 +23707,8 @@ place of 35 cards in batch order.
 ---
 
 ### QUIZ-584 · Group the Prompting lessons under their categories
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `0e93410`, `aa7e44b` and `ef6eb17` (bundle). `domain/src/lessons/groups.ts` holds the six Prompting groups, each titled from `PROMPTING_CATEGORIES`. `LessonSummary` carries `group`, and `lessonSummaries` returns the lessons in group order. `LessonList.vue` draws a heading where the group changes. The domain build fails a lesson in no group, a lesson in two, and an unknown id. The Agents & Tool Use list has no group and draws 26 cards under no heading. At 1280 px and 375 px no page scrolls sideways. `0e93410` used `Array.prototype.at`, which the frontend lib target does not type, so `npm run build` failed there while the tests passed. `aa7e44b` fixes it.
 **Discovered by:** the user, on 2026-11-09, after E40 put the 35 Prompting lessons on cards.
 
 Add `domain/src/lessons/groups.ts`: for each area that has groups, a list of
@@ -23733,7 +23736,8 @@ lesson text.
 ---
 
 ### QUIZ-585 · Decide the reading order of the Prompting lessons
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commits `d72c751`, `334aeaf` and `6269911`. "The reading order" in `docs/notes/2026-11-08-prompting-lesson-plan.md` puts Prompt Format & Wording first and moves Chain of Thought & Faithfulness from first to fourth, with one reason for each move. The order inside each group stays, because each group runs as a chain of "the next lesson covers that" sentences. The note lists the 47 sentences that name another lesson, and 7 more that QUIZ-586 found. Two become false. The user set the goal to complete E41, so the order was applied without a separate read.
 **Depends on:** QUIZ-584
 **Discovered by:** planning E41 on 2026-11-09. The present order follows the E39 batches, not what a reader needs first.
 
@@ -23761,7 +23765,8 @@ changes.
 ---
 
 ### QUIZ-586 · Put the Prompting lessons in their reading order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** commit `50febc7`. The Chain of Thought group moves to fourth in `groups.ts`. Two closing sentences now name the right neighbor: `pressure-and-authority` names when chain of thought helps, and `reading-a-models-reasoning` names long multi-turn conversations. The first wording put that lesson at 901 words, so it was cut. No lesson id or claim changed. Domain 533/533, server 329/329, frontend 876/876, lint 0. The list draws the six headings in the new order at 1280 px and 375 px, with no sideways scroll.
 **Depends on:** QUIZ-585
 **Discovered by:** planning E41 on 2026-11-09.
 
@@ -24371,6 +24376,6 @@ names a neighbor is true.
 | QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
 | QUIZ-583 | Show the read time on each lesson card                                                                                        | E40 Lesson Cards                             | P4 | Yes       |
-| QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | No        |
-| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | No        |
-| QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | No        |
+| QUIZ-584 | Group the Prompting lessons under their categories                                                                            | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-585 | Decide the reading order of the Prompting lessons                                                                             | E41 Prompting Lesson Order                   | P3 | Yes       |
+| QUIZ-586 | Put the Prompting lessons in their reading order                                                                              | E41 Prompting Lesson Order                   | P3 | Yes       |
