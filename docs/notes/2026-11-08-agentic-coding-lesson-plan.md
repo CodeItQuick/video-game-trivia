@@ -83,3 +83,17 @@ starts.
 - **Lessons 8, 13, 14, 19 and 20 hold three claims each.** A lesson needs
   600 words, so one of them can come out short. The skill allows framing that
   states no finding, and a batch can merge two short lessons instead.
+
+## The groups
+
+Added on 2026-11-09 by QUIZ-587. `domain/src/lessons/groups.ts` puts each lesson
+under the category of the plan table. The three lessons of QUIZ-542 and QUIZ-550
+are not in the table, so each goes under the first tag of the questions that its
+claims key:
+
+- `tool-selection` keys 1 question, in Agent Loops & Tools.
+- `later-turn-breaks` keys 5 questions in Delegation & Oversight and 3 in
+  Verification & Benchmarks, so it goes under Delegation & Oversight.
+- `group-of-agents` keys 13 questions, all in Multi-Agent Coordination.
+
+Each one sits at the end of its group until QUIZ-588 decides the order.

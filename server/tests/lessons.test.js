@@ -36,7 +36,7 @@ describe('GET /api/lessons?area=', () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
         const body = JSON.parse(response.body);
 
-        expect({ count: body.lessons.length, questionCount: body.lessons[0].questionCount, trackId: body.trackId })
+        expect({ count: body.lessons.length, questionCount: body.lessons.find(lesson => lesson.id === 'tool-selection').questionCount, trackId: body.trackId })
             .toEqual({ count: 26, questionCount: 1, trackId: 'ai-assisted-developer' });
     });
 

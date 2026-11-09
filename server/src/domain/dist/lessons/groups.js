@@ -1,10 +1,36 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.lessonGroups = void 0;
+const agentic_coding_categories_js_1 = require("../agentic_coding_questions/agentic-coding-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
+const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
+const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = agentic_coding_categories_js_1.AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = prompting_categories_js_1.PROMPTING_CATEGORIES;
 exports.lessonGroups = {
+    agentic_coding: [
+        agenticGroup(loopsTools, [
+            'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'tool-selection',
+        ]),
+        agenticGroup(verificationBenchmarks, [
+            'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier',
+            'when-an-agent-says-it-is-done',
+        ]),
+        agenticGroup(guardrailsPermissions, [
+            'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost',
+            'what-an-approval-covers',
+        ]),
+        agenticGroup(contextMemory, [
+            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills',
+        ]),
+        agenticGroup(delegationOversight, [
+            'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in',
+            'recovering-a-run-that-drifted', 'later-turn-breaks',
+        ]),
+        agenticGroup(multiAgent, [
+            'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'group-of-agents',
+        ]),
+    ],
     prompting: [
         promptingGroup(formatWording, [
             'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score',

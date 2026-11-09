@@ -63,7 +63,7 @@ describe('lessonSummaries', () => {
                 questionCount: 1,
                 opening: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them?',
                 minutes: 4,
-                group: null,
+                group: 'Agent Loops & Tools',
             }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
     });
@@ -123,6 +123,17 @@ describe('lessonSummaries groups', () => {
         expect([...new Set(titles)]).toEqual([
             'Prompt Format & Wording', 'Instructions & Examples', 'Personas & Tone',
             'Chain of Thought & Faithfulness', 'Multi-Turn & Long Runs', 'Technique Choice & Portability',
+        ]);
+    });
+});
+
+describe('lessonSummaries Agents & Tool Use groups', () => {
+    it('puts the six Agents & Tool Use groups in order on real data', () => {
+        const titles = lessonSummaries(allLessons, 'agentic_coding', citationsByStem).map(s => s.group);
+
+        expect([...new Set(titles)]).toEqual([
+            'Agent Loops & Tools', 'Verification & Benchmarks', 'Guardrails & Permissions',
+            'Context Files & Memory', 'Delegation & Oversight', 'Multi-Agent Coordination',
         ]);
     });
 });

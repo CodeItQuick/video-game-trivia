@@ -1,3 +1,4 @@
+import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 
 /**
@@ -11,9 +12,35 @@ export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
 const promptingGroup = (title: PromptingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
+const agenticGroup = (title: AgenticCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
+    agentic_coding: [
+        agenticGroup(loopsTools, [
+            'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'tool-selection',
+        ]),
+        agenticGroup(verificationBenchmarks, [
+            'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier',
+            'when-an-agent-says-it-is-done',
+        ]),
+        agenticGroup(guardrailsPermissions, [
+            'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost',
+            'what-an-approval-covers',
+        ]),
+        agenticGroup(contextMemory, [
+            'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills',
+        ]),
+        agenticGroup(delegationOversight, [
+            'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in',
+            'recovering-a-run-that-drifted', 'later-turn-breaks',
+        ]),
+        agenticGroup(multiAgent, [
+            'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'group-of-agents',
+        ]),
+    ],
     prompting: [
         promptingGroup(formatWording, [
             'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score',
