@@ -4,6 +4,8 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
  * both the group and the order, so a new order is an edit here alone. An area
  * with no entry lists its lessons in `allLessons` order, under no heading.
+ * The Prompting order and its reasons are in
+ * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -13,11 +15,6 @@ const [chainOfThought, formatWording, instructionsExamples, personasTone, multiT
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     prompting: [
-        promptingGroup(chainOfThought, [
-            'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters',
-            'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful',
-            'reading-a-models-reasoning',
-        ]),
         promptingGroup(formatWording, [
             'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score',
             'making-a-prompt-less-fragile', 'wording-and-structure-that-help',
@@ -29,6 +26,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         promptingGroup(personasTone, [
             'what-an-expert-persona-does', 'when-a-persona-hurts', 'persona-wording-and-simulated-people',
             'politeness-and-tone', 'emotion-tips-and-threats', 'pressure-and-authority',
+        ]),
+        promptingGroup(chainOfThought, [
+            'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters',
+            'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful',
+            'reading-a-models-reasoning',
         ]),
         promptingGroup(multiTurn, [
             'lost-across-turns', 'instructions-fade-over-turns', 'feedback-topics-and-stale-requirements',

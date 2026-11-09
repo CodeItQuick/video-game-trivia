@@ -117,12 +117,12 @@ describe('lessonSummaries groups', () => {
             .toEqual([['second', 'Later'], ['first', 'Earlier']]);
     });
 
-    it('puts the six Prompting groups in category order on real data', () => {
+    it('puts the six Prompting groups in reading order on real data', () => {
         const titles = lessonSummaries(allLessons, 'prompting', citationsByStem).map(s => s.group);
 
         expect([...new Set(titles)]).toEqual([
-            'Chain of Thought & Faithfulness', 'Prompt Format & Wording', 'Instructions & Examples',
-            'Personas & Tone', 'Multi-Turn & Long Runs', 'Technique Choice & Portability',
+            'Prompt Format & Wording', 'Instructions & Examples', 'Personas & Tone',
+            'Chain of Thought & Faithfulness', 'Multi-Turn & Long Runs', 'Technique Choice & Portability',
         ]);
     });
 });

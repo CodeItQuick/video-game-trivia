@@ -6,11 +6,6 @@ const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = prompting_categories_js_1.PROMPTING_CATEGORIES;
 exports.lessonGroups = {
     prompting: [
-        promptingGroup(chainOfThought, [
-            'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters',
-            'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful',
-            'reading-a-models-reasoning',
-        ]),
         promptingGroup(formatWording, [
             'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score',
             'making-a-prompt-less-fragile', 'wording-and-structure-that-help',
@@ -22,6 +17,11 @@ exports.lessonGroups = {
         promptingGroup(personasTone, [
             'what-an-expert-persona-does', 'when-a-persona-hurts', 'persona-wording-and-simulated-people',
             'politeness-and-tone', 'emotion-tips-and-threats', 'pressure-and-authority',
+        ]),
+        promptingGroup(chainOfThought, [
+            'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters',
+            'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful',
+            'reading-a-models-reasoning',
         ]),
         promptingGroup(multiTurn, [
             'lost-across-turns', 'instructions-fade-over-turns', 'feedback-topics-and-stale-requirements',
