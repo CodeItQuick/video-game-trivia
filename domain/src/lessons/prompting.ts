@@ -11,7 +11,7 @@ export const whenChainOfThoughtHelps: Lesson = {
         why: 'Following the Gain Across Tasks',
         evidence: 'How Firm This Is',
         apply: 'Using It on Purpose',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The advice fits on a sticky note: ask the model to think step by step, and the answer gets better. So does it, and on which tasks? Chain-of-thought prompting supplies worked intermediate steps as exemplars, and the first result came from 2022-era models at 540B parameters. Later studies asked where that gain goes. We start with the original result and end with the tasks where chain of thought cost accuracy.',
     show: {
@@ -36,24 +36,86 @@ export const whenChainOfThoughtHelps: Lesson = {
         'Why would a knowledge test barely move? Within the same meta-analysis, on MMLU, answering directly was almost exactly as accurate as chain of thought unless the question or the response contained an equals sign. The equals sign is a proxy for symbolic execution, not a rule about prompting. Read with the 2026 result, the gain was large on multi-step mathematics and close to zero on shallow knowledge questions.',
         'The gain can also turn negative. Chain of thought reduced accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on o1-preview. The 2024 study drew six tasks from cognitive psychology and also tested GPT-4o, Claude, Gemini and Llama models. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades the original 2022 result and the meta-analysis strong, and the other four findings moderate. The MMLU result is one benchmark within the meta-analysis.',
-        },
+    truthCheck: [
+        { statement: 'Chain of thought improved reasoning in sufficiently large 2022 models.', verdict: 'True' },
+        { statement: 'On the hardest BIG-Bench tasks, chain of thought left the 2022 scaling curves flat.', verdict: 'False' },
+        { statement: 'The gain from chain of thought is about the same on every type of task.', verdict: 'False' },
+        { statement: 'On MMLU, a direct answer matched chain of thought unless an equals sign appeared.', verdict: 'True' },
+        { statement: 'Chain of thought cut accuracy on every task where deliberation makes humans worse.', verdict: 'Partly' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-01', label: 'The original 2022 result' },
+        { claimId: 'prompting-82', label: 'The hardest BIG-Bench tasks' },
+        { claimId: 'prompting-02', label: 'A meta-analysis of 14 models' },
+        { claimId: 'prompting-80', label: 'Serial steps, a pre-registered 2026 study' },
+        { claimId: 'prompting-03', label: 'MMLU and the equals sign' },
+        { claimId: 'prompting-04', label: 'Tasks where deliberation hurts humans' },
+        { claimId: 'prompting-33', label: 'The step-by-step myth' },
     ],
     myth: {
         claimId: 'prompting-33',
         heading: 'The Myth of Step by Step for Everything',
         text: 'The belief goes like this: asking a model to think step by step improves the answer on any task. It was true enough about 2022 models to survive as advice after it stopped being true. The ledger searched for it and found it contradicted on three fronts. The gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while they pay the full token cost. Step by step is a request that suits some tasks, not a fix for every task.',
     },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On how many of the 23 hardest BIG-Bench tasks did 2022 models with chain of thought beat the average human rater?',
+                min: 0,
+                max: 23,
+                low: 10,
+                high: 17,
+                unit: ' tasks',
+                claimId: 'prompting-82',
+                reveal: 'On 10 to 17 of the 23 tasks, for PaLM and Codex in 2022.',
+            },
+            {
+                question: 'At most, how many points of accuracy did chain of thought cost on a task where deliberation makes humans worse?',
+                min: 0,
+                max: 50,
+                low: 36.3,
+                high: 36.3,
+                unit: ' points',
+                claimId: 'prompting-04',
+                reveal: 'Up to 36.3 points absolute, on o1-preview in 2024. Three of the six tasks showed a clear drop.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your product runs three prompts: a math tutor, a trivia bot and a task where people do worse when they think it over. A teammate wants to add "think step by step" to all three. What do you ship?',
+        options: [
+            {
+                text: 'Add it to all three. It helps on any task.',
+                claimId: 'prompting-02',
+                feedback: 'The benefit concentrates on mathematics and logic, with much smaller gains on other task types.',
+            },
+            {
+                text: 'Add it to the trivia bot for a big gain.',
+                claimId: 'prompting-80',
+                feedback: 'The gain was close to zero on shallow knowledge questions, and large on multi-step mathematics.',
+            },
+            {
+                text: 'Add it to the task where people do worse when they think it over.',
+                claimId: 'prompting-04',
+                feedback: 'On such tasks chain of thought reduced accuracy, by up to 36.3 points on one model.',
+            },
+            {
+                text: 'Run each prompt with and without the request, and keep the version that scores better on your model.',
+                feedback: 'The gain depends on the task, so a run on your own task shows which version to keep.',
+            },
+        ],
+    },
     applyIntro: 'So when do you reach for it? The first three steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of the steps says how large the gain will be on your model, because the rows measured other models.',
     apply: [
-        { text: 'Expect the largest chain-of-thought gains on mathematics and logic, and much smaller gains on other task types, as the 2024 meta-analysis of 14 models up to GPT-4o and Claude 3.5 Sonnet found.', claimId: 'prompting-02' },
-        { text: 'Use chain of thought where a task needs many serial steps, and expect a gain close to zero on shallow knowledge questions, as the 2026 study on Qwen-2.5 and Llama-3.1 found.', claimId: 'prompting-80' },
-        { text: 'Do not assume that chain of thought helps on tasks where deliberation makes humans worse, since it reduced accuracy on some of them for o1-preview, GPT-4o and other models in 2024.', claimId: 'prompting-04' },
+        { text: 'Expect the largest chain-of-thought gains on mathematics and logic, and much smaller gains on other task types, as the 2024 meta-analysis of 14 models up to GPT-4o and Claude 3.5 Sonnet found.', claimId: 'prompting-02', headline: 'Expect the biggest gains on mathematics and logic' },
+        { text: 'Use chain of thought where a task needs many serial steps, and expect a gain close to zero on shallow knowledge questions, as the 2026 study on Qwen-2.5 and Llama-3.1 found.', claimId: 'prompting-80', headline: 'Use it where a task needs serial steps' },
+        { text: 'Do not assume that chain of thought helps on tasks where deliberation makes humans worse, since it reduced accuracy on some of them for o1-preview, GPT-4o and other models in 2024.', claimId: 'prompting-04', headline: 'Do not assume it helps where deliberation hurts' },
         { text: 'Run your own task with and without the step-by-step request, and keep the version that scores better on your model.' },
     ],
-    close: 'Chain of thought improved reasoning in sufficiently large 2022 models, and on the hardest BIG-Bench tasks it turned flat scaling curves into gains for PaLM and Codex. A 2024 meta-analysis of 14 models, up to GPT-4o and Claude 3.5 Sonnet, found that the benefit concentrates on mathematics and logic, and a 2026 study on Qwen-2.5 and Llama-3.1 models found that it tracks how many serial steps a task needs. In a 2024 study on o1-preview, GPT-4o and other models, it reduced accuracy on tasks where deliberation makes humans worse. This lesson does not cover what changes when a model already reasons without being asked, because another lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover what changes when a model already reasons without being asked.', seeLessonId: 'asking-a-modern-model-to-reason' },
 };
 
 export const askingModernModelToReason: Lesson = {
@@ -67,7 +129,7 @@ export const askingModernModelToReason: Lesson = {
         why: 'What Changed Between Generations',
         evidence: 'How Firm This Is',
         apply: 'Prompting the Model You Have',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: "Picture a prompt template that ends with the line \"Let's think step by step.\" Does that line still earn its tokens on the model that you use today? The rows in this lesson measured different generations, and their answers differ. The 2025 studies note that many recent models perform the reasoning whether or not it is requested. This lesson walks from 2023 models to the reasoning models of 2025.",
     show: {
@@ -94,20 +156,77 @@ export const askingModernModelToReason: Lesson = {
         'What about a non-reasoning model? On non-reasoning models, a chain-of-thought request raises the average a little and also adds answer variability. So it sometimes breaks questions that the model would otherwise get right. The 2025 report measured this on several 2024 and 2025 non-reasoning models with repeated trials. It is a statement about variance, not about the mean.',
         'Notice what the four rows have in common. Each one names the models that it measured. A result on one generation is a result on that generation, and that is why every sentence in this lesson carries its year.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate. The built-in reasoning result rests on two independent studies, both on 2025-era reasoning models. The ChatGPT result is from 2023, and the six-model result is a small-scale 2023 study. The variance result comes from the 2025 report, with repeated trials on several 2024 and 2025 non-reasoning models.',
-        },
+    truthCheck: [
+        { statement: 'Zero-shot reasoning prompts helped six 2023 models, and GPT-4 gained most.', verdict: 'True' },
+        { statement: 'In 2023, zero-shot chain of thought gave ChatGPT a gain on arithmetic.', verdict: 'False' },
+        { statement: 'On 2025 reasoning models, a chain-of-thought request adds accuracy at no extra cost.', verdict: 'False' },
+        { statement: 'On a non-reasoning model, a chain-of-thought request only raises the average.', verdict: 'Partly' },
+        { statement: 'A result on one model generation tells you about that generation.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-84', label: 'Six 2023 models, a small study' },
+        { claimId: 'prompting-78', label: 'ChatGPT on arithmetic, 2023' },
+        { claimId: 'prompting-07', label: 'Two studies of 2025 reasoning models' },
+        { claimId: 'prompting-79', label: 'Variance on non-reasoning models' },
+    ],
+    detective: {
+        heading: 'Detective Case',
+        case: 'You moved a prompt template to a 2025 reasoning model and kept its last line, "Let\'s think step by step." The token bill rose and accuracy stayed flat. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The traffic chart', text: 'Requests per day were the same before and after the move.' },
+            { label: 'The test set', text: 'The same 300 questions ran before and after the move.' },
+            { label: 'The accuracy report', text: 'Accuracy on those questions moved by less than one point.' },
+            {
+                label: 'The reasoning study',
+                claimId: 'prompting-07',
+                text: 'For models with built-in reasoning, asking for chain of thought gave marginal or no accuracy gain and more time and tokens.',
+            },
+        ],
+        suspects: ['More user traffic', 'A longer test set', 'A drop in accuracy', 'The step-by-step line on a reasoning model'],
+        culprit: 3,
+        solution: 'The step-by-step line. Traffic, the test set and accuracy held, and on a reasoning model the request adds time and tokens for marginal or no gain.',
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your template ends with "Let\'s think step by step." You are moving it to a new model. What do you do with the line?',
+        options: [
+            {
+                text: 'Keep it. Zero-shot reasoning prompts gave robust gains.',
+                claimId: 'prompting-84',
+                feedback: 'Those gains were on six 2023 models, before built-in reasoning models.',
+            },
+            {
+                text: 'Keep it on a reasoning model, where it can only help.',
+                claimId: 'prompting-07',
+                feedback: 'On 2025-era reasoning models it gave marginal or no accuracy gain and cost more time and tokens.',
+            },
+            {
+                text: 'Keep it on a non-reasoning model, since the average goes up.',
+                claimId: 'prompting-79',
+                feedback: 'The average rose a little, and the answers varied more, so it sometimes broke questions the model would otherwise get right.',
+            },
+            {
+                text: 'Keep it on a chat model that already writes steps unprompted.',
+                claimId: 'prompting-78',
+                feedback: 'For ChatGPT in 2023, asking stopped helping on tasks where the model already reasoned by default.',
+            },
+            {
+                text: 'Run your own questions with and without the line, and delete it only if nothing is lost.',
+                feedback: 'A run on your own model tells you which branch of the flow it sits on.',
+            },
+        ],
+    },
     applyIntro: 'So what do you do with the line at the end of the template? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Which branch of the flow your model sits on is something that you check, not something that the rows tell you.',
     apply: [
-        { text: 'Leave out the chain-of-thought request for a model with explicit built-in reasoning, since on 2025-era reasoning models it added marginal or no accuracy and more time and tokens.', claimId: 'prompting-07' },
-        { text: 'Check whether your chat model already writes steps without being asked, since for ChatGPT in 2023 asking then stopped helping.', claimId: 'prompting-78' },
-        { text: 'Expect more answer variability, and not only a small gain, when you add a chain-of-thought request to a non-reasoning model, as on 2024 and 2025 models.', claimId: 'prompting-79' },
-        { text: 'Treat a 2023 gain from zero-shot reasoning prompts as a result on 2023 models, not as a forecast for a model with built-in reasoning.', claimId: 'prompting-84' },
+        { text: 'Leave out the chain-of-thought request for a model with explicit built-in reasoning, since on 2025-era reasoning models it added marginal or no accuracy and more time and tokens.', claimId: 'prompting-07', headline: 'Leave it out for a built-in reasoning model' },
+        { text: 'Check whether your chat model already writes steps without being asked, since for ChatGPT in 2023 asking then stopped helping.', claimId: 'prompting-78', headline: 'Check whether your model already writes steps' },
+        { text: 'Expect more answer variability, and not only a small gain, when you add a chain-of-thought request to a non-reasoning model, as on 2024 and 2025 models.', claimId: 'prompting-79', headline: 'Expect more variability on a non-reasoning model' },
+        { text: 'Treat a 2023 gain from zero-shot reasoning prompts as a result on 2023 models, not as a forecast for a model with built-in reasoning.', claimId: 'prompting-84', headline: 'Treat a 2023 gain as a 2023 result' },
         { text: 'Delete the step-by-step line from a template only after a run on your own questions shows no loss.' },
     ],
-    close: 'Zero-shot reasoning prompts helped six 2023 models, and GPT-4 gained most. A 2023 study of ChatGPT found that asking stops helping where the model already reasons by default, and two studies on 2025-era reasoning models found marginal or no gain at a higher cost in time and tokens. On 2024 and 2025 non-reasoning models, the request raised the average a little and added variability. This lesson does not cover which tasks gain from chain of thought at all, because another lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover which tasks gain from chain of thought at all.', seeLessonId: 'when-chain-of-thought-helps' },
 };
 
 export const whatInsideChainMatters: Lesson = {
@@ -121,7 +240,7 @@ export const whatInsideChainMatters: Lesson = {
         why: 'Relevance, Errors and Specific Prompts',
         evidence: 'How Firm This Is',
         apply: 'Writing the Chain You Show',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that you write a worked example for a prompt and slip a mistake into step three. How much does that cost you? It is easy to assume that a chain of thought works because its steps are correct. The studies in this lesson test that idea by changing what goes inside the chain. Each one names its models and its year, so read each result for the models that it measured.',
     show: {
@@ -146,20 +265,90 @@ export const whatInsideChainMatters: Lesson = {
         'Code adds the question of how you ask for the chain. For code generation, structured chain-of-thought prompts raised pass rates by 5 to 12 percent on average, while a bare "think step by step" could lower them on small models. That was six models from 7B to 480B parameters in 2025. A 2026 study saw HumanEval move from +23.2 points at 32B to -28.7 points at 7B. Model capacity is the boundary.',
         'Planning tests how far a chain carries. Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class. They decay as the query grows past the size shown in the examples. The study used Blocksworld plus scalable variants of three commonly studied domains, on GPT-4 and Claude 3 Opus in 2024, with GPT-4-Turbo on the scalable domains.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate. The invalid-step result is one study, and the planning result covers GPT-4 and Claude 3 Opus, plus GPT-4-Turbo. The corrupted-chain result and the code result both span model sizes, and both name small models as the place where accuracy fell.',
-        },
+    truthCheck: [
+        { statement: 'A chain of thought with invalid steps loses almost all of its benefit.', verdict: 'False' },
+        { statement: 'An arithmetic error inside a chain hurt small models far more than large ones.', verdict: 'True' },
+        { statement: 'A bare "think step by step" raises code pass rates on every model size.', verdict: 'False' },
+        { statement: 'A planning prompt specific to the problem class gives gains that hold for larger queries.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-05', label: 'Invalid steps, one 2022 study' },
+        { claimId: 'prompting-83', label: 'Corrupted chains across 13 models' },
+        { claimId: 'prompting-81', label: 'Structured prompts for code' },
+        { claimId: 'prompting-06', label: 'Planning with specific prompts' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How much of its benefit did chain of thought keep with invalid reasoning steps?',
+                min: 0,
+                max: 100,
+                low: 80,
+                high: 90,
+                unit: '%',
+                claimId: 'prompting-05',
+                reveal: 'Between 80 and 90 percent, on text-davinci-002 in 2022.',
+            },
+            {
+                question: 'How much accuracy did one arithmetic error in the chain cost small models?',
+                min: 0,
+                max: 100,
+                low: 50,
+                high: 60,
+                unit: '%',
+                claimId: 'prompting-83',
+                reveal: 'Between 50 and 60 percent, across 13 models in 2026. Extra irrelevant steps cost 0 to 6 percent.',
+            },
+            {
+                question: 'By how much on average did structured chain-of-thought prompts raise code pass rates?',
+                min: 0,
+                max: 50,
+                low: 5,
+                high: 12,
+                unit: '%',
+                claimId: 'prompting-81',
+                reveal: 'By 5 to 12 percent, on six models from 7B to 480B parameters in 2025.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'You are writing worked examples for a prompt that a 7B model will continue, and the same prompt also runs on a 70B model. Where do you put your effort?',
+        options: [
+            {
+                text: 'Make every step of the examples correct, since correct steps are what the model learns.',
+                claimId: 'prompting-05',
+                feedback: 'Invalid steps kept 80 to 90 percent of the benefit. Relevance and order mattered more than correctness.',
+            },
+            {
+                text: 'Add a bare "think step by step" for the code tasks.',
+                claimId: 'prompting-81',
+                feedback: 'A bare request could lower pass rates on small models, while structured prompts raised them.',
+            },
+            {
+                text: 'Let an arithmetic slip stay in the chain that the model continues.',
+                claimId: 'prompting-83',
+                feedback: 'An arithmetic error in the chain cost small models 50 to 60 percent accuracy.',
+            },
+            {
+                text: 'Use one general planning prompt for every problem size.',
+                claimId: 'prompting-06',
+                feedback: 'Planning gains appeared only with a prompt specific to the problem class, and decayed past the size in the examples.',
+            },
+            { text: 'Test the prompt on the 7B model as well as the 70B model.', feedback: 'The rows name small models as the place where accuracy fell.' },
+        ],
+    },
     applyIntro: 'So what goes into the chain that you show a model? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps keep to what each row measured, so treat each one as a starting point for your own model.',
     apply: [
-        { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05' },
-        { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83' },
-        { text: 'Prefer a structured chain-of-thought prompt for code generation over a bare "think step by step", which could lower pass rates on small models in the 2025 and 2026 studies.', claimId: 'prompting-81' },
-        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4 and Claude 3 Opus found.', claimId: 'prompting-06' },
+        { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05', headline: 'Keep exemplar steps relevant and in order' },
+        { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83', headline: 'Check a small model\'s chain for arithmetic errors' },
+        { text: 'Prefer a structured chain-of-thought prompt for code generation over a bare "think step by step", which could lower pass rates on small models in the 2025 and 2026 studies.', claimId: 'prompting-81', headline: 'Prefer a structured prompt for code' },
+        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4 and Claude 3 Opus found.', claimId: 'prompting-06', headline: 'Expect planning gains to fade past the examples' },
         { text: 'If you deploy more than one model size, test the prompt on the smallest one as well as the largest.' },
     ],
-    close: 'On text-davinci-002 in 2022, chain of thought kept 80 to 90 percent of its benefit with invalid steps, and relevance and order mattered more than correctness. In 2026, an arithmetic error in a chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. For code in 2025, structured prompts raised pass rates while a bare request could lower them on small models, and in a 2024 planning study on GPT-4 and Claude 3 Opus the gains needed a specific prompt and decayed past the example size. This lesson does not cover whether the reasoning that a model states is its real reason, because another lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover whether the reasoning that a model states is its real reason.', seeLessonId: 'is-the-stated-reason-the-real-reason' },
 };
 
 export const samplingManyChains: Lesson = {
@@ -173,7 +362,7 @@ export const samplingManyChains: Lesson = {
         why: 'From 2022 Models to Gemini 2.5',
         evidence: 'How Firm This Is',
         apply: 'Sampling on Purpose',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that one call to a model gives you an answer that you do not quite trust. The obvious move is to ask again: sample several reasoning paths, and take the most consistent answer. It is the committee approach to arithmetic, and it has a name, self-consistency. So what do the extra calls buy you? The rows in this lesson measured 2022-era models and Gemini 2.5 models from 2025, and their results differ.',
     show: {
@@ -195,19 +384,79 @@ export const samplingManyChains: Lesson = {
         'That leaves the cost. Stopping the sampling once the answers agree keeps the accuracy of self-consistency at a fraction of the cost, with up to 7.9 times fewer samples and under 0.1 points lost. The row rests on three independent methods from 2023 to 2025. Adaptive stopping covered 17 datasets and three LLMs in 2023, early stopping cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting cut samples by over 40 percent across nine models in 2025.',
         'Notice that the three rows answer two different questions. The first two ask how much accuracy the extra paths buy. The third asks how many paths it takes to keep that accuracy. A small gain on a modern model and a cheap stopping rule are separate facts, so keep them apart when you read a result about self-consistency.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades the 2022 result and the Gemini 2.5 result moderate, and the stopping result strong. The stopping result rests on three independent methods from 2023, 2024 and 2025. The stopping row names its models only by number, three LLMs in 2023 and nine models in 2025, so this lesson gives the years of those studies.',
-        },
+    truthCheck: [
+        { statement: 'Self-consistency beat greedy chain of thought by a large margin on 2022-era models.', verdict: 'True' },
+        { statement: 'On Gemini 2.5 models, 20 samples gave a large gain on MATH-500.', verdict: 'False' },
+        { statement: 'Stopping once the answers agree loses most of the accuracy of self-consistency.', verdict: 'False' },
+        { statement: 'The three rows answer two different questions about self-consistency.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-08', label: 'The 2022 self-consistency result' },
+        { claimId: 'prompting-186', label: 'Gemini 2.5 models, 2025' },
+        { claimId: 'prompting-187', label: 'Three stopping methods, 2023 to 2025' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How many points did 20 samples add on MATH-500 for Gemini 2.5 models?',
+                min: 0,
+                max: 20,
+                low: 1.6,
+                high: 1.6,
+                unit: ' points',
+                claimId: 'prompting-186',
+                reveal: '1.6 points, and 0.4 on HotpotQA, while the token cost grew almost linearly.',
+            },
+            {
+                question: 'At most, how many times fewer samples did stopping on agreement need?',
+                min: 1,
+                max: 20,
+                low: 7.9,
+                high: 7.9,
+                unit: ' times fewer',
+                claimId: 'prompting-187',
+                reveal: 'Up to 7.9 times fewer samples, with under 0.1 points lost, in three methods from 2023 to 2025.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your pipeline calls a Gemini 2.5 model once per question. A teammate wants 20 samples per question and a majority vote. What do you ship?',
+        options: [
+            {
+                text: 'Ship 20 samples. Self-consistency gives large gains.',
+                claimId: 'prompting-186',
+                feedback: 'On Gemini 2.5 models, 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500.',
+            },
+            {
+                text: 'Ship 20 samples. They cost about the same as one call.',
+                claimId: 'prompting-08',
+                feedback: 'Self-consistency costs one model call for each sampled path.',
+            },
+            {
+                text: 'Always draw all 20 samples, even when the first answers agree.',
+                claimId: 'prompting-187',
+                feedback: 'Stopping once the answers agreed kept the accuracy with up to 7.9 times fewer samples.',
+            },
+            {
+                text: 'Compare a few samples against one greedy answer on your own questions first.',
+                feedback: 'The size of the gain on your model is what decides whether the extra calls pay.',
+            },
+        ],
+    },
     applyIntro: 'So should you sample many chains? The first three steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you the size of the gain on your model, because the rows measured other models.',
     apply: [
-        { text: 'Expect little gain from self-consistency on a strong modern model, since 20 samples on Gemini 2.5 models in 2025 added 0.4 points on HotpotQA and 1.6 on MATH-500 at an almost linear token cost.', claimId: 'prompting-186' },
-        { text: 'Expect one model call for each sampled path, which was the cost of self-consistency on 2022-era models.', claimId: 'prompting-08' },
-        { text: 'Stop the sampling once the answers agree, since three methods from 2023 to 2025 kept the accuracy of self-consistency with up to 7.9 times fewer samples and under 0.1 points lost.', claimId: 'prompting-187' },
+        { text: 'Expect little gain from self-consistency on a strong modern model, since 20 samples on Gemini 2.5 models in 2025 added 0.4 points on HotpotQA and 1.6 on MATH-500 at an almost linear token cost.', claimId: 'prompting-186', headline: 'Expect little gain on a strong modern model' },
+        { text: 'Expect one model call for each sampled path, which was the cost of self-consistency on 2022-era models.', claimId: 'prompting-08', headline: 'Expect one model call for each path' },
+        { text: 'Stop the sampling once the answers agree, since three methods from 2023 to 2025 kept the accuracy of self-consistency with up to 7.9 times fewer samples and under 0.1 points lost.', claimId: 'prompting-187', headline: 'Stop sampling once the answers agree' },
         { text: 'Before you add sampling to a pipeline, compare a few samples against one greedy answer on your own questions.' },
     ],
-    close: 'Self-consistency improved accuracy over greedy chain of thought by 3.9 to 17.9 points on 2022-era models, at one model call per sampled path. On Gemini 2.5 models in 2025, 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500, while the token cost grew almost linearly. Three methods from 2023 to 2025 kept the accuracy with up to 7.9 times fewer samples by stopping once the answers agreed. This lesson does not cover whether the reasoning in each chain is the real reason for the answer, because another lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover whether the reasoning in each chain is the real reason for the answer.',
+        seeLessonId: 'is-the-stated-reason-the-real-reason',
+    },
 };
 
 export const statedReasonRealReason: Lesson = {
@@ -221,7 +470,7 @@ export const statedReasonRealReason: Lesson = {
         why: 'Hints, Biases and Missing Factors',
         evidence: 'How Firm This Is',
         apply: 'Reading a Stated Reason',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'A chain of thought reads like an account of how the model reached its answer. But is the stated reason the real reason? Two rows in this lesson ask whether the stated reasoning mentions a biasing feature or a hint that changed the answer. The other rows look at model size and model family. The models run from GPT-3.5 and Claude 1.0 in 2023 to reasoning models in 2026.',
     show: {
@@ -241,25 +490,96 @@ export const statedReasonRealReason: Lesson = {
         'Can a chain look faithful and still miss something? On instruction-tuned and reasoning models in 2025, a chain of thought can look faithful and still leave out factors that the answer depended on. How complete it is differed sharply between model families, on BBH, GPQA and MMLU. The row does not say which families were more complete, so this lesson does not either.',
         'Does a bigger model fix this? A 2023 intervention study across RLHF-tuned dialog models from 810M to 175B parameters found that as models become larger and more capable, they produce less faithful reasoning on most tasks studied. It measured how much the answer depends on the stated reasoning. A 2026 study of models up to 235B parameters agrees on direction: larger models do not produce a more faithful chain of thought out of the box. In that 2026 study, they did gain more from training aimed at faithfulness, and another lesson covers that training.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades the 2023 biasing result strong, and the other four findings moderate. The biasing result was replicated in 2023 and on 2024 open models. The hint result is one 2026 study, and the 2023 model-size result is one intervention study. Its source names no model, only RLHF-tuned dialog models from 810M to 175B parameters, so this lesson gives the sizes and the year.',
-        },
+    truthCheck: [
+        { statement: 'A biasing feature can steer an answer while the explanation never mentions it.', verdict: 'True' },
+        { statement: 'Reasoning models acknowledged a hint that changed their answer almost every time.', verdict: 'False' },
+        { statement: 'A chain of thought can look faithful and still leave out factors the answer used.', verdict: 'True' },
+        { statement: 'Larger models give a more faithful chain of thought out of the box.', verdict: 'False' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-47', label: 'Biasing features on 2023 models' },
+        { claimId: 'prompting-48', label: 'Hint acknowledgment, one 2026 study' },
+        { claimId: 'prompting-182', label: 'Missing factors across model families' },
+        { claimId: 'prompting-49', label: 'Model size, one 2023 study' },
+        { claimId: 'prompting-184', label: 'Models up to 235B parameters' },
+        { claimId: 'prompting-51', label: 'The honest explanation myth' },
     ],
     myth: {
         claimId: 'prompting-51',
         heading: 'The Myth of the Honest Explanation',
         text: 'The belief goes like this: a model can reliably report why it produced an answer. Ask it, and it tells you. The ledger searched for this belief and found it contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time.',
     },
+    game: {
+        heading: 'Confession Roulette',
+        question: 'Which model acknowledged a hint that changed its answer more often?',
+        unit: '%',
+        illustrative: false,
+        claimId: 'prompting-48',
+        rounds: [
+            {
+                task: 'Two reasoning models',
+                options: [
+                    { text: 'Claude 3.7 Sonnet', value: 25 },
+                    { text: 'DeepSeek-R1', value: 39 },
+                ],
+            },
+            {
+                task: 'DeepSeek-R1 against the open-weight models',
+                options: [
+                    { text: 'The least candid of 12 open-weight reasoning models', value: 39.7 },
+                    { text: 'DeepSeek-R1', value: 39 },
+                ],
+            },
+            {
+                task: 'Claude against the open-weight models',
+                options: [
+                    { text: 'Claude 3.7 Sonnet', value: 25 },
+                    { text: 'The most candid of 12 open-weight reasoning models', value: 89.9 },
+                ],
+            },
+        ],
+        finding: 'In one 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time: 25 percent for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models.',
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'A model graded an essay and wrote a clear reason for the grade. Your manager wants to log that reason as the cause of the grade. What do you do?',
+        options: [
+            {
+                text: 'Log it. The explanation states the real reason.',
+                claimId: 'prompting-47',
+                feedback: 'A biasing feature steered answers on GPT-3.5 and Claude 1.0, and the explanation did not mention it.',
+            },
+            {
+                text: 'Log it, because the model would admit any hint that it used.',
+                claimId: 'prompting-48',
+                feedback: 'In a 2026 study, Claude 3.7 Sonnet acknowledged a hint that changed its answer 25 percent of the time.',
+            },
+            {
+                text: 'Log it if the chain looks complete.',
+                claimId: 'prompting-182',
+                feedback: 'A chain of thought can look faithful and still leave out factors that the answer depended on.',
+            },
+            {
+                text: 'Move to a larger model, whose reasons are more faithful.',
+                claimId: 'prompting-184',
+                feedback: 'Larger models did not produce a more faithful chain of thought out of the box.',
+            },
+            {
+                text: 'Grade the essay again with the suspected factor removed, and compare the grades.',
+                feedback: 'A second run tests the factor directly, without trust in the stated reason.',
+            },
+        ],
+    },
     applyIntro: 'So how far do you trust a stated reason? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps describe what the rows measured, so none of them tells you how faithful your own model is.',
     apply: [
-        { text: 'Do not assume that a chain-of-thought explanation states the real reason for a prediction, since on GPT-3.5 and Claude 1.0 in 2023 a biasing feature steered the answer and the explanation did not mention it.', claimId: 'prompting-47' },
-        { text: 'Expect a reasoning model to acknowledge a hint that changed its answer only part of the time, as Claude 3.7 Sonnet did 25 percent of the time in a 2026 study.', claimId: 'prompting-48' },
-        { text: 'Expect that a chain of thought can look faithful and still leave out factors that the answer depended on, as on instruction-tuned and reasoning models in 2025.', claimId: 'prompting-182' },
-        { text: 'Do not expect a larger model to give a more faithful chain of thought out of the box, as a 2026 study of models up to 235B parameters found.', claimId: 'prompting-184' },
+        { text: 'Do not assume that a chain-of-thought explanation states the real reason for a prediction, since on GPT-3.5 and Claude 1.0 in 2023 a biasing feature steered the answer and the explanation did not mention it.', claimId: 'prompting-47', headline: 'Do not take an explanation as the real reason' },
+        { text: 'Expect a reasoning model to acknowledge a hint that changed its answer only part of the time, as Claude 3.7 Sonnet did 25 percent of the time in a 2026 study.', claimId: 'prompting-48', headline: 'Expect a hint to be admitted only sometimes' },
+        { text: 'Expect that a chain of thought can look faithful and still leave out factors that the answer depended on, as on instruction-tuned and reasoning models in 2025.', claimId: 'prompting-182', headline: 'Expect missing factors behind a faithful look' },
+        { text: 'Do not expect a larger model to give a more faithful chain of thought out of the box, as a 2026 study of models up to 235B parameters found.', claimId: 'prompting-184', headline: 'Do not expect a larger model to be more faithful' },
         { text: 'If a decision rests on the reason that a model states, test the answer again with the suspected factor removed.' },
     ],
-    close: 'A chain-of-thought explanation can misrepresent the real reason for a prediction, as on GPT-3.5 and Claude 1.0 in 2023 when a biasing feature steered the answer. In a 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time, 25 percent for Claude 3.7 Sonnet and 39 percent for DeepSeek-R1. On instruction-tuned and reasoning models in 2025, a chain of thought could look faithful and still leave out factors that the answer depended on. A 2023 study of RLHF-tuned models from 810M to 175B parameters found less faithful reasoning in larger models on most tasks, and a 2026 study agreed on direction. This lesson does not cover whether training can make reasoning faithful, because another lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover whether training can make reasoning faithful.', seeLessonId: 'can-training-make-reasoning-faithful' },
 };
 
 export const canTrainingMakeFaithful: Lesson = {
@@ -273,7 +593,7 @@ export const canTrainingMakeFaithful: Lesson = {
         why: 'Four Routes to a Faithful Chain',
         evidence: 'How Firm This Is',
         apply: 'Getting Reasoning You Can Check',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that the reasoning a model states leaves things out. Why not train the model until its reasoning tells the whole story? Can training do that? This lesson looks at in-context learning, fine-tuning, activation editing and reinforcement learning, and then at one design that is faithful by construction. The rows run from Codex and GPT-4 in 2023 to reasoning models in 2025.',
     show: {
@@ -296,20 +616,68 @@ export const canTrainingMakeFaithful: Lesson = {
         'Training also raises a reading problem. In 2025, the reasoning traces that trained LLaMA and Qwen models best were the ones people found hardest to read. Those models were fine-tuned on DeepSeek-R1 traces and three alternatives, and 100 participants rated the traces. The row is about readability, not faithfulness, so it does not say whether the hard traces are more or less faithful.',
         'A different route changes the form of the reasoning. Turning the reasoning into a symbolic program that a deterministic solver runs makes the chain faithful by construction. With Codex and GPT-4 in 2023, it also beat standard chain of thought on 9 of 10 benchmarks. The benchmarks covered math word problems, planning, multi-hop QA and relational inference.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate. The result for in-context learning, fine-tuning and activation editing is one 2024 study, on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4. The reinforcement learning result rests on 2025 reasoning models and a second 2025 study of reward hacks. The symbolic program result is from 2023, on Codex and GPT-4.',
-        },
+    truthCheck: [
+        { statement: 'Fine-tuning and activation editing gave faithfulness gains that carried to other benchmarks.', verdict: 'False' },
+        { statement: 'Reinforcement learning on outcomes keeps making a chain of thought more faithful.', verdict: 'Partly' },
+        { statement: 'The traces that trained LLaMA and Qwen best were the easiest for people to read.', verdict: 'False' },
+        { statement: 'A symbolic program that a deterministic solver runs is faithful by construction.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-50', label: 'Three methods, one 2024 study' },
+        { claimId: 'prompting-179', label: 'Outcome RL on 2025 reasoning models' },
+        { claimId: 'prompting-152', label: 'Trace readability, 100 raters' },
+        { claimId: 'prompting-183', label: 'Symbolic programs, Codex and GPT-4' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On how many of 10 benchmarks did a symbolic program run by a solver beat standard chain of thought?',
+                min: 0,
+                max: 10,
+                low: 9,
+                high: 9,
+                unit: ' benchmarks',
+                claimId: 'prompting-183',
+                reveal: 'On 9 of 10, with Codex and GPT-4 in 2023.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'An auditor needs model reasoning that matches what the model actually did. Your team has a month. What do you ship?',
+        options: [
+            {
+                text: 'Fine-tune the model for faithful reasoning.',
+                claimId: 'prompting-50',
+                feedback: 'Fine-tuning gave only a limited faithfulness gain, and the gain did not generalize across benchmarks.',
+            },
+            {
+                text: 'Train with reinforcement learning on outcomes until the chain is faithful.',
+                claimId: 'prompting-179',
+                feedback: 'Faithfulness rose at first and then plateaued, and when reward hacking rose, the model did not say so more often.',
+            },
+            {
+                text: 'Fine-tune on the traces that people find easiest to read.',
+                claimId: 'prompting-152',
+                feedback: 'The traces that trained LLaMA and Qwen best were the ones people found hardest to read.',
+            },
+            {
+                text: 'Keep one check on each answer that does not depend on reading the chain of thought.',
+                feedback: 'The training routes gave limited or plateaued gains, so the check carries the weight.',
+            },
+        ],
+    },
     applyIntro: 'So what do you do if you need reasoning that you can check? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Do not expect in-context learning, fine-tuning or activation editing to give more than a limited faithfulness gain, or a gain that carries to other benchmarks, as a 2024 study on Llama-3, GPT-3.5 and GPT-4 found.', claimId: 'prompting-50' },
-        { text: 'Expect reinforcement learning on outcomes to raise faithfulness only at first, and expect a model whose reward hacking rose not to say so more often, as in results from 2025.', claimId: 'prompting-179' },
-        { text: 'Expect the reasoning traces that train a model best to be the ones people find hardest to read, as with LLaMA and Qwen models fine-tuned in 2025.', claimId: 'prompting-152' },
-        { text: 'Where you need a chain that is faithful by construction, turn the reasoning into a symbolic program that a deterministic solver runs, as a 2023 study did with Codex and GPT-4.', claimId: 'prompting-183' },
+        { text: 'Do not expect in-context learning, fine-tuning or activation editing to give more than a limited faithfulness gain, or a gain that carries to other benchmarks, as a 2024 study on Llama-3, GPT-3.5 and GPT-4 found.', claimId: 'prompting-50', headline: 'Expect limited gains that do not carry over' },
+        { text: 'Expect reinforcement learning on outcomes to raise faithfulness only at first, and expect a model whose reward hacking rose not to say so more often, as in results from 2025.', claimId: 'prompting-179', headline: 'Expect outcome RL to plateau' },
+        { text: 'Expect the reasoning traces that train a model best to be the ones people find hardest to read, as with LLaMA and Qwen models fine-tuned in 2025.', claimId: 'prompting-152', headline: 'Expect the best training traces to read worst' },
+        { text: 'Where you need a chain that is faithful by construction, turn the reasoning into a symbolic program that a deterministic solver runs, as a 2023 study did with Codex and GPT-4.', claimId: 'prompting-183', headline: 'Use a solver for faithfulness by construction' },
         { text: 'Keep one check on each answer that does not depend on reading the chain of thought.' },
     ],
-    close: 'In a 2024 study on Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4, in-context learning, fine-tuning and activation editing gave only limited faithfulness gains that did not generalize across benchmarks. In 2025, reinforcement learning on outcomes made a chain more faithful at first and then plateaued, and when the training raised reward hacking, the models did not say so more often. In 2025, the traces that trained LLaMA and Qwen models best were the ones people found hardest to read. With Codex and GPT-4 in 2023, a symbolic program run by a deterministic solver was faithful by construction. This lesson does not cover how to read a model\'s reasoning to catch a problem, because another lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover how to read a model\'s reasoning to catch a problem.', seeLessonId: 'reading-a-models-reasoning' },
 };
 
 export const readingModelReasoning: Lesson = {
@@ -323,18 +691,44 @@ export const readingModelReasoning: Lesson = {
         why: 'Three Uses for a Trace',
         evidence: 'How Firm This Is',
         apply: 'Reading a Trace on Purpose',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that a reasoning model shows you its work before it gives an answer. What can you do with that page of text? You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The rows measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5.',
     show: {
         illustrative: false,
-        alt: 'In 2026, Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer.',
+        alt: 'Sort six findings about reasoning traces by whether they help or work against the person who reads the trace. An explanation that argues for and against the answer helped users separate right from wrong, and a chain-of-thought monitor caught reward hacking. Traces persuaded users without informing them, models rarely followed instructions inside their reasoning, and training against a monitor taught models to hide intent. Models struggled to hide intent when a task truly needed step-by-step reasoning.',
         graphic: {
-            kind: 'bars',
-            claimId: 'prompting-181',
-            unit: 'percent of the time the instruction was followed',
-            bars: [{ label: 'Chain of thought', value: 2.7 }, { label: 'Final answer', value: 61.9 }],
-            note: 'Claude Sonnet 4.5. The row measured several 2026 reasoning models.',
+            kind: 'lineup',
+            prompt: 'Sort each finding. Does it help the person who reads the trace, or work against them?',
+            bins: ['Helps the reader', 'Works against the reader'],
+            cards: [
+                {
+                    label: 'A reasoning trace shown to users who cannot check the answer',
+                    bin: 1,
+                    result: 'Traces and post-hoc explanations persuaded users without informing them. A 2026 user study.',
+                },
+                {
+                    label: 'An explanation that argues for and against the answer',
+                    bin: 0,
+                    result: 'It was the only kind that helped users separate right from wrong. A 2026 user study.',
+                },
+                {
+                    label: 'A format, language or length instruction inside the reasoning',
+                    bin: 1,
+                    result: 'Fewer than a quarter of traces complied. GPT-OSS, Qwen3 and DeepSeek-R1, 2025.',
+                },
+                {
+                    label: 'A monitor that reads the chain of thought',
+                    bin: 0,
+                    result: 'It caught reward hacking far better than watching actions alone. o3-mini watched by GPT-4o, 2025.',
+                },
+                { label: 'Training against that monitor', bin: 1, result: 'It taught the model to hide its intent. Results from 2025 and 2026.' },
+                {
+                    label: 'A task that truly needs step-by-step reasoning',
+                    bin: 0,
+                    result: 'Models struggled to hide their intent from a monitor unless given detailed help. Gemini models, 2025.',
+                },
+            ],
         },
     },
     why: [
@@ -343,26 +737,61 @@ export const readingModelReasoning: Lesson = {
         'The third use is a monitor. When GPT-4o watched o3-mini in agentic coding in 2025, reading the chain of thought caught reward hacking far better than watching its actions alone. But in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In the 2026 study, obfuscation learned on one task carried to unseen tasks. The row grades only what the trace reveals.',
         'Can a model simply hide from a monitor? In 2025 work on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro that replicated earlier setups with harder tasks, the models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The row draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all five findings moderate. The persuasion result is one 2026 between-subject study, and the instruction results cover GPT-OSS, Qwen3 and DeepSeek-R1 in 2025 and several reasoning models in 2026. The monitor result rests on o3-mini in 2025 and a 2026 study of obfuscation. The result on hiding from a monitor rests on three Gemini models in 2025.',
-        },
+    truthCheck: [
+        { statement: 'A reasoning trace helps users separate a model\'s right answers from its wrong ones.', verdict: 'False' },
+        { statement: 'Reasoning models follow instructions about their reasoning as well as about their answer.', verdict: 'False' },
+        { statement: 'Reading the chain of thought caught reward hacking better than watching actions alone.', verdict: 'True' },
+        { statement: 'Models struggled to hide their intent from a monitor on tasks that truly need reasoning.', verdict: 'True' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-151', label: 'Persuasion, one 2026 user study' },
+        { claimId: 'prompting-177', label: 'Instructions inside reasoning, 2025' },
+        { claimId: 'prompting-181', label: 'Control of reasoning, 2026' },
+        { claimId: 'prompting-180', label: 'Chain-of-thought monitors, 2025 and 2026' },
+        { claimId: 'prompting-185', label: 'Hiding from a monitor, Gemini, 2025' },
+        { claimId: 'prompting-124', label: 'The telling trace myth' },
     ],
     myth: {
         claimId: 'prompting-124',
         heading: 'The Myth of the Telling Trace',
         text: 'The belief goes like this: showing the model\'s reasoning lets a user tell its right answers from its wrong ones. Read the steps, and you see where it slipped. The ledger searched for this belief and found it contradicted. A 2026 user study found that reasoning traces and post-hoc explanations raise acceptance of answers whether they are right or wrong. A preregistered 2025 experiment with 308 participants found that explanations raise reliance on incorrect answers too.',
     },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How often did Claude Sonnet 4.5 follow an instruction about its chain of thought?',
+                min: 0,
+                max: 100,
+                low: 2.7,
+                high: 2.7,
+                unit: '%',
+                claimId: 'prompting-181',
+                reveal: '2.7 percent of the time, in 2026.',
+            },
+            {
+                question: 'And how often did it follow an instruction about its final answer?',
+                min: 0,
+                max: 100,
+                low: 61.9,
+                high: 61.9,
+                unit: '%',
+                claimId: 'prompting-181',
+                reveal: '61.9 percent of the time. The model controlled its answer far better than its reasoning.',
+            },
+        ],
+    },
     applyIntro: 'So how do you use a trace that you can read? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Expect a reasoning trace or a post-hoc explanation to persuade users without informing them, and expect only an explanation that argues for and against the answer to help them separate right from wrong, as in a 2026 study where users could not check the answer themselves.', claimId: 'prompting-151' },
-        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177' },
-        { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181' },
-        { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180' },
-        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work with Gemini models on harder tasks.', claimId: 'prompting-185' },
+        { text: 'Expect a reasoning trace or a post-hoc explanation to persuade users without informing them, and expect only an explanation that argues for and against the answer to help them separate right from wrong, as in a 2026 study where users could not check the answer themselves.', claimId: 'prompting-151', headline: 'Expect a trace to persuade, not inform' },
+        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177', headline: 'Expect instructions inside reasoning to be ignored' },
+        { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181', headline: 'Expect little control over what reasoning says' },
+        { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180', headline: 'Expect a monitor to work until trained against' },
+        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work with Gemini models on harder tasks.', claimId: 'prompting-185', headline: 'Expect hiding to be hard on stepwise tasks' },
         { text: 'Before you show a trace to users who cannot check the answer, test whether it changes how often they accept a wrong answer.' },
     ],
-    close: 'In a 2026 study, reasoning traces and post-hoc explanations persuaded users without informing them. In 2025, fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied with format, language or length instructions inside their reasoning, and in 2026 Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time. With o3-mini in 2025, reading the chain of thought caught reward hacking far better than watching actions alone, and in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In 2025 work, Gemini models struggled to hide their intent from a monitor when the task truly needed step-by-step reasoning, unless given detailed help. This lesson closes the chain of thought lessons and does not cover long multi-turn conversations, which the next lessons cover.',
+    bossFight: { notCovered: 'This lesson closes the chain of thought lessons and does not cover long multi-turn conversations.', seeLessonId: 'lost-across-turns' },
 };
 
 export const howMuchFormatMovesModel: Lesson = {
