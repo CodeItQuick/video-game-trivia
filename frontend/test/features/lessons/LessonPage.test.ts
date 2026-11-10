@@ -52,25 +52,35 @@ const LESSON = {
 const mountLesson = () => mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection' });
 
 describe('LessonPage', () => {
-  it('labels an apply step without a claim as ungraded advice, once', async () => {
+  it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
     mockFetchJson(LESSON);
 
     const wrapper = await mountLesson();
 
-    expect(wrapper.findAll('.lesson-apply li')[1]!.text()).toContain('Ungraded advice');
-    expect(wrapper.text().split('Ungraded advice')).toHaveLength(2);
+    expect(wrapper.findAll('.lesson-apply li').map(step => step.text())).toEqual(['Merge tools that do the same job.']);
+    expect(wrapper.findAll('.lesson-takeaway h3, .lesson-takeaway p').map(part => part.text())).toEqual([
+      'So what do you do?',
+      'Rewrite each description.',
+      'Our conclusion from the findings above. No study tested it directly.',
+    ]);
+    expect(wrapper.findAll('.lesson-apply input')).toHaveLength(0);
   });
 
-  it('draws a step with a card as a card, and a step with no card as a checklist item', async () => {
+  it('shows no takeaway for a lesson whose steps all have a claim', async () => {
+    mockFetchJson({ ...LESSON, apply: [LESSON.apply[0]] });
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.findAll('.lesson-takeaway')).toHaveLength(0);
+  });
+
+  it('draws a graded step with a card as a card', async () => {
     const card = { scenario: 'Merge tools?', choices: ['Yes', 'No'], answer: 0, headline: 'Merge tools that do the same job' };
     mockFetchJson({ ...LESSON, apply: [{ ...LESSON.apply[0], card }, LESSON.apply[1]] });
 
     const wrapper = await mountLesson();
-    const steps = wrapper.findAll('.lesson-apply li');
 
-    expect(steps[0]!.find('.card-scenario').text()).toBe('Merge tools?');
-    expect(steps[0]!.findAll('input[type="checkbox"]')).toHaveLength(0);
-    expect(steps[1]!.findAll('input[type="checkbox"]')).toHaveLength(1);
+    expect(wrapper.find('.lesson-apply li .card-scenario').text()).toBe('Merge tools?');
   });
 
   it('labels a contested claim as disagreement', async () => {

@@ -24604,6 +24604,37 @@ still labeled as ungraded advice.
 
 ---
 
+### QUIZ-597 · Show the ungraded apply step as the takeaway of a lesson
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `LessonPage.vue` lists the graded apply steps as bullets or cards, then draws each step with no `claimId` in a `.lesson-takeaway` box headed "So what do you do?" with the label "Our conclusion from the findings above. No study tested it directly." No data moved and no field was added. The checkbox of QUIZ-596 is gone. `writing-a-lesson` step 4 says to write the ungraded step as the takeaway. Frontend 891/891, domain 548/548. Not checked in the browser: the dev server at `localhost:5173` stopped during the run.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-596. The ungraded step
+on `same-request-different-words` sat under five cards as a small checkbox line
+with "Ungraded advice" in italics, so the one action of the section read as the
+least important line. The user asked what a reader is meant to do with it.
+
+**The answer.** The ungraded step is the conclusion that the graded steps lead
+to. "Run a few wordings of your own" follows because no graded finding removes
+the gap. 55 of 61 lessons have exactly one ungraded step, 3 have none and 3
+have more than one.
+
+**Found building it.** QUIZ-596 drew every step with no card as a checkbox, so
+the graded steps of the 60 lessons with no cards became checkboxes too. A
+checkbox saves nothing, so it goes.
+
+A step with no `claimId` already marks the takeaway, so no new field is needed.
+The page draws the ungraded steps in a box under the other steps, headed "So
+what do you do?", with the label "Our conclusion from the findings above. No
+study tested it directly." Graded steps with no card are a bulleted list.
+
+**Acceptance Criteria:**
+- `LessonPage.vue` draws the ungraded steps in a takeaway box after the graded
+  steps, with the heading and the label above
+- A lesson with no ungraded step shows no box
+- No apply step has a checkbox
+- `writing-a-lesson` says that the ungraded step is the takeaway
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25204,3 +25235,4 @@ still labeled as ungraded advice.
 | QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
 | QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |

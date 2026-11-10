@@ -216,7 +216,10 @@ ASD-STE100. The voice has these features:
 Put humor only in openings and framing, never in a finding (log entry 39). If a
 lesson is short of 600 words, add framing that states no finding (log entries 40
 and 47). Give an `apply` step a `claimId` only if that claim supports the step.
-The page labels a step with no claim as ungraded advice (log entries 13 and 20).
+The page shows a step with no claim as the takeaway, in a box headed "So what do
+you do?" and labeled as our conclusion, not a study (log entries 13 and 20,
+QUIZ-597). So write the ungraded step as the action that the graded steps lead
+to, and give a lesson one of them.
 A descriptive row, such as an interview study, supports a step only when the step
 names the practice as observed ("as experienced developers did"), not as one that
 works best (log entry 133). A row that states no action, such as a variance or a
@@ -237,7 +240,7 @@ An apply step can carry an optional `card` (QUIZ-596): a `scenario`, two
 `choices`, the index of the `answer`, and a `headline` of 10 words or fewer. The
 page shows the scenario, and after a pick shows the headline, with the step text
 behind "Why". Give a card to every graded step of a lesson or to none, and never
-to an ungraded step, which stays a checklist item. The check fails a long
+to an ungraded step, which is the takeaway. The check fails a long
 headline and a lesson with cards on only some graded steps. Write the scenario,
 the right choice and the headline from the claim row only, and vary which choice
 is right. `same-request-different-words` is the worked example.

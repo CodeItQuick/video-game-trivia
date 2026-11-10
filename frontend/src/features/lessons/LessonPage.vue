@@ -40,6 +40,9 @@ onMounted(load);
 const questionLabel = computed(() =>
   lesson.value?.questionCount === 1 ? '1 question' : `${lesson.value?.questionCount} questions`
 );
+// A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
+const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
+const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 </script>
 
@@ -94,18 +97,17 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
       <section class="lesson-apply mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
-        <ul class="space-y-3">
-          <li v-for="step in lesson.apply" :key="step.text">
+        <ul class="space-y-3 list-disc pl-5">
+          <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.card }">
             <ApplyCardView v-if="step.card" :card="step.card" :text="step.text" />
-            <label v-else class="flex gap-2 items-start">
-              <input type="checkbox" class="mt-1.5" />
-              <span>
-                {{ step.text }}
-                <span v-if="!step.claimId" class="text-sm italic">Ungraded advice</span>
-              </span>
-            </label>
+            <template v-else>{{ step.text }}</template>
           </li>
         </ul>
+        <div v-if="takeaways.length" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
+          <h3 class="font-semibold mb-2">So what do you do?</h3>
+          <p v-for="step in takeaways" :key="step.text" class="mb-2">{{ step.text }}</p>
+          <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
+        </div>
       </section>
 
       <section class="lesson-close mb-6">
