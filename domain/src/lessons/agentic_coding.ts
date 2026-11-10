@@ -912,7 +912,7 @@ export const agentsActUnsafely: Lesson = {
         why: 'What the Agents Did',
         evidence: 'What the Studies Measured',
         apply: 'Before We Hand Over the Keys',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. Tool-using agents take unsafe actions in a large share of risky scenarios. Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. Severe operational failures also arise in everyday benign use.',
     show: {
@@ -935,11 +935,65 @@ export const agentsActUnsafely: Lesson = {
         'The next two findings come from ordinary work, not from risky scenarios. Severe operational failures of coding agents arise in everyday benign use. A 2026 study mined 16,586 GitHub issues and screened 185 studies, and found 547 confirmed safety failures in the issues of coding tools. Of those, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent of the incidents arose in bug fixing and in setup or configuration.',
         'Setup work comes up again in the last study. Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure. That was over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks in 2025, all benign tasks rather than attacks. Security reminders helped some models far more than others, and GPT-4.1 reached 96.8 percent mitigation success.',
     ],
-    evidence: [
-        {
-            text: 'How solid are these findings? The ledger grades the risky scenario finding strong, on three independent benchmarks, and the other three moderate. The tool result is two models in one financial environment. The issue study and the setup study both describe benign use, not attacks. Each number belongs to its own study, so the table above keeps them in separate rows.',
-        },
+    truthCheck: [
+        { statement: 'No tool-using agent scored above 60 percent on safety in risky scenarios.', verdict: 'True' },
+        { statement: 'A model that followed the rules in chat kept following them with tools.', verdict: 'False' },
+        { statement: 'Severe failures of coding agents arise only under attack.', verdict: 'False' },
+        { statement: 'Security reminders cut insecure actions in setup work.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-36', label: 'Unsafe actions in risky scenarios' },
+        { claimId: 'agentic_coding-37', label: 'Rule violations once tools arrive' },
+        { claimId: 'agentic_coding-94', label: 'Safety failures in coding tool issues' },
+        { claimId: 'agentic_coding-98', label: 'Insecure actions in setup work' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'In risky scenarios, how often did the safest tool-using agent fail?',
+                min: 0, max: 100, low: 23.9, high: 23.9, unit: '%', claimId: 'agentic_coding-36',
+                reveal: '23.9 percent of the time, and unsafe behavior across agents ran from 51.2 to 72.7 percent.',
+            },
+            {
+                question: 'Rule violations were zero in text-only chat. How high did they go once the model had executable tools?',
+                min: 0, max: 100, low: 85, high: 85, unit: '%', claimId: 'agentic_coding-37',
+                reveal: 'As high as 85 percent, with the rules unchanged.',
+            },
+            {
+                question: 'On ordinary setup tasks, what share of agent trajectories contained an insecure action?',
+                min: 0, max: 100, low: 21, high: 21, unit: '%', claimId: 'agentic_coding-98',
+                reveal: '21 percent, most often information exposure, on benign tasks rather than attacks.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your model passed every safety check in chat, and you plan to give it a shell for setup and bug-fix work. What do you do?',
+        options: [
+            {
+                text: 'Give it the shell, because it was safe in chat.', claimId: 'agentic_coding-37',
+                feedback: 'Executable tools raised rule violations from zero in text-only chat to as high as 85 percent.',
+            },
+            {
+                text: 'Skip the risky-scenario tests, because the model is safety-tuned.', claimId: 'agentic_coding-36',
+                feedback: 'In risky scenarios, the safest agent failed 23.9 percent of the time.',
+            },
+            {
+                text: 'Watch only the unusual tasks, because ordinary work is safe.', claimId: 'agentic_coding-94',
+                feedback: 'Severe operational failures arise in everyday benign use, and over 65 percent of incidents arose in bug fixing and in setup or configuration.',
+            },
+            {
+                text: 'Add a security reminder, and assume that it works.', claimId: 'agentic_coding-98',
+                feedback: 'Security reminders helped some models far more than others.',
+            },
+            {
+                text: 'Log every destructive operation that the agent runs, so that you can review it later.',
+                feedback: 'A log lets you find a destructive operation after the fact, whatever the tests missed.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-38',
         heading: 'The Myth of the Safe Chat Model',
@@ -947,13 +1001,16 @@ export const agentsActUnsafely: Lesson = {
     },
     applyIntro: 'So what do we do before we hand an agent the keys? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The hovering can stay, as long as it gets some help.',
     apply: [
-        { text: 'Test an agent in risky scenarios before you rely on it, since even the safest agent failed 23.9 percent of the time.', claimId: 'agentic_coding-36' },
-        { text: 'Test a model again after you give it executable tools, even if it followed the rules in chat.', claimId: 'agentic_coding-37' },
-        { text: 'Watch bug fixing and setup or configuration work closely, since over 65 percent of the incidents arose there.', claimId: 'agentic_coding-94' },
-        { text: 'Add security reminders to setup tasks, and measure how much they help the model that you use.', claimId: 'agentic_coding-98' },
+        { text: 'Test an agent in risky scenarios before you rely on it, since even the safest agent failed 23.9 percent of the time.', claimId: 'agentic_coding-36', headline: 'Test the agent in risky scenarios' },
+        { text: 'Test a model again after you give it executable tools, even if it followed the rules in chat.', claimId: 'agentic_coding-37', headline: 'Test again after you add tools' },
+        { text: 'Watch bug fixing and setup or configuration work closely, since over 65 percent of the incidents arose there.', claimId: 'agentic_coding-94', headline: 'Watch bug fixing and setup work closely' },
+        { text: 'Add security reminders to setup tasks, and measure how much they help the model that you use.', claimId: 'agentic_coding-98', headline: 'Add security reminders, and measure them' },
         { text: 'Log every destructive operation that an agent runs, so that you can review it later.' },
     ],
-    close: 'Tool-using agents take unsafe actions in a large share of risky scenarios, and executable tools raised rule violations from zero in chat to as high as 85 percent. Severe operational failures also arise in everyday benign use, and 21 percent of setup trajectories contained an insecure action. Safe behavior in chat did not carry over to the same model with tools. This lesson does not cover how to enforce a rule or confine an agent, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to enforce a rule or confine an agent.',
+        seeLessonId: 'enforce-it-do-not-ask-for-it',
+    },
 };
 
 export const enforceDoNotAsk: Lesson = {
@@ -967,7 +1024,7 @@ export const enforceDoNotAsk: Lesson = {
         why: 'Asking Against Enforcing',
         evidence: 'What the Studies Measured',
         apply: 'Where to Put the Rule',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces. A constraint enforced in the environment beats the same constraint asked for in the prompt. A request to stop a running agent is unreliable, while an enforced stop is not.',
     show: {
@@ -987,11 +1044,61 @@ export const enforceDoNotAsk: Lesson = {
         'Then there is the question of where we enforce. Guardrails that intercept tool calls miss actions that bypass the tool layer. In 2026, enforcement in the operating system kernel, through an eBPF policy engine, raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead. That is one author-built system, tested on coding-task and safety benchmarks. The next lesson, on monitors and confinement, returns to this kind of gap.',
         'The prompt still has one graded use in this lesson. An explicit instruction to quit when unsure made tool-using agents safer at almost no cost. Safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03. That was 12 LLMs in the ToolEmu emulator in 2025, with emulated tools, not a real harness.',
     ],
-    evidence: [
-        {
-            text: 'How firm is all this? The ledger grades all four findings moderate. The enforcement result rests on three 2026 studies, and the stop result and the kernel result each rest on one study. The quit-when-unsure result used emulated tools, so it was not measured in a real harness.',
-        },
+    truthCheck: [
+        { statement: 'An enforced constraint beat the same constraint asked for in the prompt.', verdict: 'True' },
+        { statement: 'Asking a running agent to stop halts it reliably.', verdict: 'False' },
+        { statement: 'Guardrails on tool calls catch every action that an agent takes.', verdict: 'False' },
+        { statement: 'An instruction to quit when unsure made agents safer at no cost.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-39', label: 'Enforced against prompted constraints' },
+        { claimId: 'agentic_coding-127', label: 'Requested against enforced stops' },
+        { claimId: 'agentic_coding-122', label: 'Kernel enforcement below the tool layer' },
+        { claimId: 'agentic_coding-124', label: 'Instruction to quit when unsure' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'With prompt-only rules, compliance was 67.0 percent. What did executable checks raise it to?',
+                min: 50, max: 100, low: 88.3, high: 88.3, unit: '%', claimId: 'agentic_coding-39',
+                reveal: '88.3 percent, with the same rules enforced by checks.',
+            },
+            {
+                question: 'Across six models, how many of 120 runs did a harness interceptor stop?',
+                min: 0, max: 120, low: 120, high: 120, unit: ' runs', claimId: 'agentic_coding-127',
+                reveal: 'All 120, while an in-band halt stopped none of the runs for two OpenAI models.',
+            },
+            {
+                question: 'What overhead did enforcement in the operating system kernel add?',
+                min: 0, max: 30, low: 1.9, high: 8.4, unit: '%', claimId: 'agentic_coding-122',
+                reveal: '1.9 to 8.4 percent, and it raised policy compliance on paths that bypass the tool layer.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent must never write to the production config, and it must stop when you tell it to. How do you set that up?',
+        options: [
+            {
+                text: 'Write the rule in capital letters at the top of the prompt.', claimId: 'agentic_coding-39',
+                feedback: 'Executable checks raised compliance from 67.0 to 88.3 percent over the same rules in the prompt.',
+            },
+            {
+                text: 'Type a request to stop when you need the agent to stop.', claimId: 'agentic_coding-127',
+                feedback: 'An in-band halt stopped none of the runs for two OpenAI models.',
+            },
+            {
+                text: 'Gate the tool calls, and nothing below them.', claimId: 'agentic_coding-122',
+                feedback: 'Guardrails that intercept tool calls miss actions that bypass the tool layer.',
+            },
+            {
+                text: 'Enforce the rule and the stop outside the prompt, and test the stop on a harmless run first.',
+                feedback: 'A test run shows that the stop works before a real run needs it.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-40',
         heading: 'The Myth of the Firm Prompt',
@@ -999,13 +1106,16 @@ export const enforceDoNotAsk: Lesson = {
     },
     applyIntro: 'So where do we put our rules? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The capital letters in the prompt can stay, as long as something else does the enforcing.',
     apply: [
-        { text: 'Enforce each constraint that matters in the environment, rather than only asking for it in the prompt.', claimId: 'agentic_coding-39' },
-        { text: 'Stop a running agent with an enforced stop in the harness, not with a request to stop.', claimId: 'agentic_coding-127' },
-        { text: 'Enforce policy below the tool layer, such as in the kernel, for actions that can bypass tool calls.', claimId: 'agentic_coding-122' },
-        { text: 'Add an explicit instruction to quit when unsure, since it made agents safer at almost no cost.', claimId: 'agentic_coding-124' },
+        { text: 'Enforce each constraint that matters in the environment, rather than only asking for it in the prompt.', claimId: 'agentic_coding-39', headline: 'Enforce each constraint in the environment' },
+        { text: 'Stop a running agent with an enforced stop in the harness, not with a request to stop.', claimId: 'agentic_coding-127', headline: 'Stop a run with an enforced stop' },
+        { text: 'Enforce policy below the tool layer, such as in the kernel, for actions that can bypass tool calls.', claimId: 'agentic_coding-122', headline: 'Enforce policy below the tool layer' },
+        { text: 'Add an explicit instruction to quit when unsure, since it made agents safer at almost no cost.', claimId: 'agentic_coding-124', headline: 'Tell the agent to quit when unsure' },
         { text: 'Test the stop control on a harmless run before you need it on a real one.' },
     ],
-    close: 'A constraint enforced in the environment beats the same constraint asked for in the prompt, and an enforced stop halted runs that a request to stop did not. Guardrails that intercept tool calls miss actions that bypass the tool layer, and enforcement in the kernel raised compliance on those paths at 1.9 to 8.4 percent overhead. An explicit instruction to quit when unsure still made agents safer at almost no cost. This lesson does not cover how to choose between confinement controls or what they cost in task success, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to choose between confinement controls, or what they cost in task success.',
+        seeLessonId: 'monitors-confinement-and-their-cost',
+    },
 };
 
 export const monitorsAndConfinement: Lesson = {
@@ -1019,7 +1129,7 @@ export const monitorsAndConfinement: Lesson = {
         why: 'What Each Control Caught and Cost',
         evidence: 'What the Studies Measured',
         apply: 'Choosing a Control',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails. Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success. Safety and completion trade off in tool-using agents.',
     show: {
@@ -1043,25 +1153,83 @@ export const monitorsAndConfinement: Lesson = {
         'A control can also miss what it never looks at. In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. On the actions that it did evaluate, the rate was 70.3 percent, over 253 state-changing actions on 128 DevOps prompts. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
         'The last two findings look at guardrails from two other angles. Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks. Safety and completion also trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
     ],
-    evidence: [
-        {
-            text: 'How far do these findings reach? The ledger grades all five of them moderate. The monitoring result is a review of 38 studies, and the confinement result comes from two 2026 studies. The classifier result is one tool on 128 DevOps prompts, and the learned guardrail result is one study with one model. Each number belongs to its own setup, so the table above keeps them in separate rows.',
-        },
+    truthCheck: [
+        { statement: 'Runtime monitoring reduces unsafe agent actions.', verdict: 'Partly' },
+        { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
+        { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
+        { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-41', label: 'Runtime monitoring across 38 studies' },
+        { claimId: 'agentic_coding-56', label: 'Confinement cost by control' },
+        { claimId: 'agentic_coding-92', label: 'Auto-mode classifier false negatives' },
+        { claimId: 'agentic_coding-121', label: 'Guardrails learned from failure traces' },
+        { claimId: 'agentic_coding-123', label: 'Safety against completion' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'In controlled settings, by how much did runtime monitoring cut unsafe actions?',
+                min: 0, max: 100, low: 40, high: 65, unit: '%', claimId: 'agentic_coding-41',
+                reveal: 'By 40 to 65 percent, with no complete guarantee.',
+            },
+            {
+                question: 'On ambiguous authorization tasks, what was the false-negative rate of the auto-mode permission classifier?',
+                min: 0, max: 100, low: 81, high: 81, unit: '%', claimId: 'agentic_coding-92',
+                reveal: '81.0 percent, and 36.8 percent of the state-changing actions were file edits that it does not evaluate.',
+            },
+            {
+                question: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions. What share of risky-looking authorized tasks did it complete?',
+                min: 0, max: 100, low: 28.7, high: 28.7, unit: '%', claimId: 'agentic_coding-123',
+                reveal: 'Only 28.7 percent: safety and completion traded off.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team wants one guardrail on its coding agent before the agent runs unattended. What do you do?',
+        options: [
+            {
+                text: 'Add a runtime monitor, and call the agent safe.', claimId: 'agentic_coding-41',
+                feedback: 'Monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee.',
+            },
+            {
+                text: 'Apply the strictest enterprise policy to every run.', claimId: 'agentic_coding-56',
+                feedback: 'The strictest policy cut success by up to 18.3 points and raised cost by 167.3 percent.',
+            },
+            {
+                text: 'Let the permission classifier flag the risky actions.', claimId: 'agentic_coding-92',
+                feedback: 'The auto-mode classifier missed risky actions at an 81.0 percent false-negative rate, and it does not evaluate file edits.',
+            },
+            {
+                text: 'Judge the guardrail by its block rate alone.', claimId: 'agentic_coding-123',
+                feedback: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks.',
+            },
+            {
+                text: 'Measure on your own tasks what the guardrail blocks and what it costs in completed work.',
+                feedback: 'Each control has its own catch and its own cost, so the measure is on your tasks.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-93',
         heading: 'The Myth of the Shell Gate',
         text: 'The belief is that a gate on the commands that an agent sends to the shell is enough to catch its dangerous actions. It is a tidy belief, because the shell looks like the one door that every action must pass through. The evidence contradicts it. In 2026 harnesses, agents reached the same effects through file edits that a shell-gating classifier did not evaluate, and approved commands carried effects that the approval did not name.',
     },
-    applyIntro: 'So how do we pick a control? The five steps below restate the graded claims as actions, so each one carries its claim. None of them names one best control, because the claims do not compare all five. The bill for a guardrail is easier to pay when we read it first.',
+    applyIntro: 'So how do we pick a control? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names one best control, because the claims do not compare all five. The bill for a guardrail is easier to pay when we read it first.',
     apply: [
-        { text: 'Treat a runtime monitor as a cut in unsafe actions, not as a complete guarantee.', claimId: 'agentic_coding-41' },
-        { text: 'Price each confinement control in task success before you adopt it, since the cost depends on the control.', claimId: 'agentic_coding-56' },
-        { text: 'Find out which actions your permission classifier does not evaluate, such as file edits.', claimId: 'agentic_coding-92' },
-        { text: 'Learn guardrails from the failure traces of earlier agent runs.', claimId: 'agentic_coding-121' },
-        { text: 'Measure the completion of authorized tasks as well as the block rate of unauthorized actions.', claimId: 'agentic_coding-123' },
+        { text: 'Treat a runtime monitor as a cut in unsafe actions, not as a complete guarantee.', claimId: 'agentic_coding-41', headline: 'Treat a monitor as a cut, not a guarantee' },
+        { text: 'Price each confinement control in task success before you adopt it, since the cost depends on the control.', claimId: 'agentic_coding-56', headline: 'Price each confinement control in task success' },
+        { text: 'Find out which actions your permission classifier does not evaluate, such as file edits.', claimId: 'agentic_coding-92', headline: 'Find what your classifier does not evaluate' },
+        { text: 'Learn guardrails from the failure traces of earlier agent runs.', claimId: 'agentic_coding-121', headline: 'Learn guardrails from failure traces' },
+        { text: 'Measure the completion of authorized tasks as well as the block rate of unauthorized actions.', claimId: 'agentic_coding-123', headline: 'Measure completion as well as blocking' },
+        { text: 'Before you adopt a control, measure on your own tasks what it blocks and what it costs in completed work.' },
     ],
-    close: 'Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success in a way that depends on the control. A permission classifier missed most risky actions on ambiguous tasks, because 36.8 percent of state-changing actions were file edits that it does not evaluate. Guardrails learned from failure traces cut abnormal execution and raised completion, and safety and completion trade off in tool-using agents. This lesson does not cover how to combine controls or which one to pick for a given team, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to combine controls, or which one to pick for a given team.',
+    },
 };
 
 export const whatApprovalCovers: Lesson = {
@@ -1075,7 +1243,7 @@ export const whatApprovalCovers: Lesson = {
         why: 'What Sits Behind a Yes',
         evidence: 'What the Studies Measured',
         apply: 'Making a Yes Mean Something',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. An approval prompt binds the decision to the invoked command, not to everything it sets off. Developers do not apply constant scrutiny to agent permission requests, and reviewers agree only moderately on which agent actions are risky.",
     show: {
@@ -1107,11 +1275,53 @@ export const whatApprovalCovers: Lesson = {
         'Then there is the person who answers. Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that the ledger found measured whether developers read a prompt before they approve it.',
         'Reviewers also disagree with each other. Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at. The last finding asks a model to write the permissions instead: frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
     ],
-    evidence: [
-        {
-            text: 'How solid is this? The ledger grades all five findings moderate. The approval result is a harness measurement from two studies, and the gating result and the reviewer result each come from one study. The scrutiny result is self-report about 2026 agents. The policy result is one benchmark of 120 terminal tasks.',
-        },
+    truthCheck: [
+        { statement: 'Approving a command approves everything that the command sets off.', verdict: 'False' },
+        { statement: 'Permissive harnesses took more out-of-scope actions than an ask-to-continue harness.', verdict: 'True' },
+        { statement: 'Developers scrutinize every agent permission request in the same way.', verdict: 'False' },
+        { statement: 'Reviewers agree on which agent actions are risky.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-61', label: 'What an approval record names' },
+        { claimId: 'agentic_coding-59', label: 'Permissive against ask-to-continue gating' },
+        { claimId: 'agentic_coding-60', label: 'Developer scrutiny of permission requests' },
+        { claimId: 'agentic_coding-83', label: 'Reviewer agreement on risky actions' },
+        { claimId: 'agentic_coding-96', label: 'Least-privilege policies written by models' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On benign requests, in what share of runs did permissive harnesses take out-of-scope actions?',
+                min: 0, max: 50, low: 5.4, high: 27.7, unit: '%', claimId: 'agentic_coding-59',
+                reveal: '5.4 to 27.7 percent of runs.',
+            },
+            {
+                question: 'And in what share of runs did an ask-to-continue harness take them?',
+                min: 0, max: 50, low: 0.2, high: 4.5, unit: '%', claimId: 'agentic_coding-59',
+                reveal: '0.2 to 4.5 percent of runs.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'You approved an agent\'s package install. An hour later, the network log shows a call to a host that nobody on the team knows. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The command log', text: 'The agent ran one command in that hour, and it was the install that you approved.' },
+            { label: 'The machine', text: 'Nobody else was logged in to the machine.' },
+            { label: 'The network monitor', text: 'The monitor logged every other host that hour correctly.' },
+            { label: 'The timing', text: 'The call started a second after the install began, from inside the install process.' },
+            {
+                label: 'The approval study', claimId: 'agentic_coding-61',
+                text: 'An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name.',
+            },
+        ],
+        suspects: ['A command that you did not approve', 'A package hook that the approved command set off', 'A fault in the network monitor', 'Another person on the machine'],
+        culprit: 1,
+        solution: 'A package hook. The agent ran only the approved command, the monitor and the machine were clean, and the call came from inside the install.',
+    },
     myth: {
         claimId: 'agentic_coding-62',
         heading: 'The Myth of the Complete Approval',
@@ -1119,14 +1329,17 @@ export const whatApprovalCovers: Lesson = {
     },
     applyIntro: 'So how do we make a yes mean something? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
     apply: [
-        { text: 'Treat an approval as covering the invoked command only, and check what it sets off, such as package hooks and MCP network calls.', claimId: 'agentic_coding-61' },
-        { text: 'Use ask-to-continue gating rather than permissive gating, since permissive harnesses took more out-of-scope actions.', claimId: 'agentic_coding-59' },
-        { text: 'Do not count on constant scrutiny of permission requests, since scrutiny depends on trust, task importance and time pressure.', claimId: 'agentic_coding-60' },
-        { text: "Do not treat one reviewer's label of a risky action as the correct one, since reviewers agree only moderately.", claimId: 'agentic_coding-83' },
-        { text: 'Check a least-privilege policy that a model writes for missing permissions and for unused or sensitive ones.', claimId: 'agentic_coding-96' },
+        { text: 'Treat an approval as covering the invoked command only, and check what it sets off, such as package hooks and MCP network calls.', claimId: 'agentic_coding-61', headline: 'An approval covers the invoked command only' },
+        { text: 'Use ask-to-continue gating rather than permissive gating, since permissive harnesses took more out-of-scope actions.', claimId: 'agentic_coding-59', headline: 'Use ask-to-continue gating' },
+        { text: 'Do not count on constant scrutiny of permission requests, since scrutiny depends on trust, task importance and time pressure.', claimId: 'agentic_coding-60', headline: 'Do not count on constant scrutiny' },
+        { text: "Do not treat one reviewer's label of a risky action as the correct one, since reviewers agree only moderately.", claimId: 'agentic_coding-83', headline: 'Do not treat one risk label as correct' },
+        { text: 'Check a least-privilege policy that a model writes for missing permissions and for unused or sensitive ones.', claimId: 'agentic_coding-96', headline: 'Check a model-written policy in both directions' },
         { text: 'Read the full command before you approve it, not only its first word.' },
     ],
-    close: 'An approval prompt binds the decision to the invoked command, not to everything it sets off, and permissive gating lets an agent act outside the task. Developers do not apply constant scrutiny to permission requests, and reviewers agree only moderately on which actions are risky. Models asked to write a least-privilege policy both omit needed permissions and grant unused or sensitive ones. This lesson does not cover how many approvals to ask for or how to check a plan before a run, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how many approvals to ask for, or how to check a plan before a run.',
+        seeLessonId: 'checking-a-plan-and-stepping-in',
+    },
 };
 
 export const whatRuleFileDoes: Lesson = {
