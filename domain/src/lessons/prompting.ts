@@ -376,7 +376,7 @@ export const howMuchFormatMovesModel: Lesson = {
         why: 'Small Changes, Large Swings',
         evidence: 'How Firm This Is',
         apply: 'Treating Format as a Variable',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The rows run from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
     show: {
@@ -401,26 +401,123 @@ export const howMuchFormatMovesModel: Lesson = {
         'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
         'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades the format sensitivity result strong, and the other four findings moderate. The 76-point figure is one model, LLaMA-2-13B, near the worst case. The Markdown result is one 2026 study of five models, and the GPT-3.5-turbo result and the trailing-space result are from 2024. The larger-model result covers five open model families in 2023 and 2024, and the general format row names no model beyond LLaMA-2-13B, so this lesson dates it by the years of its sources.',
+            statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.',
+            verdict: 'True',
         },
+        { statement: 'A trailing space is too small a change to flip a model\'s answer.', verdict: 'False' },
+        {
+            statement: 'GPT-3.5-turbo and GPT-4 were equally robust to a change of prompt format.',
+            verdict: 'False',
+        },
+        {
+            statement: 'Across five models, Markdown gave a reliable advantage over plain text.',
+            verdict: 'False',
+        },
+        { statement: 'A larger model is less sensitive to the format of a prompt.', verdict: 'Partly' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-13', label: 'Format sensitivity, up to 76 points' },
+        { claimId: 'prompting-155', label: 'A trailing space and XML output' },
+        { claimId: 'prompting-154', label: 'Four formats on GPT-3.5-turbo' },
+        { claimId: 'prompting-36', label: 'Markdown against plain text' },
+        { claimId: 'prompting-14', label: 'Larger models and instruction tuning' },
     ],
     myth: {
         claimId: 'prompting-170',
         heading: 'The Myth of the Best Format',
         text: 'The belief goes like this: one prompt format, such as Markdown, works best for every model. Find it once, and use it everywhere. The ledger searched for this belief and found it contradicted. A 2026 study found that neither pre-registered format ordering held across five models, and a 2024 study found that the best template varied by model. Studies from 2025 and 2026 found that Markdown or JSON helped one model and not another.',
     },
-    applyIntro: 'So what do you do with a prompt whose format can move the result? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'A teammate wants to convert every prompt of your team to Markdown, because Markdown works best. What do you do?',
+        options: [
+            {
+                text: 'Convert them all. Markdown is the best format.',
+                claimId: 'prompting-36',
+                feedback: 'Across five models in a 2026 study, Markdown did not beat plain text, prose or tables, and it cost 22 to 37 percent more tokens.',
+            },
+            {
+                text: 'Convert them. A change of format with the same meaning cannot move the output much.',
+                claimId: 'prompting-13',
+                feedback: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B, near the worst case.',
+            },
+            {
+                text: 'Convert them. Small details such as spacing do not matter.',
+                claimId: 'prompting-155',
+                feedback: 'A trailing space could flip the answer of ChatGPT-era models.',
+            },
+            {
+                text: 'Convert them, and move to a larger model that ignores format.',
+                claimId: 'prompting-14',
+                feedback: 'Format sensitivity did not go away with a larger model, more examples or instruction tuning.',
+            },
+            {
+                text: 'Run both formats on a fixed set of your own inputs and compare the results.',
+                feedback: 'No format won everywhere, so your own inputs decide.',
+            },
+        ],
+    },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How many accuracy points apart were plausible formats on LLaMA-2-13B?',
+                min: 0,
+                max: 100,
+                low: 76,
+                high: 76,
+                unit: ' points',
+                claimId: 'prompting-13',
+                reveal: 'Up to 76 points, in a few-shot setting near the worst case.',
+            },
+            {
+                question: 'How far did the format of the same content move GPT-3.5-turbo on code translation?',
+                min: 0,
+                max: 100,
+                low: 40,
+                high: 40,
+                unit: '%',
+                claimId: 'prompting-154',
+                reveal: 'Up to 40 percent, and GPT-4 was more robust.',
+            },
+        ],
+    },
+    applyIntro: 'So what do you do with a prompt whose format can move the result? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect a meaning-preserving change of format to move the output, by as much as 76 accuracy points on LLaMA-2-13B in a few-shot setting, which was near the worst case.', claimId: 'prompting-13' },
-        { text: 'Expect that a change as small as a trailing space can flip an answer, and that a request for XML output can change labels drastically, as on ChatGPT-era models in 2024.', claimId: 'prompting-155' },
-        { text: 'Expect the same content in plain text, Markdown, JSON or YAML to score differently, as it moved GPT-3.5-turbo by up to 40 percent on code translation in 2024 while GPT-4 was more robust.', claimId: 'prompting-154' },
-        { text: 'Do not expect Markdown to beat plain text, prose or tables, since it did not across five models in a 2026 study, where it cost 22 to 37 percent more tokens than plain text.', claimId: 'prompting-36' },
-        { text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024.', claimId: 'prompting-14' },
+        {
+            text: 'Expect a meaning-preserving change of format to move the output, by as much as 76 accuracy points on LLaMA-2-13B in a few-shot setting, which was near the worst case.',
+            claimId: 'prompting-13',
+            headline: 'Expect a format change to move the output',
+        },
+        {
+            text: 'Expect that a change as small as a trailing space can flip an answer, and that a request for XML output can change labels drastically, as on ChatGPT-era models in 2024.',
+            claimId: 'prompting-155',
+            headline: 'Expect even a trailing space to matter',
+        },
+        {
+            text: 'Expect the same content in plain text, Markdown, JSON or YAML to score differently, as it moved GPT-3.5-turbo by up to 40 percent on code translation in 2024 while GPT-4 was more robust.',
+            claimId: 'prompting-154',
+            headline: 'Expect four formats to score differently',
+        },
+        {
+            text: 'Do not expect Markdown to beat plain text, prose or tables, since it did not across five models in a 2026 study, where it cost 22 to 37 percent more tokens than plain text.',
+            claimId: 'prompting-36',
+            headline: 'Do not expect Markdown to win',
+        },
+        {
+            text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024.',
+            claimId: 'prompting-14',
+            headline: 'Do not expect a larger model to fix it',
+        },
         { text: 'Before you change the format of a working prompt, run both formats on a fixed set of your own inputs and compare the results.' },
     ],
-    close: 'Model output is highly sensitive to meaning-preserving changes in format, with plausible formats up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In 2024, a trailing space could flip the answer of ChatGPT-era models, and the same content in four formats moved GPT-3.5-turbo by up to 40 percent on code translation. In one 2026 study of five models, no format gave a reliable advantage, and Markdown cost 22 to 37 percent more tokens than plain text. A larger model, more examples and instruction tuning did not make the sensitivity go away on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. This lesson does not cover a change of wording with the format held fixed, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
+        seeLessonId: 'same-request-different-words',
+    },
 };
 
 export const sameRequestDifferentWords: Lesson = {
@@ -623,7 +720,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         why: 'Rankings, Changes and Scoring',
         evidence: 'How Firm This Is',
         apply: 'Reading a Score With Care',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Suppose that a leaderboard puts one model above another, and you pick the winner. That score came from one prompt, written one way and scored one way. What happens to the ranking if someone rewords the prompt and keeps its meaning? This lesson looks at what prompt sensitivity does to a score, and at how the scoring method can understate or overstate that sensitivity. The rows run from a 2023 evaluation of 20 models to nine 2026 models from five families.',
     show: {
@@ -645,21 +742,116 @@ export const whatSensitivityDoesToScore: Lesson = {
         'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
         'Exact match can fail in a second way. On five compact 2025 models, a content-preserving rewording of a closed-form prompt often pushed the model out of the requested answer format, so exact-match scoring silently failed. Across 900 prompts, about 78 percent of variant responses drifted out of the answer space. In that work, task structure predicted the drift more than the model did.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades the single-prompt score result strong, on a 2023 evaluation of 20 models, a 2025 evaluation of GPT-4o and Claude 3.7 Sonnet, and the ranking result. The other four findings are moderate. The scoring result covers nine 2026 models, the answer-format result five compact 2025 models, and the result on which change moves a model most covers open models in 2024. The ranking result covers GPT-5, Claude Opus 4.5 and Llama and Qwen3 models in 2026.',
+            statement: 'A benchmark score from one prompt is a reliable measure of a model.',
+            verdict: 'False',
+        },
+        { statement: 'A rewording that keeps the meaning can change how models rank.', verdict: 'True' },
+        { statement: 'Paraphrasing moves a model most on every kind of task.', verdict: 'Partly' },
+        { statement: 'Exact match overstates prompt sensitivity on multiple choice.', verdict: 'False' },
+        {
+            statement: 'A reworded closed-form prompt can push answers out of the requested format.',
+            verdict: 'True',
         },
     ],
-    applyIntro: 'So what do you do with a score that came from one prompt? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-72', label: 'Single-prompt benchmark scores' },
+        { claimId: 'prompting-16', label: 'Perturbations and model rankings' },
+        { claimId: 'prompting-114', label: 'Template changes against paraphrasing' },
+        { claimId: 'prompting-71', label: 'Heuristic scoring and measured sensitivity' },
+        { claimId: 'prompting-111', label: 'Rewording and the answer format' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'A leaderboard ranks model A above model B on one benchmark prompt. You must pick one for your product. What do you do?',
+        options: [
+            {
+                text: 'Pick model A. The leaderboard settles it.',
+                claimId: 'prompting-72',
+                feedback: 'Different instruction templates lead to very different absolute and relative performance, so one prompt is not a reliable measure.',
+            },
+            {
+                text: 'Pick model A, because a reworded prompt keeps the same ranking.',
+                claimId: 'prompting-16',
+                feedback: 'Meaning-preserving changes reordered the models in 63 percent of cases in a 2026 study.',
+            },
+            {
+                text: 'Rescore the benchmark with exact match, which measures sensitivity fairly.',
+                claimId: 'prompting-71',
+                feedback: 'Exact match understated measured sensitivity on multiple choice, and token-F1 overstated it on open-ended tasks.',
+            },
+            {
+                text: 'Run both models on several wordings of your own prompt and compare the rankings.',
+                feedback: 'Several wordings show whether the ranking holds on your task.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'You reworded a multiple-choice eval prompt, and the exact-match score fell from 74 to 31 percent. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The model log', text: 'The model version is pinned, and it did not change.' },
+            { label: 'The test set', text: 'The 300 questions are the same files as before the rewording.' },
+            {
+                label: 'A read of the failures',
+                text: 'A person read 50 failed responses, and most named the right option inside a full sentence.',
+            },
+            {
+                label: 'The answer-format study',
+                claimId: 'prompting-111',
+                text: 'A content-preserving rewording of a closed-form prompt often pushes the model out of the requested answer format.',
+            },
+            {
+                label: 'The scoring study',
+                claimId: 'prompting-71',
+                text: 'Exact match understates measured prompt sensitivity on multiple choice.',
+            },
+        ],
+        suspects: [
+            'A new model version',
+            'Changed test data',
+            'The model got worse at the task',
+            'Answers left the requested format',
+        ],
+        culprit: 3,
+        solution: 'The answers left the requested format. The model and the data did not change, the failed answers were right, and exact-match scoring silently failed on them.',
+    },
+    applyIntro: 'So what do you do with a score that came from one prompt? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.', claimId: 'prompting-72' },
-        { text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models.', claimId: 'prompting-16' },
-        { text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.', claimId: 'prompting-114' },
-        { text: 'Expect exact match to understate measured prompt sensitivity on multiple choice and token-F1 to overstate it on open-ended tasks, as across nine 2026 models.', claimId: 'prompting-71' },
-        { text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.', claimId: 'prompting-111' },
+        {
+            text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.',
+            claimId: 'prompting-72',
+            headline: 'Do not trust a single-prompt score',
+        },
+        {
+            text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models.',
+            claimId: 'prompting-16',
+            headline: 'Expect a rewording to reorder the models',
+        },
+        {
+            text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.',
+            claimId: 'prompting-114',
+            headline: 'Expect the task to set which change matters',
+        },
+        {
+            text: 'Expect exact match to understate measured prompt sensitivity on multiple choice and token-F1 to overstate it on open-ended tasks, as across nine 2026 models.',
+            claimId: 'prompting-71',
+            headline: 'Expect the scoring method to distort sensitivity',
+        },
+        {
+            text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.',
+            claimId: 'prompting-111',
+            headline: 'Expect a rewording to break exact match',
+        },
         { text: 'Before you choose between two models on a score, run both on several wordings of your own prompt and compare the rankings.' },
     ],
-    close: 'In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model. In a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured sensitivity on multiple choice and token-F1 overstated it on open-ended tasks, and on five compact 2025 models a rewording often pushed responses out of the answer format. This lesson does not cover how to make a prompt less fragile, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to make a prompt less fragile.',
+        seeLessonId: 'making-a-prompt-less-fragile',
+    },
 };
 
 export const makingPromptLessFragile: Lesson = {
@@ -673,7 +865,7 @@ export const makingPromptLessFragile: Lesson = {
         why: 'Three Methods That Use Many Forms',
         evidence: 'How Firm This Is',
         apply: 'Spreading the Prompt Out',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The last three lessons measured how much the format and the wording of a prompt move a model, and what that does to a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
     show: {
@@ -704,20 +896,107 @@ export const makingPromptLessFragile: Lesson = {
         'The third method changes what you collect. In one 2025 study on black-box models, sampling answers across paraphrases of the prompt improved the calibration of a model\'s uncertainty without lowering accuracy. That study treats prompt sensitivity as a source of uncertainty instead of noise. Calibration here means how well the uncertainty that a model shows matches how often it is right.',
         'Notice what the three methods share. None of them looks for one best prompt. Each one spreads the work over several forms: several formatting styles, several paraphrases, or a full set of variants. The rows report different results, though: less sensitivity to format, better calibration of uncertainty, and a removed bias.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades all three findings moderate. The bias result rests on five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025. The paraphrase result is one 2025 study on black-box models, and the mixed-style result covers several open models in 2025. Those two rows name the kind of model and the year but no model, so this lesson gives the year.',
+            statement: 'The order and the labels of options in a prompt can bias the answer.',
+            verdict: 'True',
+        },
+        { statement: 'Telling the model that the order was randomized removes that bias.', verdict: 'False' },
+        {
+            statement: 'Mixing formatting styles across few-shot examples removes format sensitivity.',
+            verdict: 'Partly',
+        },
+        {
+            statement: 'Sampling answers across paraphrases improved calibration but lowered accuracy.',
+            verdict: 'False',
+        },
+        {
+            statement: 'Each of the three methods spreads the work over several forms of the prompt.',
+            verdict: 'True',
         },
     ],
-    applyIntro: 'So how do you make a prompt less fragile? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-153', label: 'Option order and label bias' },
+        { claimId: 'prompting-113', label: 'Mixed formatting styles in examples' },
+        { claimId: 'prompting-115', label: 'Sampling across paraphrases' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your multiple-choice prompt picks the first option far more often than the answer key does. Which fix do you ship?',
+        options: [
+            {
+                text: 'Add a line that says the order of the options was randomized.',
+                claimId: 'prompting-153',
+                feedback: 'In 2025 experiments on GPT-3, GPT-4 and Llama 3.1, that note did not help.',
+            },
+            {
+                text: 'Mix formatting styles in the few-shot examples, which removes all brittleness.',
+                claimId: 'prompting-113',
+                feedback: 'Mixed styles reduced sensitivity to format on several open models, but did not remove it.',
+            },
+            {
+                text: 'Ask once per question and trust the confidence that the model reports.',
+                claimId: 'prompting-115',
+                feedback: 'Sampling answers across paraphrases improved the calibration of a model\'s uncertainty in a 2025 study.',
+            },
+            {
+                text: 'Average the answers over a full set of option orders, and keep that set in a file.',
+                feedback: 'Averaging over a full set of variants removed the bias in the 2025 experiments, and the file keeps later runs on the same set.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'Your model-based grader marks option B correct far more often than the answer key does. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The answer key', text: 'A person checked the key, and it is right.' },
+            { label: 'The model log', text: 'The model version did not change during the run.' },
+            { label: 'Three runs', text: 'The skew toward B held across three separate runs.' },
+            {
+                label: 'The option study',
+                claimId: 'prompting-153',
+                text: 'The order and the labels of options in a prompt bias the answer.',
+            },
+        ],
+        suspects: [
+            'A wrong answer key',
+            'A model update mid-run',
+            'Random noise that averages out',
+            'The order and labels of the options',
+        ],
+        culprit: 3,
+        solution: 'The order and the labels of the options. The key and the model did not change, the skew held across runs, and option order and labels bias the answer.',
+    },
+    applyIntro: 'So how do you make a prompt less fragile? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'If a prompt lists options, average over a full set of prompt variants, which removed the order and label bias on GPT-3, GPT-4 and Llama 3.1 in 2025.', claimId: 'prompting-153' },
-        { text: 'Do not expect a note that the order was randomized to remove that bias, since it did not help in those 2025 experiments.', claimId: 'prompting-153' },
-        { text: 'Mix several formatting styles across your few-shot examples, and expect this to reduce sensitivity to format but not remove it, as on several open models in 2025.', claimId: 'prompting-113' },
-        { text: 'Where you need a calibrated uncertainty, sample answers across paraphrases of the prompt, which improved calibration without lowering accuracy in one 2025 study on black-box models.', claimId: 'prompting-115' },
+        {
+            text: 'If a prompt lists options, average over a full set of prompt variants, which removed the order and label bias on GPT-3, GPT-4 and Llama 3.1 in 2025.',
+            claimId: 'prompting-153',
+            headline: 'Average over a full set of variants',
+        },
+        {
+            text: 'Do not expect a note that the order was randomized to remove that bias, since it did not help in those 2025 experiments.',
+            claimId: 'prompting-153',
+            headline: 'Do not rely on a randomized-order note',
+        },
+        {
+            text: 'Mix several formatting styles across your few-shot examples, and expect this to reduce sensitivity to format but not remove it, as on several open models in 2025.',
+            claimId: 'prompting-113',
+            headline: 'Mix formatting styles in your examples',
+        },
+        {
+            text: 'Where you need a calibrated uncertainty, sample answers across paraphrases of the prompt, which improved calibration without lowering accuracy in one 2025 study on black-box models.',
+            claimId: 'prompting-115',
+            headline: 'Sample across paraphrases for calibration',
+        },
         { text: 'Keep the variants that you average or sample over in a file, so that a later run uses the same set.' },
     ],
-    close: 'In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of options biased the answer. Telling the model that the order was randomized did not help, and averaging over a full set of prompt variants removed the bias. On several open models in 2025, mixing formatting styles across few-shot examples reduced sensitivity to format but did not remove it. In one 2025 study on black-box models, sampling answers across paraphrases improved calibration without lowering accuracy. This lesson does not cover which wording or structure raises a score, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover which wording or structure raises a score.',
+        seeLessonId: 'wording-and-structure-that-help',
+    },
 };
 
 export const wordingStructureThatHelp: Lesson = {
@@ -731,7 +1010,7 @@ export const wordingStructureThatHelp: Lesson = {
         why: 'Wording, Structure and Constraints',
         evidence: 'How Firm This Is',
         apply: 'Changing a Prompt on Purpose',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The lessons before this one measured how format and wording can move a model, and how to make a prompt less fragile. This one asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
     show: {
@@ -756,22 +1035,112 @@ export const wordingStructureThatHelp: Lesson = {
         'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The row says "a little", and this lesson keeps that word.',
         'Can constraints that each look harmless add up to harm? In 22,140 evaluations on five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed the effect, and the GPT-4.1 family resisted it. In that study, o3-mini sometimes gained from structured output.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades all five findings moderate. The vocabulary result covers five 2024 models, and the linguistic features result covers five open models in 2026. The legal text and JSON results each cover one task, contract question answering in 2025 and HumanEval variants in 2026, and the combined-constraints result covers five OpenAI models in 2026. The linguistic features row names its five open models only by count, so this lesson gives the year of that work.',
+            statement: 'Changing the vocabulary of a prompt raised task performance on Mixtral 8x7B.',
+            verdict: 'True',
         },
+        { statement: 'A prompt with more lexical variety tends to perform better.', verdict: 'False' },
+        { statement: 'Well-structured input helps every model by about the same amount.', verdict: 'False' },
+        { statement: 'Reformatting a coding task as JSON helped GPT-4o\'s code a little.', verdict: 'True' },
+        { statement: 'Combined constraints cut pass rates on every OpenAI model tested.', verdict: 'Partly' },
     ],
-    applyIntro: 'So which changes do you try, and which do you watch? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-112', label: 'Vocabulary changes on five models' },
+        { claimId: 'prompting-156', label: 'Linguistic features predict performance' },
+        { claimId: 'prompting-171', label: 'Structured legal text on GPT-4.1' },
+        { claimId: 'prompting-172', label: 'JSON coding tasks on GPT-4o' },
+        { claimId: 'prompting-173', label: 'Format, persona and urgency together' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your code-generation prompt works. A teammate adds a format rule, a persona and an urgent tone, and tested each one alone. What do you do?',
+        options: [
+            {
+                text: 'Ship all three. Each one passed its own test.',
+                claimId: 'prompting-173',
+                feedback: 'Constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
+            },
+            {
+                text: 'Let the model rewrite the prompt to merge the three.',
+                claimId: 'prompting-172',
+                feedback: 'Letting a model rewrite the prompt made results worse on GPT-4o in 2026.',
+            },
+            {
+                text: 'Keep the change, because structure helps every model the same.',
+                claimId: 'prompting-171',
+                feedback: 'Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved.',
+            },
+            {
+                text: 'Test the three constraints together with the ones already there before you ship.',
+                feedback: 'Only a test of the constraints together can show how they combine.',
+            },
+        ],
+    },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'By how many points did well-structured legal text raise GPT-4.1?',
+                min: 0,
+                max: 50,
+                low: 20,
+                high: 20,
+                unit: ' points',
+                claimId: 'prompting-171',
+                reveal: 'About 20 points, while GPT-4o barely moved.',
+            },
+            {
+                question: 'How far beyond what each predicts can harmless constraints together cut a pass rate?',
+                min: 0,
+                max: 30,
+                low: 3,
+                high: 12,
+                unit: ' points',
+                claimId: 'prompting-173',
+                reveal: '3 to 12 points, on five OpenAI models in 2026.',
+            },
+        ],
+    },
+    applyIntro: 'So which changes do you try, and which do you watch? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Try changing the vocabulary of a prompt, which can raise task performance and gave a 6.7 percent median gain on Mixtral 8x7B in a 2024 study.', claimId: 'prompting-112' },
-        { text: 'Expect measurable linguistic features of a prompt, and not its lexical variety, to predict how well it will perform before it is run, as on five open models in 2026.', claimId: 'prompting-156' },
-        { text: 'Expect well-structured input to matter more to some models than others, as it raised GPT-4.1 by about 20 points on contract question answering in 2025 while GPT-4o barely moved.', claimId: 'prompting-171' },
-        { text: 'For a coding task on GPT-4o, try a JSON format, which made its code a little more efficient and stable in a 2026 study.', claimId: 'prompting-172' },
-        { text: 'Do not expect a prompt that a model rewrote to do better, since letting a model rewrite the prompt made results worse in that 2026 study.', claimId: 'prompting-172' },
-        { text: 'Expect that format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts, as on five OpenAI models in 2026.', claimId: 'prompting-173' },
+        {
+            text: 'Try changing the vocabulary of a prompt, which can raise task performance and gave a 6.7 percent median gain on Mixtral 8x7B in a 2024 study.',
+            claimId: 'prompting-112',
+            headline: 'Try a change of vocabulary',
+        },
+        {
+            text: 'Expect measurable linguistic features of a prompt, and not its lexical variety, to predict how well it will perform before it is run, as on five open models in 2026.',
+            claimId: 'prompting-156',
+            headline: 'Expect linguistic features, not variety, to predict',
+        },
+        {
+            text: 'Expect well-structured input to matter more to some models than others, as it raised GPT-4.1 by about 20 points on contract question answering in 2025 while GPT-4o barely moved.',
+            claimId: 'prompting-171',
+            headline: 'Expect structure to matter more to some models',
+        },
+        {
+            text: 'For a coding task on GPT-4o, try a JSON format, which made its code a little more efficient and stable in a 2026 study.',
+            claimId: 'prompting-172',
+            headline: 'Try JSON for a GPT-4o coding task',
+        },
+        {
+            text: 'Do not expect a prompt that a model rewrote to do better, since letting a model rewrite the prompt made results worse in that 2026 study.',
+            claimId: 'prompting-172',
+            headline: 'Do not expect a model rewrite to help',
+        },
+        {
+            text: 'Expect that format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts, as on five OpenAI models in 2026.',
+            claimId: 'prompting-173',
+            headline: 'Expect harmless constraints to combine into harm',
+        },
         { text: 'When you add a constraint to a working prompt, test it together with the constraints already there, not alone.' },
     ],
-    close: 'In a 2024 study, changing the vocabulary of a prompt gave a 6.7 percent median gain on Mixtral 8x7B. In 2026, linguistic features of a prompt predicted how well it would perform on five open models, and lexical variety did not. Well-structured legal text raised GPT-4.1 by about 20 points in 2025 while GPT-4o barely moved, and in 2026 JSON made GPT-4o\'s code a little more efficient and stable. On five OpenAI models in 2026, constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts. This lesson closes the format and wording lessons and does not cover few-shot examples, which the next lessons cover.',
+    bossFight: {
+        notCovered: 'This lesson does not cover few-shot examples.',
+        seeLessonId: 'choosing-few-shot-examples',
+    },
 };
 
 export const choosingFewShotExamples: Lesson = {
