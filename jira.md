@@ -24761,6 +24761,31 @@ until a third lesson needs it. The user asked for this one, so it ships now as
 
 ---
 
+### QUIZ-602 · Replace a lesson's evidence paragraph with evidence badges
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `evidenceBadges` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a badge claim outside `claimIds`, a label over 8 words, and badges next to evidence paragraphs. `frontend/src/features/lessons/EvidenceBadges.vue` draws each badge from the lesson view: grade, label, first source's authors and year, and the boundary inside a native `<details>`. The evidence paragraph of `same-request-different-words` is now five badges. Domain 566/566, frontend 908/908. Not seen in the browser: the dev server went down during the check.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-601. The "How Firm This
+Is" paragraph of `same-request-different-words` restated the five claims a
+fifth time to say each is graded moderate.
+
+A lesson can carry `evidenceBadges`: one `{ claimId, label }` for each claim,
+in place of its `evidence` paragraphs. The page draws a badge for each: the
+grade, a short label, and the first source's authors and year. Opening a badge
+shows the claim's boundary from the ledger, which the page did not show before.
+The grade, the boundary and the sources come from the lesson view, so a badge
+adds no text that the ledger does not hold.
+
+**Acceptance Criteria:**
+- `Lesson` has an optional `evidenceBadges`, and `lessonProblems` reports a
+  badge whose claim is not in `claimIds`, a label of more than 8 words, and a
+  lesson with both badges and evidence paragraphs
+- `LessonPage.vue` draws the badges in the evidence section, with the boundary
+  behind each
+- The evidence paragraph of `same-request-different-words` becomes five badges
+- `writing-a-lesson` says how to write a badge
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25366,3 +25391,4 @@ until a third lesson needs it. The user asked for this one, so it ships now as
 | QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |

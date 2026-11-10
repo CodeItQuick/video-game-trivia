@@ -260,6 +260,13 @@ from worst to best across rows from different studies: that line is a ranking
 no study measured. The check fails a card with no such bin and a bin with no
 card.
 
+A lesson can carry `evidenceBadges` in place of its `evidence` paragraphs
+(QUIZ-602): one `{ claimId, label }` for each claim, with a label of 8 words or
+fewer. The page adds the grade, the first source and, behind each badge, the
+boundary from the ledger. Use badges when the evidence paragraph only restates
+the claims with their grades. Keep a paragraph when it says something no row
+holds, such as why two findings disagree. Set `evidence: []` with badges.
+
 A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and
 the reader answers them with three hearts. Write only the `notCovered` sentence,

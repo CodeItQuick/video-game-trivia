@@ -42,6 +42,8 @@ export type Lesson = {
     why: string[];
     truthCheck?: TruthCheck[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
+    /** In place of `evidence`: a short label for each claim. The page adds its grade, source and boundary. QUIZ-602. */
+    evidenceBadges?: { claimId: string; label: string }[];
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
     /** The paragraph above the `apply` steps. */

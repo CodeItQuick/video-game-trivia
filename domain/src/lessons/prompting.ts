@@ -467,10 +467,13 @@ export const sameRequestDifferentWords: Lesson = {
         { statement: 'A model trained on clinical data is steadier across wordings than a general one.', verdict: 'False' },
         { statement: 'Proprietary multimodal models were more sensitive to wording than open ones.', verdict: 'True' },
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical result covers Llama 2, Alpaca and Mistral models against three clinical models in 2024.',
-        },
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-108', label: 'Best against worst paraphrase' },
+        { claimId: 'prompting-107', label: 'Scaling and instruction tuning' },
+        { claimId: 'prompting-109', label: 'Robustness fine-tuning' },
+        { claimId: 'prompting-19', label: 'Clinical against general-purpose models' },
+        { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
     ],
     game: {
         heading: 'Paraphrase Roulette',

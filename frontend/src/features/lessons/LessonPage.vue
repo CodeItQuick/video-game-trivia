@@ -5,6 +5,7 @@ import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
+import EvidenceBadges from './EvidenceBadges.vue';
 import type { LessonView } from './lesson-types';
 
 const props = defineProps<{
@@ -86,6 +87,7 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
 
       <section class="lesson-evidence mb-6 space-y-3">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
+        <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
           <p>{{ item.text }}</p>
           <GraphicView v-if="item.graphic" :graphic="item.graphic" :alt="item.alt ?? ''" />

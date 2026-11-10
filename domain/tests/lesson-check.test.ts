@@ -154,6 +154,30 @@ describe('lessonProblems', () => {
     });
 });
 
+describe('lessonProblems evidence badges', () => {
+    // valid has 722 words; trading its evidence paragraph for badges leaves 602.
+    const withBadges = (badges: { claimId: string; label: string }[]) => ({ ...valid, evidence: [], evidenceBadges: badges });
+
+    it('accepts short badges on claims of the lesson', () => {
+        expect(lessonProblems([withBadges([{ claimId: 'a-1', label: 'Short label' }])], citations)).toEqual([]);
+    });
+
+    it('reports a badge claim that is not in claimIds', () => {
+        expect(lessonProblems([withBadges([{ claimId: 'a-4', label: 'Short' }])], citations))
+            .toEqual(['valid: a-4 is used but not in claimIds']);
+    });
+
+    it('reports a label of more than 8 words', () => {
+        expect(lessonProblems([withBadges([{ claimId: 'a-1', label: 'one two three four five six seven eight nine' }])], citations))
+            .toEqual(['valid: badge label "one two three four five six" has 9 words']);
+    });
+
+    it('reports badges next to evidence paragraphs', () => {
+        expect(lessonProblems([{ ...valid, evidenceBadges: [{ claimId: 'a-1', label: 'Short' }] }], citations))
+            .toEqual(['valid: has both evidence badges and evidence paragraphs']);
+    });
+});
+
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
         ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });

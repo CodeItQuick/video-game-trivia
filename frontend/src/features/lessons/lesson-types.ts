@@ -58,6 +58,7 @@ export type LessonView = {
   why: string[];
   truthCheck?: TruthCheck[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
+  evidenceBadges?: { claimId: string; label: string }[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   applyIntro: string;

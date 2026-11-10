@@ -14,6 +14,7 @@ const MAX_SENTENCES = 5;
 const GAME_ROUNDS = 3;
 const MAX_HEADLINE_WORDS = 10;
 const MAX_STATEMENT_WORDS = 20;
+const MAX_BADGE_WORDS = 8;
 
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
@@ -58,6 +59,7 @@ export function lessonProblems(
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
+            ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -83,6 +85,15 @@ export function lessonProblems(
         }
 
         if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
+
+        // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
+        if (lesson.evidenceBadges) {
+            if (lesson.evidence.length > 0) problems.push(`${id}: has both evidence badges and evidence paragraphs`);
+            for (const { label } of lesson.evidenceBadges) {
+                const words = wordCount([label]);
+                if (words > MAX_BADGE_WORDS) problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
+            }
+        }
 
         for (const graphic of graphicsOf(lesson)) {
             if (graphic.kind !== 'lineup') continue;
