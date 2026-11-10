@@ -6,7 +6,62 @@ export type Graphic =
   | { kind: 'bars'; claimId: string; unit: string; bars: { label: string; value: number }[]; note?: string }
   | { kind: 'flow'; nodes: { id: string; label: string }[]; edges: { from: string; to: string; label?: string }[]; highlight?: string }
   | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
-  | { kind: 'table'; columns: string[]; rows: string[][] };
+  | { kind: 'table'; columns: string[]; rows: string[][] }
+  | { kind: 'lineup'; prompt: string; bins: string[]; cards: { label: string; bin: number; result: string }[] };
+
+export type GameOption = { text: string; value: number };
+
+export type Game = {
+  heading: string;
+  question: string;
+  unit: string;
+  rounds: { task: string; options: [GameOption, GameOption] }[];
+  finding: string;
+  claimId: string;
+  illustrative: boolean;
+};
+
+export type GapRound = {
+  question: string;
+  min: number;
+  max: number;
+  low: number;
+  high: number;
+  unit: string;
+  claimId: string;
+  reveal: string;
+};
+
+export type GapGuesser = { heading: string; rounds: GapRound[] };
+
+export type Detective = {
+  heading: string;
+  case: string;
+  clues: { label: string; text: string; claimId?: string }[];
+  suspects: string[];
+  culprit: number;
+  solution: string;
+  illustrative: boolean;
+};
+
+export type ShipItOption = { text: string; claimId?: string; feedback: string };
+
+export type ShipIt = { heading: string; scenario: string; options: ShipItOption[] };
+
+export type ApplyStep = { text: string; claimId?: string; headline?: string };
+
+export type Verdict = 'True' | 'False' | 'Partly';
+
+export type TruthCheck = { statement: string; verdict: Verdict };
+
+export type BossQuestion = {
+  claimId: string;
+  setup: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+};
 
 export type LessonClaim = {
   claimId: string;
@@ -28,11 +83,20 @@ export type LessonView = {
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
   why: string[];
+  truthCheck?: TruthCheck[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
+  evidenceBadges?: { claimId: string; label: string }[];
   myth?: { claimId: string; heading: string; text: string };
+  game?: Game;
+  gapGuesser?: GapGuesser;
+  detective?: Detective;
+  shipIt?: ShipIt;
   applyIntro: string;
-  apply: { text: string; claimId?: string }[];
-  close: string;
+  apply: ApplyStep[];
+  close?: string;
+  bossFight?: { notCovered: string; seeLessonId?: string };
+  // Sent with a lesson that has a boss fight. QUIZ-600.
+  questions?: BossQuestion[];
   claims: LessonClaim[];
   questionCount: number;
   branchId: string | null;

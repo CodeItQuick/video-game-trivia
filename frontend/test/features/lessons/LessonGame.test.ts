@@ -1,0 +1,69 @@
+import { describe, it, expect } from 'vitest';
+import { mount } from '@vue/test-utils';
+import LessonGame from '../../../src/features/lessons/LessonGame.vue';
+import type { Game } from '../../../src/features/lessons/lesson-types';
+
+const GAME: Game = {
+  heading: 'Paraphrase Roulette',
+  question: 'Which wording scored higher?',
+  unit: '%',
+  finding: 'The worst paraphrase cannot be predicted.',
+  claimId: 'prompting-108',
+  illustrative: true,
+  rounds: [
+    { task: 'Label reviews', options: [{ text: 'Classify it.', value: 61 }, { text: 'Is it positive?', value: 78 }] },
+    { task: 'Summarize', options: [{ text: 'Summarize it.', value: 82 }, { text: 'Write a summary.', value: 54 }] },
+  ],
+};
+
+const options = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.game-option');
+
+describe('LessonGame', () => {
+  it('hides the values until the reader picks', () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+
+    expect(wrapper.find('.game-round').text()).toBe('Round 1 of 2');
+    expect(wrapper.findAll('.game-value')).toHaveLength(0);
+  });
+
+  it('scores a correct pick and shows both values and the gap', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+
+    await options(wrapper)[1]!.trigger('click');
+
+    expect(wrapper.findAll('.game-value').map(v => v.text())).toEqual(['(61%)', '(78%)']);
+    expect(wrapper.find('.game-result').text()).toBe('Correct. Gap: 17 points.');
+    expect(wrapper.find('.game-score').text()).toBe('Score: 1');
+  });
+
+  it('keeps the first pick when the reader clicks again', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+
+    await options(wrapper)[0]!.trigger('click');
+    await options(wrapper)[1]!.trigger('click');
+
+    expect(wrapper.find('.game-result').text()).toBe('Not this time. Gap: 17 points.');
+    expect(wrapper.find('.game-score').text()).toBe('Score: 0');
+  });
+
+  it('shows the finding and the final score after the last round', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+
+    await options(wrapper)[1]!.trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+    await options(wrapper)[0]!.trigger('click');
+    expect(wrapper.find('.game-next').text()).toBe('See the finding');
+    await wrapper.find('.game-next').trigger('click');
+
+    expect(wrapper.find('.game-final').text()).toBe('You scored 2 of 2.');
+    expect(wrapper.find('.game-finding').text()).toBe('The worst paraphrase cannot be predicted.');
+  });
+
+  it('labels illustrative values, and only those', () => {
+    const illustrative = mount(LessonGame, { props: { game: GAME } });
+    const sourced = mount(LessonGame, { props: { game: { ...GAME, illustrative: false } } });
+
+    expect(illustrative.find('.game-illustrative').text()).toBe('Illustrative values, not study data.');
+    expect(sourced.findAll('.game-illustrative')).toHaveLength(0);
+  });
+});

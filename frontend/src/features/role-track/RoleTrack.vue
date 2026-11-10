@@ -56,40 +56,73 @@
            are a sequence. They are not: the track is a graph, and System Design
            alone depends on two parents. The real edges are the "After ..." text
            in each card, and the line contradicted them. -->
-      <div v-for="(row, depth) in levels" :key="depth" class="track-level">
-        <ul class="track-row">
+      <div v-for="(level, depth) in levels" :key="depth" class="track-level">
+        <!-- Two cards a row at most. In a pair the left card puts its topics
+             on the left, so both sit on the outside. A card alone keeps them
+             on the right. -->
+        <ul v-for="(row, index) in pairs(level)" :key="index" class="track-row">
           <li
-            v-for="branch in row"
+            v-for="(branch, side) in row"
             :key="branch.id"
             class="branch"
-            :class="{ 'branch--unbuilt': !branch.built, 'branch--complete': branch.progress?.complete }"
+            :class="{
+              'branch--unbuilt': !branch.built,
+              'branch--complete': branch.progress?.complete,
+              'branch--topics-left': hasTopics(branch) && side === 0 && row.length === 2,
+            }"
             :id="`branch-${branch.id}`"
           >
-            <h2 class="branch__label">{{ branch.label }}</h2>
-            <!-- QUIZ-121. Without it the node is a picture and a number. -->
-            <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
-            <p v-if="branch.dependsOn.length" class="branch__after">
-              After {{ branch.dependsOn.map(labelFor).join(' and ') }}
-            </p>
-            <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
-            <!-- QUIZ-151. The rung and how far into the branch it is. No
-                 correctness rate: on a roadmap card that stops being feedback
-                 about a sitting and becomes a label on a person. -->
-            <span
-              v-else-if="branch.rating"
-              class="chip"
-              :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
-            >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
-            <!-- QUIZ-152. Complete says so in words. The border alone would
-                 leave the state unreadable to anyone who cannot separate it by
-                 colour, and a player who has finished a branch is exactly who
-                 wants to see it at a glance. -->
-            <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
+            <div class="branch__main">
+              <h2 class="branch__label">{{ branch.label }}</h2>
+              <!-- QUIZ-121. Without it the node is a picture and a number. -->
+              <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
+              <p v-if="branch.dependsOn.length" class="branch__after">
+                After {{ branch.dependsOn.map(labelFor).join(' and ') }}
+              </p>
+              <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+              <!-- QUIZ-151. The rung and how far into the branch it is. No
+                   correctness rate: on a roadmap card that stops being feedback
+                   about a sitting and becomes a label on a person. -->
+              <span
+                v-else-if="branch.rating"
+                class="chip"
+                :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
+              >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
+              <!-- QUIZ-152. Complete says so in words. The border alone would
+                   leave the state unreadable to anyone who cannot separate it by
+                   colour, and a player who has finished a branch is exactly who
+                   wants to see it at a glance. -->
+              <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
+
+              <!-- Lessons first, then the quiz: a player reads before a sitting. -->
+              <div class="branch__actions">
+                <!-- QUIZ-540. The area is the branch id with '_' for '-'. -->
+                <a
+                  v-if="branch.lessonCount > 0"
+                  :id="`lessons-branch-${branch.id}`"
+                  class="branch__lessons"
+                  :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
+                >Lessons</a>
+                <!-- QUIZ-120. Without this the track is a page a player reads and
+                     then leaves, and the tier it shows changes somewhere else. -->
+                <button
+                  v-if="branch.built"
+                  type="button"
+                  class="branch__start"
+                  :id="`start-branch-${branch.id}`"
+                  :disabled="starting === branch.id"
+                  @click="start(branch)"
+                >
+                  {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
+                </button>
+              </div>
+            </div>
 
             <!-- QUIZ-162. A branch is where the subjects actually live, so
-                 the picker the lobby card offers belongs here as well. -->
+                 the picker the lobby card offers belongs here as well. The
+                 topics sit open in the right column, with no toggle. -->
             <TopicPicker
-              v-if="branch.questionerType && topicsPickable(branch)"
+              v-if="branch.questionerType && hasTopics(branch)"
               class="branch__topics"
               :picker-id="`branch-${branch.id}`"
               :host-address="hostAddress"
@@ -97,26 +130,6 @@
               :model-value="picked[branch.id] ?? []"
               @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
             />
-
-            <!-- QUIZ-120. Without this the track is a page a player reads and
-                 then leaves, and the tier it shows changes somewhere else. -->
-            <button
-              v-if="branch.built"
-              type="button"
-              class="branch__start"
-              :id="`start-branch-${branch.id}`"
-              :disabled="starting === branch.id"
-              @click="start(branch)"
-            >
-              {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
-            </button>
-            <!-- QUIZ-540. The area is the branch id with '_' for '-'. -->
-            <a
-              v-if="branch.lessonCount > 0"
-              :id="`lessons-branch-${branch.id}`"
-              class="branch__lessons"
-              :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
-            >Lessons</a>
           </li>
         </ul>
       </div>
@@ -225,7 +238,8 @@ const measures = (branch: TrackBranch): string => definitionFor(branch)?.descrip
  * registry is where that is recorded, so a branch card and a lobby card agree
  * without asking the server which banks are converted.
  */
-const topicsPickable = (branch: TrackBranch): boolean => definitionFor(branch)?.topicsPickable === true;
+const hasTopics = (branch: TrackBranch): boolean =>
+  branch.questionerType !== null && definitionFor(branch)?.topicsPickable === true;
 
 const starting = ref<string | null>(null);
 
@@ -290,6 +304,9 @@ const levels = computed<TrackBranch[][]>(() => {
   }
   return rows.filter(row => row !== undefined);
 });
+
+const pairs = (level: TrackBranch[]): TrackBranch[][] =>
+  Array.from({ length: Math.ceil(level.length / 2) }, (_, index) => level.slice(index * 2, index * 2 + 2));
 </script>
 
 <style scoped>
@@ -445,16 +462,39 @@ const levels = computed<TrackBranch[][]>(() => {
 }
 
 /* ── Node ── */
+/* Half the row less half the gap, so two cards fill it and never a third. */
 .branch {
-  flex: 0 1 260px;
+  flex: 0 1 calc(50% - 8px);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 16px 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   display: flex;
+  gap: 20px;
+}
+
+.branch__main {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* The left card of a pair mirrors its columns, so its topics sit on the
+   outside edge of the row. Below 641 px the cards stack, so it does not apply. */
+@media (min-width: 641px) {
+  .branch--topics-left {
+    flex-direction: row-reverse;
+  }
+
+  .branch--topics-left .branch__topics {
+    padding-left: 0;
+    padding-right: 20px;
+    border-left: none;
+    border-right: 1px solid var(--color-border);
+  }
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
@@ -534,19 +574,29 @@ const levels = computed<TrackBranch[][]>(() => {
   border-color: var(--color-sage);
 }
 
-/* QUIZ-162. Sits between the chips and the start button, so the choice is
-   read before the action it changes. */
+/* QUIZ-162. The right column. The border marks it off from the title. */
 .branch__topics {
-  margin-top: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--color-border);
+}
+
+/* Auto, not a fixed gap: a row stretches its cards to one height, and the
+   nodes carry different numbers of chips. A fixed gap left the buttons on a
+   ragged line across the row. */
+.branch__actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby
    card's CTA does. Thirteen full-strength buttons would mark nothing. */
 .branch__start {
-  /* Auto, not a fixed gap: a row stretches its cards to one height, and the
-     nodes carry different numbers of chips. A fixed gap left the buttons on a
-     ragged line across the row. */
-  margin-top: auto;
+  flex: 1;
   padding: 8px;
   min-height: 44px;
   background-color: var(--color-surface);
@@ -599,6 +649,19 @@ const levels = computed<TrackBranch[][]>(() => {
 
   .branch {
     flex: 1 1 100%;
+    flex-direction: column;
+  }
+
+  .branch__main,
+  .branch__topics {
+    flex: none;
+  }
+
+  .branch__topics {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid var(--color-border);
   }
 }
 </style>

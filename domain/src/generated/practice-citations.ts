@@ -64458,6 +64458,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the data on hard-to-test classes show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did the data say about that warning?": [
         {
             "area": "security",

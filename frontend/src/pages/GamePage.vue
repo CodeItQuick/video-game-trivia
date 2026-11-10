@@ -26,6 +26,7 @@ const trackLink = trackFromLocation(window.location.search);
 // QUIZ-539. A lesson link wins over the track param and opens no track.
 const lessonLink = lessonLinkFromLocation(window.location.search);
 const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
+const requestedStep = lessonLink.kind === 'lesson' ? lessonLink.step : 1;
 const requestedLessonArea: string | null = lessonLink.kind === 'list' ? lessonLink.area : null;
 const requestedFolkloreArea: string | null = lessonLink.kind === 'folklore' ? lessonLink.area : null;
 const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
@@ -162,7 +163,7 @@ const handleBackToGame = () => {
 
         <!-- QUIZ-539. A lesson is read outside any sitting. -->
         <div v-else-if="currentPage === 'lesson' && requestedLesson">
-          <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" />
+          <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" :step="requestedStep" />
         </div>
 
         <!-- QUIZ-540. The lessons of one branch. -->

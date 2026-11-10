@@ -427,21 +427,22 @@ exports.sameRequestDifferentWords = {
         why: 'Paraphrases, Scale and Training',
         evidence: 'How Firm This Is',
         apply: 'Living With Wording Sensitivity',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
     show: {
         illustrative: false,
         alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
         graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            rows: [
-                ['Best against worst paraphrase of one request', 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance', 'ChatGPT and six open models, 2024'],
-                ['Scaling and instruction tuning', 'More stable across rephrasings, with pockets of variability at every difficulty level', 'GPT, LLaMA and BLOOM families, 2024'],
-                ['Fine-tuning for prompt robustness', 'The best-to-worst gap stayed at 40 to 57 percent of performance', 'Open models, 2026'],
-                ['Clinical training against general-purpose training', 'Clinical models were more brittle to natural variation in phrasing', 'Llama 2, Alpaca, Mistral and three clinical models, 2024'],
-                ['Proprietary against open multimodal models', 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent', 'Ten models including GPT-4o and Gemini 1.5 Pro, 2025'],
+            kind: 'lineup',
+            prompt: 'Sort each finding. Is the model steadier than what it was compared with, more brittle, or is the gap still large?',
+            bins: ['Steadier', 'More brittle', 'Gap stays large'],
+            cards: [
+                { label: 'Clinical models, against general-purpose ones', bin: 1, result: 'Clinical models were more brittle to natural variation in phrasing. Llama 2, Alpaca, Mistral and three clinical models, 2024.' },
+                { label: 'Best against worst paraphrase of one request', bin: 2, result: 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance. ChatGPT and six open models, 2024.' },
+                { label: 'Larger, instruction-tuned models', bin: 0, result: 'More stable across rephrasings, with pockets of variability at every difficulty level. GPT, LLaMA and BLOOM families, 2024.' },
+                { label: 'Proprietary multimodal models, against open ones', bin: 1, result: 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent. Ten models including GPT-4o and Gemini 1.5 Pro, 2025.' },
+                { label: 'Open models fine-tuned for prompt robustness', bin: 2, result: 'The best-to-worst gap stayed at 40 to 57 percent of performance. Open models, 2026.' },
             ],
         },
     },
@@ -452,21 +453,105 @@ exports.sameRequestDifferentWords = {
         'Does training on your own domain help? In a 2024 study of seven models, with prompts collected from practicing doctors, models trained on clinical data were more brittle to natural variation in instruction phrasing than their general-purpose counterparts. The ledger puts it plainly: domain tuning is not robustness tuning. The general models were Llama 2 Chat 7B and 13B, Alpaca 7B and Mistral 7B, and the clinical ones were Asclepius, Clinical Camel and MedAlpaca.',
         'Is a proprietary model steadier? On ten multimodal models, including GPT-4o and Gemini 1.5 Pro, on three multiple-choice benchmarks in 2025, the proprietary models were more sensitive to prompt phrasing than the open ones. Accuracy moved by up to 15 percent. That result covers multimodal models only.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical result covers Llama 2, Alpaca and Mistral models against three clinical models in 2024.',
-        },
+    truthCheck: [
+        { statement: 'Two wordings of the same request can differ by more than 40 points.', verdict: 'True' },
+        { statement: 'A larger, instruction-tuned model is stable across rephrasings.', verdict: 'Partly' },
+        { statement: 'Fine-tuning a model for prompt robustness closes the gap between wordings.', verdict: 'False' },
+        { statement: 'A model trained on clinical data is steadier across wordings than a general one.', verdict: 'False' },
+        { statement: 'Proprietary multimodal models were more sensitive to wording than open ones.', verdict: 'True' },
     ],
-    applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-108', label: 'Best against worst paraphrase' },
+        { claimId: 'prompting-107', label: 'Scaling and instruction tuning' },
+        { claimId: 'prompting-109', label: 'Robustness fine-tuning' },
+        { claimId: 'prompting-19', label: 'Clinical against general-purpose models' },
+        { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How many points apart can the best and the worst paraphrase score?',
+                min: 0, max: 100, low: 45, high: 45, unit: ' points', claimId: 'prompting-108',
+                reveal: 'Up to 45 points, and nobody could predict the worst wording in advance.',
+            },
+            {
+                question: 'After robustness training, how much of the best-to-worst gap is left?',
+                min: 0, max: 100, low: 40, high: 57, unit: '%', claimId: 'prompting-109',
+                reveal: 'Between 40 and 57 percent of the gap stayed after the training.',
+            },
+            {
+                question: 'How far did wording move the accuracy of proprietary multimodal models?',
+                min: 0, max: 50, low: 15, high: 15, unit: '%', claimId: 'prompting-110',
+                reveal: 'Up to 15 percent, and the proprietary models moved more than the open ones.',
+            },
+        ],
+    },
+    game: {
+        heading: 'Paraphrase Roulette',
+        question: 'Which wording scored higher?',
+        unit: '%',
+        illustrative: true,
+        claimId: 'prompting-108',
+        rounds: [
+            {
+                task: 'Label 200 product reviews',
+                options: [
+                    { text: 'Classify the sentiment of this review as positive or negative.', value: 61 },
+                    { text: 'Is this review positive or negative?', value: 78 },
+                ],
+            },
+            {
+                task: 'Summarize 200 news articles',
+                options: [
+                    { text: 'Summarize the text below in one sentence.', value: 82 },
+                    { text: 'Write a one-sentence summary of the following text.', value: 54 },
+                ],
+            },
+            {
+                task: 'Solve 200 word problems',
+                options: [
+                    { text: 'Solve the problem. Give only the final number.', value: 47 },
+                    { text: 'What is the answer to this problem? Reply with just the number.', value: 49 },
+                ],
+            },
+        ],
+        finding: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. A guess is a coin flip. Run your own wordings and look at the spread.',
+    },
+    applyIntro: 'So what do you do when the wording of a request can move the answer? The five headlines below each restate a graded claim as something to expect, and each opens to its full step. The box after them is our own conclusion from those claims. None of the steps tells you which wording works best on your model, because the rows measured other models.',
     apply: [
-        { text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.', claimId: 'prompting-108' },
-        { text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.', claimId: 'prompting-107' },
-        { text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.', claimId: 'prompting-109' },
-        { text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as with Llama 2, Alpaca and Mistral models and their clinical counterparts in 2024.', claimId: 'prompting-19' },
-        { text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.', claimId: 'prompting-110' },
+        {
+            text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.',
+            claimId: 'prompting-108',
+            headline: 'Expect a gap of up to 45 points',
+        },
+        {
+            text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.',
+            claimId: 'prompting-107',
+            headline: 'Expect a larger model to be steadier, not stable',
+        },
+        {
+            text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.',
+            claimId: 'prompting-109',
+            headline: 'Expect robustness training to leave a large gap',
+        },
+        {
+            text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as with Llama 2, Alpaca and Mistral models and their clinical counterparts in 2024.',
+            claimId: 'prompting-19',
+            headline: 'Expect a clinical model to be more brittle',
+        },
+        {
+            text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.',
+            claimId: 'prompting-110',
+            headline: 'Expect a proprietary multimodal model to move more',
+        },
         { text: 'Before you trust a score for a prompt, run the same request in a few wordings of your own and look at the spread.' },
     ],
-    close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover what sensitivity does to a benchmark score.',
+        seeLessonId: 'what-sensitivity-does-to-a-score',
+    },
 };
 exports.whatSensitivityDoesToScore = {
     id: 'what-sensitivity-does-to-a-score',

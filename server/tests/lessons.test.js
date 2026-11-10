@@ -15,6 +15,19 @@ describe('GET /api/lessons/:id', () => {
         expect(JSON.parse(response.body).questionCount).toBe(1);
     });
 
+    it('sends the boss questions of a lesson with a boss fight, one for each claim', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/same-request-different-words' });
+
+        expect(JSON.parse(response.body).questions.map(question => question.claimId))
+            .toEqual(['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110']);
+    });
+
+    it('sends no boss questions for a lesson with a close', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+
+        expect(JSON.parse(response.body).questions).toBe(undefined);
+    });
+
     it('answers 404 for a lesson that does not exist', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
 

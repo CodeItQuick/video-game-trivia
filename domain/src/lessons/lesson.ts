@@ -7,7 +7,57 @@ export type Graphic =
     | { kind: 'bars'; claimId: string; unit: string; bars: { label: string; value: number }[]; note?: string }
     | { kind: 'flow'; nodes: { id: string; label: string }[]; edges: { from: string; to: string; label?: string }[]; highlight?: string }
     | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
-    | { kind: 'table'; columns: string[]; rows: string[][] };
+    | { kind: 'table'; columns: string[]; rows: string[][] }
+    /** The reader sorts each card into a bin, then sees its result. `bin` indexes `bins`. QUIZ-601. */
+    | { kind: 'lineup'; prompt: string; bins: string[]; cards: { label: string; bin: number; result: string }[] };
+
+/**
+ * Three rounds: the reader picks the option with the higher value, then sees both values.
+ * After the last round the page shows `finding`. QUIZ-595.
+ */
+export type Game = {
+    heading: string;
+    question: string;
+    unit: string;
+    rounds: { task: string; options: [GameOption, GameOption] }[];
+    finding: string;
+    claimId: string;
+    illustrative: boolean;
+};
+
+export type GameOption = { text: string; value: number };
+
+/**
+ * The reader sets a slider in `min` to `max`, then sees the answer, `low` to `high`, and a score.
+ * `low` and `high` are in the text of the claim, as a bars value is. QUIZ-604.
+ */
+export type GapGuesser = {
+    heading: string;
+    rounds: { question: string; min: number; max: number; low: number; high: number; unit: string; claimId: string; reveal: string }[];
+};
+
+/**
+ * The reader opens clues, then names one suspect, and sees the solution. `culprit` indexes `suspects`.
+ * A clue that states a finding names its claim. QUIZ-605.
+ */
+export type Detective = {
+    heading: string;
+    case: string;
+    clues: { label: string; text: string; claimId?: string }[];
+    suspects: string[];
+    culprit: number;
+    solution: string;
+    illustrative: boolean;
+};
+
+/**
+ * The reader picks how to ship. Exactly one option has no claim: the takeaway, which no study
+ * tested. Every other option names the claim that refutes it. QUIZ-606.
+ */
+export type ShipIt = { heading: string; scenario: string; options: { text: string; claimId?: string; feedback: string }[] };
+
+/** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
+export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
 export type Lesson = {
     id: string;
@@ -19,11 +69,24 @@ export type Lesson = {
     idea: string;
     show: { graphic: Graphic; alt: string; illustrative: boolean };
     why: string[];
+    truthCheck?: TruthCheck[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
+    /** In place of `evidence`: a short label for each claim. The page adds its grade, source and boundary. QUIZ-602. */
+    evidenceBadges?: { claimId: string; label: string }[];
     myth?: { claimId: string; heading: string; text: string };
+    game?: Game;
+    gapGuesser?: GapGuesser;
+    detective?: Detective;
+    shipIt?: ShipIt;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
-    apply: { text: string; claimId?: string }[];
-    /** The closing paragraph: the idea in sum, and what the lesson does not cover. */
-    close: string;
+    /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */
+    apply: { text: string; claimId?: string; headline?: string }[];
+    /** The closing paragraph: the idea in sum, and what the lesson does not cover. A lesson has this or `bossFight`. */
+    close?: string;
+    /**
+     * In place of `close`: bank questions on the lesson's claims, then the sentence on what the
+     * lesson does not cover, with a link when another lesson covers it. QUIZ-600.
+     */
+    bossFight?: { notCovered: string; seeLessonId?: string };
 };

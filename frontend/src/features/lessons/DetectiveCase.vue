@@ -1,0 +1,69 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { Detective } from './lesson-types';
+
+const props = defineProps<{ detective: Detective }>();
+
+const opened = ref<number[]>([]);
+const accused = ref<number | null>(null);
+
+const solved = computed(() => accused.value === props.detective.culprit);
+
+const open = (clue: number) => {
+  if (!opened.value.includes(clue)) opened.value.push(clue);
+};
+
+const accuse = (suspect: number) => {
+  if (accused.value === null) accused.value = suspect;
+};
+
+const suspectClass = (suspect: number) => {
+  if (accused.value === null) return 'border-border-control hover:bg-gray-50';
+  if (suspect === props.detective.culprit) return 'border-sage text-sage font-semibold';
+  return suspect === accused.value ? 'border-rose text-rose' : 'border-border-control';
+};
+</script>
+
+<template>
+  <section class="detective-case mb-6 rounded border-2 border-dashed border-amber p-4">
+    <h2 class="text-xl font-semibold mb-2">{{ detective.heading }}</h2>
+    <p class="detective-brief mb-4">{{ detective.case }}</p>
+
+    <p class="text-sm font-semibold uppercase tracking-wide mb-2">Clues</p>
+    <div class="grid gap-2 sm:grid-cols-2 mb-4">
+      <button
+        v-for="(clue, index) in detective.clues"
+        :key="clue.label"
+        type="button"
+        class="detective-clue text-left rounded border border-border-control p-3"
+        :aria-expanded="opened.includes(index)"
+        @click="open(index)"
+      >
+        <span class="block font-semibold text-amber">{{ clue.label }}</span>
+        <span v-if="opened.includes(index)" class="detective-clue-text block text-sm mt-1">{{ clue.text }}</span>
+        <span v-else class="block text-sm italic">Tap to open</span>
+      </button>
+    </div>
+
+    <p class="text-sm font-semibold uppercase tracking-wide mb-2">Who did it?</p>
+    <button
+      v-for="(suspect, index) in detective.suspects"
+      :key="suspect"
+      type="button"
+      class="detective-suspect block w-full text-left px-3 py-2 mb-2 rounded border"
+      :class="suspectClass(index)"
+      :aria-pressed="accused === index"
+      @click="accuse(index)"
+    >
+      {{ suspect }}
+    </button>
+
+    <div v-if="accused !== null" class="detective-verdict mt-3" role="status">
+      <p class="font-semibold">{{ solved ? 'Case closed.' : 'Wrong suspect.' }}</p>
+      <p class="detective-solution">{{ detective.solution }}</p>
+      <p class="detective-clue-count text-sm mt-1">You opened {{ opened.length }} of {{ detective.clues.length }} clues.</p>
+    </div>
+
+    <p v-if="detective.illustrative" class="text-sm italic mt-3">An invented case. The clues with a study are real findings.</p>
+  </section>
+</template>

@@ -10,8 +10,13 @@ Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: functio
 /** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 const MIN_WORDS = 600;
 const MAX_WORDS = 900;
+const MIN_WORDS_WITH_BOSS_FIGHT = 450;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
+const GAME_ROUNDS = 3;
+const MAX_HEADLINE_WORDS = 10;
+const MAX_STATEMENT_WORDS = 20;
+const MAX_BADGE_WORDS = 8;
 function stringsIn(value) {
     if (typeof value === 'string')
         return [value];
@@ -48,6 +53,9 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         const used = [
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
+            ...(lesson.game ? [lesson.game.claimId] : []),
+            ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
+            ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -72,16 +80,49 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
                 }
             }
         }
+        if (lesson.game)
+            problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
+        if (lesson.gapGuesser)
+            problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
+        // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
+        if (lesson.evidenceBadges) {
+            if (lesson.evidence.length > 0)
+                problems.push(`${id}: has both evidence badges and evidence paragraphs`);
+            for (const { label } of lesson.evidenceBadges) {
+                const words = (0, lesson_text_js_1.wordCount)([label]);
+                if (words > MAX_BADGE_WORDS)
+                    problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
+            }
+        }
+        for (const graphic of graphicsOf(lesson)) {
+            if (graphic.kind !== 'lineup')
+                continue;
+            for (const card of graphic.cards) {
+                if (!graphic.bins[card.bin])
+                    problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
+            }
+            graphic.bins.forEach((bin, index) => {
+                if (!graphic.cards.some(card => card.bin === index))
+                    problems.push(`${id}: lineup bin "${bin}" has no card`);
+            });
+        }
         const lessonStrings = stringsIn(lesson);
         for (const stem of stems) {
             if (lessonStrings.some(s => s.includes(stem))) {
                 problems.push(`${id}: text contains the question stem "${stem}"`);
             }
         }
+        // A boss fight does the work of the closing summary, so the lesson may be shorter. QUIZ-600.
+        const minWords = lesson.bossFight ? MIN_WORDS_WITH_BOSS_FIGHT : MIN_WORDS;
         const words = (0, lesson_text_js_1.lessonWordCount)(lesson);
-        if (words < MIN_WORDS || words > MAX_WORDS) {
-            problems.push(`${id}: ${words} words, outside ${MIN_WORDS} to ${MAX_WORDS}`);
+        if (words < minWords || words > MAX_WORDS) {
+            problems.push(`${id}: ${words} words, outside ${minWords} to ${MAX_WORDS}`);
         }
+        if (Boolean(lesson.close) === Boolean(lesson.bossFight))
+            problems.push(`${id}: needs exactly one of close and bossFight`);
+        const seeLessonId = lesson.bossFight?.seeLessonId;
+        if (seeLessonId && !lessons.some(other => other.id === seeLessonId))
+            problems.push(`${id}: unknown lesson ${seeLessonId}`);
         for (const paragraph of (0, lesson_text_js_1.paragraphsOf)(lesson)) {
             const sentences = (0, lesson_text_js_1.sentenceCount)(paragraph);
             if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {
@@ -92,6 +133,26 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             const sentences = (0, lesson_text_js_1.sentenceCount)(step.text);
             if (sentences !== 1)
                 problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
+            const headlineWords = (0, lesson_text_js_1.wordCount)([step.headline ?? '']);
+            if (headlineWords > MAX_HEADLINE_WORDS) {
+                problems.push(`${id}: headline "${firstWords(step.headline ?? '')}" has ${headlineWords} words`);
+            }
+        }
+        // A lesson gives all its graded steps a headline or none, so the section reads one way. QUIZ-596.
+        const graded = lesson.apply.filter(step => step.claimId);
+        const headlined = graded.filter(step => step.headline).length;
+        if (headlined > 0 && headlined < graded.length)
+            problems.push(`${id}: ${headlined} of ${graded.length} graded apply steps have a headline`);
+        // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
+        if (lesson.truthCheck) {
+            if (lesson.truthCheck.length !== lesson.why.length) {
+                problems.push(`${id}: ${lesson.truthCheck.length} truth check statements for ${lesson.why.length} why paragraphs`);
+            }
+            for (const { statement } of lesson.truthCheck) {
+                const words = (0, lesson_text_js_1.wordCount)([statement]);
+                if (words > MAX_STATEMENT_WORDS)
+                    problems.push(`${id}: statement "${firstWords(statement)}" has ${words} words`);
+            }
         }
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area)
@@ -102,6 +163,39 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         }
     });
     return [...problems, ...groupProblems(lessons, groups)];
+}
+/** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */
+function gameProblems(id, game, claimText) {
+    const problems = [];
+    if (game.rounds.length !== GAME_ROUNDS)
+        problems.push(`${id}: game has ${game.rounds.length} rounds, not ${GAME_ROUNDS}`);
+    game.rounds.forEach((round, index) => {
+        const [a, b] = round.options;
+        if (a.value === b.value)
+            problems.push(`${id}: game round ${index + 1} is a tie`);
+        if (game.illustrative || claimText === undefined)
+            return;
+        for (const option of round.options) {
+            if (!claimText.includes(String(option.value))) {
+                problems.push(`${id}: game value ${option.value} is not in the text of ${game.claimId}`);
+            }
+        }
+    });
+    return problems;
+}
+/** An answer that is a range inside the slider, with each end in the claim text. QUIZ-604. */
+function gapGuesserProblems(id, guesser, byId) {
+    return guesser.rounds.flatMap((round, index) => {
+        const name = `${id}: gap guesser round ${index + 1}`;
+        const text = byId.get(round.claimId)?.claim;
+        return [
+            ...(round.low > round.high ? [`${name} has a low above its high`] : []),
+            ...(round.low < round.min || round.high > round.max ? [`${name} has an answer outside the slider`] : []),
+            ...[...new Set([round.low, round.high])]
+                .filter(value => text !== undefined && !text.includes(String(value)))
+                .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
+        ];
+    });
 }
 /** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
 function groupProblems(lessons, groups) {

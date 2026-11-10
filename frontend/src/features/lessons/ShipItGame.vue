@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { ShipIt, ShipItOption } from './lesson-types';
+
+const props = defineProps<{ shipIt: ShipIt }>();
+
+// Sorted, so the answer does not sit in one fixed place. QUIZ-606.
+const options = computed(() => [...props.shipIt.options].sort((a, b) => a.text.localeCompare(b.text)));
+const ruledOut = ref<string[]>([]);
+const shipped = ref(false);
+
+const isAnswer = (option: ShipItOption) => !option.claimId;
+
+const pick = (option: ShipItOption) => {
+  if (shipped.value || ruledOut.value.includes(option.text)) return;
+  if (isAnswer(option)) shipped.value = true;
+  else ruledOut.value.push(option.text);
+};
+
+const showsFeedback = (option: ShipItOption) =>
+  ruledOut.value.includes(option.text) || (shipped.value && isAnswer(option));
+</script>
+
+<template>
+  <section class="ship-it mb-6 rounded border border-border-control p-4">
+    <h2 class="text-xl font-semibold mb-2">{{ shipIt.heading }}</h2>
+    <p class="ship-it-scenario mb-4">{{ shipIt.scenario }}</p>
+
+    <ul class="space-y-2">
+      <li v-for="option in options" :key="option.text">
+        <button
+          type="button"
+          class="ship-it-option block w-full text-left px-3 py-2 rounded border-l-4"
+          :class="{
+            'border-rose text-rose line-through': ruledOut.includes(option.text),
+            'border-sage text-sage font-semibold': shipped && isAnswer(option),
+            'border-border-control hover:bg-gray-50': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
+          }"
+          :disabled="shipped || ruledOut.includes(option.text)"
+          @click="pick(option)"
+        >
+          {{ option.text }}
+        </button>
+        <p v-if="showsFeedback(option)" class="ship-it-feedback text-sm mt-1 pl-4">{{ option.feedback }}</p>
+      </li>
+    </ul>
+
+    <div v-if="shipped" class="ship-it-result mt-4" role="status">
+      <p class="font-semibold">Shipped, after {{ ruledOut.length }} wrong {{ ruledOut.length === 1 ? 'call' : 'calls' }}.</p>
+      <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
+    </div>
+  </section>
+</template>

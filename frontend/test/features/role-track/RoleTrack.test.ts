@@ -71,6 +71,14 @@ describe('RoleTrack lessons link', () => {
     expect(wrapper.find('#lessons-branch-agentic-coding').attributes('href')).toBe('?lessons=agentic_coding');
   });
 
+  it('puts the lessons link before the start button', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), lessonCount: 1 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.findAll('.branch__actions > *').map(action => action.attributes('id')))
+      .toEqual(['lessons-branch-agentic-coding', 'start-branch-agentic-coding']);
+  });
+
   it('shows no link on a branch without lessons', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
@@ -164,6 +172,27 @@ describe('RoleTrack', () => {
     ]);
   });
 
+  it('puts at most two branches in a row', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [
+        branch('fundamentals', 'Fundamentals', 'developer'),
+        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
+        branch('apis', 'APIs', 'apis', ['fundamentals']),
+        branch('devops', 'DevOps', 'devops', ['fundamentals']),
+      ],
+    });
+    const wrapper = await mountTrack();
+
+    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
+
+    expect(rows).toEqual([
+      ['branch-fundamentals'],
+      ['branch-concurrency', 'branch-apis'],
+      ['branch-devops'],
+    ]);
+  });
+
   it('shows the rung a player reached on a branch they have sat', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
@@ -190,12 +219,7 @@ describe('RoleTrack', () => {
   });
 
   it('starts the branch quiz and hands the sitting up', async () => {
-    vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-7' }),
-      }));
+    mockFetchByPath({ '/api/track': TRACK }, { gameInstanceMade: true, sessionId: 'sitting-7' });
     const wrapper = await mountTrack();
 
     await wrapper.find('#start-branch-concurrency').trigger('click');
@@ -208,12 +232,7 @@ describe('RoleTrack', () => {
   // notice travels with it so the player is told why the questions look
   // familiar rather than being left to wonder.
   it('carries the recycle notice up with the sitting', async () => {
-    vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-8', recycled: true }),
-      }));
+    mockFetchByPath({ '/api/track': TRACK }, { gameInstanceMade: true, sessionId: 'sitting-8', recycled: true });
     const wrapper = await mountTrack();
 
     await wrapper.find('#start-branch-concurrency').trigger('click');
@@ -240,9 +259,7 @@ describe('RoleTrack', () => {
   });
 
   it('keeps the track on screen when a sitting will not start', async () => {
-    vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ bankExhausted: true }) }));
+    mockFetchByPath({ '/api/track': TRACK }, { bankExhausted: true });
     const wrapper = await mountTrack();
 
     await wrapper.find('#start-branch-concurrency').trigger('click');
@@ -372,12 +389,7 @@ describe('RoleTrack – the 10-question role test', () => {
   });
 
   it('starts the backend-developer sitting when it is clicked', async () => {
-    vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-9' }),
-      }));
+    mockFetchByPath({ '/api/track': TRACK }, { gameInstanceMade: true, sessionId: 'sitting-9' });
     const wrapper = await mountTrack();
 
     await wrapper.find('#start-role-test').trigger('click');
@@ -431,21 +443,21 @@ describe('RoleTrack – the 10-question role test', () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find(`#topics-toggle-branch-${CONVERTED}`).exists()).toBe(true);
+      expect(wrapper.find(`#topics-branch-${CONVERTED}`).exists()).toBe(true);
     });
 
     it('offers none on a branch with no bank', async () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find('#topics-toggle-branch-databases').exists()).toBe(false);
+      expect(wrapper.find('#topics-branch-databases').exists()).toBe(false);
     });
 
     it('offers none on a bank with no categories yet', async () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find('#topics-toggle-branch-concurrency').exists()).toBe(false);
+      expect(wrapper.find('#topics-branch-concurrency').exists()).toBe(false);
       expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
     });
 
@@ -453,7 +465,6 @@ describe('RoleTrack – the 10-question role test', () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      await wrapper.find(`#topics-toggle-branch-${CONVERTED}`).trigger('click');
       await flushPromises();
       await wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability`).trigger('click');
       await wrapper.find(`#start-branch-${CONVERTED}`).trigger('click');
@@ -464,6 +475,23 @@ describe('RoleTrack – the 10-question role test', () => {
       );
     });
 
+    it('puts the topics of the left card in a pair on its left', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).toContain('branch--topics-left');
+    });
+
+    it('keeps the topics of a card alone in its row on the right', async () => {
+      mockFetchByPath(
+        { '/api/track': { ...TRACK, branches: [branch(CONVERTED, 'Software Testing', CONVERTED)] }, '/api/tags': { tags: [] } },
+        {},
+      );
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).not.toContain('branch--topics-left');
+    });
+
     it('sends the whole-role test no tags and offers it no picker', async () => {
       withTopics();
       const wrapper = await mountTrack();
@@ -471,7 +499,7 @@ describe('RoleTrack – the 10-question role test', () => {
       await wrapper.find('#start-role-test').trigger('click');
       await flushPromises();
 
-      expect(wrapper.find('#topics-toggle-backend-developer').exists()).toBe(false);
+      expect(wrapper.find('#topics-backend-developer').exists()).toBe(false);
       expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
     });
   });

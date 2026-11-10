@@ -41,7 +41,7 @@ export function paragraphsOf(lesson: Lesson): string[] {
         ...lesson.evidence.map(e => e.text),
         ...(lesson.myth ? [lesson.myth.text] : []),
         lesson.applyIntro,
-        lesson.close,
+        ...(lesson.close ? [lesson.close] : []),
     ];
 }
 

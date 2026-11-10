@@ -1,0 +1,65 @@
+import { describe, it, expect } from 'vitest';
+import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
+import { allLessons } from '../src/lessons/index.js';
+import { pickedGames } from '../src/lessons/lesson-check.js';
+import { citationsByStem } from '../src/generated/practice-citations.js';
+import type { PracticeCitation } from '../src/generated/practice-citations.js';
+import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
+import type { Lesson } from '../src/lessons/lesson.js';
+
+const cite = (claimId: string, role: PracticeCitation['role'] = 'key', area = 'a'): PracticeCitation =>
+    ({ area, claimId, claim: '', grade: 'strong', boundary: '', role, sources: [] });
+const raw = (question: string): RawQuestion => ({ question, a: 'Zeta', b: 'Alpha', c: 'Mu', e: 'Beta', explanation: `Why ${question}` });
+
+const lesson = { id: 'l', area: 'a', claimIds: ['a-1', 'a-2'] } as Lesson;
+
+describe('bossQuestions', () => {
+    it('takes one question for each claim before a second for any claim', () => {
+        const bank = [raw('One-a?'), raw('One-b?'), raw('Two-a?')];
+        const citations = { 'One-a?': [cite('a-1')], 'One-b?': [cite('a-1')], 'Two-a?': [cite('a-2')] };
+
+        expect(bossQuestions(lesson, citations, bank).map(q => q.question)).toEqual(['One-a?', 'Two-a?', 'One-b?']);
+    });
+
+    it('skips a distractor citation and a citation of another area', () => {
+        const bank = [raw('Distractor?'), raw('Elsewhere?')];
+        const citations = { 'Distractor?': [cite('a-1', 'distractor')], 'Elsewhere?': [cite('a-1', 'key', 'b')] };
+
+        expect(bossQuestions(lesson, citations, bank)).toEqual([]);
+    });
+
+    it('sorts the options and points the answer at the stored c option', () => {
+        const [question] = bossQuestions(lesson, { 'One?': [cite('a-1')] }, [raw('One?')]);
+
+        expect(question).toEqual({
+            claimId: 'a-1', setup: '', question: 'One?', options: ['Alpha', 'Beta', 'Mu', 'Zeta'], answer: 2, explanation: 'Why One?',
+        });
+    });
+
+    it('stops at five questions', () => {
+        const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
+        const citations = Object.fromEntries(stems.map(stem => [stem, [cite('a-1')]]));
+
+        expect(bossQuestions(lesson, citations, stems.map(raw))).toHaveLength(5);
+    });
+});
+
+describe('the shipped boss fights', () => {
+    const bossLessons = allLessons.filter(shipped => shipped.bossFight);
+    for (const shipped of bossLessons) {
+        it(`${shipped.id} has at least three questions`, () => {
+            const count = bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!).length;
+            expect(count).toBeGreaterThanOrEqual(3);
+        });
+    }
+});
+
+// A game lesson keeps its close only when its bank cannot fill a boss fight. QUIZ-607.
+const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!).length >= 3;
+
+describe('the shipped game lessons with a close', () => {
+    it('each has fewer than three boss questions', () => {
+        const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0 && shipped.close);
+        expect(closeLessons.filter(canHoldBossFight).map(shipped => shipped.id)).toEqual([]);
+    });
+});

@@ -24461,13 +24461,16 @@ ledger.
 ---
 
 ### QUIZ-592 · The game citation test failed once in a full domain run
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-10. The senior tester stem at index 30 read "What did the data show?", the same as a stem in `software_craftsperson.ts`. The citation file keys on the stem, so the Code Quality entry overwrote the senior tester's own claim. The stem now reads "What did the data on hard-to-test classes show?", and the regenerated citations give it `software_testing-77`. 20 consecutive runs of `game.test.ts` pass. The other shared stems belong to QUIZ-247.
 **Discovered by:** QUIZ-410 on 2026-11-09. One full `npm test -- --run` in
 `domain/` failed it, and the next full run and a run of the test alone passed.
 
 `domain/tests/game.test.ts`, "getLastQuestionDetails() carries citations for
 a researched bank", asks until a cited question comes up, at most 200 times.
-The failure output was not kept, so the cause is not known. **The cost:** a
+The failure output was not kept, so the cause is not known.
+
+**Cause, found 2026-11-10 (QUIZ-622):** the test is right, and the product is wrong. `senior_tester.ts` and `code_quality_questions/software_craftsperson.ts` share four generic stems, among them "How large was the study?". Citations key on the stem, so a senior tester question with that stem shows `code_quality-79` as its evidence, and the test fails whenever the random draw picks it first. This is the QUIZ-247 defect in one more pair of banks. A fix is to reword the four senior tester stems, or to key citations by bank as well as stem. **The cost:** a
 red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 
 **Acceptance Criteria:**
@@ -24532,6 +24535,691 @@ place.
 - `staff.ts#40` is rewritten in place to ask what the claim text of `-118`
   states, and keeps its index
 - `citation-entry-diff.mjs --area ai_workflow` reads 0 removed
+
+---
+
+## E43 — Lesson Games
+
+**E43 is complete, 2026-11-10.** `same-request-different-words` carries a three-round "pick the higher" game and a scenario card on each graded apply step, both drawn from lesson data.
+
+Filed on 2026-11-10. The user asked for the lesson pages to be more
+interactive, like a Duolingo lesson, with a small game for each lesson that
+teaches what the title teaches.
+
+**Value:** a reader bets on an outcome before the lesson tells it, so the
+finding lands as a surprise and not as one more paragraph.
+
+---
+
+### QUIZ-595 · Add a "pick the higher" game to a lesson
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `Game` in `domain/src/lessons/lesson.ts`, `gameProblems` in `lesson-check.ts` (claim, 3 rounds, no tie, sourced value in the claim text), `frontend/src/features/lessons/LessonGame.vue` drawn after the idea in `LessonPage.vue`, an illustrative game on `same-request-different-words` keyed to `prompting-108`, and a paragraph in `writing-a-lesson` step 4. Domain 545/545, frontend 886/886. Played round 1 in the browser at `?lesson=same-request-different-words`.
+**Discovered by:** the user, on 2026-11-10, reading `?lesson=same-request-different-words`.
+
+A lesson can carry an optional `game`: three rounds, each with a task and two
+options with a value. The reader picks the option that scored higher, sees both
+values and the gap, and after round 3 reads the finding. The game is data in
+`domain/src/lessons/<area>.ts`, like a graphic, and one component draws it, so a
+skill can add a game to any lesson without markup.
+
+The first game sits on `same-request-different-words`. Its scores are
+illustrative, because the ledger rows give the size of the gap and no score for
+each wording. The page labels them as illustrative, as `show.illustrative` does.
+
+**Acceptance Criteria:**
+- `Lesson` has an optional `game` with a `claimId`, three rounds and a
+  `finding`
+- `lessonProblems` reports a game claim that is not in `claimIds`, a round
+  count that is not 3, a tied round, and a non-illustrative value that is not
+  in the claim text
+- `LessonPage.vue` draws the game after the idea, and labels illustrative
+  values
+- `same-request-different-words` carries a game
+- `writing-a-lesson` says how to add a game to a lesson
+
+---
+
+### QUIZ-596 · Turn the apply steps of a lesson into scenario cards
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ApplyCard` on an apply step in `domain/src/lessons/lesson.ts`, two checks in `lesson-check.ts` (headline of 10 words or fewer, cards on all graded steps or none), `frontend/src/features/lessons/ApplyCardView.vue` with the step text in a native `<details>`, and a checkbox for each step with no card in `LessonPage.vue`. The five graded steps of `same-request-different-words` carry a card, with the right choice first on three and second on two. `writing-a-lesson` step 4 says how to write one. Domain 548/548, frontend 890/890. Picked a card in the browser and saw its headline.
+**Discovered by:** the user, on 2026-11-10, reading the "Living With Wording
+Sensitivity" section of `?lesson=same-request-different-words`. The user called
+it one of the most important sections of a lesson.
+
+**The problem.** Each apply step is one long sentence, and the list has no
+bullet or number. Five of the six steps on this lesson start with "Expect" and
+restate a finding, so they have no order, and a number would state one.
+
+An apply step can carry an optional `card`: a `scenario`, two `choices`, the
+index of the `answer`, and a `headline` of 10 words or fewer. The page shows the
+scenario and the choices. After a pick it shows the headline, and a "Why"
+control opens the full step text. A step with no claim stays a checklist item,
+still labeled as ungraded advice.
+
+**Acceptance Criteria:**
+- An apply step has an optional `card`
+- `lessonProblems` reports a card headline of more than 10 words, and a lesson
+  in which some graded steps have a card and some do not
+- `LessonPage.vue` draws each card step as a card, and each step with no card
+  as a checklist item
+- The five graded steps of `same-request-different-words` carry a card
+- `writing-a-lesson` says how to write a card
+
+---
+
+### QUIZ-597 · Show the ungraded apply step as the takeaway of a lesson
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `LessonPage.vue` lists the graded apply steps as bullets or cards, then draws each step with no `claimId` in a `.lesson-takeaway` box headed "So what do you do?" with the label "Our conclusion from the findings above. No study tested it directly." No data moved and no field was added. The checkbox of QUIZ-596 is gone. `writing-a-lesson` step 4 says to write the ungraded step as the takeaway. Frontend 891/891, domain 548/548. Not checked in the browser: the dev server at `localhost:5173` stopped during the run.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-596. The ungraded step
+on `same-request-different-words` sat under five cards as a small checkbox line
+with "Ungraded advice" in italics, so the one action of the section read as the
+least important line. The user asked what a reader is meant to do with it.
+
+**The answer.** The ungraded step is the conclusion that the graded steps lead
+to. "Run a few wordings of your own" follows because no graded finding removes
+the gap. 55 of 61 lessons have exactly one ungraded step, 3 have none and 3
+have more than one.
+
+**Found building it.** QUIZ-596 drew every step with no card as a checkbox, so
+the graded steps of the 60 lessons with no cards became checkboxes too. A
+checkbox saves nothing, so it goes.
+
+A step with no `claimId` already marks the takeaway, so no new field is needed.
+The page draws the ungraded steps in a box under the other steps, headed "So
+what do you do?", with the label "Our conclusion from the findings above. No
+study tested it directly." Graded steps with no card are a bulleted list.
+
+**Acceptance Criteria:**
+- `LessonPage.vue` draws the ungraded steps in a takeaway box after the graded
+  steps, with the heading and the label above
+- A lesson with no ungraded step shows no box
+- No apply step has a checkbox
+- `writing-a-lesson` says that the ungraded step is the takeaway
+
+---
+
+### QUIZ-598 · Step through the apply cards one at a time, ending on the takeaway
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ApplyDeck.vue` shows the cards one at a time with "Card N of M", a score and a next control after each pick, then a last slide with the score and the takeaway. `ApplyCardView.vue` emits whether its first pick is right. `LessonTakeaway.vue` holds the takeaway text, shared by the deck and by the box that lessons with no cards keep. Frontend 895/895, domain 548/548. Played all five cards of `same-request-different-words` in the browser: the takeaway showed only after card 5.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-597. The takeaway box
+showed under all five cards at once, so a reader saw the conclusion before
+answering the questions that lead to it.
+
+On a lesson whose graded steps carry cards, the page shows one card at a time,
+with the round, the score and a next control, as the QUIZ-595 game does. The
+last slide is the score and the takeaway. A lesson with no cards keeps the
+bulleted list and the takeaway box of QUIZ-597.
+
+**Acceptance Criteria:**
+- The cards of a lesson show one at a time, with "Card N of M" and a score
+- The next control shows only after a pick
+- The takeaway shows only on the last slide, after every card is answered
+- A lesson with no cards is unchanged
+
+---
+
+### QUIZ-599 · Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `truthCheck` on `Lesson` and `headline` on an apply step in `domain/src/lessons/lesson.ts`, with checks for the statement count, a 20-word statement, a 10-word headline and headlines on all graded steps or none. `TruthCheckView.vue` shows all statements at once with a row of dots, a tally, and a tilted verdict stamp in sage, rose or the new `--color-amber`, then opens the paragraph. The apply section lists headlines in native `<details>`, then the takeaway box. `ApplyDeck.vue`, `ApplyCardView.vue`, `LessonTakeaway.vue` and their tests are deleted. `same-request-different-words` carries five statements (True, Partly, False, False, True) and five headlines. Domain 551/551, frontend 892/892. Not seen in the browser: the server on port 3000 still served the old lesson data.
+**Discovered by:** the user, on 2026-11-10. Most "why" paragraphs of
+`same-request-different-words` open with a question and then answer it. The
+user asked for a game there. The five "why" paragraphs and the five apply cards
+of QUIZ-596 cover the same five claims, so two quizzes would ask the same thing
+twice.
+
+**The split.** The "why" section becomes the quiz: each paragraph gets a
+statement, and the reader judges it True, False or Partly before the paragraph
+opens. The apply section becomes the summary: a bulleted list of short
+headlines, each with the full step behind "Why", then the takeaway. The deck of
+QUIZ-598 and the scenario cards of QUIZ-596 are deleted. The `headline` stays,
+on the step itself.
+
+**A different look.** The roulette game and the deck step through slides. This
+check shows all statements at once, a row of progress dots, and a verdict stamp
+on each statement after the pick, in sage, rose or a new amber token. It is
+called "True or false?" because `myth` already names a folklore claim.
+
+**Acceptance Criteria:**
+- A lesson has an optional `truthCheck`, one `{ statement, verdict }` for each
+  `why` paragraph
+- `lessonProblems` reports a `truthCheck` whose length is not the length of
+  `why`, and a statement of more than 20 words
+- `LessonPage.vue` hides each "why" paragraph until its statement is judged,
+  and shows a stamp and a dot for each judgment
+- An apply step has an optional `headline`, with the 10-word limit and the
+  all-or-none rule of QUIZ-596, and the page lists the headlines with the step
+  behind "Why"
+- `ApplyDeck.vue` and `ApplyCardView.vue` are deleted
+- `writing-a-lesson` says how to write a truth check and a headline
+
+---
+
+### QUIZ-600 · Replace the closing summary of a lesson with a boss fight
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `close` is optional and `bossFight: { notCovered, seeLessonId? }` takes its place in `domain/src/lessons/lesson.ts`. `lessonProblems` reports both or neither, an unknown `seeLessonId`, and a boss-fight lesson outside 450 to 900 words. `domain/src/lessons/boss-fight.ts` picks up to five keyed bank questions, one for each claim first, with sorted options. `/api/lessons/:id` adds them as `questions`. `BossFight.vue` shows three hearts, a boss bar of one segment for each question, a win screen and a retry. `same-request-different-words` has five boss questions in place of "The Short Version". Domain 560/560, frontend 898/898, server 331/331. Not seen in the browser: the running server had not loaded the new route.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-599. "The Short Version"
+of `same-request-different-words` restated the five findings a fourth time,
+after the true-or-false check, the headlines and the takeaway. The user plans
+to bring the boss fight to more lessons.
+
+A lesson can carry `bossFight` in place of `close`. The server sends up to five
+bank questions with the lesson, one for each claim in `claimIds` first, from
+the questions whose citation keys that claim in the lesson's area. The options
+are sorted, so the right answer is not always third. The reader has three
+hearts, and a boss bar drops one segment for each right answer. A wrong answer
+costs a heart and shows the explanation. At zero hearts the reader can try
+again. The "does not cover" sentence of the close stays, as `notCovered`, with
+an optional link to the lesson that covers it.
+
+**The word rule.** `close` counted toward the 600 to 900 words. A lesson with a
+boss fight has a lower minimum, because the questions do the work the summary
+did.
+
+**Accepted cost.** The page sends each boss question with its answer, and a
+reader meets these questions again in the quiz. E16 accepted the same cost for
+practice.
+
+**Acceptance Criteria:**
+- `Lesson` has exactly one of `close` and `bossFight`, and `lessonProblems`
+  reports a lesson with both or neither
+- A lesson with a boss fight has a lower minimum word count
+- `/api/lessons/:id` sends the boss questions of a lesson with a boss fight
+- Every shipped boss fight has at least three questions
+- `LessonPage.vue` shows the boss fight with hearts, a boss bar, a win screen
+  and a retry, then the `notCovered` note
+- `same-request-different-words` has a boss fight in place of "The Short
+  Version"
+- `writing-a-lesson` says how to add a boss fight
+
+---
+
+### QUIZ-601 · Replace a lesson's show table with a model lineup
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `kind: 'lineup'` on `Graphic` in `domain/src/lessons/lesson.ts`, with checks for a card naming a missing bin and a bin with no card. `frontend/src/features/lessons/graphics/LineupGraphic.vue` draws it through `GraphicView`: tap a card, then a bin, then see a sage or rose rule, "Belongs in" on a wrong bin, the row's result, and a tally once all are placed. The show table of `same-request-different-words` is now five cards in "Steadier", "More brittle" and "Gap stays large". `writing-a-lesson` says when to use a lineup and records the fifth kind. Domain 562/562, frontend 905/905. Not seen in the browser: the running server had not reloaded the lessons.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-600. The "Where the
+Wording Gap Stood" table of `same-request-different-words` was the last part of
+the page that a reader only reads.
+
+**The design.** The five rows come from five studies with different
+comparisons, so one line from brittle to stable would state a ranking no study
+measured. The lineup sorts each finding, named with its comparison, into one of
+a few bins: here "Steadier", "More brittle" and "Gap stays large". The reader
+taps a card, then taps a bin, so it works on a phone and with a keyboard. A
+placed card shows whether the bin is right and the row's result, model and
+year.
+
+**A fifth graphic kind.** `writing-a-lesson` deferred a fifth graphic `kind`
+until a third lesson needs it. The user asked for this one, so it ships now as
+`kind: 'lineup'`, and the skill records why.
+
+**Acceptance Criteria:**
+- `Graphic` has a `lineup` kind with a prompt, bins and cards, and each card
+  names its bin and its result
+- `lessonProblems` reports a card whose bin does not exist, and a bin with no
+  card
+- The lineup draws through `GraphicView`, with a tally of right placements
+- The show table of `same-request-different-words` becomes a lineup with the
+  same five findings
+- `writing-a-lesson` says when to use a lineup
+
+---
+
+### QUIZ-602 · Replace a lesson's evidence paragraph with evidence badges
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `evidenceBadges` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a badge claim outside `claimIds`, a label over 8 words, and badges next to evidence paragraphs. `frontend/src/features/lessons/EvidenceBadges.vue` draws each badge from the lesson view: grade, label, first source's authors and year, and the boundary inside a native `<details>`. The evidence paragraph of `same-request-different-words` is now five badges. Domain 566/566, frontend 908/908. Not seen in the browser: the dev server went down during the check.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-601. The "How Firm This
+Is" paragraph of `same-request-different-words` restated the five claims a
+fifth time to say each is graded moderate.
+
+A lesson can carry `evidenceBadges`: one `{ claimId, label }` for each claim,
+in place of its `evidence` paragraphs. The page draws a badge for each: the
+grade, a short label, and the first source's authors and year. Opening a badge
+shows the claim's boundary from the ledger, which the page did not show before.
+The grade, the boundary and the sources come from the lesson view, so a badge
+adds no text that the ledger does not hold.
+
+**Acceptance Criteria:**
+- `Lesson` has an optional `evidenceBadges`, and `lessonProblems` reports a
+  badge whose claim is not in `claimIds`, a label of more than 8 words, and a
+  lesson with both badges and evidence paragraphs
+- `LessonPage.vue` draws the badges in the evidence section, with the boundary
+  behind each
+- The evidence paragraph of `same-request-different-words` becomes five badges
+- `writing-a-lesson` says how to write a badge
+
+---
+
+### QUIZ-603 · Show a lesson with games as one page per step, with back and next
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `lesson-link.ts` reads `step`. `frontend/src/features/lessons/lesson-steps.ts` lists the steps of a lesson that has a game, a truth check, badges, a lineup, or a boss fight. `LessonPage.vue` shows one step, "Step N of M", and Back and Next links. A step out of range shows the first. The section heading names each step. Frontend 914/914.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-602. With six widgets
+on one page, `same-request-different-words` was "no longer really a blog
+page". The user asked for a series of separate pages, each a game, with back
+and next controls.
+
+`?lesson=<id>&step=<n>` opens one step. The steps are the sections the lesson
+has, in page order: the idea, each game, the why section, the evidence, the
+myth, the apply section, the close, and the sources. Back and next are plain
+links, so each step is its own page: it reloads, bookmarks, and works with the
+browser's back button. A header names the step and shows "Step N of M".
+
+**Assumption.** Only a lesson with at least one game becomes steps. The other
+lessons stay one page, because a paragraph split across pages gains nothing.
+
+**Acceptance Criteria:**
+- `lessonLinkFromLocation` reads `step`, defaulting to 1, and a step out of
+  range shows the first step
+- A lesson with a game shows one step at a time, with back on every step but
+  the first and next on every step but the last
+- A lesson with no game is unchanged
+
+---
+
+### QUIZ-604 · Add a gap guesser game to a lesson
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `GapGuesser` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a claim outside `claimIds`, a low above a high, an answer outside the slider, and an answer value missing from the claim text. `frontend/src/features/lessons/GapGuesser.vue` scores 100 inside the answer and 4 less for each unit away. It is its own step after the show step. `same-request-different-words` has three rounds on prompting-108, 109 and 110. Domain 570/570, frontend 919/919.
+**Discovered by:** the user, on 2026-11-10, testing every suggested game on
+`same-request-different-words`. Repeated information is accepted for now.
+
+A lesson can carry `gapGuesser`: rounds, each with a question, a slider range,
+the answer as a low and a high value, a unit, a claim, and a reveal. The reader
+sets a slider and locks the guess, then sees the answer and a score: 100 inside
+the answer range, and 4 points less for each unit away. As with a bars graphic,
+each answer value must be in the text of its claim.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a claim outside `claimIds`, an answer outside the
+  slider range, a low above a high, and an answer value missing from the claim
+  text
+- The game is its own step, after the show step
+- `same-request-different-words` carries three rounds
+
+---
+
+### QUIZ-605 · Add a detective case game to a lesson
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `Detective` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a clue claim outside `claimIds` and a culprit with no such suspect. `frontend/src/features/lessons/DetectiveCase.vue` draws a dashed amber case file: clue cards open on tap, one accusation, then the solution and the count of clues opened. It is its own step after the evidence step. `same-request-different-words` has one illustrative case with five clues, two of them on prompting-107 and 108. Domain 572/572, frontend 923/923.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-604.
+
+A lesson can carry `detective`: a case, clue cards that each open to a fact,
+suspects, the index of the culprit, and a solution. The reader opens clues,
+then names a suspect, and sees the solution and how many clues it took. A clue
+that states a finding names its claim. A case with invented numbers is marked
+illustrative, as `show` is.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a clue claim outside `claimIds` and a culprit with
+  no such suspect
+- The game is its own step, after the evidence step
+- `same-request-different-words` carries one case
+
+---
+
+### QUIZ-606 · Add a ship-it game to a lesson
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ShipIt` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a refuting claim outside `claimIds` and a count of options with no claim other than 1. `frontend/src/features/lessons/ShipItGame.vue` sorts the options, strikes out a wrong pick with its refutation, and ships on the takeaway with the "no study tested it" note. It is its own step after the apply step. `same-request-different-words` has six options: five refuted by prompting-19, 107, 108, 109 and 110, and the takeaway. Domain 575/575, frontend 927/927.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-604. The takeaway of
+`same-request-different-words` is the one action that its five findings leave
+standing, so each finding can refute one tempting choice.
+
+A lesson can carry `shipIt`: a scenario and options. One option is the
+takeaway, and every other option names the claim that refutes it, with
+feedback. A wrong pick shows its refutation and leaves the other options
+standing. The right pick says that it is our conclusion and that no study
+tested it directly.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a refuting claim outside `claimIds`, and a game
+  where exactly one option is not the answer-with-no-claim
+- The game is its own step, after the apply step
+- `same-request-different-words` carries one round
+
+---
+
+## E44 — Lessons As Games
+
+**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, QUIZ-622 is a duplicate of QUIZ-592, and QUIZ-592 is fixed. A browser driver played every game of every lesson to its end, and its last run reported no problem in either area.
+
+Filed on 2026-11-10. E43 turned `same-request-different-words` into 11 step
+pages of games. The user asked for all 61 lessons in that format, and for
+`writing-a-lesson` to produce it. QUIZ-607 sets the rules and the skill step.
+QUIZ-608 to QUIZ-619 convert one lesson group each. QUIZ-620 removes the
+one-page lesson.
+
+### QUIZ-607 · Write every new lesson as a game, and check the game format
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `pickedGames` and `gameLessonProblems` in `domain/src/lessons/lesson-check.ts`. A lesson with a roulette, lineup, gap guesser, detective case or ship it must have a truth check, evidence badges, headlined graded steps, a takeaway step, and 2 or more picked games, and it has no word floor. `domain/tests/boss-fight.test.ts` fails a game lesson that keeps `close` while its bank gives 3 or more boss questions. `writing-a-lesson` has the core list, a table that picks games from the claims, and the page order. Domain 579/579.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-606 and a browser check
+of `same-request-different-words` as 11 step pages. The user asked for every
+lesson in that format, so that the lessons are games, and for
+`writing-a-lesson` to produce it.
+
+A lesson with any game is a game lesson. A game lesson carries a core: a truth
+check, evidence badges, apply headlines with the takeaway box, and a boss
+fight. The writer then picks at least 2 games from roulette, lineup, gap
+guesser, detective case, and ship it. A game lesson has no word floor. The 900
+maximum and the sentence rules stay.
+
+A lesson whose bank gives fewer than 3 boss questions keeps `close` in place of
+the boss fight. `tool-selection` is the known case: it draws 1 question.
+
+`writing-a-lesson` gets a game-format step. It names the core, the step order,
+and how to pick 2 games from the claims: numbers go to a gap guesser or a
+roulette, directions to a lineup, a takeaway to ship it, and a cause to a
+detective case.
+
+**Acceptance Criteria:**
+- `lessonProblems` fails a game lesson that is missing a core part, or that
+  has fewer than 2 picked games
+- `lessonProblems` accepts `close` in place of a boss fight only when the bank
+  gives fewer than 3 boss questions
+- A game lesson below 450 words passes
+- `same-request-different-words` passes unchanged
+- `writing-a-lesson` has the game-format step, and its validator passes
+
+---
+
+### QUIZ-608 · Convert the Prompting Format & Wording lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ea306eb`, merged into `fill-out-epics`: 4 lessons; ship it on each, with a gap guesser or a detective case. `same-request-different-words` was already converted. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Format & Wording group:
+
+- `how-much-format-moves-a-model`
+- `same-request-different-words`
+- `what-sensitivity-does-to-a-score`
+- `making-a-prompt-less-fragile`
+- `wording-and-structure-that-help`
+
+`same-request-different-words` is already a game lesson. Check it against the QUIZ-607 rules only.
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-609 · Convert the Prompting Instructions & Examples lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `03338c2`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a detective case, a gap guesser, or a lineup in place of the show table. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Instructions & Examples group:
+
+- `choosing-few-shot-examples`
+- `what-examples-teach`
+- `how-many-examples`
+- `how-many-rules-a-prompt-holds`
+- `specific-is-not-the-same-as-long`
+- `prompts-for-code`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-610 · Convert the Prompting Personas & Tone lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `066b5b6`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a lineup, a gap guesser, or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Personas & Tone group:
+
+- `what-an-expert-persona-does`
+- `when-a-persona-hurts`
+- `persona-wording-and-simulated-people`
+- `politeness-and-tone`
+- `emotion-tips-and-threats`
+- `pressure-and-authority`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-611 · Convert the Prompting Chain of Thought lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `eff05d6`, merged into `fill-out-epics`: 7 lessons; gap guessers, ship it, one detective case, one lineup, and the first roulette from claim text (prompting-48). Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 7 lessons of the Chain of Thought group:
+
+- `when-chain-of-thought-helps`
+- `asking-a-modern-model-to-reason`
+- `what-inside-a-chain-matters`
+- `sampling-many-chains`
+- `is-the-stated-reason-the-real-reason`
+- `can-training-make-reasoning-faithful`
+- `reading-a-models-reasoning`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-612 · Convert the Prompting Multi-Turn lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `5305cee`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Multi-Turn group:
+
+- `lost-across-turns`
+- `instructions-fade-over-turns`
+- `feedback-topics-and-stale-requirements`
+- `agent-drift-over-long-runs`
+- `retrieval-handoffs-and-branches`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-613 · Convert the Prompting Technique Choice lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `09b8c93`, merged into `fill-out-epics`: 6 lessons; lineups and gap guessers, with ship it or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Technique Choice group:
+
+- `prompting-techniques-age`
+- `prompts-do-not-travel-between-models`
+- `a-model-upgrade-breaks-prompts`
+- `prompting-or-fine-tuning`
+- `machine-written-prompts`
+- `what-makes-someone-good-at-prompting`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-614 · Convert the Agents & Tool Use Loops & Tools lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `154437f`, merged into `fill-out-epics`: 5 lessons; gap guessers and ship it, and one lineup. `tool-selection` keeps `close`, since its bank gives 1 boss question. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Loops & Tools group:
+
+- `what-drives-agent-result`
+- `why-agents-fail`
+- `tool-selection`
+- `tool-returns-and-server-claims`
+- `agent-loop-cost`
+
+`tool-selection` keeps `close`: its bank gives 1 boss question (QUIZ-607).
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-615 · Convert the Agents & Tool Use Context & Memory lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `add8060`, merged into `fill-out-epics`: 4 lessons; lineups and gap guessers, with ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Context & Memory group:
+
+- `what-a-rule-file-does`
+- `rules-fade-inside-a-session`
+- `what-agent-memory-keeps`
+- `how-agents-use-skills`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-616 · Convert the Agents & Tool Use Delegation & Oversight lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `79ad170`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, detective cases, and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Delegation & Oversight group:
+
+- `step-by-step-or-all-at-once`
+- `later-turn-breaks`
+- `who-catches-the-misalignment`
+- `checking-a-plan-and-stepping-in`
+- `recovering-a-run-that-drifted`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-617 · Convert the Agents & Tool Use Verification & Benchmarks lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `e63ce2e`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Verification & Benchmarks group:
+
+- `what-a-benchmark-score-hides`
+- `auditing-an-agent-benchmark`
+- `how-agents-game-their-verifier`
+- `when-an-agent-says-it-is-done`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-618 · Convert the Agents & Tool Use Guardrails & Permissions lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `36b5166`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Guardrails & Permissions group:
+
+- `how-often-agents-act-unsafely`
+- `enforce-it-do-not-ask-for-it`
+- `monitors-confinement-and-their-cost`
+- `what-an-approval-covers`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-619 · Convert the Agents & Tool Use Multi-Agent lessons to games
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `67af4d0`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Multi-Agent group:
+
+- `group-of-agents`
+- `when-a-team-of-agents-helps`
+- `parallel-agents-in-one-repository`
+- `what-orchestration-costs`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-620 · Every lesson is a game
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `lessonProblems` holds every lesson to the game format and has no word floor; `MIN_WORDS` and `MIN_WORDS_WITH_BOSS_FIGHT` are gone, and the QUIZ-596 all-or-none headline rule gave way to all. `lessonSteps` and `LessonPage.vue` have no one-page mode. `writing-a-lesson` describes only game lessons. Domain 635/635, frontend 928/928, server 331/331.
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. Depends on QUIZ-608
+to QUIZ-619.
+
+When every group is converted, the one-page lesson has no reader. The check
+fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
+`steps.length === 0` case in `visible`. The `MIN_WORDS` and
+`MIN_WORDS_WITH_BOSS_FIGHT` constants go away.
+
+**Acceptance Criteria:**
+- `lessonProblems` fails a lesson with no game
+- `LessonPage.vue` has no one-page mode, and its tests cover only steps
+- `writing-a-lesson` no longer describes a lesson without games
+
+---
+
+### QUIZ-621 · prompts-for-code says no row names a model, and one does
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `why[3]` of `prompts-for-code` now says that only the test-case row names the models that it tested. `truthCheck[3]` stays False, since two of the three rows ask what a code prompt contains. Found by the step-5 read of the game fields; a second read of the prose of all 61 lessons on 2026-11-10 fixed about 50 more sentences that stated more than their rows.
+**Discovered by:** the step-5 read of E44 on 2026-11-10. The `why[3]`
+paragraph of `prompts-for-code` says that none of its rows names a model in
+its row. Row prompting-30 names GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude
+3.5 Haiku and Qwen Coder, and `why[0]` lists them. The read covered only the
+new game fields, so the older prose kept the error.
+
+**Acceptance Criteria:**
+- `why[3]` of `prompts-for-code` states only what its rows give
+- Its `truthCheck[3]` verdict still matches the paragraph
+
+---
+
+### QUIZ-622 · A test in domain/tests/game.test.ts fails now and then
+**Type:** Bug | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-11-10 as a duplicate of QUIZ-592. 30 runs of `game.test.ts` reproduced one failure, in "getLastQuestionDetails() carries citations for a researched bank", with `code_quality-79` in place of a `software_testing` claim. The cause is in QUIZ-592. The Staff Developer MMR failure did not come back in those 30 runs. Reopen if it does.
+**Discovered by:** two E44 subagents on 2026-11-10. Each saw one test in
+`domain/tests/game.test.ts` fail once in a full `npm test` run, then pass on
+the next runs. One failure was "awards a Staff Developer question its higher
+MMR", and the other was a different test. The file does not touch lessons.
+It may share a cause with QUIZ-592.
+
+**Acceptance Criteria:**
+- The cause is found, and 20 full domain runs in a row pass
 
 ---
 
@@ -25130,6 +25818,34 @@ place.
 | QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
-| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
+| QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-607 | Write every new lesson as a game, and check the game format                                                                   | E44 Lessons As Games                         | P2 | Yes       |
+| QUIZ-608 | Convert the Prompting Format & Wording lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-609 | Convert the Prompting Instructions & Examples lessons to games                                                                | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-610 | Convert the Prompting Personas & Tone lessons to games                                                                        | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-611 | Convert the Prompting Chain of Thought lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-612 | Convert the Prompting Multi-Turn lessons to games                                                                             | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-613 | Convert the Prompting Technique Choice lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-614 | Convert the Agents & Tool Use Loops & Tools lessons to games                                                                  | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-615 | Convert the Agents & Tool Use Context & Memory lessons to games                                                               | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-616 | Convert the Agents & Tool Use Delegation & Oversight lessons to games                                                         | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-617 | Convert the Agents & Tool Use Verification & Benchmarks lessons to games                                                      | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-621 | prompts-for-code says no row names a model, and one does                                                                      | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | Skipped   |
