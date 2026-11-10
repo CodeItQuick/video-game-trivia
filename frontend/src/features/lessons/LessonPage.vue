@@ -100,7 +100,7 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
-          <li v-for="step in gradedSteps" :key="step.text">
+          <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.headline }">
             <details v-if="step.headline">
               <summary class="font-semibold cursor-pointer">{{ step.headline }}</summary>
               <p class="step-text mt-1 text-sm">{{ step.text }}</p>
