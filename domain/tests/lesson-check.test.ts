@@ -43,6 +43,19 @@ const valid: Lesson = {
     close: paragraph,
 };
 
+const gameRounds = [1, 2, 3].map(n => ({ task: 't', options: [{ text: 'A', value: n }, { text: 'B', value: n + 10 }] as [GameOption, GameOption] }));
+
+// A game lesson with the core and two picked games, the roulette and ship it. QUIZ-607.
+const gameLesson: Lesson = {
+    ...valid,
+    truthCheck: [{ statement: 'S', verdict: 'True' }],
+    evidence: [],
+    evidenceBadges: [{ claimId: 'a-1', label: 'L' }],
+    apply: [{ text: 'Do it.', claimId: 'a-2', headline: 'H' }, { text: 'Then decide.' }],
+    game: { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: gameRounds },
+    shipIt: { heading: 'S', scenario: 'X', options: [{ text: 'A', claimId: 'a-1', feedback: 'F' }, { text: 'B', feedback: 'G' }] },
+};
+
 describe('lessonProblems', () => {
     it('accepts a valid lesson', () => {
         expect(lessonProblems([valid], citations)).toEqual([]);
@@ -180,7 +193,7 @@ describe('lessonProblems evidence badges', () => {
 
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
-        ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
+        ({ ...gameLesson, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
 
     it('accepts a lineup whose cards fill every bin', () => {
         expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 1, result: 'r' }])], citations)).toEqual([]);
@@ -239,22 +252,22 @@ describe('lessonProblems game', () => {
     const game: Game = { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: [round(1, 2), round(3, 4), round(5, 6)] };
 
     it('accepts a valid game', () => {
-        expect(lessonProblems([{ ...valid, game }], citations)).toEqual([]);
+        expect(lessonProblems([{ ...gameLesson, game }], citations)).toEqual([]);
     });
 
     it('reports a game claim that is not in claimIds', () => {
-        expect(lessonProblems([{ ...valid, game: { ...game, claimId: 'a-4' } }], citations))
+        expect(lessonProblems([{ ...gameLesson, game: { ...game, claimId: 'a-4' } }], citations))
             .toEqual(['valid: a-4 is used but not in claimIds']);
     });
 
     it('reports a round count that is not 3, and a tied round', () => {
-        expect(lessonProblems([{ ...valid, game: { ...game, rounds: [round(1, 2), round(7, 7)] } }], citations))
+        expect(lessonProblems([{ ...gameLesson, game: { ...game, rounds: [round(1, 2), round(7, 7)] } }], citations))
             .toEqual(['valid: game has 2 rounds, not 3', 'valid: game round 2 is a tie']);
     });
 
     it('reports a sourced value missing from the claim text, and accepts one in it', () => {
         const sourced = { ...game, illustrative: false, rounds: [round(12.5, 99), round(12.5, 12), round(12.5, 5)] };
-        expect(lessonProblems([{ ...valid, game: sourced }], citations))
+        expect(lessonProblems([{ ...gameLesson, game: sourced }], citations))
             .toEqual(['valid: game value 99 is not in the text of a-1']);
     });
 });
@@ -264,23 +277,23 @@ describe('lessonProblems gap guesser', () => {
     const guesser = (changes: Partial<typeof round>): GapGuesser => ({ heading: 'G', rounds: [{ ...round, ...changes }] });
 
     it('accepts an answer in the slider and in the claim text', () => {
-        expect(lessonProblems([{ ...valid, gapGuesser: guesser({}) }], citations)).toEqual([]);
+        expect(lessonProblems([{ ...gameLesson, gapGuesser: guesser({}) }], citations)).toEqual([]);
     });
 
     it('reports a round claim that is not in claimIds', () => {
-        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ claimId: 'b-1' }) }], citations))
+        expect(lessonProblems([{ ...gameLesson, gapGuesser: guesser({ claimId: 'b-1' }) }], citations))
             .toEqual(['valid: b-1 is used but not in claimIds', 'valid: gap guesser round 1: value 12.5 is not in the text of b-1']);
     });
 
     it('reports a low above its high, and an answer value missing from the claim text', () => {
-        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ low: 30 }) }], citations)).toEqual([
+        expect(lessonProblems([{ ...gameLesson, gapGuesser: guesser({ low: 30 }) }], citations)).toEqual([
             'valid: gap guesser round 1 has a low above its high',
             'valid: gap guesser round 1: value 30 is not in the text of a-1',
         ]);
     });
 
     it('reports an answer outside the slider', () => {
-        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ max: 10 }) }], citations))
+        expect(lessonProblems([{ ...gameLesson, gapGuesser: guesser({ max: 10 }) }], citations))
             .toEqual(['valid: gap guesser round 1 has an answer outside the slider']);
     });
 });
@@ -292,12 +305,12 @@ describe('lessonProblems detective', () => {
     };
 
     it('accepts a case whose culprit is a suspect', () => {
-        expect(lessonProblems([{ ...valid, detective }], citations)).toEqual([]);
+        expect(lessonProblems([{ ...gameLesson, detective }], citations)).toEqual([]);
     });
 
     it('reports a clue claim that is not in claimIds, and a culprit with no such suspect', () => {
         const clues = [{ label: 'L', text: 'T', claimId: 'b-1' }];
-        expect(lessonProblems([{ ...valid, detective: { ...detective, clues, culprit: 2 } }], citations))
+        expect(lessonProblems([{ ...gameLesson, detective: { ...detective, clues, culprit: 2 } }], citations))
             .toEqual(['valid: b-1 is used but not in claimIds', 'valid: detective culprit 2 is not a suspect']);
     });
 });
@@ -306,19 +319,41 @@ describe('lessonProblems ship it', () => {
     const shipIt = { heading: 'S', scenario: 'X', options: [{ text: 'A', claimId: 'a-1', feedback: 'F' }, { text: 'B', feedback: 'G' }] };
 
     it('accepts a game with one option that has no claim', () => {
-        expect(lessonProblems([{ ...valid, shipIt }], citations)).toEqual([]);
+        expect(lessonProblems([{ ...gameLesson, shipIt }], citations)).toEqual([]);
     });
 
     it('reports a refuting claim that is not in claimIds, and a game with no answer', () => {
         const options = [{ text: 'A', claimId: 'b-1', feedback: 'F' }];
-        expect(lessonProblems([{ ...valid, shipIt: { ...shipIt, options } }], citations))
+        expect(lessonProblems([{ ...gameLesson, shipIt: { ...shipIt, options } }], citations))
             .toEqual(['valid: b-1 is used but not in claimIds', 'valid: ship it has 0 options with no claim, not 1']);
     });
 
     it('reports a game with two options that have no claim', () => {
         const options = [{ text: 'A', feedback: 'F' }, { text: 'B', feedback: 'G' }];
-        expect(lessonProblems([{ ...valid, shipIt: { ...shipIt, options } }], citations))
+        expect(lessonProblems([{ ...gameLesson, shipIt: { ...shipIt, options } }], citations))
             .toEqual(['valid: ship it has 2 options with no claim, not 1']);
+    });
+});
+
+describe('lessonProblems game lesson', () => {
+    it('accepts a game lesson far below the word floor', () => {
+        expect(lessonProblems([{ ...gameLesson, idea: 'Short.', why: ['Short.'], myth: undefined, applyIntro: 'Short.', close: 'Short.' }], citations)
+            .filter(problem => problem.includes('words'))).toEqual([]);
+    });
+
+    it('reports each missing core part', () => {
+        const bare = { ...gameLesson, truthCheck: undefined, evidenceBadges: undefined, apply: [{ text: 'Do it.', claimId: 'a-2' }] };
+        expect(lessonProblems([bare], citations)).toEqual([
+            'valid: game lesson has no truth check',
+            'valid: game lesson has no evidence badges',
+            'valid: game lesson has graded apply steps without headlines',
+            'valid: game lesson has no takeaway step',
+        ]);
+    });
+
+    it('reports a game lesson with one picked game', () => {
+        expect(lessonProblems([{ ...gameLesson, shipIt: undefined }], citations))
+            .toEqual(['valid: game lesson has 1 picked games, not 2 or more']);
     });
 });
 

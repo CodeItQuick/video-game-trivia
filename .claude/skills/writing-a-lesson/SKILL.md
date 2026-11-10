@@ -82,6 +82,11 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
 - **A lesson has 600 to 900 words of prose.** That is a read of 3 to 4 minutes.
   The count reads the paragraphs and the `apply` steps, not headings, `alt` text or
   graphics (log entry 31). A lesson with a boss fight needs 450 (QUIZ-600).
+- **A game lesson has the core and two picked games (QUIZ-607).** A lesson with
+  a roulette, a lineup, a gap guesser, a detective case or ship it is a game
+  lesson. It needs a truth check, evidence badges, headlines on its graded apply
+  steps, a takeaway step, and a boss fight. It has no word floor. The build
+  prints `<id>: game lesson has ...` for each missing part.
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
   sentences reads as a note, and the user rejected that in the QUIZ-542 read.
   `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
@@ -228,6 +233,31 @@ rate, gives an "Expect ..." step, never an action that the row does not name
 (log entries 174 and 196). An action that the boundary measures, such as
 "choosing the order gained 6 to 10.5 points", can give an action step with its
 figure and model (log entries 227 and 228).
+
+**Write every lesson as a game (QUIZ-607).** The reader plays the lesson one
+page at a time, with Back and Next. Give each lesson this core:
+
+- a `truthCheck`, one statement for each `why` paragraph
+- `evidenceBadges` in place of the evidence paragraphs, with `evidence: []`
+- a `headline` on each graded apply step, and one ungraded takeaway step
+- a `bossFight` in place of `close`, with `headings.close` set to "Boss Fight"
+
+Then pick at least two games from the claims of the lesson:
+
+| The claims give | Pick |
+|---|---|
+| A number for each of two options, such as two wordings | `game` (the roulette) |
+| One number or a range that a reader can guess | `gapGuesser` |
+| A direction for each of several comparisons | a `lineup` graphic in `show` |
+| A cause that other facts rule in, such as a score drop | `detective` |
+| One action that the findings leave standing | `shipIt` |
+
+The pages run in this order: idea, roulette, show, gap guesser, why, evidence,
+myth, detective, apply, ship it, boss fight, sources. A game lesson has no word
+floor, so cut a paragraph that only repeats a game. Keep the 3-to-5-sentence
+rule on each paragraph that stays. If the bank gives fewer than three boss
+questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
+with a close whose bank can fill a boss fight. `tool-selection` is that case.
 
 A lesson can carry an optional `game` (QUIZ-595): three rounds in which the reader
 picks the option with the higher value, then a `finding`. The page draws it after

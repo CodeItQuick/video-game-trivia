@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { allLessons } from '../src/lessons/index.js';
+import { pickedGames } from '../src/lessons/lesson-check.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
@@ -51,4 +52,14 @@ describe('the shipped boss fights', () => {
             expect(count).toBeGreaterThanOrEqual(3);
         });
     }
+});
+
+// A game lesson keeps its close only when its bank cannot fill a boss fight. QUIZ-607.
+const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!).length >= 3;
+
+describe('the shipped game lessons with a close', () => {
+    it('each has fewer than three boss questions', () => {
+        const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0 && shipped.close);
+        expect(closeLessons.filter(canHoldBossFight).map(shipped => shipped.id)).toEqual([]);
+    });
 });

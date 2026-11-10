@@ -15,6 +15,32 @@ const GAME_ROUNDS = 3;
 const MAX_HEADLINE_WORDS = 10;
 const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
+const MIN_PICKED_GAMES = 2;
+
+/** The games a writer picks for a lesson. A lesson with any of them is a game lesson. QUIZ-607. */
+export function pickedGames(lesson: Lesson): string[] {
+    return [
+        lesson.game && 'roulette',
+        graphicsOf(lesson).some(graphic => graphic.kind === 'lineup') && 'lineup',
+        lesson.gapGuesser && 'gap guesser',
+        lesson.detective && 'detective case',
+        lesson.shipIt && 'ship it',
+    ].filter((name): name is string => typeof name === 'string');
+}
+
+/** A game lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607. */
+function gameLessonProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const picked = pickedGames(lesson).length;
+    const graded = lesson.apply.filter(step => step.claimId);
+    return [
+        ...(lesson.truthCheck ? [] : [`${id}: game lesson has no truth check`]),
+        ...(lesson.evidenceBadges ? [] : [`${id}: game lesson has no evidence badges`]),
+        ...(graded.length > 0 && graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
+        ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
+        ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
+    ];
+}
 
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
@@ -121,7 +147,10 @@ export function lessonProblems(
         }
 
         // A boss fight does the work of the closing summary, so the lesson may be shorter. QUIZ-600.
-        const minWords = lesson.bossFight ? MIN_WORDS_WITH_BOSS_FIGHT : MIN_WORDS;
+        // A game lesson teaches through its games, so it has no floor. QUIZ-607.
+        const gameLesson = pickedGames(lesson).length > 0;
+        if (gameLesson) problems.push(...gameLessonProblems(lesson));
+        const minWords = gameLesson ? 0 : lesson.bossFight ? MIN_WORDS_WITH_BOSS_FIGHT : MIN_WORDS;
         const words = lessonWordCount(lesson);
         if (words < minWords || words > MAX_WORDS) {
             problems.push(`${id}: ${words} words, outside ${minWords} to ${MAX_WORDS}`);

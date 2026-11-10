@@ -24882,7 +24882,8 @@ QUIZ-608 to QUIZ-619 convert one lesson group each. QUIZ-620 removes the
 one-page lesson.
 
 ### QUIZ-607 · Write every new lesson as a game, and check the game format
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `pickedGames` and `gameLessonProblems` in `domain/src/lessons/lesson-check.ts`. A lesson with a roulette, lineup, gap guesser, detective case or ship it must have a truth check, evidence badges, headlined graded steps, a takeaway step, and 2 or more picked games, and it has no word floor. `domain/tests/boss-fight.test.ts` fails a game lesson that keeps `close` while its bank gives 3 or more boss questions. `writing-a-lesson` has the core list, a table that picks games from the claims, and the page order. Domain 579/579.
 **Discovered by:** the user, on 2026-11-10, after QUIZ-606 and a browser check
 of `same-request-different-words` as 11 step pages. The user asked for every
 lesson in that format, so that the lessons are games, and for
@@ -25785,7 +25786,7 @@ fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | Yes       |
-| QUIZ-607 | Write every new lesson as a game, and check the game format                                                                   | E44 Lessons As Games                         | P2 | No        |
+| QUIZ-607 | Write every new lesson as a game, and check the game format                                                                   | E44 Lessons As Games                         | P2 | Yes       |
 | QUIZ-608 | Convert the Prompting Format & Wording lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
 | QUIZ-609 | Convert the Prompting Instructions & Examples lessons to games                                                                | E44 Lessons As Games                         | P3 | No        |
 | QUIZ-610 | Convert the Prompting Personas & Tone lessons to games                                                                        | E44 Lessons As Games                         | P3 | No        |
