@@ -69,8 +69,9 @@ feature tickets with their own tests. One exception is in: a defect in a graphic
 component that stops a graphic from drawing. Fix it inside the batch, in its own
 `! B` commit, as `8e38014` did (log entries 21 and 22).
 
-**Deferred:** a fifth graphic `kind`, until a third lesson needs it. The design
-note sets this rule. Claims that key no question are also deferred, because a
+**Deferred:** a sixth graphic `kind`, until a third lesson needs it. The design
+note sets this rule. The fifth kind, `lineup`, shipped on one lesson because the
+user asked for it (QUIZ-601). Claims that key no question are also deferred, because a
 lesson then has no question link (design note, question 4, and log entry 2).
 
 ## Invariants
@@ -250,6 +251,14 @@ graded step of a lesson or to none, and never to the ungraded step, which is the
 takeaway. The check fails a long headline, a long statement, a statement count
 that is not the paragraph count, and headlines on only some graded steps.
 `same-request-different-words` is the worked example.
+
+Use a `lineup` graphic in place of a table when each row is a finding with a
+direction (QUIZ-601). The reader sorts each card into a bin, then sees its
+result. Name each card with its comparison, for example "Clinical models,
+against general-purpose ones". Choose bins that each row states, never one line
+from worst to best across rows from different studies: that line is a ranking
+no study measured. The check fails a card with no such bin and a bin with no
+card.
 
 A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and

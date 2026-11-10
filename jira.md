@@ -24730,6 +24730,37 @@ practice.
 
 ---
 
+### QUIZ-601 · Replace a lesson's show table with a model lineup
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `kind: 'lineup'` on `Graphic` in `domain/src/lessons/lesson.ts`, with checks for a card naming a missing bin and a bin with no card. `frontend/src/features/lessons/graphics/LineupGraphic.vue` draws it through `GraphicView`: tap a card, then a bin, then see a sage or rose rule, "Belongs in" on a wrong bin, the row's result, and a tally once all are placed. The show table of `same-request-different-words` is now five cards in "Steadier", "More brittle" and "Gap stays large". `writing-a-lesson` says when to use a lineup and records the fifth kind. Domain 562/562, frontend 905/905. Not seen in the browser: the running server had not reloaded the lessons.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-600. The "Where the
+Wording Gap Stood" table of `same-request-different-words` was the last part of
+the page that a reader only reads.
+
+**The design.** The five rows come from five studies with different
+comparisons, so one line from brittle to stable would state a ranking no study
+measured. The lineup sorts each finding, named with its comparison, into one of
+a few bins: here "Steadier", "More brittle" and "Gap stays large". The reader
+taps a card, then taps a bin, so it works on a phone and with a keyboard. A
+placed card shows whether the bin is right and the row's result, model and
+year.
+
+**A fifth graphic kind.** `writing-a-lesson` deferred a fifth graphic `kind`
+until a third lesson needs it. The user asked for this one, so it ships now as
+`kind: 'lineup'`, and the skill records why.
+
+**Acceptance Criteria:**
+- `Graphic` has a `lineup` kind with a prompt, bins and cards, and each card
+  names its bin and its result
+- `lessonProblems` reports a card whose bin does not exist, and a bin with no
+  card
+- The lineup draws through `GraphicView`, with a tally of right placements
+- The show table of `same-request-different-words` becomes a lineup with the
+  same five findings
+- `writing-a-lesson` says when to use a lineup
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25334,3 +25365,4 @@ practice.
 | QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |

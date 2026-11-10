@@ -154,6 +154,22 @@ describe('lessonProblems', () => {
     });
 });
 
+describe('lessonProblems lineup', () => {
+    const lineup = (cards: { label: string; bin: number; result: string }[]) =>
+        ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
+
+    it('accepts a lineup whose cards fill every bin', () => {
+        expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 1, result: 'r' }])], citations)).toEqual([]);
+    });
+
+    it('reports a card with no such bin, and a bin with no card', () => {
+        expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 2, result: 'r' }])], citations)).toEqual([
+            'valid: lineup card "B" names bin 2, which does not exist',
+            'valid: lineup bin "Down" has no card',
+        ]);
+    });
+});
+
 describe('lessonProblems apply headlines', () => {
     const twoGraded = (first?: string, second?: string) => ({
         ...valid,

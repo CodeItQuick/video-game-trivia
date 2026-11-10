@@ -84,6 +84,16 @@ export function lessonProblems(
 
         if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
 
+        for (const graphic of graphicsOf(lesson)) {
+            if (graphic.kind !== 'lineup') continue;
+            for (const card of graphic.cards) {
+                if (!graphic.bins[card.bin]) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
+            }
+            graphic.bins.forEach((bin, index) => {
+                if (!graphic.cards.some(card => card.bin === index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
+            });
+        }
+
         const lessonStrings = stringsIn(lesson);
         for (const stem of stems) {
             if (lessonStrings.some(s => s.includes(stem))) {

@@ -434,14 +434,15 @@ exports.sameRequestDifferentWords = {
         illustrative: false,
         alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
         graphic: {
-            kind: 'table',
-            columns: ['What was measured', 'Result', 'Models and year'],
-            rows: [
-                ['Best against worst paraphrase of one request', 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance', 'ChatGPT and six open models, 2024'],
-                ['Scaling and instruction tuning', 'More stable across rephrasings, with pockets of variability at every difficulty level', 'GPT, LLaMA and BLOOM families, 2024'],
-                ['Fine-tuning for prompt robustness', 'The best-to-worst gap stayed at 40 to 57 percent of performance', 'Open models, 2026'],
-                ['Clinical training against general-purpose training', 'Clinical models were more brittle to natural variation in phrasing', 'Llama 2, Alpaca, Mistral and three clinical models, 2024'],
-                ['Proprietary against open multimodal models', 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent', 'Ten models including GPT-4o and Gemini 1.5 Pro, 2025'],
+            kind: 'lineup',
+            prompt: 'Sort each finding. Is the model steadier than what it was compared with, more brittle, or is the gap still large?',
+            bins: ['Steadier', 'More brittle', 'Gap stays large'],
+            cards: [
+                { label: 'Clinical models, against general-purpose ones', bin: 1, result: 'Clinical models were more brittle to natural variation in phrasing. Llama 2, Alpaca, Mistral and three clinical models, 2024.' },
+                { label: 'Best against worst paraphrase of one request', bin: 2, result: 'A gap of up to 45 points, and the worst paraphrase cannot be predicted in advance. ChatGPT and six open models, 2024.' },
+                { label: 'Larger, instruction-tuned models', bin: 0, result: 'More stable across rephrasings, with pockets of variability at every difficulty level. GPT, LLaMA and BLOOM families, 2024.' },
+                { label: 'Proprietary multimodal models, against open ones', bin: 1, result: 'Proprietary models were more sensitive, with accuracy moving by up to 15 percent. Ten models including GPT-4o and Gemini 1.5 Pro, 2025.' },
+                { label: 'Open models fine-tuned for prompt robustness', bin: 2, result: 'The best-to-worst gap stayed at 40 to 57 percent of performance. Open models, 2026.' },
             ],
         },
     },
