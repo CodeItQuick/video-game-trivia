@@ -14,6 +14,7 @@ const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
 const GAME_ROUNDS = 3;
 const MAX_HEADLINE_WORDS = 10;
+const MAX_STATEMENT_WORDS = 20;
 function stringsIn(value) {
     if (typeof value === 'string')
         return [value];
@@ -97,17 +98,27 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             const sentences = (0, lesson_text_js_1.sentenceCount)(step.text);
             if (sentences !== 1)
                 problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
-            const headline = step.card?.headline ?? '';
-            const headlineWords = (0, lesson_text_js_1.wordCount)([headline]);
+            const headlineWords = (0, lesson_text_js_1.wordCount)([step.headline ?? '']);
             if (headlineWords > MAX_HEADLINE_WORDS) {
-                problems.push(`${id}: card headline "${firstWords(headline)}" has ${headlineWords} words`);
+                problems.push(`${id}: headline "${firstWords(step.headline ?? '')}" has ${headlineWords} words`);
             }
         }
-        // A lesson shows all its graded steps as cards or none, so the section reads one way. QUIZ-596.
+        // A lesson gives all its graded steps a headline or none, so the section reads one way. QUIZ-596.
         const graded = lesson.apply.filter(step => step.claimId);
-        const carded = graded.filter(step => step.card).length;
-        if (carded > 0 && carded < graded.length)
-            problems.push(`${id}: ${carded} of ${graded.length} graded apply steps have a card`);
+        const headlined = graded.filter(step => step.headline).length;
+        if (headlined > 0 && headlined < graded.length)
+            problems.push(`${id}: ${headlined} of ${graded.length} graded apply steps have a headline`);
+        // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
+        if (lesson.truthCheck) {
+            if (lesson.truthCheck.length !== lesson.why.length) {
+                problems.push(`${id}: ${lesson.truthCheck.length} truth check statements for ${lesson.why.length} why paragraphs`);
+            }
+            for (const { statement } of lesson.truthCheck) {
+                const words = (0, lesson_text_js_1.wordCount)([statement]);
+                if (words > MAX_STATEMENT_WORDS)
+                    problems.push(`${id}: statement "${firstWords(statement)}" has ${words} words`);
+            }
+        }
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area)
                 continue;

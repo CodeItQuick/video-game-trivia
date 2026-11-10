@@ -20,9 +20,11 @@ export type Game = {
   illustrative: boolean;
 };
 
-export type ApplyCard = { scenario: string; choices: [string, string]; answer: 0 | 1; headline: string };
+export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
-export type ApplyStep = { text: string; claimId?: string; card?: ApplyCard };
+export type Verdict = 'True' | 'False' | 'Partly';
+
+export type TruthCheck = { statement: string; verdict: Verdict };
 
 export type LessonClaim = {
   claimId: string;
@@ -44,6 +46,7 @@ export type LessonView = {
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
   why: string[];
+  truthCheck?: TruthCheck[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;

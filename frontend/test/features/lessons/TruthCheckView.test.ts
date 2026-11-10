@@ -1,0 +1,55 @@
+import { describe, it, expect } from 'vitest';
+import { mount } from '@vue/test-utils';
+import TruthCheckView from '../../../src/features/lessons/TruthCheckView.vue';
+import type { TruthCheck } from '../../../src/features/lessons/lesson-types';
+
+const CHECKS: TruthCheck[] = [
+  { statement: 'Two wordings can differ by 40 points.', verdict: 'True' },
+  { statement: 'A larger model is stable.', verdict: 'Partly' },
+];
+const PARAGRAPHS = ['The gap can reach 45 points.', 'Pockets of variability remain.'];
+
+const mountCheck = () => mount(TruthCheckView, { props: { checks: CHECKS, paragraphs: PARAGRAPHS } });
+const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string) =>
+  wrapper.findAll('.truth-item')[item]!.findAll('.truth-choice').find(choice => choice.text() === verdict)!.trigger('click');
+
+describe('TruthCheckView', () => {
+  it('shows every statement at once, with no paragraph and no stamp', () => {
+    const wrapper = mountCheck();
+
+    expect(wrapper.findAll('.truth-statement').map(statement => statement.text())).toEqual([
+      '“Two wordings can differ by 40 points.”',
+      '“A larger model is stable.”',
+    ]);
+    expect(wrapper.findAll('.truth-paragraph')).toHaveLength(0);
+    expect(wrapper.findAll('.truth-stamp')).toHaveLength(0);
+    expect(wrapper.find('.truth-tally').text()).toBe('0 of 0 right');
+  });
+
+  it('stamps a right pick, opens its paragraph, and fills its dot', async () => {
+    const wrapper = mountCheck();
+
+    await choose(wrapper, 0, 'True');
+
+    const item = wrapper.findAll('.truth-item')[0]!;
+    expect(item.find('.truth-stamp').text()).toBe('True');
+    expect(item.find('.truth-result').text()).toBe('You called it.');
+    expect(item.find('.truth-paragraph').text()).toBe('The gap can reach 45 points.');
+    expect(item.findAll('.truth-choice')).toHaveLength(0);
+    expect(wrapper.findAll('.truth-dot')[0]!.classes()).toContain('bg-sage');
+    expect(wrapper.find('.truth-tally').text()).toBe('1 of 1 right');
+  });
+
+  it('stamps the real verdict on a wrong pick, and says what the reader picked', async () => {
+    const wrapper = mountCheck();
+
+    await choose(wrapper, 1, 'True');
+
+    const item = wrapper.findAll('.truth-item')[1]!;
+    expect(item.find('.truth-stamp').text()).toBe('Partly');
+    expect(item.find('.truth-stamp').classes()).toContain('text-amber');
+    expect(item.find('.truth-result').text()).toBe('You said True.');
+    expect(wrapper.findAll('.truth-dot')[1]!.classes()).toContain('bg-rose');
+    expect(wrapper.find('.truth-tally').text()).toBe('0 of 1 right');
+  });
+});

@@ -236,15 +236,20 @@ the idea. `same-request-different-words` is the worked example. Set
 from the claim row, as you write an apply step. A skill for games alone is
 deferred until three lessons carry one.
 
-An apply step can carry an optional `card` (QUIZ-596): a `scenario`, two
-`choices`, the index of the `answer`, and a `headline` of 10 words or fewer. The
-page shows the cards one at a time with a score, and after a pick shows the
-headline, with the step text behind "Why". The takeaway is the last slide, after
-every card is answered (QUIZ-598). Give a card to every graded step of a lesson or to none, and never
-to an ungraded step, which is the takeaway. The check fails a long
-headline and a lesson with cards on only some graded steps. Write the scenario,
-the right choice and the headline from the claim row only, and vary which choice
-is right. `same-request-different-words` is the worked example.
+A lesson can carry an optional `truthCheck` (QUIZ-599): one `{ statement,
+verdict }` for each `why` paragraph, in order, with a verdict of `True`, `False`
+or `Partly`. The page shows every statement at once and opens a paragraph only
+after the reader judges its statement. Write each statement in 20 words or fewer
+from the claim that its paragraph states, and mix the verdicts. Do not repeat
+that quiz in the apply section: QUIZ-596 to QUIZ-598 put scenario cards there
+too, and the reader met each claim twice, so QUIZ-599 deleted them.
+
+An apply step can carry an optional `headline` of 10 words or fewer. The page
+shows the headline, and the full step opens under it. Give a headline to every
+graded step of a lesson or to none, and never to the ungraded step, which is the
+takeaway. The check fails a long headline, a long statement, a statement count
+that is not the paragraph count, and headlines on only some graded steps.
+`same-request-different-words` is the worked example.
 
 ### 5. Check each sentence against its row
 

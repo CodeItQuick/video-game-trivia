@@ -74,16 +74,22 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('.lesson-takeaway')).toHaveLength(0);
   });
 
-  it('draws graded steps with cards as a deck, and holds the takeaway back', async () => {
-    const card = { scenario: 'Merge tools?', choices: ['Yes', 'No'], answer: 0, headline: 'Merge tools that do the same job' };
-    mockFetchJson({ ...LESSON, apply: [{ ...LESSON.apply[0], card }, LESSON.apply[1]] });
+  it('shows a graded step with a headline as the headline, with the step text behind it', async () => {
+    mockFetchJson({ ...LESSON, apply: [{ ...LESSON.apply[0], headline: 'Merge duplicate tools' }, LESSON.apply[1]] });
 
     const wrapper = await mountLesson();
 
-    expect(wrapper.find('.lesson-apply .deck-progress').text()).toBe('Card 1 of 1');
-    expect(wrapper.find('.lesson-apply .card-scenario').text()).toBe('Merge tools?');
-    expect(wrapper.findAll('.lesson-apply li')).toHaveLength(0);
-    expect(wrapper.findAll('.lesson-takeaway')).toHaveLength(0);
+    expect(wrapper.find('.lesson-apply li summary').text()).toBe('Merge duplicate tools');
+    expect(wrapper.find('.lesson-apply li .step-text').text()).toBe('Merge tools that do the same job.');
+  });
+
+  it('shows the why paragraphs as a truth check when the lesson has one', async () => {
+    mockFetchJson({ ...LESSON, truthCheck: [{ statement: 'Many tools help.', verdict: 'False' }] });
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-why .truth-statement').text()).toBe('“Many tools help.”');
+    expect(wrapper.findAll('.lesson-why > p')).toHaveLength(0);
   });
 
   it('labels a contested claim as disagreement', async () => {

@@ -25,8 +25,8 @@ export type Game = {
 
 export type GameOption = { text: string; value: number };
 
-/** An apply step as a prediction: the reader picks a choice, then sees the headline and can open the step text. QUIZ-596. */
-export type ApplyCard = { scenario: string; choices: [string, string]; answer: 0 | 1; headline: string };
+/** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
+export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
 export type Lesson = {
     id: string;
@@ -38,12 +38,14 @@ export type Lesson = {
     idea: string;
     show: { graphic: Graphic; alt: string; illustrative: boolean };
     why: string[];
+    truthCheck?: TruthCheck[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
-    apply: { text: string; claimId?: string; card?: ApplyCard }[];
+    /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */
+    apply: { text: string; claimId?: string; headline?: string }[];
     /** The closing paragraph: the idea in sum, and what the lesson does not cover. */
     close: string;
 };

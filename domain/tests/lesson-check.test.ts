@@ -3,7 +3,7 @@ import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lesso
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { ApplyCard, Game, GameOption, Lesson } from '../src/lessons/lesson.js';
+import type { Game, GameOption, Lesson, TruthCheck } from '../src/lessons/lesson.js';
 
 const citation = (
     claimId: string,
@@ -130,25 +130,43 @@ describe('lessonProblems', () => {
     });
 });
 
-describe('lessonProblems apply cards', () => {
-    const card = (headline: string): ApplyCard => ({ scenario: 'S?', choices: ['Yes', 'No'], answer: 0, headline });
-    const twoGraded = (first?: ApplyCard, second?: ApplyCard) => ({
+describe('lessonProblems apply headlines', () => {
+    const twoGraded = (first?: string, second?: string) => ({
         ...valid,
-        apply: [{ text: 'Do it.', claimId: 'a-2', card: first }, { text: 'Do that.', claimId: 'a-1', card: second }, { text: 'Try it.' }],
+        apply: [{ text: 'Do it.', claimId: 'a-2', headline: first }, { text: 'Do that.', claimId: 'a-1', headline: second }, { text: 'Try it.' }],
     });
 
-    it('accepts cards on every graded step and none on the ungraded one', () => {
-        expect(lessonProblems([twoGraded(card('Short'), card('Short'))], citations)).toEqual([]);
+    it('accepts headlines on every graded step and none on the ungraded one', () => {
+        expect(lessonProblems([twoGraded('Short', 'Short')], citations)).toEqual([]);
     });
 
     it('reports a headline of more than 10 words', () => {
-        expect(lessonProblems([twoGraded(card('one two three four five six seven eight nine ten eleven'), card('Short'))], citations))
-            .toEqual(['valid: card headline "one two three four five six" has 11 words']);
+        expect(lessonProblems([twoGraded('one two three four five six seven eight nine ten eleven', 'Short')], citations))
+            .toEqual(['valid: headline "one two three four five six" has 11 words']);
     });
 
-    it('reports a lesson where only some graded steps have a card', () => {
-        expect(lessonProblems([twoGraded(card('Short'))], citations))
-            .toEqual(['valid: 1 of 2 graded apply steps have a card']);
+    it('reports a lesson where only some graded steps have a headline', () => {
+        expect(lessonProblems([twoGraded('Short')], citations))
+            .toEqual(['valid: 1 of 2 graded apply steps have a headline']);
+    });
+});
+
+describe('lessonProblems truth check', () => {
+    const check = (statement: string): TruthCheck => ({ statement, verdict: 'Partly' });
+
+    it('accepts one short statement for each why paragraph', () => {
+        expect(lessonProblems([{ ...valid, truthCheck: [check('A model is stable.')] }], citations)).toEqual([]);
+    });
+
+    it('reports a statement count that is not the why paragraph count', () => {
+        expect(lessonProblems([{ ...valid, truthCheck: [check('One.'), check('Two.')] }], citations))
+            .toEqual(['valid: 2 truth check statements for 1 why paragraphs']);
+    });
+
+    it('reports a statement of more than 20 words', () => {
+        const long = `${'word '.repeat(20)}end.`;
+        expect(lessonProblems([{ ...valid, truthCheck: [check(long)] }], citations))
+            .toEqual(['valid: statement "word word word word word word" has 21 words']);
     });
 });
 

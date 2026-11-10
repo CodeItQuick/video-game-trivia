@@ -24655,6 +24655,42 @@ bulleted list and the takeaway box of QUIZ-597.
 
 ---
 
+### QUIZ-599 · Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `truthCheck` on `Lesson` and `headline` on an apply step in `domain/src/lessons/lesson.ts`, with checks for the statement count, a 20-word statement, a 10-word headline and headlines on all graded steps or none. `TruthCheckView.vue` shows all statements at once with a row of dots, a tally, and a tilted verdict stamp in sage, rose or the new `--color-amber`, then opens the paragraph. The apply section lists headlines in native `<details>`, then the takeaway box. `ApplyDeck.vue`, `ApplyCardView.vue`, `LessonTakeaway.vue` and their tests are deleted. `same-request-different-words` carries five statements (True, Partly, False, False, True) and five headlines. Domain 551/551, frontend 892/892. Not seen in the browser: the server on port 3000 still served the old lesson data.
+**Discovered by:** the user, on 2026-11-10. Most "why" paragraphs of
+`same-request-different-words` open with a question and then answer it. The
+user asked for a game there. The five "why" paragraphs and the five apply cards
+of QUIZ-596 cover the same five claims, so two quizzes would ask the same thing
+twice.
+
+**The split.** The "why" section becomes the quiz: each paragraph gets a
+statement, and the reader judges it True, False or Partly before the paragraph
+opens. The apply section becomes the summary: a bulleted list of short
+headlines, each with the full step behind "Why", then the takeaway. The deck of
+QUIZ-598 and the scenario cards of QUIZ-596 are deleted. The `headline` stays,
+on the step itself.
+
+**A different look.** The roulette game and the deck step through slides. This
+check shows all statements at once, a row of progress dots, and a verdict stamp
+on each statement after the pick, in sage, rose or a new amber token. It is
+called "True or false?" because `myth` already names a folklore claim.
+
+**Acceptance Criteria:**
+- A lesson has an optional `truthCheck`, one `{ statement, verdict }` for each
+  `why` paragraph
+- `lessonProblems` reports a `truthCheck` whose length is not the length of
+  `why`, and a statement of more than 20 words
+- `LessonPage.vue` hides each "why" paragraph until its statement is judged,
+  and shows a stamp and a dot for each judgment
+- An apply step has an optional `headline`, with the 10-word limit and the
+  all-or-none rule of QUIZ-596, and the page lists the headlines with the step
+  behind "Why"
+- `ApplyDeck.vue` and `ApplyCardView.vue` are deleted
+- `writing-a-lesson` says how to write a truth check and a headline
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25257,3 +25293,4 @@ bulleted list and the takeaway box of QUIZ-597.
 | QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
