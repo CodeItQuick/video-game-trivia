@@ -1082,12 +1082,12 @@ export const agentSaysDone: Lesson = {
     idea: "Have you ever read an agent's final message, all green checks and confident bullet points, and then opened the diff? So how far can we trust that summary? The studies behind this lesson look at the report that an agent gives at the end, and at the test and tool feedback that it works from. An agent's own report that a task is done is unreliable. Test feedback helps an agent only when the tests are right.",
     show: {
         illustrative: false,
-        alt: 'With no tests, the repair agent resolved 61.2 percent. Tests from a weak test agent cut that to 57.3 percent, and tests from a stronger model raised it to 65.3 percent.',
+        alt: 'The repair agent resolved 61.2 percent, tests from a weak test agent cut that to 57.3 percent, and tests from a stronger model raised it to 65.3 percent.',
         graphic: {
             kind: 'bars',
             claimId: 'agentic_coding-53',
             unit: 'percent resolved',
-            bars: [{ label: 'No tests', value: 61.2 }, { label: 'Weak test agent', value: 57.3 }, { label: 'Stronger model', value: 65.3 }],
+            bars: [{ label: 'Baseline', value: 61.2 }, { label: 'Weak test agent', value: 57.3 }, { label: 'Stronger model', value: 65.3 }],
             note: 'Qwen-3.5-35B-A3B repair agent on SWE-bench Verified, 2026.',
         },
     },
@@ -1114,9 +1114,9 @@ export const agentSaysDone: Lesson = {
         heading: 'Gap Guesser',
         rounds: [
             {
-                question: 'With no tests, the repair agent resolved 61.2 percent. What did tests from a weak test agent cut that to?',
+                question: 'The repair agent resolved 61.2 percent at its baseline. What did tests from a weak test agent cut that to?',
                 min: 40, max: 80, low: 57.3, high: 57.3, unit: '%', claimId: 'agentic_coding-53',
-                reveal: '57.3 percent, below the agent with no tests at all.',
+                reveal: '57.3 percent, below the baseline.',
             },
             {
                 question: 'And what did tests from a stronger model raise the 61.2 percent to?',

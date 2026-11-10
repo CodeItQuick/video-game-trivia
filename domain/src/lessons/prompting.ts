@@ -3038,7 +3038,7 @@ export const emotionTipsThreats: Lesson = {
                     result: 'No significant effect, while single questions swung either way. Several 2025 models on GPQA and MMLU-Pro.',
                 },
                 {
-                    label: 'Fear framing, against joy or apathy, on SuperGLUE',
+                    label: 'Fear framing, compared with joy or apathy framing, not with no framing, on SuperGLUE',
                     bin: 1,
                     result: 'Joy or apathy scored up to 4.5 points higher than fear. Five instruction-tuned open-weight models, 2026.',
                 },

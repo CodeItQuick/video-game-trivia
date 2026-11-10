@@ -24878,7 +24878,7 @@ tested it directly.
 
 ## E44 — Lessons As Games
 
-**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, QUIZ-622 is a duplicate of QUIZ-592, and QUIZ-592 is fixed. A browser driver played every game of every lesson to its end.
+**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, QUIZ-622 is a duplicate of QUIZ-592, and QUIZ-592 is fixed. A browser driver played every game of every lesson to its end, and its last run reported no problem in either area.
 
 Filed on 2026-11-10. E43 turned `same-request-different-words` into 11 step
 pages of games. The user asked for all 61 lessons in that format, and for
