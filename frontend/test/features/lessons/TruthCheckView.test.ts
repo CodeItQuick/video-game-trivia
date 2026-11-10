@@ -23,7 +23,7 @@ describe('TruthCheckView', () => {
     ]);
     expect(wrapper.findAll('.truth-paragraph')).toHaveLength(0);
     expect(wrapper.findAll('.truth-stamp')).toHaveLength(0);
-    expect(wrapper.find('.truth-tally').text()).toBe('0 of 0 right');
+    expect(wrapper.findAll('.truth-tally')).toHaveLength(0);
   });
 
   it('stamps a right pick, opens its paragraph, and fills its dot', async () => {
