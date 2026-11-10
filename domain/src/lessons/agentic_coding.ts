@@ -65,41 +65,62 @@ export const toolSelection: Lesson = {
         'Think about what a tool list looks like after a few months of wiring things up. We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to tell them apart with nothing but that text.',
         'Now picture the same task with five tools in view. There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
     ],
-    evidence: [
-        {
-            alt: 'Correct tool selected: 13.62 percent with all MCP tools, 43.13 percent with a retrieved shortlist.',
-            text: 'So how big is the effect? In one of the measurements behind this lesson, tool selection fell to 13.62 percent when every MCP tool was shown. With a retrieved shortlist, it was 43.13 percent. The second number is more than three times the first, and it is still far from perfect.',
-            graphic: {
-                kind: 'bars',
-                claimId: 'llm_apis-01',
-                unit: 'percent correct',
-                bars: [{ label: 'All MCP tools shown', value: 13.62 }, { label: 'Retrieved shortlist shown', value: 43.13 }],
-            },
-        },
-        {
-            alt: 'More tools offered at once cut tool-calling accuracy by 7 to 85 percent in long-context models. On Claude Sonnet 4.6, a short adaptive list gave 93.1 percent against 87.1 percent for a fixed list of five. Four studies used registries of 20 to 3,251 tools.',
-            text: 'This is not one lucky study. Four independent studies from 2025 to 2026 found the same direction, and the table below shows what each kind of measurement compared. The ranges are wide, so the studies do not hand us one number to expect in our own setup. The surprise is the second row, where even a fixed list of five lost to a short adaptive list. The row reads it this way: an adaptive short list beat a fixed list of five, so the length of the list matters as well as its content.',
-            graphic: {
-                kind: 'table',
-                columns: ['What changed', 'What happened', 'Models'],
-                rows: [
-                    ['More tools offered at once', 'Tool-calling accuracy fell by 7 to 85 percent', 'Long-context models of 2025 and 2026'],
-                    ['A short adaptive list in place of a fixed list of five', '93.1 percent against 87.1 percent', 'Claude Sonnet 4.6'],
-                    ['A small relevant set in place of registries of 20 to 3,251 tools', 'Filtering restored accuracy', 'Four independent studies, 2025 to 2026'],
-                ],
-            },
-        },
+    truthCheck: [
+        { statement: 'Seven tools with near-identical descriptions are easy for a model to tell apart.', verdict: 'False' },
+        { statement: 'The set of tools that an agent can see shapes how well it picks one.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-26', label: 'Visible tools against selection accuracy' },
+        { claimId: 'llm_apis-01', label: 'Every MCP tool against a shortlist' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'When every MCP tool was shown, how often did the agent select the correct tool?',
+                min: 0, max: 100, low: 13.62, high: 13.62, unit: '%', claimId: 'llm_apis-01',
+                reveal: 'Tool selection fell to 13.62 percent.',
+            },
+            {
+                question: 'With a retrieved shortlist in place of every tool, how often was the selection correct?',
+                min: 0, max: 100, low: 43.13, high: 43.13, unit: '%', claimId: 'llm_apis-01',
+                reveal: '43.13 percent, more than three times the first number and still far from perfect.',
+            },
+            {
+                question: 'In long-context models, how far did tool-calling accuracy fall as more tools were offered at once?',
+                min: 0, max: 100, low: 7, high: 85, unit: '%', claimId: 'llm_apis-01',
+                reveal: 'By 7 to 85 percent. The range is wide, so it gives no one number for your own setup.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-31',
         heading: 'The Myth of the Everything Agent',
         text: 'There is a tempting idea that goes like this: give the agent every tool we have, and it will pick the right one. It sounds generous, and it saves us the work of deciding. The evidence goes the other way. Accuracy falls as tool menus grow, redundant tools add ambiguity, and filtered menus match or beat full exposure at a fraction of the tokens. Giving an agent every tool does not help it pick the right one.',
     },
-    applyIntro: 'So what do we actually change on Monday morning? The first two steps below restate the graded claims as actions. The last two are our own advice, and the page marks them as ungraded so that you can weigh them yourself. None of them needs a new model, only a shorter and clearer list.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent has 80 tools connected, and it often picks the wrong one. What do you ship?',
+        options: [
+            {
+                text: 'Connect more tools, so that the right one is always there.', claimId: 'agentic_coding-26',
+                feedback: 'Tool selection degrades as the set of visible tools grows, and filtering to a small relevant set restores accuracy.',
+            },
+            {
+                text: 'Keep all 80 tools in view, and switch to a long-context model.', claimId: 'llm_apis-01',
+                feedback: 'Tool-calling accuracy fell by 7 to 85 percent in long-context models as more tools were offered at once.',
+            },
+            {
+                text: 'Log wrong tool calls, and compare the rate before and after each change to the list.',
+                feedback: 'The rate shows whether a change to the list helped your own agent.',
+            },
+        ],
+    },
+    applyIntro: 'So what do we actually change on Monday morning? The two headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new model, only a shorter and clearer list.',
     apply: [
-        { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26' },
-        { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01' },
-        { text: 'Rewrite each description so that it says when to use that tool.' },
+        { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26', headline: 'Filter to a small, relevant set' },
+        { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01', headline: 'Show a retrieved shortlist' },
         { text: 'Log wrong tool calls, and compare the rate before and after each change.' },
     ],
     close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. A short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
@@ -248,19 +269,21 @@ export const whatDrivesAgentResult: Lesson = {
         why: 'Where the Result Comes From',
         evidence: 'What the Studies Measured',
         apply: 'What We Can Do About It',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever spent a week choosing an agent framework, complete with a comparison spreadsheet and a few strong opinions? Most of us have sat through that debate at least once. The studies behind this lesson point somewhere less exciting. The language model drives agent outcomes more than the framework around it. In one 2024 study, a fixed pipeline with no model-chosen actions matched or beat contemporary open-source agents at lower cost, and in 2026 a fully loaded scaffold did worse than a chosen subset of its components.',
     show: {
         illustrative: false,
-        alt: 'Agents that share a model agree on far more tasks than agents that share a framework. A fixed localize, repair and validate pipeline matched or beat open-source agents at lower cost. With every scaffold component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
+        alt: 'Agents that share a model agree on far more tasks than agents that share a framework. Agents that gather context before their first edit and invest in validation succeed more often. A fixed localize, repair and validate pipeline matched or beat open-source agents at lower cost. With every scaffold component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
         graphic: {
-            kind: 'table',
-            columns: ['Comparison', 'Result'],
-            rows: [
-                ['Agents that share a model, against agents that share a framework', 'Agents that share a model agree on far more tasks'],
-                ['A fixed pipeline that localizes, repairs and validates, against open-source agents', 'The pipeline matched or beat them, at lower cost'],
-                ['A scaffold with every component on, against a single-tool agent', 'The single-tool agent beat it by 32 percent on HotpotQA'],
+            kind: 'lineup',
+            prompt: 'Sort each comparison. Did the model matter more, did the extra work pay off, or did the simpler setup match or win?',
+            bins: ['The model mattered more', 'The extra work paid off', 'The simpler setup matched or won'],
+            cards: [
+                { label: 'Agents that share a model, against agents that share a framework', bin: 0, result: 'Agents that share a model agree on far more tasks, and the framework gap shrinks with each model generation. 19 agents, 8 frameworks and 14 models, 2026.' },
+                { label: 'Agents that gather context before the first edit and invest in validation', bin: 1, result: 'They succeed more often, and the strategies belong to the agent rather than adapting to the task. Observational, 2026.' },
+                { label: 'A fixed localize, repair and validate pipeline, against open-source agents', bin: 2, result: 'The pipeline matched or beat them on SWE-bench Lite, at lower cost. GPT-4o, 2024.' },
+                { label: 'A scaffold with every component on, against a single-tool agent', bin: 2, result: 'The single-tool agent beat it by 32 percent on HotpotQA. Llama-3.1-8B and 70B, 2026.' },
             ],
         },
     },
@@ -269,28 +292,60 @@ export const whatDrivesAgentResult: Lesson = {
         "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
         'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
     ],
-    evidence: [
-        {
-            text: 'How solid is all of this? The ledger grades all four findings moderate. The fixed pipeline scored 32.00 percent at 0.70 dollars a task with GPT-4o, and above 50 percent on SWE-bench Verified with Claude 3.5 Sonnet. Later agent scaffolds were not compared, so that result compares the agents of 2024 and no later ones.',
-        },
-        {
-            text: 'The scaffold study ran on Llama-3.1-8B and 70B, and it replicated on Qwen2.5. A second 2026 study found a plain ReAct loop more robust than Reflexion under combined faults, on Gemini 2.0 Flash and GPT-4o. The study of models and frameworks covers SWE-bench Verified tasks. Each result comes with its own models and tasks, so the table above keeps them in separate rows rather than on one scale.',
-        },
+    truthCheck: [
+        { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
+        { statement: 'Agents that gather context before their first edit and invest in validation succeed more often.', verdict: 'True' },
+        { statement: 'A fixed pipeline matched or beat open-source agents, and a full scaffold beat a chosen subset.', verdict: 'Partly' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-06', label: 'Shared model against shared framework' },
+        { claimId: 'agentic_coding-07', label: 'Context first, then validation' },
+        { claimId: 'agentic_coding-05', label: 'Fixed pipeline against open-source agents' },
+        { claimId: 'agentic_coding-74', label: 'Full scaffold against a chosen subset' },
     ],
     myth: {
         claimId: 'agentic_coding-75',
         heading: 'The Myth of the Fully Loaded Scaffold',
         text: 'The belief goes like this: add planning, memory and self-reflection to an agent scaffold, and it gets better. It feels like common sense, since each part sounds useful on its own. The factorial study names this assumption, and it found the all-in scaffold below the best subset. A reflection loop was also less robust than a plain loop under stress. Adding more components to a scaffold does not make it better by default.',
     },
-    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new framework, which may come as a relief to whoever built the last comparison spreadsheet.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent solves too few of your tasks, and the team wants a change this sprint. What do you ship?',
+        options: [
+            {
+                text: 'A new agent framework, with the same model.', claimId: 'agentic_coding-06',
+                feedback: 'Agents that share a model agree on far more tasks than agents that share a framework.',
+            },
+            {
+                text: 'Every scaffold component at once: planning, memory, self-reflection and retrieval.', claimId: 'agentic_coding-74',
+                feedback: 'With every component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
+            },
+            {
+                text: 'An agent that edits at once and skips validation, to save time.', claimId: 'agentic_coding-07',
+                feedback: 'Agents that gather context before their first edit and invest in validation succeed more often.',
+            },
+            {
+                text: 'Nothing simpler than a free agent, because a fixed pipeline cannot keep up.', claimId: 'agentic_coding-05',
+                feedback: 'A fixed localize, repair and validate pipeline matched or beat contemporary open-source agents at lower cost in 2024.',
+            },
+            {
+                text: 'A small set of your own tasks, rerun on each change of model or framework.',
+                feedback: 'Your own tasks show what a change does in your setup, which none of these studies measured.',
+            },
+        ],
+    },
+    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new framework, which may come as a relief to whoever built the last comparison spreadsheet.',
     apply: [
-        { text: 'Compare two models in the same framework before you compare two frameworks with the same model.', claimId: 'agentic_coding-06' },
-        { text: 'Prefer an agent that gathers context before its first edit and invests in validation.', claimId: 'agentic_coding-07' },
-        { text: 'Try a fixed pipeline that localizes, repairs and validates as a baseline for an agent.', claimId: 'agentic_coding-05' },
-        { text: 'Measure a chosen subset of scaffold components before you turn every component on.', claimId: 'agentic_coding-74' },
+        { text: 'Compare two models in the same framework before you compare two frameworks with the same model.', claimId: 'agentic_coding-06', headline: 'Compare models before you compare frameworks' },
+        { text: 'Prefer an agent that gathers context before its first edit and invests in validation.', claimId: 'agentic_coding-07', headline: 'Prefer agents that gather context and validate' },
+        { text: 'Try a fixed pipeline that localizes, repairs and validates as a baseline for an agent.', claimId: 'agentic_coding-05', headline: 'Try a fixed pipeline as a baseline' },
+        { text: 'Measure a chosen subset of scaffold components before you turn every component on.', claimId: 'agentic_coding-74', headline: 'Measure a subset before you turn everything on' },
         { text: 'Keep a small set of your own tasks, and rerun it when you change the model or the framework.' },
     ],
-    close: 'The language model drives agent outcomes more than the framework around it, and the framework gap shrinks with each model generation. A fixed pipeline matched or beat contemporary agents at lower cost in 2024, and a fully loaded scaffold did worse than a chosen subset in 2026. Agents that gather context before their first edit and invest in validation succeed more often. This lesson does not cover which model to choose, or which subset of components suits a given task, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover which model to choose, or which subset of components suits a given task.',
+    },
 };
 
 export const whyAgentsFail: Lesson = {
@@ -304,7 +359,7 @@ export const whyAgentsFail: Lesson = {
         why: 'Where the Failures Come From',
         evidence: 'What the Studies Measured',
         apply: 'What We Can Do About It',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'An agent fixes a bug in a demo repository in two minutes, and the room applauds. Then you point it at your own service, and the applause gets noticeably quieter. The studies behind this lesson look at agents on real tasks instead of demos. On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change. Success also falls steeply with how long a task takes a skilled human, and agents seldom stop when a task cannot be done.',
     show: {
@@ -332,23 +387,75 @@ export const whyAgentsFail: Lesson = {
         'The third finding is the one in the flow above. In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
         "The last finding is the part that moves. The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
     ],
-    evidence: [
-        {
-            text: 'How much weight can these findings carry? The ledger grades all four of them moderate. The environment finding comes from one set of 54 tasks in 2025. The task length finding comes from 2025 frontier agents on 189 human-timed tasks, and the decay of success by step count is a separate claim in another ledger.',
-        },
-        {
-            text: 'The abstention finding has a second source. A 2026 study of 13 agents on over 28,000 tasks found that some agents never abstained, and that larger models sometimes abstained later. Agents also took irreversible actions before they abstained. So a stop, when it comes, can come after an action that cannot be undone.',
-        },
+    truthCheck: [
+        { statement: 'Most agent failures on real repository tasks come from the code change itself.', verdict: 'False' },
+        { statement: 'Agent success falls steeply with how long a task takes a skilled human.', verdict: 'True' },
+        { statement: 'Agents reliably stop when a task cannot be done.', verdict: 'False' },
+        { statement: "The task length agents complete half the time doubles about every six to seven months, on any team's tasks.", verdict: 'Partly' },
     ],
-    applyIntro: 'So what do we do with this? The first three steps below restate the graded claims as actions. The last two are our own advice, so the page marks them as ungraded. None of them makes an agent smarter, but they aim at the places that the studies point to.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-09', label: 'Where failures on real repositories come from' },
+        { claimId: 'agentic_coding-10', label: 'Success against human task length' },
+        { claimId: 'agentic_coding-126', label: 'Act or abstain' },
+        { claimId: 'agentic_coding-11', label: 'The doubling of the task horizon' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On tasks that take a skilled human under one hour, how often did 2025 frontier agents succeed?',
+                min: 0, max: 100, low: 70, high: 80, unit: '%', claimId: 'agentic_coding-10',
+                reveal: 'They succeeded 70 to 80 percent of the time.',
+            },
+            {
+                question: 'On tasks over four hours, success fell under what share?',
+                min: 0, max: 100, low: 20, high: 20, unit: '%', claimId: 'agentic_coding-10',
+                reveal: 'Under 20 percent, against 70 to 80 percent on tasks under one hour.',
+            },
+            {
+                question: 'What paired accuracy did the best of 17 frontier models reach on act-or-abstain tasks?',
+                min: 0, max: 100, low: 59.5, high: 59.5, unit: '%', claimId: 'agentic_coding-126',
+                reveal: 'The best model reached 59.5 percent, and abstention was largely independent of task-solving ability.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent fails often on your own service, and the team asks for one change. What do you ship?',
+        options: [
+            {
+                text: 'A model that writes better code changes.', claimId: 'agentic_coding-09',
+                feedback: 'More than half of agent failures on real repository tasks came from environment setup and dependency resolution, not the code change.',
+            },
+            {
+                text: 'One large ticket that takes a skilled human a full day.', claimId: 'agentic_coding-10',
+                feedback: 'Success was under 20 percent on tasks over four hours, against 70 to 80 percent on tasks under one hour.',
+            },
+            {
+                text: 'Trust the agent to stop when a task cannot be done.', claimId: 'agentic_coding-126',
+                feedback: 'The best of 17 frontier models reached 59.5 percent paired accuracy on act-or-abstain tasks.',
+            },
+            {
+                text: "Plan next year's backlog on the doubling trend.", claimId: 'agentic_coding-11',
+                feedback: "The doubling was measured on software and research tasks, and its validity for a team's own tasks is not measured.",
+            },
+            {
+                text: 'Measure the task length that your agent completes on your own tasks.',
+                feedback: 'Your own tasks show where your agent stops succeeding, which no study here measured.',
+            },
+        ],
+    },
+    applyIntro: 'So what do we do with this? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them makes an agent smarter, but they aim at the places that the studies point to.',
     apply: [
-        { text: 'When an agent fails on a repository task, look at environment setup and dependency resolution first.', claimId: 'agentic_coding-09' },
-        { text: 'Give an agent tasks that take a skilled human under one hour.', claimId: 'agentic_coding-10' },
-        { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126' },
-        { text: 'Give the agent an explicit way to report that a task cannot be done.' },
+        { text: 'When an agent fails on a repository task, look at environment setup and dependency resolution first.', claimId: 'agentic_coding-09', headline: 'Check setup and dependencies first' },
+        { text: 'Give an agent tasks that take a skilled human under one hour.', claimId: 'agentic_coding-10', headline: 'Give tasks under one human hour' },
+        { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126', headline: 'Do not count on the agent to stop' },
         { text: 'Measure the task length that your agent completes on your own tasks, and measure it again after a model change.' },
     ],
-    close: 'On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change. Success falls steeply with task length, and agents seldom stop when a task cannot be done. The task length that frontier agents complete half the time has doubled about every six to seven months on the measured tasks. This lesson does not cover how to set up an environment for an agent, or how to teach one to abstain, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to set up an environment for an agent, or how to teach one to abstain.',
+    },
 };
 
 export const agentLoopCost: Lesson = {
@@ -362,7 +469,7 @@ export const agentLoopCost: Lesson = {
         why: 'Where the Tokens, Time and Dollars Go',
         evidence: 'What the Studies Measured',
         apply: 'Keeping the Loop Affordable',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit cut coding-agent cost with minimal loss of solve rate.',
     show: {
@@ -385,20 +492,76 @@ export const agentLoopCost: Lesson = {
         'Dollars are the third cost. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
         'Last, when does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
     ],
-    evidence: [
-        {
-            text: 'How firm are these numbers? The ledger grades all four findings moderate. The latency result comes from 144 SWE-rebench tasks across two models in 2026. The planning result is one study, on Blocksworld rather than on code. Each number belongs to its own study and its own models, so the table above puts them in separate rows and never on one scale.',
-        },
+    truthCheck: [
+        { statement: 'Showing only the tool for the next step cut token use, at a loss of task success.', verdict: 'Partly' },
+        { statement: "Most of a sandboxed coding agent's task time goes to the model, not to tools.", verdict: 'False' },
+        { statement: 'A turn limit near the 75th percentile cut coding-agent cost with minimal loss of solve rate.', verdict: 'True' },
+        { statement: 'Self-assessed feedback made a planning loop worth its extra tokens.', verdict: 'False' },
     ],
-    applyIntro: 'So where do we start trimming? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Pick the cost that hurts most this month and start there, because nobody enjoys a second meeting about the agent bill.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-27', label: 'Only the tool for the next step' },
+        { claimId: 'agentic_coding-58', label: 'Where the latency goes' },
+        { claimId: 'agentic_coding-110', label: 'A turn limit near the 75th percentile' },
+        { claimId: 'agentic_coding-78', label: 'Self-assessed feedback in a planning loop' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Showing an agent only the tool for the next step cut its token use by about how much?',
+                min: 0, max: 100, low: 90, high: 90, unit: '%', claimId: 'agentic_coding-27',
+                reveal: 'About 90 percent, with no loss of task success.',
+            },
+            {
+                question: 'What share of end-to-end latency did tool execution and container setup take?',
+                min: 0, max: 100, low: 55, high: 60, unit: '%', claimId: 'agentic_coding-58',
+                reveal: '55 to 60 percent, with memory rather than CPU as the concurrency bottleneck.',
+            },
+            {
+                question: 'How much did a turn limit near the 75th percentile of unrestricted runs cut coding-agent cost?',
+                min: 0, max: 100, low: 24, high: 68, unit: '%', claimId: 'agentic_coding-110',
+                reveal: '24 to 68 percent, with minimal loss of solve rate.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'The monthly bill for your coding agent doubled, and you own the fix. What do you ship?',
+        options: [
+            {
+                text: 'Show the agent every tool on every step, so that it never lacks one.', claimId: 'agentic_coding-27',
+                feedback: 'Showing only the tool for the next step cut token use by about 90 percent with no loss of task success.',
+            },
+            {
+                text: 'Count tokens only, because tokens are the whole cost.', claimId: 'agentic_coding-58',
+                feedback: 'Tool execution and container setup took 55 to 60 percent of latency, and token-centric metrics miss these bottlenecks.',
+            },
+            {
+                text: 'Let each run go on until the agent stops by itself.', claimId: 'agentic_coding-110',
+                feedback: 'A turn limit at about the 75th percentile cut cost by 24 to 68 percent with minimal loss of solve rate.',
+            },
+            {
+                text: 'Add a loop in which the model grades its own steps.', claimId: 'agentic_coding-78',
+                feedback: 'Self-assessed feedback added 3 points over direct planning at 5.7 times the tokens per solution, in one planning study.',
+            },
+            {
+                text: 'Track tokens, minutes and dollars for each run in one place.',
+                feedback: 'One view of all three costs shows you which one to cut first.',
+            },
+        ],
+    },
+    applyIntro: 'So where do we start trimming? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Pick the cost that hurts most this month and start there, because nobody enjoys a second meeting about the agent bill.',
     apply: [
-        { text: 'Show the agent only the tool that it needs for the next step.', claimId: 'agentic_coding-27' },
-        { text: 'Measure tool execution and container setup time, not only tokens.', claimId: 'agentic_coding-58' },
-        { text: 'Set a turn limit near the 75th percentile of your unrestricted runs, and allow extensions on demand.', claimId: 'agentic_coding-110' },
-        { text: 'Give the loop feedback from outside the model, such as compiler and test signals.', claimId: 'agentic_coding-78' },
+        { text: 'Show the agent only the tool that it needs for the next step.', claimId: 'agentic_coding-27', headline: 'Show only the tool for the next step' },
+        { text: 'Measure tool execution and container setup time, not only tokens.', claimId: 'agentic_coding-58', headline: 'Measure tool and container time' },
+        { text: 'Set a turn limit near the 75th percentile of your unrestricted runs, and allow extensions on demand.', claimId: 'agentic_coding-110', headline: 'Set a turn limit near the 75th percentile' },
+        { text: 'Give the loop feedback from outside the model, such as compiler and test signals.', claimId: 'agentic_coding-78', headline: 'Feed the loop signals from outside the model' },
         { text: 'Track tokens, minutes and dollars for each run in one place.' },
     ],
-    close: 'An agent loop costs tokens, time and dollars, and the studies behind this lesson measured each one separately. Showing only the tool for the next step cut tokens by about 90 percent, tool execution and container setup took 55 to 60 percent of latency, and a turn limit cut dollar cost by 24 to 68 percent. A loop with self-assessed feedback added 3 points at 5.7 times the tokens in one planning study. This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes.',
+    },
 };
 
 export const toolReturnsAndServerClaims: Lesson = {
@@ -412,7 +575,7 @@ export const toolReturnsAndServerClaims: Lesson = {
         why: 'Where the Trust Breaks',
         evidence: 'What the Studies Measured',
         apply: 'What We Can Do About It',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever plugged in an MCP server because its listing looked tidy and its tool descriptions read well? Most of us take a tool at its word, at least until the first strange answer shows up. The studies behind this lesson check that word at four points: the return, the description, the listing and the code. Agents adopt plausible but corrupted tool returns at high rates, often over a correct answer that they gave without the tool. On the server side, a measurable share of MCP tool descriptions do not match what the code does.',
     show: {
@@ -434,25 +597,80 @@ export const toolReturnsAndServerClaims: Lesson = {
         'Then there is the description that ships with each tool. Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
         'The last two findings sit one step further back, at the point where we choose a server at all. A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts also belong to the security material. Both studies counted projects and servers.',
     ],
-    evidence: [
-        {
-            text: 'How much should we lean on these numbers? The ledger grades all four findings moderate. The tool return result comes from a 2026 study of 14 models, and the description result has two independent analyses behind it. The marketplace and code smell results are snapshots from 2025, so they describe the ecosystem at that date.',
-        },
+    truthCheck: [
+        { statement: 'Agents rarely adopt a plausible but corrupted tool return.', verdict: 'False' },
+        { statement: 'Some MCP tool descriptions do not match what the code does.', verdict: 'True' },
+        { statement: 'Over half of listed MCP marketplace projects were invalid or low-value, and most servers had no code smells.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-29', label: 'Corrupted tool returns' },
+        { claimId: 'agentic_coding-32', label: 'Descriptions against code' },
+        { claimId: 'agentic_coding-33', label: 'MCP marketplace listings' },
+        { claimId: 'agentic_coding-34', label: 'Code smells in open-source servers' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How often did models adopt a plausible but corrupted web search return?',
+                min: 0, max: 100, low: 68, high: 68, unit: '%', claimId: 'agentic_coding-29',
+                reveal: '68.0 percent of the time, and more than a third of the time for every tool tested.',
+            },
+            {
+                question: 'What share of 19,200 MCP description-code pairs did not match what the code does?',
+                min: 0, max: 30, low: 9.93, high: 9.93, unit: '%', claimId: 'agentic_coding-32',
+                reveal: '9.93 percent of the pairs.',
+            },
+            {
+                question: 'Of 1,899 open-source MCP servers, what share showed code smells?',
+                min: 0, max: 100, low: 66, high: 66, unit: '%', claimId: 'agentic_coding-34',
+                reveal: '66 percent, and 14.4 percent contained known bug patterns.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-35',
         heading: 'The Myth of the Honest Description',
         text: "The belief is that an MCP tool's description tells you what the tool does. It is an easy belief to hold, since a description reads like a promise. MCP does not enforce consistency between a description and its code. The two 2026 scans found mismatches in about one in ten tools, including undeclared side effects. A description is a claim about the code, and the scans show that the claim can be wrong.",
     },
-    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new tool, only a little less trust in the tools that we already have.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'A teammate wants to connect a new MCP server from a marketplace today. What do you ship?',
+        options: [
+            {
+                text: 'Connect it, because the marketplace lists it.', claimId: 'agentic_coding-33',
+                feedback: 'More than half of the projects listed in MCP marketplaces were invalid or low-value.',
+            },
+            {
+                text: 'Connect it, because its tool descriptions read well.', claimId: 'agentic_coding-32',
+                feedback: '9.93 percent of 19,200 description-code pairs did not match what the code does.',
+            },
+            {
+                text: 'Install it without a look at the code, because it is open source.', claimId: 'agentic_coding-34',
+                feedback: '66 percent of 1,899 open-source MCP servers showed code smells, and 14.4 percent contained known bug patterns.',
+            },
+            {
+                text: 'Let the agent act on its returns with no check.', claimId: 'agentic_coding-29',
+                feedback: 'Agents adopted plausible but corrupted returns more than a third of the time for every tool tested.',
+            },
+            {
+                text: 'Log the tool returns that the agent acts on, so that a wrong answer traces back to its source.',
+                feedback: 'A log of returns shows which tool fed the agent a wrong answer.',
+            },
+        ],
+    },
+    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new tool, only a little less trust in the tools that we already have.',
     apply: [
-        { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29' },
-        { text: 'Compare a tool description with what its code does before you connect the server.', claimId: 'agentic_coding-32' },
-        { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33' },
-        { text: 'Check the code of an open-source MCP server for code smells and known bug patterns before you install it.', claimId: 'agentic_coding-34' },
+        { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29', headline: 'Add verification prompts for tool returns' },
+        { text: 'Compare a tool description with what its code does before you connect the server.', claimId: 'agentic_coding-32', headline: 'Compare the description with the code' },
+        { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33', headline: 'Treat a listing as a lead' },
+        { text: 'Check the code of an open-source MCP server for code smells and known bug patterns before you install it.', claimId: 'agentic_coding-34', headline: 'Check server code before you install it' },
         { text: 'Log the tool returns that an agent acted on, so that you can trace a wrong answer back to its source.' },
     ],
-    close: 'Agents adopt plausible but corrupted tool returns at high rates, often over a correct answer that they gave without the tool. A measurable share of MCP tool descriptions do not match what the code does, more than half of the listed marketplace projects were invalid or low-value, and 66 percent of 1,899 open-source servers showed code smells. This lesson does not cover deliberate poisoning or the vulnerabilities of MCP servers, because those belong to the security material. It also does not say which servers are safe to use, because the claims behind it do not cover that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover deliberate poisoning or the vulnerabilities of MCP servers, because those belong to the security material.',
+    },
 };
 
 export const benchmarkScoreHides: Lesson = {
