@@ -183,7 +183,7 @@ export const groupOfAgents: Lesson = {
         why: 'Where the Group Loses Ground',
         evidence: 'What the Studies Measured',
         apply: 'Making a Group Earn Its Place',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'If one agent is good, surely five agents with job titles are better? It is an appealing picture: a planner, a coder, a reviewer and a tester, all passing work down the line like a tidy little company. The evidence is less flattering. At equal computation, a single agent matches or beats the group. A group of agents often gains little over one agent, and a self-organizing team can fall below its best member.',
     show: {
@@ -204,24 +204,54 @@ export const groupOfAgents: Lesson = {
         "Why would a team do worse than its best member? For a self-organizing team, the study behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not prevent it.",
         'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The study behind this result does not name a cause, so we will not invent one here.',
     ],
-    evidence: [
-        {
-            text: 'Three independent lines of work support the first finding: a failure taxonomy over 7 frameworks, matched budgets of reasoning tokens, and a single agent that reproduced homogeneous workflows on seven benchmarks. They date from 2025 and 2026, and the ledger grades the finding strong. None of them covers a mix of different models. A team built from different models is outside what these claims can tell us.',
-        },
-        {
-            alt: 'A group against one agent: Qwen3, DeepSeek-R1-Distill and Gemini 2.5 at matched budgets, and GPT-4 and Claude 3 in a failure taxonomy, with heterogeneous model mixes not covered. Self-organizing team: frontier models of 2026, with a compromise that grows with team size. Split facts: 15 frontier models of 2025 on 65 hidden-profile tasks, with a gap that widened with group size.',
-            text: 'The second and third findings rest on one study each, and the ledger grades both moderate. The team result held even when the team was told who the expert was. The split-facts result held across prompting strategies. The table below lists the models behind each finding, and the limit or trend that each study reported.',
-            graphic: {
-                kind: 'table',
-                columns: ['Setup', 'Models tested', 'Limit or trend'],
-                rows: [
-                    ['A group against one agent', 'Matched budgets: Qwen3, DeepSeek-R1-Distill and Gemini 2.5, 2026. Failure taxonomy: GPT-4 and Claude 3, 2025', 'Heterogeneous model mixes are not covered'],
-                    ['A self-organizing team against its best member', 'Frontier models of 2026, on human-inspired and machine-learning benchmarks', 'The compromise grows with team size'],
-                    ['Split facts against one agent with all the facts', '15 frontier models of 2025, on 65 hidden-profile tasks', 'The gap widened with group size'],
-                ],
-            },
-        },
+    truthCheck: [
+        { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
+        { statement: 'Telling a self-organizing team who its expert is prevents the compromise.', verdict: 'False' },
+        { statement: 'A group with split facts did worse than one agent with all the facts.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-21', label: 'Group against one agent, equal computation' },
+        { claimId: 'agentic_coding-22', label: 'Self-organizing teams against their best member' },
+        { claimId: 'agentic_coding-23', label: 'Split facts against all the facts' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'At most, by how much did a self-organizing team fall short of its best member?',
+                min: 0, max: 100, low: 41.1, high: 41.1, unit: '%', claimId: 'agentic_coding-22',
+                reveal: 'Up to 41.1 percent, even when the team was told who the expert was.',
+            },
+            {
+                question: 'One agent given all the facts for a decision reached 80.7 percent accuracy. What did a group with the facts split across its agents reach?',
+                min: 0, max: 100, low: 30.1, high: 30.1, unit: '%', claimId: 'agentic_coding-23',
+                reveal: '30.1 percent, and the gap widened with group size.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team plans to replace its one coding agent with a planner, a coder, a reviewer and a tester. What do you do?',
+        options: [
+            {
+                text: 'Build the team, because more specialists make a better system.', claimId: 'agentic_coding-21',
+                feedback: 'With computation held equal, a single agent matched or beat the group.',
+            },
+            {
+                text: 'Name the expert, and let the team organize itself.', claimId: 'agentic_coding-22',
+                feedback: 'Self-organizing teams fell short of their best member by up to 41.1 percent, even when told who the expert was.',
+            },
+            {
+                text: 'Give each agent only the facts for its own part.', claimId: 'agentic_coding-23',
+                feedback: 'Groups with split facts reached 30.1 percent accuracy, against 80.7 percent for one agent with all the facts.',
+            },
+            {
+                text: 'Measure the team against one agent on the same budget, and measure again each time that you add an agent.',
+                feedback: 'A measure on your own tasks shows whether the team earns its place.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-25',
         heading: 'The Myth of More Specialists',
@@ -229,12 +259,15 @@ export const groupOfAgents: Lesson = {
     },
     applyIntro: 'So should you tear down your multi-agent setup tomorrow? Not necessarily, but it should earn its place. The first three steps below come from the graded claims, one for each setup in the table. The last step is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Give one agent the same computation budget, and measure it against the group.', claimId: 'agentic_coding-21' },
-        { text: 'Do not rely on a named expert in a self-organizing team.', claimId: 'agentic_coding-22' },
-        { text: 'Give all the facts for a decision to one agent.', claimId: 'agentic_coding-23' },
+        { text: 'Give one agent the same computation budget, and measure it against the group.', claimId: 'agentic_coding-21', headline: 'Measure one agent on the same budget' },
+        { text: 'Do not rely on a named expert in a self-organizing team.', claimId: 'agentic_coding-22', headline: 'Do not rely on a named expert' },
+        { text: 'Give all the facts for a decision to one agent.', claimId: 'agentic_coding-23', headline: 'Give all the facts to one agent' },
         { text: 'If you keep a group, measure the result each time that you add an agent.' },
     ],
-    close: 'A group of agents often gains little over one agent, and at equal computation a single agent matches or beats it. A self-organizing team can fall short of its best member, and a group with split facts can fall far below one agent that has all of them. This lesson covers the three setups in the table, with the models that the studies used. It does not cover teams that mix different models, or how to find which agent caused a failure, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover teams that mix different models, or how to find which agent caused a failure.',
+        seeLessonId: 'when-a-team-of-agents-helps',
+    },
 };
 
 export const whatDrivesAgentResult: Lesson = {
@@ -1789,7 +1822,7 @@ export const parallelAgentsOneRepo: Lesson = {
         why: 'Collisions and How to Avoid Them',
         evidence: 'What the Studies Measured',
         apply: 'Running Agents Side by Side',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
     show: {
@@ -1810,11 +1843,66 @@ export const parallelAgentsOneRepo: Lesson = {
         'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
         'How the work is split matters too. A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate. The result on agents that succeed less together rests on one benchmark, and the conflict counts rest on two sets of pull requests. The results on coordination up front and on partition by cohesion come from author-built systems, and the coordination scenarios were few.',
-        },
+    truthCheck: [
+        { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
+        { statement: 'Semantic interference between parallel agents is common.', verdict: 'Partly' },
+        { statement: 'Concurrent agent pull requests to one repository conflict often.', verdict: 'True' },
+        { statement: 'Coordinating agents before they write beat detecting collisions afterward.', verdict: 'True' },
+        { statement: 'A split by file beat a split by code cohesion.', verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-63', label: 'Two agents together against alone' },
+        { claimId: 'agentic_coding-64', label: 'Conflicts between concurrent agent pull requests' },
+        { claimId: 'agentic_coding-65', label: 'Coordination before writing against detection after' },
+        { claimId: 'agentic_coding-116', label: 'Partition by cohesion against by file' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On average, how much less did two agents on separate features succeed together than alone?',
+                min: 0, max: 100, low: 30, high: 30, unit: '%', claimId: 'agentic_coding-63',
+                reveal: 'About 30 percent less, over 600 collaborative tasks in 12 libraries.',
+            },
+            {
+                question: 'What share of repositories held co-active agent pull requests?',
+                min: 0, max: 100, low: 40.2, high: 40.2, unit: '%', claimId: 'agentic_coding-64',
+                reveal: '40.2 percent of repositories.',
+            },
+            {
+                question: 'Duplicated work between parallel agents was 78 percent. What did a shared claim log cut it to?',
+                min: 0, max: 78, low: 0, high: 0, unit: '%', claimId: 'agentic_coding-65',
+                reveal: 'To 0 percent, in an author-built system with a small scenario count.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'You plan to run two coding agents at once on separate features of one repository, each on its own branch. What do you do?',
+        options: [
+            {
+                text: 'Start them both, because separate features cannot collide.', claimId: 'agentic_coding-63',
+                feedback: 'Two agents on separate features in one repository succeeded about 30 percent less together than alone.',
+            },
+            {
+                text: 'Expect few merge conflicts between their pull requests.', claimId: 'agentic_coding-64',
+                feedback: 'Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs.',
+            },
+            {
+                text: 'Let them write, and fix the collisions when they show up.', claimId: 'agentic_coding-65',
+                feedback: 'Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios.',
+            },
+            {
+                text: 'Split the work between them by file.', claimId: 'agentic_coding-116',
+                feedback: 'A partition by code cohesion beat file-based splits, with a pass rate up to 14.0 percent higher.',
+            },
+            {
+                text: 'Merge their work one change at a time, and run the tests after each merge.',
+                feedback: 'Each merge then shows its own failures before the next one lands.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-66',
         heading: 'The Myth of Separate Files',
@@ -1822,14 +1910,17 @@ export const parallelAgentsOneRepo: Lesson = {
     },
     applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no row gives a number.',
     apply: [
-        { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63' },
-        { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64' },
-        { text: 'Partition the scopes of parallel agents before they write, rather than detecting collisions afterward.', claimId: 'agentic_coding-65' },
-        { text: 'Keep a shared claim log for parallel agents, since one cut duplicated work from 78 to 0 percent.', claimId: 'agentic_coding-65' },
-        { text: 'Split a repository task by code cohesion rather than by file before parallel agents start.', claimId: 'agentic_coding-116' },
+        { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63', headline: 'Expect two agents to succeed less together' },
+        { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64', headline: 'Expect merge conflicts, more often across agents' },
+        { text: 'Partition the scopes of parallel agents before they write, rather than detecting collisions afterward.', claimId: 'agentic_coding-65', headline: 'Partition the scopes before the agents write' },
+        { text: 'Keep a shared claim log for parallel agents, since one cut duplicated work from 78 to 0 percent.', claimId: 'agentic_coding-65', headline: 'Keep a shared claim log' },
+        { text: 'Split a repository task by code cohesion rather than by file before parallel agents start.', claimId: 'agentic_coding-116', headline: 'Split by code cohesion, not by file' },
         { text: 'Merge the work of parallel agents one change at a time, and run the tests after each merge.' },
     ],
-    close: 'Two coding agents given separate features in one repository succeeded less together than alone, about 30 percent less on average. Concurrent agent pull requests were common, and their merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. Coordinating parallel agents before they write beat detecting collisions afterward, and a partition by code cohesion beat file-based splits. This lesson does not cover what orchestration costs or when a team of agents helps, because other lessons cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover what orchestration costs, or when a team of agents helps.',
+        seeLessonId: 'what-orchestration-costs',
+    },
 };
 
 export const whatOrchestrationCosts: Lesson = {
@@ -1843,7 +1934,7 @@ export const whatOrchestrationCosts: Lesson = {
         why: 'Where the Cost Comes From',
         evidence: 'What the Studies Measured',
         apply: 'Paying Only for What Helps',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task by 41 percent at equal completion quality.',
     show: {
@@ -1867,20 +1958,78 @@ export const whatOrchestrationCosts: Lesson = {
         'The last finding is about the harness as a whole. With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
         'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate, and each finding cites one source. The result on parallel agents is one study, and its cost decomposition is the authors\' own. The result on self-critique tools comes from cyber defense, not coding, and the harness result is an industry study of its own harness.',
-        },
+    truthCheck: [
+        { statement: 'With the model held fixed, the framework architecture barely changes results.', verdict: 'False' },
+        { statement: 'Parallel agents finish faster than one agent.', verdict: 'Partly' },
+        { statement: 'Self-critique tools for each sub-agent made a hierarchy worse for every model family.', verdict: 'True' },
+        { statement: 'A different harness cut cost per task with the model held constant.', verdict: 'True' },
+        { statement: 'These four findings give a price for orchestration in your own setup.', verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-77', label: 'Framework architecture with the model fixed' },
+        { claimId: 'agentic_coding-117', label: 'Costs of parallel agents' },
+        { claimId: 'agentic_coding-119', label: 'Self-critique tools for each sub-agent' },
+        { claimId: 'agentic_coding-120', label: 'Orchestration harness with the model constant' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'With a mismatched communication topology, coordination success fell from above 90 percent to below what?',
+                min: 0, max: 90, low: 30, high: 30, unit: '%', claimId: 'agentic_coding-77',
+                reveal: 'Below 30 percent, with the model held fixed.',
+            },
+            {
+                question: 'Self-critique tools for each sub-agent cost how many times the tokens of the hierarchy alone?',
+                min: 1, max: 5, low: 1.8, high: 2.7, unit: ' times', claimId: 'agentic_coding-119',
+                reveal: '1.8 to 2.7 times the tokens, for results up to 3.4 times worse.',
+            },
+            {
+                question: 'With the model held constant, by how much did a different orchestration harness cut cost per task?',
+                min: 0, max: 100, low: 41, high: 41, unit: '%', claimId: 'agentic_coding-120',
+                reveal: 'By 41 percent, with 38 percent fewer tokens, at equal completion quality.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your multi-agent setup is slow and expensive, and the team wants to fix it. What do you do first?',
+        options: [
+            {
+                text: 'Leave the framework alone, because architecture matters little with the model fixed.', claimId: 'agentic_coding-77',
+                feedback: 'With the model held fixed, a mismatched topology dropped coordination success from above 90 to below 30 percent.',
+            },
+            {
+                text: 'Add more parallel workers to speed it up.', claimId: 'agentic_coding-117',
+                feedback: 'Parallel multi-agent systems often ran slower than one agent.',
+            },
+            {
+                text: 'Give each sub-agent self-critique tools.', claimId: 'agentic_coding-119',
+                feedback: 'Self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens.',
+            },
+            {
+                text: 'Change the model, because only the model sets the cost.', claimId: 'agentic_coding-120',
+                feedback: 'With the model held constant, a different harness cut cost per task by 41 percent at equal completion quality.',
+            },
+            {
+                text: 'Record the cost and the result of each run for each orchestration setup that you try.',
+                feedback: 'The records show where the cost of your own setup comes from.',
+            },
+        ],
+    },
     applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no row names one.',
     apply: [
-        { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77' },
-        { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117' },
-        { text: 'Measure results and tokens before you give each sub-agent in a hierarchy self-critique or self-improvement tools.', claimId: 'agentic_coding-119' },
-        { text: 'Compare orchestration harnesses on cost per task and tokens, with the model held constant.', claimId: 'agentic_coding-120' },
+        { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77', headline: 'Compare communication topologies on your model' },
+        { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117', headline: 'Compare parallel agents with one agent on wall time' },
+        { text: 'Measure results and tokens before you give each sub-agent in a hierarchy self-critique or self-improvement tools.', claimId: 'agentic_coding-119', headline: 'Measure before you add self-critique tools' },
+        { text: 'Compare orchestration harnesses on cost per task and tokens, with the model held constant.', claimId: 'agentic_coding-120', headline: 'Compare harnesses with the model held constant' },
         { text: 'Record the cost and the result of each run for each orchestration setup that you try.' },
     ],
-    close: 'With the model held fixed, the architecture of a multi-agent framework changed its results sharply, and a mismatched topology dropped coordination success from above 90 to below 30 percent. Parallel agents often ran slower than one agent, and self-critique tools for each sub-agent made a hierarchy worse at more tokens. A different orchestration harness cut cost per task by 41 percent at equal completion quality. This lesson does not cover when a team of agents helps, because another lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover when a team of agents helps.',
+        seeLessonId: 'when-a-team-of-agents-helps',
+    },
 };
 
 export const teamOfAgentsHelps: Lesson = {
@@ -1894,7 +2043,7 @@ export const teamOfAgentsHelps: Lesson = {
         why: 'What Decides Whether a Team Helps',
         evidence: 'What the Studies Measured',
         apply: 'Deciding on a Team',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'So you have a working agent, and someone suggests turning it into a team. When does that help, and what does it take to run one? The studies behind this lesson look at five parts of that question. The stronger the single agent, the less multi-agent coordination helps, and past a capability threshold more agents rarely improved results. When a team does fail, finding which agent and which step caused the failure is hard.',
     show: {
@@ -1915,19 +2064,82 @@ export const teamOfAgentsHelps: Lesson = {
         'Then there is the lead model that manages the team. A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
         'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all five findings moderate. The result on the lead model is one study, and the other four findings each cite one source. The waterfall result covers class-level code generation on three models from 2025, and the threshold result held prompts, tools and compute constant.',
-        },
+    truthCheck: [
+        { statement: 'The stronger the single agent, the more a team of agents helps.', verdict: 'False' },
+        { statement: 'A waterfall split across role agents lowered functional correctness.', verdict: 'Partly' },
+        { statement: 'Handoffs that carry context cut the work of the agent that takes over.', verdict: 'True' },
+        { statement: 'Lead models grant privileges to their subagents with high precision.', verdict: 'False' },
+        { statement: 'Automated methods find the step behind a multi-agent failure most of the time.', verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-99', label: 'Single-agent strength and coordination gains' },
+        { claimId: 'agentic_coding-100', label: 'Waterfall across role agents' },
+        { claimId: 'agentic_coding-108', label: 'Handoffs with and without context' },
+        { claimId: 'agentic_coding-118', label: 'Privileges granted by a lead model' },
+        { claimId: 'agentic_coding-24', label: 'Tracing a multi-agent failure' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'With a waterfall split across role agents, by how much did functional correctness fall for GPT-4o-mini?',
+                min: 0, max: 100, low: 37.8, high: 37.8, unit: '%', claimId: 'agentic_coding-100',
+                reveal: 'By 37.8 percent, while the code was cleaner.',
+            },
+            {
+                question: 'By how much did context-bearing handoffs cut the prompt tokens of the agent that took over?',
+                min: 0, max: 100, low: 42, high: 63, unit: '%', claimId: 'agentic_coding-108',
+                reveal: 'By 42 to 63 percent, and median agent events fell by 20 to 59 percent.',
+            },
+            {
+                question: 'The best automated method named the agent behind a multi-agent failure 53.5 percent of the time. How often did it name the step?',
+                min: 0, max: 100, low: 14.2, high: 14.2, unit: '%', claimId: 'agentic_coding-24',
+                reveal: '14.2 percent of the time.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team is about to run a team of coding agents in place of one agent. What do you set up first?',
+        options: [
+            {
+                text: 'Add as many agents as the budget allows, because more agents help.', claimId: 'agentic_coding-99',
+                feedback: 'The stronger the single agent, the less coordination helped, and past a capability threshold more agents rarely improved results.',
+            },
+            {
+                text: 'Split the process as a waterfall across role agents.', claimId: 'agentic_coding-100',
+                feedback: 'Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner.',
+            },
+            {
+                text: 'Hand off half-done tasks with no context, to save tokens.', claimId: 'agentic_coding-108',
+                feedback: 'Context-bearing handoffs cut the prompt tokens of the next agent by 42 to 63 percent.',
+            },
+            {
+                text: 'Let the lead model grant its subagents their privileges unchecked.', claimId: 'agentic_coding-118',
+                feedback: 'No model exceeded 50 percent workspace-permission precision.',
+            },
+            {
+                text: 'Count on an automated tool to find the step behind any failure.', claimId: 'agentic_coding-24',
+                feedback: 'The best automated method identified the step 14.2 percent of the time.',
+            },
+            {
+                text: 'Log which agent took each step, so that you can trace a failure back by hand.',
+                feedback: 'A log by agent and by step gives you the trail to follow when a team fails.',
+            },
+        ],
+    },
     applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no row gives a number.',
     apply: [
-        { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99' },
-        { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100' },
-        { text: "Pass context in the handoff when one coding agent takes over another agent's half-done task.", claimId: 'agentic_coding-108' },
-        { text: 'Check how a lead model grants privileges to its subagents, not only what it perceives.', claimId: 'agentic_coding-118' },
-        { text: 'Do not rely on an automated method alone to find the step that caused a multi-agent failure, since the best one found it 14.2 percent of the time.', claimId: 'agentic_coding-24' },
+        { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99', headline: 'Measure your single agent first' },
+        { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100', headline: 'Check functional correctness, not only clean code' },
+        { text: "Pass context in the handoff when one coding agent takes over another agent's half-done task.", claimId: 'agentic_coding-108', headline: 'Pass context in the handoff' },
+        { text: 'Check how a lead model grants privileges to its subagents, not only what it perceives.', claimId: 'agentic_coding-118', headline: 'Check how a lead model grants privileges' },
+        { text: 'Do not rely on an automated method alone to find the step that caused a multi-agent failure, since the best one found it 14.2 percent of the time.', claimId: 'agentic_coding-24', headline: 'Do not rely on automated failure tracing alone' },
         { text: 'Log which agent took each step, so that you can trace a failure back by hand.' },
     ],
-    close: 'The stronger the single agent, the less multi-agent coordination helped, and past a capability threshold more agents rarely improved results. A waterfall split across role agents reorganized class-level code generation rather than improving it, and handoffs that carried context cut the work of the agent that took over. A lead model was limited more by how it granted privileges than by what it perceived, and the best automated method identified the step behind a team failure 14.2 percent of the time. This lesson does not cover how a group of agents compares with one agent at equal computation, because another lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how a group of agents compares with one agent at equal computation.',
+        seeLessonId: 'group-of-agents',
+    },
 };
