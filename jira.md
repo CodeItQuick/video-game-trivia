@@ -24461,7 +24461,8 @@ ledger.
 ---
 
 ### QUIZ-592 · The game citation test failed once in a full domain run
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-10. The senior tester stem at index 30 read "What did the data show?", the same as a stem in `software_craftsperson.ts`. The citation file keys on the stem, so the Code Quality entry overwrote the senior tester's own claim. The stem now reads "What did the data on hard-to-test classes show?", and the regenerated citations give it `software_testing-77`. 20 consecutive runs of `game.test.ts` pass. The other shared stems belong to QUIZ-247.
 **Discovered by:** QUIZ-410 on 2026-11-09. One full `npm test -- --run` in
 `domain/` failed it, and the next full run and a run of the test alone passed.
 
@@ -24877,7 +24878,7 @@ tested it directly.
 
 ## E44 — Lessons As Games
 
-**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, and QUIZ-622 is a duplicate of QUIZ-592.
+**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, QUIZ-622 is a duplicate of QUIZ-592, and QUIZ-592 is fixed. A browser driver played every game of every lesson to its end.
 
 Filed on 2026-11-10. E43 turned `same-request-different-words` into 11 step
 pages of games. The user asked for all 61 lessons in that format, and for
@@ -25817,7 +25818,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-589 | Put the Agents & Tool Use lessons in their reading order                                                                      | E42 Agents & Tool Use Lesson Order           | P3 | Yes       |
 | QUIZ-590 | The prompting ledger still grades the quality of AI-written code                                                              | E32 AI-Assisted Workflow Bank Depth          | P2 | No        |
 | QUIZ-591 | The ai_governance ledger header still gives productivity to prompting                                                         | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
-| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
 | QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |

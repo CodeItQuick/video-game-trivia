@@ -252,7 +252,7 @@ Then pick at least two games from the claims of the lesson:
 | One action that the findings leave standing | `shipIt` |
 
 The pages run in this order: idea, roulette, show, gap guesser, why, evidence,
-myth, detective, apply, ship it, boss fight, sources. A lesson has no word
+detective, myth, apply, ship it, boss fight, sources. A lesson has no word
 floor, so cut a paragraph that only repeats a game. Keep the 3-to-5-sentence
 rule on each paragraph that stays. If the bank gives fewer than three boss
 questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
