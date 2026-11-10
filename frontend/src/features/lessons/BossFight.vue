@@ -17,6 +17,8 @@ const question = computed(() => props.questions[index.value]!);
 const defeated = computed(() => hearts.value === 0);
 const won = computed(() => !defeated.value && index.value === props.questions.length);
 const fighting = computed(() => !defeated.value && !won.value);
+// Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
+const bossLeft = computed(() => props.questions.length - hits.value);
 
 const pick = (option: number) => {
   if (picked.value !== null) return;
@@ -87,8 +89,12 @@ const optionClass = (option: number) => {
     </template>
 
     <div v-else-if="won" class="boss-won" role="status">
-      <p class="font-semibold text-lg">Boss defeated.</p>
-      <p>You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.</p>
+      <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
+      <p>
+        You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
+        <template v-if="bossLeft > 0">The boss has {{ bossLeft }} {{ bossLeft === 1 ? 'hit' : 'hits' }} left.</template>
+      </p>
+      <button v-if="bossLeft > 0" type="button" class="boss-retry text-sage underline mt-2" @click="retry">Fight again</button>
     </div>
 
     <div v-if="defeated" class="boss-lost" role="status">

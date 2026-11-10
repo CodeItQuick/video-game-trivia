@@ -55,7 +55,22 @@ describe('BossFight', () => {
     expect(fullSegments(wrapper)).toBe(4);
   });
 
-  it('declares the boss defeated after the last question with a heart left', async () => {
+  it('declares the boss defeated only after a clean sweep', async () => {
+    const wrapper = mountFight();
+
+    await answerAndGoOn(wrapper, 1);
+    await answerAndGoOn(wrapper, 1);
+    await answerAndGoOn(wrapper, 1);
+    await answerAndGoOn(wrapper, 1);
+
+    expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
+      'Boss defeated.',
+      'You landed 4 of 4 hits with 3 hearts left.',
+    ]);
+    expect(wrapper.findAll('.boss-won .boss-retry')).toHaveLength(0);
+  });
+
+  it('says the reader survived, with the hits the boss has left, after a miss', async () => {
     const wrapper = mountFight();
 
     await answerAndGoOn(wrapper, 1);
@@ -63,7 +78,11 @@ describe('BossFight', () => {
     await answerAndGoOn(wrapper, 1);
     await answerAndGoOn(wrapper, 1);
 
-    expect(wrapper.find('.boss-won').text()).toBe('Boss defeated.You landed 3 of 4 hits with 2 hearts left.');
+    expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
+      'You survived.',
+      'You landed 3 of 4 hits with 2 hearts left. The boss has 1 hit left.',
+    ]);
+    expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Fight again');
   });
 
   it('ends the fight at zero hearts, and starts it again on retry', async () => {
