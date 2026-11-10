@@ -24635,6 +24635,26 @@ study tested it directly." Graded steps with no card are a bulleted list.
 
 ---
 
+### QUIZ-598 · Step through the apply cards one at a time, ending on the takeaway
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ApplyDeck.vue` shows the cards one at a time with "Card N of M", a score and a next control after each pick, then a last slide with the score and the takeaway. `ApplyCardView.vue` emits whether its first pick is right. `LessonTakeaway.vue` holds the takeaway text, shared by the deck and by the box that lessons with no cards keep. Frontend 895/895, domain 548/548. Played all five cards of `same-request-different-words` in the browser: the takeaway showed only after card 5.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-597. The takeaway box
+showed under all five cards at once, so a reader saw the conclusion before
+answering the questions that lead to it.
+
+On a lesson whose graded steps carry cards, the page shows one card at a time,
+with the round, the score and a next control, as the QUIZ-595 game does. The
+last slide is the score and the takeaway. A lesson with no cards keeps the
+bulleted list and the takeaway box of QUIZ-597.
+
+**Acceptance Criteria:**
+- The cards of a lesson show one at a time, with "Card N of M" and a score
+- The next control shows only after a pick
+- The takeaway shows only on the last slide, after every card is answered
+- A lesson with no cards is unchanged
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25236,3 +25256,4 @@ study tested it directly." Graded steps with no card are a bulleted list.
 | QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |

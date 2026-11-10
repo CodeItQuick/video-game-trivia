@@ -2,12 +2,15 @@
 import { ref } from 'vue';
 import type { ApplyCard } from './lesson-types';
 
-defineProps<{ card: ApplyCard; text: string }>();
+const props = defineProps<{ card: ApplyCard; text: string }>();
+const emit = defineEmits<{ pick: [correct: boolean] }>();
 
 const picked = ref<number | null>(null);
 
 const pick = (choice: number) => {
-  if (picked.value === null) picked.value = choice;
+  if (picked.value !== null) return;
+  picked.value = choice;
+  emit('pick', choice === props.card.answer);
 };
 </script>
 

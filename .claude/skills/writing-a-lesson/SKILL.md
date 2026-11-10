@@ -238,8 +238,9 @@ deferred until three lessons carry one.
 
 An apply step can carry an optional `card` (QUIZ-596): a `scenario`, two
 `choices`, the index of the `answer`, and a `headline` of 10 words or fewer. The
-page shows the scenario, and after a pick shows the headline, with the step text
-behind "Why". Give a card to every graded step of a lesson or to none, and never
+page shows the cards one at a time with a score, and after a pick shows the
+headline, with the step text behind "Why". The takeaway is the last slide, after
+every card is answered (QUIZ-598). Give a card to every graded step of a lesson or to none, and never
 to an ungraded step, which is the takeaway. The check fails a long
 headline and a lesson with cards on only some graded steps. Write the scenario,
 the right choice and the headline from the claim row only, and vary which choice

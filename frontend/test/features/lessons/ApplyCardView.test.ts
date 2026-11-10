@@ -41,4 +41,13 @@ describe('ApplyCardView', () => {
     expect(wrapper.find('.card-headline').text()).toBe('Not quite. Expect robustness training to leave a large gap');
     expect(wrapper.findAll('.card-choice').map(choice => choice.attributes('aria-pressed'))).toEqual(['false', 'true']);
   });
+
+  it('emits whether the first pick is right, once', async () => {
+    const wrapper = mountCard();
+
+    await wrapper.findAll('.card-choice')[1]!.trigger('click');
+    await wrapper.findAll('.card-choice')[0]!.trigger('click');
+
+    expect(wrapper.emitted('pick')).toEqual([[false]]);
+  });
 });

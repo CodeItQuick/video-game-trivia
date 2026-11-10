@@ -3,7 +3,8 @@ import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
-import ApplyCardView from './ApplyCardView.vue';
+import ApplyDeck from './ApplyDeck.vue';
+import LessonTakeaway from './LessonTakeaway.vue';
 import type { LessonView } from './lesson-types';
 
 const props = defineProps<{
@@ -43,6 +44,8 @@ const questionLabel = computed(() =>
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
 const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
 const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
+// The lesson check allows cards on all graded steps or on none.
+const cardSteps = computed(() => gradedSteps.value.flatMap(step => (step.card ? [{ ...step, card: step.card }] : [])));
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 </script>
 
@@ -97,17 +100,15 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
       <section class="lesson-apply mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
-        <ul class="space-y-3 list-disc pl-5">
-          <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.card }">
-            <ApplyCardView v-if="step.card" :card="step.card" :text="step.text" />
-            <template v-else>{{ step.text }}</template>
-          </li>
-        </ul>
-        <div v-if="takeaways.length" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
-          <h3 class="font-semibold mb-2">So what do you do?</h3>
-          <p v-for="step in takeaways" :key="step.text" class="mb-2">{{ step.text }}</p>
-          <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
-        </div>
+        <ApplyDeck v-if="cardSteps.length" :steps="cardSteps" :takeaways="takeaways" />
+        <template v-else>
+          <ul class="space-y-3 list-disc pl-5">
+            <li v-for="step in gradedSteps" :key="step.text">{{ step.text }}</li>
+          </ul>
+          <div v-if="takeaways.length" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
+            <LessonTakeaway :steps="takeaways" />
+          </div>
+        </template>
       </section>
 
       <section class="lesson-close mb-6">
