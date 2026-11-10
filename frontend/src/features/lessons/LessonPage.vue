@@ -6,12 +6,14 @@ import LessonGame from './LessonGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
+import { lessonSteps } from './lesson-steps';
 import type { LessonView } from './lesson-types';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   hostAddress: string;
   lessonId: string;
-}>();
+  step?: number;
+}>(), { step: 1 });
 
 const lesson = ref<LessonView | null>(null);
 const loading = ref(true);
@@ -44,7 +46,14 @@ const questionLabel = computed(() =>
 );
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
 const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
-const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
+const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
+const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
+
+// QUIZ-603. A lesson with a game shows one step at a time. A step out of range shows the first.
+const steps = computed(() => (lesson.value ? lessonSteps(lesson.value) : []));
+const stepIndex = computed(() => (props.step <= steps.value.length ? props.step - 1 : 0));
+const visible = (key: string) => steps.value.length === 0 || steps.value[stepIndex.value]?.key === key;
+const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
 </script>
 
 <template>
@@ -63,21 +72,24 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
 
     <template v-else>
       <h1 class="text-2xl font-semibold mb-4">{{ lesson.title }}</h1>
+      <p v-if="steps.length" class="lesson-step-count text-sm font-semibold uppercase tracking-wide mb-4">
+        Step {{ stepIndex + 1 }} of {{ steps.length }}
+      </p>
 
-      <section class="lesson-idea mb-6">
+      <section v-if="visible('idea')" class="lesson-idea mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.idea }}</h2>
         <p>{{ lesson.idea }}</p>
       </section>
 
-      <LessonGame v-if="lesson.game" :game="lesson.game" />
+      <LessonGame v-if="lesson.game && visible('game')" :game="lesson.game" />
 
-      <section class="lesson-show mb-6">
+      <section v-if="visible('show')" class="lesson-show mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.show }}</h2>
         <p v-if="lesson.show.illustrative" class="text-sm font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" />
       </section>
 
-      <section class="lesson-why mb-6 space-y-3">
+      <section v-if="visible('why')" class="lesson-why mb-6 space-y-3">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.why }}</h2>
         <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" />
         <template v-else>
@@ -85,7 +97,7 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
         </template>
       </section>
 
-      <section class="lesson-evidence mb-6 space-y-3">
+      <section v-if="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
         <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
@@ -94,12 +106,12 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
         </div>
       </section>
 
-      <section v-if="lesson.myth" class="lesson-myth mb-6">
+      <section v-if="lesson.myth && visible('myth')" class="lesson-myth mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.myth.heading }}</h2>
         <p>{{ lesson.myth.text }}</p>
       </section>
 
-      <section class="lesson-apply mb-6">
+      <section v-if="visible('apply')" class="lesson-apply mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
@@ -118,7 +130,7 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
         </div>
       </section>
 
-      <section class="lesson-close mb-6">
+      <section v-if="visible('close')" class="lesson-close mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.close }}</h2>
         <template v-if="lesson.bossFight">
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" />
@@ -130,6 +142,7 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
         <p v-else>{{ lesson.close }}</p>
       </section>
 
+      <template v-if="visible('sources')">
       <section class="lesson-sources mb-4">
         <h2 class="text-xl font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
@@ -161,6 +174,13 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
       <a :href="backHref" class="text-sage underline lesson-back">
         {{ lesson.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
+      </template>
+
+      <nav v-if="steps.length" class="lesson-steps flex justify-between mt-8">
+        <a v-if="stepIndex > 0" :href="stepHref(stepIndex - 1)" class="lesson-step-back px-6 py-2.5 rounded-md border border-border-control">← Back</a>
+        <span v-else />
+        <a v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover">Next →</a>
+      </nav>
     </template>
   </article>
 </template>

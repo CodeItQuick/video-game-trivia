@@ -3,7 +3,16 @@ import { lessonLinkFromLocation } from '../src/lesson-link';
 
 describe('lessonLinkFromLocation', () => {
   it('reads the lesson a link names', () => {
-    expect(lessonLinkFromLocation('?lesson=tool-selection')).toEqual({ kind: 'lesson', id: 'tool-selection' });
+    expect(lessonLinkFromLocation('?lesson=tool-selection')).toEqual({ kind: 'lesson', id: 'tool-selection', step: 1 });
+  });
+
+  it('reads the step a link names', () => {
+    expect(lessonLinkFromLocation('?lesson=a&step=4')).toEqual({ kind: 'lesson', id: 'a', step: 4 });
+  });
+
+  it('reads a zero, negative, fractional or non-numeric step as the first', () => {
+    expect(['0', '-2', '1.5', 'x'].map(step => lessonLinkFromLocation(`?lesson=a&step=${step}`)))
+      .toEqual([1, 1, 1, 1].map(step => ({ kind: 'lesson', id: 'a', step })));
   });
 
   it('answers none for an empty param', () => {
@@ -21,7 +30,7 @@ describe('lessonLinkFromLocation list', () => {
   });
 
   it('lets a lesson win over a list', () => {
-    expect(lessonLinkFromLocation('?lesson=a&lessons=b')).toEqual({ kind: 'lesson', id: 'a' });
+    expect(lessonLinkFromLocation('?lesson=a&lessons=b')).toEqual({ kind: 'lesson', id: 'a', step: 1 });
   });
 });
 

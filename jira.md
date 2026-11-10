@@ -24786,6 +24786,90 @@ adds no text that the ledger does not hold.
 
 ---
 
+### QUIZ-603 · Show a lesson with games as one page per step, with back and next
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `lesson-link.ts` reads `step`. `frontend/src/features/lessons/lesson-steps.ts` lists the steps of a lesson that has a game, a truth check, badges, a lineup, or a boss fight. `LessonPage.vue` shows one step, "Step N of M", and Back and Next links. A step out of range shows the first. The section heading names each step. Frontend 914/914.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-602. With six widgets
+on one page, `same-request-different-words` was "no longer really a blog
+page". The user asked for a series of separate pages, each a game, with back
+and next controls.
+
+`?lesson=<id>&step=<n>` opens one step. The steps are the sections the lesson
+has, in page order: the idea, each game, the why section, the evidence, the
+myth, the apply section, the close, and the sources. Back and next are plain
+links, so each step is its own page: it reloads, bookmarks, and works with the
+browser's back button. A header names the step and shows "Step N of M".
+
+**Assumption.** Only a lesson with at least one game becomes steps. The other
+lessons stay one page, because a paragraph split across pages gains nothing.
+
+**Acceptance Criteria:**
+- `lessonLinkFromLocation` reads `step`, defaulting to 1, and a step out of
+  range shows the first step
+- A lesson with a game shows one step at a time, with back on every step but
+  the first and next on every step but the last
+- A lesson with no game is unchanged
+
+---
+
+### QUIZ-604 · Add a gap guesser game to a lesson
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, testing every suggested game on
+`same-request-different-words`. Repeated information is accepted for now.
+
+A lesson can carry `gapGuesser`: rounds, each with a question, a slider range,
+the answer as a low and a high value, a unit, a claim, and a reveal. The reader
+sets a slider and locks the guess, then sees the answer and a score: 100 inside
+the answer range, and 4 points less for each unit away. As with a bars graphic,
+each answer value must be in the text of its claim.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a claim outside `claimIds`, an answer outside the
+  slider range, a low above a high, and an answer value missing from the claim
+  text
+- The game is its own step, after the show step
+- `same-request-different-words` carries three rounds
+
+---
+
+### QUIZ-605 · Add a detective case game to a lesson
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-604.
+
+A lesson can carry `detective`: a case, clue cards that each open to a fact,
+suspects, the index of the culprit, and a solution. The reader opens clues,
+then names a suspect, and sees the solution and how many clues it took. A clue
+that states a finding names its claim. A case with invented numbers is marked
+illustrative, as `show` is.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a clue claim outside `claimIds` and a culprit with
+  no such suspect
+- The game is its own step, after the evidence step
+- `same-request-different-words` carries one case
+
+---
+
+### QUIZ-606 · Add a ship-it game to a lesson
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-604. The takeaway of
+`same-request-different-words` is the one action that its five findings leave
+standing, so each finding can refute one tempting choice.
+
+A lesson can carry `shipIt`: a scenario and options. One option is the
+takeaway, and every other option names the claim that refutes it, with
+feedback. A wrong pick shows its refutation and leaves the other options
+standing. The right pick says that it is our conclusion and that no study
+tested it directly.
+
+**Acceptance Criteria:**
+- `lessonProblems` reports a refuting claim outside `claimIds`, and a game
+  where exactly one option is not the answer-with-no-claim
+- The game is its own step, after the apply step
+- `same-request-different-words` carries one round
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25392,3 +25476,7 @@ adds no text that the ledger does not hold.
 | QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | No        |
+| QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | No        |
+| QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | No        |

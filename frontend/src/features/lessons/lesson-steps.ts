@@ -1,0 +1,27 @@
+import type { LessonView } from './lesson-types';
+
+export type LessonStep = { key: string; title: string };
+
+/**
+ * The pages of a lesson that has a game, in page order. QUIZ-603. A lesson
+ * with no game reads as one page, so it has no steps.
+ */
+export function lessonSteps(lesson: LessonView): LessonStep[] {
+  const hasGame = Boolean(
+    lesson.game || lesson.truthCheck || lesson.bossFight || lesson.evidenceBadges || lesson.show.graphic.kind === 'lineup'
+  );
+  if (!hasGame) return [];
+
+  const steps: (LessonStep | false)[] = [
+    { key: 'idea', title: lesson.headings.idea },
+    Boolean(lesson.game) && { key: 'game', title: lesson.game?.heading ?? '' },
+    { key: 'show', title: lesson.headings.show },
+    { key: 'why', title: lesson.headings.why },
+    { key: 'evidence', title: lesson.headings.evidence },
+    Boolean(lesson.myth) && { key: 'myth', title: lesson.myth?.heading ?? '' },
+    { key: 'apply', title: lesson.headings.apply },
+    { key: 'close', title: lesson.headings.close },
+    { key: 'sources', title: 'Sources' },
+  ];
+  return steps.filter((step): step is LessonStep => step !== false);
+}

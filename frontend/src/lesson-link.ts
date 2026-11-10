@@ -4,7 +4,7 @@
  */
 export type LessonLink =
   | { kind: 'none' }
-  | { kind: 'lesson'; id: string }
+  | { kind: 'lesson'; id: string; step: number }
   | { kind: 'list'; area: string }
   | { kind: 'folklore'; area: string };
 
@@ -13,17 +13,20 @@ export function lessonLinkFromLocation(search: string): LessonLink {
   let requested: string | null;
   let area: string | null;
   let folklore: string | null;
+  let step: number;
   try {
     const params = new URLSearchParams(search);
     requested = params.get('lesson');
     area = params.get('lessons');
     folklore = params.get('folklore');
+    step = Number(params.get('step'));
   } catch {
     return { kind: 'none' };
   }
 
   // QUIZ-540. One lesson wins over the list of a branch.
-  if (requested) return { kind: 'lesson', id: requested };
+  // QUIZ-603. A missing or malformed step reads as the first.
+  if (requested) return { kind: 'lesson', id: requested, step: Number.isInteger(step) && step >= 1 ? step : 1 };
   if (area) return { kind: 'list', area };
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };

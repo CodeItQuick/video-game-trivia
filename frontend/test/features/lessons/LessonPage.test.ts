@@ -49,7 +49,12 @@ const LESSON = {
   trackId: 'ai-assisted-developer',
 };
 
-const mountLesson = () => mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection' });
+const GAME = {
+  heading: 'Paraphrase Roulette', question: 'Q', unit: '%', finding: 'F', claimId: 'agentic_coding-26', illustrative: true,
+  rounds: [{ task: 't', options: [{ text: 'A', value: 1 }, { text: 'B', value: 2 }] }],
+};
+
+const mountLesson = (step = 1) => mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', step });
 
 describe('LessonPage', () => {
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
@@ -88,7 +93,7 @@ describe('LessonPage', () => {
     const bossFight = { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' };
     mockFetchJson({ ...LESSON, close: undefined, bossFight, questions: [question] });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(6);
 
     expect(wrapper.find('.lesson-close .boss-question').text()).toBe('Which tool?');
     expect(wrapper.find('.lesson-not-covered').text()).toBe('This lesson does not cover memory. Read that lesson');
@@ -98,7 +103,7 @@ describe('LessonPage', () => {
   it('shows the why paragraphs as a truth check when the lesson has one', async () => {
     mockFetchJson({ ...LESSON, truthCheck: [{ statement: 'Many tools help.', verdict: 'False' }] });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(3);
 
     expect(wrapper.find('.lesson-why .truth-statement').text()).toBe('“Many tools help.”');
     expect(wrapper.findAll('.lesson-why > p')).toHaveLength(0);
@@ -147,17 +152,51 @@ describe('LessonPage', () => {
     ]);
   });
 
-  it('shows the game heading after the idea heading', async () => {
-    const game = {
-      heading: 'Paraphrase Roulette', question: 'Q', unit: '%', finding: 'F', claimId: 'agentic_coding-26', illustrative: true,
-      rounds: [{ task: 't', options: [{ text: 'A', value: 1 }, { text: 'B', value: 2 }] }],
-    };
-    mockFetchJson({ ...LESSON, game });
+  it('shows the game as its own step after the idea', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(2);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text()).slice(0, 3))
-      .toEqual(['The Problem', 'Paraphrase Roulette', 'What the Agent Sees']);
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Paraphrase Roulette']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 8');
+  });
+
+  it('links the step before and the step after', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    const wrapper = await mountLesson(2);
+
+    expect(wrapper.find('.lesson-step-back').attributes('href')).toBe('?lesson=tool-selection&step=1');
+    expect(wrapper.find('.lesson-step-next').attributes('href')).toBe('?lesson=tool-selection&step=3');
+  });
+
+  it('shows no back link on the first step and no next link on the last', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    const first = await mountLesson(1);
+    const last = await mountLesson(8);
+
+    expect(first.findAll('.lesson-step-back')).toHaveLength(0);
+    expect(last.findAll('.lesson-step-next')).toHaveLength(0);
+    expect(last.findAll('h2').map(heading => heading.text())).toEqual(['Sources']);
+  });
+
+  it('shows the first step for a step past the end', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    const wrapper = await mountLesson(40);
+
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Problem']);
+  });
+
+  it('shows a lesson with no game as one page with no step links', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.findAll('.lesson-steps, .lesson-step-count')).toHaveLength(0);
+    expect(wrapper.findAll('h2')).toHaveLength(7);
   });
 
   it('shows the paragraph above the apply steps and the closing paragraph', async () => {
