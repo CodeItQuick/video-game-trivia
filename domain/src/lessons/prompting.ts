@@ -475,6 +475,36 @@ export const sameRequestDifferentWords: Lesson = {
         { claimId: 'prompting-19', label: 'Clinical against general-purpose models' },
         { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
     ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team reworded the prompt of a support agent, and it answered ten test questions well. What do you do before you ship it?',
+        options: [
+            {
+                text: 'Ship it. Ten good answers are enough.', claimId: 'prompting-108',
+                feedback: 'The worst wording cannot be predicted in advance, and the best and the worst can differ by 45 points.',
+            },
+            {
+                text: 'Move to a larger model, which ignores wording.', claimId: 'prompting-107',
+                feedback: 'Larger models are steadier, but pockets of variability remain at every difficulty level.',
+            },
+            {
+                text: 'Fine-tune the model for prompt robustness.', claimId: 'prompting-109',
+                feedback: 'After robustness training, 40 to 57 percent of the gap stayed.',
+            },
+            {
+                text: 'Use a model tuned for the support domain.', claimId: 'prompting-19',
+                feedback: 'Clinical models were more brittle to rewording than general ones. Domain tuning is not robustness tuning.',
+            },
+            {
+                text: 'Pay for a proprietary model.', claimId: 'prompting-110',
+                feedback: 'Proprietary multimodal models were more sensitive to wording than open ones.',
+            },
+            {
+                text: 'Run the request in a few wordings of your own and look at the spread.',
+                feedback: 'The spread shows how far the wording alone moves your score.',
+            },
+        ],
+    },
     detective: {
         heading: 'Detective Case',
         case: 'Your eval score fell from 81 to 66 percent overnight. Someone reworded the prompt that day. Find the cause.',

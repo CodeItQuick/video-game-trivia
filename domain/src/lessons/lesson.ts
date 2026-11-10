@@ -50,6 +50,12 @@ export type Detective = {
     illustrative: boolean;
 };
 
+/**
+ * The reader picks how to ship. Exactly one option has no claim: the takeaway, which no study
+ * tested. Every other option names the claim that refutes it. QUIZ-606.
+ */
+export type ShipIt = { heading: string; scenario: string; options: { text: string; claimId?: string; feedback: string }[] };
+
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
@@ -71,6 +77,7 @@ export type Lesson = {
     game?: Game;
     gapGuesser?: GapGuesser;
     detective?: Detective;
+    shipIt?: ShipIt;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */

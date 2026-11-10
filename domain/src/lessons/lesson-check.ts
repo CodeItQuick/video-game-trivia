@@ -61,6 +61,7 @@ export function lessonProblems(
             ...(lesson.game ? [lesson.game.claimId] : []),
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
+            ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
             ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
@@ -90,6 +91,8 @@ export function lessonProblems(
         if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
         const detective = lesson.detective;
         if (detective && !detective.suspects[detective.culprit]) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
+        const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
+        if (answers !== undefined && answers !== 1) problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
 
         // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
         if (lesson.evidenceBadges) {

@@ -5,6 +5,7 @@ import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import GapGuesser from './GapGuesser.vue';
 import DetectiveCase from './DetectiveCase.vue';
+import ShipItGame from './ShipItGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
@@ -135,6 +136,8 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
           <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
         </div>
       </section>
+
+      <ShipItGame v-if="lesson.shipIt && visible('shipIt')" :ship-it="lesson.shipIt" />
 
       <section v-if="visible('close')" class="lesson-close mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.close }}</h2>

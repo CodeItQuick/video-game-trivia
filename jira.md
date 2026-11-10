@@ -24853,7 +24853,8 @@ illustrative, as `show` is.
 ---
 
 ### QUIZ-606 · Add a ship-it game to a lesson
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ShipIt` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a refuting claim outside `claimIds` and a count of options with no claim other than 1. `frontend/src/features/lessons/ShipItGame.vue` sorts the options, strikes out a wrong pick with its refutation, and ships on the takeaway with the "no study tested it" note. It is its own step after the apply step. `same-request-different-words` has six options: five refuted by prompting-19, 107, 108, 109 and 110, and the takeaway. Domain 575/575, frontend 927/927.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-604. The takeaway of
 `same-request-different-words` is the one action that its five findings leave
 standing, so each finding can refute one tempting choice.
@@ -25481,4 +25482,4 @@ tested it directly.
 | QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
-| QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | No        |
+| QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | Yes       |

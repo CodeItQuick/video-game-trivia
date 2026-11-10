@@ -179,6 +179,15 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Detective Case']);
   });
 
+  it('shows the ship-it game as its own step after the apply step', async () => {
+    const shipIt = { heading: 'Ship It', scenario: 'S', options: [{ text: 'Run it.', feedback: 'F' }] };
+    mockFetchJson({ ...LESSON, shipIt });
+
+    const wrapper = await mountLesson(6);
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Ship It']);
+  });
+
   it('links the step before and the step after', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 

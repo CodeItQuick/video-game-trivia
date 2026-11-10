@@ -287,6 +287,11 @@ and the index of the culprit. A clue that states a finding names its claim. Give
 the other clues the facts that rule out each wrong suspect, so the case is
 solvable from the clues alone. Mark a case with invented numbers illustrative.
 
+A lesson can carry a `shipIt` game (QUIZ-606): a scenario and options. Exactly
+one option has no claim, and it is the takeaway. Every other option is a
+tempting choice, with the claim that refutes it and one sentence of feedback.
+Use it when each finding of the lesson rules out one choice.
+
 ### 5. Check each sentence against its row
 
 Read each sentence beside its claim row and its boundary. List each sentence that

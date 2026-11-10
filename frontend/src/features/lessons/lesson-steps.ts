@@ -8,7 +8,7 @@ export type LessonStep = { key: string; title: string };
  */
 export function lessonSteps(lesson: LessonView): LessonStep[] {
   const hasGame = Boolean(
-    lesson.game || lesson.gapGuesser || lesson.detective || lesson.truthCheck || lesson.bossFight || lesson.evidenceBadges || lesson.show.graphic.kind === 'lineup'
+    lesson.game || lesson.gapGuesser || lesson.detective || lesson.shipIt || lesson.truthCheck || lesson.bossFight || lesson.evidenceBadges || lesson.show.graphic.kind === 'lineup'
   );
   if (!hasGame) return [];
 
@@ -22,6 +22,7 @@ export function lessonSteps(lesson: LessonView): LessonStep[] {
     Boolean(lesson.detective) && { key: 'detective', title: lesson.detective?.heading ?? '' },
     Boolean(lesson.myth) && { key: 'myth', title: lesson.myth?.heading ?? '' },
     { key: 'apply', title: lesson.headings.apply },
+    Boolean(lesson.shipIt) && { key: 'shipIt', title: lesson.shipIt?.heading ?? '' },
     { key: 'close', title: lesson.headings.close },
     { key: 'sources', title: 'Sources' },
   ];

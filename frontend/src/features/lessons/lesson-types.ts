@@ -44,6 +44,10 @@ export type Detective = {
   illustrative: boolean;
 };
 
+export type ShipItOption = { text: string; claimId?: string; feedback: string };
+
+export type ShipIt = { heading: string; scenario: string; options: ShipItOption[] };
+
 export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
 export type Verdict = 'True' | 'False' | 'Partly';
@@ -86,6 +90,7 @@ export type LessonView = {
   game?: Game;
   gapGuesser?: GapGuesser;
   detective?: Detective;
+  shipIt?: ShipIt;
   applyIntro: string;
   apply: ApplyStep[];
   close?: string;

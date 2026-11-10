@@ -302,6 +302,26 @@ describe('lessonProblems detective', () => {
     });
 });
 
+describe('lessonProblems ship it', () => {
+    const shipIt = { heading: 'S', scenario: 'X', options: [{ text: 'A', claimId: 'a-1', feedback: 'F' }, { text: 'B', feedback: 'G' }] };
+
+    it('accepts a game with one option that has no claim', () => {
+        expect(lessonProblems([{ ...valid, shipIt }], citations)).toEqual([]);
+    });
+
+    it('reports a refuting claim that is not in claimIds, and a game with no answer', () => {
+        const options = [{ text: 'A', claimId: 'b-1', feedback: 'F' }];
+        expect(lessonProblems([{ ...valid, shipIt: { ...shipIt, options } }], citations))
+            .toEqual(['valid: b-1 is used but not in claimIds', 'valid: ship it has 0 options with no claim, not 1']);
+    });
+
+    it('reports a game with two options that have no claim', () => {
+        const options = [{ text: 'A', feedback: 'F' }, { text: 'B', feedback: 'G' }];
+        expect(lessonProblems([{ ...valid, shipIt: { ...shipIt, options } }], citations))
+            .toEqual(['valid: ship it has 2 options with no claim, not 1']);
+    });
+});
+
 describe('sentenceCount', () => {
     it('ends a sentence at a period, a question mark or an exclamation mark before a space', () => {
         expect(sentenceCount('It rose. Did it hold? It held!')).toBe(3);
