@@ -1154,7 +1154,7 @@ export const choosingFewShotExamples: Lesson = {
         why: 'Choice, Order and Model Size',
         evidence: 'How Firm This Is',
         apply: 'Picking Your Examples',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'You have a prompt that works, and you want to add a few examples of the task. Which ones do you pick, and in what order do they go? Does the choice matter at all, or is one example as good as another? This lesson opens the lessons on instructions and examples, and it looks at what the rows found about the choice and the order of few-shot examples. The rows measured models from GPT-2 in 2021 to several models in 2025, so each finding carries its year.',
     show: {
@@ -1179,22 +1179,115 @@ export const choosingFewShotExamples: Lesson = {
         'Does a careful choice pay off on every model? In 2022, the gain from carefully selected examples shrank as the models grew. A learned selection policy gave 5.8 percent on GPT-2 and less on larger GPT-3 models. That work predates instruction tuning, so the ledger takes the direction as the claim and not the size.',
         'What about code? In a 2023 study of code summarization, bug fixing and program synthesis, the choice, the order and the number of examples all changed results a great deal. Well-built examples beat simple ones by 9.9 percent BLEU-4 or more. The row does not name the models, because the abstract of the study does not, so this lesson gives the year.',
     ],
-    evidence: [
+    truthCheck: [
+        { statement: 'Which examples go into a few-shot prompt barely changes the score.', verdict: 'False' },
+        { statement: 'Examples similar to the test input beat examples chosen at random.', verdict: 'True' },
         {
-            text: 'How firm is this? The ledger grades two findings strong. The order result rests on four independent lines of work from 2021 to 2025, and the similar-examples result rests on GPT, OPT and instruction-tuned models in 2023 and a 2024 study. The ledger grades the other three findings moderate: open models on SuperGLUE tasks in 2023, GPT-2 and GPT-3 in 2022, and one code study published in two versions in 2023. The code row names no model, so this lesson gives its year.',
+            statement: 'Reordering the same examples can move accuracy from near chance to near state of the art.',
+            verdict: 'True',
+        },
+        {
+            statement: 'The gain from a careful choice of examples grows with the size of the model.',
+            verdict: 'False',
+        },
+        {
+            statement: 'For code tasks, the choice of examples matters, but their order does not.',
+            verdict: 'Partly',
         },
     ],
-    applyIntro: 'So how do you pick and order your examples? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-95', label: 'Most against least helpful examples' },
+        { claimId: 'prompting-94', label: 'Similar against random examples' },
+        { claimId: 'prompting-93', label: 'The order of the examples' },
+        { claimId: 'prompting-98', label: 'Selection gains and model size' },
+        { claimId: 'prompting-146', label: 'Examples for code tasks' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'You must add five examples to a classification prompt for a large model. Which plan do you ship?',
+        options: [
+            {
+                text: 'Pick five examples at random. Any five will do.',
+                claimId: 'prompting-94',
+                feedback: 'Examples similar to the test input beat examples chosen at random.',
+            },
+            {
+                text: 'Pick five similar examples, in any order. The order does not matter.',
+                claimId: 'prompting-93',
+                feedback: 'Reordering the same examples moved accuracy from near chance to near state of the art on some tasks.',
+            },
+            {
+                text: 'Train a selection policy, which gains most on a large model.',
+                claimId: 'prompting-98',
+                feedback: 'The gain from careful selection shrank as models grew, from GPT-2 to larger GPT-3 models.',
+            },
+            {
+                text: 'Keep the examples and their order in the prompt file, so that a change to either shows up in review.',
+                feedback: 'Both the choice and the order moved accuracy, so a change to either one deserves a review.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'You reordered the five examples of a classification prompt so that they read better, and accuracy fell from 82 to 51 percent. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The model log', text: 'The model version is pinned, and it did not change.' },
+            { label: 'The test set', text: 'The 400 test inputs are the same files as before.' },
+            {
+                label: 'The prompt diff',
+                text: 'The five examples are the same five, word for word. Only their order changed.',
+            },
+            {
+                label: 'The order study',
+                claimId: 'prompting-93',
+                text: 'Reordering the same examples moved accuracy from near chance to near state of the art on some tasks.',
+            },
+            { label: 'The recency study', claimId: 'prompting-95', text: 'The last example weighs most.' },
+        ],
+        suspects: ['A new model version', 'Changed test data', 'New, worse examples', 'The order of the examples'],
+        culprit: 3,
+        solution: 'The order of the examples. The model, the data and the examples did not change, and the order alone can move accuracy a long way.',
+    },
+    applyIntro: 'So how do you pick and order your examples? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Choose few-shot examples that are similar to the test input rather than at random, which won on GPT, OPT and instruction-tuned models in 2023.', claimId: 'prompting-94' },
-        { text: 'Expect the choice of examples to matter a great deal, as the most and least helpful differed by up to 16.3 points on 2023 open models.', claimId: 'prompting-95' },
-        { text: 'Expect the last example to weigh most, as a recency bias did in that 2023 study.', claimId: 'prompting-95' },
-        { text: 'Choose the order of your examples with care, since choosing the order gained 6 to 10.5 points on several models in 2025.', claimId: 'prompting-93' },
-        { text: 'Expect a smaller gain from careful selection on a larger model, as the gain shrank from GPT-2 to larger GPT-3 models in 2022.', claimId: 'prompting-98' },
-        { text: 'For a code task, expect the choice, order and number of examples to change results a great deal, as in a 2023 study of code summarization, bug fixing and program synthesis.', claimId: 'prompting-146' },
+        {
+            text: 'Choose few-shot examples that are similar to the test input rather than at random, which won on GPT, OPT and instruction-tuned models in 2023.',
+            claimId: 'prompting-94',
+            headline: 'Choose examples similar to the input',
+        },
+        {
+            text: 'Expect the choice of examples to matter a great deal, as the most and least helpful differed by up to 16.3 points on 2023 open models.',
+            claimId: 'prompting-95',
+            headline: 'Expect the choice to matter a great deal',
+        },
+        {
+            text: 'Expect the last example to weigh most, as a recency bias did in that 2023 study.',
+            claimId: 'prompting-95',
+            headline: 'Expect the last example to weigh most',
+        },
+        {
+            text: 'Choose the order of your examples with care, since choosing the order gained 6 to 10.5 points on several models in 2025.',
+            claimId: 'prompting-93',
+            headline: 'Choose the order with care',
+        },
+        {
+            text: 'Expect a smaller gain from careful selection on a larger model, as the gain shrank from GPT-2 to larger GPT-3 models in 2022.',
+            claimId: 'prompting-98',
+            headline: 'Expect a smaller selection gain on larger models',
+        },
+        {
+            text: 'For a code task, expect the choice, order and number of examples to change results a great deal, as in a 2023 study of code summarization, bug fixing and program synthesis.',
+            claimId: 'prompting-146',
+            headline: 'Expect code tasks to be sensitive too',
+        },
         { text: 'Keep your examples and their order in the prompt file, so that a change to either one shows up in review.' },
     ],
-    close: 'On 2023 open models, the most and least helpful examples differed by up to 16.3 points, and in work from 2023 and 2024, examples similar to the test input beat random ones. From 2021 to 2025, reordering the same examples moved accuracy from near chance to near state of the art on some tasks. The gain from careful selection shrank from GPT-2 to larger GPT-3 models in 2022. In a 2023 study, code tasks were sensitive to the choice, order and number of examples. This lesson does not cover what the examples teach a model, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover what the examples teach a model.',
+        seeLessonId: 'what-examples-teach',
+    },
 };
 
 export const whatExamplesTeach: Lesson = {
@@ -1208,7 +1301,7 @@ export const whatExamplesTeach: Lesson = {
         why: 'Labels, Tasks and Mappings',
         evidence: 'How Firm This Is',
         apply: 'Writing Examples With This in Mind',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
     show: {
@@ -1238,20 +1331,98 @@ export const whatExamplesTeach: Lesson = {
         'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The row gives the reason: the examples located a known task more than they taught a new one. The ledger notes that the later 2023 work measured those two effects separately.',
         'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. So the GPT-3 result from 2021 and this result point in different directions, and no row tests the two against each other. This lesson states both and does not pick one.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all four findings moderate. The label result covers 12 models including GPT-3 on classification and multiple choice in 2022, and the two-ways result covers the GPT-3, LLaMA and OPT families in 2023. The zero-shot result covers GPT-3 in 2021. The sensitivity result covers Llama 2, Llama 3, Mistral and OLMo models in 2024.',
-        },
+    truthCheck: [
+        { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
+        { statement: 'More examples help a model recognize which task you mean.', verdict: 'False' },
+        { statement: 'A well-written zero-shot prompt can beat a few-shot prompt.', verdict: 'True' },
+        { statement: 'Adding one example removes a model\'s sensitivity to the prompt.', verdict: 'Partly' },
     ],
-    applyIntro: 'So how do you write examples with this in mind? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-142', label: 'Random labels in examples' },
+        { claimId: 'prompting-143', label: 'Task recognition against new mappings' },
+        { claimId: 'prompting-150', label: 'Zero-shot against few-shot on GPT-3' },
+        { claimId: 'prompting-17', label: 'One exemplar and prompt sensitivity' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your few-shot classifier has ten examples, and a reviewer found that two of their labels are wrong. What do you do?',
+        options: [
+            {
+                text: 'Rewrite all ten examples, because label errors wreck the gain.',
+                claimId: 'prompting-142',
+                feedback: 'Random labels barely hurt, while the label space, the input distribution and the format drove the gain.',
+            },
+            {
+                text: 'Add 40 more examples, so that the model recognizes the task better.',
+                claimId: 'prompting-143',
+                feedback: 'Recognizing the task did not improve with more examples or with model size.',
+            },
+            {
+                text: 'Drop all the examples, since they only add noise.',
+                claimId: 'prompting-17',
+                feedback: 'Even one exemplar almost always reduced prompt sensitivity substantially.',
+            },
+            {
+                text: 'Fix the two labels, and measure the score and its spread across rewordings, with and without the examples.',
+                feedback: 'The examples can move both the score and how much it moves, so measure both.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'You corrected every wrong label in your few-shot examples, and the score barely moved. Your teammate expected a large gain. Find the reason.',
+        illustrative: true,
+        clues: [
+            { label: 'The test set', text: 'The test inputs are the same files as before the fix.' },
+            {
+                label: 'The grader',
+                text: 'The grader is an exact-match script, so it scores one answer the same way each time.',
+            },
+            {
+                label: 'An earlier change',
+                text: 'Last month, a change to the input format of the same examples moved the score a lot.',
+            },
+            {
+                label: 'The label study',
+                claimId: 'prompting-142',
+                text: 'Random labels barely hurt, while the label space, the input distribution and the format drove the gain.',
+            },
+        ],
+        suspects: [
+            'Changed test data',
+            'A noisy grader',
+            'The model ignores the examples',
+            'Label correctness matters little',
+        ],
+        culprit: 3,
+        solution: 'Label correctness matters little. The data and the grader did not change, the model did react to the format of the examples, and correct labels were not what drove the gain.',
+    },
+    applyIntro: 'So how do you write examples with this in mind? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.', claimId: 'prompting-142' },
-        { text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.', claimId: 'prompting-143' },
-        { text: 'Try a well-written zero-shot prompt as well, since one can beat a few-shot prompt, as on GPT-3 in 2021.', claimId: 'prompting-150' },
-        { text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on Llama 2, Llama 3, Mistral and OLMo models in 2024.', claimId: 'prompting-17' },
+        {
+            text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.',
+            claimId: 'prompting-142',
+            headline: 'Expect format and inputs to matter more than labels',
+        },
+        {
+            text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.',
+            claimId: 'prompting-143',
+            headline: 'Expect more examples to help mappings, not recognition',
+        },
+        {
+            text: 'Try a well-written zero-shot prompt as well, since one can beat a few-shot prompt, as on GPT-3 in 2021.',
+            claimId: 'prompting-150',
+            headline: 'Try a well-written zero-shot prompt too',
+        },
+        {
+            text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on Llama 2, Llama 3, Mistral and OLMo models in 2024.',
+            claimId: 'prompting-17',
+            headline: 'Expect one example to reduce sensitivity',
+        },
         { text: 'If you compare a zero-shot prompt with a few-shot one, measure both the score and how much the score moves across rewordings.' },
     ],
-    close: 'In 2022, on 12 models including GPT-3, random labels in few-shot examples barely hurt, and the label space, the input distribution and the format drove the gain. In 2023, recognizing the task did not improve with more examples or size on the GPT-3, LLaMA and OPT families, while learning a new mapping did. On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. On Llama 2, Llama 3, Mistral and OLMo models in 2024, even one exemplar almost always reduced prompt sensitivity substantially. This lesson does not cover how many examples to use, because the next lesson covers that.',
+    bossFight: { notCovered: 'This lesson does not cover how many examples to use.', seeLessonId: 'how-many-examples' },
 };
 
 export const howManyExamples: Lesson = {
@@ -1265,22 +1436,42 @@ export const howManyExamples: Lesson = {
         why: 'Few, Many and Very Many',
         evidence: 'How Firm This Is',
         apply: 'Setting the Count',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'How many examples go in a few-shot prompt? Is it one, three, ten, or the thousands that a long context window now holds? Is there a number that works for every task? This lesson looks at what the rows found when they changed the count, from one example to about 2,000 and more. The rows measured models from 2023 to 2025, including Gemini-class frontier models, GPT-4o, Gemini 1.5 Pro and Llama 3.2-Vision.',
     show: {
         illustrative: false,
         alt: 'On Gemini-class frontier models in 2024, hundreds or thousands of examples beat a few. On several long-context models in 2024, performance kept rising on tasks with many labels. On 14 multimodal datasets in 2024, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, and Llama 3.2-Vision did not benefit. On 12 long-context models in 2024, classification and summarization gained, and translation and reasoning showed no clear trend. On 2023 models, one correct example can beat a full set. In a 2025 study on open models, whether one example beat none depended on which example.',
         graphic: {
-            kind: 'table',
-            columns: ['Setting', 'What more examples did', 'Models and year'],
-            rows: [
-                ['Hundreds or thousands of examples in a long context', 'Beat a few, with significant gains across tasks, and approached fine-tuning', 'Gemini-class frontier models, 2024'],
-                ['Thousands of examples on tasks with many labels', 'Performance kept rising, and order mattered less', 'Several long-context models, 2024'],
-                ['Up to about 2,000 multimodal examples', 'GPT-4o and Gemini 1.5 Pro kept improving, and Llama 3.2-Vision did not benefit', '14 multimodal datasets, 2024'],
-                ['More examples on different tasks', 'Classification and summarization gained, and translation and reasoning showed no clear trend', '12 long-context models, 2024'],
-                ['A full set of correct examples on chain-of-thought tasks', 'One correct example can beat the full set', '2023 models'],
-                ['One example against none', 'Whether one beat none depended on which example', 'Open models, 2025'],
+            kind: 'lineup',
+            prompt: 'Sort each finding. Did more examples give a gain, or no gain or no clear trend?',
+            bins: ['Gained', 'No gain or no clear trend'],
+            cards: [
+                {
+                    label: 'Hundreds or thousands of examples, on Gemini-class frontier models',
+                    bin: 0,
+                    result: 'Beat a few, with significant gains across tasks, and approached fine-tuning. 2024.',
+                },
+                {
+                    label: 'More examples, on translation and reasoning',
+                    bin: 1,
+                    result: 'No clear trend, while classification and summarization gained. 12 long-context models, 2024.',
+                },
+                {
+                    label: 'Thousands of examples, on tasks with many labels',
+                    bin: 0,
+                    result: 'Performance kept rising, and order mattered less. Several long-context models, 2024.',
+                },
+                {
+                    label: 'A full set of correct examples, against one, on chain-of-thought tasks',
+                    bin: 1,
+                    result: 'One correct example can beat the full set, and more correct examples can lower accuracy. 2023 models.',
+                },
+                {
+                    label: 'Up to about 2,000 examples, on Llama 3.2-Vision',
+                    bin: 1,
+                    result: 'It did not benefit, while GPT-4o and Gemini 1.5 Pro kept improving. 14 multimodal datasets, 2024.',
+                },
             ],
         },
     },
@@ -1290,27 +1481,95 @@ export const howManyExamples: Lesson = {
         'What changes at that scale? On several long-context models in 2024, with thousands of examples, performance kept rising on tasks with many labels. The order of the examples mattered less, and grouping examples with the same label hurt. In that work, retrieval of examples won at short lengths and lost its edge as the examples grew. The lesson on choosing few-shot examples covers the choice and the order of a few.',
         'Does every model and every task gain? In 2024, on 14 multimodal datasets, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, while Llama 3.2-Vision, an open multimodal model, did not benefit. That result covers multimodal datasets only. On 12 long-context models in 2024, whether more examples helped depended on the task. Classification and summarization gained, while translation and reasoning showed no clear trend.',
     ],
-    evidence: [
+    truthCheck: [
+        { statement: 'A rule of thumb for the number of examples holds across tasks.', verdict: 'False' },
         {
-            text: 'How firm is this? The ledger grades all six findings moderate. The many-shot gains cover Gemini-class frontier models in 2024, the long-context results cover several models and 12 models in 2024, and the multimodal result covers 14 datasets in 2024. The one-beats-none result is a 2025 study on open models, and the one-correct-example result is one study on 2023 models, published in two versions. The rows measure different settings, so the table above gives the models and the year for each one.',
+            statement: 'With a long context, hundreds or thousands of examples can beat a few.',
+            verdict: 'True',
         },
+        {
+            statement: 'With thousands of examples, order matters less and grouping examples by label helps.',
+            verdict: 'Partly',
+        },
+        { statement: 'Every model and every task gains from more examples.', verdict: 'False' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-96', label: 'Rules of thumb for example counts' },
+        { claimId: 'prompting-141', label: 'One correct example against a set' },
+        { claimId: 'prompting-97', label: 'Many-shot prompting on Gemini-class models' },
+        { claimId: 'prompting-144', label: 'Thousands of examples in long context' },
+        { claimId: 'prompting-145', label: 'Up to 2,000 multimodal examples' },
+        { claimId: 'prompting-157', label: 'The task decides whether more helps' },
     ],
     myth: {
         claimId: 'prompting-125',
         heading: 'The Myth of More Is Better',
         text: 'The belief goes like this: more few-shot examples always give a better result. If three help, ten help more. The ledger searched for this belief and found it contradicted. A 2023 study names the belief that example count tracks performance and finds that it does not always hold, and another finds that one correct example beats the full set. A 2024 benchmark of frontier models found that more demonstrations often had little effect.',
     },
-    applyIntro: 'So how many examples do you use? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your prompt has three examples. A teammate says that ten is the right number for every task. What do you do?',
+        options: [
+            {
+                text: 'Use ten. The rule of thumb holds.',
+                claimId: 'prompting-96',
+                feedback: 'Rules of thumb for the number of examples did not generalize in a 2025 study on open models.',
+            },
+            {
+                text: 'Use as many as fit, since more examples help every task.',
+                claimId: 'prompting-157',
+                feedback: 'Classification and summarization gained, while translation and reasoning showed no clear trend.',
+            },
+            {
+                text: 'Add more correct examples. Correct ones cannot hurt.',
+                claimId: 'prompting-141',
+                feedback: 'One correct example can beat a full set, and adding more correct examples can lower accuracy.',
+            },
+            {
+                text: 'Measure your own task at a few counts, such as one, a handful and many.',
+                feedback: 'The rows found no count that works everywhere, so your own task decides.',
+            },
+        ],
+    },
+    applyIntro: 'So how many examples do you use? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect a rule of thumb for the number of examples not to generalize, as whether one example beat none depended on which example in a 2025 study on open models.', claimId: 'prompting-96' },
-        { text: 'Expect that one correct example can beat a full set of examples, and that more correct examples can lower accuracy, as on chain-of-thought tasks with 2023 models.', claimId: 'prompting-141' },
-        { text: 'With a long context window, expect hundreds or thousands of examples to beat a few at a cost that rises linearly, as on Gemini-class frontier models in 2024.', claimId: 'prompting-97' },
-        { text: 'With thousands of examples, expect order to matter less and grouping same-label examples to hurt, as on several long-context models in 2024.', claimId: 'prompting-144' },
-        { text: 'Expect models to differ in whether they keep improving with more examples, as GPT-4o and Gemini 1.5 Pro did up to about 2,000 examples in 2024 and Llama 3.2-Vision did not.', claimId: 'prompting-145' },
-        { text: 'Expect the task to decide whether more examples help, as classification and summarization gained and translation and reasoning showed no clear trend on 12 long-context models in 2024.', claimId: 'prompting-157' },
+        {
+            text: 'Expect a rule of thumb for the number of examples not to generalize, as whether one example beat none depended on which example in a 2025 study on open models.',
+            claimId: 'prompting-96',
+            headline: 'Do not trust a rule of thumb for the count',
+        },
+        {
+            text: 'Expect that one correct example can beat a full set of examples, and that more correct examples can lower accuracy, as on chain-of-thought tasks with 2023 models.',
+            claimId: 'prompting-141',
+            headline: 'Know that one example can beat a full set',
+        },
+        {
+            text: 'With a long context window, expect hundreds or thousands of examples to beat a few at a cost that rises linearly, as on Gemini-class frontier models in 2024.',
+            claimId: 'prompting-97',
+            headline: 'Expect many-shot gains, at a linear cost',
+        },
+        {
+            text: 'With thousands of examples, expect order to matter less and grouping same-label examples to hurt, as on several long-context models in 2024.',
+            claimId: 'prompting-144',
+            headline: 'Expect order to matter less at thousands',
+        },
+        {
+            text: 'Expect models to differ in whether they keep improving with more examples, as GPT-4o and Gemini 1.5 Pro did up to about 2,000 examples in 2024 and Llama 3.2-Vision did not.',
+            claimId: 'prompting-145',
+            headline: 'Expect models to differ as examples grow',
+        },
+        {
+            text: 'Expect the task to decide whether more examples help, as classification and summarization gained and translation and reasoning showed no clear trend on 12 long-context models in 2024.',
+            claimId: 'prompting-157',
+            headline: 'Expect the task to decide',
+        },
         { text: 'Measure your own task at a few counts, such as one, a handful and many, before you settle on one.' },
     ],
-    close: 'In a 2025 study on open models, rules of thumb for how many examples to use did not generalize, and whether one example beat none depended on which example. On 2023 models, one correct example can beat a full set. On Gemini-class frontier models in 2024, hundreds or thousands of examples beat a few, at a cost that rose linearly. In 2024, GPT-4o and Gemini 1.5 Pro kept improving up to about 2,000 multimodal examples while Llama 3.2-Vision did not, and on 12 long-context models classification and summarization gained while translation and reasoning showed no clear trend. This lesson does not cover how many rules a prompt holds, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how many rules a prompt holds.',
+        seeLessonId: 'how-many-rules-a-prompt-holds',
+    },
 };
 
 export const howManyRulesPromptHolds: Lesson = {
@@ -1324,7 +1583,7 @@ export const howManyRulesPromptHolds: Lesson = {
         why: 'Count, Conflict and Phrasing',
         evidence: 'How Firm This Is',
         apply: 'Writing a Prompt With Many Rules',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Your system prompt started with five rules. Then you added a sixth after a bad answer, three more after a review, and now the count is a guess. Does each new rule cost you anything, or does the model keep them all? This lesson looks at what the rows found when they stacked rules and instructions in one prompt, and at ways of writing instructions that helped. The rows measured GPT-3-series models in 2021, several models in a 2023 study, five models in one 2026 study, and Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in another.',
     show: {
@@ -1347,22 +1606,113 @@ export const howManyRulesPromptHolds: Lesson = {
         'So how do you phrase an instruction? In 2021, on GPT-3-series models across 12 tasks, reframing an instruction improved few-shot performance by 12.5 percent. The reframing split a complex task into simpler ones or itemized its steps. Reframed instructions also cut the number of examples needed.',
         'A second change adds a fixed prefix in front of the task. A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The row does not name the models, so this lesson gives the year of the study. The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
     ],
-    evidence: [
+    truthCheck: [
+        { statement: 'Full compliance fell to zero by 80 rules for every model tested.', verdict: 'True' },
+        { statement: 'Compliance falls in a straight line as you stack instructions.', verdict: 'False' },
         {
-            text: 'How firm is this? The ledger grades all four findings moderate. The rule-count result is one controlled study of five 2026 models, and the stacking result covers Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026. The reframing result covers GPT-3-series models across 12 tasks in 2021. The prefix result covers several base and instruction-tuned models in 2023, and its row names no model, so this lesson gives the study year.',
+            statement: 'Splitting a complex task into simpler ones improved few-shot performance.',
+            verdict: 'True',
+        },
+        {
+            statement: 'A fixed instruction prefix helped instruction-tuned models more than base models.',
+            verdict: 'False',
         },
     ],
-    applyIntro: 'So how do you write a prompt that holds many rules? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-35', label: '10 to 160 rules in a prompt' },
+        { claimId: 'prompting-174', label: 'Up to 20 stacked constraints' },
+        { claimId: 'prompting-175', label: 'Reframed instructions on GPT-3-series models' },
+        { claimId: 'prompting-176', label: 'A fixed, task-agnostic instruction prefix' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your system prompt holds 90 rules, and the model breaks some of them. A teammate wants to add ten more to cover the gaps. What do you do?',
+        options: [
+            {
+                text: 'Add the ten rules. More rules cover more cases.',
+                claimId: 'prompting-35',
+                feedback: 'Fully compliant responses fell to zero by 80 rules, for every model, format and placement tested.',
+            },
+            {
+                text: 'Add them. Each rule costs only a little compliance, at a steady rate.',
+                claimId: 'prompting-174',
+                feedback: 'Compliance fell non-linearly, from about 96 percent to as low as 20 percent, because some instructions cannot be satisfied together.',
+            },
+            {
+                text: 'Fold the new rules into one long compound instruction.',
+                claimId: 'prompting-175',
+                feedback: 'Splitting a complex task into simpler ones or itemizing its steps improved few-shot performance by 12.5 percent.',
+            },
+            {
+                text: 'Keep a list of the rules, and test the ones you depend on after each new rule goes in.',
+                feedback: 'The test shows what each new rule cost the rules that you depend on.',
+            },
+        ],
+    },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Rules in a system prompt grew from 10 to 160. By how many rules did fully compliant responses fall to zero?',
+                min: 10,
+                max: 160,
+                low: 80,
+                high: 80,
+                unit: ' rules',
+                claimId: 'prompting-35',
+                reveal: 'By 80 rules, for every model, format and placement tested.',
+            },
+            {
+                question: 'With up to 20 stacked constraints, how low did compliance fall?',
+                min: 0,
+                max: 100,
+                low: 20,
+                high: 20,
+                unit: '%',
+                claimId: 'prompting-174',
+                reveal: 'As low as 20 percent, from about 96 percent.',
+            },
+        ],
+    },
+    applyIntro: 'So how do you write a prompt that holds many rules? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect full compliance to fall as the rules in a system prompt grow, as it fell to zero by 80 rules for every model, format and placement in a 2026 study of five models.', claimId: 'prompting-35' },
-        { text: 'Expect the placement of your rules to matter at least as much as their format, in a direction that was model-specific in that 2026 study.', claimId: 'prompting-35' },
-        { text: 'Expect compliance to fall non-linearly as you stack instructions, from about 96 percent to as low as 20 percent, as on Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026.', claimId: 'prompting-174' },
-        { text: 'With a weaker model, try a one-call rewrite of the stacked prompt, which helped weaker models by up to 11 points in that 2026 study.', claimId: 'prompting-174' },
-        { text: 'Reframe a complex instruction by splitting the task into simpler ones or itemizing its steps, which improved few-shot performance by 12.5 percent on GPT-3-series models in 2021.', claimId: 'prompting-175' },
-        { text: 'Try a fixed, task-agnostic instruction prefix, which improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones in a 2023 study.', claimId: 'prompting-176' },
+        {
+            text: 'Expect full compliance to fall as the rules in a system prompt grow, as it fell to zero by 80 rules for every model, format and placement in a 2026 study of five models.',
+            claimId: 'prompting-35',
+            headline: 'Expect compliance to fall as rules grow',
+        },
+        {
+            text: 'Expect the placement of your rules to matter at least as much as their format, in a direction that was model-specific in that 2026 study.',
+            claimId: 'prompting-35',
+            headline: 'Expect placement to matter as much as format',
+        },
+        {
+            text: 'Expect compliance to fall non-linearly as you stack instructions, from about 96 percent to as low as 20 percent, as on Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026.',
+            claimId: 'prompting-174',
+            headline: 'Expect a non-linear fall as constraints stack',
+        },
+        {
+            text: 'With a weaker model, try a one-call rewrite of the stacked prompt, which helped weaker models by up to 11 points in that 2026 study.',
+            claimId: 'prompting-174',
+            headline: 'Try a one-call rewrite on a weaker model',
+        },
+        {
+            text: 'Reframe a complex instruction by splitting the task into simpler ones or itemizing its steps, which improved few-shot performance by 12.5 percent on GPT-3-series models in 2021.',
+            claimId: 'prompting-175',
+            headline: 'Split or itemize a complex instruction',
+        },
+        {
+            text: 'Try a fixed, task-agnostic instruction prefix, which improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones in a 2023 study.',
+            claimId: 'prompting-176',
+            headline: 'Try a fixed instruction prefix',
+        },
         { text: 'Keep a list of the rules in your system prompt, and test the ones you depend on after each new rule goes in.' },
     ],
-    close: 'In a 2026 study of five models, fully compliant responses fell to zero by 80 rules. On Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026, compliance fell from about 96 percent to as low as 20 percent with up to 20 stacked constraints, and the row gives the reason that some instructions cannot be satisfied together. On GPT-3-series models in 2021, splitting a task or itemizing its steps improved few-shot performance by 12.5 percent, and in a 2023 study a fixed, task-agnostic instruction prefix improved instruction following more for base models than for instruction-tuned ones. This lesson does not cover whether a longer prompt is a better one, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover whether a longer prompt is a better one.',
+        seeLessonId: 'specific-is-not-the-same-as-long',
+    },
 };
 
 export const specificNotSameAsLong: Lesson = {
@@ -1376,7 +1726,7 @@ export const specificNotSameAsLong: Lesson = {
         why: 'Padding, Detail and Compression',
         evidence: 'How Firm This Is',
         apply: 'Making a Prompt Specific',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'When an answer comes back wrong, do you add more to the prompt: more background, more caveats, another paragraph of context? Does a longer prompt give a better answer, or does something else do the work? This lesson separates two properties of a prompt: how long it is, and how specific it is. The rows measured 2024-era models, GPT-4 and o3-mini in 2025, students using ChatGPT in 2024, and DeepSeek-V3, Qwen-Max and Kimi in 2026. A 2025 study of prompt compression names no model, so it carries its year.',
     show: {
@@ -1400,27 +1750,120 @@ export const specificNotSameAsLong: Lesson = {
         'Can a shorter prompt do better? A 2025 study tested six compression methods across 13 datasets. Moderate compression of a long prompt can improve performance on a long-context benchmark, and compression hurts long contexts more than short ones. The improvement is on LongBench only. The row names no model, so this lesson gives the year of the study.',
         'What about how you put the problem to the model? In 2024, students using ChatGPT on embedded-systems problems got more accurate answers when they reworded a problem in their own words, or split it into several questions, than when they pasted it in unchanged. The effect sizes were 0.94 and 0.69. In 2026, on DeepSeek-V3, Qwen-Max and Kimi across 60 tasks judged by an LLM, a structured statement of intent helped most on ambiguous tasks and can hurt on clear ones. Gains were large in business analysis and reversed in travel planning.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades all five findings moderate. The padding result is one controlled study on 2024-era models, and the specificity result covers GPT-4 and o3-mini on 30 novel reasoning tasks in 2025. The compression result covers six methods across 13 datasets in 2025, and its row names no model, so this lesson gives the study year. The rewording result covers students using ChatGPT in 2024, and the intent result covers DeepSeek-V3, Qwen-Max and Kimi on 60 tasks in 2026, judged by an LLM.',
+            statement: 'Irrelevant padding hurts reasoning only near the model\'s maximum input length.',
+            verdict: 'False',
         },
+        {
+            statement: 'A more specific prompt improved reasoning accuracy on GPT-4 and o3-mini.',
+            verdict: 'True',
+        },
+        { statement: 'Compressing a long prompt always lowers performance.', verdict: 'False' },
+        { statement: 'A structured statement of intent helps on every kind of task.', verdict: 'Partly' },
+    ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-34', label: 'Irrelevant padding and reasoning accuracy' },
+        { claimId: 'prompting-37', label: 'Specific prompts on GPT-4 and o3-mini' },
+        { claimId: 'prompting-38', label: 'Moderate compression on LongBench' },
+        { claimId: 'prompting-149', label: 'Students rewording problems for ChatGPT' },
+        { claimId: 'prompting-178', label: 'A structured statement of intent' },
     ],
     myth: {
         claimId: 'prompting-77',
         heading: 'The Myth of the Longer Prompt',
         text: 'The belief goes like this: a longer and more detailed prompt produces a better answer. If the answer is weak, add more. The ledger searched for this belief and found it contradicted on three fronts in 2024 to 2026 work. Irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, which is not the same thing as length.',
     },
-    applyIntro: 'So how do you make a prompt specific without making it long? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'An answer came back weak, and a teammate wants to double the prompt with more background and caveats. What do you do?',
+        options: [
+            {
+                text: 'Double it. More context always helps.',
+                claimId: 'prompting-34',
+                feedback: 'Irrelevant padding degraded reasoning accuracy at input lengths far shorter than the technical maximum.',
+            },
+            {
+                text: 'Add a statement of intent to every prompt, clear or not.',
+                claimId: 'prompting-178',
+                feedback: 'A structured statement of intent helped most on ambiguous tasks and can hurt on clear ones.',
+            },
+            {
+                text: 'Paste the problem in unchanged, with the background on top.',
+                claimId: 'prompting-149',
+                feedback: 'Rewording a problem, or splitting it into several questions, got more accurate answers than pasting it in unchanged.',
+            },
+            {
+                text: 'Ask which question each new paragraph answers for the model, and cut it if it answers none.',
+                feedback: 'What held in the rows is specificity, and specificity is not the same as length.',
+            },
+        ],
+    },
+    detective: {
+        heading: 'Detective Case',
+        case: 'Your reasoning prompt scored well at 300 words. A teammate added 2,000 words of background that the questions never use, and accuracy fell. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The model log', text: 'The model version is pinned, and it did not change.' },
+            { label: 'The test set', text: 'The questions are the same files as before the change.' },
+            {
+                label: 'The token count',
+                text: 'The new prompt fills about 2 percent of the context window of the model.',
+            },
+            {
+                label: 'The padding study',
+                claimId: 'prompting-34',
+                text: 'Padding a reasoning question with irrelevant text degrades accuracy at input lengths far shorter than the technical maximum.',
+            },
+        ],
+        suspects: [
+            'A new model version',
+            'Changed test questions',
+            'The input hit the length limit',
+            'The irrelevant padding',
+        ],
+        culprit: 3,
+        solution: 'The irrelevant padding. The model and the questions did not change, the input is far below the limit, and irrelevant text degrades accuracy well before that limit.',
+    },
+    applyIntro: 'So how do you make a prompt specific without making it long? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Expect irrelevant text padded onto a reasoning question to degrade accuracy at input lengths far shorter than the model\'s technical maximum, as on 2024-era models.', claimId: 'prompting-34' },
-        { text: 'Make a reasoning prompt more specific, which improved accuracy on GPT-4 and o3-mini in 2025, more so for smaller models and procedural tasks.', claimId: 'prompting-37' },
-        { text: 'For a long prompt, try moderate compression, which can improve performance on LongBench, as in a 2025 study.', claimId: 'prompting-38' },
-        { text: 'Expect compression to hurt long contexts more than short ones, as in that 2025 study.', claimId: 'prompting-38' },
-        { text: 'Reword a problem in your own words, or split it into several questions, rather than pasting it in unchanged, as students using ChatGPT in 2024 got more accurate answers that way.', claimId: 'prompting-149' },
-        { text: 'Add a structured statement of intent for an ambiguous task, and expect that it can hurt on a clear one, as on DeepSeek-V3, Qwen-Max and Kimi in 2026.', claimId: 'prompting-178' },
+        {
+            text: 'Expect irrelevant text padded onto a reasoning question to degrade accuracy at input lengths far shorter than the model\'s technical maximum, as on 2024-era models.',
+            claimId: 'prompting-34',
+            headline: 'Expect irrelevant padding to hurt early',
+        },
+        {
+            text: 'Make a reasoning prompt more specific, which improved accuracy on GPT-4 and o3-mini in 2025, more so for smaller models and procedural tasks.',
+            claimId: 'prompting-37',
+            headline: 'Make a reasoning prompt more specific',
+        },
+        {
+            text: 'For a long prompt, try moderate compression, which can improve performance on LongBench, as in a 2025 study.',
+            claimId: 'prompting-38',
+            headline: 'Try moderate compression on a long prompt',
+        },
+        {
+            text: 'Expect compression to hurt long contexts more than short ones, as in that 2025 study.',
+            claimId: 'prompting-38',
+            headline: 'Expect compression to hurt long contexts more',
+        },
+        {
+            text: 'Reword a problem in your own words, or split it into several questions, rather than pasting it in unchanged, as students using ChatGPT in 2024 got more accurate answers that way.',
+            claimId: 'prompting-149',
+            headline: 'Reword or split a problem',
+        },
+        {
+            text: 'Add a structured statement of intent for an ambiguous task, and expect that it can hurt on a clear one, as on DeepSeek-V3, Qwen-Max and Kimi in 2026.',
+            claimId: 'prompting-178',
+            headline: 'Add a statement of intent for ambiguous tasks',
+        },
         { text: 'Before you add a paragraph to a prompt, ask which question it answers for the model, and cut it if it answers none.' },
     ],
-    close: 'On 2024-era models, irrelevant padding degraded reasoning accuracy at lengths far shorter than the technical maximum. On GPT-4 and o3-mini in 2025, a more specific prompt improved reasoning accuracy, and in a 2025 study, moderate compression can improve performance on LongBench. Students using ChatGPT in 2024 got more accurate answers when they reworded or split a problem, and on DeepSeek-V3, Qwen-Max and Kimi in 2026, a structured statement of intent helped most on ambiguous tasks and can hurt on clear ones. This lesson does not cover how to write a prompt for code, because the next lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to write a prompt for code.',
+        seeLessonId: 'prompts-for-code',
+    },
 };
 
 export const promptsForCode: Lesson = {
@@ -1434,7 +1877,7 @@ export const promptsForCode: Lesson = {
         why: 'Tests, Specifications and Habits',
         evidence: 'How Firm This Is',
         apply: 'Writing Your Next Code Prompt',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'You need a function, and you have a prompt box. What goes in the prompt, and does it change the code that comes back? Do developers put those things in without help? This lesson closes the lessons on instructions and examples with three rows about prompts for code. The rows cover a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, a 2026 study with 50 practitioners, and a 2024 study with 20 professionals and 30 students.',
     show: {
@@ -1456,21 +1899,89 @@ export const promptsForCode: Lesson = {
         'Do developers write prompts like that on their own? A 2024 study gave 20 professionals and 30 students a ChatGPT-like tool. Developers rarely applied prompt-engineering techniques unaided. For the students, a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.',
         'The three rows fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and none names a model in its row. So this lesson keeps each finding to its own study and year.',
     ],
-    evidence: [
+    truthCheck: [
         {
-            text: 'How firm is this? The ledger grades all three findings moderate. The test-case result covers eight models, from GPT-4o to Qwen Coder 3B, on three Python benchmarks in 2026. The guidelines result is a 2026 test-driven refinement study, assessed with 50 practitioners. The result on prompting habits covers 20 professionals and 30 students with a ChatGPT-like tool in 2024.',
+            statement: 'Test cases in the prompt improved code-generation accuracy in all 16 combinations tested.',
+            verdict: 'True',
         },
+        {
+            statement: 'A code prompt improves most when it leaves room for the model to interpret it.',
+            verdict: 'False',
+        },
+        { statement: 'Developers often apply prompt-engineering techniques without help.', verdict: 'False' },
+        { statement: 'All three rows ask what a code prompt contains.', verdict: 'Partly' },
     ],
-    applyIntro: 'So what goes in your next prompt for code? The first four steps below restate graded claims. The last two steps are our own advice, and the page marks them as ungraded. The rows measured other models and other people, so treat each step as a starting point for your own.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'prompting-30', label: 'Test cases in code prompts' },
+        { claimId: 'prompting-147', label: 'Ten guidelines for code prompts' },
+        { claimId: 'prompting-148', label: 'Developers prompting unaided' },
+    ],
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team asks a model for a parsing function with a one-line prompt. What do you ship as the team prompt?',
+        options: [
+            {
+                text: 'Keep the one-line prompt. The model knows what a parser does.',
+                claimId: 'prompting-147',
+                feedback: 'Prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity.',
+            },
+            {
+                text: 'Leave out test cases, which only matter after the code exists.',
+                claimId: 'prompting-30',
+                feedback: 'Test cases in the prompt improved accuracy in all 16 combinations, by 6.09 percent on average.',
+            },
+            {
+                text: 'Let each developer write their own prompt, since developers apply the techniques anyway.',
+                claimId: 'prompting-148',
+                feedback: 'Developers rarely applied prompt-engineering techniques unaided.',
+            },
+            {
+                text: 'Keep a prepared code prompt with test cases in the repository, and run those tests against the code that comes back.',
+                feedback: 'Each developer starts from the same prompt, and the tests check the code that comes back.',
+            },
+        ],
+    },
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Test cases went into code prompts across 16 model and dataset combinations. In how many did accuracy improve?',
+                min: 0,
+                max: 16,
+                low: 16,
+                high: 16,
+                unit: '',
+                claimId: 'prompting-30',
+                reveal: 'All 16, by 6.09 percent on average, on Python benchmarks only.',
+            },
+        ],
+    },
+    applyIntro: 'So what goes in your next prompt for code? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models and other people, so treat each step as a starting point for your own.',
     apply: [
-        { text: 'Include test cases in a code-generation prompt, which improved accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python benchmarks with GPT-4o, Claude 3.5 and Qwen Coder models in 2026.', claimId: 'prompting-30' },
-        { text: 'Specify inputs and outputs, pre- and postconditions and examples in a code-generation prompt, and resolve ambiguity, since prompts improved most with these in a 2026 test-driven refinement study.', claimId: 'prompting-147' },
-        { text: 'Expect developers to rarely apply prompt-engineering techniques unaided, as in a 2024 study of 20 professionals and 30 students.', claimId: 'prompting-148' },
-        { text: 'Give students a prepared few-shot prompt, which gave them clearer documentation than their own ad hoc prompts in that 2024 study.', claimId: 'prompting-148' },
-        { text: 'Keep a prepared code prompt in the repository, so that each developer starts from the same one.' },
-        { text: 'Run the test cases from your prompt against the code that comes back.' },
+        {
+            text: 'Include test cases in a code-generation prompt, which improved accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python benchmarks with GPT-4o, Claude 3.5 and Qwen Coder models in 2026.',
+            claimId: 'prompting-30',
+            headline: 'Include test cases in the prompt',
+        },
+        {
+            text: 'Specify inputs and outputs, pre- and postconditions and examples in a code-generation prompt, and resolve ambiguity, since prompts improved most with these in a 2026 test-driven refinement study.',
+            claimId: 'prompting-147',
+            headline: 'Specify inputs, outputs and conditions',
+        },
+        {
+            text: 'Expect developers to rarely apply prompt-engineering techniques unaided, as in a 2024 study of 20 professionals and 30 students.',
+            claimId: 'prompting-148',
+            headline: 'Expect developers to rarely apply techniques unaided',
+        },
+        {
+            text: 'Give students a prepared few-shot prompt, which gave them clearer documentation than their own ad hoc prompts in that 2024 study.',
+            claimId: 'prompting-148',
+            headline: 'Give students a prepared few-shot prompt',
+        },
+        { text: 'Keep a prepared code prompt with test cases in the repository, and run those tests against the code that comes back.' },
     ],
-    close: 'In a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, test cases in the prompt improved code-generation accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python only. A 2026 test-driven refinement study found that code-generation prompts improve most when they specify inputs and outputs, pre- and postconditions and examples, and resolve ambiguity. In a 2024 study, developers rarely applied prompt-engineering techniques unaided, and for students a prepared few-shot prompt gave clearer documentation. This lesson does not cover agents that write code, and it closes the lessons on instructions and examples.',
+    bossFight: { notCovered: 'This lesson does not cover agents that write code.' },
 };
 
 export const whatExpertPersonaDoes: Lesson = {
