@@ -1,17 +1,8 @@
 <template>
   <!-- QUIZ-078. Optional: picking nothing behaves exactly as before. -->
   <div class="topics">
-    <button
-      type="button"
-      class="topics-toggle"
-      :id="`topics-toggle-${pickerId}`"
-      @click="toggle"
-    >
-      {{ open ? 'Hide topics' : 'Choose topics (optional)' }}
-      <span v-if="modelValue.length" class="topics-count">{{ modelValue.length }} picked</span>
-    </button>
-
-    <div v-if="open" :id="`topics-${pickerId}`" class="topics-list">
+    <h3 class="topics-title">Topics (optional)</h3>
+    <div :id="`topics-${pickerId}`" class="topics-list">
       <p v-if="!topics" class="topics-hint">Loading topics…</p>
       <p v-else-if="failed" class="topics-hint">Failed to load the topics for this quiz.</p>
       <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
@@ -45,7 +36,7 @@
  * live in the caller, because the caller is what starts the sitting: this
  * component stores nothing, and closing the tab forgets them.
  */
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { playerId } from '../player-identity';
 import { useAuthSession } from '../auth-session';
 
@@ -64,17 +55,14 @@ const emit = defineEmits<{ 'update:modelValue': [picked: string[]] }>();
 const session = useAuthSession();
 
 const topics = ref<Topic[] | null>(null);
-const open = ref(false);
 const failed = ref(false);
 const maxTags = ref(2);
 // QUIZ-158. How many questions a sitting asks, so a topic holding fewer is
 // offered as unpickable rather than refused after the player commits to it.
 const questionsNeeded = ref(0);
 
-const toggle = async () => {
-  open.value = !open.value;
-  if (!open.value || topics.value) return;
-
+// The topics show without a click, so the list loads with the card.
+onMounted(async () => {
   try {
     // QUIZ-158. Identified the same way the start request is, because the
     // counts are what this player can still be asked and not what the bank holds.
@@ -92,7 +80,7 @@ const toggle = async () => {
     failed.value = true;
     topics.value = [];
   }
-};
+});
 
 /**
  * A tag, as an HTML id. QUIZ-159 gave a category spaces and an ampersand, and
@@ -123,27 +111,19 @@ const togglePick = (tag: string) => {
   cursor: default;
 }
 
-.topics-toggle {
-  background: none;
-  border: none;
-  padding: 0;
+.topics-title {
+  margin: 0;
   font-family: var(--font-body);
   font-size: 0.8rem;
+  font-weight: 600;
   color: var(--color-text-secondary);
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.topics-count {
-  margin-left: 6px;
-  color: var(--color-sage);
 }
 
 .topics-list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .topics-hint {
