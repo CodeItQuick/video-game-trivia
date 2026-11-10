@@ -1118,22 +1118,25 @@ export const whatRuleFileDoes: Lesson = {
     claimIds: ['agentic_coding-17', 'agentic_coding-18', 'agentic_coding-20', 'agentic_coding-19'],
     headings: {
         idea: 'An Afternoon on a Rule File',
-        show: 'What Developers Put in Their Files',
+        show: 'Which Rules Helped',
         why: 'Presence, Content and Kind',
         evidence: 'What the Studies Measured',
         apply: 'What Goes in the File',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. The first answer is a humbling one for that afternoon. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. A second study looked at what developers write in their context files, and found that the files rarely set non-functional guardrails.',
     show: {
         illustrative: false,
-        alt: 'In 2,303 agent context files, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures.',
+        alt: 'Randomly chosen rules improved agent task performance as much as expert-curated ones. Individually beneficial rules were negative constraints, and individually harmful rules were positive directives. Claude Code with Claude Opus 4.6, 2026.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-20',
-            unit: 'percent of context files',
-            bars: [{ label: 'Test procedures', value: 75.9 }, { label: 'Security', value: 14.8 }, { label: 'Performance', value: 14.5 }],
-            note: 'Share of 2,303 context files in which each topic appears, 2025.',
+            kind: 'lineup',
+            prompt: 'Sort each rule file finding. Did the rules help, hurt, or make no difference against the comparison?',
+            bins: ['Helped', 'Hurt', 'No difference'],
+            cards: [
+                { label: 'Randomly chosen rules, against expert-curated ones', bin: 2, result: 'Randomly chosen rules improved agent task performance as much as expert-curated ones. Claude Opus 4.6 in Claude Code, 2026.' },
+                { label: 'A negative constraint, such as "do not refactor unrelated code", alone', bin: 0, result: 'Individually beneficial rules were negative constraints. 25,532 scraped rules, 2026.' },
+                { label: 'A positive directive, such as "follow code style", alone', bin: 1, result: 'Individually harmful rules were positive directives. The same 2026 study.' },
+            ],
         },
     },
     why: [
@@ -1142,24 +1145,54 @@ export const whatRuleFileDoes: Lesson = {
         "Then there is what developers write. Developers' agent context files rarely set non-functional guardrails. In 2,303 context files from 1,925 repositories, in 2025, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures. The study is descriptive, so it says nothing about how a model behaves with those files. It tells us what is in the files, not what the files do.",
         'Put the two studies side by side, and keep them apart. One measured an agent with rules in its context, and the other counted the topics in files that developers wrote. Neither one tells us whether a file with more guardrails makes an agent safer, so this lesson leaves that question open.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all three findings moderate. The result on rule content and the result on rule kinds come from one 2026 study with one model, Claude Opus 4.6 in Claude Code. The guardrail result is a 2025 count of context files, and it measures what developers write, not how an agent behaves.',
-        },
+    truthCheck: [
+        { statement: 'Expert-curated rules improved agent task performance more than randomly chosen ones.', verdict: 'False' },
+        { statement: 'Rules that helped alone were negative constraints, so every negative constraint will help.', verdict: 'Partly' },
+        { statement: "Developers' context files rarely set security or performance guardrails.", verdict: 'True' },
+        { statement: 'Neither study shows whether a file with more guardrails makes an agent safer.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-17', label: 'Random rules against expert-curated rules' },
+        { claimId: 'agentic_coding-18', label: 'Negative constraints against positive directives' },
+        { claimId: 'agentic_coding-20', label: 'Topics in 2,303 context files' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'In 2,303 agent context files, what share mentioned test procedures?',
+                min: 0, max: 100, low: 75.9, high: 75.9, unit: '%', claimId: 'agentic_coding-20',
+                reveal: '75.9 percent of the files.',
+            },
+            {
+                question: 'What share of the same files mentioned security?',
+                min: 0, max: 100, low: 14.8, high: 14.8, unit: '%', claimId: 'agentic_coding-20',
+                reveal: '14.8 percent, against 75.9 percent for test procedures.',
+            },
+            {
+                question: 'And what share mentioned performance?',
+                min: 0, max: 100, low: 14.5, high: 14.5, unit: '%', claimId: 'agentic_coding-20',
+                reveal: '14.5 percent. The count says what developers write, not how an agent behaves.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-19',
         heading: 'The Myth of the Repository Overview',
         text: 'The belief is that a repository overview in a context file is what helps an agent succeed. It is an easy belief to hold, because an overview is what we would hand a new colleague on the first day. The evidence contradicts it. In 2026 studies of Claude Code and Codex, repository overviews were not helpful, although model providers recommend them. A failure triage found that agents fail on implementation skill rather than on missing repository knowledge.',
     },
-    applyIntro: 'So what goes in the file? The first three steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Each step is one sentence, in the spirit of the file that it is about.',
+    applyIntro: 'So what goes in the file? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Each step is one sentence, in the spirit of the file that it is about.',
     apply: [
-        { text: 'Put a rule file in place before you spend long on its content, since randomly chosen rules helped as much as expert-curated ones.', claimId: 'agentic_coding-17' },
-        { text: 'Prefer negative constraints, such as "do not refactor unrelated code", to positive directives, such as "follow code style".', claimId: 'agentic_coding-18' },
-        { text: "Check whether your context file sets non-functional guardrails such as security and performance, since developers' files rarely do.", claimId: 'agentic_coding-20' },
+        { text: 'Put a rule file in place before you spend long on its content, since randomly chosen rules helped as much as expert-curated ones.', claimId: 'agentic_coding-17', headline: 'Put a rule file in place first' },
+        { text: 'Prefer negative constraints, such as "do not refactor unrelated code", to positive directives, such as "follow code style".', claimId: 'agentic_coding-18', headline: 'Prefer negative constraints' },
+        { text: "Check whether your context file sets non-functional guardrails such as security and performance, since developers' files rarely do.", claimId: 'agentic_coding-20', headline: 'Check for security and performance guardrails' },
         { text: 'Measure a rule file on your own tasks before you trust it.' },
     ],
-    close: "The content of a rule file matters less than its presence, and randomly chosen rules helped as much as expert-curated ones in one 2026 study. Rules that helped alone were negative constraints, and rules that hurt alone were positive directives. Developers' context files rarely set non-functional guardrails such as security and performance. This lesson does not cover how compliance with a rule changes inside a session, because the claims behind it do not cover that.",
+    bossFight: {
+        notCovered: 'This lesson does not cover how compliance with a rule changes inside a session.',
+        seeLessonId: 'rules-fade-inside-a-session',
+    },
 };
 
 export const rulesFadeInSession: Lesson = {
@@ -1173,7 +1206,7 @@ export const rulesFadeInSession: Lesson = {
         why: 'What Changed and What Did Not',
         evidence: 'What the Studies Measured',
         apply: 'Keeping a Rule Alive',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. Inside one agent session, compliance with a context-file convention falls as the agent writes more code. The structure of the context file produced no detectable effect on instruction adherence. A remembered correction is not a followed one either, while a correction compiled into a runtime check cut violations sharply.',
     show: {
@@ -1203,19 +1236,66 @@ export const rulesFadeInSession: Lesson = {
         'Then there is memory. A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
         'Put the three findings side by side, and notice what they do not say. No row gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the rows leave the reason open.',
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all three findings moderate. The fall in compliance and the structure results come from one 2026 factorial study of Claude Code, and the fall was found during analysis, not pre-specified. The memory result is one study with simulated users.',
-        },
+    truthCheck: [
+        { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
+        { statement: 'Moving an instruction to the top of the context file raised adherence.', verdict: 'False' },
+        { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
+        { statement: 'The rows explain why compliance falls inside a session.', verdict: 'False' },
     ],
-    applyIntro: 'So what do we do about a rule that fades? The first three steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them promises a rule that holds to the end of a session, because no row gives one.',
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-14', label: 'Compliance against code written' },
+        { claimId: 'agentic_coding-15', label: 'Structure of the context file' },
+        { claimId: 'agentic_coding-125', label: 'Remembered against compiled corrections' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'For each function the agent generated, how much lower were the odds of following a context-file convention?',
+                min: 0, max: 20, low: 5.6, high: 5.6, unit: '%', claimId: 'agentic_coding-14',
+                reveal: 'About 5.6 percent lower odds per function, in a pattern found during analysis.',
+            },
+            {
+                question: 'With a memory system in place, what share of applicable preference checks were still violated?',
+                min: 0, max: 100, low: 57.5, high: 57.5, unit: '%', claimId: 'agentic_coding-125',
+                reveal: '57.5 percent, while corrections compiled into runtime checks cut violations sharply.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent follows the house conventions early in a session and drifts late. What do you ship?',
+        options: [
+            {
+                text: 'A shorter context file, with the convention moved to the top.', claimId: 'agentic_coding-15',
+                feedback: 'Size and instruction position produced no detectable effect on instruction adherence.',
+            },
+            {
+                text: "The correction, saved in the agent's memory system.", claimId: 'agentic_coding-125',
+                feedback: 'With a memory system in place, 57.5 percent of applicable preference checks were still violated.',
+            },
+            {
+                text: 'Nothing, since a convention that held early holds to the end.', claimId: 'agentic_coding-14',
+                feedback: 'Compliance fell as the agent wrote more code, at about 5.6 percent lower odds per generated function.',
+            },
+            {
+                text: 'A review of late-session code against your conventions as close as the review of early code.',
+                feedback: 'The late code is where the 2026 study saw compliance fall.',
+            },
+        ],
+    },
+    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no row gives one.',
     apply: [
-        { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14' },
-        { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15' },
-        { text: 'Compile a correction that matters into a runtime check, rather than relying on a memory system to keep it.', claimId: 'agentic_coding-125' },
+        { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14', headline: 'Expect compliance to fall over a session' },
+        { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15', headline: 'Do not count on restructuring the file' },
+        { text: 'Compile a correction that matters into a runtime check, rather than relying on a memory system to keep it.', claimId: 'agentic_coding-125', headline: 'Compile a correction into a runtime check' },
         { text: 'Review the code from late in a long session against your conventions as closely as the code from early on.' },
     ],
-    close: 'Inside one agent session, compliance with a context-file convention fell as the agent wrote more code, in one 2026 study that found the effect during analysis. The size, instruction position, architecture and adjacent contradictions of the file produced no detectable effect on adherence. A remembered correction was still violated in 57.5 percent of applicable checks, and corrections compiled into runtime checks cut violations sharply. This lesson does not cover why compliance falls or what agent memory keeps in general, because the claims behind it do not cover those.',
+    bossFight: {
+        notCovered: 'This lesson does not cover why compliance falls, or what agent memory keeps in general.',
+        seeLessonId: 'what-agent-memory-keeps',
+    },
 };
 
 export const agentMemoryKeeps: Lesson = {
@@ -1229,20 +1309,22 @@ export const agentMemoryKeeps: Lesson = {
         why: 'Memory Under Test',
         evidence: 'What the Studies Measured',
         apply: 'Choosing What to Remember',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much. Left to choose, a coding agent seldom reads or revises its own memory.',
     show: {
         illustrative: false,
-        alt: 'Abstract insights transferred across coding tasks, low-level traces often transferred negatively, and selective memory beat full history at half the tokens. Inside one run, dropping old tool observations matched LLM summarization on solve rate, at about half the cost of the raw agent.',
+        alt: 'Most memory systems did not beat the memory-off baseline. Stored mistakes and stale facts degraded later work. Abstract insights transferred across coding tasks, low-level traces often transferred negatively, and selective memory beat full history at half the tokens.',
         graphic: {
-            kind: 'table',
-            columns: ['What is kept', 'Setting', 'Result'],
-            rows: [
-                ['Abstract insights', 'Two 2026 studies', 'Transferred across coding tasks'],
-                ['Low-level traces', 'Two 2026 studies', 'Often transferred negatively'],
-                ['Selective memory', 'Two 2026 studies', 'Beat full history at half the tokens'],
-                ['History with old tool observations dropped', 'SWE-agent on SWE-bench Verified, 2025', 'Matched LLM summarization on solve rate, at about half the cost of the raw agent'],
+            kind: 'lineup',
+            prompt: 'Sort each finding. Did what the memory kept help the agent, or did it hurt or fail to help?',
+            bins: ['Helped', 'Hurt or did not help'],
+            cards: [
+                { label: 'Memory systems, against a memory-off baseline on repository tasks', bin: 1, result: '11 of 12 solver and memory-system pairs did not beat the memory-off baseline. 111 SWE-rebench targets, 2026.' },
+                { label: 'Stored mistakes and stale facts, in later work', bin: 1, result: 'Agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. 2025 and 2026 studies.' },
+                { label: 'Abstract insights, carried across coding tasks', bin: 0, result: 'Abstract insights transferred across coding tasks. Six coding benchmarks, 2026.' },
+                { label: 'Low-level traces, carried across coding tasks', bin: 1, result: 'Low-level traces often transferred negatively. The same 2026 studies.' },
+                { label: 'Selective memory, against full history', bin: 0, result: 'Selective memory beat full history at half the tokens. The same 2026 studies.' },
             ],
         },
     },
@@ -1253,25 +1335,59 @@ export const agentMemoryKeeps: Lesson = {
         "A related result concerns one run rather than many. Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent. That was SWE-agent on SWE-bench Verified with five model configurations in 2025, with first evidence on OpenHands. It is context management inside one run, not retrieval of repository context.",
         'Last, there is whether the agent uses its memory at all. Left to choose, a coding agent seldom reads or revises its own memory: one agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes. The evidence is one coding task with a 2026 harness, whose model the abstract does not name, and seven ARC-AGI-3 runs with three backbones from two families, also in 2026. Facts held only in conversation vanished at the first compaction.',
     ],
-    evidence: [
-        {
-            text: 'How solid is this? The ledger grades all five findings moderate. The result on memory systems and the result on what a memory keeps each rest on two 2026 studies, and the result on carried errors rests on three sources. The result on dropped observations is one 2025 study on SWE-agent. The result on reading and revising memory rests on one coding task and seven ARC-AGI-3 runs.',
-        },
+    truthCheck: [
+        { statement: 'Most current memory systems beat a memory-off baseline on repository tasks.', verdict: 'False' },
+        { statement: 'Stored mistakes and stale facts in agent memory degrade later work.', verdict: 'True' },
+        { statement: 'Abstract insights transferred across coding tasks, and low-level traces did as well.', verdict: 'Partly' },
+        { statement: 'Dropping old tool observations matched LLM summarization of the history on solve rate.', verdict: 'True' },
+        { statement: 'Left to choose, a coding agent often reads and revises its own memory.', verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-69', label: 'Memory systems against a memory-off baseline' },
+        { claimId: 'agentic_coding-70', label: 'Errors carried forward in memory' },
+        { claimId: 'agentic_coding-71', label: 'Abstract insights against low-level traces' },
+        { claimId: 'agentic_coding-76', label: 'Dropped tool observations against summarization' },
+        { claimId: 'agentic_coding-72', label: 'Whether agents read their own memory' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Of 12 solver and memory-system pairs, how many did not beat the memory-off baseline?',
+                min: 0, max: 12, low: 11, high: 11, unit: ' pairs', claimId: 'agentic_coding-69',
+                reveal: '11 of the 12 pairs.',
+            },
+            {
+                question: 'By how many points did injected verified experience raise resolution?',
+                min: 0, max: 20, low: 1.1, high: 4.5, unit: ' points', claimId: 'agentic_coding-69',
+                reveal: 'By 1.1 to 4.5 points.',
+            },
+            {
+                question: 'With a seeded memory store, how many turns did one agent go with no memory operation?',
+                min: 0, max: 200, low: 114, high: 114, unit: ' turns', claimId: 'agentic_coding-72',
+                reveal: '114 turns, and another agent never revised its notes.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-73',
         heading: 'The Myth of the Self-Improving Agent',
         text: 'The belief is that giving an agent persistent memory makes it improve with use. It is an appealing belief, because that is how we expect a person to learn on the job. The evidence contradicts it. Most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. Those findings come from 2025 and 2026 models.',
     },
-    applyIntro: 'So what do we let an agent remember? The five steps below restate the graded claims as actions, so each one carries its claim. None of them names one best memory system, because the claims do not rank them. Each step is a check that we can run on the memory we already have.',
+    applyIntro: 'So what do we let an agent remember? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names one best memory system, because the claims do not rank them.',
     apply: [
-        { text: 'Compare a memory system against a memory-off baseline on your own repository tasks before you keep it.', claimId: 'agentic_coding-69' },
-        { text: 'Check stored memories for mistakes and stale facts, since agents copy retrieved past executions.', claimId: 'agentic_coding-70' },
-        { text: 'Keep abstract insights in memory rather than low-level traces.', claimId: 'agentic_coding-71' },
-        { text: 'Try dropping old tool observations from the context of a run, since it matched LLM summarization at about half the cost of the raw agent.', claimId: 'agentic_coding-76' },
-        { text: 'Do not count on an agent to read or revise its memory on its own, and keep facts that matter outside the conversation.', claimId: 'agentic_coding-72' },
+        { text: 'Compare a memory system against a memory-off baseline on your own repository tasks before you keep it.', claimId: 'agentic_coding-69', headline: 'Compare memory against a memory-off baseline' },
+        { text: 'Check stored memories for mistakes and stale facts, since agents copy retrieved past executions.', claimId: 'agentic_coding-70', headline: 'Check stored memories for mistakes' },
+        { text: 'Keep abstract insights in memory rather than low-level traces.', claimId: 'agentic_coding-71', headline: 'Keep insights, not low-level traces' },
+        { text: 'Try dropping old tool observations from the context of a run, since it matched LLM summarization at about half the cost of the raw agent.', claimId: 'agentic_coding-76', headline: 'Try dropping old tool observations' },
+        { text: 'Do not count on an agent to read or revise its memory on its own, and keep facts that matter outside the conversation.', claimId: 'agentic_coding-72', headline: 'Keep facts that matter outside the conversation' },
+        { text: 'Treat agent memory as a store that you curate and check, not as a colleague who learns on the job.' },
     ],
-    close: 'Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much: abstract insights transferred, and low-level traces often transferred negatively. Inside one run, dropping old tool observations matched LLM summarization at about half the cost of the raw agent. Left to choose, a coding agent seldom reads or revises its own memory. This lesson does not cover how agents use skills, because the claims behind it do not cover that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how agents use skills.',
+        seeLessonId: 'how-agents-use-skills',
+    },
 };
 
 export const howAgentsUseSkills: Lesson = {
@@ -1285,7 +1401,7 @@ export const howAgentsUseSkills: Lesson = {
         why: 'Finding, Using and Carrying a Skill',
         evidence: 'What the Studies Measured',
         apply: 'Putting Skills to Work',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. The first answer is encouraging: curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles. The rest of the answer is less tidy. The benefit is fragile when the agent must find a skill itself, agents often fail to use a skill that they hold, and skills also break tasks that an agent solved without them.',
     show: {
@@ -1306,26 +1422,91 @@ export const howAgentsUseSkills: Lesson = {
         'Then there is the cost of carrying a skill. Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
         "Last, there is the shape and the source of a skill. How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task. Skills distilled from one developer's own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.",
     ],
-    evidence: [
-        {
-            text: 'How firm is this? The ledger grades all six findings moderate. The results on curated skills, on retrieval and on skills that break tasks each rest on two 2026 studies. The results on organization and on personal skills each come from one 2026 study, and the second replayed 206 real sessions of 13 developers with a simulated developer. The result on skills that agents hold but fail to use comes from one 2026 study of eight LLMs.',
-        },
+    truthCheck: [
+        { statement: 'Curated agent skills raised the average pass rate on the benchmark.', verdict: 'True' },
+        { statement: 'Skills help just as much when the agent must find them in a large collection.', verdict: 'False' },
+        { statement: 'An agent that holds a skill uses it.', verdict: 'False' },
+        { statement: 'Skills can break tasks that an agent solved without them.', verdict: 'True' },
+        { statement: "Progressive disclosure raised passing trials, and one developer's own skills beat pooled ones.", verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-101', label: 'Curated skills on one benchmark' },
+        { claimId: 'agentic_coding-102', label: 'Skills the agent must find itself' },
+        { claimId: 'agentic_coding-107', label: 'Skills held but not used' },
+        { claimId: 'agentic_coding-103', label: 'Skills that break solved tasks' },
+        { claimId: 'agentic_coding-106', label: 'Progressive disclosure' },
+        { claimId: 'agentic_coding-105', label: 'Personal against pooled skills' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Progressive disclosure raised the skill resources touched per run from 1.18 to how many?',
+                min: 0, max: 10, low: 3.85, high: 3.85, unit: '', claimId: 'agentic_coding-106',
+                reveal: 'From 1.18 to 3.85.',
+            },
+            {
+                question: 'And by how much did it raise passing trials?',
+                min: 0, max: 30, low: 4.1, high: 4.1, unit: '%', claimId: 'agentic_coding-106',
+                reveal: 'By 4.1 percent, and the gain depended on whether the resources were actionable for the task.',
+            },
+            {
+                question: 'On a scale of 0 to 1, what did the strongest configuration score at using the skills it held?',
+                min: 0, max: 1, low: 0.613, high: 0.613, unit: '', claimId: 'agentic_coding-107',
+                reveal: '0.613 of 1, and the rankings shifted with the harness.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team plans to give its coding agent a folder of 100 skills next week. What do you ship?',
+        options: [
+            {
+                text: 'All 100 skills, and let the agent find the right one.', claimId: 'agentic_coding-102',
+                feedback: 'As agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline.',
+            },
+            {
+                text: 'Large, exhaustive skill bundles that cover every case.', claimId: 'agentic_coding-101',
+                feedback: 'Focused skills with at most three modules beat larger or exhaustive bundles.',
+            },
+            {
+                text: 'Any skill at all, since an unused skill does nothing.', claimId: 'agentic_coding-103',
+                feedback: 'A skill changes behavior just by being in context, even when it is never invoked.',
+            },
+            {
+                text: "Skills distilled from one developer's own history.", claimId: 'agentic_coding-105',
+                feedback: 'They gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.',
+            },
+            {
+                text: 'Skills that the agent holds, with no check that it uses them.', claimId: 'agentic_coding-107',
+                feedback: 'Agents often fail to use a skill that they hold: they do not trigger it or do not follow its procedure.',
+            },
+            {
+                text: 'A few skills at a time, each measured on your own tasks before you keep it.',
+                feedback: 'Your own tasks show whether a skill helps or breaks your agent, which no benchmark here measured.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-104',
         heading: 'The Myth of the Harmless Skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
-    applyIntro: 'So how do we put skills to work? The six steps below restate the graded claims as actions, so each one carries its claim. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
+    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
     apply: [
-        { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101' },
-        { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102' },
-        { text: 'Check that the agent triggers a skill and follows its procedure, rather than assuming that a skill it holds gets used.', claimId: 'agentic_coding-107' },
-        { text: 'Run a new skill on tasks that the agent already solves without it, since skills also break such tasks.', claimId: 'agentic_coding-103' },
-        { text: 'Try progressive disclosure for a skill whose resources are actionable for the task.', claimId: 'agentic_coding-106' },
-        { text: "Prefer generic skills pooled across developers to skills distilled from one developer's own history.", claimId: 'agentic_coding-105' },
+        { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101', headline: 'Write focused skills of three modules or fewer' },
+        { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102', headline: 'Do not count on the agent to find skills' },
+        { text: 'Check that the agent triggers a skill and follows its procedure, rather than assuming that a skill it holds gets used.', claimId: 'agentic_coding-107', headline: 'Check that the agent uses a skill' },
+        { text: 'Run a new skill on tasks that the agent already solves without it, since skills also break such tasks.', claimId: 'agentic_coding-103', headline: 'Run new skills on tasks already solved' },
+        { text: 'Try progressive disclosure for a skill whose resources are actionable for the task.', claimId: 'agentic_coding-106', headline: 'Try progressive disclosure for actionable resources' },
+        { text: "Prefer generic skills pooled across developers to skills distilled from one developer's own history.", claimId: 'agentic_coding-105', headline: 'Prefer generic pooled skills' },
+        { text: 'Add skills a few at a time, and measure each one on your own tasks before you keep it.' },
     ],
-    close: "Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger bundles. The gains fell toward the no-skill baseline when agents had to find skills in a large collection, and agents often failed to use a skill that they held. Skills also broke tasks that an agent solved without them, and a skill changed behavior just by being in context. This lesson does not cover rule files or agent memory, because other lessons cover those.",
+    bossFight: {
+        notCovered: 'This lesson does not cover rule files or agent memory, because other lessons cover those.',
+        seeLessonId: 'what-a-rule-file-does',
+    },
 };
 
 export const stepByStepOrAllAtOnce: Lesson = {
