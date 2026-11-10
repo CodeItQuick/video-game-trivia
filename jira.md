@@ -24537,7 +24537,7 @@ place.
 
 ## E43 — Lesson Games
 
-**E43 is complete, 2026-11-10.** `same-request-different-words` carries a three-round "pick the higher" game, drawn from lesson data.
+**E43 is complete, 2026-11-10.** `same-request-different-words` carries a three-round "pick the higher" game and a scenario card on each graded apply step, both drawn from lesson data.
 
 Filed on 2026-11-10. The user asked for the lesson pages to be more
 interactive, like a Duolingo lesson, with a small game for each lesson that
@@ -24573,6 +24573,34 @@ each wording. The page labels them as illustrative, as `show.illustrative` does.
   values
 - `same-request-different-words` carries a game
 - `writing-a-lesson` says how to add a game to a lesson
+
+---
+
+### QUIZ-596 · Turn the apply steps of a lesson into scenario cards
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ApplyCard` on an apply step in `domain/src/lessons/lesson.ts`, two checks in `lesson-check.ts` (headline of 10 words or fewer, cards on all graded steps or none), `frontend/src/features/lessons/ApplyCardView.vue` with the step text in a native `<details>`, and a checkbox for each step with no card in `LessonPage.vue`. The five graded steps of `same-request-different-words` carry a card, with the right choice first on three and second on two. `writing-a-lesson` step 4 says how to write one. Domain 548/548, frontend 890/890. Picked a card in the browser and saw its headline.
+**Discovered by:** the user, on 2026-11-10, reading the "Living With Wording
+Sensitivity" section of `?lesson=same-request-different-words`. The user called
+it one of the most important sections of a lesson.
+
+**The problem.** Each apply step is one long sentence, and the list has no
+bullet or number. Five of the six steps on this lesson start with "Expect" and
+restate a finding, so they have no order, and a number would state one.
+
+An apply step can carry an optional `card`: a `scenario`, two `choices`, the
+index of the `answer`, and a `headline` of 10 words or fewer. The page shows the
+scenario and the choices. After a pick it shows the headline, and a "Why"
+control opens the full step text. A step with no claim stays a checklist item,
+still labeled as ungraded advice.
+
+**Acceptance Criteria:**
+- An apply step has an optional `card`
+- `lessonProblems` reports a card headline of more than 10 words, and a lesson
+  in which some graded steps have a card and some do not
+- `LessonPage.vue` draws each card step as a card, and each step with no card
+  as a checklist item
+- The five graded steps of `same-request-different-words` carry a card
+- `writing-a-lesson` says how to write a card
 
 ---
 
@@ -25175,3 +25203,4 @@ each wording. The page labels them as illustrative, as `show.illustrative` does.
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
 | QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |

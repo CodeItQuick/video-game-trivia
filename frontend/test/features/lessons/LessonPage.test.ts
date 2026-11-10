@@ -61,6 +61,18 @@ describe('LessonPage', () => {
     expect(wrapper.text().split('Ungraded advice')).toHaveLength(2);
   });
 
+  it('draws a step with a card as a card, and a step with no card as a checklist item', async () => {
+    const card = { scenario: 'Merge tools?', choices: ['Yes', 'No'], answer: 0, headline: 'Merge tools that do the same job' };
+    mockFetchJson({ ...LESSON, apply: [{ ...LESSON.apply[0], card }, LESSON.apply[1]] });
+
+    const wrapper = await mountLesson();
+    const steps = wrapper.findAll('.lesson-apply li');
+
+    expect(steps[0]!.find('.card-scenario').text()).toBe('Merge tools?');
+    expect(steps[0]!.findAll('input[type="checkbox"]')).toHaveLength(0);
+    expect(steps[1]!.findAll('input[type="checkbox"]')).toHaveLength(1);
+  });
+
   it('labels a contested claim as disagreement', async () => {
     mockFetchJson({ ...LESSON, claims: [claim('contested')] });
 

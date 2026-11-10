@@ -25,6 +25,9 @@ export type Game = {
 
 export type GameOption = { text: string; value: number };
 
+/** An apply step as a prediction: the reader picks a choice, then sees the headline and can open the step text. QUIZ-596. */
+export type ApplyCard = { scenario: string; choices: [string, string]; answer: 0 | 1; headline: string };
+
 export type Lesson = {
     id: string;
     area: string;
@@ -40,7 +43,7 @@ export type Lesson = {
     game?: Game;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
-    apply: { text: string; claimId?: string }[];
+    apply: { text: string; claimId?: string; card?: ApplyCard }[];
     /** The closing paragraph: the idea in sum, and what the lesson does not cover. */
     close: string;
 };

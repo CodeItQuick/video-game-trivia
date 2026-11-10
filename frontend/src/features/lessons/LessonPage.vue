@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
+import ApplyCardView from './ApplyCardView.vue';
 import type { LessonView } from './lesson-types';
 
 const props = defineProps<{
@@ -93,10 +94,16 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
       <section class="lesson-apply mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
-        <ul class="space-y-1">
+        <ul class="space-y-3">
           <li v-for="step in lesson.apply" :key="step.text">
-            {{ step.text }}
-            <span v-if="!step.claimId" class="text-sm italic">Ungraded advice</span>
+            <ApplyCardView v-if="step.card" :card="step.card" :text="step.text" />
+            <label v-else class="flex gap-2 items-start">
+              <input type="checkbox" class="mt-1.5" />
+              <span>
+                {{ step.text }}
+                <span v-if="!step.claimId" class="text-sm italic">Ungraded advice</span>
+              </span>
+            </label>
           </li>
         </ul>
       </section>

@@ -233,6 +233,15 @@ the idea. `same-request-different-words` is the worked example. Set
 from the claim row, as you write an apply step. A skill for games alone is
 deferred until three lessons carry one.
 
+An apply step can carry an optional `card` (QUIZ-596): a `scenario`, two
+`choices`, the index of the `answer`, and a `headline` of 10 words or fewer. The
+page shows the scenario, and after a pick shows the headline, with the step text
+behind "Why". Give a card to every graded step of a lesson or to none, and never
+to an ungraded step, which stays a checklist item. The check fails a long
+headline and a lesson with cards on only some graded steps. Write the scenario,
+the right choice and the headline from the claim row only, and vary which choice
+is right. `same-request-different-words` is the worked example.
+
 ### 5. Check each sentence against its row
 
 Read each sentence beside its claim row and its boundary. List each sentence that

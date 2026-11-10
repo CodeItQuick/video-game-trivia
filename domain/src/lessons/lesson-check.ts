@@ -1,7 +1,7 @@
 import type { Game, Graphic, Lesson } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
-import { lessonWordCount, paragraphsOf, sentenceCount } from './lesson-text.js';
+import { lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
 
 export { sentenceCount };
 
@@ -11,6 +11,7 @@ const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
 const GAME_ROUNDS = 3;
+const MAX_HEADLINE_WORDS = 10;
 
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
@@ -103,7 +104,17 @@ export function lessonProblems(
         for (const step of lesson.apply) {
             const sentences = sentenceCount(step.text);
             if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
+            const headline = step.card?.headline ?? '';
+            const headlineWords = wordCount([headline]);
+            if (headlineWords > MAX_HEADLINE_WORDS) {
+                problems.push(`${id}: card headline "${firstWords(headline)}" has ${headlineWords} words`);
+            }
         }
+
+        // A lesson shows all its graded steps as cards or none, so the section reads one way. QUIZ-596.
+        const graded = lesson.apply.filter(step => step.claimId);
+        const carded = graded.filter(step => step.card).length;
+        if (carded > 0 && carded < graded.length) problems.push(`${id}: ${carded} of ${graded.length} graded apply steps have a card`);
 
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area) continue;

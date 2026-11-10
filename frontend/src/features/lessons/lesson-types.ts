@@ -20,6 +20,10 @@ export type Game = {
   illustrative: boolean;
 };
 
+export type ApplyCard = { scenario: string; choices: [string, string]; answer: 0 | 1; headline: string };
+
+export type ApplyStep = { text: string; claimId?: string; card?: ApplyCard };
+
 export type LessonClaim = {
   claimId: string;
   claim: string;
@@ -44,7 +48,7 @@ export type LessonView = {
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   applyIntro: string;
-  apply: { text: string; claimId?: string }[];
+  apply: ApplyStep[];
   close: string;
   claims: LessonClaim[];
   questionCount: number;

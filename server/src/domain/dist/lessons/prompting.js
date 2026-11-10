@@ -490,11 +490,56 @@ exports.sameRequestDifferentWords = {
     },
     applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
     apply: [
-        { text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.', claimId: 'prompting-108' },
-        { text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.', claimId: 'prompting-107' },
-        { text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.', claimId: 'prompting-109' },
-        { text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as with Llama 2, Alpaca and Mistral models and their clinical counterparts in 2024.', claimId: 'prompting-19' },
-        { text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.', claimId: 'prompting-110' },
+        {
+            text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.',
+            claimId: 'prompting-108',
+            card: {
+                scenario: 'You write two wordings of one request. Can you tell in advance which one will score worse?',
+                choices: ['No, the worst cannot be predicted', 'Yes, the less clear one'],
+                answer: 0,
+                headline: 'Expect a gap of up to 45 points',
+            },
+        },
+        {
+            text: 'Expect scaling and instruction tuning to make a model more stable across rephrasings while pockets of variability remain at every difficulty level, as in a 2024 study of the GPT, LLaMA and BLOOM families.',
+            claimId: 'prompting-107',
+            card: {
+                scenario: 'You move to a larger, instruction-tuned model. Does the wording still move the answer?',
+                choices: ['No, the larger model is stable', 'Less, but pockets of variability remain'],
+                answer: 1,
+                headline: 'Expect a larger model to be steadier, not stable',
+            },
+        },
+        {
+            text: 'Expect a model fine-tuned for prompt robustness to keep a large best-to-worst gap, which stayed at 40 to 57 percent of performance in a 2026 comparison on open models.',
+            claimId: 'prompting-109',
+            card: {
+                scenario: 'You fine-tune an open model for prompt robustness. What happens to the best-to-worst gap?',
+                choices: ['A large gap remains', 'The gap mostly closes'],
+                answer: 0,
+                headline: 'Expect robustness training to leave a large gap',
+            },
+        },
+        {
+            text: 'Expect a model trained on clinical data to be more brittle to natural variation in instruction phrasing than its general-purpose counterpart, as with Llama 2, Alpaca and Mistral models and their clinical counterparts in 2024.',
+            claimId: 'prompting-19',
+            card: {
+                scenario: 'You switch to a model trained on clinical data. Is it steadier across wordings than a general model?',
+                choices: ['Yes, domain training helps', 'No, it is more brittle'],
+                answer: 1,
+                headline: 'Expect a clinical model to be more brittle',
+            },
+        },
+        {
+            text: 'Expect a proprietary multimodal model to be more sensitive to prompt phrasing than an open one, as in a 2025 study of ten multimodal models where accuracy moved by up to 15 percent.',
+            claimId: 'prompting-110',
+            card: {
+                scenario: 'You compare a proprietary multimodal model with an open one. Which is more sensitive to wording?',
+                choices: ['The proprietary model', 'The open model'],
+                answer: 0,
+                headline: 'Expect a proprietary multimodal model to move more',
+            },
+        },
         { text: 'Before you trust a score for a prompt, run the same request in a few wordings of your own and look at the spread.' },
     ],
     close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',

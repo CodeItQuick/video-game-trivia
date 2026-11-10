@@ -3,7 +3,7 @@ import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lesso
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { Game, GameOption, Lesson } from '../src/lessons/lesson.js';
+import type { ApplyCard, Game, GameOption, Lesson } from '../src/lessons/lesson.js';
 
 const citation = (
     claimId: string,
@@ -127,6 +127,28 @@ describe('lessonProblems', () => {
                 'second: claim a-2 is also in valid',
                 'second: claim a-3 is also in valid',
             ]);
+    });
+});
+
+describe('lessonProblems apply cards', () => {
+    const card = (headline: string): ApplyCard => ({ scenario: 'S?', choices: ['Yes', 'No'], answer: 0, headline });
+    const twoGraded = (first?: ApplyCard, second?: ApplyCard) => ({
+        ...valid,
+        apply: [{ text: 'Do it.', claimId: 'a-2', card: first }, { text: 'Do that.', claimId: 'a-1', card: second }, { text: 'Try it.' }],
+    });
+
+    it('accepts cards on every graded step and none on the ungraded one', () => {
+        expect(lessonProblems([twoGraded(card('Short'), card('Short'))], citations)).toEqual([]);
+    });
+
+    it('reports a headline of more than 10 words', () => {
+        expect(lessonProblems([twoGraded(card('one two three four five six seven eight nine ten eleven'), card('Short'))], citations))
+            .toEqual(['valid: card headline "one two three four five six" has 11 words']);
+    });
+
+    it('reports a lesson where only some graded steps have a card', () => {
+        expect(lessonProblems([twoGraded(card('Short'))], citations))
+            .toEqual(['valid: 1 of 2 graded apply steps have a card']);
     });
 });
 
