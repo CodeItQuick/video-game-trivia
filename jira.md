@@ -24873,6 +24873,308 @@ tested it directly.
 
 ---
 
+## E44 — Lessons As Games
+
+Filed on 2026-11-10. E43 turned `same-request-different-words` into 11 step
+pages of games. The user asked for all 61 lessons in that format, and for
+`writing-a-lesson` to produce it. QUIZ-607 sets the rules and the skill step.
+QUIZ-608 to QUIZ-619 convert one lesson group each. QUIZ-620 removes the
+one-page lesson.
+
+### QUIZ-607 · Write every new lesson as a game, and check the game format
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user, on 2026-11-10, after QUIZ-606 and a browser check
+of `same-request-different-words` as 11 step pages. The user asked for every
+lesson in that format, so that the lessons are games, and for
+`writing-a-lesson` to produce it.
+
+A lesson with any game is a game lesson. A game lesson carries a core: a truth
+check, evidence badges, apply headlines with the takeaway box, and a boss
+fight. The writer then picks at least 2 games from roulette, lineup, gap
+guesser, detective case, and ship it. A game lesson has no word floor. The 900
+maximum and the sentence rules stay.
+
+A lesson whose bank gives fewer than 3 boss questions keeps `close` in place of
+the boss fight. `tool-selection` is the known case: it draws 1 question.
+
+`writing-a-lesson` gets a game-format step. It names the core, the step order,
+and how to pick 2 games from the claims: numbers go to a gap guesser or a
+roulette, directions to a lineup, a takeaway to ship it, and a cause to a
+detective case.
+
+**Acceptance Criteria:**
+- `lessonProblems` fails a game lesson that is missing a core part, or that
+  has fewer than 2 picked games
+- `lessonProblems` accepts `close` in place of a boss fight only when the bank
+  gives fewer than 3 boss questions
+- A game lesson below 450 words passes
+- `same-request-different-words` passes unchanged
+- `writing-a-lesson` has the game-format step, and its validator passes
+
+---
+
+### QUIZ-608 · Convert the Prompting Format & Wording lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Format & Wording group:
+
+- `how-much-format-moves-a-model`
+- `same-request-different-words`
+- `what-sensitivity-does-to-a-score`
+- `making-a-prompt-less-fragile`
+- `wording-and-structure-that-help`
+
+`same-request-different-words` is already a game lesson. Check it against the QUIZ-607 rules only.
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-609 · Convert the Prompting Instructions & Examples lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Instructions & Examples group:
+
+- `choosing-few-shot-examples`
+- `what-examples-teach`
+- `how-many-examples`
+- `how-many-rules-a-prompt-holds`
+- `specific-is-not-the-same-as-long`
+- `prompts-for-code`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-610 · Convert the Prompting Personas & Tone lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Personas & Tone group:
+
+- `what-an-expert-persona-does`
+- `when-a-persona-hurts`
+- `persona-wording-and-simulated-people`
+- `politeness-and-tone`
+- `emotion-tips-and-threats`
+- `pressure-and-authority`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-611 · Convert the Prompting Chain of Thought lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 7 lessons of the Chain of Thought group:
+
+- `when-chain-of-thought-helps`
+- `asking-a-modern-model-to-reason`
+- `what-inside-a-chain-matters`
+- `sampling-many-chains`
+- `is-the-stated-reason-the-real-reason`
+- `can-training-make-reasoning-faithful`
+- `reading-a-models-reasoning`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-612 · Convert the Prompting Multi-Turn lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Multi-Turn group:
+
+- `lost-across-turns`
+- `instructions-fade-over-turns`
+- `feedback-topics-and-stale-requirements`
+- `agent-drift-over-long-runs`
+- `retrieval-handoffs-and-branches`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-613 · Convert the Prompting Technique Choice lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 6 lessons of the Technique Choice group:
+
+- `prompting-techniques-age`
+- `prompts-do-not-travel-between-models`
+- `a-model-upgrade-breaks-prompts`
+- `prompting-or-fine-tuning`
+- `machine-written-prompts`
+- `what-makes-someone-good-at-prompting`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-614 · Convert the Agents & Tool Use Loops & Tools lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Loops & Tools group:
+
+- `what-drives-agent-result`
+- `why-agents-fail`
+- `tool-selection`
+- `tool-returns-and-server-claims`
+- `agent-loop-cost`
+
+`tool-selection` keeps `close`: its bank gives 1 boss question (QUIZ-607).
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-615 · Convert the Agents & Tool Use Context & Memory lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Context & Memory group:
+
+- `what-a-rule-file-does`
+- `rules-fade-inside-a-session`
+- `what-agent-memory-keeps`
+- `how-agents-use-skills`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-616 · Convert the Agents & Tool Use Delegation & Oversight lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 5 lessons of the Delegation & Oversight group:
+
+- `step-by-step-or-all-at-once`
+- `later-turn-breaks`
+- `who-catches-the-misalignment`
+- `checking-a-plan-and-stepping-in`
+- `recovering-a-run-that-drifted`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-617 · Convert the Agents & Tool Use Verification & Benchmarks lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Verification & Benchmarks group:
+
+- `what-a-benchmark-score-hides`
+- `auditing-an-agent-benchmark`
+- `how-agents-game-their-verifier`
+- `when-an-agent-says-it-is-done`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-618 · Convert the Agents & Tool Use Guardrails & Permissions lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Guardrails & Permissions group:
+
+- `how-often-agents-act-unsafely`
+- `enforce-it-do-not-ask-for-it`
+- `monitors-confinement-and-their-cost`
+- `what-an-approval-covers`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-619 · Convert the Agents & Tool Use Multi-Agent lessons to games
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
+lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
+
+The 4 lessons of the Multi-Agent group:
+
+- `group-of-agents`
+- `when-a-team-of-agents-helps`
+- `parallel-agents-in-one-repository`
+- `what-orchestration-costs`
+
+**Acceptance Criteria:**
+- Every lesson of the group passes the QUIZ-607 game check
+- Each lesson plays through its steps in the browser, with Back and Next
+- Each game value that is not illustrative is in the text of its claim
+
+---
+
+### QUIZ-620 · Every lesson is a game
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-10, with QUIZ-607. Depends on QUIZ-608
+to QUIZ-619.
+
+When every group is converted, the one-page lesson has no reader. The check
+fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
+`steps.length === 0` case in `visible`. The `MIN_WORDS` and
+`MIN_WORDS_WITH_BOSS_FIGHT` constants go away.
+
+**Acceptance Criteria:**
+- `lessonProblems` fails a lesson with no game
+- `LessonPage.vue` has no one-page mode, and its tests cover only steps
+- `writing-a-lesson` no longer describes a lesson without games
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25483,3 +25785,17 @@ tested it directly.
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | Yes       |
+| QUIZ-607 | Write every new lesson as a game, and check the game format                                                                   | E44 Lessons As Games                         | P2 | No        |
+| QUIZ-608 | Convert the Prompting Format & Wording lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-609 | Convert the Prompting Instructions & Examples lessons to games                                                                | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-610 | Convert the Prompting Personas & Tone lessons to games                                                                        | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-611 | Convert the Prompting Chain of Thought lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-612 | Convert the Prompting Multi-Turn lessons to games                                                                             | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-613 | Convert the Prompting Technique Choice lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-614 | Convert the Agents & Tool Use Loops & Tools lessons to games                                                                  | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-615 | Convert the Agents & Tool Use Context & Memory lessons to games                                                               | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-616 | Convert the Agents & Tool Use Delegation & Oversight lessons to games                                                         | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-617 | Convert the Agents & Tool Use Verification & Benchmarks lessons to games                                                      | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | No        |
