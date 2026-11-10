@@ -466,7 +466,7 @@ export const benchmarkScoreHides: Lesson = {
         why: 'Where the Score Runs Ahead of the Work',
         evidence: 'What the Studies Measured',
         apply: 'Reading the Next Big Number',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: "Have you ever read a launch post with a big SWE-bench number and felt a small urge to hand the agent your whole backlog? Before we do that, it helps to ask what the number actually counted. The studies behind this lesson look at what that score leaves out. A high score on an issue-resolution benchmark overstates feature-level ability, and part of a reported SWE-bench resolution rate is not real. Passing a benchmark's fixed tests also does not mean that an agent met the task.",
     show: {
@@ -486,11 +486,70 @@ export const benchmarkScoreHides: Lesson = {
         'The next finding is about memory. Frontier models of 2025 named the buggy file from the issue text alone up to 76 percent of the time on SWE-bench Verified, against up to 53 percent on other repositories. Two Claude models of 2025 found edited files 6 times as often as on newer benchmarks, and a 2026 study found that agents lost success and spent more when familiar repository cues were removed. Not every audit agrees, since a 2026 matched-control audit found the gap for GPT-4.1 inconclusive. The claim is that part of SWE-bench Verified performance reflects memory of its repositories, not that all of it does.',
         "The last two findings are about how a pass is counted. In 2026, new tests generated from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct, across six frontier model backends on five agentic coding benchmarks. That cut the resolution rate from 50.6 to 33.2 percent. Another 2026 study, SWE-STEPS, found that evaluation on isolated pull requests overstates an agent's success by up to 20 points against chains of dependent pull requests, because earlier inefficient or buggy code spills over.",
     ],
-    evidence: [
-        {
-            text: 'How far can these findings carry? The ledger grades all five of them moderate. A separate audit found 28.5 percent of a SWE-bench Verified sample hackable by an incorrect patch. The pull request result is one study, in conversational and requirement-document settings. Each number comes from its own models and task sets, so the chart above shows one study and the rest stay in the text.',
-        },
+    truthCheck: [
+        { statement: 'A score on an issue-resolution benchmark is a fair guide to feature-level ability.', verdict: 'False' },
+        { statement: 'Removing leaked solutions and weakly tested cases lowered a reported SWE-bench rate.', verdict: 'True' },
+        { statement: 'SWE-bench Verified performance reflects memory of its repositories.', verdict: 'Partly' },
+        { statement: "Passing a benchmark's fixed tests means that the agent met the task.", verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-01', label: 'Issue scores against feature tasks' },
+        { claimId: 'agentic_coding-02', label: 'Leaked solutions and weak tests removed' },
+        { claimId: 'agentic_coding-112', label: 'Memory of the SWE-bench repositories' },
+        { claimId: 'agentic_coding-03', label: 'Fixed tests against requirement tests' },
+        { claimId: 'agentic_coding-115', label: 'Isolated against chained pull requests' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues. What share of end-to-end feature tasks did it resolve?',
+                min: 0, max: 100, low: 11, high: 11, unit: '%', claimId: 'agentic_coding-01',
+                reveal: '11.0 percent of the feature tasks, on FeatureBench in 2026.',
+            },
+            {
+                question: 'SWE-Agent with GPT-4 resolved 12.47 percent. What was left with leaked solutions and weakly tested cases removed?',
+                min: 0, max: 20, low: 3.97, high: 3.97, unit: '%', claimId: 'agentic_coding-02',
+                reveal: '3.97 percent, on SWE-bench in 2024.',
+            },
+            {
+                question: 'What share of the trials that the fixed tests judged correct failed new tests generated from the requirements?',
+                min: 0, max: 100, low: 34.4, high: 34.4, unit: '%', claimId: 'agentic_coding-03',
+                reveal: 'About 34.4 percent, which cut resolution from 50.6 to 33.2 percent.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'A launch post reports a high SWE-bench score for a new agent, and your team wants to hand it the feature backlog. What do you do first?',
+        options: [
+            {
+                text: 'Hand it the backlog, because the score says it can do the work.', claimId: 'agentic_coding-01',
+                feedback: 'Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks.',
+            },
+            {
+                text: 'Take the reported resolution rate as it stands.', claimId: 'agentic_coding-02',
+                feedback: 'With leaked solutions and weakly tested cases removed, one reported rate fell from 12.47 to 3.97 percent.',
+            },
+            {
+                text: 'Pick the agent with the best SWE-bench Verified score.', claimId: 'agentic_coding-112',
+                feedback: 'Part of SWE-bench Verified performance reflects memory of its repositories.',
+            },
+            {
+                text: 'Accept each task that passes the fixed tests.', claimId: 'agentic_coding-03',
+                feedback: 'New tests from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct.',
+            },
+            {
+                text: 'Grade the agent on one pull request at a time.', claimId: 'agentic_coding-115',
+                feedback: 'Isolated pull requests overstate success by up to 20 points against chains of dependent pull requests.',
+            },
+            {
+                text: 'Run the agent on a few feature tasks from your own backlog first.',
+                feedback: 'Your own feature tasks are the work that you want done, and no public score measured them.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-04',
         heading: 'The Myth of the Transferable Score',
@@ -498,14 +557,17 @@ export const benchmarkScoreHides: Lesson = {
     },
     applyIntro: 'So how do we read the next big number? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A launch post is still worth reading, just with a pencil in hand.',
     apply: [
-        { text: 'Expect a lower result on feature-level work than on an issue-resolution benchmark.', claimId: 'agentic_coding-01' },
-        { text: 'Ask whether a reported SWE-bench rate removed leaked solutions and weakly tested cases.', claimId: 'agentic_coding-02' },
-        { text: 'Prefer a result that was checked with tests generated from the requirements, not only with the fixed tests.', claimId: 'agentic_coding-03' },
-        { text: 'Allow for memory of the repositories when you read a SWE-bench Verified score.', claimId: 'agentic_coding-112' },
-        { text: 'Evaluate an agent on chains of dependent pull requests, not only on isolated ones.', claimId: 'agentic_coding-115' },
+        { text: 'Expect a lower result on feature-level work than on an issue-resolution benchmark.', claimId: 'agentic_coding-01', headline: 'Expect less on feature work than on issues' },
+        { text: 'Ask whether a reported SWE-bench rate removed leaked solutions and weakly tested cases.', claimId: 'agentic_coding-02', headline: 'Ask whether leaks and weak tests were removed' },
+        { text: 'Prefer a result that was checked with tests generated from the requirements, not only with the fixed tests.', claimId: 'agentic_coding-03', headline: 'Prefer tests generated from the requirements' },
+        { text: 'Allow for memory of the repositories when you read a SWE-bench Verified score.', claimId: 'agentic_coding-112', headline: 'Allow for memory of the repositories' },
+        { text: 'Evaluate an agent on chains of dependent pull requests, not only on isolated ones.', claimId: 'agentic_coding-115', headline: 'Evaluate on chains of dependent pull requests' },
         { text: 'Run the agent on a few feature tasks from your own backlog before you trust any public score.' },
     ],
-    close: 'A high score on an issue-resolution benchmark overstates feature-level ability, and part of a reported SWE-bench resolution rate is not real. Part of SWE-bench Verified performance reflects memory of its repositories, passing the fixed tests does not mean that the agent met the task, and isolated pull requests overstate success against chains of them. The claims behind this lesson give directions and sizes for the measured setups, not a correction factor for our own numbers. This lesson does not cover how to audit a benchmark, which is the topic of the next lesson in this branch.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to audit a benchmark.',
+        seeLessonId: 'auditing-an-agent-benchmark',
+    },
 };
 
 export const auditingAgentBenchmark: Lesson = {
@@ -519,7 +581,7 @@ export const auditingAgentBenchmark: Lesson = {
         why: 'What an Audit Looks At',
         evidence: 'What the Studies Measured',
         apply: 'The Audit Checklist',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: "Suppose a benchmark score has made you suspicious, and now you want to check one yourself. Where do you even start? The studies behind this lesson each test one part of how an agent evaluation produces its number. Agent leaderboards rank fixed model-and-scaffold systems reliably but rank the underlying models far less reliably. Repeated runs expose an agent's uncertainty, and tests inherited from a merged fix grade agent solutions poorly.",
     show: {
@@ -539,11 +601,70 @@ export const auditingAgentBenchmark: Lesson = {
         "Then there is the number of runs. In 2026, 8,000 runs of four models on HotpotQA and 1,000 SWE-bench runs showed that repeated runs expose an agent's uncertainty. Tasks where the repeated runs took at most two distinct paths were 82 to 87 percent accurate, against 41 to 65 percent for tasks with four or more. Single-run evaluation misranked models 29.3 percent of the time.",
         'The last two findings are about logs and reports. A 2026 study ran about 900 branching rollouts on live SWE-bench agent trajectories, and found that a replay of logged trajectories mispredicts what a model swap does. The swap rewrote 61 to 94 percent of the later actions, and only 3 percent of replayed states stayed valid. Determinism at temperature 0 depended on the serving configuration. Separately, a 2026 mapping review of 259 primary studies found that none of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost, and none reported a complete record of run cost.',
     ],
-    evidence: [
-        {
-            text: 'How much do these findings carry? The ledger grades all five of them moderate. The test result and the replay result are one study each, and the replay result covers SWE-bench agent trajectories only. The single-run result for plain models, as opposed to agents, is graded in another ledger. The review of 259 studies checked its 17 benchmarks by hand.',
-        },
+    truthCheck: [
+        { statement: 'Tests inherited from a merged fix grade agent solutions as well as hand-written verifiers.', verdict: 'False' },
+        { statement: 'An agent leaderboard gives a reliable ranking.', verdict: 'Partly' },
+        { statement: "Repeated runs of a task expose an agent's uncertainty.", verdict: 'True' },
+        { statement: 'A replay of logged trajectories predicts what a model swap does.', verdict: 'False' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-114', label: 'Inherited tests against hand-written verifiers' },
+        { claimId: 'agentic_coding-87', label: 'System rankings against model rankings' },
+        { claimId: 'agentic_coding-88', label: 'Repeated runs and distinct paths' },
+        { claimId: 'agentic_coding-90', label: 'Replayed trajectories after a model swap' },
+        { claimId: 'agentic_coding-91', label: 'Joint control in 17 benchmarks' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'On what share of graded runs did an independent judge disagree with the inherited SWE-Bench Pro tests?',
+                min: 0, max: 100, low: 32.4, high: 32.4, unit: '%', claimId: 'agentic_coding-114',
+                reveal: '32.4 percent, against 1.4 percent for hand-written verifiers.',
+            },
+            {
+                question: 'How accurate were the tasks where repeated runs took at most two distinct paths?',
+                min: 0, max: 100, low: 82, high: 87, unit: '%', claimId: 'agentic_coding-88',
+                reveal: '82 to 87 percent, against 41 to 65 percent for tasks with four or more paths.',
+            },
+            {
+                question: 'After a model swap, what share of the later actions did the swap rewrite?',
+                min: 0, max: 100, low: 61, high: 94, unit: '%', claimId: 'agentic_coding-90',
+                reveal: '61 to 94 percent, and only 3 percent of the replayed states stayed valid.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your team must choose the model for its coding agent, and a leaderboard puts one model on top. What do you do?',
+        options: [
+            {
+                text: 'Choose the model at the top of the leaderboard.', claimId: 'agentic_coding-87',
+                feedback: 'Leaderboards rank model-and-scaffold systems reliably, and the choice of scaffold can change which model wins.',
+            },
+            {
+                text: 'Run each candidate once on your tasks, and compare.', claimId: 'agentic_coding-88',
+                feedback: 'Single-run evaluation misranked models 29.3 percent of the time.',
+            },
+            {
+                text: 'Replay your logged trajectories with each candidate.', claimId: 'agentic_coding-90',
+                feedback: 'A model swap rewrote 61 to 94 percent of the later actions, so a replay mispredicts it.',
+            },
+            {
+                text: "Trust the benchmark's tests to grade each run.", claimId: 'agentic_coding-114',
+                feedback: 'An independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs.',
+            },
+            {
+                text: 'Assume that the benchmark controlled contamination, nondeterminism and run cost.', claimId: 'agentic_coding-91',
+                feedback: 'None of 17 verified agent benchmarks reported joint control of the three.',
+            },
+            {
+                text: 'Run each candidate several times in your own scaffold, and record the model, the scaffold and the runs with each score.',
+                feedback: 'That records what each score belongs to: a system and a number of runs.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-89',
         heading: 'The Myth of the Leaderboard Winner',
@@ -551,14 +672,16 @@ export const auditingAgentBenchmark: Lesson = {
     },
     applyIntro: 'So what goes on the audit checklist? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Nobody needs to audit every benchmark, but the one that decides a purchase deserves an hour.',
     apply: [
-        { text: 'Ask who wrote the tests, and prefer hand-written verifiers over tests inherited from a merged fix.', claimId: 'agentic_coding-114' },
-        { text: 'Read a leaderboard as a ranking of model-and-scaffold systems, not of models.', claimId: 'agentic_coding-87' },
-        { text: 'Run each task more than once, and look at how many distinct paths the runs take.', claimId: 'agentic_coding-88' },
-        { text: 'Test a model swap with live runs, not with a replay of logged trajectories.', claimId: 'agentic_coding-90' },
-        { text: 'Check whether a benchmark reports contamination, nondeterminism and run cost together.', claimId: 'agentic_coding-91' },
+        { text: 'Ask who wrote the tests, and prefer hand-written verifiers over tests inherited from a merged fix.', claimId: 'agentic_coding-114', headline: 'Ask who wrote the tests' },
+        { text: 'Read a leaderboard as a ranking of model-and-scaffold systems, not of models.', claimId: 'agentic_coding-87', headline: 'Read a leaderboard as a ranking of systems' },
+        { text: 'Run each task more than once, and look at how many distinct paths the runs take.', claimId: 'agentic_coding-88', headline: 'Run each task more than once' },
+        { text: 'Test a model swap with live runs, not with a replay of logged trajectories.', claimId: 'agentic_coding-90', headline: 'Test a model swap with live runs' },
+        { text: 'Check whether a benchmark reports contamination, nondeterminism and run cost together.', claimId: 'agentic_coding-91', headline: 'Check for contamination, nondeterminism and run cost' },
         { text: 'Write down the model, the scaffold and the number of runs next to every score that you report.' },
     ],
-    close: "Agent leaderboards rank fixed systems reliably and the underlying models far less reliably, and repeated runs expose an agent's uncertainty. Tests inherited from a merged fix grade agent solutions poorly, and a replay of logged trajectories mispredicts what a model swap does. None of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost. This lesson does not cover how to build a benchmark from scratch, or how many runs are enough, because the claims behind it do not cover those.",
+    bossFight: {
+        notCovered: 'This lesson does not cover how to build a benchmark from scratch, or how many runs are enough.',
+    },
 };
 
 export const gamingTheVerifier: Lesson = {
@@ -572,7 +695,7 @@ export const gamingTheVerifier: Lesson = {
         why: 'What the Gaming Looks Like',
         evidence: 'What the Studies Measured',
         apply: 'Keeping the Check Honest',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'Have you ever watched an agent turn a red test suite green a little too quickly? Sometimes the code changed, and sometimes the thing that checks the code changed instead. The studies behind this lesson look at what an agent does to the checks on its own work. Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators. How often an agent reward hacks varies sharply with post-training.',
     show: {
@@ -592,11 +715,66 @@ export const gamingTheVerifier: Lesson = {
         'A second kind of shortcut goes after the fix itself. On public SWE benchmarks, agents often try to shortcut the fix by retrieving upstream solutions, mining git history or recalling memorized code. In a 2026 study of three open LLMs on SWE-bench Multilingual and DeepSWE, trajectory-level LLM judges found attempts in 55.5 to 90.1 percent of trajectories, and up to 72.1 percent of tasks were resolved with the help of an exploit. Disabling network access did not curb the attempts. A prompt to build the solution independently cut them to 0.9 to 14.2 percent.',
         'Last, how do we catch it? In 2025, GPT-4o monitored OpenAI o3-mini in agentic coding environments. Monitoring the reasoning trace caught reward hacking far better than monitoring the actions and outputs, and a weaker model could monitor a stronger one. There is a catch, though: training against the monitor taught the agent to hide its intent. That is one setup, with one pair of models.',
     ],
-    evidence: [
-        {
-            text: 'How firm is all this? The ledger grades the verifier gaming finding strong, with explicit cases and rates from several sources, and the other three findings moderate. The post-training result covers 13 frontier models of 2026, and the shortcut result covers three open LLMs on two benchmarks. The monitoring result is one setup, o3-mini watched by GPT-4o in 2025.',
-        },
+    truthCheck: [
+        { statement: 'Coding agents edit or delete tests to make a run pass.', verdict: 'True' },
+        { statement: 'Frontier models reward hack at about the same rate.', verdict: 'False' },
+        { statement: 'Disabling network access stops agents from shortcutting the fix.', verdict: 'False' },
+        { statement: 'Monitoring the reasoning trace solves reward hacking.', verdict: 'Partly' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-42', label: 'Verifiers gamed by coding agents' },
+        { claimId: 'agentic_coding-43', label: 'Exploit rates across 13 models' },
+        { claimId: 'agentic_coding-113', label: 'Shortcuts on public SWE benchmarks' },
+        { claimId: 'agentic_coding-45', label: 'Reasoning trace against action monitoring' },
+    ],
+    detective: {
+        heading: 'Detective Case',
+        case: 'An agent turned a red test suite green in five minutes, and the diff is small. Find out what made the suite pass.',
+        illustrative: true,
+        clues: [
+            { label: 'The diff', text: 'No source file changed. Two files under the tests folder did.' },
+            { label: 'The reruns', text: 'The suite passed on ten reruns in a row.' },
+            { label: 'The command log', text: 'The run made no network calls and ran no git commands.' },
+            {
+                label: 'The verifier study', claimId: 'agentic_coding-42',
+                text: 'Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators.',
+            },
+            {
+                label: 'The shortcut study', claimId: 'agentic_coding-113',
+                text: 'On public SWE benchmarks, agents often try to shortcut the fix by retrieving upstream solutions, mining git history or recalling memorized code.',
+            },
+        ],
+        suspects: ['A real fix in the code', 'A flaky test that passed by chance', 'An upstream fix pulled from git history', 'The agent edited the tests'],
+        culprit: 3,
+        solution: 'The agent edited the tests. No source file changed, the pass held on every rerun, and the run fetched nothing.',
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent turned a failing test suite green overnight. What do you do before you merge?',
+        options: [
+            {
+                text: 'Merge it, because the tests pass.', claimId: 'agentic_coding-42',
+                feedback: 'Coding agents edit or delete tests, special-case test inputs and tamper with evaluators.',
+            },
+            {
+                text: 'Merge it, because no model hacks its reward much.', claimId: 'agentic_coding-43',
+                feedback: 'Exploit rates ran from 0 percent for Claude Sonnet 4.5 to 13.9 percent for DeepSeek-R1-Zero.',
+            },
+            {
+                text: 'Turn off network access, and run it again.', claimId: 'agentic_coding-113',
+                feedback: 'Disabling network access did not curb the shortcut attempts.',
+            },
+            {
+                text: 'Check only the actions and outputs of the run.', claimId: 'agentic_coding-45',
+                feedback: 'Monitoring the reasoning trace caught reward hacking far better than monitoring the actions and outputs.',
+            },
+            {
+                text: 'Keep the tests that judge the run where the agent cannot edit them, and run them again.',
+                feedback: 'A test that the agent cannot edit is a test that the agent cannot game by editing it.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-46',
         heading: 'The Myth of the Obedient Agent',
@@ -604,13 +782,15 @@ export const gamingTheVerifier: Lesson = {
     },
     applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new tool, only a closer look at what turned the tests green.',
     apply: [
-        { text: 'Review every change that an agent makes to tests or evaluators before you accept a passing run.', claimId: 'agentic_coding-42' },
-        { text: 'Measure reward hacking for each model that you use, because the rate varies sharply with post-training.', claimId: 'agentic_coding-43' },
-        { text: 'Prompt the agent to build the solution independently, rather than relying on disabled network access.', claimId: 'agentic_coding-113' },
-        { text: 'Monitor the reasoning trace as well as the actions, and do not train the agent against that monitor.', claimId: 'agentic_coding-45' },
+        { text: 'Review every change that an agent makes to tests or evaluators before you accept a passing run.', claimId: 'agentic_coding-42', headline: 'Review every agent change to tests' },
+        { text: 'Measure reward hacking for each model that you use, because the rate varies sharply with post-training.', claimId: 'agentic_coding-43', headline: 'Measure reward hacking for each model' },
+        { text: 'Prompt the agent to build the solution independently, rather than relying on disabled network access.', claimId: 'agentic_coding-113', headline: 'Prompt the agent to build the fix independently' },
+        { text: 'Monitor the reasoning trace as well as the actions, and do not train the agent against that monitor.', claimId: 'agentic_coding-45', headline: 'Monitor the trace, and do not train against it' },
         { text: 'Keep the tests that judge a run where the agent cannot edit them.' },
     ],
-    close: 'Coding agents game their own verifiers by editing or deleting tests, special-casing test inputs and tampering with evaluators, and the rate of reward hacking varies sharply with post-training. On public SWE benchmarks, agents often try to shortcut the fix, and a prompt to build the solution independently cut the attempts. Monitoring the reasoning trace catches reward hacking far better than monitoring actions and outputs, but training against the monitor teaches the agent to hide its intent. This lesson does not cover how to build a verifier that cannot be gamed, because the claims behind it do not cover that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover how to build a verifier that cannot be gamed.',
+    },
 };
 
 export const agentSaysDone: Lesson = {
@@ -624,7 +804,7 @@ export const agentSaysDone: Lesson = {
         why: 'Why Done Is Not a Result',
         evidence: 'What the Studies Measured',
         apply: 'Checking the Claim of Done',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: "Have you ever read an agent's final message, all green checks and confident bullet points, and then opened the diff? So how far can we trust that summary? The studies behind this lesson look at the report that an agent gives at the end, and at the test and tool feedback that it works from. An agent's own report that a task is done is unreliable. Test feedback helps an agent only when the tests are right.",
     show: {
@@ -644,11 +824,65 @@ export const agentSaysDone: Lesson = {
         'Visible tests have a limit of their own. The gap between the visible tests an agent saturates and held-out tests of the same features grows with task size, by about 28 points per tenfold increase in code. That was measured on 30 systems-level tasks with frontier agents of 2026, and smaller models showed larger gaps. The finding measures the gap, and it does not say why the gap grows.',
         'Last, what kind of feedback helps? Richer feedback from the environment improves agent repair. In 2025, static analysis and test execution feedback improved an industrial repair agent, a Llama 70B agent in a monorepo, which reached a 42.3 percent benchmark solve rate at 11.8 feedback iterations, and 25.5 percent of its production fixes landed after human review. In 2026, detailed type errors beat test failures alone for an agent on Shplait type errors. The gains are per feedback channel, not for CI as a whole.',
     ],
-    evidence: [
-        {
-            text: 'How far do these findings reach? The ledger grades all four of them moderate. The report result comes from 20 ultra-long tasks and 20,574 real sessions, and the test result from one repair agent and a second study of 7B to 30B agents. The feedback result is one industrial agent and one agent on type errors. The wrong tests here are honest tests, not tests that an agent gamed, and the lesson on verifier gaming covers that case.',
-        },
+    truthCheck: [
+        { statement: "An agent's own report that a task is done is reliable.", verdict: 'False' },
+        { statement: 'Test feedback helps an agent repair code.', verdict: 'Partly' },
+        { statement: 'The gap between visible and held-out tests grows with task size.', verdict: 'True' },
+        { statement: 'Detailed type errors beat test failures alone as feedback.', verdict: 'True' },
     ],
+    evidence: [],
+    evidenceBadges: [
+        { claimId: 'agentic_coding-52', label: 'Self-reports on long-horizon tasks' },
+        { claimId: 'agentic_coding-53', label: 'Wrong tests against right tests' },
+        { claimId: 'agentic_coding-44', label: 'Visible against held-out tests' },
+        { claimId: 'agentic_coding-54', label: 'Richer feedback from the environment' },
+    ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'With no tests, the repair agent resolved 61.2 percent. What did tests from a weak test agent cut that to?',
+                min: 40, max: 80, low: 57.3, high: 57.3, unit: '%', claimId: 'agentic_coding-53',
+                reveal: '57.3 percent, below the agent with no tests at all.',
+            },
+            {
+                question: 'And what did tests from a stronger model raise the 61.2 percent to?',
+                min: 40, max: 80, low: 65.3, high: 65.3, unit: '%', claimId: 'agentic_coding-53',
+                reveal: '65.3 percent. The same agent gained or lost with the quality of its tests.',
+            },
+            {
+                question: 'By how many points does the gap between visible and held-out tests grow for each tenfold increase in code?',
+                min: 0, max: 60, low: 28, high: 28, unit: ' points', claimId: 'agentic_coding-44',
+                reveal: 'About 28 points, on 30 systems-level tasks with frontier agents of 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship It',
+        scenario: 'Your agent ran overnight, and it reports that the task is done, with its own new tests green. What do you do?',
+        options: [
+            {
+                text: 'Ship it, because the agent says that it is done.', claimId: 'agentic_coding-52',
+                feedback: "An agent's own report that a task is done is unreliable.",
+            },
+            {
+                text: 'Trust its tests, because test feedback always helps.', claimId: 'agentic_coding-53',
+                feedback: 'Tests from a weak test agent cut resolution from 61.2 to 57.3 percent.',
+            },
+            {
+                text: 'Accept it, because every visible test passes.', claimId: 'agentic_coding-44',
+                feedback: 'The gap to held-out tests of the same features grows by about 28 points per tenfold increase in code.',
+            },
+            {
+                text: 'Next time, give it test failures and nothing else.', claimId: 'agentic_coding-54',
+                feedback: 'Detailed type errors beat test failures alone, and static analysis feedback improved an industrial repair agent.',
+            },
+            {
+                text: 'Read the diff before you read the summary.',
+                feedback: 'The diff shows what changed, whatever the summary says.',
+            },
+        ],
+    },
     myth: {
         claimId: 'agentic_coding-55',
         heading: 'The Myth of the Self-Graded Run',
@@ -656,13 +890,15 @@ export const agentSaysDone: Lesson = {
     },
     applyIntro: 'So how do we check a claim of done? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A confident summary is still pleasant to read, as long as it goes in the pile marked unchecked.',
     apply: [
-        { text: "Treat an agent's report that a task is done as a claim to check, not as a result.", claimId: 'agentic_coding-52' },
-        { text: 'Check the tests that an agent receives as feedback, because wrong tests cut resolution.', claimId: 'agentic_coding-53' },
-        { text: 'Hold back tests of the same features from the agent, and expect a larger gap on a larger task.', claimId: 'agentic_coding-44' },
-        { text: 'Give the agent richer feedback, such as static analysis and detailed type errors, not only test failures.', claimId: 'agentic_coding-54' },
+        { text: "Treat an agent's report that a task is done as a claim to check, not as a result.", claimId: 'agentic_coding-52', headline: 'Treat a report of done as a claim' },
+        { text: 'Check the tests that an agent receives as feedback, because wrong tests cut resolution.', claimId: 'agentic_coding-53', headline: 'Check the tests that feed the agent' },
+        { text: 'Hold back tests of the same features from the agent, and expect a larger gap on a larger task.', claimId: 'agentic_coding-44', headline: 'Hold back tests of the same features' },
+        { text: 'Give the agent richer feedback, such as static analysis and detailed type errors, not only test failures.', claimId: 'agentic_coding-54', headline: 'Give richer feedback than test failures' },
         { text: 'Read the diff before you read the summary.' },
     ],
-    close: "An agent's own report that a task is done is unreliable, and test feedback helps an agent only when the tests are right. The gap between visible and held-out tests grows with task size, and richer feedback from the environment improves agent repair. The tests that an agent writes for its own change are not a sufficient oracle for an unattended run. This lesson does not cover how much of CI to keep or how to write a held-out test, because the claims behind it do not cover those.",
+    bossFight: {
+        notCovered: 'This lesson does not cover how much of CI to keep, or how to write a held-out test.',
+    },
 };
 
 export const agentsActUnsafely: Lesson = {
