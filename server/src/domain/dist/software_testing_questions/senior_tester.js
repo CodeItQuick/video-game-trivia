@@ -423,7 +423,7 @@ const seniorTesterQuestions = [
     },
     {
         setup: 'You expect the classes your tool calls hard to test to also carry more smells and more tests.',
-        question: 'What did the data show?',
+        question: 'What did the data on hard-to-test classes show?',
         a: 'Both correlations',
         b: 'Only the smells',
         c: 'Neither correlation',
