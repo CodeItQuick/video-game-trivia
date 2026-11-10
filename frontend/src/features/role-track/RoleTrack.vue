@@ -56,16 +56,19 @@
            are a sequence. They are not: the track is a graph, and System Design
            alone depends on two parents. The real edges are the "After ..." text
            in each card, and the line contradicted them. -->
-      <div v-for="(row, depth) in levels" :key="depth" class="track-level">
-        <ul class="track-row">
+      <div v-for="(level, depth) in levels" :key="depth" class="track-level">
+        <!-- Two cards a row at most. In a pair the left card puts its topics
+             on the left, so both sit on the outside. A card alone keeps them
+             on the right. -->
+        <ul v-for="(row, index) in pairs(level)" :key="index" class="track-row">
           <li
-            v-for="branch in row"
+            v-for="(branch, side) in row"
             :key="branch.id"
             class="branch"
             :class="{
               'branch--unbuilt': !branch.built,
               'branch--complete': branch.progress?.complete,
-              'branch--with-topics': hasTopics(branch),
+              'branch--topics-left': hasTopics(branch) && side === 0 && row.length === 2,
             }"
             :id="`branch-${branch.id}`"
           >
@@ -301,6 +304,9 @@ const levels = computed<TrackBranch[][]>(() => {
   }
   return rows.filter(row => row !== undefined);
 });
+
+const pairs = (level: TrackBranch[]): TrackBranch[][] =>
+  Array.from({ length: Math.ceil(level.length / 2) }, (_, index) => level.slice(index * 2, index * 2 + 2));
 </script>
 
 <style scoped>
@@ -456,8 +462,9 @@ const levels = computed<TrackBranch[][]>(() => {
 }
 
 /* ── Node ── */
+/* Half the row less half the gap, so two cards fill it and never a third. */
 .branch {
-  flex: 0 1 260px;
+  flex: 0 1 calc(50% - 8px);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
@@ -475,10 +482,19 @@ const levels = computed<TrackBranch[][]>(() => {
   gap: 6px;
 }
 
-/* Two columns: the title and description on the left, the topics on the
-   right, so the card needs about twice the width. */
-.branch--with-topics {
-  flex-basis: 560px;
+/* The left card of a pair mirrors its columns, so its topics sit on the
+   outside edge of the row. Below 641 px the cards stack, so it does not apply. */
+@media (min-width: 641px) {
+  .branch--topics-left {
+    flex-direction: row-reverse;
+  }
+
+  .branch--topics-left .branch__topics {
+    padding-left: 0;
+    padding-right: 20px;
+    border-left: none;
+    border-right: 1px solid var(--color-border);
+  }
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a

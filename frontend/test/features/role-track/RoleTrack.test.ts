@@ -172,6 +172,27 @@ describe('RoleTrack', () => {
     ]);
   });
 
+  it('puts at most two branches in a row', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [
+        branch('fundamentals', 'Fundamentals', 'developer'),
+        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
+        branch('apis', 'APIs', 'apis', ['fundamentals']),
+        branch('devops', 'DevOps', 'devops', ['fundamentals']),
+      ],
+    });
+    const wrapper = await mountTrack();
+
+    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
+
+    expect(rows).toEqual([
+      ['branch-fundamentals'],
+      ['branch-concurrency', 'branch-apis'],
+      ['branch-devops'],
+    ]);
+  });
+
   it('shows the rung a player reached on a branch they have sat', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
@@ -452,6 +473,23 @@ describe('RoleTrack – the 10-question role test', () => {
       expect(vi.mocked(fetch)).toHaveBeenCalledWith(
         expect.stringContaining(`tags=${encodeURIComponent('Flakiness & Reliability')}`),
       );
+    });
+
+    it('puts the topics of the left card in a pair on its left', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).toContain('branch--topics-left');
+    });
+
+    it('keeps the topics of a card alone in its row on the right', async () => {
+      mockFetchByPath(
+        { '/api/track': { ...TRACK, branches: [branch(CONVERTED, 'Software Testing', CONVERTED)] }, '/api/tags': { tags: [] } },
+        {},
+      );
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).not.toContain('branch--topics-left');
     });
 
     it('sends the whole-role test no tags and offers it no picker', async () => {
