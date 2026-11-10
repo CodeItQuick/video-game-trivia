@@ -60,6 +60,7 @@ export function lessonProblems(
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
+            ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
@@ -87,6 +88,8 @@ export function lessonProblems(
 
         if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
         if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
+        const detective = lesson.detective;
+        if (detective && !detective.suspects[detective.culprit]) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
 
         // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
         if (lesson.evidenceBadges) {

@@ -34,6 +34,16 @@ export type GapRound = {
 
 export type GapGuesser = { heading: string; rounds: GapRound[] };
 
+export type Detective = {
+  heading: string;
+  case: string;
+  clues: { label: string; text: string; claimId?: string }[];
+  suspects: string[];
+  culprit: number;
+  solution: string;
+  illustrative: boolean;
+};
+
 export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
 export type Verdict = 'True' | 'False' | 'Partly';
@@ -75,6 +85,7 @@ export type LessonView = {
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   gapGuesser?: GapGuesser;
+  detective?: Detective;
   applyIntro: string;
   apply: ApplyStep[];
   close?: string;

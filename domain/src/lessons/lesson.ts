@@ -36,6 +36,20 @@ export type GapGuesser = {
     rounds: { question: string; min: number; max: number; low: number; high: number; unit: string; claimId: string; reveal: string }[];
 };
 
+/**
+ * The reader opens clues, then names one suspect, and sees the solution. `culprit` indexes `suspects`.
+ * A clue that states a finding names its claim. QUIZ-605.
+ */
+export type Detective = {
+    heading: string;
+    case: string;
+    clues: { label: string; text: string; claimId?: string }[];
+    suspects: string[];
+    culprit: number;
+    solution: string;
+    illustrative: boolean;
+};
+
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
@@ -56,6 +70,7 @@ export type Lesson = {
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
     gapGuesser?: GapGuesser;
+    detective?: Detective;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */

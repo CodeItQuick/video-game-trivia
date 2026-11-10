@@ -285,6 +285,23 @@ describe('lessonProblems gap guesser', () => {
     });
 });
 
+describe('lessonProblems detective', () => {
+    const detective = {
+        heading: 'D', case: 'C', solution: 'S', illustrative: true, suspects: ['A', 'B'], culprit: 1,
+        clues: [{ label: 'L', text: 'T', claimId: 'a-1' }, { label: 'M', text: 'U' }],
+    };
+
+    it('accepts a case whose culprit is a suspect', () => {
+        expect(lessonProblems([{ ...valid, detective }], citations)).toEqual([]);
+    });
+
+    it('reports a clue claim that is not in claimIds, and a culprit with no such suspect', () => {
+        const clues = [{ label: 'L', text: 'T', claimId: 'b-1' }];
+        expect(lessonProblems([{ ...valid, detective: { ...detective, clues, culprit: 2 } }], citations))
+            .toEqual(['valid: b-1 is used but not in claimIds', 'valid: detective culprit 2 is not a suspect']);
+    });
+});
+
 describe('sentenceCount', () => {
     it('ends a sentence at a period, a question mark or an exclamation mark before a space', () => {
         expect(sentenceCount('It rose. Did it hold? It held!')).toBe(3);

@@ -4,6 +4,7 @@ import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import GapGuesser from './GapGuesser.vue';
+import DetectiveCase from './DetectiveCase.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
@@ -108,6 +109,8 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
           <GraphicView v-if="item.graphic" :graphic="item.graphic" :alt="item.alt ?? ''" />
         </div>
       </section>
+
+      <DetectiveCase v-if="lesson.detective && visible('detective')" :detective="lesson.detective" />
 
       <section v-if="lesson.myth && visible('myth')" class="lesson-myth mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.myth.heading }}</h2>

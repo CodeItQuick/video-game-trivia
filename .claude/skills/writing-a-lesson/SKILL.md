@@ -282,6 +282,11 @@ slider, then sees the answer and a score. Each round names its claim, and its
 `high` equal when the row gives one number. A lesson with any game shows one
 page per step, with Back and Next (QUIZ-603).
 
+A lesson can carry a `detective` case (QUIZ-605): a case, clue cards, suspects,
+and the index of the culprit. A clue that states a finding names its claim. Give
+the other clues the facts that rule out each wrong suspect, so the case is
+solvable from the clues alone. Mark a case with invented numbers illustrative.
+
 ### 5. Check each sentence against its row
 
 Read each sentence beside its claim row and its boundary. List each sentence that

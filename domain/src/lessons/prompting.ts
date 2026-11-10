@@ -475,6 +475,27 @@ export const sameRequestDifferentWords: Lesson = {
         { claimId: 'prompting-19', label: 'Clinical against general-purpose models' },
         { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
     ],
+    detective: {
+        heading: 'Detective Case',
+        case: 'Your eval score fell from 81 to 66 percent overnight. Someone reworded the prompt that day. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The model log', text: 'The model version is pinned, and it did not change.' },
+            { label: 'The test set', text: 'The 200 test cases are the same files as last week.' },
+            { label: 'The grader', text: 'The grader is an exact-match script, so it scores one answer the same way each time.' },
+            {
+                label: 'The paraphrase study', claimId: 'prompting-108',
+                text: 'The best and the worst paraphrase of one request can differ by 45 points.',
+            },
+            {
+                label: 'The scale study', claimId: 'prompting-107',
+                text: 'Larger models are steadier across rephrasings, but pockets of variability remain.',
+            },
+        ],
+        suspects: ['A new model version', 'Changed test data', 'A noisy grader', 'The new wording'],
+        culprit: 3,
+        solution: 'The wording. The model, the data and the grader did not change, and one rewording can move a score by many points.',
+    },
     gapGuesser: {
         heading: 'Gap Guesser',
         rounds: [

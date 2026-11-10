@@ -170,6 +170,15 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Gap Guesser']);
   });
 
+  it('shows the detective case as its own step after the evidence step', async () => {
+    const detective = { heading: 'Detective Case', case: 'C', clues: [], suspects: ['A'], culprit: 0, solution: 'S', illustrative: true };
+    mockFetchJson({ ...LESSON, detective });
+
+    const wrapper = await mountLesson(5);
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Detective Case']);
+  });
+
   it('links the step before and the step after', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 

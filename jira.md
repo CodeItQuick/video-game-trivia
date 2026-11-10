@@ -24834,7 +24834,8 @@ each answer value must be in the text of its claim.
 ---
 
 ### QUIZ-605 · Add a detective case game to a lesson
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `Detective` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a clue claim outside `claimIds` and a culprit with no such suspect. `frontend/src/features/lessons/DetectiveCase.vue` draws a dashed amber case file: clue cards open on tap, one accusation, then the solution and the count of clues opened. It is its own step after the evidence step. `same-request-different-words` has one illustrative case with five clues, two of them on prompting-107 and 108. Domain 572/572, frontend 923/923.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-604.
 
 A lesson can carry `detective`: a case, clue cards that each open to a fact,
@@ -25479,5 +25480,5 @@ tested it directly.
 | QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
-| QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | No        |
+| QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | No        |
