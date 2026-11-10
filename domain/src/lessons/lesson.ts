@@ -46,6 +46,11 @@ export type Lesson = {
     applyIntro: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */
     apply: { text: string; claimId?: string; headline?: string }[];
-    /** The closing paragraph: the idea in sum, and what the lesson does not cover. */
-    close: string;
+    /** The closing paragraph: the idea in sum, and what the lesson does not cover. A lesson has this or `bossFight`. */
+    close?: string;
+    /**
+     * In place of `close`: bank questions on the lesson's claims, then the sentence on what the
+     * lesson does not cover, with a link when another lesson covers it. QUIZ-600.
+     */
+    bossFight?: { notCovered: string; seeLessonId?: string };
 };

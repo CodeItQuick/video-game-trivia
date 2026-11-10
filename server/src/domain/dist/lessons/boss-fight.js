@@ -1,0 +1,48 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.lessonBanks = void 0;
+exports.bossQuestions = bossQuestions;
+const junior_js_1 = __importDefault(require("../agentic_coding_questions/junior.js"));
+const mid_js_1 = __importDefault(require("../agentic_coding_questions/mid.js"));
+const senior_js_1 = __importDefault(require("../agentic_coding_questions/senior.js"));
+const staff_js_1 = __importDefault(require("../agentic_coding_questions/staff.js"));
+const junior_js_2 = __importDefault(require("../prompting_questions/junior.js"));
+const mid_js_2 = __importDefault(require("../prompting_questions/mid.js"));
+const senior_js_2 = __importDefault(require("../prompting_questions/senior.js"));
+const staff_js_2 = __importDefault(require("../prompting_questions/staff.js"));
+const BOSS_QUESTIONS = 5;
+/** The banks of each area that has lessons, every tier in one list. */
+exports.lessonBanks = {
+    agentic_coding: [...junior_js_1.default, ...mid_js_1.default, ...senior_js_1.default, ...staff_js_1.default],
+    prompting: [...junior_js_2.default, ...mid_js_2.default, ...senior_js_2.default, ...staff_js_2.default],
+};
+/**
+ * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
+ * gets one question before any claim gets a second. The options are sorted, so the right answer,
+ * which a bank always stores as `c`, does not sit in one place.
+ */
+function bossQuestions(lesson, citations, bank) {
+    const keyed = (raw, claimId) => (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
+    const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
+    const picked = [];
+    for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
+        for (const candidate of byClaim.map(list => list[round])) {
+            if (candidate && picked.length < BOSS_QUESTIONS && !picked.some(p => p.raw === candidate.raw))
+                picked.push(candidate);
+        }
+    }
+    return picked.map(({ raw, claimId }) => {
+        const options = [raw.a, raw.b, raw.c, raw.e].sort((x, y) => x.localeCompare(y));
+        return {
+            claimId,
+            setup: raw.setup ?? '',
+            question: raw.question,
+            options,
+            answer: options.indexOf(raw.c),
+            explanation: raw.explanation ?? '',
+        };
+    });
+}

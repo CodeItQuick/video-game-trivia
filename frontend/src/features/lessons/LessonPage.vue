@@ -4,6 +4,7 @@ import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
+import BossFight from './BossFight.vue';
 import type { LessonView } from './lesson-types';
 
 const props = defineProps<{
@@ -117,7 +118,14 @@ const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimI
 
       <section class="lesson-close mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.close }}</h2>
-        <p>{{ lesson.close }}</p>
+        <template v-if="lesson.bossFight">
+          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" />
+          <p class="lesson-not-covered text-sm mt-3">
+            {{ lesson.bossFight.notCovered }}
+            <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline">Read that lesson</a>
+          </p>
+        </template>
+        <p v-else>{{ lesson.close }}</p>
       </section>
 
       <section class="lesson-sources mb-4">

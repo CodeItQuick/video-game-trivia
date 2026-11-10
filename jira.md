@@ -24691,6 +24691,45 @@ called "True or false?" because `myth` already names a folklore claim.
 
 ---
 
+### QUIZ-600 · Replace the closing summary of a lesson with a boss fight
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `close` is optional and `bossFight: { notCovered, seeLessonId? }` takes its place in `domain/src/lessons/lesson.ts`. `lessonProblems` reports both or neither, an unknown `seeLessonId`, and a boss-fight lesson outside 450 to 900 words. `domain/src/lessons/boss-fight.ts` picks up to five keyed bank questions, one for each claim first, with sorted options. `/api/lessons/:id` adds them as `questions`. `BossFight.vue` shows three hearts, a boss bar of one segment for each question, a win screen and a retry. `same-request-different-words` has five boss questions in place of "The Short Version". Domain 560/560, frontend 898/898, server 331/331. Not seen in the browser: the running server had not loaded the new route.
+**Discovered by:** the user, on 2026-11-10, after QUIZ-599. "The Short Version"
+of `same-request-different-words` restated the five findings a fourth time,
+after the true-or-false check, the headlines and the takeaway. The user plans
+to bring the boss fight to more lessons.
+
+A lesson can carry `bossFight` in place of `close`. The server sends up to five
+bank questions with the lesson, one for each claim in `claimIds` first, from
+the questions whose citation keys that claim in the lesson's area. The options
+are sorted, so the right answer is not always third. The reader has three
+hearts, and a boss bar drops one segment for each right answer. A wrong answer
+costs a heart and shows the explanation. At zero hearts the reader can try
+again. The "does not cover" sentence of the close stays, as `notCovered`, with
+an optional link to the lesson that covers it.
+
+**The word rule.** `close` counted toward the 600 to 900 words. A lesson with a
+boss fight has a lower minimum, because the questions do the work the summary
+did.
+
+**Accepted cost.** The page sends each boss question with its answer, and a
+reader meets these questions again in the quiz. E16 accepted the same cost for
+practice.
+
+**Acceptance Criteria:**
+- `Lesson` has exactly one of `close` and `bossFight`, and `lessonProblems`
+  reports a lesson with both or neither
+- A lesson with a boss fight has a lower minimum word count
+- `/api/lessons/:id` sends the boss questions of a lesson with a boss fight
+- Every shipped boss fight has at least three questions
+- `LessonPage.vue` shows the boss fight with hearts, a boss bar, a win screen
+  and a retry, then the `notCovered` note
+- `same-request-different-words` has a boss fight in place of "The Short
+  Version"
+- `writing-a-lesson` says how to add a boss fight
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25294,3 +25333,4 @@ called "True or false?" because `myth` already names a folklore claim.
 | QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |

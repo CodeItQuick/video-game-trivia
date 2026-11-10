@@ -10,6 +10,7 @@ Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: functio
 /** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 const MIN_WORDS = 600;
 const MAX_WORDS = 900;
+const MIN_WORDS_WITH_BOSS_FIGHT = 450;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
 const GAME_ROUNDS = 3;
@@ -84,10 +85,17 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
                 problems.push(`${id}: text contains the question stem "${stem}"`);
             }
         }
+        // A boss fight does the work of the closing summary, so the lesson may be shorter. QUIZ-600.
+        const minWords = lesson.bossFight ? MIN_WORDS_WITH_BOSS_FIGHT : MIN_WORDS;
         const words = (0, lesson_text_js_1.lessonWordCount)(lesson);
-        if (words < MIN_WORDS || words > MAX_WORDS) {
-            problems.push(`${id}: ${words} words, outside ${MIN_WORDS} to ${MAX_WORDS}`);
+        if (words < minWords || words > MAX_WORDS) {
+            problems.push(`${id}: ${words} words, outside ${minWords} to ${MAX_WORDS}`);
         }
+        if (Boolean(lesson.close) === Boolean(lesson.bossFight))
+            problems.push(`${id}: needs exactly one of close and bossFight`);
+        const seeLessonId = lesson.bossFight?.seeLessonId;
+        if (seeLessonId && !lessons.some(other => other.id === seeLessonId))
+            problems.push(`${id}: unknown lesson ${seeLessonId}`);
         for (const paragraph of (0, lesson_text_js_1.paragraphsOf)(lesson)) {
             const sentences = (0, lesson_text_js_1.sentenceCount)(paragraph);
             if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {

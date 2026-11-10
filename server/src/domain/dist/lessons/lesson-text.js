@@ -42,7 +42,7 @@ function paragraphsOf(lesson) {
         ...lesson.evidence.map(e => e.text),
         ...(lesson.myth ? [lesson.myth.text] : []),
         lesson.applyIntro,
-        lesson.close,
+        ...(lesson.close ? [lesson.close] : []),
     ];
 }
 /** The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */

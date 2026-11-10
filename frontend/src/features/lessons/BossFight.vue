@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { BossQuestion } from './lesson-types';
+
+// The bank questions of the lesson's claims, one at a time. A right answer
+// knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
+const props = defineProps<{ questions: BossQuestion[] }>();
+
+const HEARTS = 3;
+
+const index = ref(0);
+const picked = ref<number | null>(null);
+const hits = ref(0);
+const hearts = ref(HEARTS);
+
+const question = computed(() => props.questions[index.value]!);
+const defeated = computed(() => hearts.value === 0);
+const won = computed(() => !defeated.value && index.value === props.questions.length);
+const fighting = computed(() => !defeated.value && !won.value);
+
+const pick = (option: number) => {
+  if (picked.value !== null) return;
+  picked.value = option;
+  if (option === question.value.answer) hits.value++;
+  else hearts.value--;
+};
+
+const next = () => {
+  index.value++;
+  picked.value = null;
+};
+
+const retry = () => {
+  index.value = 0;
+  picked.value = null;
+  hits.value = 0;
+  hearts.value = HEARTS;
+};
+
+const optionClass = (option: number) => {
+  if (picked.value === null) return 'border-border-control hover:bg-surface';
+  if (option === question.value.answer) return 'border-sage text-sage font-semibold';
+  return option === picked.value ? 'border-rose text-rose' : 'border-border-control';
+};
+</script>
+
+<template>
+  <div class="boss-fight rounded border-2 border-text-primary p-4">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="boss-hearts text-rose text-lg tracking-widest" :aria-label="`${hearts} of ${HEARTS} hearts`">
+        <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
+      </span>
+      <span class="flex-1 flex gap-1" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
+        <span
+          v-for="segment in questions.length"
+          :key="segment"
+          class="boss-segment h-3 flex-1 rounded-sm border border-text-primary"
+          :class="segment > hits ? 'bg-text-primary' : 'bg-transparent'"
+        />
+      </span>
+    </div>
+
+    <template v-if="fighting">
+      <p class="boss-progress text-sm mb-1">Question {{ index + 1 }} of {{ questions.length }}</p>
+      <p v-if="question.setup" class="boss-setup mb-1">{{ question.setup }}</p>
+      <p class="boss-question font-semibold mb-3">{{ question.question }}</p>
+      <button
+        v-for="(option, optionIndex) in question.options"
+        :key="option"
+        type="button"
+        class="boss-option block w-full text-left px-3 py-2 mb-2 rounded border"
+        :class="optionClass(optionIndex)"
+        :aria-pressed="picked === optionIndex"
+        @click="pick(optionIndex)"
+      >
+        {{ option }}
+      </button>
+      <template v-if="picked !== null">
+        <p class="boss-result font-semibold" role="status">
+          {{ picked === question.answer ? 'Hit!' : 'The boss hits back. You lose a heart.' }}
+        </p>
+        <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
+        <button v-if="!defeated" type="button" class="boss-next text-sage underline mt-3" @click="next">
+          {{ index === questions.length - 1 ? 'Finish the fight' : 'Next question' }}
+        </button>
+      </template>
+    </template>
+
+    <div v-else-if="won" class="boss-won" role="status">
+      <p class="font-semibold text-lg">Boss defeated.</p>
+      <p>You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.</p>
+    </div>
+
+    <div v-if="defeated" class="boss-lost" role="status">
+      <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
+      <p class="font-semibold text-lg">Out of hearts.</p>
+      <button type="button" class="boss-retry text-sage underline" @click="retry">Try again</button>
+    </div>
+  </div>
+</template>

@@ -80,7 +80,7 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
 
 - **A lesson has 600 to 900 words of prose.** That is a read of 3 to 4 minutes.
   The count reads the paragraphs and the `apply` steps, not headings, `alt` text or
-  graphics (log entry 31).
+  graphics (log entry 31). A lesson with a boss fight needs 450 (QUIZ-600).
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
   sentences reads as a note, and the user rejected that in the QUIZ-542 read.
   `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
@@ -250,6 +250,15 @@ graded step of a lesson or to none, and never to the ungraded step, which is the
 takeaway. The check fails a long headline, a long statement, a statement count
 that is not the paragraph count, and headlines on only some graded steps.
 `same-request-different-words` is the worked example.
+
+A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
+sends up to five bank questions whose citation keys a claim of the lesson, and
+the reader answers them with three hearts. Write only the `notCovered` sentence,
+and set `seeLessonId` when another lesson covers that subject. Set
+`headings.close` to "Boss Fight". A lesson with a boss fight needs 450 to 900
+words, not 600, because the close no longer counts. Give a boss fight only to a
+lesson whose claims key at least three questions: `domain/tests/boss-fight.test.ts`
+fails a shipped boss fight with fewer.
 
 ### 5. Check each sentence against its row
 

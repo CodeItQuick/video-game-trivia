@@ -83,6 +83,18 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-apply li .step-text').text()).toBe('Merge tools that do the same job.');
   });
 
+  it('shows a boss fight and the not-covered note in place of the close', async () => {
+    const question = { claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' };
+    const bossFight = { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' };
+    mockFetchJson({ ...LESSON, close: undefined, bossFight, questions: [question] });
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-close .boss-question').text()).toBe('Which tool?');
+    expect(wrapper.find('.lesson-not-covered').text()).toBe('This lesson does not cover memory. Read that lesson');
+    expect(wrapper.find('.lesson-not-covered a').attributes('href')).toBe('?lesson=agent-memory');
+  });
+
   it('shows the why paragraphs as a truth check when the lesson has one', async () => {
     mockFetchJson({ ...LESSON, truthCheck: [{ statement: 'Many tools help.', verdict: 'False' }] });
 

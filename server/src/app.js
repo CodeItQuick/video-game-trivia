@@ -30,6 +30,7 @@ const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
 const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
+const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
@@ -619,7 +620,11 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         reply.code(404).send({ error: 'Lesson not available' });
         return;
     }
-    reply.send(buildLessonView(lesson, citationsByStem, roleTracks));
+    // QUIZ-600. A lesson with a boss fight carries its bank questions.
+    const bossFight = lesson.bossFight
+        ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
+        : {};
+    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

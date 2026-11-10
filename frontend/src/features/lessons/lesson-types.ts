@@ -26,6 +26,15 @@ export type Verdict = 'True' | 'False' | 'Partly';
 
 export type TruthCheck = { statement: string; verdict: Verdict };
 
+export type BossQuestion = {
+  claimId: string;
+  setup: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+};
+
 export type LessonClaim = {
   claimId: string;
   claim: string;
@@ -52,7 +61,10 @@ export type LessonView = {
   game?: Game;
   applyIntro: string;
   apply: ApplyStep[];
-  close: string;
+  close?: string;
+  bossFight?: { notCovered: string; seeLessonId?: string };
+  // Sent with a lesson that has a boss fight. QUIZ-600.
+  questions?: BossQuestion[];
   claims: LessonClaim[];
   questionCount: number;
   branchId: string | null;

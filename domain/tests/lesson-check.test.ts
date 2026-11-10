@@ -95,6 +95,30 @@ describe('lessonProblems', () => {
             .toEqual(['valid: 482 words, outside 600 to 900']);
     });
 
+    // valid has 722 words; dropping its close for a boss fight leaves 602.
+    const withBossFight = { ...valid, close: undefined, bossFight: { notCovered: 'Not this.' } };
+
+    it('lets a lesson with a boss fight run down to 450 words', () => {
+        expect(lessonProblems([{ ...withBossFight, why: [] }], citations)).toEqual([]);
+    });
+
+    it('reports a lesson with a boss fight under 450 words', () => {
+        expect(lessonProblems([{ ...withBossFight, why: [], evidence: [] }], citations))
+            .toEqual(['valid: 362 words, outside 450 to 900']);
+    });
+
+    it('reports a lesson with both a close and a boss fight, and one with neither', () => {
+        expect(lessonProblems([{ ...valid, bossFight: { notCovered: 'Not this.' } }], citations))
+            .toEqual(['valid: needs exactly one of close and bossFight']);
+        expect(lessonProblems([{ ...valid, close: undefined }], citations))
+            .toEqual(['valid: needs exactly one of close and bossFight']);
+    });
+
+    it('reports a boss fight that links to an unknown lesson', () => {
+        expect(lessonProblems([{ ...withBossFight, bossFight: { notCovered: 'Not this.', seeLessonId: 'ghost' } }], citations))
+            .toEqual(['valid: unknown lesson ghost']);
+    });
+
     it('reports a paragraph of 1 sentence, with its first words', () => {
         expect(lessonProblems([{ ...valid, why: ['Just one sentence here.'] }], citations))
             .toEqual(['valid: 1 sentences, outside 3 to 5, in "Just one sentence here."']);

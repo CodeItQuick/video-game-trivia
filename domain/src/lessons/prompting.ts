@@ -434,7 +434,7 @@ export const sameRequestDifferentWords: Lesson = {
         why: 'Paraphrases, Scale and Training',
         evidence: 'How Firm This Is',
         apply: 'Living With Wording Sensitivity',
-        close: 'The Short Version',
+        close: 'Boss Fight',
     },
     idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
     show: {
@@ -531,7 +531,10 @@ export const sameRequestDifferentWords: Lesson = {
         },
         { text: 'Before you trust a score for a prompt, run the same request in a few wordings of your own and look at the spread.' },
     ],
-    close: 'The gap between the best and the worst paraphrase of one request can reach 45 points, and the worst cannot be predicted in advance, on ChatGPT and six open models in 2024. In a 2024 Nature study, scaling and instruction tuning made models more stable across rephrasings, but pockets of variability remained at every difficulty level. In a 2026 comparison on open models, fine-tuning for robustness left a best-to-worst gap of 40 to 57 percent of performance. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024, and proprietary multimodal models were more sensitive than open ones in 2025. This lesson does not cover what sensitivity does to a benchmark score, because another lesson covers that.',
+    bossFight: {
+        notCovered: 'This lesson does not cover what sensitivity does to a benchmark score.',
+        seeLessonId: 'what-sensitivity-does-to-a-score',
+    },
 };
 
 export const whatSensitivityDoesToScore: Lesson = {
