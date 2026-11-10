@@ -16,14 +16,14 @@ export const whenChainOfThoughtHelps: Lesson = {
     idea: 'The advice fits on a sticky note: ask the model to think step by step, and the answer gets better. So does it, and on which tasks? Chain-of-thought prompting supplies worked intermediate steps as exemplars, and the first result came from 2022-era models at 540B parameters. Later studies asked where that gain goes. We start with the original result and end with the tasks where chain of thought cost accuracy.',
     show: {
         illustrative: false,
-        alt: 'Chain of thought gained 54 to 68 points on GSM8K and MATH but 0 to 4.6 points on MMLU and ARC for three models in 2026. It matched direct answers on MMLU questions with no equals sign, turned flat scaling into gains on the hardest BIG-Bench tasks for 2022 models, and cut accuracy by up to 36.3 points where deliberation makes humans worse.',
+        alt: 'Chain of thought gained 54 to 68 points on GSM8K and MATH but 0 to 4.6 points on MMLU and ARC for three models in 2026. It was almost exactly as accurate as a direct answer on MMLU questions with no equals sign, turned flat scaling curves into emergent gains on the hardest BIG-Bench tasks for 2022 models, and cut accuracy by up to 36.3 points where deliberation makes humans worse.',
         graphic: {
             kind: 'table',
             columns: ['Task', 'What chain of thought did', 'Models and year'],
             rows: [
                 ['Multi-step mathematics, GSM8K and MATH', '+54 to +68 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
                 ['Shallow knowledge questions, MMLU and ARC', '0 to +4.6 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
-                ['MMLU questions with no equals sign', 'Almost exactly as accurate as answering directly', '14 models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet, 2024'],
+                ['MMLU questions with no equals sign', 'Almost exactly as accurate as answering directly', 'Models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet, 2024'],
                 ['The hardest BIG-Bench tasks', 'Flat scaling curves became emergent gains', 'PaLM and Codex, 2022'],
                 ['Tasks where deliberation makes humans worse', 'Accuracy fell, by up to 36.3 points on one model', 'o1-preview, GPT-4o, Claude, Gemini and Llama models, 2024'],
             ],
@@ -134,12 +134,12 @@ export const askingModernModelToReason: Lesson = {
     idea: "Picture a prompt template that ends with the line \"Let's think step by step.\" Does that line still earn its tokens on the model that you use today? The rows in this lesson measured different generations, and their answers differ. The 2025 studies note that many recent models perform the reasoning whether or not it is requested. This lesson walks from 2023 models to the reasoning models of 2025.",
     show: {
         illustrative: false,
-        alt: 'A flow: if the model already writes steps without being asked, asking for chain of thought gives marginal or no accuracy gain and costs time and tokens. If it does not, asking can still help, as it did for ChatGPT in 2023 on reasoning tasks other than arithmetic.',
+        alt: 'A flow: if the model already writes steps without being asked, asking for chain of thought stops helping, and on models with explicit built-in reasoning it adds time and tokens for marginal or no accuracy gain. If it does not, asking can still help, as it did for ChatGPT in 2023 on reasoning tasks other than arithmetic.',
         graphic: {
             kind: 'flow',
             nodes: [
                 { id: 'ask', label: 'Does the model already write steps without being asked?' },
-                { id: 'yes', label: 'Asking for chain of thought: marginal or no accuracy gain, more time and tokens' },
+                { id: 'yes', label: 'Asking stops helping, and on built-in reasoning models it adds time and tokens' },
                 { id: 'no', label: 'Asking can still help, as it did for ChatGPT in 2023 on reasoning tasks other than arithmetic' },
             ],
             edges: [
@@ -150,11 +150,11 @@ export const askingModernModelToReason: Lesson = {
         },
     },
     why: [
-        'Start in 2023. Zero-shot reasoning prompts gave robust gains across six 2023 models, with GPT-4 gaining most, on knowledge and logical question-answering datasets. The models were davinci-002, davinci-003, GPT-3.5-turbo, GPT-4, Flan-T5-xxl and Cohere command, in a small-scale study. That study predates built-in reasoning models. So its result tells us about the models of 2023, not about the models that came after.',
+        'Start in 2023. Zero-shot reasoning prompts gave robust gains across six 2023 models, with GPT-4 gaining most, on knowledge and logical question-answering datasets. The models were davinci-002, davinci-003, GPT-3.5-turbo, GPT-4, Flan-T5-xxl and Cohere command, in a small-scale study. That study predates built-in reasoning models. So its result tells us about the models of 2023, not about the built-in reasoning models that came after.',
         'A 2023 study of ChatGPT found a limit. On instruction-tuned chat models, asking for chain of thought stops helping on tasks where the model already reasons by default. Zero-shot chain of thought gave no gain on arithmetic for ChatGPT, while it still helped other reasoning tasks. The boundary is whether the model already writes steps without being asked.',
         'Now jump to the reasoning models of 2025. For models with explicit built-in reasoning, asking for chain of thought produces marginal or no accuracy gain while it significantly increases time and tokens. Two independent studies found this, both on 2025-era reasoning models. A 2025 report also found the ChatGPT pattern on recent non-reasoning models that reason unprompted.',
         'What about a non-reasoning model? On non-reasoning models, a chain-of-thought request raises the average a little and also adds answer variability. So it sometimes breaks questions that the model would otherwise get right. The 2025 report measured this on several 2024 and 2025 non-reasoning models with repeated trials. It is a statement about variance, not about the mean.',
-        'Notice what the four rows have in common. Each one names the models that it measured. A result on one generation is a result on that generation, and that is why every sentence in this lesson carries its year.',
+        'Notice what the four rows have in common. Each one names the model generation that it measured. A result on one generation is a result on that generation, and that is why each result in this lesson carries its year.',
     ],
     truthCheck: [
         { statement: 'Zero-shot reasoning prompts helped six 2023 models, and GPT-4 gained most.', verdict: 'True' },
@@ -242,10 +242,10 @@ export const whatInsideChainMatters: Lesson = {
         apply: 'Writing the Chain You Show',
         close: 'Boss Fight',
     },
-    idea: 'Suppose that you write a worked example for a prompt and slip a mistake into step three. How much does that cost you? It is easy to assume that a chain of thought works because its steps are correct. The studies in this lesson test that idea by changing what goes inside the chain. Each one names its models and its year, so read each result for the models that it measured.',
+    idea: 'Suppose that you write a worked example for a prompt and slip a mistake into step three. How much does that cost you? It is easy to assume that a chain of thought works because its steps are correct. The studies in this lesson test that idea by changing what goes inside the chain. Each one gives its year and the models or model sizes that it measured, so read each result for those models.',
     show: {
         illustrative: false,
-        alt: 'Invalid exemplar steps kept 80 to 90 percent of the benefit in 2022. An arithmetic error in a continued chain cost small models 50 to 60 percent in 2026, and irrelevant steps cost 0 to 6 percent. Structured prompts raised code pass rates 5 to 12 percent in 2025, and a bare request moved HumanEval from +23.2 points at 32B to -28.7 points at 7B in 2026. Planning gains needed a specific prompt and decayed past the example size.',
+        alt: 'Invalid exemplar steps kept 80 to 90 percent of the benefit in 2022. An arithmetic error in a continued chain cost small models 50 to 60 percent in 2026, and irrelevant steps cost 0 to 6 percent. Structured prompts raised code pass rates 5 to 12 percent in 2025, and in a 2026 study HumanEval moved from +23.2 points at 32B to -28.7 points at 7B. Planning gains needed a specific prompt and decayed past the example size.',
         graphic: {
             kind: 'table',
             columns: ['What changed in the chain', 'What happened', 'Models and year'],
@@ -254,7 +254,7 @@ export const whatInsideChainMatters: Lesson = {
                 ['An arithmetic error in a chain that the model continues', 'Small models lost 50 to 60 percent accuracy', '13 models spanning three orders of magnitude, 2026'],
                 ['Extra irrelevant steps in that chain', 'Cost 0 to 6 percent', '13 models spanning three orders of magnitude, 2026'],
                 ['Structured chain-of-thought prompts for code', 'Pass rates up 5 to 12 percent on average', 'Six models from 7B to 480B parameters, 2025'],
-                ['A bare "think step by step" for code', 'HumanEval +23.2 points at 32B, -28.7 points at 7B', 'A 2026 study'],
+                ['Chain of thought for code, by model size', 'HumanEval +23.2 points at 32B, -28.7 points at 7B', 'A 2026 study'],
                 ['A planning prompt highly specific to the problem class', 'Gains appeared, then decayed past the size in the examples', 'GPT-4 and Claude 3 Opus, plus GPT-4-Turbo, 2024'],
             ],
         },
@@ -345,7 +345,7 @@ export const whatInsideChainMatters: Lesson = {
         { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05', headline: 'Keep exemplar steps relevant and in order' },
         { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83', headline: 'Check a small model\'s chain for arithmetic errors' },
         { text: 'Prefer a structured chain-of-thought prompt for code generation over a bare "think step by step", which could lower pass rates on small models in the 2025 and 2026 studies.', claimId: 'prompting-81', headline: 'Prefer a structured prompt for code' },
-        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4 and Claude 3 Opus found.', claimId: 'prompting-06', headline: 'Expect planning gains to fade past the examples' },
+        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4, Claude 3 Opus and GPT-4-Turbo found.', claimId: 'prompting-06', headline: 'Expect planning gains to fade past the examples' },
         { text: 'If you deploy more than one model size, test the prompt on the smallest one as well as the largest.' },
     ],
     bossFight: { notCovered: 'This lesson does not cover whether the reasoning that a model states is its real reason.', seeLessonId: 'is-the-stated-reason-the-real-reason' },
@@ -364,7 +364,7 @@ export const samplingManyChains: Lesson = {
         apply: 'Sampling on Purpose',
         close: 'Boss Fight',
     },
-    idea: 'Suppose that one call to a model gives you an answer that you do not quite trust. The obvious move is to ask again: sample several reasoning paths, and take the most consistent answer. It is the committee approach to arithmetic, and it has a name, self-consistency. So what do the extra calls buy you? The rows in this lesson measured 2022-era models and Gemini 2.5 models from 2025, and their results differ.',
+    idea: 'Suppose that one call to a model gives you an answer that you do not quite trust. The obvious move is to ask again: sample several reasoning paths, and take the most consistent answer. It is the committee approach to arithmetic, and it has a name, self-consistency. So what do the extra calls buy you? The rows in this lesson measured 2022-era models, Gemini 2.5 models from 2025 and stopping methods from 2023 to 2025, and their results differ.',
     show: {
         illustrative: false,
         alt: 'Self-consistency gained 3.9 to 17.9 points over greedy chain of thought on six benchmarks for 2022-era models. On Gemini 2.5 models in 2025, 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500 while the token cost grew almost linearly. Stopping once the answers agree used up to 7.9 times fewer samples with under 0.1 points lost, in three methods from 2023 to 2025.',
@@ -696,7 +696,7 @@ export const readingModelReasoning: Lesson = {
     idea: 'Suppose that a reasoning model shows you its work before it gives an answer. What can you do with that page of text? You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The rows measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5.',
     show: {
         illustrative: false,
-        alt: 'Sort six findings about reasoning traces by whether they help or work against the person who reads the trace. An explanation that argues for and against the answer helped users separate right from wrong, and a chain-of-thought monitor caught reward hacking. Traces persuaded users without informing them, models rarely followed instructions inside their reasoning, and training against a monitor taught models to hide intent. Models struggled to hide intent when a task truly needed step-by-step reasoning.',
+        alt: 'Sort six findings about reasoning traces by whether they help or work against the person who reads the trace. An explanation that argues for and against the answer helped users separate right from wrong, and a chain-of-thought monitor caught reward hacking. Traces persuaded users without informing them, models rarely followed instructions inside their reasoning, and training against a monitor taught models to hide intent. Models struggled to hide intent from a chain-of-thought monitor when a task truly needed step-by-step reasoning, unless given detailed help.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each finding. Does it help the person who reads the trace, or work against them?',
@@ -1015,7 +1015,7 @@ export const sameRequestDifferentWords: Lesson = {
             },
             {
                 text: 'Fine-tune the model for prompt robustness.', claimId: 'prompting-109',
-                feedback: 'After robustness training, 40 to 57 percent of the gap stayed.',
+                feedback: 'After robustness training, the best-to-worst gap stayed at 40 to 57 percent of performance.',
             },
             {
                 text: 'Use a model tuned for the support domain.', claimId: 'prompting-19',
@@ -1061,9 +1061,9 @@ export const sameRequestDifferentWords: Lesson = {
                 reveal: 'Up to 45 points, and nobody could predict the worst wording in advance.',
             },
             {
-                question: 'After robustness training, how much of the best-to-worst gap is left?',
+                question: 'After robustness training, how large was the best-to-worst gap, as a percent of performance?',
                 min: 0, max: 100, low: 40, high: 57, unit: '%', claimId: 'prompting-109',
-                reveal: 'Between 40 and 57 percent of the gap stayed after the training.',
+                reveal: 'The gap stayed at 40 to 57 percent of performance after the training.',
             },
             {
                 question: 'How far did wording move the accuracy of proprietary multimodal models?',
@@ -1165,7 +1165,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         },
     },
     why: [
-        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. The ledger grades this strong, on 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
+        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. The ledger grades this strong, on three sources that include 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
         'How far can a ranking move? In a 2026 study on GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across those open-weight and commercial models.',
         'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
         'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
@@ -1758,7 +1758,7 @@ export const whatExamplesTeach: Lesson = {
         'Start with the labels. In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
         'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did. The flow above shows the two routes.',
         'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The row gives the reason: the examples located a known task more than they taught a new one. The ledger notes that the later 2023 work measured those two effects separately.',
-        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. So the GPT-3 result from 2021 and this result point in different directions, and no row tests the two against each other. This lesson states both and does not pick one.',
+        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. The GPT-3 result from 2021 measured accuracy and this result measured prompt sensitivity, and no row tests the two against each other. This lesson states both and does not pick one.',
     ],
     truthCheck: [
         { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
@@ -2326,7 +2326,7 @@ export const promptsForCode: Lesson = {
         'Start with test cases. A 2026 study put test cases in the prompt for eight models on three Python benchmarks: GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B. Code-generation accuracy improved in all 16 model and dataset combinations tested, by 6.09 percent on average. The result covers Python only. The mechanism proposed is specification clarification rather than the tests themselves.',
         'What else goes in? A 2026 test-driven refinement study derived ten guidelines for code-generation prompts and assessed them with 50 practitioners. Code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. The row does not name a model, so this lesson gives the year of the study.',
         'Do developers write prompts like that on their own? A 2024 study gave 20 professionals and 30 students a ChatGPT-like tool. Developers rarely applied prompt-engineering techniques unaided. For the students, a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.',
-        'The three rows fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and none names a model in its row. So this lesson keeps each finding to its own study and year.',
+        'The three rows fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and only the test-case row names the models that it tested. So this lesson keeps each finding to its own study and year.',
     ],
     truthCheck: [
         {
@@ -3018,7 +3018,7 @@ export const emotionTipsThreats: Lesson = {
         apply: 'Using Emotion in a Prompt',
         close: 'Boss Fight',
     },
-    idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five rows on those questions, and two of them point in different directions. The rows measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
+    idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five rows on those questions, and two of them measure negative emotion against different baselines. The rows measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
     show: {
         illustrative: false,
         alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
@@ -3058,8 +3058,8 @@ export const emotionTipsThreats: Lesson = {
     why: [
         'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The row names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
         'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. The boundary of that row adds that a 2026 study across six domains found such effects small overall.',
-        'Now the row that points the other way. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The row says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
-        'So does a negative emotion help or hurt? The 2026 row on joy, apathy and fear and the 2024 row on negative stimuli give different models, years and tasks, and this lesson picks neither. Each result keeps its own model and year.',
+        'Now a row that measured negative emotion against no emotional stimulus. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The row says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
+        'So does a negative emotion help or hurt? The 2026 row compared fear with joy or apathy, the 2024 row compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
         'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The row adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
         'Then tips and threats. One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
     ],
@@ -4315,7 +4315,7 @@ export const machineWrittenPrompts: Lesson = {
     idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. A thought creeps in: could a machine do this rewording for you, and could it do it better? That is a fair question to ask before you spend a second afternoon. This lesson looks at four rows that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt.',
     show: {
         illustrative: false,
-        alt: 'Sort four comparisons of machine-written and human-written prompts. Model-generated instructions on 2022 models and automatically optimized prompts matched or beat the human ones. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. Soft vector prompts beat written ones on GatorTron clinical models in 2023, but a frozen model needed billions of parameters to compete.',
+        alt: 'Sort four comparisons of machine-written and human-written prompts. Model-generated instructions on 2022 models matched or beat human-written ones on 19 of 24 tasks, and automatically optimized prompts can beat human-engineered ones. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. Soft vector prompts beat written ones on GatorTron clinical models in 2023, but a frozen model needed billions of parameters to compete.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each comparison. Did the machine match or beat people, was there mostly no difference, or did the machine win only with a condition?',
@@ -4440,7 +4440,7 @@ export const goodAtPrompting: Lesson = {
                 [
                     'Developers who have written dozens of prompts',
                     'They still struggle to form a reliable mental model of how the model will respond',
-                    '20 prompt developers, 2024, and non-experts with GPT-3, 2023',
+                    '20 prompt developers across several models, 2024',
                 ],
                 [
                     'How prompts inside software are managed',

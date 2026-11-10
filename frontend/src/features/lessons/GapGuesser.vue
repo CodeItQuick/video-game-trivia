@@ -4,8 +4,9 @@ import type { GapGuesser } from './lesson-types';
 
 const props = defineProps<{ guesser: GapGuesser }>();
 
-// 100 inside the answer, 4 points less for each unit away. QUIZ-604.
-const POINTS_LOST_PER_UNIT = 4;
+// 100 inside the answer, and 0 a quarter of the slider range away, so a small range scores as hard as a large one.
+// On a range of 0 to 100 that is 4 points for each unit. QUIZ-604.
+const ZERO_SCORE_SHARE_OF_RANGE = 0.25;
 
 const roundIndex = ref(0);
 const round = computed(() => props.guesser.rounds[roundIndex.value]!);
@@ -18,7 +19,8 @@ const finished = ref(false);
 const decimals = (value: number) => (String(value).split('.')[1] ?? '').length;
 const step = computed(() => 10 ** -Math.max(decimals(round.value.low), decimals(round.value.high)));
 const distance = computed(() => Math.max(round.value.low - guess.value, guess.value - round.value.high, 0));
-const score = computed(() => Math.max(Math.round(100 - distance.value * POINTS_LOST_PER_UNIT), 0));
+const pointsLostPerUnit = computed(() => 100 / ((round.value.max - round.value.min) * ZERO_SCORE_SHARE_OF_RANGE));
+const score = computed(() => Math.max(Math.round(100 - distance.value * pointsLostPerUnit.value), 0));
 const answer = computed(() =>
   round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
 );

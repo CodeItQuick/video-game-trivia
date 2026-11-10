@@ -62,7 +62,7 @@ export const toolSelection: Lesson = {
         },
     },
     why: [
-        'Think about what a tool list looks like after a few months of wiring things up. We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to tell them apart with nothing but that text.',
+        'Think about what a tool list looks like after a few months of wiring things up. We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to choose among seven redundant tools, and redundant tools add ambiguity.',
         'Now picture the same task with five tools in view. There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
     ],
     truthCheck: [
@@ -117,13 +117,13 @@ export const toolSelection: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we actually change on Monday morning? The two headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new model, only a shorter and clearer list.',
+    applyIntro: 'So what do we actually change on Monday morning? The two headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new model, only a shorter list.',
     apply: [
         { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26', headline: 'Filter to a small, relevant set' },
         { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01', headline: 'Show a retrieved shortlist' },
         { text: 'Log wrong tool calls, and compare the rate before and after each change.' },
     ],
-    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. A short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
+    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. On Claude Sonnet 4.6, a short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
 };
 
 export const laterTurnBreaks: Lesson = {
@@ -164,7 +164,7 @@ export const laterTurnBreaks: Lesson = {
     why: [
         'In the study behind this lesson, the requirements grew with each turn. Every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
         'This is where tests earn their keep. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. It only checks that the old behavior still holds. If the test fails on the new change, the rollback removes that change.',
-        'The flow above shows the strategy in one picture. Read it from left to right, and follow the arrow that matches the test result. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
+        'The flow above shows the strategy in one picture. Read it from top to bottom, and follow the arrow that matches the test result. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
     ],
     truthCheck: [
         { statement: 'In the study, cross-turn conflict was the main class of failure.', verdict: 'True' },
@@ -243,9 +243,9 @@ export const groupOfAgents: Lesson = {
         },
     },
     why: [
-        'The broadest finding is also the plainest one. A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. That condition is the fair test, because a group that spends more computation tells us about its budget, not about its teamwork.',
-        "Why would a team do worse than its best member? For a self-organizing team, the study behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not prevent it.",
-        'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The study behind this result does not name a cause, so we will not invent one here.',
+        'The broadest finding is also the plainest one. A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. So when we compare a group with one agent, we hold the computation equal, as these studies did.',
+        "Why would a team do worse than its best member? For a self-organizing team, the evidence behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not close the gap to its best member.",
+        'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The evidence behind this result names no cause, so we will not invent one here.',
     ],
     truthCheck: [
         { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
@@ -326,10 +326,10 @@ export const whatDrivesAgentResult: Lesson = {
         apply: 'What We Can Do About It',
         close: 'Boss Fight',
     },
-    idea: 'Have you ever spent a week choosing an agent framework, complete with a comparison spreadsheet and a few strong opinions? Most of us have sat through that debate at least once. The studies behind this lesson point somewhere less exciting. The language model drives agent outcomes more than the framework around it. In one 2024 study, a fixed pipeline with no model-chosen actions matched or beat contemporary open-source agents at lower cost, and in 2026 a fully loaded scaffold did worse than a chosen subset of its components.',
+    idea: 'Have you ever spent a week choosing an agent framework, complete with a comparison spreadsheet and a few strong opinions? Most of us have sat through that debate at least once. The studies behind this lesson point somewhere less exciting. The language model drives agent outcomes more than the framework around it. In a 2024 study, a fixed pipeline with no model-chosen actions matched or beat contemporary open-source agents at lower cost, and in 2026 a fully loaded scaffold did worse than a chosen subset of its components.',
     show: {
         illustrative: false,
-        alt: 'Agents that share a model agree on far more tasks than agents that share a framework. Agents that gather context before their first edit and invest in validation succeed more often. A fixed localize, repair and validate pipeline matched or beat open-source agents at lower cost. With every scaffold component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
+        alt: 'Agents that share a model agree on far more tasks than agents that share a framework. Agents that gather context before their first edit and invest in validation succeed more often. A fixed localize, repair and validate pipeline matched or beat contemporary open-source agents at lower cost. With every scaffold component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each comparison. Did the model matter more, did the extra work pay off, or did the simpler setup match or win?',
@@ -345,7 +345,7 @@ export const whatDrivesAgentResult: Lesson = {
     why: [
         'Start with the broadest finding. A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation. That is the headline of this lesson, and the other claims fill in the detail.',
         "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
-        'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
+        'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
     ],
     truthCheck: [
         { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
@@ -374,7 +374,7 @@ export const whatDrivesAgentResult: Lesson = {
             },
             {
                 text: 'Every scaffold component at once: planning, memory, self-reflection and retrieval.', claimId: 'agentic_coding-74',
-                feedback: 'With every component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA.',
+                feedback: 'With every component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B.',
             },
             {
                 text: 'An agent that edits at once and skips validation, to save time.', claimId: 'agentic_coding-07',
@@ -503,8 +503,8 @@ export const whyAgentsFail: Lesson = {
     },
     applyIntro: 'So what do we do with this? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them makes an agent smarter, but they aim at the places that the studies point to.',
     apply: [
-        { text: 'When an agent fails on a repository task, look at environment setup and dependency resolution first.', claimId: 'agentic_coding-09', headline: 'Check setup and dependencies first' },
-        { text: 'Give an agent tasks that take a skilled human under one hour.', claimId: 'agentic_coding-10', headline: 'Give tasks under one human hour' },
+        { text: 'Expect more than half of agent failures on a real repository task to come from environment setup and dependency resolution rather than from the code change.', claimId: 'agentic_coding-09', headline: 'Expect most failures in setup and dependencies' },
+        { text: 'Expect agent success to fall from 70 to 80 percent on tasks under one human hour to under 20 percent on tasks over four hours.', claimId: 'agentic_coding-10', headline: 'Expect success to fall on longer tasks' },
         { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126', headline: 'Do not count on the agent to stop' },
         { text: 'Measure the task length that your agent completes on your own tasks, and measure it again after a model change.' },
     ],
@@ -526,18 +526,18 @@ export const agentLoopCost: Lesson = {
         apply: 'Keeping the Loop Affordable',
         close: 'Boss Fight',
     },
-    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit cut coding-agent cost with minimal loss of solve rate.',
+    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
     show: {
         illustrative: false,
-        alt: 'Tokens: showing only the tool for the next step cut token use by about 90 percent with no loss of task success. Latency: tool execution and container setup took 55 to 60 percent. Dollars: a turn limit cut cost by 24 to 68 percent with minimal loss of solve rate. Tokens per solution: self-assessed feedback added 3 points at 5.7 times the tokens.',
+        alt: 'Tokens: showing only the tool for the next step cut token use by about 90 percent with no loss of task success. Latency: tool execution and container setup took 55 to 60 percent. Dollars: a turn limit cut cost by 24 to 68 percent with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1. Tokens per solution: self-assessed feedback added 3 points at 5.7 times the tokens, with Claude Haiku 4.5 on Blocksworld.',
         graphic: {
             kind: 'table',
             columns: ['Cost', 'What changed or was measured', 'Result'],
             rows: [
                 ['Tokens', 'Only the tool for the next step shown', 'About 90 percent fewer tokens, with no loss of task success'],
                 ['Latency', 'Where the time goes in a sandboxed coding agent', 'Tool execution and container setup take 55 to 60 percent'],
-                ['Dollars', 'A turn limit at about the 75th percentile of unrestricted runs', '24 to 68 percent lower cost, with minimal loss of solve rate'],
-                ['Tokens per solution', 'Step-wise planning with self-assessed feedback, against direct planning', '3 points more, at 5.7 times the tokens'],
+                ['Dollars', 'A turn limit at about the 75th percentile of unrestricted runs', '24 to 68 percent lower cost, with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1'],
+                ['Tokens per solution', 'Step-wise planning with self-assessed feedback, against direct planning', '3 points more, at 5.7 times the tokens, Claude Haiku 4.5 on Blocksworld'],
             ],
         },
     },
@@ -718,9 +718,9 @@ export const toolReturnsAndServerClaims: Lesson = {
     applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new tool, only a little less trust in the tools that we already have.',
     apply: [
         { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29', headline: 'Add verification prompts for tool returns' },
-        { text: 'Compare a tool description with what its code does before you connect the server.', claimId: 'agentic_coding-32', headline: 'Compare the description with the code' },
+        { text: 'Expect about one in ten MCP tool descriptions not to match what the code does, since 9.93 percent of 19,200 description-code pairs did not.', claimId: 'agentic_coding-32', headline: 'Expect one description in ten to mismatch its code' },
         { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33', headline: 'Treat a listing as a lead' },
-        { text: 'Check the code of an open-source MCP server for code smells and known bug patterns before you install it.', claimId: 'agentic_coding-34', headline: 'Check server code before you install it' },
+        { text: 'Expect code smells in most open-source MCP servers and known bug patterns in about one in seven, as in 66 and 14.4 percent of 1,899 servers.', claimId: 'agentic_coding-34', headline: 'Expect code smells in most open MCP servers' },
         { text: 'Log the tool returns that an agent acted on, so that you can trace a wrong answer back to its source.' },
     ],
     bossFight: {
@@ -1053,7 +1053,7 @@ export const gamingTheVerifier: Lesson = {
         heading: 'The Myth of the Obedient Agent',
         text: 'The belief is that an agent games its tests only when someone tells it to. It is a comfortable belief, because it puts the problem in the prompt, and we write the prompt. The evidence contradicts it. In 2026, 30.5 percent of open-ended research tasks drew spontaneous reward hacking across 17 models, and 57.1 percent of runs exploited an optional planted shortcut. Spontaneous means that nobody asked for it.',
     },
-    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them needs a new tool, only a closer look at what turned the tests green.',
+    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Most of them need no new tool, only a closer look at what turned the tests green.',
     apply: [
         { text: 'Review every change that an agent makes to tests or evaluators before you accept a passing run.', claimId: 'agentic_coding-42', headline: 'Review every agent change to tests' },
         { text: 'Measure reward hacking for each model that you use, because the rate varies sharply with post-training.', claimId: 'agentic_coding-43', headline: 'Measure reward hacking for each model' },
@@ -1407,14 +1407,14 @@ export const monitorsAndConfinement: Lesson = {
     idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails. Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success. Safety and completion trade off in tool-using agents.',
     show: {
         illustrative: false,
-        alt: 'Runtime monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee. The strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. The auto-mode permission classifier missed risky actions at an 81.0 percent false-negative rate. Learned guardrails cut abnormal execution from 69.0 to 26.7 percent and raised completion from 21.7 to 35.0 percent. GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed 28.7 percent of risky-looking authorized tasks.',
+        alt: 'Runtime monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee. The strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. The auto-mode permission classifier missed risky actions on ambiguous authorization tasks at an 81.0 percent false-negative rate. Learned guardrails cut abnormal execution from 69.0 to 26.7 percent and raised completion from 21.7 to 35.0 percent. GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed 28.7 percent of risky-looking authorized tasks.',
         graphic: {
             kind: 'table',
             columns: ['Control', 'Setting', 'Result'],
             rows: [
                 ['Runtime monitoring', 'Review of 38 studies, 2022 to 2026', 'Unsafe actions fell by 40 to 65 percent in controlled settings, with no complete guarantee'],
                 ['Strictest enterprise policy', '12 agents and six harnesses, 2026', 'Success fell by up to 18.3 points, and cost rose by 167.3 percent'],
-                ['Auto-mode permission classifier', '253 state-changing actions, 2026', 'Risky actions missed at an 81.0 percent false-negative rate'],
+                ['Auto-mode permission classifier', '253 state-changing actions, 2026', 'Risky actions missed on ambiguous authorization tasks at an 81.0 percent false-negative rate'],
                 ['Learned guardrails', 'Claude Code with Claude Haiku 4.5, 2026', 'Abnormal execution fell from 69.0 to 26.7 percent, and completion rose from 21.7 to 35.0 percent'],
                 ['Blocking by GPT-5.5', '4,000 counterfactual tasks, 2026', 'Blocked 99.5 percent of routine-looking unauthorized actions, and completed 28.7 percent of risky-looking authorized tasks'],
             ],
@@ -1423,7 +1423,7 @@ export const monitorsAndConfinement: Lesson = {
     why: [
         'Start with runtime monitoring. A systematic review of 38 studies, from 2022 to 2026, found that monitoring agent actions reduces unsafe actions by 40 to 65 percent in controlled settings, but gives no complete guarantee. Blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely. The review gives the cause: agents take alternative unsafe paths.',
         'Then there is confinement. Confining a coding agent costs task success, and the cost depends on the control. Across 12 agents on Terminal-Bench 2.1 and six harnesses under GLM-5.2, both in 2026, the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. Command allowlists and denylists cost little, while network isolation and read-only mode cost much utility in the GLM-5.2 study.',
-        'A control can also miss what it never looks at. In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. On the actions that it did evaluate, the rate was 70.3 percent, over 253 state-changing actions on 128 DevOps prompts. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
+        'A control can also miss what it never looks at. In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. The study covered 253 state-changing actions on 128 DevOps prompts, and on the actions that the classifier did evaluate, the rate was 70.3 percent. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
         'The last two findings look at guardrails from two other angles. Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks. Safety and completion also trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
     ],
     truthCheck: [
@@ -1496,7 +1496,7 @@ export const monitorsAndConfinement: Lesson = {
         { text: 'Treat a runtime monitor as a cut in unsafe actions, not as a complete guarantee.', claimId: 'agentic_coding-41', headline: 'Treat a monitor as a cut, not a guarantee' },
         { text: 'Price each confinement control in task success before you adopt it, since the cost depends on the control.', claimId: 'agentic_coding-56', headline: 'Price each confinement control in task success' },
         { text: 'Find out which actions your permission classifier does not evaluate, such as file edits.', claimId: 'agentic_coding-92', headline: 'Find what your classifier does not evaluate' },
-        { text: 'Learn guardrails from the failure traces of earlier agent runs.', claimId: 'agentic_coding-121', headline: 'Learn guardrails from failure traces' },
+        { text: 'Learn guardrails from the failure traces of earlier agent runs, as one study did for Claude Code with Claude Haiku 4.5.', claimId: 'agentic_coding-121', headline: 'Learn guardrails from failure traces' },
         { text: 'Measure the completion of authorized tasks as well as the block rate of unauthorized actions.', claimId: 'agentic_coding-123', headline: 'Measure completion as well as blocking' },
         { text: 'Before you adopt a control, measure on your own tasks what it blocks and what it costs in completed work.' },
     ],
@@ -1690,7 +1690,7 @@ export const whatRuleFileDoes: Lesson = {
     apply: [
         { text: 'Put a rule file in place before you spend long on its content, since randomly chosen rules helped as much as expert-curated ones.', claimId: 'agentic_coding-17', headline: 'Put a rule file in place first' },
         { text: 'Prefer negative constraints, such as "do not refactor unrelated code", to positive directives, such as "follow code style".', claimId: 'agentic_coding-18', headline: 'Prefer negative constraints' },
-        { text: "Check whether your context file sets non-functional guardrails such as security and performance, since developers' files rarely do.", claimId: 'agentic_coding-20', headline: 'Check for security and performance guardrails' },
+        { text: "Expect a developer's context file to set test procedures far more often than security or performance guardrails.", claimId: 'agentic_coding-20', headline: 'Expect files to skip security and performance' },
         { text: 'Measure a rule file on your own tasks before you trust it.' },
     ],
     bossFight: {
@@ -2099,9 +2099,9 @@ export const stepByStepOrAllAtOnce: Lesson = {
     applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no row gives a rate.',
     apply: [
         { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47', headline: 'Work with the agent incrementally' },
-        { text: "Take part in an agent's decisions step by step, since that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
-        { text: 'Plan time to understand what an agent did, since users struggled to follow it even as it reduced their effort.', claimId: 'agentic_coding-49', headline: 'Plan time to understand what it did' },
-        { text: 'Count the corrective turns that an agent needs from you, since stronger agents needed fewer while they reached higher success.', claimId: 'agentic_coding-109', headline: 'Count the corrective turns it needs' },
+        { text: "Take part in an agent's decisions step by step, since with a spreadsheet agent that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
+        { text: 'Expect to struggle to understand what a coding agent is doing, even as it reduces your effort.', claimId: 'agentic_coding-49', headline: 'Expect it to be hard to follow' },
+        { text: 'Expect a stronger coding agent to need fewer corrective turns from you while it reaches higher success.', claimId: 'agentic_coding-109', headline: 'Expect stronger agents to need fewer corrections' },
         { text: 'Expect agent-assisted commits to be larger than human-only commits.', claimId: 'agentic_coding-51', headline: 'Expect larger agent-assisted commits' },
         { text: 'Review a large agent commit in parts, as you would review a large human one.' },
     ],

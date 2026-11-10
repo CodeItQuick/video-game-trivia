@@ -24467,7 +24467,9 @@ ledger.
 
 `domain/tests/game.test.ts`, "getLastQuestionDetails() carries citations for
 a researched bank", asks until a cited question comes up, at most 200 times.
-The failure output was not kept, so the cause is not known. **The cost:** a
+The failure output was not kept, so the cause is not known.
+
+**Cause, found 2026-11-10 (QUIZ-622):** the test is right, and the product is wrong. `senior_tester.ts` and `code_quality_questions/software_craftsperson.ts` share four generic stems, among them "How large was the study?". Citations key on the stem, so a senior tester question with that stem shows `code_quality-79` as its evidence, and the test fails whenever the random draw picks it first. This is the QUIZ-247 defect in one more pair of banks. A fix is to reword the four senior tester stems, or to key citations by bank as well as stem. **The cost:** a
 red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 
 **Acceptance Criteria:**
@@ -24875,6 +24877,8 @@ tested it directly.
 
 ## E44 — Lessons As Games
 
+**E44 is complete, 2026-11-10.** All 61 lessons are games of step pages, and `writing-a-lesson` writes only that format. A browser walk loaded all 571 step pages with no error. Two reads against the ledger rows, one of the game fields and one of the prose, fixed about 95 sentences. QUIZ-621 is fixed, and QUIZ-622 is a duplicate of QUIZ-592.
+
 Filed on 2026-11-10. E43 turned `same-request-different-words` into 11 step
 pages of games. The user asked for all 61 lessons in that format, and for
 `writing-a-lesson` to produce it. QUIZ-607 sets the rules and the skill step.
@@ -25190,7 +25194,8 @@ fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
 ---
 
 ### QUIZ-621 · prompts-for-code says no row names a model, and one does
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `why[3]` of `prompts-for-code` now says that only the test-case row names the models that it tested. `truthCheck[3]` stays False, since two of the three rows ask what a code prompt contains. Found by the step-5 read of the game fields; a second read of the prose of all 61 lessons on 2026-11-10 fixed about 50 more sentences that stated more than their rows.
 **Discovered by:** the step-5 read of E44 on 2026-11-10. The `why[3]`
 paragraph of `prompts-for-code` says that none of its rows names a model in
 its row. Row prompting-30 names GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude
@@ -25204,7 +25209,8 @@ new game fields, so the older prose kept the error.
 ---
 
 ### QUIZ-622 · A test in domain/tests/game.test.ts fails now and then
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-11-10 as a duplicate of QUIZ-592. 30 runs of `game.test.ts` reproduced one failure, in "getLastQuestionDetails() carries citations for a researched bank", with `code_quality-79` in place of a `software_testing` claim. The cause is in QUIZ-592. The Staff Developer MMR failure did not come back in those 30 runs. Reopen if it does.
 **Discovered by:** two E44 subagents on 2026-11-10. Each saw one test in
 `domain/tests/game.test.ts` fail once in a full `npm test` run, then pass on
 the next runs. One failure was "awards a Staff Developer question its higher
@@ -25840,5 +25846,5 @@ It may share a cause with QUIZ-592.
 | QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | Yes       |
-| QUIZ-621 | prompts-for-code says no row names a model, and one does                                                                      | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-621 | prompts-for-code says no row names a model, and one does                                                                      | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | Skipped   |

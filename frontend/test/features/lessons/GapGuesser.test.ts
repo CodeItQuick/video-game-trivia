@@ -64,4 +64,13 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-slider').attributes('step')).toBe('0.01');
     expect(wrapper.find('.gap-answer').text()).toBe('Answer: 3.97 points. You scored 99.');
   });
+
+  it('scores a guess on a 0 to 1 slider as hard as one on 0 to 100', async () => {
+    const small: Guesser = { heading: 'G', rounds: [{ ...GUESSER.rounds[0]!, min: 0, max: 1, low: 0.613, high: 0.613 }] };
+    const wrapper = mount(GapGuesser, { props: { guesser: small } });
+
+    await guessAndLock(wrapper, 0.513);
+
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 0.613 points. You scored 60.');
+  });
 });
