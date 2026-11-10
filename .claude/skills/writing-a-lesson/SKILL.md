@@ -276,6 +276,12 @@ words, not 600, because the close no longer counts. Give a boss fight only to a
 lesson whose claims key at least three questions: `domain/tests/boss-fight.test.ts`
 fails a shipped boss fight with fewer.
 
+A lesson can carry a `gapGuesser` (QUIZ-604): rounds where the reader sets a
+slider, then sees the answer and a score. Each round names its claim, and its
+`low` and `high` must be in the claim text, as a bars value is. Set `low` and
+`high` equal when the row gives one number. A lesson with any game shows one
+page per step, with Back and Next (QUIZ-603).
+
 ### 5. Check each sentence against its row
 
 Read each sentence beside its claim row and its boundary. List each sentence that

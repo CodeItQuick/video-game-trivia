@@ -1,0 +1,86 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { GapGuesser } from './lesson-types';
+
+const props = defineProps<{ guesser: GapGuesser }>();
+
+// 100 inside the answer, 4 points less for each unit away. QUIZ-604.
+const POINTS_LOST_PER_UNIT = 4;
+
+const roundIndex = ref(0);
+const round = computed(() => props.guesser.rounds[roundIndex.value]!);
+const guess = ref(Math.round((round.value.min + round.value.max) / 2));
+const locked = ref(false);
+const total = ref(0);
+const finished = ref(false);
+
+const distance = computed(() => Math.max(round.value.low - guess.value, guess.value - round.value.high, 0));
+const score = computed(() => Math.max(100 - distance.value * POINTS_LOST_PER_UNIT, 0));
+const answer = computed(() =>
+  round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
+);
+const lastRound = computed(() => roundIndex.value === props.guesser.rounds.length - 1);
+
+const lock = () => {
+  locked.value = true;
+  total.value += score.value;
+};
+
+const next = () => {
+  if (lastRound.value) {
+    finished.value = true;
+    return;
+  }
+  roundIndex.value++;
+  guess.value = Math.round((round.value.min + round.value.max) / 2);
+  locked.value = false;
+};
+</script>
+
+<template>
+  <section class="gap-guesser mb-6 rounded border border-border-control p-4">
+    <h2 class="text-xl font-semibold mb-2">{{ guesser.heading }}</h2>
+    <div class="flex justify-between text-sm mb-3">
+      <span v-if="!finished" class="gap-round">Round {{ roundIndex + 1 }} of {{ guesser.rounds.length }}</span>
+      <span v-else>Done</span>
+      <span class="gap-total">Total: {{ total }}</span>
+    </div>
+
+    <template v-if="!finished">
+      <p class="gap-question font-semibold mb-3">{{ round.question }}</p>
+      <label class="block mb-3">
+        <span class="gap-guess text-3xl font-bold text-primary">{{ guess }}{{ round.unit }}</span>
+        <input
+          v-model.number="guess"
+          type="range"
+          class="gap-slider block w-full mt-2 accent-sage"
+          :min="round.min"
+          :max="round.max"
+          :disabled="locked"
+          aria-label="Your guess"
+        >
+      </label>
+      <button
+        v-if="!locked"
+        type="button"
+        class="gap-lock px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
+        @click="lock"
+      >
+        Lock it in
+      </button>
+      <div v-else role="status">
+        <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-sage' : 'text-rose'">
+          Answer: {{ answer }}{{ round.unit }}. You scored {{ score }}.
+        </p>
+        <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
+        <button type="button" class="gap-next text-sage underline" @click="next">
+          {{ lastRound ? 'See your total' : 'Next round' }}
+        </button>
+      </div>
+    </template>
+
+    <p v-else class="gap-final font-semibold">
+      You scored {{ total }} of {{ guesser.rounds.length * 100 }}.
+    </p>
+  </section>
+</template>

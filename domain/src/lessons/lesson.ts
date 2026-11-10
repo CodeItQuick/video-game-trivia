@@ -27,6 +27,15 @@ export type Game = {
 
 export type GameOption = { text: string; value: number };
 
+/**
+ * The reader sets a slider in `min` to `max`, then sees the answer, `low` to `high`, and a score.
+ * `low` and `high` are in the text of the claim, as a bars value is. QUIZ-604.
+ */
+export type GapGuesser = {
+    heading: string;
+    rounds: { question: string; min: number; max: number; low: number; high: number; unit: string; claimId: string; reveal: string }[];
+};
+
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
@@ -46,6 +55,7 @@ export type Lesson = {
     evidenceBadges?: { claimId: string; label: string }[];
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
+    gapGuesser?: GapGuesser;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */

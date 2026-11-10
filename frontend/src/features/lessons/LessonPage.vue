@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
+import GapGuesser from './GapGuesser.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
@@ -88,6 +89,8 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         <p v-if="lesson.show.illustrative" class="text-sm font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" />
       </section>
+
+      <GapGuesser v-if="lesson.gapGuesser && visible('gapGuesser')" :guesser="lesson.gapGuesser" />
 
       <section v-if="visible('why')" class="lesson-why mb-6 space-y-3">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.why }}</h2>

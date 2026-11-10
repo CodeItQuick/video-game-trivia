@@ -24813,7 +24813,8 @@ lessons stay one page, because a paragraph split across pages gains nothing.
 ---
 
 ### QUIZ-604 · Add a gap guesser game to a lesson
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `GapGuesser` on `Lesson` in `domain/src/lessons/lesson.ts`, with checks for a claim outside `claimIds`, a low above a high, an answer outside the slider, and an answer value missing from the claim text. `frontend/src/features/lessons/GapGuesser.vue` scores 100 inside the answer and 4 less for each unit away. It is its own step after the show step. `same-request-different-words` has three rounds on prompting-108, 109 and 110. Domain 570/570, frontend 919/919.
 **Discovered by:** the user, on 2026-11-10, testing every suggested game on
 `same-request-different-words`. Repeated information is accepted for now.
 
@@ -25477,6 +25478,6 @@ tested it directly.
 | QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | No        |
+| QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | No        |
 | QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | No        |

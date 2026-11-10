@@ -475,6 +475,26 @@ export const sameRequestDifferentWords: Lesson = {
         { claimId: 'prompting-19', label: 'Clinical against general-purpose models' },
         { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
     ],
+    gapGuesser: {
+        heading: 'Gap Guesser',
+        rounds: [
+            {
+                question: 'How many points apart can the best and the worst paraphrase score?',
+                min: 0, max: 100, low: 45, high: 45, unit: ' points', claimId: 'prompting-108',
+                reveal: 'Up to 45 points, and nobody could predict the worst wording in advance.',
+            },
+            {
+                question: 'After robustness training, how much of the best-to-worst gap is left?',
+                min: 0, max: 100, low: 40, high: 57, unit: '%', claimId: 'prompting-109',
+                reveal: 'Between 40 and 57 percent of the gap stayed after the training.',
+            },
+            {
+                question: 'How far did wording move the accuracy of proprietary multimodal models?',
+                min: 0, max: 50, low: 15, high: 15, unit: '%', claimId: 'prompting-110',
+                reveal: 'Up to 15 percent, and the proprietary models moved more than the open ones.',
+            },
+        ],
+    },
     game: {
         heading: 'Paraphrase Roulette',
         question: 'Which wording scored higher?',

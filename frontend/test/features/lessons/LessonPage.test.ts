@@ -161,6 +161,15 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 8');
   });
 
+  it('shows the gap guesser as its own step after the show step', async () => {
+    const gapGuesser = { heading: 'Gap Guesser', rounds: [{ question: 'Q', min: 0, max: 10, low: 5, high: 5, unit: '%', claimId: 'agentic_coding-26', reveal: 'R' }] };
+    mockFetchJson({ ...LESSON, gapGuesser });
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Gap Guesser']);
+  });
+
   it('links the step before and the step after', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 

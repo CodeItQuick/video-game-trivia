@@ -1,0 +1,57 @@
+import { describe, it, expect } from 'vitest';
+import { mount } from '@vue/test-utils';
+import GapGuesser from '../../../src/features/lessons/GapGuesser.vue';
+import type { GapGuesser as Guesser } from '../../../src/features/lessons/lesson-types';
+
+const GUESSER: Guesser = {
+  heading: 'Gap Guesser',
+  rounds: [
+    { question: 'How many points apart?', min: 0, max: 100, low: 45, high: 45, unit: ' points', claimId: 'prompting-108', reveal: 'Up to 45.' },
+    { question: 'How much of the gap is left?', min: 0, max: 100, low: 40, high: 57, unit: '%', claimId: 'prompting-109', reveal: '40 to 57.' },
+  ],
+};
+
+const guessAndLock = async (wrapper: ReturnType<typeof mount>, guess: number) => {
+  await wrapper.find('.gap-slider').setValue(guess);
+  await wrapper.find('.gap-lock').trigger('click');
+};
+
+describe('GapGuesser', () => {
+  it('starts the slider at the middle of its range and hides the answer', () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+
+    expect(wrapper.find('.gap-guess').text()).toBe('50 points');
+    expect(wrapper.findAll('.gap-answer')).toHaveLength(0);
+  });
+
+  it('scores 100 for a guess on the answer', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+
+    await guessAndLock(wrapper, 45);
+
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 45 points. You scored 100.');
+    expect(wrapper.find('.gap-reveal').text()).toBe('Up to 45.');
+    expect(wrapper.find('.gap-total').text()).toBe('Total: 100');
+  });
+
+  it('takes 4 points for each unit away from the answer range', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+    await guessAndLock(wrapper, 0);
+    await wrapper.find('.gap-next').trigger('click');
+
+    await guessAndLock(wrapper, 62);
+
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 40 to 57%. You scored 80.');
+  });
+
+  it('scores 0 for a guess more than 25 units away, then shows the total', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+    await guessAndLock(wrapper, 0);
+    await wrapper.find('.gap-next').trigger('click');
+    await guessAndLock(wrapper, 50);
+
+    await wrapper.find('.gap-next').trigger('click');
+
+    expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
+  });
+});

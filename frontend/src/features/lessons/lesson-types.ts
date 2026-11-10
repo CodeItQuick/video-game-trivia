@@ -21,6 +21,19 @@ export type Game = {
   illustrative: boolean;
 };
 
+export type GapRound = {
+  question: string;
+  min: number;
+  max: number;
+  low: number;
+  high: number;
+  unit: string;
+  claimId: string;
+  reveal: string;
+};
+
+export type GapGuesser = { heading: string; rounds: GapRound[] };
+
 export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
 export type Verdict = 'True' | 'False' | 'Partly';
@@ -61,6 +74,7 @@ export type LessonView = {
   evidenceBadges?: { claimId: string; label: string }[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
+  gapGuesser?: GapGuesser;
   applyIntro: string;
   apply: ApplyStep[];
   close?: string;

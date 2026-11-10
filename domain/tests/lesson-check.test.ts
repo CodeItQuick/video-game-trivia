@@ -3,7 +3,7 @@ import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lesso
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { Game, GameOption, Lesson, TruthCheck } from '../src/lessons/lesson.js';
+import type { Game, GameOption, GapGuesser, Lesson, TruthCheck } from '../src/lessons/lesson.js';
 
 const citation = (
     claimId: string,
@@ -256,6 +256,32 @@ describe('lessonProblems game', () => {
         const sourced = { ...game, illustrative: false, rounds: [round(12.5, 99), round(12.5, 12), round(12.5, 5)] };
         expect(lessonProblems([{ ...valid, game: sourced }], citations))
             .toEqual(['valid: game value 99 is not in the text of a-1']);
+    });
+});
+
+describe('lessonProblems gap guesser', () => {
+    const round = { question: 'Q', min: 0, max: 50, low: 12.5, high: 12.5, unit: '%', claimId: 'a-1', reveal: 'R' };
+    const guesser = (changes: Partial<typeof round>): GapGuesser => ({ heading: 'G', rounds: [{ ...round, ...changes }] });
+
+    it('accepts an answer in the slider and in the claim text', () => {
+        expect(lessonProblems([{ ...valid, gapGuesser: guesser({}) }], citations)).toEqual([]);
+    });
+
+    it('reports a round claim that is not in claimIds', () => {
+        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ claimId: 'b-1' }) }], citations))
+            .toEqual(['valid: b-1 is used but not in claimIds', 'valid: gap guesser round 1: value 12.5 is not in the text of b-1']);
+    });
+
+    it('reports a low above its high, and an answer value missing from the claim text', () => {
+        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ low: 30 }) }], citations)).toEqual([
+            'valid: gap guesser round 1 has a low above its high',
+            'valid: gap guesser round 1: value 30 is not in the text of a-1',
+        ]);
+    });
+
+    it('reports an answer outside the slider', () => {
+        expect(lessonProblems([{ ...valid, gapGuesser: guesser({ max: 10 }) }], citations))
+            .toEqual(['valid: gap guesser round 1 has an answer outside the slider']);
     });
 });
 

@@ -1,4 +1,4 @@
-import type { Game, Graphic, Lesson } from './lesson.js';
+import type { Game, GapGuesser, Graphic, Lesson } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
 import { lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
@@ -59,6 +59,7 @@ export function lessonProblems(
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
+            ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
@@ -85,6 +86,7 @@ export function lessonProblems(
         }
 
         if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
+        if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
 
         // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
         if (lesson.evidenceBadges) {
@@ -180,6 +182,21 @@ function gameProblems(id: string, game: Game, claimText: string | undefined): st
         }
     });
     return problems;
+}
+
+/** An answer that is a range inside the slider, with each end in the claim text. QUIZ-604. */
+function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<typeof claimsById>): string[] {
+    return guesser.rounds.flatMap((round, index) => {
+        const name = `${id}: gap guesser round ${index + 1}`;
+        const text = byId.get(round.claimId)?.claim;
+        return [
+            ...(round.low > round.high ? [`${name} has a low above its high`] : []),
+            ...(round.low < round.min || round.high > round.max ? [`${name} has an answer outside the slider`] : []),
+            ...[...new Set([round.low, round.high])]
+                .filter(value => text !== undefined && !text.includes(String(value)))
+                .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
+        ];
+    });
 }
 
 /** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
