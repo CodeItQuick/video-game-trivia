@@ -24535,6 +24535,47 @@ place.
 
 ---
 
+## E43 — Lesson Games
+
+**E43 is complete, 2026-11-10.** `same-request-different-words` carries a three-round "pick the higher" game, drawn from lesson data.
+
+Filed on 2026-11-10. The user asked for the lesson pages to be more
+interactive, like a Duolingo lesson, with a small game for each lesson that
+teaches what the title teaches.
+
+**Value:** a reader bets on an outcome before the lesson tells it, so the
+finding lands as a surprise and not as one more paragraph.
+
+---
+
+### QUIZ-595 · Add a "pick the higher" game to a lesson
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `Game` in `domain/src/lessons/lesson.ts`, `gameProblems` in `lesson-check.ts` (claim, 3 rounds, no tie, sourced value in the claim text), `frontend/src/features/lessons/LessonGame.vue` drawn after the idea in `LessonPage.vue`, an illustrative game on `same-request-different-words` keyed to `prompting-108`, and a paragraph in `writing-a-lesson` step 4. Domain 545/545, frontend 886/886. Played round 1 in the browser at `?lesson=same-request-different-words`.
+**Discovered by:** the user, on 2026-11-10, reading `?lesson=same-request-different-words`.
+
+A lesson can carry an optional `game`: three rounds, each with a task and two
+options with a value. The reader picks the option that scored higher, sees both
+values and the gap, and after round 3 reads the finding. The game is data in
+`domain/src/lessons/<area>.ts`, like a graphic, and one component draws it, so a
+skill can add a game to any lesson without markup.
+
+The first game sits on `same-request-different-words`. Its scores are
+illustrative, because the ledger rows give the size of the gap and no score for
+each wording. The page labels them as illustrative, as `show.illustrative` does.
+
+**Acceptance Criteria:**
+- `Lesson` has an optional `game` with a `claimId`, three rounds and a
+  `finding`
+- `lessonProblems` reports a game claim that is not in `claimIds`, a round
+  count that is not 3, a tied round, and a non-illustrative value that is not
+  in the claim text
+- `LessonPage.vue` draws the game after the idea, and labels illustrative
+  values
+- `same-request-different-words` carries a game
+- `writing-a-lesson` says how to add a game to a lesson
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25133,3 +25174,4 @@ place.
 | QUIZ-592 | The game citation test failed once in a full domain run                                                                       | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-593 | Deepen the AI-Assisted Workflow ledger before rounds 2 to 5                                                                   | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-594 | An AI-Assisted Workflow question keys a Boundary finding of `-118`                                                            | E32 AI-Assisted Workflow Bank Depth          | P3 | Yes       |
+| QUIZ-595 | Add a "pick the higher" game to a lesson                                                                                      | E43 Lesson Games                             | P3 | Yes       |

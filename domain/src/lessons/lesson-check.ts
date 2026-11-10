@@ -1,4 +1,4 @@
-import type { Graphic, Lesson } from './lesson.js';
+import type { Game, Graphic, Lesson } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
 import { lessonWordCount, paragraphsOf, sentenceCount } from './lesson-text.js';
@@ -10,6 +10,7 @@ const MIN_WORDS = 600;
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
+const GAME_ROUNDS = 3;
 
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
@@ -53,6 +54,7 @@ export function lessonProblems(
         const used = [
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
+            ...(lesson.game ? [lesson.game.claimId] : []),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -76,6 +78,8 @@ export function lessonProblems(
                 }
             }
         }
+
+        if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
 
         const lessonStrings = stringsIn(lesson);
         for (const stem of stems) {
@@ -109,6 +113,23 @@ export function lessonProblems(
     });
 
     return [...problems, ...groupProblems(lessons, groups)];
+}
+
+/** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */
+function gameProblems(id: string, game: Game, claimText: string | undefined): string[] {
+    const problems: string[] = [];
+    if (game.rounds.length !== GAME_ROUNDS) problems.push(`${id}: game has ${game.rounds.length} rounds, not ${GAME_ROUNDS}`);
+    game.rounds.forEach((round, index) => {
+        const [a, b] = round.options;
+        if (a.value === b.value) problems.push(`${id}: game round ${index + 1} is a tie`);
+        if (game.illustrative || claimText === undefined) return;
+        for (const option of round.options) {
+            if (!claimText.includes(String(option.value))) {
+                problems.push(`${id}: game value ${option.value} is not in the text of ${game.claimId}`);
+            }
+        }
+    });
+    return problems;
 }
 
 /** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */

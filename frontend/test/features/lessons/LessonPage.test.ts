@@ -104,6 +104,19 @@ describe('LessonPage', () => {
     ]);
   });
 
+  it('shows the game heading after the idea heading', async () => {
+    const game = {
+      heading: 'Paraphrase Roulette', question: 'Q', unit: '%', finding: 'F', claimId: 'agentic_coding-26', illustrative: true,
+      rounds: [{ task: 't', options: [{ text: 'A', value: 1 }, { text: 'B', value: 2 }] }],
+    };
+    mockFetchJson({ ...LESSON, game });
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.findAll('h2').map(heading => heading.text()).slice(0, 3))
+      .toEqual(['The Problem', 'Paraphrase Roulette', 'What the Agent Sees']);
+  });
+
   it('shows the paragraph above the apply steps and the closing paragraph', async () => {
     mockFetchJson(LESSON);
 

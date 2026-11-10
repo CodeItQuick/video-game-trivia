@@ -1,0 +1,78 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { Game } from './lesson-types';
+
+const props = defineProps<{ game: Game }>();
+
+const roundIndex = ref(0);
+const picked = ref<number | null>(null);
+const score = ref(0);
+const finished = ref(false);
+
+const round = computed(() => props.game.rounds[roundIndex.value]!);
+const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
+const gap = computed(() => Math.abs(round.value.options[0].value - round.value.options[1].value));
+const lastRound = computed(() => roundIndex.value === props.game.rounds.length - 1);
+
+const pick = (option: number) => {
+  if (picked.value !== null) return;
+  picked.value = option;
+  if (option === winner.value) score.value++;
+};
+
+const next = () => {
+  if (lastRound.value) {
+    finished.value = true;
+    return;
+  }
+  roundIndex.value++;
+  picked.value = null;
+};
+
+const optionClass = (option: number) => {
+  if (picked.value === null) return 'border-border-control hover:bg-gray-50';
+  if (option === winner.value) return 'border-sage text-sage font-semibold';
+  return option === picked.value ? 'border-rose text-rose' : 'border-border-control';
+};
+</script>
+
+<template>
+  <section class="lesson-game mb-6 rounded border border-border-control p-4">
+    <h2 class="text-xl font-semibold mb-2">{{ game.heading }}</h2>
+    <div class="flex justify-between text-sm mb-3">
+      <span v-if="!finished" class="game-round">Round {{ roundIndex + 1 }} of {{ game.rounds.length }}</span>
+      <span v-else>Done</span>
+      <span class="game-score">Score: {{ score }}</span>
+    </div>
+
+    <template v-if="!finished">
+      <p class="game-task text-sm mb-1">Task: {{ round.task }}</p>
+      <p class="font-semibold mb-3">{{ game.question }}</p>
+      <button
+        v-for="(option, index) in round.options"
+        :key="option.text"
+        type="button"
+        class="game-option block w-full text-left px-3 py-2 mb-2 rounded border"
+        :class="optionClass(index)"
+        :aria-pressed="picked === index"
+        @click="pick(index)"
+      >
+        {{ option.text }}
+        <span v-if="picked !== null" class="game-value">({{ option.value }}{{ game.unit }})</span>
+      </button>
+      <p v-if="picked !== null" class="game-result mb-3" role="status">
+        {{ picked === winner ? 'Correct.' : 'Not this time.' }} Gap: {{ gap }} points.
+      </p>
+      <button v-if="picked !== null" type="button" class="game-next text-sage underline" @click="next">
+        {{ lastRound ? 'See the finding' : 'Next round' }}
+      </button>
+    </template>
+
+    <template v-else>
+      <p class="game-final font-semibold mb-2">You scored {{ score }} of {{ game.rounds.length }}.</p>
+      <p class="game-finding">{{ game.finding }}</p>
+    </template>
+
+    <p v-if="game.illustrative" class="game-illustrative text-sm italic mt-3">Illustrative values, not study data.</p>
+  </section>
+</template>

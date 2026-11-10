@@ -225,6 +225,14 @@ rate, gives an "Expect ..." step, never an action that the row does not name
 "choosing the order gained 6 to 10.5 points", can give an action step with its
 figure and model (log entries 227 and 228).
 
+A lesson can carry an optional `game` (QUIZ-595): three rounds in which the reader
+picks the option with the higher value, then a `finding`. The page draws it after
+the idea. `same-request-different-words` is the worked example. Set
+`illustrative: true` unless every value is in the text of the game's claim, and
+`scripts/check-lessons.mjs` fails a sourced value that is not. Write the `finding`
+from the claim row, as you write an apply step. A skill for games alone is
+deferred until three lessons carry one.
+
 ### 5. Check each sentence against its row
 
 Read each sentence beside its claim row and its boundary. List each sentence that

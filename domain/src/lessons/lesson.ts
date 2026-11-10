@@ -9,6 +9,22 @@ export type Graphic =
     | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
     | { kind: 'table'; columns: string[]; rows: string[][] };
 
+/**
+ * Three rounds: the reader picks the option with the higher value, then sees both values.
+ * After the last round the page shows `finding`. QUIZ-595.
+ */
+export type Game = {
+    heading: string;
+    question: string;
+    unit: string;
+    rounds: { task: string; options: [GameOption, GameOption] }[];
+    finding: string;
+    claimId: string;
+    illustrative: boolean;
+};
+
+export type GameOption = { text: string; value: number };
+
 export type Lesson = {
     id: string;
     area: string;
@@ -21,6 +37,7 @@ export type Lesson = {
     why: string[];
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
     myth?: { claimId: string; heading: string; text: string };
+    game?: Game;
     /** The paragraph above the `apply` steps. */
     applyIntro: string;
     apply: { text: string; claimId?: string }[];

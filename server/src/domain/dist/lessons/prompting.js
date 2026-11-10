@@ -457,6 +457,37 @@ exports.sameRequestDifferentWords = {
             text: 'How firm is this? The ledger grades all five findings moderate. The paraphrase gap covers ChatGPT and six open models in 2024, and the scaling result is a 2024 Nature study across three model families. The training result is a 2026 controlled comparison on open models, and the multimodal result covers ten models in 2025. The clinical result covers Llama 2, Alpaca and Mistral models against three clinical models in 2024.',
         },
     ],
+    game: {
+        heading: 'Paraphrase Roulette',
+        question: 'Which wording scored higher?',
+        unit: '%',
+        illustrative: true,
+        claimId: 'prompting-108',
+        rounds: [
+            {
+                task: 'Label 200 product reviews',
+                options: [
+                    { text: 'Classify the sentiment of this review as positive or negative.', value: 61 },
+                    { text: 'Is this review positive or negative?', value: 78 },
+                ],
+            },
+            {
+                task: 'Summarize 200 news articles',
+                options: [
+                    { text: 'Summarize the text below in one sentence.', value: 82 },
+                    { text: 'Write a one-sentence summary of the following text.', value: 54 },
+                ],
+            },
+            {
+                task: 'Solve 200 word problems',
+                options: [
+                    { text: 'Solve the problem. Give only the final number.', value: 47 },
+                    { text: 'What is the answer to this problem? Reply with just the number.', value: 49 },
+                ],
+            },
+        ],
+        finding: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. A guess is a coin flip. Run your own wordings and look at the spread.',
+    },
     applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
     apply: [
         { text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.', claimId: 'prompting-108' },

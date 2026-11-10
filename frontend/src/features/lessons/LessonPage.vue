@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import GraphicView from './graphics/GraphicView.vue';
+import LessonGame from './LessonGame.vue';
 import type { LessonView } from './lesson-types';
 
 const props = defineProps<{
@@ -62,6 +63,8 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.idea }}</h2>
         <p>{{ lesson.idea }}</p>
       </section>
+
+      <LessonGame v-if="lesson.game" :game="lesson.game" />
 
       <section class="lesson-show mb-6">
         <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.show }}</h2>

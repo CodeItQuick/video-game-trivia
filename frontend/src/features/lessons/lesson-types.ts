@@ -8,6 +8,18 @@ export type Graphic =
   | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
   | { kind: 'table'; columns: string[]; rows: string[][] };
 
+export type GameOption = { text: string; value: number };
+
+export type Game = {
+  heading: string;
+  question: string;
+  unit: string;
+  rounds: { task: string; options: [GameOption, GameOption] }[];
+  finding: string;
+  claimId: string;
+  illustrative: boolean;
+};
+
 export type LessonClaim = {
   claimId: string;
   claim: string;
@@ -30,6 +42,7 @@ export type LessonView = {
   why: string[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
   myth?: { claimId: string; heading: string; text: string };
+  game?: Game;
   applyIntro: string;
   apply: { text: string; claimId?: string }[];
   close: string;

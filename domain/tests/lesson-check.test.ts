@@ -3,7 +3,7 @@ import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lesso
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
-import type { Lesson } from '../src/lessons/lesson.js';
+import type { Game, GameOption, Lesson } from '../src/lessons/lesson.js';
 
 const citation = (
     claimId: string,
@@ -127,6 +127,31 @@ describe('lessonProblems', () => {
                 'second: claim a-2 is also in valid',
                 'second: claim a-3 is also in valid',
             ]);
+    });
+});
+
+describe('lessonProblems game', () => {
+    const round = (a: number, b: number) => ({ task: 't', options: [{ text: 'A', value: a }, { text: 'B', value: b }] as [GameOption, GameOption] });
+    const game: Game = { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: [round(1, 2), round(3, 4), round(5, 6)] };
+
+    it('accepts a valid game', () => {
+        expect(lessonProblems([{ ...valid, game }], citations)).toEqual([]);
+    });
+
+    it('reports a game claim that is not in claimIds', () => {
+        expect(lessonProblems([{ ...valid, game: { ...game, claimId: 'a-4' } }], citations))
+            .toEqual(['valid: a-4 is used but not in claimIds']);
+    });
+
+    it('reports a round count that is not 3, and a tied round', () => {
+        expect(lessonProblems([{ ...valid, game: { ...game, rounds: [round(1, 2), round(7, 7)] } }], citations))
+            .toEqual(['valid: game has 2 rounds, not 3', 'valid: game round 2 is a tie']);
+    });
+
+    it('reports a sourced value missing from the claim text, and accepts one in it', () => {
+        const sourced = { ...game, illustrative: false, rounds: [round(12.5, 99), round(12.5, 12), round(12.5, 5)] };
+        expect(lessonProblems([{ ...valid, game: sourced }], citations))
+            .toEqual(['valid: game value 99 is not in the text of a-1']);
     });
 });
 
