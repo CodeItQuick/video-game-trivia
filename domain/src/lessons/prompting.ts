@@ -495,7 +495,7 @@ export const sameRequestDifferentWords: Lesson = {
         ],
         finding: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. A guess is a coin flip. Run your own wordings and look at the spread.',
     },
-    applyIntro: 'So what do you do when the wording of a request can move the answer? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you which wording works best on your model, because the rows measured other models.',
+    applyIntro: 'So what do you do when the wording of a request can move the answer? The five cards below each restate a graded claim as something to expect. The last slide is our own conclusion from those claims. None of the cards tells you which wording works best on your model, because the rows measured other models.',
     apply: [
         {
             text: 'Expect that the gap between the best and the worst paraphrase of one request can reach 45 points and that the worst paraphrase cannot be predicted in advance, as on ChatGPT and six open models in 2024.',
