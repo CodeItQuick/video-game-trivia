@@ -5,10 +5,8 @@ import { lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesso
 
 export { sentenceCount };
 
-/** 3 to 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
-const MIN_WORDS = 600;
+/** At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620. */
 const MAX_WORDS = 900;
-const MIN_WORDS_WITH_BOSS_FIGHT = 450;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
 const GAME_ROUNDS = 3;
@@ -17,7 +15,7 @@ const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
 
-/** The games a writer picks for a lesson. A lesson with any of them is a game lesson. QUIZ-607. */
+/** The games a writer picks for a lesson. QUIZ-607. */
 export function pickedGames(lesson: Lesson): string[] {
     return [
         lesson.game && 'roulette',
@@ -28,7 +26,7 @@ export function pickedGames(lesson: Lesson): string[] {
     ].filter((name): name is string => typeof name === 'string');
 }
 
-/** A game lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607. */
+/** Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607. */
 function gameLessonProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
@@ -36,7 +34,7 @@ function gameLessonProblems(lesson: Lesson): string[] {
     return [
         ...(lesson.truthCheck ? [] : [`${id}: game lesson has no truth check`]),
         ...(lesson.evidenceBadges ? [] : [`${id}: game lesson has no evidence badges`]),
-        ...(graded.length > 0 && graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
+        ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
         ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
     ];
@@ -146,14 +144,11 @@ export function lessonProblems(
             }
         }
 
-        // A boss fight does the work of the closing summary, so the lesson may be shorter. QUIZ-600.
-        // A game lesson teaches through its games, so it has no floor. QUIZ-607.
-        const gameLesson = pickedGames(lesson).length > 0;
-        if (gameLesson) problems.push(...gameLessonProblems(lesson));
-        const minWords = gameLesson ? 0 : lesson.bossFight ? MIN_WORDS_WITH_BOSS_FIGHT : MIN_WORDS;
+        // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
+        problems.push(...gameLessonProblems(lesson));
         const words = lessonWordCount(lesson);
-        if (words < minWords || words > MAX_WORDS) {
-            problems.push(`${id}: ${words} words, outside ${minWords} to ${MAX_WORDS}`);
+        if (words > MAX_WORDS) {
+            problems.push(`${id}: ${words} words, over ${MAX_WORDS}`);
         }
 
         if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
@@ -176,10 +171,6 @@ export function lessonProblems(
             }
         }
 
-        // A lesson gives all its graded steps a headline or none, so the section reads one way. QUIZ-596.
-        const graded = lesson.apply.filter(step => step.claimId);
-        const headlined = graded.filter(step => step.headline).length;
-        if (headlined > 0 && headlined < graded.length) problems.push(`${id}: ${headlined} of ${graded.length} graded apply steps have a headline`);
 
         // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
         if (lesson.truthCheck) {

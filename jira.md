@@ -24915,7 +24915,8 @@ detective case.
 ---
 
 ### QUIZ-608 · Convert the Prompting Format & Wording lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ea306eb`, merged into `fill-out-epics`: 4 lessons; ship it on each, with a gap guesser or a detective case. `same-request-different-words` was already converted. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24937,7 +24938,8 @@ The 5 lessons of the Format & Wording group:
 ---
 
 ### QUIZ-609 · Convert the Prompting Instructions & Examples lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `03338c2`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a detective case, a gap guesser, or a lineup in place of the show table. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24958,7 +24960,8 @@ The 6 lessons of the Instructions & Examples group:
 ---
 
 ### QUIZ-610 · Convert the Prompting Personas & Tone lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `066b5b6`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a lineup, a gap guesser, or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24979,7 +24982,8 @@ The 6 lessons of the Personas & Tone group:
 ---
 
 ### QUIZ-611 · Convert the Prompting Chain of Thought lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `eff05d6`, merged into `fill-out-epics`: 7 lessons; gap guessers, ship it, one detective case, one lineup, and the first roulette from claim text (prompting-48). Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25001,7 +25005,8 @@ The 7 lessons of the Chain of Thought group:
 ---
 
 ### QUIZ-612 · Convert the Prompting Multi-Turn lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `5305cee`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25021,7 +25026,8 @@ The 5 lessons of the Multi-Turn group:
 ---
 
 ### QUIZ-613 · Convert the Prompting Technique Choice lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `09b8c93`, merged into `fill-out-epics`: 6 lessons; lineups and gap guessers, with ship it or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25042,7 +25048,8 @@ The 6 lessons of the Technique Choice group:
 ---
 
 ### QUIZ-614 · Convert the Agents & Tool Use Loops & Tools lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `154437f`, merged into `fill-out-epics`: 5 lessons; gap guessers and ship it, and one lineup. `tool-selection` keeps `close`, since its bank gives 1 boss question. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25064,7 +25071,8 @@ The 5 lessons of the Loops & Tools group:
 ---
 
 ### QUIZ-615 · Convert the Agents & Tool Use Context & Memory lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `add8060`, merged into `fill-out-epics`: 4 lessons; lineups and gap guessers, with ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25083,7 +25091,8 @@ The 4 lessons of the Context & Memory group:
 ---
 
 ### QUIZ-616 · Convert the Agents & Tool Use Delegation & Oversight lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `79ad170`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, detective cases, and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25103,7 +25112,8 @@ The 5 lessons of the Delegation & Oversight group:
 ---
 
 ### QUIZ-617 · Convert the Agents & Tool Use Verification & Benchmarks lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `e63ce2e`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25122,7 +25132,8 @@ The 4 lessons of the Verification & Benchmarks group:
 ---
 
 ### QUIZ-618 · Convert the Agents & Tool Use Guardrails & Permissions lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `36b5166`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25141,7 +25152,8 @@ The 4 lessons of the Guardrails & Permissions group:
 ---
 
 ### QUIZ-619 · Convert the Agents & Tool Use Multi-Agent lessons to games
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `67af4d0`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25160,7 +25172,8 @@ The 4 lessons of the Multi-Agent group:
 ---
 
 ### QUIZ-620 · Every lesson is a game
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `lessonProblems` holds every lesson to the game format and has no word floor; `MIN_WORDS` and `MIN_WORDS_WITH_BOSS_FIGHT` are gone, and the QUIZ-596 all-or-none headline rule gave way to all. `lessonSteps` and `LessonPage.vue` have no one-page mode. `writing-a-lesson` describes only game lessons. Domain 635/635, frontend 928/928, server 331/331.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. Depends on QUIZ-608
 to QUIZ-619.
 
@@ -25787,16 +25800,16 @@ fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-606 | Add a ship-it game to a lesson                                                                                                | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-607 | Write every new lesson as a game, and check the game format                                                                   | E44 Lessons As Games                         | P2 | Yes       |
-| QUIZ-608 | Convert the Prompting Format & Wording lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-609 | Convert the Prompting Instructions & Examples lessons to games                                                                | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-610 | Convert the Prompting Personas & Tone lessons to games                                                                        | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-611 | Convert the Prompting Chain of Thought lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-612 | Convert the Prompting Multi-Turn lessons to games                                                                             | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-613 | Convert the Prompting Technique Choice lessons to games                                                                       | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-614 | Convert the Agents & Tool Use Loops & Tools lessons to games                                                                  | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-615 | Convert the Agents & Tool Use Context & Memory lessons to games                                                               | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-616 | Convert the Agents & Tool Use Delegation & Oversight lessons to games                                                         | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-617 | Convert the Agents & Tool Use Verification & Benchmarks lessons to games                                                      | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | No        |
-| QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-608 | Convert the Prompting Format & Wording lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-609 | Convert the Prompting Instructions & Examples lessons to games                                                                | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-610 | Convert the Prompting Personas & Tone lessons to games                                                                        | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-611 | Convert the Prompting Chain of Thought lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-612 | Convert the Prompting Multi-Turn lessons to games                                                                             | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-613 | Convert the Prompting Technique Choice lessons to games                                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-614 | Convert the Agents & Tool Use Loops & Tools lessons to games                                                                  | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-615 | Convert the Agents & Tool Use Context & Memory lessons to games                                                               | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-616 | Convert the Agents & Tool Use Delegation & Oversight lessons to games                                                         | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-617 | Convert the Agents & Tool Use Verification & Benchmarks lessons to games                                                      | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | Yes       |

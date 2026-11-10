@@ -7,8 +7,8 @@ description: Use when a bank needs its next batch of lessons in domain/src/lesso
 
 ## Overview
 
-A lesson is a page of 600 to 900 words that teaches one mechanism from graded
-ledger claims. The first batch (QUIZ-542) and its rewrite (QUIZ-550) are the
+A lesson is a game of step pages, with at most 900 words of prose, that teaches
+one mechanism from graded ledger claims (QUIZ-620). The first batch (QUIZ-542) and its rewrite (QUIZ-550) are the
 evidence for this skill. The run record is
 `docs/notes/2026-11-07-lesson-decision-log.md`, and each rule below names its line.
 
@@ -79,14 +79,15 @@ lesson then has no question link (design note, question 4, and log entry 2).
 Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
 `npm run build` in `domain/` fails on each breach.
 
-- **A lesson has 600 to 900 words of prose.** That is a read of 3 to 4 minutes.
-  The count reads the paragraphs and the `apply` steps, not headings, `alt` text or
-  graphics (log entry 31). A lesson with a boss fight needs 450 (QUIZ-600).
-- **A game lesson has the core and two picked games (QUIZ-607).** A lesson with
-  a roulette, a lineup, a gap guesser, a detective case or ship it is a game
-  lesson. It needs a truth check, evidence badges, headlines on its graded apply
-  steps, a takeaway step, and a boss fight. It has no word floor. The build
-  prints `<id>: game lesson has ...` for each missing part.
+- **A lesson has at most 900 words of prose.** That is a read of 4 minutes or
+  less. The count reads the paragraphs and the `apply` steps, not headings, `alt`
+  text or graphics (log entry 31). The floor of 600 went away with QUIZ-620,
+  because the games carry the teaching.
+- **Every lesson has the core and two picked games (QUIZ-607, QUIZ-620).** It
+  needs a truth check, evidence badges, headlines on its graded apply steps, a
+  takeaway step, a boss fight, and two of these: a roulette, a lineup, a gap
+  guesser, a detective case, and ship it. The build prints
+  `<id>: game lesson has ...` for each missing part.
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
   sentences reads as a note, and the user rejected that in the QUIZ-542 read.
   `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
@@ -219,9 +220,7 @@ ASD-STE100. The voice has these features:
 - The close sums up the idea, and says what the lesson does not cover.
 - Each section has a stored heading in title case.
 
-Put humor only in openings and framing, never in a finding (log entry 39). If a
-lesson is short of 600 words, add framing that states no finding (log entries 40
-and 47). Give an `apply` step a `claimId` only if that claim supports the step.
+Put humor only in openings and framing, never in a finding (log entry 39). Give an `apply` step a `claimId` only if that claim supports the step.
 The page shows a step with no claim as the takeaway, in a box headed "So what do
 you do?" and labeled as our conclusion, not a study (log entries 13 and 20,
 QUIZ-597). So write the ungraded step as the action that the graded steps lead
@@ -253,7 +252,7 @@ Then pick at least two games from the claims of the lesson:
 | One action that the findings leave standing | `shipIt` |
 
 The pages run in this order: idea, roulette, show, gap guesser, why, evidence,
-myth, detective, apply, ship it, boss fight, sources. A game lesson has no word
+myth, detective, apply, ship it, boss fight, sources. A lesson has no word
 floor, so cut a paragraph that only repeats a game. Keep the 3-to-5-sentence
 rule on each paragraph that stays. If the bank gives fewer than three boss
 questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
@@ -277,9 +276,9 @@ too, and the reader met each claim twice, so QUIZ-599 deleted them.
 
 An apply step can carry an optional `headline` of 10 words or fewer. The page
 shows the headline, and the full step opens under it. Give a headline to every
-graded step of a lesson or to none, and never to the ungraded step, which is the
-takeaway. The check fails a long headline, a long statement, a statement count
-that is not the paragraph count, and headlines on only some graded steps.
+graded step, and never to the ungraded step, which is the takeaway. The check
+fails a long headline, a long statement, a statement count that is not the
+paragraph count, and a graded step with no headline.
 `same-request-different-words` is the worked example.
 
 Use a `lineup` graphic in place of a table when each row is a finding with a
@@ -301,16 +300,16 @@ A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and
 the reader answers them with three hearts. Write only the `notCovered` sentence,
 and set `seeLessonId` when another lesson covers that subject. Set
-`headings.close` to "Boss Fight". A lesson with a boss fight needs 450 to 900
-words, not 600, because the close no longer counts. Give a boss fight only to a
-lesson whose claims key at least three questions: `domain/tests/boss-fight.test.ts`
-fails a shipped boss fight with fewer.
+`headings.close` to "Boss Fight". Give a boss fight only to a lesson whose claims
+key at least three questions: `domain/tests/boss-fight.test.ts` fails a shipped
+boss fight with fewer.
 
 A lesson can carry a `gapGuesser` (QUIZ-604): rounds where the reader sets a
 slider, then sees the answer and a score. Each round names its claim, and its
 `low` and `high` must be in the claim text, as a bars value is. Set `low` and
-`high` equal when the row gives one number. A lesson with any game shows one
-page per step, with Back and Next (QUIZ-603).
+`high` equal when the row gives one number. The slider moves in whole steps, so
+leave out a claim value with a decimal point. Each lesson shows one page per
+step, with Back and Next (QUIZ-603).
 
 A lesson can carry a `detective` case (QUIZ-605): a case, clue cards, suspects,
 and the index of the culprit. A clue that states a finding names its claim. Give

@@ -2,16 +2,8 @@ import type { LessonView } from './lesson-types';
 
 export type LessonStep = { key: string; title: string };
 
-/**
- * The pages of a lesson that has a game, in page order. QUIZ-603. A lesson
- * with no game reads as one page, so it has no steps.
- */
+/** The pages of a lesson, in page order. QUIZ-603. Every lesson is a game, so every lesson has steps. QUIZ-620. */
 export function lessonSteps(lesson: LessonView): LessonStep[] {
-  const hasGame = Boolean(
-    lesson.game || lesson.gapGuesser || lesson.detective || lesson.shipIt || lesson.truthCheck || lesson.bossFight || lesson.evidenceBadges || lesson.show.graphic.kind === 'lineup'
-  );
-  if (!hasGame) return [];
-
   const steps: (LessonStep | false)[] = [
     { key: 'idea', title: lesson.headings.idea },
     Boolean(lesson.game) && { key: 'game', title: lesson.game?.heading ?? '' },

@@ -52,10 +52,10 @@ const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claim
 const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
-// QUIZ-603. A lesson with a game shows one step at a time. A step out of range shows the first.
+// QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
 const steps = computed(() => (lesson.value ? lessonSteps(lesson.value) : []));
 const stepIndex = computed(() => (props.step <= steps.value.length ? props.step - 1 : 0));
-const visible = (key: string) => steps.value.length === 0 || steps.value[stepIndex.value]?.key === key;
+const visible = (key: string) => steps.value[stepIndex.value]?.key === key;
 const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
 </script>
 
@@ -75,7 +75,7 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
 
     <template v-else>
       <h1 class="text-2xl font-semibold mb-4">{{ lesson.title }}</h1>
-      <p v-if="steps.length" class="lesson-step-count text-sm font-semibold uppercase tracking-wide mb-4">
+      <p class="lesson-step-count text-sm font-semibold uppercase tracking-wide mb-4">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
 
@@ -185,7 +185,7 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
       </a>
       </template>
 
-      <nav v-if="steps.length" class="lesson-steps flex justify-between mt-8">
+      <nav class="lesson-steps flex justify-between mt-8">
         <a v-if="stepIndex > 0" :href="stepHref(stepIndex - 1)" class="lesson-step-back px-6 py-2.5 rounded-md border border-border-control">← Back</a>
         <span v-else />
         <a v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover">Next →</a>

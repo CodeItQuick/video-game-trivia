@@ -60,7 +60,7 @@ describe('LessonPage', () => {
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
     mockFetchJson(LESSON);
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(5);
 
     expect(wrapper.findAll('.lesson-apply li').map(step => step.text())).toEqual(['Merge tools that do the same job.']);
     expect(wrapper.findAll('.lesson-takeaway h3, .lesson-takeaway p').map(part => part.text())).toEqual([
@@ -74,7 +74,7 @@ describe('LessonPage', () => {
   it('shows no takeaway for a lesson whose steps all have a claim', async () => {
     mockFetchJson({ ...LESSON, apply: [LESSON.apply[0]] });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(5);
 
     expect(wrapper.findAll('.lesson-takeaway')).toHaveLength(0);
   });
@@ -82,7 +82,7 @@ describe('LessonPage', () => {
   it('shows a graded step with a headline as the headline, with the step text behind it', async () => {
     mockFetchJson({ ...LESSON, apply: [{ ...LESSON.apply[0], headline: 'Merge duplicate tools' }, LESSON.apply[1]] });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(5);
 
     expect(wrapper.find('.lesson-apply li summary').text()).toBe('Merge duplicate tools');
     expect(wrapper.find('.lesson-apply li .step-text').text()).toBe('Merge tools that do the same job.');
@@ -112,7 +112,7 @@ describe('LessonPage', () => {
   it('labels a contested claim as disagreement', async () => {
     mockFetchJson({ ...LESSON, claims: [claim('contested')] });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(7);
 
     expect(wrapper.text()).toContain('The evidence disagrees');
   });
@@ -120,7 +120,7 @@ describe('LessonPage', () => {
   it('shows the question count and the link to the track', async () => {
     mockFetchJson(LESSON);
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(7);
 
     expect(wrapper.text()).toContain('1 question');
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
@@ -129,27 +129,19 @@ describe('LessonPage', () => {
   it('links back to the lessons of its area', async () => {
     mockFetchJson(LESSON);
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(7);
 
     expect(wrapper.find('a.lesson-list-back').text()).toBe('Back to the lessons');
     expect(wrapper.find('a.lesson-list-back').attributes('href')).toBe('?lessons=agentic_coding');
   });
 
-  it('shows the stored heading of each section, then the sources heading', async () => {
+  it('shows the stored myth heading on the step after the evidence', async () => {
     mockFetchJson({ ...LESSON, myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' } });
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(5);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual([
-      'The Problem',
-      'What the Agent Sees',
-      'Why It Happens',
-      'What the Studies Measured',
-      'The Myth of the Everything Agent',
-      'What We Can Do',
-      'The Short Version',
-      'Sources',
-    ]);
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Myth of the Everything Agent']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 5 of 8');
   });
 
   it('shows the game as its own step after the idea', async () => {
@@ -217,21 +209,28 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Problem']);
   });
 
-  it('shows a lesson with no game as one page with no step links', async () => {
+  it('shows a lesson with no game as step pages too', async () => {
     mockFetchJson(LESSON);
 
     const wrapper = await mountLesson(3);
 
-    expect(wrapper.findAll('.lesson-steps, .lesson-step-count')).toHaveLength(0);
-    expect(wrapper.findAll('h2')).toHaveLength(7);
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Why It Happens']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 3 of 7');
   });
 
-  it('shows the paragraph above the apply steps and the closing paragraph', async () => {
+  it('shows the paragraph above the apply steps on the apply step', async () => {
     mockFetchJson(LESSON);
 
-    const wrapper = await mountLesson();
+    const wrapper = await mountLesson(5);
 
     expect(wrapper.find('.lesson-apply p').text()).toBe('Two steps follow.');
+  });
+
+  it('shows the closing paragraph on the close step', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(6);
+
     expect(wrapper.find('.lesson-close p').text()).toBe('An agent picks from what it sees.');
   });
 
