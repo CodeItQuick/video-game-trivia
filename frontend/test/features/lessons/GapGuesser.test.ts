@@ -54,4 +54,14 @@ describe('GapGuesser', () => {
 
     expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
   });
+
+  it('steps the slider as finely as a decimal answer, and rounds the score', async () => {
+    const decimal: Guesser = { heading: 'G', rounds: [{ ...GUESSER.rounds[0]!, low: 3.97, high: 3.97 }] };
+    const wrapper = mount(GapGuesser, { props: { guesser: decimal } });
+
+    await guessAndLock(wrapper, 4.1);
+
+    expect(wrapper.find('.gap-slider').attributes('step')).toBe('0.01');
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 3.97 points. You scored 99.');
+  });
 });

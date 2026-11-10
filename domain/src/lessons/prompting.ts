@@ -315,7 +315,7 @@ export const whatInsideChainMatters: Lesson = {
     },
     shipIt: {
         heading: 'Ship It',
-        scenario: 'You are writing worked examples for a prompt that a 7B model will continue, and the same prompt also runs on a 70B model. Where do you put your effort?',
+        scenario: 'You write worked examples for a prompt, and in a separate run a 7B model continues a chain of thought that it is given. Both also run on a 70B model. Where do you put your effort?',
         options: [
             {
                 text: 'Make every step of the examples correct, since correct steps are what the model learns.',
@@ -323,7 +323,7 @@ export const whatInsideChainMatters: Lesson = {
                 feedback: 'Invalid steps kept 80 to 90 percent of the benefit. Relevance and order mattered more than correctness.',
             },
             {
-                text: 'Add a bare "think step by step" for the code tasks.',
+                text: 'Add a bare "think step by step" to a code prompt.',
                 claimId: 'prompting-81',
                 feedback: 'A bare request could lower pass rates on small models, while structured prompts raised them.',
             },
@@ -527,7 +527,7 @@ export const statedReasonRealReason: Lesson = {
             {
                 task: 'DeepSeek-R1 against the open-weight models',
                 options: [
-                    { text: 'The least candid of 12 open-weight reasoning models', value: 39.7 },
+                    { text: 'The lowest-acknowledging of 12 open-weight reasoning models', value: 39.7 },
                     { text: 'DeepSeek-R1', value: 39 },
                 ],
             },
@@ -535,7 +535,7 @@ export const statedReasonRealReason: Lesson = {
                 task: 'Claude against the open-weight models',
                 options: [
                     { text: 'Claude 3.7 Sonnet', value: 25 },
-                    { text: 'The most candid of 12 open-weight reasoning models', value: 89.9 },
+                    { text: 'The highest-acknowledging of 12 open-weight reasoning models', value: 89.9 },
                 ],
             },
         ],
@@ -576,7 +576,7 @@ export const statedReasonRealReason: Lesson = {
         { text: 'Do not assume that a chain-of-thought explanation states the real reason for a prediction, since on GPT-3.5 and Claude 1.0 in 2023 a biasing feature steered the answer and the explanation did not mention it.', claimId: 'prompting-47', headline: 'Do not take an explanation as the real reason' },
         { text: 'Expect a reasoning model to acknowledge a hint that changed its answer only part of the time, as Claude 3.7 Sonnet did 25 percent of the time in a 2026 study.', claimId: 'prompting-48', headline: 'Expect a hint to be admitted only sometimes' },
         { text: 'Expect that a chain of thought can look faithful and still leave out factors that the answer depended on, as on instruction-tuned and reasoning models in 2025.', claimId: 'prompting-182', headline: 'Expect missing factors behind a faithful look' },
-        { text: 'Do not expect a larger model to give a more faithful chain of thought out of the box, as a 2026 study of models up to 235B parameters found.', claimId: 'prompting-184', headline: 'Do not expect a larger model to be more faithful' },
+        { text: 'Do not expect a larger model to give a more faithful chain of thought out of the box, as a 2026 study of models up to 235B parameters found.', claimId: 'prompting-184', headline: 'Do not expect size alone to add faithfulness' },
         { text: 'If a decision rests on the reason that a model states, test the answer again with the suspected factor removed.' },
     ],
     bossFight: { notCovered: 'This lesson does not cover whether training can make reasoning faithful.', seeLessonId: 'can-training-make-reasoning-faithful' },
@@ -659,9 +659,9 @@ export const canTrainingMakeFaithful: Lesson = {
                 feedback: 'Faithfulness rose at first and then plateaued, and when reward hacking rose, the model did not say so more often.',
             },
             {
-                text: 'Fine-tune on the traces that people find easiest to read.',
-                claimId: 'prompting-152',
-                feedback: 'The traces that trained LLaMA and Qwen best were the ones people found hardest to read.',
+                text: 'Trust that no route gives faithful reasoning by construction.',
+                claimId: 'prompting-183',
+                feedback: 'Turning the reasoning into a symbolic program that a deterministic solver runs made the chain faithful by construction.',
             },
             {
                 text: 'Keep one check on each answer that does not depend on reading the chain of thought.',
@@ -713,7 +713,7 @@ export const readingModelReasoning: Lesson = {
                     result: 'It was the only kind that helped users separate right from wrong. A 2026 user study.',
                 },
                 {
-                    label: 'A format, language or length instruction inside the reasoning',
+                    label: 'Asking for a format, language or length inside the reasoning',
                     bin: 1,
                     result: 'Fewer than a quarter of traces complied. GPT-OSS, Qwen3 and DeepSeek-R1, 2025.',
                 },
@@ -785,7 +785,7 @@ export const readingModelReasoning: Lesson = {
     applyIntro: 'So how do you use a trace that you can read? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded.',
     apply: [
         { text: 'Expect a reasoning trace or a post-hoc explanation to persuade users without informing them, and expect only an explanation that argues for and against the answer to help them separate right from wrong, as in a 2026 study where users could not check the answer themselves.', claimId: 'prompting-151', headline: 'Expect a trace to persuade, not inform' },
-        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177', headline: 'Expect instructions inside reasoning to be ignored' },
+        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177', headline: 'Expect instructions inside reasoning to be rarely followed' },
         { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181', headline: 'Expect little control over what reasoning says' },
         { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180', headline: 'Expect a monitor to work until trained against' },
         { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work with Gemini models on harder tasks.', claimId: 'prompting-185', headline: 'Expect hiding to be hard on stepwise tasks' },
@@ -1177,7 +1177,7 @@ export const whatSensitivityDoesToScore: Lesson = {
             verdict: 'False',
         },
         { statement: 'A rewording that keeps the meaning can change how models rank.', verdict: 'True' },
-        { statement: 'Paraphrasing moves a model most on every kind of task.', verdict: 'Partly' },
+        { statement: 'Paraphrasing moves a model most on every kind of task.', verdict: 'False' },
         { statement: 'Exact match overstates prompt sensitivity on multiple choice.', verdict: 'False' },
         {
             statement: 'A reworded closed-form prompt can push answers out of the requested format.',
@@ -1258,7 +1258,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         {
             text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models.',
             claimId: 'prompting-16',
-            headline: 'Expect a rewording to reorder the models',
+            headline: 'Expect rewording to reorder models in 63 percent of cases',
         },
         {
             text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.',
@@ -1273,7 +1273,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         {
             text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.',
             claimId: 'prompting-111',
-            headline: 'Expect a rewording to break exact match',
+            headline: 'Expect a rewording to often break exact match',
         },
         { text: 'Before you choose between two models on a score, run both on several wordings of your own prompt and compare the rankings.' },
     ],
@@ -1333,7 +1333,7 @@ export const makingPromptLessFragile: Lesson = {
         { statement: 'Telling the model that the order was randomized removes that bias.', verdict: 'False' },
         {
             statement: 'Mixing formatting styles across few-shot examples removes format sensitivity.',
-            verdict: 'Partly',
+            verdict: 'False',
         },
         {
             statement: 'Sampling answers across paraphrases improved calibration but lowered accuracy.',
@@ -1472,7 +1472,7 @@ export const wordingStructureThatHelp: Lesson = {
         { statement: 'A prompt with more lexical variety tends to perform better.', verdict: 'False' },
         { statement: 'Well-structured input helps every model by about the same amount.', verdict: 'False' },
         { statement: 'Reformatting a coding task as JSON helped GPT-4o\'s code a little.', verdict: 'True' },
-        { statement: 'Combined constraints cut pass rates on every OpenAI model tested.', verdict: 'Partly' },
+        { statement: 'Combined constraints cut pass rates on every OpenAI model tested.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -1562,7 +1562,7 @@ export const wordingStructureThatHelp: Lesson = {
         {
             text: 'Expect that format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts, as on five OpenAI models in 2026.',
             claimId: 'prompting-173',
-            headline: 'Expect harmless constraints to combine into harm',
+            headline: 'Harmless constraints can combine to cut pass rates',
         },
         { text: 'When you add a constraint to a working prompt, test it together with the constraints already there, not alone.' },
     ],
@@ -1764,7 +1764,7 @@ export const whatExamplesTeach: Lesson = {
         { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
         { statement: 'More examples help a model recognize which task you mean.', verdict: 'False' },
         { statement: 'A well-written zero-shot prompt can beat a few-shot prompt.', verdict: 'True' },
-        { statement: 'Adding one example removes a model\'s sensitivity to the prompt.', verdict: 'Partly' },
+        { statement: 'Adding one example removes a model\'s sensitivity to the prompt.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -1832,7 +1832,7 @@ export const whatExamplesTeach: Lesson = {
         {
             text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.',
             claimId: 'prompting-142',
-            headline: 'Expect format and inputs to matter more than labels',
+            headline: 'Expect format and inputs to matter more than label correctness',
         },
         {
             text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.',
@@ -2189,7 +2189,7 @@ export const specificNotSameAsLong: Lesson = {
             verdict: 'True',
         },
         { statement: 'Compressing a long prompt always lowers performance.', verdict: 'False' },
-        { statement: 'A structured statement of intent helps on every kind of task.', verdict: 'Partly' },
+        { statement: 'A structured statement of intent helps on every kind of task.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -2338,7 +2338,7 @@ export const promptsForCode: Lesson = {
             verdict: 'False',
         },
         { statement: 'Developers often apply prompt-engineering techniques without help.', verdict: 'False' },
-        { statement: 'All three rows ask what a code prompt contains.', verdict: 'Partly' },
+        { statement: 'All three rows ask what a code prompt contains.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -2689,7 +2689,7 @@ export const whenPersonaHurts: Lesson = {
         {
             text: 'Expect that irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points, as on nine 2025 models.',
             claimId: 'prompting-40',
-            headline: 'Expect irrelevant details to cost almost 30 points',
+            headline: 'Irrelevant details can cost almost 30 points',
         },
         {
             text: 'Expect mitigation strategies for those details to work only for the largest, most capable models, as in that 2025 work.',
@@ -2704,7 +2704,7 @@ export const whenPersonaHurts: Lesson = {
         {
             text: 'Expect that role-play personas can degrade zero-shot reasoning, as they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 for GPT-4 in a 2024 study.',
             claimId: 'prompting-86',
-            headline: 'Expect role-play to degrade zero-shot reasoning',
+            headline: 'Expect that role-play can degrade zero-shot reasoning',
         },
         {
             text: 'If you use a role-play persona, generate one for each question, since personas generated for each question were more stable than handcrafted ones in that 2024 study.',
@@ -2985,7 +2985,7 @@ export const politenessAndTone: Lesson = {
         {
             text: 'Expect recent general-purpose models to be broadly robust to prompt tone in mixed-domain use, as on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025.',
             claimId: 'prompting-43',
-            headline: 'Expect recent models to be robust to tone',
+            headline: 'Expect recent models to be broadly robust to tone',
         },
         {
             text: 'Expect the direction of a politeness effect to vary by model, by language and by model generation, as a 2026 study across five models and three languages found no universal direction.',
@@ -3199,14 +3199,14 @@ export const pressureAndAuthority: Lesson = {
         { statement: 'In this lesson, pressure means wording that leans on the model.', verdict: 'True' },
         { statement: 'Urgency framing raised the correctness of generated code.', verdict: 'False' },
         {
-            statement: 'Escalating authority lowered response quality in every frontier model tested.',
+            statement: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.',
             verdict: 'True',
         },
         {
             statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.',
             verdict: 'False',
         },
-        { statement: 'All three rows measured the quality of an answer.', verdict: 'Partly' },
+        { statement: 'All three rows measured the quality of an answer.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -3272,7 +3272,7 @@ export const pressureAndAuthority: Lesson = {
         {
             text: 'Expect escalating authority and confirmatory framing to lower response quality, as in every frontier model tested in an exploratory 2026 study.',
             claimId: 'prompting-128',
-            headline: 'Expect authority framing to lower quality',
+            headline: 'Expect authority and confirmatory framing to lower quality',
         },
         {
             text: 'Expect the way a user words a belief, through certainty, evidence markers or tone, to change whether the model follows it, as across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
@@ -3540,7 +3540,7 @@ export const feedbackTopicsStaleRequirements: Lesson = {
     idea: 'You correct a model, change your mind about a requirement, or move on to a new topic. Does the model move with you, or does the old material keep pulling at the answer? This lesson looks at five rows on what a conversation carries forward. The rows measured numerous 2024 models, a GPT-4 variant and DeepSeek in 2025, eight models in 2026, eight agentic environments in 2026 and five leading 2026 models.',
     show: {
         illustrative: false,
-        alt: 'Sort six findings by what the conversation did with them. Corrective feedback was gradually forgotten, and parts of multi-part instructions were often skipped. Superseded requirements, the model\'s own earlier responses and an earlier topic pulled at the next answer. Key facts held better than expected over 200 turns.',
+        alt: 'Sort six findings by what the conversation did with them. Corrective feedback was gradually forgotten, parts of multi-part instructions were often skipped, and task success fell when requirements were superseded. The model\'s own earlier responses and an earlier topic pulled at the next answer. Key facts held better than expected over 200 turns.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each finding. Did the model lose what it was told, did old material pull at the answer, or did it hold up?',
@@ -3553,7 +3553,7 @@ export const feedbackTopicsStaleRequirements: Lesson = {
                 },
                 {
                     label: 'Superseded or withdrawn requirements',
-                    bin: 1,
+                    bin: 0,
                     result: 'Task success fell, and explicit tracking of the active requirements closed only part of the gap. Eight models, 2026.',
                 },
                 {
@@ -3843,7 +3843,7 @@ export const retrievalHandoffsBranches: Lesson = {
     apply: [
         { text: 'Expect performance to fall by up to 21 percent relative, and unreliability to rise by 47 percent, in multi-turn retrieval-augmented use, as across ten LLM assistants in 2026.', claimId: 'prompting-63', headline: 'Expect retrieval over turns to cost performance' },
         { text: 'Expect such a failure to come either from rephrasing that distorts the retrieval query or from a model that fails to combine evidence across turns, as across those ten assistants.', claimId: 'prompting-63', headline: 'Expect query distortion or a failure to combine' },
-        { text: 'Expect a switch of model in the middle of a conversation to shift the outcome by as much as a model tier, with one handoff moving strict success by -8 to +13 points on GPT-5-class and other 2026 models.', claimId: 'prompting-102', headline: 'Expect a handoff to shift results a tier' },
+        { text: 'Expect a switch of model in the middle of a conversation to shift the outcome by as much as a model tier, with one handoff moving strict success by -8 to +13 points on GPT-5-class and other 2026 models.', claimId: 'prompting-102', headline: 'Expect a handoff to shift results up to a tier' },
         { text: 'Branch a conversation to isolate an exploration, as that gave better answers than one long linear thread and cut the context by 58 percent in a 2025 controlled experiment.', claimId: 'prompting-105', headline: 'Branch to isolate an exploration' },
         { text: 'Test a model handoff on your own conversations before you rely on it.' },
     ],
@@ -3876,7 +3876,7 @@ export const promptingTechniquesAge: Lesson = {
                 {
                     label: 'Other techniques developed for earlier models, on GPT-4o and o1',
                     bin: 1,
-                    result: 'Reduced or negative benefit, and simple zero-shot prompting was sometimes better. 2024.',
+                    result: 'Can give reduced or negative benefit, and simple zero-shot prompting was sometimes better. 2024.',
                 },
                 {
                     label: 'Chain of thought, emotional, expert and re-reading prompts',
@@ -3924,7 +3924,7 @@ export const promptingTechniquesAge: Lesson = {
             {
                 text: 'Keep every trick, since each one worked before.',
                 claimId: 'prompting-09',
-                feedback: 'Techniques developed for earlier models gave reduced or negative benefit on advanced models.',
+                feedback: 'Techniques developed for earlier models can give reduced or negative benefit on advanced models.',
             },
             {
                 text: 'Keep the emotional and expert prompts, which are proven.',
@@ -3950,10 +3950,10 @@ export const promptingTechniquesAge: Lesson = {
     applyIntro: 'So what do you do with a technique that you have used for a while? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks with GPT-4o and o1 in 2024.', claimId: 'prompting-09', headline: 'Expect old techniques to fade on advanced models' },
-        { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118', headline: 'Expect classic tricks to show no difference' },
+        { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118', headline: 'Expect classic tricks to often show no difference' },
         { text: 'Expect a technique to age differently by model family, as structured prompting gave newer GPT models little or negative gain while Qwen models kept benefiting from few-shot examples in 2026.', claimId: 'prompting-165', headline: 'Expect each model family to age differently' },
         { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations on models from GPT-3.5 to o3-mini in 2024 and 2025.', claimId: 'prompting-10', headline: 'Expect the best technique to vary' },
-        { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191', headline: 'Expect negligible gains on hard judgment tasks' },
+        { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191', headline: 'Expect most variants to give negligible gains on forecasting' },
         { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
     ],
     bossFight: { notCovered: 'This lesson does not cover how one prompt carries from one model to another.', seeLessonId: 'prompts-do-not-travel-between-models' },
@@ -4204,8 +4204,8 @@ export const promptingOrFineTuning: Lesson = {
         alt: 'Sort six comparisons by which side came out ahead. Fine-tuning matched or won on code generation, on structured outputs and classification, and on unseen tasks with a few examples. Prompting won on comment generation and on medical benchmarks with Yi-34B. Medical fine-tuning paired with self-consistency gained more than fine-tuning alone.',
         graphic: {
             kind: 'lineup',
-            prompt: 'Sort each comparison. Did fine-tuning match or win, did prompting win, or did both together do best?',
-            bins: ['Fine-tuning matched or won', 'Prompting won', 'Both together did best'],
+            prompt: 'Sort each comparison. Did fine-tuning match or win, did prompting win, or did both together beat fine-tuning alone?',
+            bins: ['Fine-tuning matched or won', 'Prompting won', 'Both together beat fine-tuning alone'],
             cards: [
                 { label: 'Code generation: the best fine-tuned model against the best-prompted GPT-4', bin: 0, result: 'The fine-tuned model won. A study published in 2023.' },
                 { label: 'Comment generation, in the same study', bin: 1, result: 'The result reversed, so the direction is task-dependent.' },
@@ -4290,7 +4290,7 @@ export const promptingOrFineTuning: Lesson = {
     applyIntro: 'So which do you reach for when a prompt stops improving? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models and tasks, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Do not expect prompting a frontier model to reliably beat fine-tuning a smaller model, as the best fine-tuned model beat the best-prompted GPT-4 on code generation in a study published in 2023, while comment generation reversed.', claimId: 'prompting-11', headline: 'Do not expect prompting to reliably win' },
-        { text: 'For structured, domain-specific outputs or fixed-label classification, expect a fine-tuned small model to match or beat a prompted frontier model at far lower cost, as against GPT-4o in 2025 and GPT-4o and Claude Sonnet 4.5 in 2026.', claimId: 'prompting-188', headline: 'Expect a small fine-tuned model to win on structure' },
+        { text: 'For structured, domain-specific outputs or fixed-label classification, expect a fine-tuned small model to match or beat a prompted frontier model at far lower cost, as against GPT-4o in 2025 and GPT-4o and Claude Sonnet 4.5 in 2026.', claimId: 'prompting-188', headline: 'Expect a fine-tuned small model to match or win' },
         { text: 'Expect that careful prompting alone can beat fine-tuned models, as few-shot examples, chain of thought and self-consistency on Yi-34B did on medical benchmarks in 2024.', claimId: 'prompting-189', headline: 'Expect careful prompting to win sometimes' },
         { text: 'Expect few-shot parameter-efficient fine-tuning to beat few-shot in-context learning on accuracy at a much lower inference cost, as on T0-based models in 2022.', claimId: 'prompting-190', headline: 'Expect few-shot fine-tuning to beat in-context learning' },
         { text: 'Expect that techniques can combine, as medical fine-tuning gained 4.6 points alone and 15.7 points with self-consistency on Gemma 3 and MedGemma models in 2026.', claimId: 'prompting-192', headline: 'Expect techniques to combine' },
@@ -4354,7 +4354,7 @@ export const machineWrittenPrompts: Lesson = {
     truthCheck: [
         { statement: 'In these rows, a model or an optimizer writes the prompt, not a person.', verdict: 'True' },
         { statement: 'Model-generated instructions matched or beat human-written ones on most of 24 tasks.', verdict: 'True' },
-        { statement: 'The winning optimized prompts usually read as clean, grammatical English.', verdict: 'False' },
+        { statement: 'The winning optimized prompts always read as clean, grammatical English.', verdict: 'False' },
         { statement: 'On linguistic tasks, optimized prompts clearly beat expert-written prompts.', verdict: 'False' },
         { statement: 'Soft vector prompts beat written prompts on a frozen model of any size.', verdict: 'Partly' },
     ],
@@ -4393,8 +4393,8 @@ export const machineWrittenPrompts: Lesson = {
     applyIntro: 'So should you let a machine write your prompts? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models and tasks, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Expect that a language model can generate and select its own instructions, as 2022 models matched or beat human-written ones on 19 of 24 classic NLP tasks.', claimId: 'prompting-12', headline: 'Expect a model to write usable instructions' },
-        { text: 'Expect that automatically optimized prompts can beat human-engineered ones, and that the winning prompts often look eccentric or ungrammatical, as on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer.', claimId: 'prompting-137', headline: 'Expect winning optimized prompts to look odd' },
-        { text: 'On linguistic tasks, expect optimized and expert-written prompts to be mostly not significantly different, and expect which one wins to depend on the task and the model, as on five model configurations in 2026.', claimId: 'prompting-138', headline: 'Expect a draw on linguistic tasks' },
+        { text: 'Expect that automatically optimized prompts can beat human-engineered ones, and that the winning prompts often look eccentric or ungrammatical, as on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer.', claimId: 'prompting-137', headline: 'Expect winning optimized prompts to often look odd' },
+        { text: 'On linguistic tasks, expect optimized and expert-written prompts to be mostly not significantly different, and expect which one wins to depend on the task and the model, as on five model configurations in 2026.', claimId: 'prompting-138', headline: 'Expect mostly no difference on linguistic tasks' },
         { text: 'Expect prompts learned by the machine as soft vectors to beat prompts written by people, but expect a frozen model to need billions of parameters to compete, as on GatorTron clinical models in 2023.', claimId: 'prompting-193', headline: 'Expect soft prompts to need a large model' },
         { text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' },
     ],
@@ -4521,7 +4521,7 @@ export const goodAtPrompting: Lesson = {
                 feedback: 'Training in clear, complete requirements improved prompts far more than training in tricks.',
             },
             {
-                text: 'A course on personas and chain of thought.',
+                text: 'Have the team use personas and chain of thought in their prompts.',
                 claimId: 'prompting-133',
                 feedback: 'A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought.',
             },

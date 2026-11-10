@@ -14,8 +14,11 @@ const locked = ref(false);
 const total = ref(0);
 const finished = ref(false);
 
+// The slider moves in steps as fine as the answer, so a decimal answer can be hit. A score is a whole number.
+const decimals = (value: number) => (String(value).split('.')[1] ?? '').length;
+const step = computed(() => 10 ** -Math.max(decimals(round.value.low), decimals(round.value.high)));
 const distance = computed(() => Math.max(round.value.low - guess.value, guess.value - round.value.high, 0));
-const score = computed(() => Math.max(100 - distance.value * POINTS_LOST_PER_UNIT, 0));
+const score = computed(() => Math.max(Math.round(100 - distance.value * POINTS_LOST_PER_UNIT), 0));
 const answer = computed(() =>
   round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
 );
@@ -56,6 +59,7 @@ const next = () => {
           class="gap-slider block w-full mt-2 accent-sage"
           :min="round.min"
           :max="round.max"
+          :step="step"
           :disabled="locked"
           aria-label="Your guess"
         >

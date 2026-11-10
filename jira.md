@@ -24916,7 +24916,7 @@ detective case.
 
 ### QUIZ-608 · Convert the Prompting Format & Wording lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `ea306eb`, merged into `fill-out-epics`: 4 lessons; ship it on each, with a gap guesser or a detective case. `same-request-different-words` was already converted. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `ea306eb`, merged into `fill-out-epics`: 4 lessons; ship it on each, with a gap guesser or a detective case. `same-request-different-words` was already converted. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24939,7 +24939,7 @@ The 5 lessons of the Format & Wording group:
 
 ### QUIZ-609 · Convert the Prompting Instructions & Examples lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `03338c2`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a detective case, a gap guesser, or a lineup in place of the show table. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `03338c2`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a detective case, a gap guesser, or a lineup in place of the show table. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24961,7 +24961,7 @@ The 6 lessons of the Instructions & Examples group:
 
 ### QUIZ-610 · Convert the Prompting Personas & Tone lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `066b5b6`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a lineup, a gap guesser, or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `066b5b6`, merged into `fill-out-epics`: 6 lessons; ship it on each, with a lineup, a gap guesser, or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -24983,7 +24983,7 @@ The 6 lessons of the Personas & Tone group:
 
 ### QUIZ-611 · Convert the Prompting Chain of Thought lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `eff05d6`, merged into `fill-out-epics`: 7 lessons; gap guessers, ship it, one detective case, one lineup, and the first roulette from claim text (prompting-48). Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `eff05d6`, merged into `fill-out-epics`: 7 lessons; gap guessers, ship it, one detective case, one lineup, and the first roulette from claim text (prompting-48). Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25006,7 +25006,7 @@ The 7 lessons of the Chain of Thought group:
 
 ### QUIZ-612 · Convert the Prompting Multi-Turn lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `5305cee`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `5305cee`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25027,7 +25027,7 @@ The 5 lessons of the Multi-Turn group:
 
 ### QUIZ-613 · Convert the Prompting Technique Choice lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `09b8c93`, merged into `fill-out-epics`: 6 lessons; lineups and gap guessers, with ship it or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `09b8c93`, merged into `fill-out-epics`: 6 lessons; lineups and gap guessers, with ship it or a detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25049,7 +25049,7 @@ The 6 lessons of the Technique Choice group:
 
 ### QUIZ-614 · Convert the Agents & Tool Use Loops & Tools lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `154437f`, merged into `fill-out-epics`: 5 lessons; gap guessers and ship it, and one lineup. `tool-selection` keeps `close`, since its bank gives 1 boss question. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `154437f`, merged into `fill-out-epics`: 5 lessons; gap guessers and ship it, and one lineup. `tool-selection` keeps `close`, since its bank gives 1 boss question. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25072,7 +25072,7 @@ The 5 lessons of the Loops & Tools group:
 
 ### QUIZ-615 · Convert the Agents & Tool Use Context & Memory lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `add8060`, merged into `fill-out-epics`: 4 lessons; lineups and gap guessers, with ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `add8060`, merged into `fill-out-epics`: 4 lessons; lineups and gap guessers, with ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25092,7 +25092,7 @@ The 4 lessons of the Context & Memory group:
 
 ### QUIZ-616 · Convert the Agents & Tool Use Delegation & Oversight lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `79ad170`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, detective cases, and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `79ad170`, merged into `fill-out-epics`: 5 lessons; gap guessers, lineups, detective cases, and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25113,7 +25113,7 @@ The 5 lessons of the Delegation & Oversight group:
 
 ### QUIZ-617 · Convert the Agents & Tool Use Verification & Benchmarks lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `e63ce2e`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `e63ce2e`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25133,7 +25133,7 @@ The 4 lessons of the Verification & Benchmarks group:
 
 ### QUIZ-618 · Convert the Agents & Tool Use Guardrails & Permissions lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `36b5166`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `36b5166`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it, and one detective case. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25153,7 +25153,7 @@ The 4 lessons of the Guardrails & Permissions group:
 
 ### QUIZ-619 · Convert the Agents & Tool Use Multi-Agent lessons to games
 **Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `67af4d0`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows; no sentence-by-sentence read against the rows yet, and the browser check covered sample lessons only.
+**Shipped:** `67af4d0`, merged into `fill-out-epics`: 4 lessons; gap guessers and ship it. Every lesson passes the QUIZ-607 check, and each gap guesser value is in its claim text. Written by a subagent from the claim rows. A second read of every new game field against its row on 2026-11-10 fixed about 45 overstatements across both areas: wrong verdicts, dropped hedges, and refutations that did not follow. A browser walk loaded all 571 step pages of the 61 lessons with no error.
 **Discovered by:** the user, on 2026-11-10, with QUIZ-607. One ticket per
 lesson group, so each group ships and plays on its own. Depends on QUIZ-607.
 
@@ -25186,6 +25186,33 @@ fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
 - `lessonProblems` fails a lesson with no game
 - `LessonPage.vue` has no one-page mode, and its tests cover only steps
 - `writing-a-lesson` no longer describes a lesson without games
+
+---
+
+### QUIZ-621 · prompts-for-code says no row names a model, and one does
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the step-5 read of E44 on 2026-11-10. The `why[3]`
+paragraph of `prompts-for-code` says that none of its rows names a model in
+its row. Row prompting-30 names GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude
+3.5 Haiku and Qwen Coder, and `why[0]` lists them. The read covered only the
+new game fields, so the older prose kept the error.
+
+**Acceptance Criteria:**
+- `why[3]` of `prompts-for-code` states only what its rows give
+- Its `truthCheck[3]` verdict still matches the paragraph
+
+---
+
+### QUIZ-622 · A test in domain/tests/game.test.ts fails now and then
+**Type:** Bug | **Priority:** P3
+**Discovered by:** two E44 subagents on 2026-11-10. Each saw one test in
+`domain/tests/game.test.ts` fail once in a full `npm test` run, then pass on
+the next runs. One failure was "awards a Staff Developer question its higher
+MMR", and the other was a different test. The file does not touch lessons.
+It may share a cause with QUIZ-592.
+
+**Acceptance Criteria:**
+- The cause is found, and 20 full domain runs in a row pass
 
 ---
 
@@ -25813,3 +25840,5 @@ fails a lesson with no game. `LessonPage.vue` drops the one-page branch, the
 | QUIZ-618 | Convert the Agents & Tool Use Guardrails & Permissions lessons to games                                                       | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-619 | Convert the Agents & Tool Use Multi-Agent lessons to games                                                                    | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | Yes       |
+| QUIZ-621 | prompts-for-code says no row names a model, and one does                                                                      | E44 Lessons As Games                         | P3 | No        |
+| QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | No        |

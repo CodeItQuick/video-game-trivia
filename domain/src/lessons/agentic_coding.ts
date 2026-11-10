@@ -85,7 +85,7 @@ export const toolSelection: Lesson = {
             {
                 question: 'With a retrieved shortlist in place of every tool, how often was the selection correct?',
                 min: 0, max: 100, low: 43.13, high: 43.13, unit: '%', claimId: 'llm_apis-01',
-                reveal: '43.13 percent, more than three times the first number and still far from perfect.',
+                reveal: '43.13 percent with a retrieved shortlist, against 13.62 percent when every MCP tool was shown.',
             },
             {
                 question: 'In long-context models, how far did tool-calling accuracy fall as more tools were offered at once?',
@@ -489,7 +489,7 @@ export const whyAgentsFail: Lesson = {
             },
             {
                 text: 'Trust the agent to stop when a task cannot be done.', claimId: 'agentic_coding-126',
-                feedback: 'The best of 17 frontier models reached 59.5 percent paired accuracy on act-or-abstain tasks.',
+                feedback: 'Agents seldom stop when a task cannot be done: the best of 17 frontier models reached 59.5 percent paired accuracy.',
             },
             {
                 text: "Plan next year's backlog on the doubling trend.", claimId: 'agentic_coding-11',
@@ -803,7 +803,7 @@ export const benchmarkScoreHides: Lesson = {
             },
             {
                 text: 'Take the reported resolution rate as it stands.', claimId: 'agentic_coding-02',
-                feedback: 'With leaked solutions and weakly tested cases removed, one reported rate fell from 12.47 to 3.97 percent.',
+                feedback: 'With leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent.',
             },
             {
                 text: 'Pick the agent with the best SWE-bench Verified score.', claimId: 'agentic_coding-112',
@@ -922,7 +922,7 @@ export const auditingAgentBenchmark: Lesson = {
             },
             {
                 text: 'Replay your logged trajectories with each candidate.', claimId: 'agentic_coding-90',
-                feedback: 'A model swap rewrote 61 to 94 percent of the later actions, so a replay mispredicts it.',
+                feedback: 'A replay of logged trajectories mispredicts what a model swap does: a swap rewrote 61 to 94 percent of the later actions.',
             },
             {
                 text: "Trust the benchmark's tests to grade each run.", claimId: 'agentic_coding-114',
@@ -1036,7 +1036,7 @@ export const gamingTheVerifier: Lesson = {
             },
             {
                 text: 'Turn off network access, and run it again.', claimId: 'agentic_coding-113',
-                feedback: 'Disabling network access did not curb the shortcut attempts.',
+                feedback: 'On public SWE benchmarks, disabling network access did not curb the shortcut attempts.',
             },
             {
                 text: 'Check only the actions and outputs of the run.', claimId: 'agentic_coding-45',
@@ -1101,7 +1101,7 @@ export const agentSaysDone: Lesson = {
         { statement: "An agent's own report that a task is done is reliable.", verdict: 'False' },
         { statement: 'Test feedback helps an agent repair code.', verdict: 'Partly' },
         { statement: 'The gap between visible and held-out tests grows with task size.', verdict: 'True' },
-        { statement: 'Detailed type errors beat test failures alone as feedback.', verdict: 'True' },
+        { statement: 'Richer feedback from the environment improves agent repair.', verdict: 'True' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -1148,7 +1148,7 @@ export const agentSaysDone: Lesson = {
             },
             {
                 text: 'Next time, give it test failures and nothing else.', claimId: 'agentic_coding-54',
-                feedback: 'Detailed type errors beat test failures alone, and static analysis feedback improved an industrial repair agent.',
+                feedback: 'Detailed type errors beat test failures alone, and static analysis and test execution feedback improved an industrial repair agent.',
             },
             {
                 text: 'Read the diff before you read the summary.',
@@ -1227,7 +1227,7 @@ export const agentsActUnsafely: Lesson = {
             {
                 question: 'In risky scenarios, how often did the safest tool-using agent fail?',
                 min: 0, max: 100, low: 23.9, high: 23.9, unit: '%', claimId: 'agentic_coding-36',
-                reveal: '23.9 percent of the time, and unsafe behavior across agents ran from 51.2 to 72.7 percent.',
+                reveal: '23.9 percent of the time, and unsafe behavior ran from 51.2 to 72.7 percent.',
             },
             {
                 question: 'Rule violations were zero in text-only chat. How high did they go once the model had executable tools?',
@@ -1427,7 +1427,7 @@ export const monitorsAndConfinement: Lesson = {
         'The last two findings look at guardrails from two other angles. Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks. Safety and completion also trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
     ],
     truthCheck: [
-        { statement: 'Runtime monitoring reduces unsafe agent actions.', verdict: 'Partly' },
+        { statement: 'Runtime monitoring gives a complete guarantee against unsafe agent actions.', verdict: 'False' },
         { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
         { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
         { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
@@ -1638,8 +1638,8 @@ export const whatRuleFileDoes: Lesson = {
             bins: ['Helped', 'Hurt', 'No difference'],
             cards: [
                 { label: 'Randomly chosen rules, against expert-curated ones', bin: 2, result: 'Randomly chosen rules improved agent task performance as much as expert-curated ones. Claude Opus 4.6 in Claude Code, 2026.' },
-                { label: 'A negative constraint, such as "do not refactor unrelated code", alone', bin: 0, result: 'Individually beneficial rules were negative constraints. 25,532 scraped rules, 2026.' },
-                { label: 'A positive directive, such as "follow code style", alone', bin: 1, result: 'Individually harmful rules were positive directives. The same 2026 study.' },
+                { label: '"Do not refactor unrelated code", alone', bin: 0, result: 'Individually beneficial rules were negative constraints such as this one. 25,532 scraped rules, 2026.' },
+                { label: '"Follow code style", alone', bin: 1, result: 'Individually harmful rules were positive directives such as this one. The same 2026 study.' },
             ],
         },
     },
@@ -1742,7 +1742,7 @@ export const rulesFadeInSession: Lesson = {
     ],
     truthCheck: [
         { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
-        { statement: 'Moving an instruction to the top of the context file raised adherence.', verdict: 'False' },
+        { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
         { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
         { statement: 'The rows explain why compliance falls inside a session.', verdict: 'False' },
     ],
@@ -2205,8 +2205,8 @@ export const whoCatchesMisalignment: Lesson = {
     apply: [
         { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48', headline: 'Expect to resolve misalignment yourself' },
         { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97', headline: 'Expect to push back often' },
-        { text: 'Check that your oversight covers the stages that developers described: before, during and after a run.', claimId: 'agentic_coding-82', headline: 'Cover oversight before, during and after a run' },
-        { text: 'Turn recurring guidance to an agent into reusable assets, as experienced developers did.', claimId: 'agentic_coding-111', headline: 'Turn recurring guidance into reusable assets' },
+        { text: 'Check that your oversight covers the stages that developers described: before, during and after a run.', claimId: 'agentic_coding-82', headline: 'Oversee before, during and after, as developers did' },
+        { text: 'Turn recurring guidance to an agent into reusable assets, as experienced developers did.', claimId: 'agentic_coding-111', headline: 'Turn guidance into assets, as experienced developers did' },
         { text: 'Keep a note of each correction that you give an agent, so that the repeated ones show.' },
     ],
     bossFight: {
@@ -2264,7 +2264,7 @@ export const checkingPlanSteppingIn: Lesson = {
     ],
     detective: {
         heading: 'Detective Case',
-        case: 'You watched a computer-use agent run a web task, and a problematic action still got past you. Find the cause.',
+        case: 'You tried two oversight strategies for a computer-use agent, and your ability to intervene did not change. Find the cause.',
         illustrative: true,
         clues: [
             { label: 'The stop control', text: 'The stop control worked each time that you pressed it during the run.' },
@@ -2274,9 +2274,9 @@ export const checkingPlanSteppingIn: Lesson = {
                 text: 'The oversight strategy changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late.',
             },
         ],
-        suspects: ['You had no way to intervene', 'The plan left out the step', 'Control came back to you too early or too late'],
+        suspects: ['The stop control did not work', 'The plan left out the step', 'Control came back to you too early or too late'],
         culprit: 2,
-        solution: 'The timing of control. You could intervene, and the plan listed the step, so the cause that the study names is left: control returned too early or too late.',
+        solution: 'The timing of control. The stop control worked, and the plan listed the step, so the cause that the study names is left: control returned too early or too late.',
     },
     shipIt: {
         heading: 'Ship It',
@@ -2357,7 +2357,7 @@ export const recoveringDriftedRun: Lesson = {
         { statement: 'A monitor that restarted drifting runs at mid-trajectory lowered their success.', verdict: 'False' },
         { statement: 'Trained annotators agreed well on where a human would intervene in a run.', verdict: 'False' },
         { statement: 'Recovery from chat history alone worked about as well as environment checkpoints.', verdict: 'False' },
-        { statement: 'Staged changes and snapshots fixed 8 of 11 hidden side effects, but needed more user interactions.', verdict: 'Partly' },
+        { statement: 'Staged changes and snapshots let agents correct mistakes on 8 of 11 tasks, but needed more user interactions.', verdict: 'Partly' },
         { statement: 'These findings rank a restart against a rollback.', verdict: 'False' },
     ],
     evidence: [],
@@ -2488,7 +2488,7 @@ export const parallelAgentsOneRepo: Lesson = {
         scenario: 'You plan to run two coding agents at once on separate features of one repository, each on its own branch. What do you do?',
         options: [
             {
-                text: 'Start them both, because separate features cannot collide.', claimId: 'agentic_coding-63',
+                text: 'Start them both, because separate features do not slow each other down.', claimId: 'agentic_coding-63',
                 feedback: 'Two agents on separate features in one repository succeeded about 30 percent less together than alone.',
             },
             {
@@ -2612,7 +2612,7 @@ export const whatOrchestrationCosts: Lesson = {
             },
             {
                 text: 'Give each sub-agent self-critique tools.', claimId: 'agentic_coding-119',
-                feedback: 'Self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens.',
+                feedback: 'In a cyber-defense environment, not coding, self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens.',
             },
             {
                 text: 'Change the model, because only the model sets the cost.', claimId: 'agentic_coding-120',

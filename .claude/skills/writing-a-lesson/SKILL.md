@@ -307,8 +307,8 @@ boss fight with fewer.
 A lesson can carry a `gapGuesser` (QUIZ-604): rounds where the reader sets a
 slider, then sees the answer and a score. Each round names its claim, and its
 `low` and `high` must be in the claim text, as a bars value is. Set `low` and
-`high` equal when the row gives one number. The slider moves in whole steps, so
-leave out a claim value with a decimal point. Each lesson shows one page per
+`high` equal when the row gives one number. The slider steps as finely as the answer,
+so a decimal value from the claim works. Each lesson shows one page per
 step, with Back and Next (QUIZ-603).
 
 A lesson can carry a `detective` case (QUIZ-605): a case, clue cards, suspects,
