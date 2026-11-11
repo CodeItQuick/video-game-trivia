@@ -63,8 +63,9 @@ describe('the floor under each Agent Specs & Planning category', () => {
     // bought cannot be quietly spent later. QUIZ-475 filed it at 3, which was
     // the whole of Drafting & Reviewing Specs after the retag. QUIZ-481 raised
     // it to 18, the size of Spec Content & Structure and Spec-Driven Workflow
-    // after round 1.
-    const QUESTIONS_PER_CATEGORY = 18;
+    // after round 1. QUIZ-483 raised it to 30, the size of the same two lines
+    // after round 2.
+    const QUESTIONS_PER_CATEGORY = 30;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

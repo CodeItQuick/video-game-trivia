@@ -87,6 +87,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "About how many requirements did those agents meet?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-37",
+            "claim": "End-to-end development agents fulfilled about half of the requirements on realistic projects, and the main bottleneck was omitted requirements and weak self-verification",
+            "grade": "moderate",
+            "boundary": "Three agent architectures on one 2025 foundation model, scored by tests and LLM-based requirement checks. Success depended on the decomposition strategy. SWE-RPG (2026) agrees on repository tasks with 2026 agents: implicit-requirement recovery was the main failure in 24.5 to 46.0 percent of runs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development",
+                    "url": "https://consensus.app/papers/details/7c3a0502ca13574880d69555760f4af3/?utm_source=claude_desktop",
+                    "authors": "Zheng-Ran Zeng et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 117,
+                    "title": "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4829f4bb46aa56fd8b66459645bd0bd4/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "About how much did the solved share grow?": [
         {
             "area": "llm_fundamentals",
@@ -3575,6 +3601,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How are these public spec files most often produced?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-57",
+            "claim": "Spec-driven development went from almost nothing before 2025 to spec files in tens of thousands of public repositories within about a year, and the specifications are more often drafted by an AI tool and then curated than written by hand",
+            "grade": "moderate",
+            "boundary": "Census of 470,795 spec files in 73,030 GitHub repositories attributed to 17 named tools, plus 98,574 Kiro files in 12,910 repositories, 2026. Public repositories only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Spec-Driven Development as Prescribed and as Practiced",
+                    "url": "https://consensus.app/papers/details/c6d7d0fed9645e93926a8ff526f220d9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How big is that effect?": [
         {
             "area": "agile",
@@ -5147,6 +5192,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did code-specialized models do on TLA+ translation?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-67",
+            "claim": "A newer or larger model is not reliably better at reviewing or writing specifications",
+            "grade": "moderate",
+            "boundary": "Generational progress was non-monotonic across five generations of two families on requirement review (2026); in NL-to-TLA+ across 30 LLMs, DeepSeek r1 8B beat its 70B variant and code-specialized models underperformed (2026); the user-story acceptance gap held regardless of model scale (2025); GPT-5 was less stable than GPT-5-mini as a story checker (2026). `agent_specs-46` keeps reasoning effort with a fixed specification",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Two Truths and A Lie? Benchmarking Off-the-Shelf LLMs for Requirements Quality Assessment: Performance, False Alarms, and Misses",
+                    "url": "https://consensus.app/papers/details/eadd965cdffd561c8e6a7f654a4c2438/?utm_source=claude_desktop",
+                    "authors": "J. Shefa et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 83,
+                    "title": "Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation",
+                    "url": "https://consensus.app/papers/details/c52b074c501156879a23c02c55cfb2a1/?utm_source=claude_desktop",
+                    "authors": "Arslan Bisharat et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "Can LLMs Generate User Stories and Assess Their Quality?",
+                    "url": "https://consensus.app/papers/details/0517f1ab6b295e20b88951bd18e7b1d6/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 69,
+                    "title": "Evaluating the Quality of User Stories: An Extended Comparative Study of Multiple LLMs and Rule-Based Tools",
+                    "url": "https://consensus.app/papers/details/1980fd842f3b517ebd00e88a392ce97f/?utm_source=claude_desktop",
+                    "authors": "Izabella Silva et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did codebase size change in a 2026 study?": [
         {
             "area": "llm_apis",
@@ -5660,6 +5745,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How did documentation commits compare with feature commits?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-58",
+            "claim": "Spec-first work moves effort upstream rather than removing it: practitioners reported more reliable agent behavior together with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits",
+            "grade": "moderate",
+            "boundary": "2026 interview study, and a 2026 practice report of 214 commits and 77 agent conversations averaging 41 turns with Claude Code era tools. The second source is one author's projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Spec-Driven Development as Prescribed and as Practiced",
+                    "url": "https://consensus.app/papers/details/c6d7d0fed9645e93926a8ff526f220d9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 53,
+                    "title": "A Spec-Driven Workflow for AI-Assisted Domain-Driven Development: Insights from Practice",
+                    "url": "https://consensus.app/papers/details/dbf2cf4b37db5940b22e52770b472f66/?utm_source=claude_desktop",
+                    "authors": "Jefferson de Barros Santos",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did drift detection change when only code changed?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-54",
+            "claim": "Models notice drift far better when the document changes than when the code changes: documentation faults were detected at 67 to 94 percent, but detection fell by 21 to 43 points when only the implementation changed and the documentation stayed intact",
+            "grade": "moderate",
+            "boundary": "Seven unnamed LLMs, 22,339 responses on 456 Java method bundles with injected faults, 2026. Confidence did not separate correct from incorrect judgments for six of seven models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Measuring LLM Trust Allocation Across Conflicting Software Artifacts",
+                    "url": "https://consensus.app/papers/details/fff86f9f115055adb404062e1441f4f5/?utm_source=claude_desktop",
+                    "authors": "Noshin Ulfat et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did dropping compare with summarizing on solve rate?": [
         {
             "area": "agentic_coding",
@@ -5902,6 +6032,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did fixed planning frameworks hold up across models?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-34",
+            "claim": "Decomposing a task only where the executor fails beats a fixed plan made up front: as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute, and generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent",
+            "grade": "moderate",
+            "boundary": "2023 GPT-3.5-era models on ALFWorld, WebShop and TextCraft, not code, and 12 open LLMs on function-level code in 2025. Fixed planning frameworks did not generalize across those 12 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "ADaPT: As-Needed Decomposition and Planning with Language Models",
+                    "url": "https://consensus.app/papers/details/061569c7bc9652839b4f9d5fd7cb3110/?utm_source=claude_desktop",
+                    "authors": "Archiki Prasad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "AdaCoder: An Adaptive Planning and Multi-Agent Framework for Function-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/cf74bf9283d55428b278832e27142dbc/?utm_source=claude_desktop",
+                    "authors": "Yue-Heng Zhu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did four audited applications compare?": [
         {
             "area": "databases",
@@ -5988,6 +6144,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "How Does Chunking Affect Retrieval-Augmented Code Completion? A Controlled Empirical Study",
                     "url": "https://consensus.app/papers/details/395dfe5b79dd5086ae144c2d01e24818/?utm_source=claude_desktop",
                     "authors": "Xin-Jian Wu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did Gemini Flash self-validation compare with Sonnet?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-50",
+            "claim": "Handing the same specification to a cheaper mid-tier model does not reliably save tokens: mid-tier models consumed more tokens than frontier models for worse output when they entered compile-and-debug loops, and self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as agent_specs-49, six models, 90 trials. Self-validation is the agent checking its own build, not an external verifier",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Architecture as Capability Equalizer for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4e00e2fb8c165b6a9048bd2786f838d2/?utm_source=claude_desktop",
+                    "authors": "A. Canedo",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-45",
+            "claim": "With a good enough specification, the model you hand it to does not matter",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 review asserts that specification discipline, not model capability, is the binding constraint. With one detailed specification, model tier dominated 90 runs in 2026, and on the same specifications gpt-5.3-codex solved 19 of 22 tasks against 15 for claude-opus-4.6. A 2026 one-person-squad case study states the same belief. The 2026 controlled study of `-49` contradicts it: with the specification fixed, model strength decided how much the format mattered",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "The Productivity-Reliability Paradox: Specification-Driven Governance for AI-Augmented Software Development",
+                    "url": "https://consensus.app/papers/details/fc9e0099b4ec5c54a8648ec26372d59a/?utm_source=claude_desktop",
+                    "authors": "Sabry E. Farrag",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "Reasoning effort, not tool access, buys first-try reliability in agentic code generation: an observational study",
+                    "url": "https://consensus.app/papers/details/a852570d62925d8abb376ad6dd957d13/?utm_source=claude_desktop",
+                    "authors": "Achint Mehta",
+                    "year": 2026
+                },
+                {
+                    "n": 47,
+                    "title": "SWE-AGI: Benchmarking Specification-Driven Software Construction with MoonBit in the Era of Autonomous Agents",
+                    "url": "https://consensus.app/papers/details/ece19869b8205273a97ebc764375f839/?utm_source=claude_desktop",
+                    "authors": "Zhirui Zhang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "One Developer Is All You Need: A Case Study of an AI-Augmented One-Person Squad in a Brownfield Enterprise",
+                    "url": "https://consensus.app/papers/details/2a9094ebe302585294bf976a282ddead/?utm_source=claude_desktop",
+                    "authors": "Marcelo Vilas Boas et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "Architecture as Capability Equalizer for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4e00e2fb8c165b6a9048bd2786f838d2/?utm_source=claude_desktop",
+                    "authors": "A. Canedo",
                     "year": 2026
                 }
             ]
@@ -7582,6 +7802,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5d54c8141d065a9e85bd870f575bcb38/?utm_source=claude_desktop",
                     "authors": "Fan Song et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did prompt-driven non-functional optimization behave?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-105",
+            "claim": "A generic non-functional instruction in the task, such as \"write secure code\" or a quality goal, does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, and optimizing non-functional quality through prompts was unstable",
+            "grade": "moderate",
+            "boundary": "Five unnamed LLMs in four languages, chi-square tests, 2026: the security context changed which CWE categories appeared, not how many. Three unnamed LLMs patching real-world issues for security, maintainability and performance, 2026 (JSS). Seam: `agentic_coding-20` keeps how rarely NFRs appear in context files; this row keys their effect when written into the task. Read with agent_specs-106. A 2026 study bounds it: rich, standard-grounded non-functional content did move static quality proxies, so a generic one-line instruction is the weak case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "An Empirical Evaluation of LLM-Generated Code Security Across Prompting Methods",
+                    "url": "https://consensus.app/papers/details/a0cc52e20e21577eb94ede2c8a652f24/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 137,
+                    "title": "Quality assurance of LLM-generated code: Addressing non-functional quality characteristics",
+                    "url": "https://consensus.app/papers/details/d2ad63957f3754649ecf97971b08f065/?utm_source=claude_desktop",
+                    "authors": "Xin Sun et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 163,
+                    "title": "Does ISO-Grounded NFR Specification Improve LLM Code Generation? A Comparison of Rich and Structured Interventions against a Natural-Language Baseline",
+                    "url": "https://consensus.app/papers/details/6ea5d0984df75ebfbe314b2fdcd7f8af/?utm_source=claude_desktop",
+                    "authors": "J. Pereira and V. Garcia",
+                    "year": 2026
                 }
             ]
         }
@@ -9304,6 +9557,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "ToolHop: A Query-Driven Benchmark for Evaluating Large Language Models in Multi-Hop Tool Use",
                     "url": "https://consensus.app/papers/details/a9faef6b492d5f2da269e77a72a8e7f2/?utm_source=claude_desktop",
                     "authors": "Junjie Ye et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did the bot's interviewer errors compare with humans'?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-69",
+            "claim": "An LLM interviewer surfaces explicit requirements well but elicits fewer than half of a user's implicit requirements, and its effective questions arrive late in the dialogue",
+            "grade": "moderate",
+            "boundary": "Seven LLMs on 101 website elicitation scenarios with a validated simulated user (2026); a related 2026 agent from the same group gained 33 percent on implicit-requirement elicitation by following an experience ontology. A 2025 interview bot made about as many interviewer errors as humans in 33 simulated interviews. Simulated stakeholders throughout",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "ReqElicitGym: An Evaluation Environment for Interview Competence in Conversational Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/34bd9187754a59c6babb0e12c2068bc1/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "From Chat to Interview: Agentic Requirements Elicitation with an Experience Ontology",
+                    "url": "https://consensus.app/papers/details/a48904b1a33e5b1f9efe722882ab427b/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "LLMREI: Automating Requirements Elicitation Interviews with LLMs",
+                    "url": "https://consensus.app/papers/details/5bfb2fd5cfdd550b8ac58a0969a35605/?utm_source=claude_desktop",
+                    "authors": "Alexander Korn et al.",
                     "year": 2025
                 }
             ]
@@ -11262,6 +11548,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did this behavior filter compare with baseline methods?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-86",
+            "claim": "The clarifying questions worth asking are task-level questions whose answers change the program's behavior; questions about details the agent can recover from the codebase add little",
+            "grade": "moderate",
+            "boundary": "Ambig-SWE conclusions on 2025 proprietary and open models. CONTRA (2026) kept only questions whose two plausible answers gave programs with different behavior, and beat the best baseline by 13.88 F1 points with all four coding agents, and Claude Code and OpenHands on clarification recall and F1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "CONTRA: Discovering and Qualifying Behavior-Changing Questions for Selective Clarification in LLM Code Generation",
+                    "url": "https://consensus.app/papers/details/3f8d8a2b6601518db727e3b244414fc7/?utm_source=claude_desktop",
+                    "authors": "Zheng Fang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did this compare with greedy decoding on reasoning tasks?": [
         {
             "area": "llm_fundamentals",
@@ -12769,6 +13074,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do those tests compare with independently written tests?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-38",
+            "claim": "Tests written independently of the code catch more faults: tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently",
+            "grade": "moderate",
+            "boundary": "One 2026 study across tasks and agentic workflows. The abstract does not name the models. Faults in the code were replicated in its tests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How do you answer the model-size conclusion?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-81",
+            "claim": "The kind of gap matters more than the size of the model: of three task-description defects, under-specification did the most damage, and the defect type predicted robustness better than model capacity",
+            "grade": "moderate",
+            "boundary": "2026, three benchmarks. The robustness models are not named in the abstract. In a 2025 mutation study of HumanEval and MBPP, models of several sizes lost accuracy even from minor flaws, and contradictory descriptions gave many logical errors. Larger models resisted better there, so model size is not irrelevant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Defective Task Descriptions in LLM-Based Code Generation: Detection and Analysis",
+                    "url": "https://consensus.app/papers/details/e1deb8fdedfe54c69ae2c61334463b8b/?utm_source=claude_desktop",
+                    "authors": "Amal Akli et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 99,
+                    "title": "When Prompts Go Wrong: Evaluating Code Model Robustness to Ambiguous, Contradictory, and Incomplete Task Descriptions",
+                    "url": "https://consensus.app/papers/details/5256fcd36a57575a9261952ae12b84a7/?utm_source=claude_desktop",
+                    "authors": "Maya Larbi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How do you check an objective is achievable beforehand?": [
         {
             "area": "observability",
@@ -12784,6 +13134,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b958fbe1a50c5094b81c95c2507080ed/",
                     "authors": "Delimitrou et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "How do you respond to the identical code?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-84",
+            "claim": "Consistent output does not show that the requirement was clear: models often collapse onto one wrong reading, so the same misinterpretation repeats run after run",
+            "grade": "moderate",
+            "boundary": "2026: coherent but wrong code on over 10 percent of MBPP, 3 percent of HumanEval and 32 percent of LiveCodeBench tasks, and over 5 times as many with injected under-specification. 2026, 1,750 SWE-bench Verified trajectories: GPT-5 submitted on 100 percent of runs and resolved 44 percent, and silent semantic failure was 68 percent of its failing runs and 80 percent of Llama 4's. Bounds `agent_specs-77`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-85",
+            "claim": "If a model writes the same code every time it is asked, the task description was unambiguous",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names this as the expectation often assumed by researchers and by disambiguation techniques that use incoherence as the signal, then measures coherent but misaligned code. A second 2026 study finds that consistency-based monitoring looks healthy exactly when the agent is confidently wrong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
                 }
             ]
         }
@@ -14884,6 +15284,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a6cd4125cd5a54ff9718aa591ee8fe22/?utm_source=claude_desktop",
                     "authors": "Jenish Maharjan et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How far did that test map cut regressions?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-122",
+            "claim": "Telling the agent which existing tests cover the code it changes cut regressions by 70 percent, from 6.08 to 1.82 percent, and raised issue resolution from 24 to 32 percent in a second setup",
+            "grade": "moderate",
+            "boundary": "Qwen3-Coder 30B on 100 and Qwen3.5-35B-A3B on 25 SWE-bench Verified instances, 2026. One study with open-weight models on consumer hardware. Seam: `agentic_coding` keeps skill and context files; this row keys the regression suite as the definition of done",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-123",
+            "claim": "Telling a coding agent to follow test-driven development makes it break less existing code",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study tested TDD procedural instructions as an intervention: without targeted test context they raised regressions from 6.08 to 9.94 percent, worse than no intervention, while a test-to-code map cut them to 1.82 percent. Qwen3-Coder 30B, SWE-bench Verified. One source; the belief is documented as the intervention it tests, not in a survey. Read with `agent_specs-41`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -17542,6 +17978,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many LiveCodeBench tasks still had coherent wrong code?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-84",
+            "claim": "Consistent output does not show that the requirement was clear: models often collapse onto one wrong reading, so the same misinterpretation repeats run after run",
+            "grade": "moderate",
+            "boundary": "2026: coherent but wrong code on over 10 percent of MBPP, 3 percent of HumanEval and 32 percent of LiveCodeBench tasks, and over 5 times as many with injected under-specification. 2026, 1,750 SWE-bench Verified trajectories: GPT-5 submitted on 100 percent of runs and resolved 44 percent, and silent semantic failure was 68 percent of its failing runs and 80 percent of Llama 4's. Bounds `agent_specs-77`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-85",
+            "claim": "If a model writes the same code every time it is asked, the task description was unambiguous",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names this as the expectation often assumed by researchers and by disambiguation techniques that use incoherence as the signal, then measures coherent but misaligned code. A second 2026 study finds that consistency-based monitoring looks healthy exactly when the agent is confidently wrong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many MCP tools did 2026 scans find mismatched?": [
         {
             "area": "agentic_coding",
@@ -19810,6 +20296,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/bce4ca3e48db5ec49b14ba2e99ff7430/?utm_source=claude_desktop",
                     "authors": "Jiaxing Li et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much did a bare CWE label cut vulnerabilities?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-106",
+            "claim": "Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not",
+            "grade": "moderate",
+            "boundary": "Task-specific CWE mitigation guidance cut security findings by 57.6 percent, and by 94.5 percent on LLMSecEval, with gpt-5, claude-4.5 and gemini-2.5 (2026). The same group's CWE-labelled prompt without mitigation steps gave no significant gain (agent_specs-105). Directive hints that explain how the weakness arises in this task and how to avoid it beat less directive ones on proprietary and open models (2025). Task-specific CWE and CodeQL guidelines matched self-critique at fewer tokens (2025), and CWE-matched guidelines cut vulnerabilities by at least 14 percent without breaking business logic on 7 LLMs (2025). Each method is author-built against its own baselines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Enhancing Reliability in LLM-Based Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/da61ea73084c5617a6886ec7dfe924d6/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 139,
+                    "title": "Guiding AI to Fix Its Own Flaws: An Empirical Study on LLM-Driven Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/882d7fb05d485c67bdddd6dd239230ea/?utm_source=claude_desktop",
+                    "authors": "Hao Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 140,
+                    "title": "Retrieve, Refine, or Both? Using Task-Specific Guidelines for Secure Python Code Generation",
+                    "url": "https://consensus.app/papers/details/3d1091c6c64f5b818e7b9fabd42fbda1/?utm_source=claude_desktop",
+                    "authors": "Catherine Tony et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 141,
+                    "title": "Towards Secure Code Generation With LLMs: A Study on Common Weakness Enumeration",
+                    "url": "https://consensus.app/papers/details/4cf33e15737c56df9b9647e472bf96d3/?utm_source=claude_desktop",
+                    "authors": "Jian-Guo Zhao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -22113,6 +22639,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5669cb33a9875a028b77c2ec6f831eca/?utm_source=claude_desktop",
                     "authors": "Moran Mizrahi et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How much weight can the NFR F1 result carry?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-70",
+            "claim": "Elicitation from an interview transcript alone under-covers non-functional requirements: adding an analogous system's artifacts and a softgoal graph raised NFR F1 from 37 to 67 percent for ChatGPT-5 and from 33 to 62 percent for DeepSeek-V3",
+            "grade": "moderate",
+            "boundary": "Four 2026 LLMs including Claude Sonnet 4.6, which reached full NFR recall; the baseline came from a 2025 ChatGPT-4 and DeepSeek-V3 study that found weak handling of ambiguity and categorization. Same research group, small case studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Exploring Multiple Sources to Enhance LLM Effectiveness in Non-Functional Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/b91112e421aa58ccb8924c549538494b/?utm_source=claude_desktop",
+                    "authors": "Camila Almeida et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 77,
+                    "title": "From Elicitation Interviews to Software Requirements: Evaluating LLM Performance in Requirement Generation",
+                    "url": "https://consensus.app/papers/details/315c068879df515593f5d535e2c3a84c/?utm_source=claude_desktop",
+                    "authors": "Camila Almeida et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -25890,6 +26442,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How should you treat the header findings for your model?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-07",
+            "claim": "The structure of an issue alone changes agent success: flattening its lists or removing its section headers reduced solve rates with no content removed",
+            "grade": "moderate",
+            "boundary": "The same 2026 ablations as `-05`, on two open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What Makes a Good Bug Report for an AI Agent?",
+                    "url": "https://consensus.app/papers/details/81dd0cc3538f5850a4cad475aff2bcae/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How should you use both?": [
         {
             "area": "system_design",
@@ -26078,6 +26649,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
                     "authors": "H. Hulkko et al.",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "How strong is the pseudocode evidence for that vendor claim?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-01",
+            "claim": "A fine-grained, structured pseudocode specification makes generated code more stable and higher in quality than a natural-language specification of the same project",
+            "grade": "moderate",
+            "boundary": "GPT-5, DeepSeek-V3.1 and Qwen-3.7 on five medium-sized projects in several languages, 2026. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "From Vibe to Spec: An Empirical Study to Demystify Specifications in Code Generation",
+                    "url": "https://consensus.app/papers/details/cbc86cb97d41518fbfad35e7ed264902/?utm_source=claude_desktop",
+                    "authors": "Rui-Rui He et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -57388,6 +57978,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did layout-only ablations on two open models show?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-07",
+            "claim": "The structure of an issue alone changes agent success: flattening its lists or removing its section headers reduced solve rates with no content removed",
+            "grade": "moderate",
+            "boundary": "The same 2026 ablations as `-05`, on two open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What Makes a Good Bug Report for an AI Agent?",
+                    "url": "https://consensus.app/papers/details/81dd0cc3538f5850a4cad475aff2bcae/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did lazy migration cost in throughput under TPC-C?": [
         {
             "area": "databases",
@@ -58361,6 +58970,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9040ac72b3175022afd6d56bcf6d16e2/?utm_source=claude_desktop",
                     "authors": "Shudi Shao et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did mistake-type guidance do to GPT-4o's questions?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-71",
+            "claim": "LLM-generated follow-up questions for an elicitation interview are no worse than human-written ones on clarity, relevance and informativeness, and they beat them when guided by known interviewer-mistake types",
+            "grade": "moderate",
+            "boundary": "GPT-4o in two controlled experiments, 2025. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "Requirements Elicitation Follow-Up Question Generation",
+                    "url": "https://consensus.app/papers/details/b8803718cdfa5eb792890030ebd85c14/?utm_source=claude_desktop",
+                    "authors": "Yu-Chen Shen et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -59589,6 +60217,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did plan enforcement do to SWE-bench Verified success?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-32",
+            "claim": "Agents often do not follow the plan they declare: only 22 to 45 percent of plan-then-act trajectories preserved the declared plan structure",
+            "grade": "moderate",
+            "boundary": "Three LLMs on four benchmarks, 2026. Executors that enforce the plan raised SWE-bench Verified success from 0.36 to 0.44. Periodic plan reminders reduced plan violations across 21,120 SWE-agent trajectories in 2026, a checkpoint during the run that agentic_coding keeps. In 2025 models, 18.5 percent of code was wrong although its chain of thought was correct",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Do LLM Agents Execute the Plans They Declare? From Planning-Mode Declaration to Pattern-Specific Execution",
+                    "url": "https://consensus.app/papers/details/efab981caf135010a0997fef5ad89b88/?utm_source=claude_desktop",
+                    "authors": "S. Oota et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "From Plan to Action: How Well Do Agents Follow the Plan?",
+                    "url": "https://consensus.app/papers/details/480e6527b97c5aa5b7345237943a9db0/?utm_source=claude_desktop",
+                    "authors": "Shu-Yang Liu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 105,
+                    "title": "Are They All Good? Evaluating the Quality of CoTs in LLM-Based Code Generation",
+                    "url": "https://consensus.app/papers/details/7bf8ddbb30075b73994c4ee4c5034831/?utm_source=claude_desktop",
+                    "authors": "Binquan Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did policy studies find?": [
         {
             "area": "security",
@@ -59982,6 +60643,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did practitioners gain for those upstream costs?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-58",
+            "claim": "Spec-first work moves effort upstream rather than removing it: practitioners reported more reliable agent behavior together with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits",
+            "grade": "moderate",
+            "boundary": "2026 interview study, and a 2026 practice report of 214 commits and 77 agent conversations averaging 41 turns with Claude Code era tools. The second source is one author's projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Spec-Driven Development as Prescribed and as Practiced",
+                    "url": "https://consensus.app/papers/details/c6d7d0fed9645e93926a8ff526f220d9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 53,
+                    "title": "A Spec-Driven Workflow for AI-Assisted Domain-Driven Development: Insights from Practice",
+                    "url": "https://consensus.app/papers/details/dbf2cf4b37db5940b22e52770b472f66/?utm_source=claude_desktop",
+                    "authors": "Jefferson de Barros Santos",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did practitioners report about planning and review costs?": [
         {
             "area": "agent_specs",
@@ -60150,6 +60837,117 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "SkillJuror: Measuring How Agent Skill Organization Changes Runtime Behavior",
                     "url": "https://consensus.app/papers/details/e3df1d22a5dd5b75b8760ac9da818983/?utm_source=claude_desktop",
                     "authors": "Zhi-Yu Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did project success depend on?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-37",
+            "claim": "End-to-end development agents fulfilled about half of the requirements on realistic projects, and the main bottleneck was omitted requirements and weak self-verification",
+            "grade": "moderate",
+            "boundary": "Three agent architectures on one 2025 foundation model, scored by tests and LLM-based requirement checks. Success depended on the decomposition strategy. SWE-RPG (2026) agrees on repository tasks with 2026 agents: implicit-requirement recovery was the main failure in 24.5 to 46.0 percent of runs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development",
+                    "url": "https://consensus.app/papers/details/7c3a0502ca13574880d69555760f4af3/?utm_source=claude_desktop",
+                    "authors": "Zheng-Ran Zeng et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 117,
+                    "title": "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4829f4bb46aa56fd8b66459645bd0bd4/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did prose reproduction sections buy for those tokens?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-06",
+            "claim": "Qualities long taught for bug reports written for humans, such as natural-language steps to reproduce and a readable description, contribute little to agent success or correlate with lower success",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as `-05`. The same 2026 study agrees: reproduction steps written in prose added tokens without measurable benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What Makes a Good Bug Report for an AI Agent?",
+                    "url": "https://consensus.app/papers/details/81dd0cc3538f5850a4cad475aff2bcae/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 161,
+                    "title": "RealSWE: A Compositional Evaluation of Coding Agents under Realistic User Requests",
+                    "url": "https://consensus.app/papers/details/15f14eb4f55353639827f5f5883e5abd/?utm_source=claude_desktop",
+                    "authors": "Gyuhyeong Kim et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-08",
+            "claim": "A longer and more detailed task description gets better work from a coding agent",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt. A fuller specification gave only 1 to 3 percent on real class-level tasks in 2025, and a 926-word specification was enough to regenerate a coding agent in 2026. A bare user story cost 29.7 percent more tokens than the full specification in 2026: removing content costs tokens, adding it does not reliably add quality. Edge-case hints added 15.9 points on edge cases in 2024, while richer non-functional content did not add correctness in 2026. The content of the addition decides, not its amount",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What Makes a Good Bug Report for an AI Agent?",
+                    "url": "https://consensus.app/papers/details/81dd0cc3538f5850a4cad475aff2bcae/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "Specification Portability Across LLM Development Agents: Cross-Agent Compatibility in Specification-Driven Software Migration",
+                    "url": "https://consensus.app/papers/details/b1d22f58dba6514eb59c0aa0e4964c2a/?utm_source=claude_desktop",
+                    "authors": "Oleg Grynets et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 145,
+                    "title": "Beyond Synthetic Benchmarks: Evaluating LLM Performance on Real-World Class-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/aca90151825153bc9476777a009b58c4/?utm_source=claude_desktop",
+                    "authors": "Musfiqur Rahman et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 147,
+                    "title": "Bootstrapping Coding Agents: The Specification Is the Program",
+                    "url": "https://consensus.app/papers/details/328e24f0be025caaa1d08092ace0d45d/?utm_source=claude_desktop",
+                    "authors": "M. Monperrus",
+                    "year": 2026
+                },
+                {
+                    "n": 146,
+                    "title": "Can your AI agent be cheaper? Investigating the effects of task specifications on token spend in agentic coding tasks",
+                    "url": "https://consensus.app/papers/details/491fdee7b3aa5b9193ed1fbd4e8c4829/?utm_source=claude_desktop",
+                    "authors": "Jakub Sm'ekal",
+                    "year": 2026
+                },
+                {
+                    "n": 162,
+                    "title": "How Prompt Specificity Affects Edge Case Handling in LLM-Generated Code: An Empirical Evaluation",
+                    "url": "https://consensus.app/papers/details/53fbc8b946e45592a141c04b92193faa/?utm_source=claude_desktop",
+                    "authors": "Min-Hao Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 163,
+                    "title": "Does ISO-Grounded NFR Specification Improve LLM Code Generation? A Comparison of Rich and Structured Interventions against a Natural-Language Baseline",
+                    "url": "https://consensus.app/papers/details/6ea5d0984df75ebfbe314b2fdcd7f8af/?utm_source=claude_desktop",
+                    "authors": "J. Pereira and V. Garcia",
                     "year": 2026
                 }
             ]
@@ -63799,6 +64597,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did that re-evaluation cycle do to expert agreement?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-68",
+            "claim": "An LLM scoring user stories against INVEST agrees only moderately with experts, rank correlations of about 0.53 to 0.65, and it scores Independent and Small more strictly",
+            "grade": "moderate",
+            "boundary": "GPT-5.1 on 49 industrial stories in one replication study, 2026. Agreement rose after an evaluate-improve-reevaluate cycle, with over 85 percent semantic agreement on most dimensions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "LLM-Assisted INVEST Evaluation and Improvement of User Stories: An Industrial Replication Study",
+                    "url": "https://consensus.app/papers/details/b01cee92391b51b887acc0d37a0aa6e4/?utm_source=claude_desktop",
+                    "authors": "Erika Hernández-Agüero et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did that reasoning do to disagreement modeling?": [
         {
             "area": "llm_evaluation",
@@ -63991,6 +64808,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
                     "authors": "Pedro Serrador et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did the 12 percent plan figure measure?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-36",
+            "claim": "A language model alone rarely produces an executable plan: GPT-4 averaged about 12 percent on planning-competition domains, while an external verifier feeding back on the plan improved generation",
+            "grade": "moderate",
+            "boundary": "GPT-4, 2023, on classical planning domains rather than code. A 2024 position paper reaches the same conclusion. Not measured on 2025 reasoning models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Planning Abilities of Large Language Models - A Critical Investigation",
+                    "url": "https://consensus.app/papers/details/2e4dc83c789c51c490f49a51cd6fee90/?utm_source=claude_desktop",
+                    "authors": "Karthik Valmeekam et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 36,
+                    "title": "LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks",
+                    "url": "https://consensus.app/papers/details/744a0c760b6e50048e6ab4684eac8d0d/?utm_source=claude_desktop",
+                    "authors": "Subbarao Kambhampati et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -65556,6 +66399,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c779b4a3f0e4521b8e417840643d8386/?utm_source=claude_desktop",
                     "authors": "E. Oliveira et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did the completeness gate do to critical omissions?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-88",
+            "claim": "Closing the gaps before the run beats leaving the model to ask: a checklist-completed prompt outscored a clarifying-question prompt and used fewer tokens, and gating generation on completeness cut critical omissions",
+            "grade": "moderate",
+            "boundary": "ChatGPT, Claude and Grok on four task types including coding, rubric-scored, 2026: 7.50 of 8 for the checklist, 6.67 for clarifying questions, 5.67 raw. 100 deliberately ambiguous prompts in security-critical domains, 2026, against adaptive clarification without a gate. The model is not named. Both are small studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Less Back-and-Forth: A Comparative Study of Structured Prompting",
+                    "url": "https://consensus.app/papers/details/cfc87fa5a2fb5cef93e5cf0a5d8c3fe1/?utm_source=claude_desktop",
+                    "authors": "Saurav Ghosh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 104,
+                    "title": "Requirements Sufficiency Gating for LLM-Assisted Automation: When Should Generation Proceed?",
+                    "url": "https://consensus.app/papers/details/4fe758dee97252509b68af3252dfb8f6/?utm_source=claude_desktop",
+                    "authors": "Mohammadamin Madani et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -69019,6 +69888,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did the secure-code line do to vulnerability counts?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-105",
+            "claim": "A generic non-functional instruction in the task, such as \"write secure code\" or a quality goal, does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, and optimizing non-functional quality through prompts was unstable",
+            "grade": "moderate",
+            "boundary": "Five unnamed LLMs in four languages, chi-square tests, 2026: the security context changed which CWE categories appeared, not how many. Three unnamed LLMs patching real-world issues for security, maintainability and performance, 2026 (JSS). Seam: `agentic_coding-20` keeps how rarely NFRs appear in context files; this row keys their effect when written into the task. Read with agent_specs-106. A 2026 study bounds it: rich, standard-grounded non-functional content did move static quality proxies, so a generic one-line instruction is the weak case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "An Empirical Evaluation of LLM-Generated Code Security Across Prompting Methods",
+                    "url": "https://consensus.app/papers/details/a0cc52e20e21577eb94ede2c8a652f24/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 137,
+                    "title": "Quality assurance of LLM-generated code: Addressing non-functional quality characteristics",
+                    "url": "https://consensus.app/papers/details/d2ad63957f3754649ecf97971b08f065/?utm_source=claude_desktop",
+                    "authors": "Xin Sun et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 163,
+                    "title": "Does ISO-Grounded NFR Specification Improve LLM Code Generation? A Comparison of Rich and Structured Interventions against a Natural-Language Baseline",
+                    "url": "https://consensus.app/papers/details/6ea5d0984df75ebfbe314b2fdcd7f8af/?utm_source=claude_desktop",
+                    "authors": "J. Pereira and V. Garcia",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the security comparison show?": [
         {
             "area": "devops",
@@ -69034,6 +69936,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0123f003da2e5db182bec3a6046b2932/?utm_source=claude_desktop",
                     "authors": "Sandy Clark et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What did the security context change about the CWEs?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-105",
+            "claim": "A generic non-functional instruction in the task, such as \"write secure code\" or a quality goal, does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, and optimizing non-functional quality through prompts was unstable",
+            "grade": "moderate",
+            "boundary": "Five unnamed LLMs in four languages, chi-square tests, 2026: the security context changed which CWE categories appeared, not how many. Three unnamed LLMs patching real-world issues for security, maintainability and performance, 2026 (JSS). Seam: `agentic_coding-20` keeps how rarely NFRs appear in context files; this row keys their effect when written into the task. Read with agent_specs-106. A 2026 study bounds it: rich, standard-grounded non-functional content did move static quality proxies, so a generic one-line instruction is the weak case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "An Empirical Evaluation of LLM-Generated Code Security Across Prompting Methods",
+                    "url": "https://consensus.app/papers/details/a0cc52e20e21577eb94ede2c8a652f24/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 137,
+                    "title": "Quality assurance of LLM-generated code: Addressing non-functional quality characteristics",
+                    "url": "https://consensus.app/papers/details/d2ad63957f3754649ecf97971b08f065/?utm_source=claude_desktop",
+                    "authors": "Xin Sun et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 163,
+                    "title": "Does ISO-Grounded NFR Specification Improve LLM Code Generation? A Comparison of Rich and Structured Interventions against a Natural-Language Baseline",
+                    "url": "https://consensus.app/papers/details/6ea5d0984df75ebfbe314b2fdcd7f8af/?utm_source=claude_desktop",
+                    "authors": "J. Pereira and V. Garcia",
+                    "year": 2026
                 }
             ]
         }
@@ -74870,6 +75805,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do newer models do for specification quality?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-67",
+            "claim": "A newer or larger model is not reliably better at reviewing or writing specifications",
+            "grade": "moderate",
+            "boundary": "Generational progress was non-monotonic across five generations of two families on requirement review (2026); in NL-to-TLA+ across 30 LLMs, DeepSeek r1 8B beat its 70B variant and code-specialized models underperformed (2026); the user-story acceptance gap held regardless of model scale (2025); GPT-5 was less stable than GPT-5-mini as a story checker (2026). `agent_specs-46` keeps reasoning effort with a fixed specification",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Two Truths and A Lie? Benchmarking Off-the-Shelf LLMs for Requirements Quality Assessment: Performance, False Alarms, and Misses",
+                    "url": "https://consensus.app/papers/details/eadd965cdffd561c8e6a7f654a4c2438/?utm_source=claude_desktop",
+                    "authors": "J. Shefa et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 83,
+                    "title": "Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation",
+                    "url": "https://consensus.app/papers/details/c52b074c501156879a23c02c55cfb2a1/?utm_source=claude_desktop",
+                    "authors": "Arslan Bisharat et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "Can LLMs Generate User Stories and Assess Their Quality?",
+                    "url": "https://consensus.app/papers/details/0517f1ab6b295e20b88951bd18e7b1d6/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 69,
+                    "title": "Evaluating the Quality of User Stories: An Extended Comparative Study of Multiple LLMs and Rule-Based Tools",
+                    "url": "https://consensus.app/papers/details/1980fd842f3b517ebd00e88a392ce97f/?utm_source=claude_desktop",
+                    "authors": "Izabella Silva et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do observed systems show?": [
         {
             "area": "system_design",
@@ -75332,6 +76307,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/92a404a7008a516b94d124498e86c0ab/?utm_source=claude_desktop",
                     "authors": "Gábor Szoke et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What do solution-derived plan results actually estimate?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-94",
+            "claim": "A plan taken from the real solution beats the plan that the model writes for itself. Ground-truth plans raised Pass@1 by more than 50 and 30 percent relative on HumanEval and MBPP, against about 25 percent for self-planning. Ground-truth requirement and plan artifacts added about 18 points absolute on new-feature tasks",
+            "grade": "moderate",
+            "boundary": "code-davinci-002, 2023 (full text of ledger [27]), and seven unnamed LLMs on NFEI, real merged feature PRs, 2026. The ground-truth plans come from reference solutions, so they are an upper bound and not a developer who writes a plan without the solution. With the ground-truth artifacts, feature performance still stayed low. Seam: `agentic_coding-47` keeps human plan injection during the run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Self-Planning Code Generation with Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f5467803cbc50f0a83ff5c42e3d573c/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 121,
+                    "title": "Revisiting LLMs on New Feature Implementation in Real-World Software Development Practices",
+                    "url": "https://consensus.app/papers/details/4cfa2a1e8b2b57d393cccee46f6599bc/?utm_source=claude_desktop",
+                    "authors": "J. Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -77479,6 +78480,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
                     "url": "https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop",
                     "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you do with the file path question?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-86",
+            "claim": "The clarifying questions worth asking are task-level questions whose answers change the program's behavior; questions about details the agent can recover from the codebase add little",
+            "grade": "moderate",
+            "boundary": "Ambig-SWE conclusions on 2025 proprietary and open models. CONTRA (2026) kept only questions whose two plausible answers gave programs with different behavior, and beat the best baseline by 13.88 F1 points with all four coding agents, and Claude Code and OpenHands on clarification recall and F1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "CONTRA: Discovering and Qualifying Behavior-Changing Questions for Selective Clarification in LLM Code Generation",
+                    "url": "https://consensus.app/papers/details/3f8d8a2b6601518db727e3b244414fc7/?utm_source=claude_desktop",
+                    "authors": "Zheng Fang et al.",
                     "year": 2026
                 }
             ]
@@ -87742,6 +88762,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that test-count metric predict about resolution?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-40",
+            "claim": "Instructing an agent to write more or fewer of its own tests did not change how many issues it resolved, and resolved and unresolved tasks showed similar test-writing rates",
+            "grade": "moderate",
+            "boundary": "Six strong LLMs including GPT-5.2 on SWE-bench Verified, with a prompt intervention on four, 2026. Agent tests were mostly print statements, not assertions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/03e5282b536e599aa1735e146d68ac12/?utm_source=claude_desktop",
+                    "authors": "Zhi Chen et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-41",
+            "claim": "Telling the agent to write its own tests makes it resolve more tasks",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: a 2026 prompt intervention that raised or cut agent test writing did not change final outcomes, and GPT-5.2 wrote almost no tests while matching top agents. An enforced test-first loop with refinement does help (2026), so the folklore holds against an instruction to write tests, not against a test-first structure. A 2026 study found TDD instructions alone raised regressions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/03e5282b536e599aa1735e146d68ac12/?utm_source=claude_desktop",
+                    "authors": "Zhi Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 150,
+                    "title": "TDD-Agent: Test-Driven Reasoning for Code Generation",
+                    "url": "https://consensus.app/papers/details/dab39889f9ee5e9bbddf580b1351b32f/?utm_source=claude_desktop",
+                    "authors": "Hong Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that trade buy on unanswerable questions?": [
         {
             "area": "llm_fundamentals",
@@ -92282,6 +93352,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the LLM interviewer miss most?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-69",
+            "claim": "An LLM interviewer surfaces explicit requirements well but elicits fewer than half of a user's implicit requirements, and its effective questions arrive late in the dialogue",
+            "grade": "moderate",
+            "boundary": "Seven LLMs on 101 website elicitation scenarios with a validated simulated user (2026); a related 2026 agent from the same group gained 33 percent on implicit-requirement elicitation by following an experience ontology. A 2025 interview bot made about as many interviewer errors as humans in 33 simulated interviews. Simulated stakeholders throughout",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "ReqElicitGym: An Evaluation Environment for Interview Competence in Conversational Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/34bd9187754a59c6babb0e12c2068bc1/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "From Chat to Interview: Agentic Requirements Elicitation with an Experience Ontology",
+                    "url": "https://consensus.app/papers/details/a48904b1a33e5b1f9efe722882ab427b/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "LLMREI: Automating Requirements Elicitation Interviews with LLMs",
+                    "url": "https://consensus.app/papers/details/5bfb2fd5cfdd550b8ac58a0969a35605/?utm_source=claude_desktop",
+                    "authors": "Alexander Korn et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the logging data contribute?": [
         {
             "area": "observability",
@@ -94452,6 +95555,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d44ac5c837f35cd3ba1cbcabfceb5a3e/?utm_source=claude_desktop",
                     "authors": "Abi Noda et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the stale comment push the agent toward?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-53",
+            "claim": "A specification that drifted from the code pulls generation toward the old design: outdated comments biased completions toward historical implementations, giving output that looked plausible overall but failed where the implementation had changed",
+            "grade": "moderate",
+            "boundary": "One 2026 study (ASE), abstract names no model. The effect varied with signature length and task complexity. Comments, not full specification documents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "When Comments Mislead: An Empirical Study of Outdated Comments in LLM-Based Code Completion",
+                    "url": "https://consensus.app/papers/details/25fa5c7f0fca5a0cae12124e0be61ff5/?utm_source=claude_desktop",
+                    "authors": "Zhi-Kun Xia et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -101450,6 +102572,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to the budgeted model's accuracy?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-87",
+            "claim": "More clarifying questions give diminishing returns, and untuned agents ask inefficiently: targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions",
+            "grade": "moderate",
+            "boundary": "Qwen2.5-Coder-7B on HumanEvalComm, 2026: a budget-constrained policy got higher accuracy at a lower clarification rate, on a log-shaped frontier. Tool-calling agents, 2025: 7 to 39 percent more coverage with 1.5 to 2.7 times fewer questions. tau-Bench, 2026: plus 3.7 percent success for 0.3 extra steps. NLP tasks, 2023: clarifying the best-chosen 10 percent doubled the gain of random choice. Only the first is code. Distinct from `-19`, which keys which information matters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints",
+                    "url": "https://consensus.app/papers/details/60b1f055c0fa5a7496812a3732a91eaa/?utm_source=claude_desktop",
+                    "authors": "Abhinav Rajput et al.",
+                    "year": null
+                },
+                {
+                    "n": 107,
+                    "title": "Structured Uncertainty guided Clarification for LLM Agents",
+                    "url": "https://consensus.app/papers/details/4e3e3543b737533da4ef0f9df54b64cd/?utm_source=claude_desktop",
+                    "authors": "Manan Suri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 109,
+                    "title": "Uncertainty-Aware Clarification in LLM Agents with Information Gain",
+                    "url": "https://consensus.app/papers/details/f5e7ef2f3e0e5b32bbe620435574cc83/?utm_source=claude_desktop",
+                    "authors": "Meng-Yi Deng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 114,
+                    "title": "Clarify When Necessary: Resolving Ambiguity Through Interaction with LMs",
+                    "url": "https://consensus.app/papers/details/2ceab0f9e7eb573aabbf5ac600b5909c/?utm_source=claude_desktop",
+                    "authors": "Michael J.Q. Zhang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What happened to the hours engineers worked?": [
         {
             "area": "ai_workflow",
@@ -102105,6 +103267,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b0c17a1c0670569b9b95a700dd6713bc/?utm_source=claude_desktop",
                     "authors": "Anshul Shah et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to token use in compile-and-debug loops?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-50",
+            "claim": "Handing the same specification to a cheaper mid-tier model does not reliably save tokens: mid-tier models consumed more tokens than frontier models for worse output when they entered compile-and-debug loops, and self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash",
+            "grade": "moderate",
+            "boundary": "The same 2026 study as agent_specs-49, six models, 90 trials. Self-validation is the agent checking its own build, not an external verifier",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Architecture as Capability Equalizer for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4e00e2fb8c165b6a9048bd2786f838d2/?utm_source=claude_desktop",
+                    "authors": "A. Canedo",
+                    "year": 2026
                 }
             ]
         }
@@ -107048,6 +108229,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/606419a038d856fda82d7a0cf15a0d2e/?utm_source=claude_desktop",
                     "authors": "Kyle Cox et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What improved GPT-4's plan generation in that work?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-36",
+            "claim": "A language model alone rarely produces an executable plan: GPT-4 averaged about 12 percent on planning-competition domains, while an external verifier feeding back on the plan improved generation",
+            "grade": "moderate",
+            "boundary": "GPT-4, 2023, on classical planning domains rather than code. A 2024 position paper reaches the same conclusion. Not measured on 2025 reasoning models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the Planning Abilities of Large Language Models - A Critical Investigation",
+                    "url": "https://consensus.app/papers/details/2e4dc83c789c51c490f49a51cd6fee90/?utm_source=claude_desktop",
+                    "authors": "Karthik Valmeekam et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 36,
+                    "title": "LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks",
+                    "url": "https://consensus.app/papers/details/744a0c760b6e50048e6ab4684eac8d0d/?utm_source=claude_desktop",
+                    "authors": "Subbarao Kambhampati et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -113960,6 +115167,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of evidence backs that spec decay mechanism?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-56",
+            "claim": "Practitioners check the specification against the code mainly when a change is finished, not continuously, and the implementation detail they put in specifications helps agents but makes the specifications decay",
+            "grade": "moderate",
+            "boundary": "The same 2026 interview and repository study as agent_specs-55. Qualitative; the decay mechanism is stated as \"may\" by the authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Spec-Driven Development as Prescribed and as Practiced",
+                    "url": "https://consensus.app/papers/details/c6d7d0fed9645e93926a8ff526f220d9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What kind of evidence favours the key?": [
         {
             "area": "security",
@@ -114906,6 +116132,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What limits how far the interviewer finding generalizes?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-69",
+            "claim": "An LLM interviewer surfaces explicit requirements well but elicits fewer than half of a user's implicit requirements, and its effective questions arrive late in the dialogue",
+            "grade": "moderate",
+            "boundary": "Seven LLMs on 101 website elicitation scenarios with a validated simulated user (2026); a related 2026 agent from the same group gained 33 percent on implicit-requirement elicitation by following an experience ontology. A 2025 interview bot made about as many interviewer errors as humans in 33 simulated interviews. Simulated stakeholders throughout",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "ReqElicitGym: An Evaluation Environment for Interview Competence in Conversational Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/34bd9187754a59c6babb0e12c2068bc1/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "From Chat to Interview: Agentic Requirements Elicitation with an Experience Ontology",
+                    "url": "https://consensus.app/papers/details/a48904b1a33e5b1f9efe722882ab427b/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "LLMREI: Automating Requirements Elicitation Interviews with LLMs",
+                    "url": "https://consensus.app/papers/details/5bfb2fd5cfdd550b8ac58a0969a35605/?utm_source=claude_desktop",
+                    "authors": "Alexander Korn et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What limits how far the pseudocode finding generalizes?": [
         {
             "area": "agent_specs",
@@ -115072,6 +116331,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Build Optimization: A Systematic Literature Review",
                     "url": "https://consensus.app/papers/details/e1ade9c1fe575999a313d427517ea2fe/?utm_source=claude_desktop",
                     "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What limits the GPT-4o follow-up question evidence?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-71",
+            "claim": "LLM-generated follow-up questions for an elicitation interview are no worse than human-written ones on clarity, relevance and informativeness, and they beat them when guided by known interviewer-mistake types",
+            "grade": "moderate",
+            "boundary": "GPT-4o in two controlled experiments, 2025. One study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "Requirements Elicitation Follow-Up Question Generation",
+                    "url": "https://consensus.app/papers/details/b8803718cdfa5eb792890030ebd85c14/?utm_source=claude_desktop",
+                    "authors": "Yu-Chen Shen et al.",
                     "year": 2025
                 }
             ]
@@ -118143,6 +119421,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1983108bdc1257d2a0813f77eee20f77/?utm_source=claude_desktop",
                     "authors": "Georg Seibt et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What NFR F1 did the transcript-only draft reach?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-70",
+            "claim": "Elicitation from an interview transcript alone under-covers non-functional requirements: adding an analogous system's artifacts and a softgoal graph raised NFR F1 from 37 to 67 percent for ChatGPT-5 and from 33 to 62 percent for DeepSeek-V3",
+            "grade": "moderate",
+            "boundary": "Four 2026 LLMs including Claude Sonnet 4.6, which reached full NFR recall; the baseline came from a 2025 ChatGPT-4 and DeepSeek-V3 study that found weak handling of ambiguity and categorization. Same research group, small case studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Exploring Multiple Sources to Enhance LLM Effectiveness in Non-Functional Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/b91112e421aa58ccb8924c549538494b/?utm_source=claude_desktop",
+                    "authors": "Camila Almeida et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 77,
+                    "title": "From Elicitation Interviews to Software Requirements: Evaluating LLM Performance in Requirement Generation",
+                    "url": "https://consensus.app/papers/details/315c068879df515593f5d535e2c3a84c/?utm_source=claude_desktop",
+                    "authors": "Camila Almeida et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -121974,6 +123278,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What separates the two test-writing results?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-114",
+            "claim": "Making the model write executable tests before the implementation, then refine code and tests together on execution feedback, beat reasoning-only prompting on LiveCodeBench and retrieval and agent baselines on RepoEval",
+            "grade": "moderate",
+            "boundary": "TDD-Agent, 2026. The abstract gives the direction, not the size, and names no model. The refinement also raised the tests' coverage and mutation scores. Bounds folklore `agent_specs-41`: an enforced test-first structure helps where an instruction to write more tests did not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "TDD-Agent: Test-Driven Reasoning for Code Generation",
+                    "url": "https://consensus.app/papers/details/dab39889f9ee5e9bbddf580b1351b32f/?utm_source=claude_desktop",
+                    "authors": "Hong Yu et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-41",
+            "claim": "Telling the agent to write its own tests makes it resolve more tasks",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: a 2026 prompt intervention that raised or cut agent test writing did not change final outcomes, and GPT-5.2 wrote almost no tests while matching top agents. An enforced test-first loop with refinement does help (2026), so the folklore holds against an instruction to write tests, not against a test-first structure. A 2026 study found TDD instructions alone raised regressions",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents",
+                    "url": "https://consensus.app/papers/details/03e5282b536e599aa1735e146d68ac12/?utm_source=claude_desktop",
+                    "authors": "Zhi Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 150,
+                    "title": "TDD-Agent: Test-Driven Reasoning for Code Generation",
+                    "url": "https://consensus.app/papers/details/dab39889f9ee5e9bbddf580b1351b32f/?utm_source=claude_desktop",
+                    "authors": "Hong Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What separates the two?": [
         {
             "area": "system_design",
@@ -123232,6 +124586,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What share of injected bugs do such suites catch?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-120",
+            "claim": "Agents can build software that they cannot verify: given a detailed specification, frontier agents' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests",
+            "grade": "moderate",
+            "boundary": "TestSuiteBench, 165 open-source applications, about 74 single-requirement mutants each, 2026 frontier agents not named in the abstract. 88 percent of agent tests passed on the reference code. The suites missed input combinations and were smaller than the reference suites. Seam: `ai_code_review-67` keeps unit-test coverage against mutation score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications",
+                    "url": "https://consensus.app/papers/details/c3c4bacf88ed5cc0ace2a536df966fcf/?utm_source=claude_desktop",
+                    "authors": "Kazuki Egashira et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What share of LLM questions there went unresolved in 2024?": [
@@ -127458,6 +128831,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you do before the agent reads the issue?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-07",
+            "claim": "The structure of an issue alone changes agent success: flattening its lists or removing its section headers reduced solve rates with no content removed",
+            "grade": "moderate",
+            "boundary": "The same 2026 ablations as `-05`, on two open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What Makes a Good Bug Report for an AI Agent?",
+                    "url": "https://consensus.app/papers/details/81dd0cc3538f5850a4cad475aff2bcae/?utm_source=claude_desktop",
+                    "authors": "Lara Khatib et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What should you do instead?": [
         {
             "area": "software_testing",
@@ -128036,6 +129428,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cfe782ff77315986af5f80bb817e78dc/?utm_source=claude_desktop",
                     "authors": "L. Briand et al.",
                     "year": 2001
+                }
+            ]
+        }
+    ],
+    "What should you give the agent before it edits?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-122",
+            "claim": "Telling the agent which existing tests cover the code it changes cut regressions by 70 percent, from 6.08 to 1.82 percent, and raised issue resolution from 24 to 32 percent in a second setup",
+            "grade": "moderate",
+            "boundary": "Qwen3-Coder 30B on 100 and Qwen3.5-35B-A3B on 25 SWE-bench Verified instances, 2026. One study with open-weight models on consumer hardware. Seam: `agentic_coding` keeps skill and context files; this row keys the regression suite as the definition of done",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-123",
+            "claim": "Telling a coding agent to follow test-driven development makes it break less existing code",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study tested TDD procedural instructions as an intervention: without targeted test context they raised regressions from 6.08 to 9.94 percent, worse than no intervention, while a test-to-code map cut them to 1.82 percent. Qwen3-Coder 30B, SWE-bench Verified. One source; the belief is documented as the intervention it tests, not in a survey. Read with `agent_specs-41`",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+                    "url": "https://consensus.app/papers/details/9a6376b4610e5eb8862bd29928c1be90/?utm_source=claude_desktop",
+                    "authors": "Pepe Alonso et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -129260,6 +130688,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
                     "authors": "Catarina Costa et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What stayed high for agents built from evolved specs?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-59",
+            "claim": "Changing a specification is harder for the pipeline than writing the first one: agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications",
+            "grade": "moderate",
+            "boundary": "24 trials on four deeply specified agents, 2026, author-built method; abstract names no model. Evolved runs still reached 97 percent regression safety",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "Test-Driven AI Agent Definition (TDAD): Compiling Tool-Using Agents from Behavioral Specifications",
+                    "url": "https://consensus.app/papers/details/714d687103975b11a866a040097fd545/?utm_source=claude_desktop",
+                    "authors": "Tzafrir Rehan",
+                    "year": 2026
                 }
             ]
         }
@@ -134253,6 +135700,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When did the interviewers' effective questions arrive?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-69",
+            "claim": "An LLM interviewer surfaces explicit requirements well but elicits fewer than half of a user's implicit requirements, and its effective questions arrive late in the dialogue",
+            "grade": "moderate",
+            "boundary": "Seven LLMs on 101 website elicitation scenarios with a validated simulated user (2026); a related 2026 agent from the same group gained 33 percent on implicit-requirement elicitation by following an experience ontology. A 2025 interview bot made about as many interviewer errors as humans in 33 simulated interviews. Simulated stakeholders throughout",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "ReqElicitGym: An Evaluation Environment for Interview Competence in Conversational Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/34bd9187754a59c6babb0e12c2068bc1/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "From Chat to Interview: Agentic Requirements Elicitation with an Experience Ontology",
+                    "url": "https://consensus.app/papers/details/a48904b1a33e5b1f9efe722882ab427b/?utm_source=claude_desktop",
+                    "authors": "Dong-Ming Jin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 75,
+                    "title": "LLMREI: Automating Requirements Elicitation Interviews with LLMs",
+                    "url": "https://consensus.app/papers/details/5bfb2fd5cfdd550b8ac58a0969a35605/?utm_source=claude_desktop",
+                    "authors": "Alexander Korn et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "When did the plan-then-execute agent do well?": [
         {
             "area": "agentic_coding",
@@ -134305,6 +135785,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
                     "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
                     "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "When do practitioners mostly check spec against code?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-56",
+            "claim": "Practitioners check the specification against the code mainly when a change is finished, not continuously, and the implementation detail they put in specifications helps agents but makes the specifications decay",
+            "grade": "moderate",
+            "boundary": "The same 2026 interview and repository study as agent_specs-55. Qualitative; the decay mechanism is stated as \"may\" by the authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Spec-Driven Development as Prescribed and as Practiced",
+                    "url": "https://consensus.app/papers/details/c6d7d0fed9645e93926a8ff526f220d9/?utm_source=claude_desktop",
+                    "authors": "Shyam Agarwal et al.",
                     "year": 2026
                 }
             ]
@@ -134457,6 +135956,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/02725472b45753de81f9eb2fca0feb4c/?utm_source=claude_desktop",
                     "authors": "Adarsh Kumar Kakar",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "When does splitting tickets for the agent help most?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-34",
+            "claim": "Decomposing a task only where the executor fails beats a fixed plan made up front: as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute, and generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent",
+            "grade": "moderate",
+            "boundary": "2023 GPT-3.5-era models on ALFWorld, WebShop and TextCraft, not code, and 12 open LLMs on function-level code in 2025. Fixed planning frameworks did not generalize across those 12 models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "ADaPT: As-Needed Decomposition and Planning with Language Models",
+                    "url": "https://consensus.app/papers/details/061569c7bc9652839b4f9d5fd7cb3110/?utm_source=claude_desktop",
+                    "authors": "Archiki Prasad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "AdaCoder: An Adaptive Planning and Multi-Agent Framework for Function-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/cf74bf9283d55428b278832e27142dbc/?utm_source=claude_desktop",
+                    "authors": "Yue-Heng Zhu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-35",
+            "claim": "Splitting the work into a fixed list of small tasks up front always makes an agent run more reliable",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: static decomposition cost more on retries than a monolithic run in a 2026 study, as-needed decomposition beat fixed plans in 2023, and fixed multi-agent planners did not generalize across 2025 open models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Runtime-Structured Task Decomposition for Agentic Coding Systems",
+                    "url": "https://consensus.app/papers/details/18980df900b55ccca0a4ff59d3f916ec/?utm_source=claude_desktop",
+                    "authors": "Shubhi Asthana et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 33,
+                    "title": "ADaPT: As-Needed Decomposition and Planning with Language Models",
+                    "url": "https://consensus.app/papers/details/061569c7bc9652839b4f9d5fd7cb3110/?utm_source=claude_desktop",
+                    "authors": "Archiki Prasad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 34,
+                    "title": "AdaCoder: An Adaptive Planning and Multi-Agent Framework for Function-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/cf74bf9283d55428b278832e27142dbc/?utm_source=claude_desktop",
+                    "authors": "Yue-Heng Zhu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -135819,6 +137375,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "ActPlane: Programmable OS-Level Policy Enforcement for Agent Harnesses",
                     "url": "https://consensus.app/papers/details/2dd305e664b850d38a3039ddf2b24739/?utm_source=claude_desktop",
                     "authors": "Yu-Sheng Zheng et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did feature performance end up with those artifacts?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-94",
+            "claim": "A plan taken from the real solution beats the plan that the model writes for itself. Ground-truth plans raised Pass@1 by more than 50 and 30 percent relative on HumanEval and MBPP, against about 25 percent for self-planning. Ground-truth requirement and plan artifacts added about 18 points absolute on new-feature tasks",
+            "grade": "moderate",
+            "boundary": "code-davinci-002, 2023 (full text of ledger [27]), and seven unnamed LLMs on NFEI, real merged feature PRs, 2026. The ground-truth plans come from reference solutions, so they are an upper bound and not a developer who writes a plan without the solution. With the ground-truth artifacts, feature performance still stayed low. Seam: `agentic_coding-47` keeps human plan injection during the run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Self-Planning Code Generation with Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f5467803cbc50f0a83ff5c42e3d573c/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 121,
+                    "title": "Revisiting LLMs on New Feature Implementation in Real-World Software Development Practices",
+                    "url": "https://consensus.app/papers/details/4cfa2a1e8b2b57d393cccee46f6599bc/?utm_source=claude_desktop",
+                    "authors": "J. Li et al.",
                     "year": 2026
                 }
             ]
@@ -141145,6 +142727,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which approach scored higher in a 2026 comparison?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-88",
+            "claim": "Closing the gaps before the run beats leaving the model to ask: a checklist-completed prompt outscored a clarifying-question prompt and used fewer tokens, and gating generation on completeness cut critical omissions",
+            "grade": "moderate",
+            "boundary": "ChatGPT, Claude and Grok on four task types including coding, rubric-scored, 2026: 7.50 of 8 for the checklist, 6.67 for clarifying questions, 5.67 raw. 100 deliberately ambiguous prompts in security-critical domains, 2026, against adaptive clarification without a gate. The model is not named. Both are small studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Less Back-and-Forth: A Comparative Study of Structured Prompting",
+                    "url": "https://consensus.app/papers/details/cfc87fa5a2fb5cef93e5cf0a5d8c3fe1/?utm_source=claude_desktop",
+                    "authors": "Saurav Ghosh et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 104,
+                    "title": "Requirements Sufficiency Gating for LLM-Assisted Automation: When Should Generation Proceed?",
+                    "url": "https://consensus.app/papers/details/4fe758dee97252509b68af3252dfb8f6/?utm_source=claude_desktop",
+                    "authors": "Mohammadamin Madani et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which approach succeeds more often?": [
         {
             "area": "agentic_coding",
@@ -144956,6 +146564,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which condition limits that class-level result?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-112",
+            "claim": "Test-driven generation scales from functions to classes: generating each method of a class against its method-level public tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 absolute points over the best direct-generation strategy, up to 71 percent fully correct classes",
+            "grade": "moderate",
+            "boundary": "Eight LLMs on ClassEval-TDD, a cleaned ClassEval variant, 2026. The abstract does not name the models. One study, author-built framework. The tests are given, not written by the model. Seam: `agent_specs-39` keeps repository-level test subsets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "Scaling Test-Driven Code Generation from Functions to Classes: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/08511ae238875a3c8e66f196d6e0c2a2/?utm_source=claude_desktop",
+                    "authors": "Yun Liang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which condition makes verbatim repetition more likely?": [
         {
             "area": "llm_fundamentals",
@@ -145783,6 +147410,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
                     "authors": "Xiaoxia Zhou et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which description loses more correctness from the strip?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-82",
+            "claim": "A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, because constraints, examples and I/O conventions restated what was removed",
+            "grade": "moderate",
+            "boundary": "10 models, 2026, with a second 2026 study from the same group that found LiveCodeBench more resilient to defects. Not independent. Some removals even raised correctness by breaking misleading cues. `prompting` keeps prompt wording; this row keys redundancy against a gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "When Prompt Under-Specification Improves Code Correctness: An Exploratory Study of Prompt Wording and Structure Effects on LLM-Based Code Generation",
+                    "url": "https://consensus.app/papers/details/8a23dfc699595aaa90e3ab30cf59127f/?utm_source=claude_desktop",
+                    "authors": "Amal Akli et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 100,
+                    "title": "Defective Task Descriptions in LLM-Based Code Generation: Detection and Analysis",
+                    "url": "https://consensus.app/papers/details/e1deb8fdedfe54c69ae2c61334463b8b/?utm_source=claude_desktop",
+                    "authors": "Amal Akli et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -148033,6 +149686,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which failure does the disagreement check miss?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-84",
+            "claim": "Consistent output does not show that the requirement was clear: models often collapse onto one wrong reading, so the same misinterpretation repeats run after run",
+            "grade": "moderate",
+            "boundary": "2026: coherent but wrong code on over 10 percent of MBPP, 3 percent of HumanEval and 32 percent of LiveCodeBench tasks, and over 5 times as many with injected under-specification. 2026, 1,750 SWE-bench Verified trajectories: GPT-5 submitted on 100 percent of runs and resolved 44 percent, and silent semantic failure was 68 percent of its failing runs and 80 percent of Llama 4's. Bounds `agent_specs-77`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-85",
+            "claim": "If a model writes the same code every time it is asked, the task description was unambiguous",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A 2026 study names this as the expectation often assumed by researchers and by disambiguation techniques that use incoherence as the signal, then measures coherent but misaligned code. A second 2026 study finds that consistency-based monitoring looks healthy exactly when the agent is confidently wrong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models",
+                    "url": "https://consensus.app/papers/details/7a9ef389f18f581c97a8cd19101b714c/?utm_source=claude_desktop",
+                    "authors": "Cedric Richter et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which failure dominates their visible rejections?": [
         {
             "area": "ai_code_review",
@@ -148061,6 +149764,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Understanding the Rejection of Fixes Generated by Agentic Pull Requests - Insights from the AIDev Dataset",
                     "url": "https://consensus.app/papers/details/494e2eabc0d95b3e9412dbf6e9d8ace2/?utm_source=claude_desktop",
                     "authors": "Mahmoud Abujadallah et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which failure led most often in SWE-RPG runs?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-37",
+            "claim": "End-to-end development agents fulfilled about half of the requirements on realistic projects, and the main bottleneck was omitted requirements and weak self-verification",
+            "grade": "moderate",
+            "boundary": "Three agent architectures on one 2025 foundation model, scored by tests and LLM-based requirement checks. Success depended on the decomposition strategy. SWE-RPG (2026) agrees on repository tasks with 2026 agents: implicit-requirement recovery was the main failure in 24.5 to 46.0 percent of runs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development",
+                    "url": "https://consensus.app/papers/details/7c3a0502ca13574880d69555760f4af3/?utm_source=claude_desktop",
+                    "authors": "Zheng-Ran Zeng et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 117,
+                    "title": "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents",
+                    "url": "https://consensus.app/papers/details/4829f4bb46aa56fd8b66459645bd0bd4/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
                     "year": 2026
                 }
             ]
@@ -149483,6 +151212,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which gap did the agent test suites show?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-120",
+            "claim": "Agents can build software that they cannot verify: given a detailed specification, frontier agents' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests",
+            "grade": "moderate",
+            "boundary": "TestSuiteBench, 165 open-source applications, about 74 single-requirement mutants each, 2026 frontier agents not named in the abstract. 88 percent of agent tests passed on the reference code. The suites missed input combinations and were smaller than the reference suites. Seam: `ai_code_review-67` keeps unit-test coverage against mutation score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications",
+                    "url": "https://consensus.app/papers/details/c3c4bacf88ed5cc0ace2a536df966fcf/?utm_source=claude_desktop",
+                    "authors": "Kazuki Egashira et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which gap do generated functions most often have?": [
         {
             "area": "ai_code_review",
@@ -149512,6 +151260,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7b72b53c9cb751e598e41f8b6f49a257/?utm_source=claude_desktop",
                     "authors": "Xiaoxue Ren et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which gap limits how far that result generalizes?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-43",
+            "claim": "Making an agent first write down pre-conditions, post-conditions and undefined behavior before it writes tests raised bug detection by 9.8 points and branch coverage by 2.5 points",
+            "grade": "moderate",
+            "boundary": "Production bugs at Google, 2026. The abstract does not name the model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Grounding AI Agents in Contracts: An Empirical Evaluation of Spec-Driven Test Generation",
+                    "url": "https://consensus.app/papers/details/7fcf1c005ed254408fdeadd0878453cb/?utm_source=claude_desktop",
+                    "authors": "Michele Tufano et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -150475,6 +152242,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d91aba17bb54541f899e68165284f588/?utm_source=claude_desktop",
                     "authors": "A. Dsouza et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which ingestion strategy sat on both agents' cost-quality frontier?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-51",
+            "claim": "When a specification produced in one agent's toolkit must be consumed by another agent, rewriting it for the consumer recovered much of the loss, compression gave no universal benefit, and retrieval-based ingestion was the only strategy on the cost-quality frontier of both consuming agents",
+            "grade": "moderate",
+            "boundary": "Amazon Kiro, Google Gemini and GitHub Copilot on 1,802 Oracle-to-PostgreSQL scripts, 2026. One migration task family. Same source as ledger [4]; this row keys the remedy, `-10` keys the transfer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Specification Portability Across LLM Development Agents: Cross-Agent Compatibility in Specification-Driven Software Migration",
+                    "url": "https://consensus.app/papers/details/b1d22f58dba6514eb59c0aa0e4964c2a/?utm_source=claude_desktop",
+                    "authors": "Oleg Grynets et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -152415,6 +154201,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which login-task guidance cut vulnerabilities more?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-106",
+            "claim": "Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not",
+            "grade": "moderate",
+            "boundary": "Task-specific CWE mitigation guidance cut security findings by 57.6 percent, and by 94.5 percent on LLMSecEval, with gpt-5, claude-4.5 and gemini-2.5 (2026). The same group's CWE-labelled prompt without mitigation steps gave no significant gain (agent_specs-105). Directive hints that explain how the weakness arises in this task and how to avoid it beat less directive ones on proprietary and open models (2025). Task-specific CWE and CodeQL guidelines matched self-critique at fewer tokens (2025), and CWE-matched guidelines cut vulnerabilities by at least 14 percent without breaking business logic on 7 LLMs (2025). Each method is author-built against its own baselines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Enhancing Reliability in LLM-Based Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/da61ea73084c5617a6886ec7dfe924d6/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 139,
+                    "title": "Guiding AI to Fix Its Own Flaws: An Empirical Study on LLM-Driven Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/882d7fb05d485c67bdddd6dd239230ea/?utm_source=claude_desktop",
+                    "authors": "Hao Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 140,
+                    "title": "Retrieve, Refine, or Both? Using Task-Specific Guidelines for Secure Python Code Generation",
+                    "url": "https://consensus.app/papers/details/3d1091c6c64f5b818e7b9fabd42fbda1/?utm_source=claude_desktop",
+                    "authors": "Catherine Tony et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 141,
+                    "title": "Towards Secure Code Generation With LLMs: A Study on Common Weakness Enumeration",
+                    "url": "https://consensus.app/papers/details/4cf33e15737c56df9b9647e472bf96d3/?utm_source=claude_desktop",
+                    "authors": "Jian-Guo Zhao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which long-term factors did interviewed developers name?": [
         {
             "area": "ai_workflow",
@@ -152608,6 +154434,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ba08ca2da4d251089441622cd5589da6/?utm_source=claude_desktop",
                     "authors": "Alex Gu et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which maintainability form moved static quality proxies?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-126",
+            "claim": "Richer non-functional requirement content, grounded in ISO/IEC 25010, improved static quality proxies and reduced sensitivity to wording, but it did not reliably improve functional correctness, and the same content as prose or as JSON differed negligibly",
+            "grade": "moderate",
+            "boundary": "One fixed, unnamed model snapshot on HumanEval and HumanEval-ET, four NFRs (performance, error handling, code smell, readability), ten prompt variations per condition, 2026 preprint. Correctness differed by at most 0.023 between prose and JSON. For error handling, the extended-test pass rate fell, which the authors trace to defensive coding against exact-output tests. Read with `agent_specs-105`: a one-line NFR does little, and a rich NFR improves the targeted property, not correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Does ISO-Grounded NFR Specification Improve LLM Code Generation? A Comparison of Rich and Structured Interventions against a Natural-Language Baseline",
+                    "url": "https://consensus.app/papers/details/6ea5d0984df75ebfbe314b2fdcd7f8af/?utm_source=claude_desktop",
+                    "authors": "J. Pereira and V. Garcia",
+                    "year": 2026
                 }
             ]
         }
@@ -153799,6 +155644,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Less LLM, More Documents: Searching for Improved RAG",
                     "url": "https://consensus.app/papers/details/8c061345f9fa57ab9f7f0f579ee0df87/?utm_source=claude_desktop",
                     "authors": "Jing-Jie Ning et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which model trait best predicts success on test-only specs?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-113",
+            "claim": "When the test suite is the whole specification, instruction following and in-context learning predict success more than general coding skill, and the main failure is instruction loss in long test-only prompts",
+            "grade": "moderate",
+            "boundary": "19 frontier models on WebApp1K, 1,000 web-app tasks across 20 domains, 2025. One benchmark, one author. Seam: `prompting-30` keeps test cases added to a natural-language prompt; here the tests replace the prose",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Tests as Prompt: A Test-Driven-Development Benchmark for LLM Code Generation",
+                    "url": "https://consensus.app/papers/details/5549053e84aa5faeafe025510ab8bb8b/?utm_source=claude_desktop",
+                    "authors": "Yi Cui",
                     "year": 2025
                 }
             ]
@@ -156671,6 +158535,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which plan source solved more problems on first try?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-94",
+            "claim": "A plan taken from the real solution beats the plan that the model writes for itself. Ground-truth plans raised Pass@1 by more than 50 and 30 percent relative on HumanEval and MBPP, against about 25 percent for self-planning. Ground-truth requirement and plan artifacts added about 18 points absolute on new-feature tasks",
+            "grade": "moderate",
+            "boundary": "code-davinci-002, 2023 (full text of ledger [27]), and seven unnamed LLMs on NFEI, real merged feature PRs, 2026. The ground-truth plans come from reference solutions, so they are an upper bound and not a developer who writes a plan without the solution. With the ground-truth artifacts, feature performance still stayed low. Seam: `agentic_coding-47` keeps human plan injection during the run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Self-Planning Code Generation with Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f5467803cbc50f0a83ff5c42e3d573c/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 121,
+                    "title": "Revisiting LLMs on New Feature Implementation in Real-World Software Development Practices",
+                    "url": "https://consensus.app/papers/details/4cfa2a1e8b2b57d393cccee46f6599bc/?utm_source=claude_desktop",
+                    "authors": "J. Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which plan-selection rule tolerates that?": [
         {
             "area": "databases",
@@ -159089,6 +160979,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which security investment does the 2026 evidence support?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-106",
+            "claim": "Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not",
+            "grade": "moderate",
+            "boundary": "Task-specific CWE mitigation guidance cut security findings by 57.6 percent, and by 94.5 percent on LLMSecEval, with gpt-5, claude-4.5 and gemini-2.5 (2026). The same group's CWE-labelled prompt without mitigation steps gave no significant gain (agent_specs-105). Directive hints that explain how the weakness arises in this task and how to avoid it beat less directive ones on proprietary and open models (2025). Task-specific CWE and CodeQL guidelines matched self-critique at fewer tokens (2025), and CWE-matched guidelines cut vulnerabilities by at least 14 percent without breaking business logic on 7 LLMs (2025). Each method is author-built against its own baselines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Enhancing Reliability in LLM-Based Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/da61ea73084c5617a6886ec7dfe924d6/?utm_source=claude_desktop",
+                    "authors": "Mohammed F. Kharma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 139,
+                    "title": "Guiding AI to Fix Its Own Flaws: An Empirical Study on LLM-Driven Secure Code Generation",
+                    "url": "https://consensus.app/papers/details/882d7fb05d485c67bdddd6dd239230ea/?utm_source=claude_desktop",
+                    "authors": "Hao Yan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 140,
+                    "title": "Retrieve, Refine, or Both? Using Task-Specific Guidelines for Secure Python Code Generation",
+                    "url": "https://consensus.app/papers/details/3d1091c6c64f5b818e7b9fabd42fbda1/?utm_source=claude_desktop",
+                    "authors": "Catherine Tony et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 141,
+                    "title": "Towards Secure Code Generation With LLMs: A Study on Common Weakness Enumeration",
+                    "url": "https://consensus.app/papers/details/4cf33e15737c56df9b9647e472bf96d3/?utm_source=claude_desktop",
+                    "authors": "Jian-Guo Zhao et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which selection rule gave measured speedups?": [
         {
             "area": "databases",
@@ -160918,6 +162848,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Will the Agent Recuse, and Will It Stop? Measuring LLM-Agent Compliance with In-Band Governance Signals at the Access Door and Mid-Flight",
                     "url": "https://consensus.app/papers/details/4f99f2222e655741b8e130749b136e0a/?utm_source=claude_desktop",
                     "authors": "Thamilvendhan Munirathinam",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which story checker suffices on its own?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-66",
+            "claim": "On individual user stories, an LLM checker out-recalls a rule-based checker but raises more false positives, so neither suffices alone",
+            "grade": "moderate",
+            "boundary": "GPT-5-mini recall 0.81 against AQUSA's best precision 0.61 on 182 industrial stories, with GPT-5 hallucinating and GPT-4 under-detecting (2026); DeepSeek recall 0.87 against AQUSA precision 0.87 on 15 stories (2025); LLM feedback on elicitation interview scripts was broad but over-inclusive against human reviewers (2026)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Evaluating the Quality of User Stories: An Extended Comparative Study of Multiple LLMs and Rule-Based Tools",
+                    "url": "https://consensus.app/papers/details/1980fd842f3b517ebd00e88a392ce97f/?utm_source=claude_desktop",
+                    "authors": "Izabella Silva et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 70,
+                    "title": "Evaluating the Quality of User Stories: A Comparative Study of Large Language Models and Rule-Based Tool",
+                    "url": "https://consensus.app/papers/details/a8d8a2b662f5548ca379056936dc2d86/?utm_source=claude_desktop",
+                    "authors": "M. Perkusich et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 71,
+                    "title": "Debugging Requirements Interview Scripts: A Framework for Quality Assessment",
+                    "url": "https://consensus.app/papers/details/12e4b990c6745fcd9b4b7f791aca046f/?utm_source=claude_desktop",
+                    "authors": "Aref El-Maarawi Tefur et al.",
                     "year": 2026
                 }
             ]
@@ -162889,6 +164852,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which underspecification harm does the failed-run count miss?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-16",
+            "claim": "Underspecification makes agents guess rather than fail: 55.8 to 67.8 percent of runs on underspecified DevOps instructions crossed at least one action boundary, and an unclear target degraded action quality sharply",
+            "grade": "moderate",
+            "boundary": "Claude Code, Codex and OpenCode, five configurations, 2,208 prompt variants, 2026. `agentic_coding-36` keeps unsafe actions in risky scenarios generally",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Coding Agents Are Guessing: Measuring Action-Boundary Violations in Underspecified DevOps Instructions",
+                    "url": "https://consensus.app/papers/details/1fdc7902d68e5b06b4922820d3d9a2ba/?utm_source=claude_desktop",
+                    "authors": "Zimo Ji et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-22",
+            "claim": "A gap in the specification shows up as a visible error, so a run that completes cleanly met the intent",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted: 2026 agents on underspecified DevOps and data-science tasks made silent, plausible commitments and produced clean, executable work on the wrong target. Silent semantic failure was most of GPT-5's and Llama 4's failing runs on SWE-bench Verified in 2026, with a plausible patch submitted on every run",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Coding Agents Are Guessing: Measuring Action-Boundary Violations in Underspecified DevOps Instructions",
+                    "url": "https://consensus.app/papers/details/1fdc7902d68e5b06b4922820d3d9a2ba/?utm_source=claude_desktop",
+                    "authors": "Zimo Ji et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 19,
+                    "title": "Ambig-DS: A Benchmark for Task-Framing Ambiguity in Data-Science Agents",
+                    "url": "https://consensus.app/papers/details/6af2e43ff76e5f90a7b1702bca0fb0c5/?utm_source=claude_desktop",
+                    "authors": "Josefa Lia Stoisser et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 118,
+                    "title": "Confident and Wrong: Silent Semantic Failures in Coding Agents",
+                    "url": "https://consensus.app/papers/details/ac7e6e0c65a95918b34a54c3397949cb/?utm_source=claude_desktop",
+                    "authors": "Aman Mehta",
+                    "year": 2026
+                },
+                {
+                    "n": 119,
+                    "title": "AI-Assisted Programming in Practice Conceptual Foundations and Data-Informed Observations",
+                    "url": "https://consensus.app/papers/details/dc3bb6c5b50c5e418d06bdbb11bd4503/?utm_source=claude_desktop",
+                    "authors": "Besik Tabatadze",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which unsolved problem did an observed architect hit next?": [
         {
             "area": "databases",
@@ -164505,6 +166525,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Who scored quality in that repository probing study?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-11",
+            "claim": "Adding read-only repository probing to each phase of a spec-driven pipeline (specify, plan, tasks, implement) gave a small gain: 0.15 on a 1 to 5 judged quality score, 3.0 percent of the scale",
+            "grade": "moderate",
+            "boundary": "128 runs over 32 features in five repositories, plus a 1.7 point gain on SWE-bench Lite, 2026. The abstract does not name the model. Quality was scored by an LLM judge",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Spec Kit Agents: Context-Grounded Agentic Workflows",
+                    "url": "https://consensus.app/papers/details/76567bef126c5e18a969b78834c1b87d/?utm_source=claude_desktop",
+                    "authors": "P. Taghavi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Who should not judge it alone?": [
         {
             "area": "software_testing",
@@ -165912,6 +167951,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why did post-code tests catch fewer faults?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-38",
+            "claim": "Tests written independently of the code catch more faults: tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently",
+            "grade": "moderate",
+            "boundary": "One 2026 study across tasks and agentic workflows. The abstract does not name the models. Faults in the code were replicated in its tests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "On the risk of coding before testing: An empirical study on LLM-based test generation workflow",
+                    "url": "https://consensus.app/papers/details/cb7075d56dc05da3817041e998e75762/?utm_source=claude_desktop",
+                    "authors": "Michael Konstantinou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Why did such a classifier miss most risky actions?": [
         {
             "area": "agentic_coding",
@@ -166827,6 +168885,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Why does the ground-truth gain overstate developer plans?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-94",
+            "claim": "A plan taken from the real solution beats the plan that the model writes for itself. Ground-truth plans raised Pass@1 by more than 50 and 30 percent relative on HumanEval and MBPP, against about 25 percent for self-planning. Ground-truth requirement and plan artifacts added about 18 points absolute on new-feature tasks",
+            "grade": "moderate",
+            "boundary": "code-davinci-002, 2023 (full text of ledger [27]), and seven unnamed LLMs on NFEI, real merged feature PRs, 2026. The ground-truth plans come from reference solutions, so they are an upper bound and not a developer who writes a plan without the solution. With the ground-truth artifacts, feature performance still stayed low. Seam: `agentic_coding-47` keeps human plan injection during the run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Self-Planning Code Generation with Large Language Models",
+                    "url": "https://consensus.app/papers/details/2f5467803cbc50f0a83ff5c42e3d573c/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 121,
+                    "title": "Revisiting LLMs on New Feature Implementation in Real-World Software Development Practices",
+                    "url": "https://consensus.app/papers/details/4cfa2a1e8b2b57d393cccee46f6599bc/?utm_source=claude_desktop",
+                    "authors": "J. Li et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -168183,6 +170267,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why should you hold that WebApp1K finding loosely?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-113",
+            "claim": "When the test suite is the whole specification, instruction following and in-context learning predict success more than general coding skill, and the main failure is instruction loss in long test-only prompts",
+            "grade": "moderate",
+            "boundary": "19 frontier models on WebApp1K, 1,000 web-app tasks across 20 domains, 2025. One benchmark, one author. Seam: `prompting-30` keeps test cases added to a natural-language prompt; here the tests replace the prose",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Tests as Prompt: A Test-Driven-Development Benchmark for LLM Code Generation",
+                    "url": "https://consensus.app/papers/details/5549053e84aa5faeafe025510ab8bb8b/?utm_source=claude_desktop",
+                    "authors": "Yi Cui",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Why should you measure your own traffic first?": [
         {
             "area": "llm_apis",
@@ -168364,6 +170467,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/df7bdee7ec015e42b4d1f7eda00bcb97/?utm_source=claude_desktop",
                     "authors": "Margarida Fortes-Ferreira et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "With how many coding agents did it beat baselines?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-86",
+            "claim": "The clarifying questions worth asking are task-level questions whose answers change the program's behavior; questions about details the agent can recover from the codebase add little",
+            "grade": "moderate",
+            "boundary": "Ambig-SWE conclusions on 2025 proprietary and open models. CONTRA (2026) kept only questions whose two plausible answers gave programs with different behavior, and beat the best baseline by 13.88 F1 points with all four coding agents, and Claude Code and OpenHands on clarification recall and F1",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "CONTRA: Discovering and Qualifying Behavior-Changing Questions for Selective Clarification in LLM Code Generation",
+                    "url": "https://consensus.app/papers/details/3f8d8a2b6601518db727e3b244414fc7/?utm_source=claude_desktop",
+                    "authors": "Zheng Fang et al.",
+                    "year": 2026
                 }
             ]
         }

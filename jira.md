@@ -22978,8 +22978,27 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-483 · Grow the Agent Specs & Planning bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-481
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 184. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 184. 11 of the 72 record a folklore
+distractor. The floor ratchets to 30. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 6 | 10 | 6 | 8 | 30 |
+| Gaps & Clarification | 10 | 7 | 6 | 8 | 31 |
+| Plans & Decomposition | 8 | 7 | 9 | 7 | 31 |
+| Acceptance Criteria & Tests | 8 | 9 | 8 | 6 | 31 |
+| Drafting & Reviewing Specs | 7 | 7 | 8 | 9 | 31 |
+| Spec-Driven Workflow | 7 | 6 | 9 | 8 | 30 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-481 apply, less the
@@ -26006,7 +26025,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
 | QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
-| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |

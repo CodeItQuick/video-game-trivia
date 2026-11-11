@@ -327,6 +327,204 @@ const seniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Reasoning Effort'],
         explanation: 'In 90 runs in 2026 that built one application from one detailed specification, raising effort from High to xHigh cut corrective prompts about five-fold. First-try perfect runs rose from 28 to 89 percent. The specification was fixed, so the setting made the difference.'
     },
+    {
+        setup: 'Your issue template adds a prose reproduction section for agents, which costs extra tokens on every run.',
+        question: 'What did prose reproduction sections buy for those tokens?',
+        a: 'Large gain',
+        b: 'Modest gain',
+        c: 'Negligible benefit',
+        e: 'Doubled resolution',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Token Cost'],
+        explanation: 'A 2026 study of real requests found that prose reproduction steps added tokens without measurable benefit. An analysis of 87 repair agents found that human-style report qualities contributed little. The extra section costs tokens and buys nothing measurable.'
+    },
+    {
+        setup: 'Header and list ablations cut solve rates on two open models in 2026. You run a closed model.',
+        question: 'How should you treat the header findings for your model?',
+        a: 'Assume it transfers',
+        b: 'Remove all headers',
+        c: 'Test your model',
+        e: 'Disregard the result',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Transfer'],
+        explanation: 'The structure ablations ran on two open models in 2026, so the size of the effect on other models is not known. Dropping headers goes against the direction found. Ignoring a measured effect or assuming transfer skips the check.'
+    },
+    {
+        setup: 'A 2026 single-model study on HumanEval compared a one-line quality goal with rich ISO 25010 requirements for readability and code smells.',
+        question: 'Which maintainability form moved static quality proxies?',
+        a: 'One-line instruction',
+        b: 'Neither form',
+        c: 'Rich requirements',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Rich NFRs'],
+        explanation: 'With one fixed model on HumanEval in 2026, rich non-functional content grounded in ISO/IEC 25010 improved static quality proxies and reduced sensitivity to wording. It did not reliably improve functional correctness. A one-line instruction is the weak case.'
+    },
+    {
+        setup: 'Your team flags a spec as ambiguous only when repeated agent runs disagree. GPT-5 submitted a patch on every SWE-bench run.',
+        question: 'Which failure does the disagreement check miss?',
+        a: 'Crashed runs',
+        b: 'Divergent patches',
+        c: 'Confident misreadings',
+        e: 'Syntax errors',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Consistency Check'],
+        explanation: 'A 2026 study of 1,750 SWE-bench Verified trajectories found that silent semantic failure was 68 percent of GPT-5\'s failing runs. Consistency-based monitoring looks healthy when the agent is confidently wrong. Divergent patches are what a disagreement check does catch.'
+    },
+    {
+        setup: 'A 2026 study found defect type predicted robustness better than model capacity. A teammate concludes model size is irrelevant.',
+        question: 'How do you answer the model-size conclusion?',
+        a: 'Agree, ignore size',
+        b: 'Size hurts robustness',
+        c: 'Size still matters',
+        e: 'Size decides everything',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Model Size'],
+        explanation: 'The 2026 study found defect type the better predictor, not the only one. In a 2025 mutation study of HumanEval and MBPP, larger models resisted flaws better. Size matters, but it does not decide robustness alone.'
+    },
+    {
+        setup: 'You strip one constraint from two task descriptions. One restates it in examples, and the other states it once.',
+        question: 'Which description loses more correctness from the strip?',
+        a: 'Example-rich one',
+        b: 'Both equally',
+        c: 'Single-mention one',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Single Mention'],
+        explanation: 'A 2026 study of ten models found that the same removals hurt HumanEval but had a near-zero net effect on LiveCodeBench. LiveCodeBench restates constraints in examples and I/O conventions. Redundancy absorbs a gap, and a single mention cannot.'
+    },
+    {
+        setup: 'Your team tuned a fixed multi-agent planner on one open model, then switched to another open model.',
+        question: 'How did fixed planning frameworks hold up across models?',
+        a: 'Generalized well',
+        b: 'Improved every model',
+        c: 'Failed to generalize',
+        e: 'Matched as-needed planning',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Fixed Planners'],
+        explanation: 'A 2025 study on 12 open LLMs found that fixed planning frameworks did not generalize across models. Generating first and planning only for failures beat a fixed planner by 27.69 percent. Tuning on one model does not carry over.'
+    },
+    {
+        setup: 'A teammate cites the 12 percent GPT-4 plan figure to argue that 2025 reasoning models cannot plan code.',
+        question: 'What did the 12 percent plan figure measure?',
+        a: 'Reasoning models',
+        b: 'Repository code',
+        c: 'Classical planning',
+        e: 'Human planners',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Planning Domains'],
+        explanation: 'GPT-4 averaged about 12 percent executable plans on classical planning competition domains in 2023, not on code. Reasoning models from 2025 were not measured. The figure cannot settle what newer models do with code.'
+    },
+    {
+        setup: 'A teammate says developer plans will raise Pass@1, the first-try pass rate, by 50 percent, citing ground-truth plan results.',
+        question: 'Why does the ground-truth gain overstate developer plans?',
+        a: 'Plans were shorter',
+        b: 'Tasks were harder',
+        c: 'Plans used solutions',
+        e: 'Models were newer',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Upper Bound'],
+        explanation: 'The ground-truth plans in 2023 were taken from reference solutions, so they are an upper bound. A developer writes a plan without the solution. The model was code-davinci-002, so the models were not newer.'
+    },
+    {
+        setup: 'Method-by-method generation against given tests beat direct generation for classes in a 2026 study.',
+        question: 'Which condition limits that class-level result?',
+        a: 'Single model only',
+        b: 'Repair disallowed',
+        c: 'Given tests only',
+        e: 'Functions only',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Given Tests'],
+        explanation: 'ClassEval-TDD tested eight LLMs in 2026 with bounded repair, at class level. The method-level tests were given, not written by the model. The result says nothing yet about tests that the model writes itself.'
+    },
+    {
+        setup: 'You will specify web-app features with test suites alone, and you must pick a model.',
+        question: 'Which model trait best predicts success on test-only specs?',
+        a: 'Raw coding skill',
+        b: 'Response speed',
+        c: 'Instruction following',
+        e: 'Low price',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Model Choice'],
+        explanation: 'WebApp1K, 2025, tested 19 frontier models on 1,000 tasks specified only by tests. Instruction following and in-context learning predicted success more than general coding skill. Long test-only prompts failed mainly through instruction loss.'
+    },
+    {
+        setup: 'One study found that telling agents to write more tests did not help. Another enforced a test-first loop with refinement.',
+        question: 'What separates the two test-writing results?',
+        a: 'Model size',
+        b: 'Benchmark age',
+        c: 'Enforced structure',
+        e: 'Test language',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Structure Versus Instruction'],
+        explanation: 'In 2026, prompts that raised agent test writing did not change outcomes on SWE-bench Verified. TDD-Agent instead enforced tests before code and refined both on execution feedback, and it beat baselines. The structure helped where the instruction did not.'
+    },
+    {
+        setup: 'Thirty LLMs translated natural-language requirements into TLA+, including code-specialized models and several sizes of one family.',
+        question: 'How did code-specialized models do on TLA+ translation?',
+        a: 'Best overall',
+        b: 'Matched experts',
+        c: 'Fell behind',
+        e: 'Perfect scores',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Model Choice'],
+        explanation: 'In the 2026 NL-to-TLA+ study, code-specialized models underperformed, and DeepSeek r1 8B beat its 70B variant. Newer or larger models were not reliably better. Model choice needs a test on the task itself.'
+    },
+    {
+        setup: 'GPT-5.1 scored user stories against INVEST, then improved them and scored them again.',
+        question: 'What did that re-evaluation cycle do to expert agreement?',
+        a: 'Lower agreement',
+        b: 'Same agreement',
+        c: 'Higher agreement',
+        e: 'Reversed agreement',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'INVEST Scoring'],
+        explanation: 'In one 2026 replication on 49 industrial stories, agreement rose after an evaluate-improve-reevaluate cycle. Most dimensions passed 85 percent semantic agreement. First-pass rank correlations were only about 0.53 to 0.65.'
+    },
+    {
+        setup: 'A 2025 interview bot ran 33 simulated requirements interviews, and researchers counted interviewer errors.',
+        question: 'How did the bot\'s interviewer errors compare with humans\'?',
+        a: 'Under half',
+        b: 'Almost none',
+        c: 'As many',
+        e: 'Over double',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Interview Bots'],
+        explanation: 'The 2025 bot made about as many interviewer errors as humans in 33 simulated interviews. A 2026 study found LLM interviewers elicit fewer than half of implicit requirements. All of these used simulated stakeholders.'
+    },
+    {
+        setup: 'A teammate says your fixed spec makes Gemini Flash match Sonnet. The agent must check its own build.',
+        question: 'How did Gemini Flash self-validation compare with Sonnet?',
+        a: 'Slightly lower',
+        b: 'Equally strong',
+        c: 'Collapsed entirely',
+        e: 'Slightly higher',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Self-Validation'],
+        explanation: 'In a 2026 study of six models, self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash. Self-validation means the agent checks its own build. A fixed spec does not make the models interchangeable.'
+    },
+    {
+        setup: 'Kiro produced your migration spec, and Copilot must now consume it.',
+        question: 'Which ingestion strategy sat on both agents\' cost-quality frontier?',
+        a: 'Full compression',
+        b: 'Raw pasting',
+        c: 'Targeted retrieval',
+        e: 'Consumer rewrite',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Spec Transfer'],
+        explanation: 'A 2026 study of Kiro, Gemini and Copilot on 1,802 Oracle-to-PostgreSQL scripts found retrieval-based ingestion the only strategy on both consumers\' cost-quality frontier. Rewriting for the consumer recovered much of the loss but was not on that frontier. Compression gave no universal benefit.'
+    },
+    {
+        setup: 'Your team accepts higher planning and review costs to adopt spec-first agent work.',
+        question: 'What did practitioners gain for those upstream costs?',
+        a: 'Faster delivery',
+        b: 'Fewer reviews',
+        c: 'Steadier agents',
+        e: 'Cheaper tokens',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Cost Trade-off'],
+        explanation: 'A 2026 interview study found practitioners reported more reliable agent behavior together with higher planning and review costs. Spec-first work moves effort upstream rather than removing it. Fewer reviews is the opposite of what they reported.'
+    },
 ];
 
 export default seniorQuestions;

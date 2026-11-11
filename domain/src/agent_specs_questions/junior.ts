@@ -327,6 +327,204 @@ const juniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Adoption Scope'],
         explanation: 'A 2026 study of 21 practitioner interviews and 266 repositories found that teams apply spec-driven development selectively. They use it mainly for new features, not for every change. The evidence is qualitative.'
     },
+    {
+        setup: 'You paste an issue into an agent chat, and the editor strips out its section headers and bullet lists.',
+        question: 'What should you do before the agent reads the issue?',
+        a: 'Rewrite as prose',
+        b: 'Skip the issue',
+        c: 'Add headers back',
+        e: 'Run it anyway',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Formatting'],
+        explanation: 'In 2026 ablations on two open models, flattening the lists of an issue or removing its headers reduced solve rates. No content was removed, so the structure alone carried the effect. Running it as is, shortening it or turning it into prose keeps the loss.'
+    },
+    {
+        setup: 'You add the line "write secure code" to the end of every coding task you give the model.',
+        question: 'What did the secure-code line do to vulnerability counts?',
+        a: 'About half fewer',
+        b: 'Nearly none left',
+        c: 'About the same',
+        e: 'About double',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Security Reminder'],
+        explanation: 'A 2026 study of five LLMs in four languages found no statistically significant drop in vulnerability frequency or density from security-aware prompting. The security context changed which weakness categories appeared, not how many. A generic reminder neither halves nor removes them.'
+    },
+    {
+        setup: 'Your login task risks SQL injection. You can add a generic security reminder or task-specific steps that avoid it.',
+        question: 'Which login-task guidance cut vulnerabilities more?',
+        a: 'The generic reminder',
+        b: 'Neither one',
+        c: 'The mitigation steps',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Mitigation Steps'],
+        explanation: 'In 2026, task-specific mitigation guidance cut security findings by more than half with gpt-5, claude-4.5 and gemini-2.5. A generic reminder, or a weakness label without mitigation steps, gave no significant gain. The specific steps carry the effect.'
+    },
+    {
+        setup: 'A teammate runs one vague prompt five times and gets identical code each time. They call the prompt clear.',
+        question: 'How do you respond to the identical code?',
+        a: 'Keep the code',
+        b: 'Run it more',
+        c: 'Check the intent',
+        e: 'Drop the temperature',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Repeated Output'],
+        explanation: 'Studies in 2026 found that models often collapse onto one wrong reading of a requirement. The same misinterpretation then repeats run after run, so more runs only repeat it. Identical output says nothing about whether the code matches what you meant.'
+    },
+    {
+        setup: 'Your agent drafts clarifying questions for a ticket. One question asks for a file path that a repository search would find.',
+        question: 'What do you do with the file path question?',
+        a: 'Ask it first',
+        b: 'Ask all questions',
+        c: 'Let it search',
+        e: 'Escalate it',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Question Choice'],
+        explanation: 'Studies from 2025 and 2026 found that useful clarifying questions are task-level ones whose answers change the program\'s behavior. Questions about details the agent can recover from the codebase add little. A file path is that kind of detail.'
+    },
+    {
+        setup: 'Before a model gets your prompt, you can fill in a checklist of missing details, or let the model ask.',
+        question: 'Which approach scored higher in a 2026 comparison?',
+        a: 'Model asks',
+        b: 'Raw prompt',
+        c: 'Checklist first',
+        e: 'Equal scores',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Checklist'],
+        explanation: 'A 2026 study scored ChatGPT, Claude and Grok on four task types, including coding. The checklist-completed prompt scored highest and used fewer tokens than the clarifying-question prompt. The raw prompt scored lowest, and the study was small.'
+    },
+    {
+        setup: 'A teammate wants every ticket split into a fixed list of small subtasks before the agent starts.',
+        question: 'When does splitting tickets for the agent help most?',
+        a: 'Before every task',
+        b: 'Never at all',
+        c: 'Where it fails',
+        e: 'After every step',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Splitting Tickets'],
+        explanation: 'As-needed decomposition, which splits a task only where the executor fails, beat plan-and-execute by up to 33 points on 2023 tasks that were not code. Generating first and planning only for failures beat a fixed planner by 27.69 percent on code in 2025. A fixed split up front is not always more reliable.'
+    },
+    {
+        setup: 'A 2025 study asked end-to-end development agents to build whole realistic projects from requirements.',
+        question: 'About how many requirements did those agents meet?',
+        a: 'Nearly all',
+        b: 'Almost none',
+        c: 'About half',
+        e: 'About a tenth',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Requirement Coverage'],
+        explanation: 'In a 2025 study of three agent architectures on realistic projects, end-to-end agents fulfilled about half of the requirements. The main bottleneck was omitted requirements and weak self-verification. Expect gaps, not a near-complete result.'
+    },
+    {
+        setup: 'A model plans before coding. The plan comes either from the model itself or from the reference solution.',
+        question: 'Which plan source solved more problems on first try?',
+        a: 'Self-written plan',
+        b: 'Keyword list',
+        c: 'Solution-derived plan',
+        e: 'Random plan',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Plan Source'],
+        explanation: 'With code-davinci-002 in 2023, plans taken from reference solutions raised first-try pass rates by more than 30 to 50 percent relative. Self-planning gained about 25 percent. Plans from the real solution are an upper bound, not something a developer has before the code exists.'
+    },
+    {
+        setup: 'A teammate shows the model the finished code, which may hold bugs, and asks it for tests.',
+        question: 'How do those tests compare with independently written tests?',
+        a: 'More faults caught',
+        b: 'Same faults caught',
+        c: 'Fewer faults caught',
+        e: 'Double faults caught',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Test Timing'],
+        explanation: 'A 2026 study found that tests generated after faulty code copied its faults. They detected 14 percent of the faults, against 25 percent for tests generated independently. Seeing the code does not help the tests find its bugs.'
+    },
+    {
+        setup: 'Your open-weight agent fixes new issues but keeps breaking features that already worked.',
+        question: 'What should you give the agent before it edits?',
+        a: 'Test-first instructions',
+        b: 'Longer issue text',
+        c: 'Test-to-code map',
+        e: 'Code style guide',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Regression Context'],
+        explanation: 'A 2026 study with Qwen3-Coder 30B on SWE-bench Verified told the agent which existing tests cover the code it changes. Regressions fell by 70 percent, from 6.08 to 1.82 percent. Test-first instructions without that context raised regressions instead.'
+    },
+    {
+        setup: 'Your agent built an app from a detailed spec and wrote its own test suite, and every test passes.',
+        question: 'What share of injected bugs do such suites catch?',
+        a: 'Nearly all',
+        b: 'About 90 percent',
+        c: 'Under 60 percent',
+        e: 'About 75 percent',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Agent Test Suites'],
+        explanation: 'A 2026 benchmark of 165 open-source applications gave frontier agents a detailed specification. Their own test suites caught under 60 percent of injected single-requirement bugs. Their implementations still passed 82 percent of the reference tests, so a green agent suite is weak evidence.'
+    },
+    {
+        setup: 'You can check each user story with an LLM, with AQUSA, a rule-based checker, or with both.',
+        question: 'Which story checker suffices on its own?',
+        a: 'The LLM',
+        b: 'The rules',
+        c: 'Neither one',
+        e: 'Either one',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Story Checkers'],
+        explanation: 'In 2025 and 2026 studies, LLM checkers found more defects than AQUSA but raised more false positives. AQUSA was more precise. Neither suffices alone.'
+    },
+    {
+        setup: 'Your team plans to upgrade to the newest, largest model so that its specifications get better.',
+        question: 'What do newer models do for specification quality?',
+        a: 'Steady gains',
+        b: 'Steady losses',
+        c: 'Uneven results',
+        e: 'Doubled quality',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Model Upgrades'],
+        explanation: 'On requirement review, progress across five model generations of two families was not monotonic in 2026. In TLA+ translation an 8B model beat its 70B sibling. Newer or larger models were not reliably better, nor reliably worse.'
+    },
+    {
+        setup: 'You let an LLM chatbot interview users to gather the requirements for a website.',
+        question: 'What does the LLM interviewer miss most?',
+        a: 'Stated features',
+        b: 'Grammar mistakes',
+        c: 'Unstated needs',
+        e: 'Contact details',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Elicitation'],
+        explanation: 'Seven LLMs on 101 simulated website scenarios in 2026 surfaced explicit requirements well. They elicited fewer than half of the user\'s implicit requirements. The users were simulated, so real stakeholders were not tested.'
+    },
+    {
+        setup: 'Your function changed last month, but its comment still describes the old algorithm. An agent completes code near it.',
+        question: 'What does the stale comment push the agent toward?',
+        a: 'The new design',
+        b: 'Outright refusal',
+        c: 'The old design',
+        e: 'Random output',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Stale Comments'],
+        explanation: 'A 2026 study found that outdated comments biased completions toward the historical implementation. The output looked plausible but failed where the code had changed. Models followed the stale text rather than refusing or guessing at random.'
+    },
+    {
+        setup: 'A 2026 practice report tracked what each commit changed in one author\'s spec-driven projects.',
+        question: 'How did documentation commits compare with feature commits?',
+        a: 'About half',
+        b: 'About equal',
+        c: 'About double',
+        e: 'Almost none',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Commit Mix'],
+        explanation: 'A 2026 practice report of 214 commits found spec-driven projects made about twice as many documentation commits as feature commits. Spec-first work moves effort into the documents. The report covers one author\'s projects.'
+    },
+    {
+        setup: 'You see agent spec files in many public repositories and assume engineers wrote each one by hand.',
+        question: 'How are these public spec files most often produced?',
+        a: 'Hand written',
+        b: 'Copied templates',
+        c: 'AI drafted',
+        e: 'Client supplied',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Spec Authorship'],
+        explanation: 'A 2026 census of public GitHub repositories found that spec files are more often drafted by an AI tool and then curated than written by hand. The census covered public repositories only.'
+    },
 ];
 
 export default juniorQuestions;

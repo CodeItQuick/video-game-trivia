@@ -328,5 +328,203 @@ const midQuestions = [
         tags: ['Spec-Driven Workflow', 'Upstream Effort'],
         explanation: 'A 2026 interview study found that spec-first work gave more reliable agent behavior together with higher planning and review costs. The effort moves upstream rather than disappearing. A 2026 practice report found about twice as many documentation commits as feature commits.'
     },
+    {
+        setup: 'A teammate says only the facts in an issue matter to agents, never its layout.',
+        question: 'What did layout-only ablations on two open models show?',
+        a: 'Unchanged rates',
+        b: 'Higher rates',
+        c: 'Lower rates',
+        e: 'Random swings',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Layout'],
+        explanation: 'Ablations on two open models in 2026 flattened lists or removed section headers while keeping every word. Solve rates fell. Layout carries information for the agent, so the teammate is wrong.'
+    },
+    {
+        setup: 'A 2026 study added a security context to the prompts of five LLMs across four languages.',
+        question: 'What did the security context change about the CWEs?',
+        a: 'How many',
+        b: 'Nothing measurable',
+        c: 'Which categories',
+        e: 'Both together',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'CWE Mix'],
+        explanation: 'The 2026 study found no statistically significant drop in vulnerability frequency or density. The security context changed which CWE categories appeared, not how many. So the count did not move, and something still changed.'
+    },
+    {
+        setup: 'Your SQL task prompt names the CWE number for injection but gives no steps to avoid it.',
+        question: 'How much did a bare CWE label cut vulnerabilities?',
+        a: 'Large drop',
+        b: 'Moderate drop',
+        c: 'Negligible drop',
+        e: 'Complete fix',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'CWE Label'],
+        explanation: 'A 2026 study with gpt-5, claude-4.5 and gemini-2.5 found that a CWE-labelled prompt without mitigation steps gave no significant gain. Task-specific mitigation guidance cut findings by more than half. The label alone does not tell the model what to do.'
+    },
+    {
+        setup: 'A 2026 clarification method keeps a question only if two plausible answers give programs that behave differently.',
+        question: 'How did this behavior filter compare with baseline methods?',
+        a: 'Clearly worse',
+        b: 'Slightly worse',
+        c: 'Clearly better',
+        e: 'Equally good',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Behavior Filter'],
+        explanation: 'The 2026 method kept only questions whose answers change program behavior. It beat the best baseline by 13.88 F1 points with all four coding agents tested. Questions about details the agent can recover add little.'
+    },
+    {
+        setup: 'A 7B code model learned a budget-limited policy for when to ask. It asked less often than unrestricted asking.',
+        question: 'What happened to the budgeted model\'s accuracy?',
+        a: 'Fell sharply',
+        b: 'Fell slightly',
+        c: 'Went up',
+        e: 'Stayed flat',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Question Budget'],
+        explanation: 'On HumanEvalComm in 2026, a budget-constrained policy for Qwen2.5-Coder-7B got higher accuracy at a lower clarification rate. Accuracy followed a log-shaped curve against the number of questions. More questions give diminishing returns.'
+    },
+    {
+        setup: 'For security-critical prompts, one pipeline blocked generation until a completeness check passed. Another clarified adaptively with no gate.',
+        question: 'What did the completeness gate do to critical omissions?',
+        a: 'Raised them',
+        b: 'Kept them level',
+        c: 'Cut them',
+        e: 'Hid them',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Completeness Gate'],
+        explanation: 'A 2026 study of 100 deliberately ambiguous prompts in security-critical domains found that the completeness gate cut critical omissions against adaptive clarification. The model is not named, and the study is small. A checklist study points the same way.'
+    },
+    {
+        setup: 'A 2026 study compared agents that act freely with executors that enforce the declared plan.',
+        question: 'What did plan enforcement do to SWE-bench Verified success?',
+        a: 'Lowered it',
+        b: 'Stalled it',
+        c: 'Raised it',
+        e: 'Halved it',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Plan Enforcement'],
+        explanation: 'Only 22 to 45 percent of plan-then-act runs kept the declared plan structure across three models in 2026. Executors that enforced the plan raised SWE-bench Verified success from 0.36 to 0.44. Keeping to the plan was worth points.'
+    },
+    {
+        setup: 'A 2025 study ran three agent architectures on one foundation model across realistic development projects.',
+        question: 'What did project success depend on?',
+        a: 'Prompt tone',
+        b: 'Output length',
+        c: 'Decomposition strategy',
+        e: 'Model temperature',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Agent Architectures'],
+        explanation: 'End-to-end agents fulfilled about half of the requirements in this 2025 study, and success depended on the decomposition strategy. The main bottlenecks were omitted requirements and weak self-verification. Tone, length and temperature were not the reported factors.'
+    },
+    {
+        setup: 'On 2026 new-feature tasks, models received ground-truth requirement and plan artifacts from merged pull requests.',
+        question: 'Where did feature performance end up with those artifacts?',
+        a: 'Near perfect',
+        b: 'Unchanged',
+        c: 'Still low',
+        e: 'Mostly solved',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Ground-Truth Artifacts'],
+        explanation: 'On NFEI, built from real merged feature pull requests, ground-truth requirement and plan artifacts added about 18 points absolute in 2026. Feature performance still stayed low. Even a plan from the real solution did not make feature work easy.'
+    },
+    {
+        setup: 'A 2026 study had models write tests either before seeing the code or after seeing faulty code.',
+        question: 'Why did post-code tests catch fewer faults?',
+        a: 'Too few tests',
+        b: 'Slow test runs',
+        c: 'Copied code faults',
+        e: 'Bad test names',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Fault Replication'],
+        explanation: 'The 2026 study found that faults in the code were replicated in tests generated after it. Those tests detected 14 percent of faults, against 25 percent when generated independently. The abstract does not name the models.'
+    },
+    {
+        setup: 'A teammate wants test-driven development instructions to cut regressions. A 2026 study told an open-weight Qwen agent which tests cover its change.',
+        question: 'How far did that test map cut regressions?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 70 percent',
+        e: 'Fully 100 percent',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Test-To-Code Map'],
+        explanation: 'A 2026 study on SWE-bench Verified with Qwen3-Coder 30B told the agent which tests cover the changed code. Regressions fell by 70 percent, from 6.08 to 1.82 percent. TDD instructions without that context raised regressions to 9.94 percent.'
+    },
+    {
+        setup: 'Frontier agents got a detailed spec, built an app, and wrote a test suite for it.',
+        question: 'Which gap did the agent test suites show?',
+        a: 'Too many tests',
+        b: 'Flaky assertions',
+        c: 'Missed input combinations',
+        e: 'Slow execution',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Mutation Score'],
+        explanation: 'TestSuiteBench, 2026, covered 165 open-source applications. Agent suites missed input combinations, were smaller than the reference suites, and scored below 60 percent on mutation. Most agent tests passed on the reference code.'
+    },
+    {
+        setup: 'Seven LLMs interviewed simulated users to elicit website requirements, and researchers tracked which questions surfaced implicit needs.',
+        question: 'When did the interviewers\' effective questions arrive?',
+        a: 'At the start',
+        b: 'Evenly throughout',
+        c: 'Late in dialogue',
+        e: 'Never at all',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Question Timing'],
+        explanation: 'Across 101 scenarios in 2026, the effective questions arrived late in the dialogue. The interviewers elicited fewer than half of the implicit requirements. Simulated users were used throughout.'
+    },
+    {
+        setup: 'ChatGPT-5 drafts requirements from an interview transcript alone. Researchers score its non-functional requirements, such as speed and security, by F1.',
+        question: 'What NFR F1 did the transcript-only draft reach?',
+        a: 'Over 90 percent',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Under 5 percent',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'NFR Coverage'],
+        explanation: 'In small case studies from one research group, transcript-only elicitation reached an NFR F1 of 37 percent for ChatGPT-5 and 33 percent for DeepSeek-V3. Adding an analogous system\'s artifacts and a softgoal graph raised it to 67 and 62 percent. Transcripts alone under-cover these requirements.'
+    },
+    {
+        setup: 'You guide GPT-4o with a list of common interviewer mistakes before it writes follow-up questions.',
+        question: 'What did mistake-type guidance do to GPT-4o\'s questions?',
+        a: 'Zero effect',
+        b: 'Made worse',
+        c: 'Beat humans',
+        e: 'Went off topic',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Follow-up Questions'],
+        explanation: 'In two 2025 experiments, GPT-4o follow-up questions were no worse than human ones. Guided by known interviewer-mistake types, they beat the human-written questions. This rests on one study.'
+    },
+    {
+        setup: 'To save money, you hand your spec to a cheaper mid-tier model instead of the frontier one.',
+        question: 'What happened to token use in compile-and-debug loops?',
+        a: 'Fell sharply',
+        b: 'Stayed equal',
+        c: 'Went higher',
+        e: 'Fell slightly',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Token Cost'],
+        explanation: 'A 2026 study of six models in 90 trials found that mid-tier models in compile-and-debug loops consumed more tokens than frontier models. They also produced worse output. A cheaper model does not reliably save tokens on the same spec.'
+    },
+    {
+        setup: 'An agent checks whether a method matches its documentation. Sometimes the doc changed, sometimes only the code changed.',
+        question: 'How did drift detection change when only code changed?',
+        a: 'Rose sharply',
+        b: 'Stayed level',
+        c: 'Fell sharply',
+        e: 'Rose slightly',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Drift Detection'],
+        explanation: 'A 2026 study of seven LLMs on 456 Java method bundles found documentation faults detected at 67 to 94 percent. When only the implementation changed, detection fell by 21 to 43 points. Models notice changed text far better than changed code.'
+    },
+    {
+        setup: 'Your team keeps agent specs beside the code that the agent writes from them.',
+        question: 'When do practitioners mostly check spec against code?',
+        a: 'Per commit',
+        b: 'Each morning',
+        c: 'When finished',
+        e: 'Never checked',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Spec Checks'],
+        explanation: 'A 2026 interview and repository study found that practitioners check the specification against the code mainly when a change is finished. They do not check it continuously. The evidence is qualitative.'
+    },
 ];
 exports.default = midQuestions;

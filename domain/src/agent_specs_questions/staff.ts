@@ -328,6 +328,204 @@ const staffQuestions = [
         tags: ['Spec-Driven Workflow', 'Census Limits'],
         explanation: 'The census counted 470,795 spec files in 73,030 public GitHub repositories and attributed them to 17 named tools. It measured how fast adoption grew, within about a year. It covered public repositories only, so private codebases are outside it.'
     },
+    {
+        setup: 'A vendor claims pseudocode specs help every agent on every project, citing a 2026 three-model study.',
+        question: 'How strong is the pseudocode evidence for that vendor claim?',
+        a: 'Settled consensus',
+        b: 'Outright contradiction',
+        c: 'Single study',
+        e: 'Zero evidence',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Vendor Claim'],
+        explanation: 'One 2026 study with GPT-5, DeepSeek-V3.1 and Qwen-3.7 on five medium projects supports structured pseudocode. That is moderate evidence for those models and projects. It is neither a consensus about every agent nor absent.'
+    },
+    {
+        setup: 'A 2026 study had three LLMs patch real issues while prompted for security, maintainability and performance.',
+        question: 'How did prompt-driven non-functional optimization behave?',
+        a: 'Reliably improved',
+        b: 'Uniformly worse',
+        c: 'Unstable results',
+        e: 'Always neutral',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'NFR Patching'],
+        explanation: 'The 2026 study found that optimizing non-functional quality through prompts was unstable. It did not reliably improve, uniformly worsen or leave quality unchanged. A generic non-functional instruction is a weak lever.'
+    },
+    {
+        setup: 'Your org can ship a generic security banner in all prompts, or per-task CWE mitigation guidance.',
+        question: 'Which security investment does the 2026 evidence support?',
+        a: 'The generic banner',
+        b: 'Neither of them',
+        c: 'Per-task mitigation guidance',
+        e: 'Both about equally',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Security Investment'],
+        explanation: 'In 2026, task-specific mitigation guidance cut security findings by more than half with three frontier models. A generic reminder gave no significant drop. Several 2025 studies agree, each with author-built methods.'
+    },
+    {
+        setup: 'Your org measures the cost of underspecified DevOps prompts by counting failed agent runs only.',
+        question: 'Which underspecification harm does the failed-run count miss?',
+        a: 'Error exit codes',
+        b: 'Crashed runs',
+        c: 'Boundary crossings',
+        e: 'Failed build steps',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Failure Metrics'],
+        explanation: 'A 2026 study of Claude Code, Codex and OpenCode found that underspecified DevOps instructions made agents guess. Between 55.8 and 67.8 percent of runs crossed an action boundary. Those runs need not fail. A failure count sees crashes and misses the guesses.'
+    },
+    {
+        setup: 'A disambiguation tool flags a task as ambiguous only when sampled solutions disagree. It cleared most LiveCodeBench tasks.',
+        question: 'How many LiveCodeBench tasks still had coherent wrong code?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a third',
+        e: 'About two thirds',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Incoherence Signal'],
+        explanation: 'A 2026 study found coherent but wrong code on 32 percent of LiveCodeBench tasks, against 3 percent of HumanEval. It names incoherence-based disambiguation as resting on the belief that agreement means clarity. Agreement is not evidence of a clear requirement.'
+    },
+    {
+        setup: 'A 2026 method asks only questions whose answers change program behavior. It was paired with four coding agents.',
+        question: 'With how many coding agents did it beat baselines?',
+        a: 'One agent only',
+        b: 'No agent',
+        c: 'All four agents',
+        e: 'Two of four',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Generality'],
+        explanation: 'The 2026 method beat the best baseline by 13.88 F1 points with all four coding agents. The result agrees with Ambig-SWE conclusions on 2025 models. A gain across every agent suggests that the question filter did the work.'
+    },
+    {
+        setup: 'A 2023 study found GPT-4 rarely wrote executable plans for classical planning problems alone.',
+        question: 'What improved GPT-4\'s plan generation in that work?',
+        a: 'Longer prompts',
+        b: 'Higher temperature',
+        c: 'External verifier',
+        e: 'Fewer constraints',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'External Verifier'],
+        explanation: 'GPT-4 averaged about 12 percent executable plans on planning-competition domains in 2023. An external verifier that fed back on the plan improved generation. A 2024 position paper reached the same conclusion.'
+    },
+    {
+        setup: 'A 2026 repository benchmark, SWE-RPG, traced the main failure in each unsuccessful agent run.',
+        question: 'Which failure led most often in SWE-RPG runs?',
+        a: 'Syntax errors',
+        b: 'Tool timeouts',
+        c: 'Implicit requirements',
+        e: 'Conflicting merges',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Implicit Requirements'],
+        explanation: 'SWE-RPG in 2026 found that implicit-requirement recovery was the main failure in 24.5 to 46.0 percent of runs. That agrees with a 2025 study where omitted requirements were the main bottleneck. Syntax, timeouts and merges were not the leading cause.'
+    },
+    {
+        setup: 'Your research team reports gains from plans derived from reference solutions as the expected developer gain.',
+        question: 'What do solution-derived plan results actually estimate?',
+        a: 'Typical developer gain',
+        b: 'Lower bound',
+        c: 'Upper bound',
+        e: 'Average agent gain',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Estimate Validity'],
+        explanation: 'Ground-truth plans come from reference solutions, so they show the most a plan could add. A developer writing a plan has no solution in hand. The result is an upper bound, not a typical gain.'
+    },
+    {
+        setup: 'A vendor dashboard counts agent-written tests per run as a quality signal for your org.',
+        question: 'What does that test-count metric predict about resolution?',
+        a: 'Strong predictor',
+        b: 'Strong inverse',
+        c: 'Little signal',
+        e: 'Perfect predictor',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Test-Count Metric'],
+        explanation: 'A 2026 study of six strong LLMs on SWE-bench Verified found similar test-writing rates in resolved and unresolved tasks. Raising or cutting test writing by prompt did not change outcomes. Most agent tests were print statements.'
+    },
+    {
+        setup: 'The pre- and post-condition result on Google production bugs comes from one 2026 abstract.',
+        question: 'Which gap limits how far that result generalizes?',
+        a: 'Synthetic bugs',
+        b: 'Toy repositories',
+        c: 'Unnamed model',
+        e: 'Missing baseline',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Unnamed Model'],
+        explanation: 'The 2026 study raised bug detection by 9.8 points and branch coverage by 2.5 points on production bugs at Google. The bugs were real, not synthetic. The abstract does not name the model, so the result cannot be tied to one.'
+    },
+    {
+        setup: 'WebApp1K found that instruction following predicts test-only success more than coding skill does.',
+        question: 'Why should you hold that WebApp1K finding loosely?',
+        a: 'Few models',
+        b: 'Few tasks',
+        c: 'One author',
+        e: 'Few domains',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Single Benchmark'],
+        explanation: 'WebApp1K, 2025, covered 19 frontier models and 1,000 tasks across 20 domains. It is one benchmark from one author. Its model, task and domain counts are not its weakness.'
+    },
+    {
+        setup: 'LLM interviewers elicited fewer than half of implicit requirements across 101 website scenarios.',
+        question: 'What limits how far the interviewer finding generalizes?',
+        a: 'Real customers',
+        b: 'Single model',
+        c: 'Simulated users',
+        e: 'Huge samples',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Generalization'],
+        explanation: 'The 2026 study tested seven LLMs against a validated simulated user, not real stakeholders. The related ontology agent and the 2025 interview bot also used simulated stakeholders. Real users were not tested.'
+    },
+    {
+        setup: 'Adding analogous artifacts nearly doubled NFR F1 in 2026 case studies. Leadership wants it as a company standard.',
+        question: 'How much weight can the NFR F1 result carry?',
+        a: 'Settled fact',
+        b: 'Industry standard',
+        c: 'Limited weight',
+        e: 'Zero weight',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Evidence Weight'],
+        explanation: 'The gains come from small case studies by one research group, with four 2026 LLMs. The baseline came from the same group\'s 2025 study. The finding is graded moderate, so it is a lead, not a standard.'
+    },
+    {
+        setup: 'A vendor cites GPT-4o follow-up interview questions matching human ones to sell an interview tool.',
+        question: 'What limits the GPT-4o follow-up question evidence?',
+        a: 'Many replications',
+        b: 'Uncontrolled design',
+        c: 'Single study',
+        e: 'Multiple models',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Vendor Claims'],
+        explanation: 'The finding comes from two controlled experiments in one 2025 study of GPT-4o. It was not replicated across models. It supports a trial, not a decision on its own.'
+    },
+    {
+        setup: 'A vendor pitches repository probing for each spec-driven phase, citing a 0.15 gain on a 1 to 5 quality scale.',
+        question: 'Who scored quality in that repository probing study?',
+        a: 'Human experts',
+        b: 'End users',
+        c: 'LLM judge',
+        e: 'Test suites',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Judged Scores'],
+        explanation: 'The 2026 study ran 128 runs over 32 features in five repositories, and an LLM judge scored the quality. The gain was 3.0 percent of the scale. The abstract does not name the model, so the score rests on one automated judge.'
+    },
+    {
+        setup: 'Your platform team will evolve agent behavioral specs often. A 2026 study compiled agents from first and evolved specs.',
+        question: 'What stayed high for agents built from evolved specs?',
+        a: 'Success rate',
+        b: 'Token savings',
+        c: 'Regression safety',
+        e: 'Compile speed',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Spec Evolution'],
+        explanation: 'In 24 trials in 2026, success fell from 92 percent for first-version specs to 58 percent for evolved ones. Evolved runs still reached 97 percent regression safety. The method was author-built and the abstract names no model.'
+    },
+    {
+        setup: 'Your org asks how strongly evidence shows that implementation detail makes agent specs decay.',
+        question: 'What kind of evidence backs that spec decay mechanism?',
+        a: 'Randomized trial',
+        b: 'Large benchmark',
+        c: 'Interview study',
+        e: 'Meta-analysis',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Evidence Type'],
+        explanation: 'The decay finding comes from a 2026 interview and repository study, and it is qualitative. The authors state the mechanism as something that may happen. No trial or benchmark measured it.'
+    },
 ];
 
 export default staffQuestions;
