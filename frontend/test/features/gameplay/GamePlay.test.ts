@@ -139,6 +139,18 @@ describe('GamePlay – progress bar rendering', () => {
     expect(wrapper.text()).not.toContain('Questions:');
   });
 
+  // QUIZ-630. The label is 'Senior Developer Quiz' in developer-quiz.definition.ts,
+  // and the trailing "Quiz" is dropped.
+  it('names the quiz beside the question count', async () => {
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).toContain('Senior Developer · Question 1 of 10');
+  });
+
+  it('does not show the ask-question category', async () => {
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).not.toContain('The category is General');
+  });
+
 });
 
 // ---------------------------------------------------------------------------

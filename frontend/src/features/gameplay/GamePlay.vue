@@ -16,6 +16,11 @@ const emit = defineEmits<{
 
 const quizDefinition = quizDefinitionFor(props.questionerType);
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
+// QUIZ-630. Names the quiz beside the progress count, so a player who comes
+// back to the tab knows what they are playing. The trailing "Quiz" repeats
+// what the screen already says. The ask-question `category` is not shown: it
+// is a difficulty tier or an MBTI factor, so it adds noise or leaks the scoring.
+const quizName = quizDefinition.label.replace(/ Quiz$/, '');
 
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
@@ -122,6 +127,8 @@ askQuestion();
     <div class="max-w-2xl mx-auto mb-8">
       <div class="flex justify-between items-baseline mb-2">
         <span class="text-sm font-semibold tabular-nums">
+          {{ quizName }}
+          <span class="font-normal text-text-secondary" aria-hidden="true">·</span>
           Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }}
           <span class="font-normal text-text-secondary">of {{ totalQuestionsNeeded }}</span>
         </span>
