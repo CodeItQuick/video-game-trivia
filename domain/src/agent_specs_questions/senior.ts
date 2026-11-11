@@ -921,6 +921,204 @@ const seniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Error Propagation'],
         explanation: 'A 2026 industry practice report found that upstream errors in research and planning compound across later phases. It recommends front-loaded human review. The finding is practitioner experience without metrics.'
     },
+    {
+        setup: 'Explicit edge-case hints raised edge-case correctness for four 2024 models on HumanEval+.',
+        question: 'Where does the edge-case hint finding not yet reach?',
+        a: 'Weaker models',
+        b: 'Boundary values',
+        c: 'Repository-level tasks',
+        e: 'Negative numbers',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Task Scope'],
+        explanation: 'The 2024 study tested function-level tasks only, so repository-level work is untested. Weaker models gained more, and boundary values and negative numbers gained most. Those are inside the finding, not outside it.'
+    },
+    {
+        setup: 'Your spec requires an unusual error-handling style that opposes what the model does by default.',
+        question: 'How do default-opposing constraints compare with conventional ones?',
+        a: 'Equal compliance',
+        b: 'Higher compliance',
+        c: 'Lower compliance',
+        e: 'Unmeasurable compliance',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Default Opposition'],
+        explanation: 'A 2026 preprint with 11 models found that constraints opposing model defaults failed 10 to 100 percent of the time. Conventional constraints reached 99 percent compliance or more. The constraint itself decides, and compliance was measured with rule-based scoring.'
+    },
+    {
+        setup: 'Your algorithm task states an O(n log n) bound, and the generated solution passes every test.',
+        question: 'What does passing every test say about the stated bound?',
+        a: 'Bound met',
+        b: 'Bound beaten',
+        c: 'Bound unknown',
+        e: 'Bound irrelevant',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Complexity Bound'],
+        explanation: 'A 2025 preprint on Code Contests problems found that a solution can pass every test and still miss the stated complexity bound. Correctness tests do not measure complexity. Profiling, not the test suite, is how the study inferred complexity.'
+    },
+    {
+        setup: 'On a 2026 benchmark of 163 real repository requests, agents resolved about a third. You can fix one stage.',
+        question: 'Which repository-request stage failed most often?',
+        a: 'Environment setup',
+        b: 'Patch formatting',
+        c: 'Requirement recovery',
+        e: 'Test execution',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Stage Priority'],
+        explanation: 'Across Claude Code, Codex and OpenCode with six backends, recovering implicit requirements was the main point of failure, in 24.5 to 46.0 percent of runs. It is one benchmark. A fix to setup or formatting misses the largest loss.'
+    },
+    {
+        setup: 'You want better requirement clarification from a fixed LLM. You can adopt a full coding-agent harness or a clarification method.',
+        question: 'Which choice raised clarification recall more in 2026?',
+        a: 'Agent harness',
+        b: 'Bigger context',
+        c: 'Clarification method',
+        e: 'More retries',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Harness Choice'],
+        explanation: 'A 2026 benchmark found that harnesses did not improve the requirement document over their base LLMs. A 2026 clarification method with the same LLM beat Claude Code and OpenHands on clarification recall and F1. The method targets the questions, and the harness does not.'
+    },
+    {
+        setup: 'Your clarification agent did well against one simulated user persona. You plan to roll it out to all customers.',
+        question: 'What did the 2026 benchmark find across user personas?',
+        a: 'Results held',
+        b: 'Results improved',
+        c: 'Results varied',
+        e: 'Results collapsed',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'User Personas'],
+        explanation: 'The 2026 benchmark used LLM user simulators with personas drawn from real conversations, and results varied with the persona. Better asking also did not translate into a better requirements document. One persona is not enough evidence for every customer.'
+    },
+    {
+        setup: 'A teammate says a fixed list of small steps always beats an agent that plans its own steps.',
+        question: 'What does the Agentless pipeline result support?',
+        a: 'Fixed always wins',
+        b: 'Fixed never wins',
+        c: 'Fixed can win',
+        e: 'Planning always wins',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Fixed Workflows'],
+        explanation: 'Agentless, a fixed three-phase pipeline, had the top SWE-bench Lite score among 2024 open-source agents. So a fixed workflow can win. Other studies found that fixed decomposition did not always help, so the word always goes too far.'
+    },
+    {
+        setup: 'A teammate cites plan search results to justify handing a coding agent one written plan.',
+        question: 'What did the plan search studies actually test?',
+        a: 'Human plan hand-off',
+        b: 'Agent plan review',
+        c: 'Inference-time search',
+        e: 'Single plan prompts',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Search Scope'],
+        explanation: 'The 2024 plan search work used model-written plans inside an inference-time search over many ideas. It did not test a single plan handed to an agent. The gain came from diverse ideas, not from one plan.'
+    },
+    {
+        setup: 'Your backend engineering team cites the 2026 plan mode study before enabling plan mode.',
+        question: 'What limits the plan mode study\'s transfer to your team?',
+        a: 'Too many participants',
+        b: 'Code-only tasks',
+        c: 'End-user participants',
+        e: 'Production metrics',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Study Transfer'],
+        explanation: 'The study had 24 end-user spreadsheet programmers, not professional developers. Its tasks were spreadsheet work, not general code. It is a small lab study, not production data.'
+    },
+    {
+        setup: 'You keep only the agent fixes that pass a generated test reproducing the reported issue.',
+        question: 'Which property of the kept fixes did that filter improve?',
+        a: 'Fix count',
+        b: 'Fix speed',
+        c: 'Fix precision',
+        e: 'Fix size',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Filter Precision'],
+        explanation: 'In 2024, generated reproduction tests used as a filter doubled the precision of SWE-Agent\'s fixes on real GitHub issues. A filter discards candidates, so it cannot raise their count. The agents were GPT-4-era, so the size can differ today.'
+    },
+    {
+        setup: 'AgileGen beat question-asking agents by having the end user complete Gherkin acceptance scenarios.',
+        question: 'Which caveat bounds that Gherkin result?',
+        a: 'Many replications',
+        b: 'Production rollouts',
+        c: 'Author-built system',
+        e: 'Named models',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Single System'],
+        explanation: 'AgileGen, a 2024 TOSEM paper, was one author-built system compared against baselines. The abstract does not name the GPT-era models. It reported 16.4 percent over the best existing method and higher user satisfaction.'
+    },
+    {
+        setup: 'Agents built Java APIs from Gherkin scenarios in two variants. One wrote its own tests, the other got a human suite.',
+        question: 'Which variant did the Gherkin pilot report as better?',
+        a: 'Agent tests',
+        b: 'Human suite',
+        c: 'Neither reported',
+        e: 'Equal results',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Variant Comparison'],
+        explanation: 'The 2026 pilot ran GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro and Grok Code Fast 1 in both variants. The abstract does not compare the two. It reports that agents failed on complex business logic and left security vulnerabilities.'
+    },
+    {
+        setup: 'Agents caught under half of maintainer critiques on RFC design proposals. You wonder whether requirements documents differ.',
+        question: 'How did the best model do on requirements documents?',
+        a: 'Near perfect',
+        b: 'Near zero',
+        c: 'Similar rate',
+        e: 'Far higher',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Beyond RFCs'],
+        explanation: 'The best 2026 agent, GPT-5.4, matched 44.4 percent of RFC critiques. On requirements documents, the best of ten 2026 models found a median 47 percent of expert issues. The about-half rate is not specific to RFCs.'
+    },
+    {
+        setup: 'A teammate trusts the agent\'s own specifications. Many failed audit in a 2026 Claude Opus 4.8 study.',
+        question: 'What was the usual flaw in failed agent specifications?',
+        a: 'Syntax errors',
+        b: 'Over-constraint',
+        c: 'Partial constraint',
+        e: 'Wrong language',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Audit Failures'],
+        explanation: 'Only 56 percent of agent-written specifications passed audit, and the usual failure constrained only part of the behavior. The agent gained nothing over an unaided baseline. The same gap shows up in 2026 method-level postconditions.'
+    },
+    {
+        setup: 'You use an LLM judge to grade model-written specifications instead of running them.',
+        question: 'How many specification failures did the LLM judge miss?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a quarter',
+        e: 'About two thirds',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'LLM Judges'],
+        explanation: 'In 2026, an LLM judge missed 26 percent of specification failures. The best of 15 models passed 20.2 percent of repository-level specification tasks. A judge cannot replace running the specification.'
+    },
+    {
+        setup: 'You must run a weak, cheap model on a fixed architecture spec. You can choose the spec\'s format.',
+        question: 'Which format recovered most of the weak model\'s gap?',
+        a: 'Plain prose',
+        b: 'Bullet lists',
+        c: 'TypeScript contracts',
+        e: 'Longer prose',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Weak Models'],
+        explanation: 'A 2026 study of six models found code-proximate formats such as OpenAPI and TypeScript contracts recovered most of the gap for weaker models. TypeScript contracts raised API route coverage for the weakest model from 33 to 100 percent. Prose and bullet lists are not code-proximate formats.'
+    },
+    {
+        setup: 'Your team maintains a large legacy system and wants to adopt spec-driven agent work.',
+        question: 'Where did a practice report advise legacy teams to start?',
+        a: 'Legacy core',
+        b: 'Bug backlog',
+        c: 'New features',
+        e: 'Each module',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Legacy Adoption'],
+        explanation: 'A 2026 four-project practice report with a legacy case recommends starting with new features. A 2026 interview study found practitioners apply spec-driven work selectively, mainly to new features. The evidence is qualitative.'
+    },
+    {
+        setup: 'A 2026 study measured how badly outdated comments misled code generation across many functions.',
+        question: 'Which factor changed how much stale comments misled generation?',
+        a: 'Author names',
+        b: 'Commit dates',
+        c: 'Task complexity',
+        e: 'Line endings',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Effect Size'],
+        explanation: 'The 2026 study found outdated comments biased completions toward historical implementations. The effect varied with signature length and task complexity. The study covered comments, not full specification documents.'
+    },
 ];
 
 export default seniorQuestions;

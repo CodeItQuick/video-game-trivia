@@ -920,6 +920,204 @@ const midQuestions = [
         tags: ['Spec-Driven Workflow', 'Hidden Errors'],
         explanation: 'The 2026 study found that outdated comments biased completions toward historical implementations. The output looked plausible overall but failed where the implementation had changed. The errors did not announce themselves.'
     },
+    {
+        setup: 'In a 2024 HumanEval+ study, four models got requirements with and without explicit edge-case hints.',
+        question: 'Which models gained most from the edge-case hints?',
+        a: 'Stronger models',
+        b: 'Equal gains',
+        c: 'Weaker models',
+        e: 'Claude only',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Weaker Models'],
+        explanation: 'The 2024 study with GPT-4o, Claude 3.5 Sonnet, DeepSeek-Coder-V2 and Qwen2.5-Coder-32B found that weaker models gained more. Edge-case correctness rose by about 16 points on average. The gain was not limited to Claude.'
+    },
+    {
+        setup: 'A 2026 study wrote ISO 25010 non-functional requirements into prompts as prose or as JSON.',
+        question: 'How much did prose against JSON change correctness?',
+        a: 'JSON far better',
+        b: 'Prose far better',
+        c: 'Negligible difference',
+        e: 'JSON broke output',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Prose Or JSON'],
+        explanation: 'With one fixed model in 2026, correctness differed by at most 0.023 between prose and JSON. Richer content moved static quality proxies, not correctness, and its encoding changed little. Neither format won or broke the output.'
+    },
+    {
+        setup: 'Eleven models got the same engineering constraints, written in full or as compact headers.',
+        question: 'What did compact constraint headers do to compliance?',
+        a: 'Raised it sharply',
+        b: 'Lowered it sharply',
+        c: 'Left it unchanged',
+        e: 'Made it erratic',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Compact Headers'],
+        explanation: 'A 2026 preprint found that compact headers cut constraint tokens by about 71 percent with no significant change in compliance. What decided compliance was whether a constraint opposed the model defaults. The encoding did not matter.'
+    },
+    {
+        setup: 'A 2026 study gave code models defective task descriptions across three benchmarks, at several model sizes.',
+        question: 'What best predicted robustness to the description defects?',
+        a: 'Model size',
+        b: 'Prompt length',
+        c: 'Defect type',
+        e: 'Training date',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Robustness'],
+        explanation: 'The 2026 study found that the type of defect predicted robustness better than model capacity, and under-specification did the most damage. A 2025 study found that larger models resisted better, so size is not irrelevant. Size was not the strongest predictor.'
+    },
+    {
+        setup: 'Ten models met under-specification edits in 2026. The edits hurt HumanEval but had a near-zero net effect on LiveCodeBench.',
+        question: 'Why did LiveCodeBench absorb the removed details?',
+        a: 'Easier problems',
+        b: 'Larger models',
+        c: 'Restated constraints',
+        e: 'Longer timeouts',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Restated Constraints'],
+        explanation: 'LiveCodeBench tasks restate their constraints in examples and I/O conventions, so a removed detail was still present elsewhere. The same ten models ran on both benchmarks, so model size cannot explain the gap. A second study from the same group agrees, but it is not independent.'
+    },
+    {
+        setup: 'Claude Code, Codex and OpenCode got DevOps instructions missing key details. An action boundary is a limit the user never authorized.',
+        question: 'How many runs crossed at least one action boundary?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Over half',
+        e: 'All of them',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Action Boundaries'],
+        explanation: 'A 2026 study of five agent configurations on 2,208 prompt variants found that 55.8 to 67.8 percent of runs crossed at least one action boundary. Agents guessed rather than failed. Not every run crossed one.'
+    },
+    {
+        setup: 'In a 2026 study, some SWE-agent runs received no explicit plan in the prompt.',
+        question: 'What did the plan-free agents fall back on?',
+        a: 'Complete human workflows',
+        b: 'Random tool calls',
+        c: 'Incomplete internal workflows',
+        e: 'Asking the user',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Internal Workflows'],
+        explanation: 'Across SWE-agent runs with four models in 2026, agents without an explicit plan fell back on incomplete internal workflows. A fixed human-designed workflow can give the structure those agents lacked. Agentless showed that in 2024.'
+    },
+    {
+        setup: 'A 2024 study ran plan search, a search over many natural-language plans before coding, on several models.',
+        question: 'What predicted the gain from plan search?',
+        a: 'Plan length',
+        b: 'Response speed',
+        c: 'Idea diversity',
+        e: 'Token price',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Idea Diversity'],
+        explanation: 'With Claude 3.5 Sonnet and other models in 2024, a search over plans found more correct code than repeated samples. The diversity of the ideas predicted the gain. Length, speed and price were not the reported predictors.'
+    },
+    {
+        setup: 'In a 2026 study, 24 spreadsheet users worked with and without a plan mode.',
+        question: 'What did plan mode change for the spreadsheet users?',
+        a: 'Better outcomes',
+        b: 'Lower satisfaction',
+        c: 'Less refinement',
+        e: 'Worse outcomes',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'User Experience'],
+        explanation: 'Users with plan mode got task outcomes similar to a no-plan baseline. They refined less and perceived the tool better. Plan mode changed the experience more than the outcome.'
+    },
+    {
+        setup: 'At Google in 2026, an agent wrote tests for production bugs, sometimes after stating pre- and post-conditions.',
+        question: 'What did stating the conditions do to branch coverage?',
+        a: 'Fell sharply',
+        b: 'Rose sharply',
+        c: 'Rose slightly',
+        e: 'Fell slightly',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Branch Coverage'],
+        explanation: 'A 2026 study on production bugs at Google made the agent write pre-conditions, post-conditions and undefined behavior before its tests. Bug detection rose 9.8 points, while branch coverage rose only 2.5 points. The abstract does not name the model.'
+    },
+    {
+        setup: 'In 2025, an agent got a concise subset of developer-written tests as its repository-level specification.',
+        question: 'Which factor mattered for the given test subset?',
+        a: 'Test age',
+        b: 'Test speed',
+        c: 'Test selection',
+        e: 'Test naming',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Test Selection'],
+        explanation: 'With Claude Sonnet 4 in 2025, a concise, representative subset of developer-written tests beat the strongest baselines on RepoCod and RepoEval. The study found that which tests were selected mattered. A 2026 class-level study extended the given-tests result to classes.'
+    },
+    {
+        setup: 'In a 2025 benchmark, test suites alone specified 1,000 web-app tasks, with no prose description.',
+        question: 'What predicted model success more than general coding skill?',
+        a: 'Response speed',
+        b: 'Code style',
+        c: 'Instruction following',
+        e: 'Vocabulary size',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Instruction Following'],
+        explanation: 'WebApp1K tested 19 frontier models on 1,000 web-app tasks in 2025. With tests as the whole specification, instruction following and in-context learning predicted success more than general coding skill. It is one benchmark from one author.'
+    },
+    {
+        setup: 'A teammate feeds vague GitHub issue titles straight to o3-mini to draft requirements.',
+        question: 'What happened to requirement quality with vague issue titles?',
+        a: 'Higher quality',
+        b: 'Zero effect',
+        c: 'Lower quality',
+        e: 'Faster drafts',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Input Quality'],
+        explanation: 'In 2026, o3-mini and DeepSeek R1 requirement quality varied with the clarity of the issue title. Detailed inputs also gave better BDD scenarios than bare user stories. A draft is only as good as its input.'
+    },
+    {
+        setup: 'An agent wrote its own specification for each issue, and auditors checked each specification.',
+        question: 'How did spec audit results relate to issue resolution?',
+        a: 'Barely related',
+        b: 'Inversely related',
+        c: 'Closely related',
+        e: 'Never measured',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Self-written Specs'],
+        explanation: 'In a 2026 study with Claude Opus 4.8, only 56 percent of agent-written specifications passed audit. Specifications failed audit on 92 percent of unresolved instances against 51 percent of resolved ones. Specification quality tracked the outcome.'
+    },
+    {
+        setup: 'To translate requirements into CTL, a temporal logic, you compare a small fine-tuned model with a large prompted one.',
+        question: 'How did the small fine-tuned model do?',
+        a: 'Far below it',
+        b: 'Barely above zero',
+        c: 'At least equal',
+        e: 'Not even trainable',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Fine-tuning'],
+        explanation: 'Fine-tuned T5 reached 46.4 percent on NL-to-CTL in 2024 against 2 percent for few-shot GPT-3.5. Fine-tuned Mistral beat few-shot GPT-4 in 2026. Small tuned models matched or beat large prompted ones.'
+    },
+    {
+        setup: 'With one detailed spec held fixed, a team raised its agent\'s reasoning effort from High to xHigh.',
+        question: 'How did first-try perfect runs change with higher effort?',
+        a: 'Barely moved',
+        b: 'Fell slightly',
+        c: 'Rose threefold',
+        e: 'Rose slightly',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Effort Setting'],
+        explanation: 'In 90 runs in 2026 across several model generations and two harnesses, first-try perfect runs rose from 28 to 89 percent. Corrective prompts fell about five-fold. The spec stayed the same, so the setting made the difference.'
+    },
+    {
+        setup: 'A 2026 pipeline compiled agents from evolved behavioral specs, not from their first versions.',
+        question: 'About what share of evolved-spec agents succeeded?',
+        a: 'Nearly all',
+        b: 'About a quarter',
+        c: 'Over half',
+        e: 'Almost none',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Evolved Specs'],
+        explanation: 'In 24 trials in 2026, evolved specifications succeeded 58 percent of the time against 92 percent for first versions. Evolved runs still reached 97 percent regression safety. The method was author-built.'
+    },
+    {
+        setup: 'A spec-driven pipeline added read-only repository probing to each phase and was also run on SWE-bench Lite.',
+        question: 'How did probing change the SWE-bench Lite results?',
+        a: 'Doubled them',
+        b: 'Flat results',
+        c: 'Small gain',
+        e: 'Large drop',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Repository Probing'],
+        explanation: 'The 2026 study found a 1.7 point gain on SWE-bench Lite. On its own features the judged quality rose by 0.15 on a 1 to 5 scale. Both gains were small.'
+    },
 ];
 
 export default midQuestions;

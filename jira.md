@@ -55,7 +55,7 @@
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
@@ -22613,6 +22613,19 @@ Measured on 2026-11-01, before any change:
 | Claims | **48**: 4 `strong`, 34 `moderate`, 8 `folklore` |
 | Keyable claims | **38** |
 
+**E37 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 128 rows at L4,
+with 111 keyable, 14 folklore and 3 contested. It started at 38 keyable and
+8 folklore, and seven research passes ran 38 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **3.60 questions a claim**
+over 111 keyed claims. 46 of the 360 new questions record a folklore
+distractor. All three sharpening gates read 0 on all 400 questions. Four
+reviewers read every new key against its claim before the rounds were
+appended, and the review fixed 54 questions, 12 of them wrong keys. Three
+claims sit at the ceiling of five. **Plans & Decomposition is nearest its
+ceiling**, with 18 free slots over 17 claims. It is where the next pass on
+this bank starts, and it needs research first.
+
 The tier order is junior, mid, senior, staff, which is the order
 `AgentSpecsQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
 extreme. The ledger sits at L2 and its claims spread over every candidate
@@ -23065,8 +23078,37 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-486 · Grow the Agent Specs & Planning bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-485
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to exactly 400,
+100 a tier. The citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 400. 8 of the 72 record a folklore
+distractor. The floor ratchets to 66. Domain 643, server 331 and frontend
+959 passing.
+
+**The key review read happened before any round was appended.** Four
+reviewers, none of whom wrote the questions they read, read every option of
+all 360 new questions against its ledger row. They failed 54 and fixed each
+in place in the batch: 12 wrong keys, 12 defensible distractors, 19
+explanations that said more than the row, 9 setups that left out the regime
+the claim needs, and 2 option-shape faults. One question moved its key from
+`-105` to `-126`, the claim that measured what it asks. A gate pass after the
+fixes changed 14 more questions in form only, no key touched.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 15 | 19 | 15 | 17 | 66 |
+| Gaps & Clarification | 19 | 16 | 15 | 17 | 67 |
+| Plans & Decomposition | 17 | 16 | 18 | 16 | 67 |
+| Acceptance Criteria & Tests | 17 | 18 | 17 | 15 | 67 |
+| Drafting & Reviewing Specs | 16 | 16 | 17 | 18 | 67 |
+| Spec-Driven Workflow | 16 | 15 | 18 | 17 | 66 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E37 row
@@ -26066,7 +26108,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
-| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
 | QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth           | P3 | Yes       |
 | QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth           | P2 | Yes       |

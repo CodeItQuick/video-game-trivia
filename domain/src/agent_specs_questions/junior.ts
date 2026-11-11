@@ -921,6 +921,204 @@ const juniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Doc Updates'],
         explanation: 'A 2026 study found models detect drift far better when the document changes. When only the code changed, detection fell by 21 to 43 points. Code-side drift is the kind the agent tends to miss.'
     },
+    {
+        setup: 'A teammate describes each module of the billing app in loose paragraphs before the agent runs.',
+        question: 'What format change makes the billing app code more stable?',
+        a: 'Longer paragraphs',
+        b: 'Casual wording',
+        c: 'Structured pseudocode',
+        e: 'Fewer modules',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Pseudocode'],
+        explanation: 'A 2026 study with GPT-5, DeepSeek-V3.1 and Qwen-3.7 on five medium projects compared specification forms. Fine-grained structured pseudocode gave more stable, higher-quality code than natural language. Longer or more casual paragraphs keep the weaker form.'
+    },
+    {
+        setup: 'Your product manager wants to hand the agent the stakeholder memo about exports, unchanged.',
+        question: 'What should you do with the export memo first?',
+        a: 'Run it unchanged',
+        b: 'Drop the details',
+        c: 'Rewrite with structure',
+        e: 'Add a deadline',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Issue Rewrite'],
+        explanation: 'Four independent studies in 2025 and 2026 found that rewriting an underspecified issue into a structured, information-rich statement raised resolved issues. Practitioners also found stakeholder requirements too abstract to hand over as they are. Shortening or flagging the memo adds nothing the agent needs.'
+    },
+    {
+        setup: 'Your agent keeps putting database calls in the UI layer of your app.',
+        question: 'What input most helps the agent respect your app layers?',
+        a: 'Longer prompt',
+        b: 'Stricter tone',
+        c: 'Architecture document',
+        e: 'Faster model',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Architecture Doc'],
+        explanation: 'A 2026 case study gave a coding agent the architecture document as a first-class input. Architectural conformance of the generated code improved substantially. Length, tone or speed do not tell the agent where each layer ends.'
+    },
+    {
+        setup: 'You remove one constraint from a LiveCodeBench-style task description. Its examples and I/O conventions restate that constraint.',
+        question: 'What happens to code correctness on that redundant description?',
+        a: 'Sharp drop',
+        b: 'Total failure',
+        c: 'Little change',
+        e: 'Large rise',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Redundancy'],
+        explanation: 'A 2026 study of ten models found that under-specification edits that hurt HumanEval had a near-zero net effect on LiveCodeBench. Examples, constraints and I/O conventions restated what was removed. Some removals raised correctness a little, but no large rise was seen.'
+    },
+    {
+        setup: 'On web and household tasks, agents judged ambiguity and chose actions in one step. A prompt split the two judgments apart.',
+        question: 'What did the split do to decisions to ask?',
+        a: 'Got worse',
+        b: 'Stayed flat',
+        c: 'Got better',
+        e: 'Stopped asking',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Split Decisions'],
+        explanation: 'A 2026 study split request uncertainty from action confidence and raised clarification F1 over two baselines, averaged across five models on ALFWorld. A separate 2026 scaffold for SWE-bench saved its questions for complex issues. The household result is not from code.'
+    },
+    {
+        setup: 'Your agent can ask one question about an underspecified issue. It lists five missing details.',
+        question: 'Which missing detail does the agent ask about?',
+        a: 'The first listed',
+        b: 'The longest one',
+        c: 'The success-critical one',
+        e: 'The random one',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'First Question'],
+        explanation: 'A 2026 study trained an 8B clarification module on which missing information predicts success. It matched GPT-5\'s resolution rate while asking 41 percent fewer questions. Order, length or chance do not decide which detail matters.'
+    },
+    {
+        setup: 'A three-phase pipeline (locate, repair, validate) fixes issues without letting the model choose its next action.',
+        question: 'How did the pipeline rank among 2024 open-source agents?',
+        a: 'Lowest score',
+        b: 'Middle of pack',
+        c: 'Highest score',
+        e: 'Did not finish',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Fixed Pipeline'],
+        explanation: 'Agentless, a fixed three-phase workflow, had the highest SWE-bench Lite score among open-source agents in 2024, at 32 percent and 0.70 dollars per issue. A fixed human-designed workflow can beat an agent that plans its own steps.'
+    },
+    {
+        setup: 'You can sample a solution 200 times, or first search over many different natural-language plans.',
+        question: 'Which approach found more correct competition solutions?',
+        a: 'Repeated sampling',
+        b: 'Single sample',
+        c: 'Plan search',
+        e: 'Shorter prompts',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Plan Search'],
+        explanation: 'In 2024, Claude 3.5 Sonnet with plan search reached 77 percent pass@200 on LiveCodeBench, against 60.6 percent for repeated sampling. The diversity of the ideas predicted the gain. One sample and shorter prompts do not explore more ideas.'
+    },
+    {
+        setup: 'A teammate says turning on plan mode will make users finish spreadsheet tasks better.',
+        question: 'How did plan mode change spreadsheet task outcomes?',
+        a: 'Much better results',
+        b: 'Much worse results',
+        c: 'Similar results',
+        e: 'Perfect results',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Plan Mode'],
+        explanation: 'In a 2026 study of 24 end-user spreadsheet programmers, a plan mode gave outcomes similar to a no-plan baseline. Users refined less and rated the tool better. The belief that any plan helps did not hold for outcomes.'
+    },
+    {
+        setup: 'You add preconditions and postconditions, what must hold before and after each method, to a class-level spec.',
+        question: 'Which models gained most from the explicit conditions?',
+        a: 'Larger models',
+        b: 'Neither group',
+        c: 'Smaller models',
+        e: 'Mid-sized models',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Explicit Conditions'],
+        explanation: 'A 2025 study had six LLMs build one medium-complexity system. Explicit preconditions and postconditions significantly raised pass rates, more in Python than in C++. The smaller models gained the most.'
+    },
+    {
+        setup: 'A tester model writes tests from your behavioral contract, and the coding agent commits candidates against them.',
+        question: 'What should you do with those contract tests each commit?',
+        a: 'Freeze them once',
+        b: 'Remove failing ones',
+        c: 'Regenerate them',
+        e: 'Bypass them',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Test Regeneration'],
+        explanation: 'A 2026 experiment on a stateful key-value store regenerated tests against each committed candidate from a human-written behavioral contract. It ended with lower failure rates than tests generated once by the same model. A fixed set lets the agent leave behavior unimplemented.'
+    },
+    {
+        setup: 'Your agent will build a repository feature. You can describe it in prose, or hand it selected developer tests.',
+        question: 'Which input beat the strongest baselines for Claude Sonnet 4?',
+        a: 'Prose only',
+        b: 'Code comments',
+        c: 'Selected tests',
+        e: 'Commit history',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Tests As Input'],
+        explanation: 'In 2025, Claude Sonnet 4 got a concise, representative subset of developer-written tests as its specification. It beat the strongest baselines on RepoCod and RepoEval. Which tests were selected mattered.'
+    },
+    {
+        setup: 'An LLM writes postconditions, checks that must hold after a function runs. They all pass on your correct code.',
+        question: 'What do these postconditions often fail to catch?',
+        a: 'Correct inputs',
+        b: 'Passing tests',
+        c: 'Buggy code',
+        e: 'Valid outputs',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Postconditions'],
+        explanation: 'Five 2026 LLMs on 420 tasks wrote postconditions that were more often correct than complete. They held on correct code but missed many defective implementations. Passing on correct code says little about catching bugs.'
+    },
+    {
+        setup: 'A teammate says writing the specification is the easy part, so the agent can write it first.',
+        question: 'What share of spec tasks did the best model pass?',
+        a: 'Most of them',
+        b: 'Nearly every one',
+        c: 'About a fifth',
+        e: 'About a half',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Spec Writing'],
+        explanation: 'In 2026, the best of 15 models passed 20.2 percent of repository-level executable specification tasks. Writing the specification was harder than writing the code. Model-written formal specifications also left out input assumptions.'
+    },
+    {
+        setup: 'An agent reviews your design proposal, an RFC, and reports no problems.',
+        question: 'What is your next move with the RFC?',
+        a: 'Merge the proposal',
+        b: 'Skip the meeting',
+        c: 'Add human reviewers',
+        e: 'Drop the review',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'RFC Review'],
+        explanation: 'In 2026 tasks from Kubernetes, React, Rust, TVM and vLLM RFCs, the best agent, GPT-5.4, matched 44.4 percent of maintainer critiques. A clean agent review leaves most deficiencies unfound. Human reviewers are still needed.'
+    },
+    {
+        setup: 'An AI tool drafts a spec file for your new feature in seconds.',
+        question: 'What do most authors do with an AI-drafted spec?',
+        a: 'Ship it unread',
+        b: 'Discard it',
+        c: 'Curate it',
+        e: 'Hand-rewrite it',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'AI Drafting'],
+        explanation: 'A 2026 census of public repositories found specifications more often drafted by an AI tool and then curated than written by hand. Authors keep the draft and edit it. They neither ship it unread nor throw it away.'
+    },
+    {
+        setup: 'A teammate expects a finished spec to let the agent run alone with few further prompts.',
+        question: 'About how many turns did spec-driven agent conversations average?',
+        a: 'One or two',
+        b: 'About five',
+        c: 'About forty',
+        e: 'Over two hundred',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Conversation Turns'],
+        explanation: 'A 2026 practice report of 77 agent conversations found they averaged 41 turns. The report refutes the push-button automation story. Spec-first work moves effort upstream rather than removing it.'
+    },
+    {
+        setup: 'You plan to add a testing tool to the agent harness that builds your app from a detailed spec.',
+        question: 'What did that testing tool add in a 2026 study?',
+        a: 'Better function',
+        b: 'Fewer bugs',
+        c: 'Only cost',
+        e: 'Faster runs',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Harness Tools'],
+        explanation: 'In 90 runs in 2026 that built one app from one detailed specification, a testing tool raised cost by 42 to 68 percent with no functional gain. Raising reasoning effort was what improved the results.'
+    },
 ];
 
 export default juniorQuestions;

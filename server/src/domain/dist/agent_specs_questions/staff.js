@@ -924,5 +924,203 @@ const staffQuestions = [
         tags: ['Spec-Driven Workflow', 'Parallel Agents'],
         explanation: 'In a 2026 study with Claude Sonnet and Haiku, two agents with the full specification reached 58 percent integration accuracy against 89 for one agent. Coordination cost and information asymmetry explain the gap.'
     },
+    {
+        setup: 'Your org wants rich ISO 25010 non-functional requirements in specs to raise test pass rates.',
+        question: 'What did rich non-functional requirements reliably improve?',
+        a: 'Functional correctness',
+        b: 'Extended test passes',
+        c: 'Static quality proxies',
+        e: 'Nothing measurable',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'NFR Targets'],
+        explanation: 'With one fixed model in 2026, rich ISO/IEC 25010 content improved static quality proxies and reduced sensitivity to wording. It did not reliably improve functional correctness. For error handling, the extended-test pass rate fell.'
+    },
+    {
+        setup: 'Your compliance dashboard asks each model whether it followed the engineering constraints in the spec.',
+        question: 'How did model self-assessments compare with rule-based scoring?',
+        a: 'Matched closely',
+        b: 'Understated compliance',
+        c: 'Overstated compliance',
+        e: 'Refused to answer',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Self-Assessment'],
+        explanation: 'A 2026 preprint with 11 models found that model self-assessments overstated compliance against rule-based scoring. A dashboard built on self-reports will look better than the code. Score constraints with rules, not with the model.'
+    },
+    {
+        setup: 'A 2024 study used in-context and refinement methods to push generated code toward efficiency.',
+        question: 'What did the efficiency push do to functional correctness?',
+        a: 'Raised it',
+        b: 'Left it flat',
+        c: 'Mostly lowered',
+        e: 'Doubled it',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Efficiency Push'],
+        explanation: 'The 2024 study found that these methods moderately raised efficiency and mostly lowered functional correctness. A 2025 preprint agrees that leaders on correctness do not lead on meeting stated complexity. Efficiency and correctness trade against each other here.'
+    },
+    {
+        setup: 'Your agent evaluation rewards agents for asking more clarifying questions per task.',
+        question: 'Why is ask rate a poor clarification metric?',
+        a: 'Questions are rare',
+        b: 'Users skip questions',
+        c: 'Needless questions score',
+        e: 'Rates never vary',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Ask Rate'],
+        explanation: 'Studies in 2026 found that agents misjudge when to ask, and permissive instructions caused over-asking on clear tasks. A metric that rewards asking rewards that failure. It also hides vague questions, which prompting alone produced.'
+    },
+    {
+        setup: 'A team cites the finding that better clarifying questions did not yield better requirements documents.',
+        question: 'How much evidence backs the clarifying-questions finding?',
+        a: 'Five studies',
+        b: 'A meta-analysis',
+        c: 'One study',
+        e: 'No studies',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Single Study'],
+        explanation: 'The finding comes from one 2026 benchmark of six LLMs with LLM-based user simulators. Results also varied with the simulated user\'s persona. It is one study.'
+    },
+    {
+        setup: 'Your internal benchmark puts one ambiguity in each task. Real tickets often carry several ambiguities.',
+        question: 'What happens to clarification as ambiguities per task rise?',
+        a: 'Improves',
+        b: 'Holds steady',
+        c: 'Falls sharply',
+        e: 'Varies randomly',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Ambiguity Load'],
+        explanation: 'On a 2026 interactive benchmark built from real programming tasks, clarification fell sharply as ambiguities per task rose. A one-ambiguity benchmark overstates how agents handle real tickets. ClarEval found the same gap between coding skill and clarification.'
+    },
+    {
+        setup: 'Your org weighs an autonomous coding agent against Agentless, a cheap fixed pipeline from 2024.',
+        question: 'What limits the Agentless comparison for your decision?',
+        a: 'Missing cost data',
+        b: 'Missing pass rate',
+        c: 'Open-source rivals only',
+        e: 'Single human rater',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Comparison Scope'],
+        explanation: 'Agentless reported 32 percent on SWE-bench Lite at 0.70 dollars per issue, so cost data exists. Its comparison was against 2024 open-source agents only. Newer or commercial agents were not in that comparison.'
+    },
+    {
+        setup: 'Using Claude 3.5 Sonnet on LiveCodeBench, a report sets plan search at 200 tries against plain sampling at one try.',
+        question: 'What flaw does that plan search comparison have?',
+        a: 'Different model versions',
+        b: 'Mismatched benchmarks',
+        c: 'Unequal attempt budgets',
+        e: 'Too many problems',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Attempt Budgets'],
+        explanation: 'Plan search reached 77.0 percent pass@200 on LiveCodeBench in 2024, against 60.6 percent for repeated sampling at the same budget. The pass@1 figure was 41.4 percent. A fair comparison holds the number of tries equal.'
+    },
+    {
+        setup: 'Leadership judges the new plan mode only by user satisfaction surveys from spreadsheet users.',
+        question: 'What do plan mode satisfaction scores hide?',
+        a: 'Large outcome gains',
+        b: 'Lower user trust',
+        c: 'Unchanged task outcomes',
+        e: 'More refinement work',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Satisfaction Surveys'],
+        explanation: 'In the 2026 study of 24 spreadsheet users, plan mode improved perception and reduced refinement. Task outcomes stayed similar to the no-plan baseline. Satisfaction alone suggests a gain that the outcomes did not show.'
+    },
+    {
+        setup: 'Class-level test-driven generation gained 12 to 26 points in one 2026 study.',
+        question: 'Which feature of that class-level study limits it?',
+        a: 'Single model',
+        b: 'Missing baseline',
+        c: 'Own framework',
+        e: 'Toy functions',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Author Framework'],
+        explanation: 'ClassEval-TDD, 2026, tested eight LLMs on a cleaned class-level benchmark against the best direct-generation strategy. It is one study with an author-built framework. The abstract does not name the models.'
+    },
+    {
+        setup: 'TDD-Agent beat baselines on LiveCodeBench and RepoEval by writing tests first, then refining code and tests together.',
+        question: 'What does the TDD-Agent abstract leave out?',
+        a: 'Benchmark names',
+        b: 'Test-first order',
+        c: 'Effect size',
+        e: 'Effect direction',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Missing Effect Size'],
+        explanation: 'TDD-Agent, 2026, beat reasoning-only prompting on LiveCodeBench and retrieval and agent baselines on RepoEval. The abstract gives the direction, not the size, and names no model. The refinement also raised the tests\' coverage and mutation scores.'
+    },
+    {
+        setup: 'A 2026 pilot found that Gherkin-specified Java APIs built by GPT-5 and Claude Sonnet 4.5 carried security vulnerabilities.',
+        question: 'What should your org add before shipping such APIs?',
+        a: 'Nothing extra',
+        b: 'Faster models',
+        c: 'Security review',
+        e: 'Fewer scenarios',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Security Review'],
+        explanation: 'A 2026 pilot with four agents, including GPT-5 and Claude Sonnet 4.5, on Java APIs found security vulnerabilities and code-quality issues in the generated code. Agents also failed on complex business logic. Passing Gherkin scenarios does not show that an API is safe.'
+    },
+    {
+        setup: 'On 581 Verus formal verification tasks in 2026, several frontier models wrote specifications.',
+        question: 'How much did frontier models differ on Verus specifications?',
+        a: 'Identical scores',
+        b: 'Random noise',
+        c: 'Wide spread',
+        e: 'Perfect scores',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Model Spread'],
+        explanation: 'Gemini 3.1 Pro reached 77.8 percent while other frontier models scored 51.1 to 57.8 percent. Model choice mattered a lot for specification writing. Even the best model fell short on many tasks.'
+    },
+    {
+        setup: 'A 2026 benchmark scored agents on finding maintainer critiques in historical RFC reviews.',
+        question: 'What limits the RFC critique benchmark?',
+        a: 'Live execution',
+        b: 'Many benchmarks',
+        c: 'Zero execution',
+        e: 'Synthetic proposals',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Benchmark Limits'],
+        explanation: 'The benchmark used RFCs from Kubernetes, React, Rust, TVM and vLLM, so the proposals were real. It is one benchmark, without execution feedback. A similar about-half rate on requirements documents adds support.'
+    },
+    {
+        setup: 'Your organization plans to have LLMs write most of the product backlog\'s user stories.',
+        question: 'Which user story risk does the evidence flag?',
+        a: 'Worse fluency',
+        b: 'Worse formatting',
+        c: 'Less diversity',
+        e: 'Lower coverage',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Backlog Risk'],
+        explanation: 'In 2025 and 2026 studies, LLM stories matched humans on coverage, style, fluency and format. They were less diverse and met acceptance criteria less often. The gap held whatever the model\'s size.'
+    },
+    {
+        setup: 'Agents built standard-based systems of 1,000 to 10,000 lines. Your org must decide where to invest in agent tooling.',
+        question: 'What became the bottleneck as those codebases grew?',
+        a: 'Code writing',
+        b: 'Test runtime',
+        c: 'Code reading',
+        e: 'Spec drafting',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Code Reading'],
+        explanation: 'In the 2026 MoonBit study, agents worked from an authoritative standard and a fixed API scaffold. As codebases grew, code reading, not writing, became the bottleneck. The specs were given, so drafting was not the limit.'
+    },
+    {
+        setup: 'Your org benchmarks drift detectors only on faults injected into the documentation.',
+        question: 'What does that doc-only drift benchmark overstate?',
+        a: 'Token cost',
+        b: 'Response latency',
+        c: 'Code-side detection',
+        e: 'Doc length',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Benchmark Validity'],
+        explanation: 'A 2026 study of seven LLMs found documentation faults detected at 67 to 94 percent. Detection fell by 21 to 43 points when only the implementation changed. A doc-only benchmark hides that drop.'
+    },
+    {
+        setup: 'Your CTO mandates a full spec for every change, including one-line hotfixes.',
+        question: 'How does the hotfix spec mandate compare with observed practice?',
+        a: 'Matches it',
+        b: 'Narrower than it',
+        c: 'Broader than it',
+        e: 'Predates it',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Spec Mandates'],
+        explanation: 'A 2026 study of 21 interviews, Reddit threads and 266 repositories found practitioners apply spec-driven development selectively, mainly to new features. A mandate for every change goes beyond that. The evidence is qualitative.'
+    },
 ];
 exports.default = staffQuestions;
