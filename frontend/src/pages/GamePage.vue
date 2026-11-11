@@ -7,6 +7,8 @@ import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
+import { startQuiz } from '../start-quiz';
+import { useAuthSession } from '../auth-session';
 import { lessonLinkFromLocation } from '../lesson-link';
 import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
 
@@ -56,6 +58,8 @@ const activeNavItem = requestedTrack ?? '';
 
 /** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
 const notice = ref<string | null>(null);
+/** QUIZ-628. Why "Play this branch again" did not start. Cleared by any start. */
+const replayError = ref<string | null>(null);
 
 const onGameCreated = (
   newSessionId: string,
@@ -68,6 +72,7 @@ const onGameCreated = (
   // QUIZ-155. Carried onto the sitting rather than shown on the page that
   // starts it: that page is replaced the moment the sitting begins.
   notice.value = newNotice ?? null;
+  replayError.value = null;
 };
 
 const onGameOver = (mmr: number, correct: number) => {
@@ -86,6 +91,25 @@ const onRestart = () => {
   finalMMR.value = 0;
   sessionId.value = '';
   questionerType.value = quizRegistry[0]?.id || '';
+};
+
+/**
+ * QUIZ-628. The same quiz again, through the path a branch start takes. Topic
+ * picks from the first start are not carried: the track held them, not this.
+ */
+const session = useAuthSession();
+
+const onReplay = async () => {
+  replayError.value = null;
+  const type = questionerType.value;
+  const started = await startQuiz(props.hostAddress, type, [], await session.token());
+  if (!started.sessionId) {
+    replayError.value = started.error;
+    return;
+  }
+  gameOver.value = false;
+  finalMMR.value = 0;
+  onGameCreated(started.sessionId, type, started.notice);
 };
 
 // The open track returns to its page. Another track is a new URL, since the
@@ -144,6 +168,10 @@ const handleBackToGame = () => {
             @quit="onRestart"
           />
 
+          <div v-if="replayError && gameOver" id="replay-error" class="error-banner" role="alert">
+            <span>{{ replayError }}</span>
+          </div>
+
           <!-- Game Over Screen -->
           <GameOver
             v-if="gameInstance && gameOver"
@@ -153,6 +181,7 @@ const handleBackToGame = () => {
             :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @restart="onRestart"
+            @replay="onReplay"
           />
         </div>
 

@@ -14,6 +14,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   restart: [];
+  replay: [];
 }>();
 
 const showStatistics = ref(false);
@@ -51,7 +52,7 @@ const heading = computed(() =>
     />
 
     <!-- One primary action. Reviewing the answers is what the sitting was for,
-         so it takes the accent; the other two stay neutral. -->
+         so it takes the accent; the others stay neutral. -->
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
@@ -75,6 +76,16 @@ const heading = computed(() =>
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
         Back to the track
+      </button>
+
+      <!-- QUIZ-628. A new sitting of the same quiz, without the trip back. -->
+      <button
+        type="button"
+        id="play-again"
+        @click="emit('replay')"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+      >
+        Play this branch again
       </button>
     </div>
 

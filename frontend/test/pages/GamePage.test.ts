@@ -1,6 +1,11 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
+import { startQuiz } from '../../src/start-quiz';
+
+// QUIZ-628. "Play this branch again" starts through the same call a branch
+// does. Mocked here, so a test says what the server answered.
+vi.mock('../../src/start-quiz', () => ({ startQuiz: vi.fn() }));
 
 // Stub every child so tests only exercise GamePage.vue's own state machine.
 // Each stub declares the same emits as its real counterpart so we can
@@ -46,7 +51,7 @@ vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
     props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType'],
-    emits: ['restart'],
+    emits: ['restart', 'replay'],
     template: '<div data-testid="game-over" />',
   },
 }));
@@ -280,6 +285,51 @@ describe('GamePage - restart returns to the track', () => {
 
     expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-2');
     expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('concurrency');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// GameOver emits replay  =>  a new sitting of the same quiz. QUIZ-628.
+// ---------------------------------------------------------------------------
+
+describe('GamePage - replay starts the same quiz again', () => {
+  afterEach(() => vi.mocked(startQuiz).mockReset());
+
+  const replay = async (wrapper: ReturnType<typeof mountMain>) => {
+    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('replay');
+    await flushPromises();
+  };
+
+  it('starts the questioner just played, with no topic picks and no token', async () => {
+    vi.mocked(startQuiz).mockResolvedValue({ sessionId: 'session-2', error: null });
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await replay(wrapper);
+
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'developer', [], null);
+  });
+
+  it('shows GamePlay on the new session of the same quiz', async () => {
+    vi.mocked(startQuiz).mockResolvedValue({ sessionId: 'session-2', error: null });
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await replay(wrapper);
+
+    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props()).toMatchObject({
+      sessionId: 'session-2',
+      questionerType: 'developer',
+    });
+  });
+
+  it('stays on the results and says why when the start is refused', async () => {
+    vi.mocked(startQuiz).mockResolvedValue({ sessionId: null, error: 'Failed to start game. Please try again.' });
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await replay(wrapper);
+
+    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(true);
+    expect(wrapper.find('#replay-error').text()).toBe('Failed to start game. Please try again.');
   });
 });
 
