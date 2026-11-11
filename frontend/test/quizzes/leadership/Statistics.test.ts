@@ -58,7 +58,7 @@ describe('leadership statistics – the style', () => {
 
 describe('leadership statistics – the leanings', () => {
   it('orders the dimensions by how far they lean, strongest first', () => {
-    const poles = mountProfiled().findAll('section')[0].findAll('span.text-sm.text-white');
+    const poles = mountProfiled().findAll('section')[0].findAll('span.text-sm.text-text-primary');
     expect(poles.map(pole => pole.text())).toEqual([
       'Directive',
       'Analytical',
@@ -76,7 +76,7 @@ describe('leadership statistics – the leanings', () => {
   });
 
   it('grades how strongly each dimension leaned', () => {
-    const strengths = mountProfiled().findAll('section')[0].findAll('.text-amber-200');
+    const strengths = mountProfiled().findAll('section')[0].findAll('.border-amber');
     expect(strengths.map(strength => strength.text())).toEqual([
       'Strong',
       'Clear',

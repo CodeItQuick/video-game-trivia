@@ -267,19 +267,25 @@ describe('Statistics – developer difficulty breakdown', () => {
     expect(wrapper.text()).not.toContain('Performance by Difficulty');
   });
 
-  it('maps "easy" to the Junior Developer label', async () => {
+  // QUIZ-627: the tiers are difficulties, so no rank name reaches this panel.
+  it('maps "easy" to the Easy label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Junior Developer');
+    expect(wrapper.text()).toContain('🟢 Easy');
   });
 
-  it('maps "medium" to the Mid-Level Developer label', async () => {
+  it('maps "medium" to the Medium label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Mid-Level Developer');
+    expect(wrapper.text()).toContain('🟡 Medium');
   });
 
-  it('maps "hard" to the Senior Developer label', async () => {
+  it('maps "hard" to the Hard label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Senior Developer');
+    expect(wrapper.text()).toContain('🟠 Hard');
+  });
+
+  it('shows no rank name in the difficulty breakdown', async () => {
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).not.toContain('Junior Developer');
   });
 
   it('shows the score for each difficulty', async () => {
@@ -410,34 +416,34 @@ describe('Statistics – belief audit', () => {
 // Developer quiz – performance CSS classes
 // ---------------------------------------------------------------------------
 
-// The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:115.
+// The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:118.
 describe('Statistics – performance CSS classes', () => {
-  it('colours a topic chip green at 80% or more', async () => {
+  it('colours a topic chip sage at 80% or more', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
-    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-[#68d391]');
+    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-sage-hover');
   });
 
-  it('colours a topic chip blue from 60% to below 80%', async () => {
+  it('colours a topic chip neutral from 60% to below 80%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
-    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-[#63b3ed]');
+    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-text-primary');
   });
 
-  it('colours a topic chip orange from 40% to below 60%', async () => {
+  it('colours a topic chip amber from 40% to below 60%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
-    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-[#f6ad55]');
+    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-amber');
   });
 
-  it('colours a topic chip red below 40%', async () => {
+  it('colours a topic chip error-red below 40%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
-    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-[#fc8181]');
+    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-error-text');
   });
 });
 

@@ -139,6 +139,30 @@ describe('GamePlay – progress bar rendering', () => {
     expect(wrapper.text()).not.toContain('Questions:');
   });
 
+  // QUIZ-630. The label is 'Senior Developer Quiz' in developer-quiz.definition.ts,
+  // and the trailing "Quiz" is dropped.
+  it('names the quiz beside the question count', async () => {
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).toContain('Senior Developer · Question 1 of 10');
+  });
+
+  it('does not show the ask-question category', async () => {
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).not.toContain('The category is General');
+  });
+
+});
+
+// ---------------------------------------------------------------------------
+// Quit. QUIZ-625: the only way out of a sitting.
+// ---------------------------------------------------------------------------
+
+describe('GamePlay – quit', () => {
+  it('emits quit once when the quit button is clicked', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await wrapper.find('#quit-quiz').trigger('click');
+    expect(wrapper.emitted('quit')).toEqual([[]]);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -356,12 +380,12 @@ describe('GamePlay – gameOver event', () => {
 
   it('emits gameOver when the backend signals the game is over', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
-    expect(wrapper.emitted('gameOver')).toEqual([[3500]]);
+    expect(wrapper.emitted('gameOver')).toEqual([[3500, 1]]);
   });
 
-  it('emits gameOver carrying the MMR alone, since there is no name', async () => {
+  it('emits gameOver carrying the MMR and the right answers, since there is no name', async () => {
     const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
-    expect(wrapper.emitted('gameOver')![0]).toEqual([3500]);
+    expect(wrapper.emitted('gameOver')![0]).toEqual([3500, 1]);
   });
 
   it('emits gameOver with the final MMR from the backend', async () => {

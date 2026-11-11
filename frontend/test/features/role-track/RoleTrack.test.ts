@@ -475,6 +475,29 @@ describe('RoleTrack – the 10-question role test', () => {
       );
     });
 
+    // QUIZ-631. The reason for a struck-out chip was a hover-only title.
+    it('says in visible text why a topic is struck out', async () => {
+      mockFetchByPath(
+        {
+          '/api/track': TOPIC_TRACK,
+          '/api/tags': { tags: [{ tag: 'Mocking', questions: 3 }], maxTags: 2, questionsNeeded: 10 },
+        },
+        {},
+      );
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#topics-branch-${CONVERTED} p[aria-hidden="true"]`).text())
+        .toBe('Struck-out topics have fewer than 10 questions left for you.');
+      expect(wrapper.find(`#topic-branch-${CONVERTED}-mocking`).attributes('title')).toBe(undefined);
+    });
+
+    it('shows no struck-out reason when every topic can fill a sitting', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#topics-branch-${CONVERTED} p[aria-hidden="true"]`).exists()).toBe(false);
+    });
+
     it('puts the topics of the left card in a pair on its left', async () => {
       withTopics();
       const wrapper = await mountTrack();

@@ -28,7 +28,7 @@ const listAt = (index: number) =>
 
 describe('work style statistics – the nine-factor profile', () => {
   it('lists every factor in the instrument order, not the payload order', () => {
-    const labels = mountWorkStyle(PROFILE).findAll('section')[0].findAll('span.text-sm.text-white');
+    const labels = mountWorkStyle(PROFILE).findAll('section')[0].findAll('span.text-sm.text-text-primary');
     expect(labels.map(label => label.text())).toEqual([
       'Patience',
       'Good Communication Skills',
@@ -51,7 +51,7 @@ describe('work style statistics – the nine-factor profile', () => {
   });
 
   it('shows nothing in the profile when no factors were scored', () => {
-    expect(mountWorkStyle(undefined).findAll('section')[0].findAll('span.text-sm.text-white')).toHaveLength(0);
+    expect(mountWorkStyle(undefined).findAll('section')[0].findAll('span.text-sm.text-text-primary')).toHaveLength(0);
   });
 });
 

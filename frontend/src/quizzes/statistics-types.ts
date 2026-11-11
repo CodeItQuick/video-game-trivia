@@ -105,16 +105,35 @@ export const getPerformanceClass = (percentage: number): string => {
   return 'performance-poor';
 };
 
+// QUIZ-632. App tokens on a light surface. A chip is outlined rather than
+// tinted: a tint drops text-sage and text-amber under 4.5:1, and text-rose
+// fails on every light background, so the poor band reads in error-text.
 export const getPerformanceFillClass = (percentage: number): string => {
-  if (percentage >= 80) return 'bg-[#68d391]';
-  if (percentage >= 60) return 'bg-[#63b3ed]';
-  if (percentage >= 40) return 'bg-[#f6ad55]';
-  return 'bg-[#fc8181]';
+  if (percentage >= 80) return 'bg-sage-hover';
+  if (percentage >= 60) return 'bg-sage';
+  if (percentage >= 40) return 'bg-amber';
+  return 'bg-rose';
 };
 
 export const getPerformanceChipClass = (percentage: number): string => {
-  if (percentage >= 80) return 'bg-[rgba(104,211,145,0.2)] text-[#68d391]';
-  if (percentage >= 60) return 'bg-[rgba(99,179,237,0.2)] text-[#63b3ed]';
-  if (percentage >= 40) return 'bg-[rgba(246,173,85,0.2)] text-[#f6ad55]';
-  return 'bg-[rgba(252,129,129,0.2)] text-[#fc8181]';
+  if (percentage >= 80) return 'bg-surface border border-sage text-sage-hover';
+  if (percentage >= 60) return 'bg-surface border border-border-control text-text-primary';
+  if (percentage >= 40) return 'bg-surface border border-amber text-amber';
+  return 'bg-surface border border-rose text-error-text';
+};
+
+/**
+ * The difficulty of a question, in plain words. QUIZ-627: the panels named each
+ * tier after a rank, and a player read "Junior Developer 2/5" as their own rank.
+ * Rank names stay on the result card and the track. A tier the server adds
+ * later is shown by its key.
+ */
+export const difficultyLabel = (difficulty: string): string => {
+  const labels: Record<string, string> = {
+    easy: '🟢 Easy',
+    medium: '🟡 Medium',
+    hard: '🟠 Hard',
+    extreme: '🔴 Expert',
+  };
+  return labels[difficulty] ?? difficulty;
 };

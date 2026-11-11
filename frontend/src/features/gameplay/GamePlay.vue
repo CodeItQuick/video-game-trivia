@@ -10,11 +10,17 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameOver: [finalMMR: number];
+  gameOver: [finalMMR: number, correctAnswers: number];
+  quit: [];
 }>();
 
 const quizDefinition = quizDefinitionFor(props.questionerType);
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
+// QUIZ-630. Names the quiz beside the progress count, so a player who comes
+// back to the tab knows what they are playing. The trailing "Quiz" repeats
+// what the screen already says. The ask-question `category` is not shown: it
+// is a difficulty tier or an MBTI factor, so it adds noise or leaks the scoring.
+const quizName = quizDefinition.label.replace(/ Quiz$/, '');
 
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
@@ -57,7 +63,7 @@ const answerQuestion = async (answerIdx: number) => {
     console.log(answerQuestionResponse);
 
     if (answerQuestionResponse?.gameOver) {
-      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0);
+      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0, answerQuestionResponse?.currentPlayerCoins || 0);
       return;
     }
 
@@ -121,10 +127,22 @@ askQuestion();
     <div class="max-w-2xl mx-auto mb-8">
       <div class="flex justify-between items-baseline mb-2">
         <span class="text-sm font-semibold tabular-nums">
+          {{ quizName }}
+          <span class="font-normal text-text-secondary" aria-hidden="true">·</span>
           Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }}
           <span class="font-normal text-text-secondary">of {{ totalQuestionsNeeded }}</span>
         </span>
-        <span v-if="!isMultipleChoice" class="text-sm text-text-secondary">Personality Assessment</span>
+        <span class="flex items-baseline gap-4">
+          <span v-if="!isMultipleChoice" class="text-sm text-text-secondary">Personality Assessment</span>
+          <!-- QUIZ-625. The only way out of a sitting. Each answer already
+               counts on the branch, so leaving loses nothing but the result. -->
+          <button
+            id="quit-quiz"
+            type="button"
+            class="text-sm text-sage underline cursor-pointer"
+            @click="emit('quit')"
+          >Quit to the track</button>
+        </span>
       </div>
       <div class="h-1.5 w-full rounded-full bg-border overflow-hidden">
         <div

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import SimpleCard from '../../components/SimpleCard.vue';
 
 const props = defineProps<{
@@ -28,7 +28,27 @@ const load = async () => {
   }
 };
 
-onMounted(load);
+// QUIZ-629. `#<group title>` from the results screen. The list arrives after
+// the page loads, so the browser cannot jump to it alone. jsdom has no scrollIntoView.
+const root = ref<HTMLElement | null>(null);
+
+const scrollToLinkedGroup = async () => {
+  let wanted: string;
+  try {
+    wanted = decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return;
+  }
+  if (!wanted) return;
+  await nextTick();
+  const heading = [...(root.value?.querySelectorAll('.lesson-group-title') ?? [])].find(h => h.textContent?.trim() === wanted);
+  heading?.scrollIntoView?.();
+};
+
+onMounted(async () => {
+  await load();
+  await scrollToLinkedGroup();
+});
 
 // QUIZ-584. The server sends the lessons in group order, so a section starts where the group changes.
 const sections = computed(() => {
@@ -46,7 +66,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
 </script>
 
 <template>
-  <section class="lesson-list max-w-3xl mx-auto">
+  <section ref="root" class="lesson-list max-w-3xl mx-auto">
     <p v-if="loading">Loading the lessons…</p>
 
     <div v-else-if="!listing" class="error-banner" role="alert">
@@ -59,7 +79,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
-          <h2 v-if="section.title" class="lesson-group-title text-xl font-semibold mt-6 mb-3">{{ section.title }}</h2>
+          <h2 v-if="section.title" class="lesson-group-title text-xl font-semibold mt-6 mb-3 scroll-mt-24">{{ section.title }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <!-- QUIZ-581. The content slot, because the card's own title link calls preventDefault. -->
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">

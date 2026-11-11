@@ -25223,6 +25223,113 @@ It may share a cause with QUIZ-592.
 
 ---
 
+### QUIZ-623 · The results screen hides the right answers behind three MMR numbers
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `GameOver.vue` leads with "2 of 10 right" for a multiple-choice quiz, from `currentPlayerCoins` on the last answer. The player view no longer says MMR: "Your Final MMR" is "Your rating", "Total MMR Change" is "Rating change", and "Worth on this branch" is "Branch progress" with a line that ties it to the track. "Questions Answered", which counted right answers, is "Right answers". `UserProfile.vue` still says MMR, since nothing links to it (QUIZ-041).
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issues 1, 2 and 4. One Prompting sitting showed "Final MMR 1250" in red and no count of right answers, and the statistics dialog showed three MMR numbers that disagreed.
+
+**Acceptance Criteria:**
+- The results screen states the right answers out of the quiz length, and a Likert quiz shows none
+- No player-visible label on the results screen or in the statistics dialog says MMR
+- The statistics tile for right answers says what it counts
+
+---
+
+### QUIZ-624 · The root eslint config does not load, and the frontend has no lint script
+**Type:** Bug | **Priority:** P3 | **Status:** 📋 To Do
+**Discovered by:** QUIZ-623 on 2026-11-11. `npx eslint` from the repo root fails with `Cannot find package '@eslint/eslintrc' imported from eslint.config.js`. `frontend/package.json` has no lint script, so no Vue change gets linted.
+
+**Acceptance Criteria:**
+- `npx eslint` runs from the root, or a `lint` script in `frontend/` lints `src/` and `test/`
+
+---
+
+### QUIZ-625 · A quiz has no way out
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `GamePlay.vue` shows "Quit to the track" beside the question count and emits `quit`, and `GamePage.vue` sends it to `onRestart`. Each answer already moves branch progress on the server, so a quit loses only the stored result row. A refresh still loses the sitting, because the URL does not carry the session: that half of the audit issue is not done.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 3. A sitting had no exit control, and the browser Back button left the track.
+
+**Acceptance Criteria:**
+- The question screen has a visible control that returns to the track
+- The track shows again after it, with no sitting on screen
+
+---
+
+### QUIZ-626 · The strongest and weakest topics list the same topics
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `Statistics.getStrongestTopics` in `domain/src/statistics.ts` keeps topics above 50% right, and `getWeakestTopics` keeps topics at 50% or below, so each topic with two or more questions sits in one list only. The dialog already hides an empty list. Replayed against the audit sitting, the strongest list is empty and all three topics are areas for improvement. Stored results written before this date keep the old lists.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 5. One Prompting sitting showed the same three topics under both headings, with a 0% topic as a strength.
+
+**Acceptance Criteria:**
+- No topic appears in both lists
+- A topic at 50% or below is never in the strongest list
+
+---
+
+### QUIZ-627 · The statistics name each difficulty after a rank
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `difficultyLabel` in `frontend/src/quizzes/statistics-types.ts` shows the tiers as Easy, Medium, Hard and Expert, and the 26 tiered `Statistics.vue` panels use it in place of their own rank maps. Rank names stay on the result card and the track.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 6. "Junior Prompt Writer 2/5" read as the player's rank, not as question difficulty.
+
+**Acceptance Criteria:**
+- No difficulty row in the statistics names a rank
+
+---
+
+### QUIZ-628 · A quiz has five names, and its results button lies
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. A multiple-choice results screen says "Quiz complete", and a Likert survey keeps "Assessment complete". "Start another assessment" is "Back to the track". A new "Play again" button starts the same quiz through `startQuiz`, without the first sitting's topic picks, and a refused start shows its reason on the results screen. The e2e strings changed with it, and the e2e suite was not run.
+**Discovered by:** the quiz UX audit, issue 7. The results button that said "Start another assessment" returned to the track.
+
+**Acceptance Criteria:**
+- The results buttons say what they do
+- A player can start the same quiz again from the results
+
+---
+
+### QUIZ-629 · The results lead nowhere specific
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `WeakestTopicLessons.vue` links the results to `?lessons=<area>#<group>` for the weakest topic that names a lesson group, and `LessonList.vue` scrolls to that group heading, clear of the navbar. Only Prompting and Agents & Tool Use have lessons, so only those quizzes show the link.
+**Discovered by:** the quiz UX audit, issue 8. Lesson links existed only inside each answer of the review dialog.
+
+**Acceptance Criteria:**
+- A quiz with a weak topic that has lessons links to them from the results
+- No link shows when no such topic exists
+
+---
+
+### QUIZ-630 · The question screen does not name the quiz
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `GamePlay.vue` shows the quiz label without a trailing " Quiz" beside the count, for example "Prompting · Question 2 of 10". The ask-question category is not shown: it is a difficulty tier, or for MBTI the factor a question scores.
+**Discovered by:** the quiz UX audit, issue 9.
+
+**Acceptance Criteria:**
+- The progress row names the quiz
+
+---
+
+### QUIZ-631 · Topic chips are tiny, and their reason is hover-only
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `TopicPicker.vue` gives chips a 44 px minimum height on a coarse pointer, drops the hover-only `title`, and shows one visible line under the chips when a topic is struck out. The 44 px height was not checked on a touch device.
+**Discovered by:** the quiz UX audit, issue 10.
+
+**Acceptance Criteria:**
+- A struck-out chip's reason is visible without hover
+- A chip is at least 44 px tall on a touch screen
+
+---
+
+### QUIZ-632 · The statistics dialog looks like another product
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. The dialog, every `quizzes/<topic>/Statistics.vue` panel, `TagMasteryMap.vue` and `BeliefAudit.vue` use the app tokens, and the headings lose their emoji. Text uses `text-sage-hover` and `text-error-text`, because `text-sage` measured 4.35:1 and `text-rose` 3.13:1 on the page background. A rose bar fill is 2.54:1 against its track, accepted because the percentage shows as text.
+**Discovered by:** the quiz UX audit, issue 11.
+
+**Acceptance Criteria:**
+- The dialog uses the app's light tokens
+- Its text meets 4.5:1
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25849,3 +25956,13 @@ It may share a cause with QUIZ-592.
 | QUIZ-620 | Every lesson is a game                                                                                                        | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-621 | prompts-for-code says no row names a model, and one does                                                                      | E44 Lessons As Games                         | P3 | Yes       |
 | QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | Skipped   |
+| QUIZ-623 | The results screen hides the right answers behind three MMR numbers                                                           | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-624 | The root eslint config does not load, and the frontend has no lint script                                                     | E1 Bug Fixes                                 | P3 | No        |
+| QUIZ-625 | A quiz has no way out                                                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-626 | The strongest and weakest topics list the same topics                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-627 | The statistics name each difficulty after a rank                                                                              | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-628 | A quiz has five names, and its results button lies                                                                            | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-629 | The results lead nowhere specific                                                                                             | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-630 | The question screen does not name the quiz                                                                                    | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
