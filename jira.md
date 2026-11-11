@@ -24588,6 +24588,24 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 
 ---
 
+### QUIZ-650 · The game citation test still fails one full domain run in three
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-462 on 2026-11-11. Three full `npx vitest run` passes
+in `domain/` on branch `claude/e36-vibe-coding-depth-2b5b94`: one failed
+`game.test.ts`, "getLastQuestionDetails() carries citations for a researched
+bank", and two passed. QUIZ-592 is marked done with 20 clean runs, so a cause
+remains. The likeliest one is a further `senior_tester.ts` stem shared with
+another bank, the QUIZ-247 class, which keys the drawn question to another
+area's claim. Not checked. **The cost:** a red domain suite that is not a
+product failure, so every depth epic reruns the suite and learns to ignore
+red.
+
+**Acceptance Criteria:**
+- The cause is found and written in the Shipped note
+- The test passes in 50 consecutive full domain runs
+
+---
+
 ### QUIZ-593 · Deepen the AI-Assisted Workflow ledger before rounds 2 to 5
 **Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Shipped:** 2026-11-09 as pass 8 of `docs/research/practice/ai_workflow.md`.
@@ -26075,3 +26093,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-630 | The question screen does not name the quiz                                                                                    | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
