@@ -63,7 +63,8 @@ describe('the floor under each AI Security category', () => {
     // bought cannot be quietly spent later. QUIZ-449 filed it at 6, which was
     // the whole of four categories after the retag. QUIZ-455 raised it to 17,
     // the size of Model Supply Chain and Hallucinated Packages after round 1.
-    const QUESTIONS_PER_CATEGORY = 17;
+    // QUIZ-457 raised it to 29, the size of the same two lines after round 2.
+    const QUESTIONS_PER_CATEGORY = 29;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

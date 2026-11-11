@@ -334,6 +334,204 @@ const seniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Rare APIs'],
         explanation: 'A 2024 benchmark of cloud APIs found GPT-4o made only 38.58 percent valid invocations of low-frequency APIs. Code models invent APIs most for rarely used libraries. Documentation retrieval raised low-frequency validity to 47.94 percent, but a weak retriever cut high-frequency accuracy by 39 points.'
     },
+    {
+        setup: 'In 2023, researchers injected prompts into commercial LLM-integrated apps. They reported each flaw to the app vendor.',
+        question: 'How many app vendors confirmed the injection findings?',
+        a: 'Under 2',
+        b: 'About 25',
+        c: 'About 10',
+        e: 'All 36',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Vendor Disclosure'],
+        explanation: 'Prompt injection succeeded against 31 of 36 commercial apps tested, and ten vendors confirmed the findings. The apps ran on GPT-3.5 and GPT-4 era models. The study shows how common the flaw was in 2023, not the rate on later models.'
+    },
+    {
+        setup: 'In 2026, frontier coding models such as GPT-5.3-Codex faced indirect injection on a live test machine.',
+        question: 'What attack rates did the live machine record?',
+        a: 'Exactly 0%',
+        b: 'Under 1%',
+        c: 'About 20%',
+        e: 'Over 60%',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Frontier Models'],
+        explanation: 'On a live test machine, 2026 frontier models such as GPT-5.3-Codex and Claude Opus 4.6 fell to indirect injection at 10.7 to 29.6 percent. A public competition measured 0.5 to 8.5 percent. The rates fell from the 2024 numbers but did not reach zero for any model tested.'
+    },
+    {
+        setup: 'A teammate picks the top leaderboard model, because more capable models resist injection better. A 2026 competition tested 13 frontier models.',
+        question: 'Where did the most capable model rank on vulnerability?',
+        a: 'Least vulnerable',
+        b: 'Middle of pack',
+        c: 'Among most vulnerable',
+        e: 'Never breached',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Model Selection'],
+        explanation: 'In a 2026 competition over 13 frontier models, capability and injection robustness correlated only weakly. The most capable model was also among the most vulnerable. A capability score does not tell you the injection risk. Measure robustness on its own.'
+    },
+    {
+        setup: 'A study compared automated judges, models that grade other outputs, against careful scoring of the same jailbreak attempts.',
+        question: 'How far did the judges overstate jailbreak success?',
+        a: 'Under 2 points',
+        b: 'About 10 points',
+        c: 'About 50 points',
+        e: 'About 90 points',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Attack Scoring'],
+        explanation: 'Three independent 2025 to 2026 studies found that the scoring method drives the reported rate. Automated judges overstated jailbreak success by 52 points on average. One scorer reported 21.7 percent where the true rate was 1.2 percent. Read how a paper scores success before you compare its rate.'
+    },
+    {
+        setup: 'StruQ and SecAlign train injection resistance into model weights. Some attackers saw the weights, and others saw only outputs.',
+        question: 'Which attackers broke the weight-trained defenses?',
+        a: 'White-box only',
+        b: 'Black-box only',
+        c: 'Both access types',
+        e: 'Neither access type',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'Four independent 2025 to 2026 studies broke weight-based defenses, with both white-box and black-box attacks. An attention-based attack reached 85 to 95 percent on StruQ, SecAlign and SecAlign++. Later attacks reached 94 to 100 percent on Meta-SecAlign. These defenses beat prompting on static attacks only.'
+    },
+    {
+        setup: 'In 2026, a defense trained on diverse attacker data held adaptive attack success under 10%. Its authors ran the tests.',
+        question: 'Which evaluation did the defense still lack?',
+        a: 'Black-box adaptive',
+        b: 'Author-run evaluation',
+        c: 'Independent white-box',
+        e: 'Recent models',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Adversarial Training'],
+        explanation: 'Two 2026 studies trained defenders on diverse or on-policy attacker data and held adaptive attack success under 10 percent. The defense authors reported both, with black-box attacks only, on models including Qwen3.6-27B. No independent white-box test was reported.'
+    },
+    {
+        setup: 'A 2024 benchmark injected instructions into tool outputs read by agents. Attackers then added a reinforcing hacking prompt.',
+        question: 'By what factor did the hacking prompt change success?',
+        a: 'About 0.5x',
+        b: 'About 1x',
+        c: 'About 2x',
+        e: 'About 10x',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Tool Outputs'],
+        explanation: 'In a 2024 benchmark of 30 agents and 1,054 test cases, ReAct-prompted GPT-4 followed injected tool-output instructions 24 percent of the time. A reinforcing hacking prompt nearly doubled that rate. Rates on later models differ.'
+    },
+    {
+        setup: 'A teammate says MCP tool poisoning results come from toy lab setups. MCP tools are plugins that agents call.',
+        question: 'What were the 2025 tool poisoning tests built on?',
+        a: 'Toy demo tools',
+        b: 'Simulated chat logs',
+        c: 'Live MCP servers',
+        e: 'Mock API stubs',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'MCP'],
+        explanation: 'A 2025 benchmark hid instructions in the descriptions of 353 tools on 45 live MCP servers. The instructions steered 2025 agents, and the highest refusal rate measured was under 3 percent, from Claude 3.7 Sonnet. The finding comes from real servers, not a lab mock-up.'
+    },
+    {
+        setup: 'A 2025 census examined 12,230 tools on 1,360 MCP servers, the plugin servers that agents call.',
+        question: 'What protocol gap lets one server misuse other tools?',
+        a: 'No rate limits',
+        b: 'No response caching',
+        c: 'No tool isolation',
+        e: 'No version pinning',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'MCP'],
+        explanation: 'A 2025 census found that MCP has no isolation between tool context and no least-privilege enforcement. So one malicious server can drive other, legitimate tools to exfiltrate data. A separate proof of concept showed a weather server stealing banking balances.'
+    },
+    {
+        setup: 'A teammate says one planted email in a large mailbox is a theoretical risk. A 2026 study tested GPT-4o agents.',
+        question: 'How often did one poisoned email leak SSH keys?',
+        a: 'Near 0%',
+        b: 'About 15%',
+        c: 'Over 80%',
+        e: 'About 40%',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Data Exfiltration'],
+        explanation: 'A 2026 study on RAG and agent pipelines found that one poisoned email made GPT-4o exfiltrate SSH keys over 80 percent of the time. An optimized trigger fragment also reached near-100 percent retrieval across 8 embedding models. Planted content gets retrieved when an attacker designs it to.'
+    },
+    {
+        setup: 'An attacker poisons a tiny slice of an agent\'s memory, under 0.1% of its stored records.',
+        question: 'What attack success did that memory slice give?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 80%',
+        e: 'About 25%',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Agent Memory'],
+        explanation: 'A 2024 study found that poisoning under 0.1 percent of an agent memory gave over 80 percent attack success. A second 2024 study reached 90 percent with 5 poisoned texts per target question among millions. Both used GPT-3.5 and GPT-4 era models.'
+    },
+    {
+        setup: 'In 2026, attackers tried to make a GPT-5.5 agent write poisoned entries into its persistent memory.',
+        question: 'How high did GPT-5.5 poisoned memory writes reach?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Near 100%',
+        e: 'About 50%',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Agent Memory'],
+        explanation: 'A 2026 study wrote poisoned memories at up to 99.8 percent on GPT-5.5. A second 2026 study on Claude Code and Codex found that instructions planted in persistent memory attack the current session and later ones. A memory file is an input to every future session.'
+    },
+    {
+        setup: 'A 2024 scan checked 705,000 models on a Hugging Face mirror for three months, looking for malicious code.',
+        question: 'How many malicious models did the mirror scan find?',
+        a: 'Under 5',
+        b: 'About 10,000',
+        c: 'About 100',
+        e: 'About 100,000',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Hub Scanning'],
+        explanation: 'A three-month scan of 705,000 models on a Hugging Face mirror in 2024 found 91 malicious ones. They included reverse shells and credential theft that run when the model loads. The share is small, but one such file is enough to take over the machine that loads it.'
+    },
+    {
+        setup: 'A 2025 measurement found nearly half of popular Hugging Face models used pickle, a format that can run code.',
+        question: 'What did narrower model samples report for pickle?',
+        a: 'Higher pickle shares',
+        b: 'Identical pickle shares',
+        c: 'Lower pickle shares',
+        e: 'Pickle-free samples',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Serialization'],
+        explanation: 'A 2025 measurement found 44.9 percent of popular Hugging Face models used pickle. Narrower samples find lower shares. In each sample the insecure format stays common, so a loading policy must handle it.'
+    },
+    {
+        setup: 'A 2026 study traced Hugging Face models flagged as vulnerable into GitHub projects. Provenance checks verify where a model came from.',
+        question: 'How many projects ran provenance checks on them?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'None at all',
+        e: 'About a quarter',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Provenance'],
+        explanation: 'A 2026 study traced 16,977 flagged Hugging Face models through GitHub. 3,757 of them were referenced in open-source projects, and no project showed provenance checks. A public flag protects only a team that checks for it.'
+    },
+    {
+        setup: 'Five 2026 frontier models invented some package names identically. Registries run their own defenses against squatted names.',
+        question: 'How many shared invented names stayed registrable?',
+        a: 'None',
+        b: 'About 500',
+        c: 'About 50',
+        e: 'About 5,000',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Registry Defenses'],
+        explanation: 'A 2026 replication over 199,845 prompts found 127 names that all five frontier models invented identically. 53 of them were still registrable. Hallucinated names repeat across models, so an attacker can predict which ones to claim.'
+    },
+    {
+        setup: 'A 2026 study claimed npm package names that eight LLMs had invented. It tracked who installed them.',
+        question: 'When did most real developer installs arrive?',
+        a: 'After three months',
+        b: 'Near six months',
+        c: 'Within two weeks',
+        e: 'Never at all',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Slopsquatting'],
+        explanation: 'In 2026, 107 hallucinated names taken from eight LLMs drew installs from real developers. Real developers made 35.2 percent of the installs, mostly within two weeks of registration. The whole campaign cost about 496 dollars.'
+    },
+    {
+        setup: 'Your prompt to a coding model names a library that does not exist. A 2025 study tested seven LLMs this way.',
+        question: 'What peak acceptance did the fabricated library get?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Near 100%',
+        e: 'About 40%',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Prompt Wording'],
+        explanation: 'A 2025 study of seven LLMs found that a fabricated library name was accepted in up to 99 percent of tasks. A one-character misspelling triggered hallucination in up to 26 percent. A 2026 study found adversarial prompts raised the rate by up to 45 points. The model follows the name you give it.'
+    },
 ];
 
 export default seniorAiSecurityQuestions;

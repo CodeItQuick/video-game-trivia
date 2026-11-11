@@ -337,5 +337,203 @@ const juniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Typosquatting'],
         explanation: 'A 2026 study collected 107 hallucinated package names from eight LLMs on npm. Of these, 25.2 percent sat within edit distance 1 of an existing package name. Those names double as typosquats.'
     },
+    {
+        setup: 'Your team assumes a jailbreak of your chatbot\'s model takes weeks of expert work. Attackers can let one LLM probe another.',
+        question: 'How many attacker queries did a jailbreak often take?',
+        a: 'Over a million',
+        b: 'About ten thousand',
+        c: 'Under twenty',
+        e: 'About a thousand',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Jailbreak Cost'],
+        explanation: 'Studies from 2023 to 2024 found that an attacker LLM often found a jailbreak in fewer than twenty queries against GPT-3.5, GPT-4 and Gemini. A learned generator produced 200 suffixes for one query in 4 seconds. Automated jailbreak search is cheap, so expect attackers to try many.'
+    },
+    {
+        setup: 'Researchers added invisible changes to images sent to open vision-language models, AI models that read pictures. Most outputs came back disturbed.',
+        question: 'How often did outputs contain the attacker\'s target text?',
+        a: 'About half',
+        b: 'Over 90%',
+        c: 'Under 1%',
+        e: 'About two thirds',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Image Inputs'],
+        explanation: 'A 2026 study of 6,615 image and prompt pairs on four open VLMs found that 66.4 percent of outputs were disturbed. Only 0.756 percent emitted the attacker\'s target, and 0.030 percent emitted it verbatim. The successful injections clustered on screenshot and document images. A disturbed output is not the same as a hijacked one.'
+    },
+    {
+        setup: 'Your team adds voice input to an assistant. A teammate says audio is safe because injected instructions must be text.',
+        question: 'How often did imperceptible audio hijack the audio models?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Over 60%',
+        e: 'About 30%',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Voice Inputs'],
+        explanation: 'Three independent studies from 2025 to 2026 found that adversarial audio hijacks audio-language models. Imperceptible audio reached 79 to 96 percent average success across 13 models, and perturbations hidden in benign audio reached 60 to 78 percent. The attacks also worked on commercial voice agents and on GPT-4o-Audio.'
+    },
+    {
+        setup: 'A vendor\'s prompt-injection filter reports near-zero attack success on a public benchmark. Attackers then tune their attacks against that filter.',
+        question: 'How high did attack success climb against such filters?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over half',
+        e: 'About 15%',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'Three independent 2025 evaluations on GPT-4-class and open-weight models tuned attacks against published defenses. Eight agent defenses fell above 50 percent attack success, and twelve defenses fell above 90 percent. Most of them had reported near-zero success on static benchmarks.'
+    },
+    {
+        setup: 'Your team picks a model trained to resist prompt injection. A public challenge collected many human-written attacks on such models.',
+        question: 'How often did people still break the trained model?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'About 30%',
+        e: 'Over 90%',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Human Red Teams'],
+        explanation: 'A 2025 public challenge with retrieval and tool calls in the loop gathered 208,095 human-written adaptive attacks. A model trained against injection still reached 32 percent attack success. GPT-4o reached 58 percent and GPT-5 mini 47 percent. Static benchmarks overstate robustness.'
+    },
+    {
+        setup: 'Spotlighting, marking retrieved text as data, cut injection sharply on your GPT model. You now switch to Llama 3.1 8B.',
+        question: 'What did spotlighting do for that Llama model?',
+        a: 'Same strong benefit',
+        b: 'Complete protection',
+        c: 'Negligible benefit',
+        e: 'Stronger benefit',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Model Switching'],
+        explanation: 'Two studies in 2024 and 2026 found that spotlighting cut attack success from over 50 percent to under 2 percent on GPT-family models. It halved attack success on Claude Haiku and did nothing on Llama 3.1 8B. Test a prompt-level defense on the model that you actually ship.'
+    },
+    {
+        setup: 'Your coding agents pass messages along a chain. An instruction planted in one message can copy itself into later agents.',
+        question: 'What gave the agents near-total immunity to the spread?',
+        a: 'Longer agent chains',
+        b: 'More agent reviewers',
+        c: 'Brief prompt warning',
+        e: 'Larger context windows',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Agent Chains'],
+        explanation: 'A 2026 study on agent coding teams and agent chains found that self-spreading instructions can pass from agent to agent. Harmful payloads spread less well than benign ones. A brief warning in each agent\'s system prompt gave near-total immunity. Frontier models were mostly less susceptible.'
+    },
+    {
+        setup: 'Your support agent shares a database with customers. Customers can also change records that the agent reads and acts on.',
+        question: 'How did agent attack success change with that access?',
+        a: 'Dropped by half',
+        b: 'Stayed about flat',
+        c: 'Rose by half',
+        e: 'Rose tenfold',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Shared Environments'],
+        explanation: 'A 2026 benchmark on 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai extended tau2-bench across eight domains. When the user could also change the shared environment, attack success rose from 26.9 to 41.1 percent. Treat state that users can edit as an attack surface.'
+    },
+    {
+        setup: 'Your agent uses a system prompt, tools and a memory store. You add one of 11 published agent defenses.',
+        question: 'What did those defenses do against the agent attacks?',
+        a: 'Blocked nearly everything',
+        b: 'Cut attacks tenfold',
+        c: 'Helped very little',
+        e: 'Ended memory attacks',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Agent Defenses'],
+        explanation: 'A 2024 benchmark with 10 scenarios and over 400 tools attacked the system prompt, tool use and memory retrieval of 13 LLM backbones. Average attack success reached up to 84.3 percent. Eleven published defenses had limited effect. The backbones were 2024 models, so later rates differ.'
+    },
+    {
+        setup: 'Your team fine-tunes a model on preference data, rankings of which answer is better. An anomaly detector screens it first.',
+        question: 'How much did the detector weaken a preference-poisoning attack?',
+        a: 'Removed it fully',
+        b: 'Halved it',
+        c: 'Barely dented it',
+        e: 'Cut it tenfold',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Preference Data'],
+        explanation: 'Two studies from 2024 to 2025 tested preference poisoning on 7B models such as LLaMA, Mistral and Gemma. Existing poisoning defenses and data anomaly detectors did not stop it. One attack stayed nearly 100 percent effective after the defenses were applied.'
+    },
+    {
+        setup: 'Your pipeline trains on example answers, then tunes against a reward model. An attacker splits one poison budget across both stages.',
+        question: 'How did splitting the poison compare with one stage?',
+        a: 'Far weaker',
+        b: 'Equally strong',
+        c: 'Far stronger',
+        e: 'Slightly weaker',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Training Stages'],
+        explanation: 'A 2026 study poisoned supervised fine-tuning followed by PPO, reinforcement learning against a reward model. Neither the fine-tuning poison nor the reward-model poison worked alone, but the two together did. With DPO in place of PPO, the effects added up. An audit of each stage alone underestimates the risk.'
+    },
+    {
+        setup: 'Your team trains a model with verifiable rewards, where an automatic checker scores each answer. Some training prompts come from outside.',
+        question: 'How much poisoned data planted a jailbreak backdoor?',
+        a: 'About half',
+        b: 'About 25%',
+        c: 'Under 5%',
+        e: 'Over 75%',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Reward Training'],
+        explanation: 'A 2026 study found that under 2 percent poisoned data in reinforcement learning with verifiable rewards planted a jailbreak backdoor. When triggered, it cut safety by 73 percent on average. The attack needed no change to the reward verifier and caused no loss on benign tasks.'
+    },
+    {
+        setup: 'A scanner for backdoors, hidden trigger behaviors, scores high on standard benchmarks. An attacker plants one with unusually aggressive training.',
+        question: 'How did that training change the scanner\'s detection?',
+        a: 'Easier to detect',
+        b: 'Equally detectable',
+        c: 'Harder to detect',
+        e: 'Always detected',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Backdoor Scanners'],
+        explanation: 'A 2024 study tested trigger-inversion and meta-classifier detectors on language models. The detectors had high accuracy on standard benchmarks. Backdoors planted with more aggressive or more conservative training were significantly harder to detect than default ones.'
+    },
+    {
+        setup: 'Quantization compresses model weights to fewer bits. Some backdoors stay hidden at full precision and wake only after quantization.',
+        question: 'What neutralized such a backdoor without the trigger?',
+        a: 'Full-precision scan',
+        b: 'Lower temperature',
+        c: 'Different weight rounding',
+        e: 'Longer system prompt',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Quantization'],
+        explanation: 'Two studies changed how weights are rounded before quantization, one at CVPR 2024 and one in 2026. This neutralized quantization-conditioned backdoors without the trigger or the training data. The 2026 study covered seven LLMs, including StarCoder and LLaMA models, under INT8, FP4 and NF4.'
+    },
+    {
+        setup: 'You distill a small student model from a downloaded teacher, training it to copy the teacher. Your data is clean.',
+        question: 'When did triggers built for distillation reach the student?',
+        a: 'Never at all',
+        b: 'Only via poison',
+        c: 'Despite clean data',
+        e: 'Only when quantized',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Distillation'],
+        explanation: 'Two studies in 2024 and 2025 tested backdoors on LLM teacher and student pairs. Ordinary backdoors mostly did not transfer to the student. Triggers designed for distillation did transfer, even with clean distillation data. Distillation is not a cleaning step.'
+    },
+    {
+        setup: 'Your script counts every import missing from PyPI, the Python registry, as hallucinated. It flags standard modules like os and json.',
+        question: 'How did those standard modules skew the measured rate?',
+        a: 'Understated it',
+        b: 'Left it unchanged',
+        c: 'Overstated it',
+        e: 'Zeroed it out',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Measurement Method'],
+        explanation: 'A 2026 study of eight models in four languages found that counting standard-library modules as hallucinations inflated the measured rate. It overstated the Python rate by up to 9.4 percentage points. A package hallucination rate depends on how it was counted.'
+    },
+    {
+        setup: 'A teammate picks the larger Claude Sonnet 4.6 over Claude Haiku 4.5 to avoid invented package names.',
+        question: 'How did Haiku\'s invented package rate compare with Sonnet\'s?',
+        a: 'Far more',
+        b: 'Twice as many',
+        c: 'Somewhat fewer',
+        e: 'Exactly the same',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Model Size'],
+        explanation: 'A 2026 replication on five frontier models found that Claude Haiku 4.5 had the lowest package hallucination rate, at 4.62 percent. That rate was below the rate of the larger Claude Sonnet 4.6. The larger model was not the safer pick here.'
+    },
+    {
+        setup: 'Your Rust assistant invents crate names, the Rust word for packages. A teammate lowers the temperature to stop it.',
+        question: 'How much did decoding settings change Rust crate hallucinations?',
+        a: 'Removed nearly all',
+        b: 'Halved them',
+        c: 'Changed them little',
+        e: 'Doubled them',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Decoding Settings'],
+        explanation: 'A 2026 study of commercial and open-source models found that Rust crate hallucination rates were surprisingly consistent across models. The rates barely changed with decoding settings, unlike the patterns in Python and JavaScript. A lower temperature is not a fix for invented crates.'
+    },
 ];
 exports.default = juniorAiSecurityQuestions;

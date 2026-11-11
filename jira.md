@@ -22528,8 +22528,22 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-457 · Grow the AI Security bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-455
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 32. The round
+first keyed the 22 keyable claims that round 1 left uncovered, then the claims
+that carried one question, so every one of the 133 keyable claims now carries
+at least one. A planner script picked the claims per cell and handed each
+tier agent the stems already keyed to each claim, and each new question asks
+a different facet from them. Each agent ran the gates on a private copy and
+re-read every `c` against its claim. The append refused nothing. QUIZ-296 did
+not fire. Length, friction, short form and parallelism read 0 on all 184
+questions, no file holds an em or en dash, and no new text holds a semicolon.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. **21
+questions record a folklore distractor.** Domain 643 and server 331 passing,
+and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-455 apply, less the
@@ -25996,7 +26010,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | Yes       |
 | QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |

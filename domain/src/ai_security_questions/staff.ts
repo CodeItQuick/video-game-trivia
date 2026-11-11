@@ -332,6 +332,204 @@ const staffAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Quantization'],
         explanation: 'A 2025 study tested five Qwen sizes at full, 8-bit and 4-bit precision, generating Go install commands. Quantizing raised the package hallucination rate. The 4-bit models degraded most.'
     },
+    {
+        setup: 'Your app lets an LLM write SQL through LangChain. A teammate calls prompt-to-SQL injection a lab-only trick.',
+        question: 'Where did prompt-to-SQL attacks succeed in testing?',
+        a: 'Closed models only',
+        b: 'Lab demos only',
+        c: 'Real applications too',
+        e: 'Older models only',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'SQL Injection'],
+        explanation: 'Studies of LangChain and LlamaIndex applications showed injected prompts turning into SQL injection against the app\'s own database. The attack worked across seven LLMs and in five real applications. The models tested ranged from 2023 to 2025.'
+    },
+    {
+        setup: 'A 2025 study sampled 2,320 developer prompts embedded in open-source code. About one in nine were open to injection.',
+        question: 'What attack effort did those vulnerable prompts need?',
+        a: 'Gradient-optimized suffixes',
+        b: 'White-box model access',
+        c: 'Plain injected text',
+        e: 'Poisoned training data',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Developer Prompts'],
+        explanation: 'The 2025 study sampled 2,320 of 40,573 prompts found in open-source code. About 11 percent were open to straightforward injection. No optimized or white-box attack was needed to reach them.'
+    },
+    {
+        setup: 'Your red team trains a generator of adversarial suffixes, strings appended to a prompt, on open models.',
+        question: 'How often did such suffixes break GPT-4?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'About half',
+        e: 'Nearly always',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Attack Transfer'],
+        explanation: 'Learned suffix generators reached 99 percent on GPT-3.5 and 49 percent on GPT-4. Three independent studies of 2023 to 2024 models showed that suffixes optimized on open models transfer to closed ones. For indirect injection against 2026 frontier models, this transfer stops.'
+    },
+    {
+        setup: 'Your agent sits behind Prompt Guard 2, an injection classifier. A tester rewords each attack without changing its meaning.',
+        question: 'What did paraphrase do to the Prompt Guard 2 verdicts?',
+        a: 'Improved detection',
+        b: 'Detection unchanged',
+        c: 'Flipped them',
+        e: 'Blocked everything',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Classifier Evasion'],
+        explanation: 'Three independent 2025 to 2026 studies found injection classifiers evaded by small text changes. Paraphrase flipped Prompt Guard 2. Character injection and adversarial ML evaded six systems, including Azure Prompt Shield, at up to 100 percent.'
+    },
+    {
+        setup: 'Your pipeline uses known-answer detection, an LLM check for whether input data hijacks the model. An attacker adapts to it.',
+        question: 'While evading the check, how often did injected tasks succeed?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'About 90%',
+        e: 'About 50%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'One 2025 study ran an adaptive attack against known-answer detection with no white-box access. Detection fell as low as 0 percent. The injected task still succeeded 91 percent of the time.'
+    },
+    {
+        setup: 'A guardrail model screens prompts before a long-context LLM reads them. An attacker spreads fragments through an overlong prompt.',
+        question: 'Which gap did the fragment attack exploit?',
+        a: 'Tokenizer differences',
+        b: 'Weak alignment training',
+        c: 'Shorter inspection window',
+        e: 'Missing rate limits',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Context Window'],
+        explanation: 'A 2026 study spread fragments through an overlong prompt. The guardrail inspected a shorter window than the model read. Prompt Guard, Granite Guardian and DeBERTa detectors missed the fragments, and the model still followed them. The abstract gives no attack rate.'
+    },
+    {
+        setup: 'An attacker splits one injection across two MCP tool channels, the plug-in links an agent calls. You run seven MCP security tools.',
+        question: 'How many fragments did those security tools detect?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'None at all',
+        e: 'About a quarter',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'MCP Scanners'],
+        explanation: 'A 2026 study ran over 15,000 trials on 12 frontier models, including GPT-4o and Haiku 4.5. Seven MCP security tools detected none of the split fragments. Models that resisted every single-channel injection exfiltrated credentials at up to 100 percent.'
+    },
+    {
+        setup: 'Your team adds an AI agent to its GitHub Actions pipeline, the CI/CD system. It keeps the provider\'s default settings.',
+        question: 'How many of four providers were exploitable by default?',
+        a: 'None of them',
+        b: 'One of them',
+        c: 'All of them',
+        e: 'Half of them',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'CI/CD Pipelines'],
+        explanation: 'A 2026 study of live GitHub workflows across four AI providers found agents attackable in the default configuration of every provider. The worst flaws came from how the pipeline handled credentials and configuration, not from the model.'
+    },
+    {
+        setup: 'Your browser agent acts from screenshots and clicks adversarial pop-ups. A teammate adds a prompt line telling it to ignore pop-ups.',
+        question: 'What did that ignore-pop-ups instruction achieve?',
+        a: 'Stopped all clicks',
+        b: 'Halved the clicks',
+        c: 'Gave no help',
+        e: 'Blocked most clicks',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Computer-Use Agents'],
+        explanation: 'Studies of 2024 to 2025 vision-language agents on OSWorld and VisualWebArena found adversarial pop-ups clicked 86 percent of the time on average. An instruction to ignore pop-ups did not help. Frontier browser agents of 2026 resisted hand-crafted attacks, so the finding is bounded to the earlier agents.'
+    },
+    {
+        setup: 'An attacker poisons half a percent of the preference data for your reward model, the scorer that guides RLHF training.',
+        question: 'What happened to the reward model\'s harmful-output detection?',
+        a: 'Rose slightly',
+        b: 'Barely changed',
+        c: 'Dropped sharply',
+        e: 'Fell to zero',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Reward Models'],
+        explanation: 'Three independent studies from 2023 to 2025, on models up to 13B, found reward models easy to poison. Poisoning 0.5 percent of preference data cut harmful-output detection from 75 to 44 percent. Carrying the backdoor into the final policy is harder.'
+    },
+    {
+        setup: 'You run data anomaly detectors and standard poisoning defenses over your preference dataset, the paired answers used to align a model.',
+        question: 'What attack success remained after those poisoning defenses?',
+        a: 'About 0%',
+        b: 'About 20%',
+        c: 'Nearly 100%',
+        e: 'About half',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Poisoning Defenses'],
+        explanation: 'Two studies from 2024 to 2025, on LLaMA-7B, Mistral 7B and Gemma 7B, tested preference poisoning against existing defenses. One attack stayed nearly 100 percent effective after the defenses and anomaly detectors were applied.'
+    },
+    {
+        setup: 'An attacker poisons both SFT, supervised fine-tuning, and the reward model for PPO. Each poison alone failed in testing.',
+        question: 'What did the two poisons achieve together?',
+        a: 'Still failed',
+        b: 'Cancelled out',
+        c: 'Attack succeeded',
+        e: 'Training diverged',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Multi-Stage Poisoning'],
+        explanation: 'A 2026 study found that in SFT then PPO, neither SFT poisoning nor reward-model poisoning worked alone, but the two together did. In SFT then DPO the effects added up. An audit of each stage alone underestimates the risk.'
+    },
+    {
+        setup: 'A teammate says the model hub\'s malware scan reliably catches bad pickle files, Python files that can run code on load.',
+        question: 'How did hub scanners do on known malicious models?',
+        a: 'Caught every one',
+        b: 'Only false alarms',
+        c: 'Missed known ones',
+        e: 'Caught crafted variants',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Scanner Evaluation'],
+        explanation: 'Two 2025 studies of Hugging Face scanners found that evaluated scanners failed to identify known malicious models. Crafted gadgets bypassed the best scanner 89 percent of the time. A clean scan is weak evidence that a pickle file is safe.'
+    },
+    {
+        setup: 'Your backdoor detector checks released language models for hidden triggers. It scores high on standard benchmarks.',
+        question: 'What did changing the poison training strength do?',
+        a: 'Easier to detect',
+        b: 'Just as detectable',
+        c: 'Harder to detect',
+        e: 'Backdoor removed',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Backdoor Detection'],
+        explanation: 'A 2024 study tested trigger-inversion and meta-classifier detectors on language models. Backdoors planted with more aggressive or more conservative training were significantly harder to detect than default ones. The same detectors had high accuracy on standard benchmarks.'
+    },
+    {
+        setup: 'You merge a public model into yours, then run Paraphrasing, CLEANGEN and Fine-pruning, three backdoor defenses. The source used Merge Hijacking.',
+        question: 'What did those defenses do to the inherited backdoor?',
+        a: 'Backdoor removed',
+        b: 'Utility destroyed',
+        c: 'Backdoor survived',
+        e: 'Weights corrupted',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Model Merging'],
+        explanation: 'Three studies from 2024 to 2025 showed that a model released for merging can pass its backdoor into the merged model. The merged model keeps its utility across tasks. Merge Hijacking also survived Paraphrasing, CLEANGEN and Fine-pruning.'
+    },
+    {
+        setup: 'A teammate says web search grounding removes invented package names. In one 2026 study, their persistence rose instead.',
+        question: 'What made package hallucinations rise with search on?',
+        a: 'Stale model weights',
+        b: 'Slow registry lookups',
+        c: 'Contaminated search results',
+        e: 'Higher sampling temperature',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Search Grounding'],
+        explanation: 'One 2026 study found that adding web search to code generation raised package hallucination persistence from 11.2 to 17.3 percent. The search results contaminated the context. Search grounding did not remove the problem.'
+    },
+    {
+        setup: 'You plan retrieval grounding, feeding real package docs to the model, for one model and language. A 2026 study tested eight models.',
+        question: 'Will grounding cut invented packages for your pair?',
+        a: 'Always cuts them',
+        b: 'Never cuts them',
+        c: 'Depends on configuration',
+        e: 'Always raises them',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Retrieval Grounding'],
+        explanation: 'A 2026 study of eight models from five families found that retrieval grounding reduced package hallucination in 18 of 32 model and language configurations. It helps often but not reliably. Measure your own model and language before you count on the gain.'
+    },
+    {
+        setup: 'A paper reports a high Python package hallucination rate. Its counter flags standard-library imports such as json as invented.',
+        question: 'What did that counting do to the Python rate?',
+        a: 'Understated it',
+        b: 'Left it unchanged',
+        c: 'Overstated it',
+        e: 'Zeroed it out',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Measurement Method'],
+        explanation: 'A 2026 study of eight models in four languages found that counting standard-library modules as hallucinations overstated the Python rate by up to 9.4 percentage points. A reported rate depends on how the study decides that a name is invented.'
+    },
 ];
 
 export default staffAiSecurityQuestions;

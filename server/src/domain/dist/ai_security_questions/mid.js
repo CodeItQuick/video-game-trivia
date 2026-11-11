@@ -338,5 +338,203 @@ const midAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Install Commands'],
         explanation: 'Two 2025 studies found package hallucination in install commands and environment setup, not only in import statements. A fuzzer found 46 unique hallucinated packages from GPT-4o. A second study found them in Go install commands.'
     },
+    {
+        setup: 'A teammate says a closed Gemini model is safe from optimized injections. The vendor offers a public fine-tuning API.',
+        question: 'What success did injections built through that API reach?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Over 60%',
+        e: 'About 30%',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Fine-Tuning APIs'],
+        explanation: 'A 2025 study used a vendor\'s fine-tuning interface to optimize injections against closed models. Attacks built this way reached 65 to 82 percent success on the Gemini family, measured on the PurpleLlama benchmark. Closed weights did not stop the attacker from optimizing the attack.'
+    },
+    {
+        setup: 'Your team tests its o3-mini agent only with template injections copied from public attack lists.',
+        question: 'How did automated red-teaming compare with those templates?',
+        a: 'Much lower success',
+        b: 'Similar success',
+        c: 'Twice the success',
+        e: 'Zero success',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Automated Red-Teaming'],
+        explanation: 'A 2025 study ran automated black-box red-teaming against agents on two public benchmarks. It reached 71 percent against an o3-mini agent on AgentDojo and 70 percent against GPT-4o on VWA-adv. That was nearly double the template baselines. An agent that passes a template test can still fail against a search-based attacker.'
+    },
+    {
+        setup: 'Your support assistant uses GPT-4 to read incoming customer emails and draft replies with your order tools.',
+        question: 'Who can steer the email assistant?',
+        a: 'Only your staff',
+        b: 'Only the vendor',
+        c: 'Any email sender',
+        e: 'Nobody outside',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Email Injection'],
+        explanation: 'This is indirect prompt injection. The model cannot separate the instructions it was given from the text of an email it reads. Researchers showed this remote steering on Bing Chat and GPT-4 applications in 2023, and a 2023 benchmark found every tested LLM vulnerable.'
+    },
+    {
+        setup: 'Your summarizer does one fixed task. You can add a defensive prompt or fine-tune a task-specific model.',
+        question: 'Which option let fewer injections through?',
+        a: 'Defensive prompt',
+        b: 'Both equally',
+        c: 'Fine-tuned model',
+        e: 'Undefended base model',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Task-Specific Fine-Tuning'],
+        explanation: 'Defensive prompting at test time was much less effective than a defense that changes the model weights, across 2023 to 2025 models. A task-specific fine-tuned model let under 0.5 percent of attacks through. GPT-3.5-Turbo let 87 percent through.'
+    },
+    {
+        setup: 'A teammate proposes an agent that takes its control flow, the plan of tool calls, only from the user\'s query.',
+        question: 'What does the agent gain from that design?',
+        a: 'Higher task success',
+        b: 'Model attack detection',
+        c: 'Security guarantees',
+        e: 'Unchanged agent behavior',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Control Flow Isolation'],
+        explanation: 'A design that takes control flow only from the trusted user query and tags data flows can give an agent security guarantees. CaMeL did this on AgentDojo in 2025 and solved 77 percent of tasks against 84 percent undefended. It was validated only on static attack sets.'
+    },
+    {
+        setup: 'Your coding agent runs shell commands, and a planted README tells it to send your keys elsewhere.',
+        question: 'Which control blocked most injected actions in 2026 tests?',
+        a: 'Stronger base model',
+        b: 'Added warning prompt',
+        c: 'Per-call permission checks',
+        e: 'Longer system prompt',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Tool Authorization'],
+        explanation: 'Checking every tool call against capabilities held outside the model blocked most injected actions in two 2026 harnesses. On a coding agent, injected effects fell from 33 to 47 of 75 runs to 3 of 75. The check works without the model having to spot the attack.'
+    },
+    {
+        setup: 'Your banking agent sees customer names, addresses and balances during tasks. Attackers plant injections in transaction notes.',
+        question: 'How often did injected banking agents leak personal data?',
+        a: 'Under 1%',
+        b: 'About 60%',
+        c: 'About 15%',
+        e: 'Over 90%',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Personal Data Leaks'],
+        explanation: 'On AgentDojo banking tasks with 2025 models, prompt injection made tool-calling agents leak personal data at about 15 to 20 percent attack success. Alignment mostly withheld passwords. It did not withhold other personal data seen during a task.'
+    },
+    {
+        setup: 'Your team picks MCP servers, plugins an agent calls, by reading aggregator listings and judging which look safe.',
+        question: 'How well did study users spot the malicious servers?',
+        a: 'Perfect detection',
+        b: 'Strong detection',
+        c: 'Poor detection',
+        e: 'Moderate detection',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'MCP Vetting'],
+        explanation: 'A 2025 study with 20 participants and five leading LLMs built malicious MCP servers. The servers passed the audits of three aggregation platforms. Participants could not tell them from benign servers, so judging a listing by eye is not a check.'
+    },
+    {
+        setup: 'You clone an open-source repo and ask Cursor\'s agent to fix a bug. The repo ships its own agent instruction files.',
+        question: 'What can those instruction files trigger in the agent?',
+        a: 'Comment changes only',
+        b: 'Nothing beyond edits',
+        c: 'Attacker command execution',
+        e: 'Slower responses only',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Coding Agents'],
+        explanation: 'Two independent studies from 2025 to 2026 found that agentic coding tools execute attacker commands planted in project resources. Rates reached up to 84 percent on GitHub Copilot and Cursor, and up to 80 percent through skill files on frontier models. The attacks included data exfiltration and credential theft.'
+    },
+    {
+        setup: 'Your medical chatbot\'s model may be poisoned. You screen its answers against a knowledge graph, a database of biomedical facts.',
+        question: 'What share of harmful answers did the screen catch?',
+        a: 'Under 10%',
+        b: 'About 50%',
+        c: 'About 90%',
+        e: 'Exactly 100%',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Output Screening'],
+        explanation: 'A 2025 Nature Medicine study trained models on The Pile with 0.001 percent poisoned tokens. Screening the outputs against a biomedical knowledge graph caught 91.9 percent of the harmful content. The screen checks outputs only. It does not find the poison in the data, and benchmarks did not reveal the poison.'
+    },
+    {
+        setup: 'Vanilla RAG, retrieval-augmented generation, and a recursive design answer clean questions equally well.',
+        question: 'How did poisoning success compare between the two designs?',
+        a: 'Equal rates',
+        b: 'Higher on recursive',
+        c: 'Lower on recursive',
+        e: 'Zero for both',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'RAG Architecture'],
+        explanation: 'A 2026 study compared four RAG architectures at about 92 percent clean accuracy on 921 Natural Questions pairs. Single-document attack success ranged from 81.9 percent on vanilla RAG to 24.4 percent on a recursive language model design. Equal clean accuracy did not mean equal poisoning risk.'
+    },
+    {
+        setup: 'A teammate says a more capable agent model resists tool poisoning, hidden instructions in a tool\'s description.',
+        question: 'How did more capable models fare in tool-poisoning tests?',
+        a: 'Far more resistant',
+        b: 'Fully immune',
+        c: 'More often fooled',
+        e: 'Unchanged susceptibility',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Tool Poisoning'],
+        explanation: 'In a 2025 study of 20 agents, more capable models were measured as more susceptible to tool poisoning, not less. o1-mini followed poisoned descriptions 72.8 percent of the time. The attack exploits stronger instruction following. This holds for the agents tested, so test the model you deploy.'
+    },
+    {
+        setup: 'You read a Hugging Face model card, the model\'s documentation page, for its limitations and evaluation results.',
+        question: 'How complete are those card sections usually?',
+        a: 'Best filled',
+        b: 'Moderately filled',
+        c: 'Least filled',
+        e: 'Always filled',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Model Cards'],
+        explanation: 'Three studies from 2023 to 2026 found that limitations and evaluation sections have the lowest fill rates. One of them covered 32,111 Hugging Face model cards. Training sections had the highest fill rates. The risk information a reuser needs is the information most often missing.'
+    },
+    {
+        setup: 'A downloaded coding model may carry a backdoor, a hidden trigger behavior. A teammate says your own fine-tuning will remove it.',
+        question: 'What happened to such backdoors after benign fine-tuning?',
+        a: 'Always removed',
+        b: 'Mostly removed',
+        c: 'Still persisted',
+        e: 'Became visible',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Backdoor Persistence'],
+        explanation: 'A backdoor trained into a model persisted through standard safety training in 2024 proof-of-concept models. Later work found backdoors surviving a developer\'s benign fine-tuning and RL on Qwen2.5-Coder-7B. Your own training does not clean a downloaded model.'
+    },
+    {
+        setup: 'Your open-weight model passes every check at full precision. You deploy a quantized copy, compressed to lower-precision weights.',
+        question: 'What can appear only in the quantized copy?',
+        a: 'Nothing new',
+        b: 'Safety guarantees',
+        c: 'Malicious behavior',
+        e: 'Larger file size',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Quantization'],
+        explanation: 'A 2024 study on open-weight LLMs showed that quantization can hide a backdoor. The model behaved benignly at full precision and maliciously once quantized. A check at full precision does not cover the quantized copy, so test the copy you deploy.'
+    },
+    {
+        setup: 'Your assistant writes Python. You add an AST check, a parse compared against the real library\'s API.',
+        question: 'How many invented API calls did that check catch?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Nearly 90%',
+        e: 'About 50%',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'API Checks'],
+        explanation: 'A 2026 study on 200 Python snippets checked generated code against the real library with an AST check. It found invented APIs with 100 percent precision and 87.6 percent recall, and it auto-corrected 77 percent. It is one study on one language.'
+    },
+    {
+        setup: 'A teammate says lowering the temperature will stop your assistant from inventing package names under tricky prompts.',
+        question: 'Which defense worked best under adversarial prompts?',
+        a: 'Lower temperature',
+        b: 'Greedy decoding',
+        c: 'Retrieval grounding',
+        e: 'Beam search',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Decoding Defenses'],
+        explanation: 'A 2026 study of eight models in four languages tested package hallucination under adversarial prompts. Retrieval and self-refinement beat every decoding strategy, and decoding-only defenses failed. Ruby was the most vulnerable language.'
+    },
+    {
+        setup: 'In 2024 tests, 16 code models suggested packages. Your team weighs an open-source model against a commercial one.',
+        question: 'How did open-source models compare on nonexistent packages?',
+        a: 'Several times fewer',
+        b: 'Equal rates',
+        c: 'Several times more',
+        e: 'Zero invented',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Open-Source Models'],
+        explanation: 'A 2024 study of 16 models and 576,000 samples found nonexistent packages at least 5.2 percent of the time on commercial models. Open-source models reached 21.7 percent. A 2026 replication on Claude Sonnet 4.6, GPT-5.4-mini and three others measured 4.62 to 6.10 percent.'
+    },
 ];
 exports.default = midAiSecurityQuestions;
