@@ -13,6 +13,7 @@ export const aISecurityQuizDefinition: QuizDefinition = {
   questionerType: 'ai-security',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: aISecurityGameOver,
   statisticsComponent: aISecurityStatistics,
 };
