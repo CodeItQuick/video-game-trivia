@@ -22613,19 +22613,106 @@ Measured on 2026-11-01, before any change:
 | Claims | **48**: 4 `strong`, 34 `moderate`, 8 `folklore` |
 | Keyable claims | **38** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`AgentSpecsQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E35 and E36
+ran at the same time in other worktrees, so their lines were read from their
+ledger headers on `main`.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The wording and format of one prompt, test cases inside one prompt, requirements delivered over the turns of a chat | **prompting** | `prompting-13` to `-17`, `-30`, `-58` to `-62`. This ledger's own header cedes them |
+| Checkpoints and guidance during the run, context and rule files, verifier gaming | **agentic_coding** | `agentic_coding-14` to `-19`, `-42`, `-47`, `-50`. That ledger cedes the document written before the run here |
+| Reviewing generated code, and tests that clarify intent for a reviewer | **ai_code_review** | `ai_code_review-23`, `-39`. This bank keeps tests as the acceptance criteria handed to the agent |
+| Self-correction without outside feedback | **llm_fundamentals** | `llm_fundamentals-31` |
+| Building from prompts without reading the code | **vibe_coding** | that ledger's own header |
+| How an agent finds repository context | **context_retrieval** | Code & Repository Context. `agent_specs-31` stays here, because it measures the plan as the hand-off |
+
+### The vocabulary
+
+Six lines, cut by what a developer decides before an agent run: what the
+specification says and how it is laid out, what it leaves out and how the gap
+gets filled, how the work is planned and split, how success is checked, who
+drafts and reviews the document, and how a team runs spec-first work. Each
+line passes the three tests in `CONTEXT.md`. The counts are a hand read of the
+ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Spec Content & Structure | does a longer bug report help a repair agent? | the module level balances quality, stability and token use | **7**, -01, -02, -05 to -07, -09, -13 |
+| Gaps & Clarification | will an agent ask when the ticket leaves a gap? | an 8B clarifier matched GPT-5 while asking 41 percent fewer questions | **7**, -14 to -20 |
+| Plans & Decomposition | plan first, or code directly? | a language model alone rarely produces an executable plan | **7**, -29 to -32, -34, -36, -37 |
+| Acceptance Criteria & Tests | does telling the agent to write tests help? | a formal specification removes test-passing patches that admit counterexamples | **7**, -24, -28, -38 to -40, -42, -43 |
+| Drafting & Reviewing Specs | can an agent write the spec it builds to? | agents matched under half of the critiques maintainers raised on RFCs | **3**, -23, -25, -27 |
+| Spec-Driven Workflow | do experienced developers hand off whole tasks? | with the spec fixed, reasoning effort decides first-try success | **7**, -03, -04, -11, -12, -44, -46, -47 |
+
+**Prompt Wording, Checkpoints & Oversight, Reviewing Agent Output,
+Self-Correction and Prompt-Only Building were rejected** under ADR 0003, as the
+table above says.
+
+**Spec Kit was rejected.** It names a toolkit, the second test.
+
+**Formal Specifications and Model Choice were rejected as lines.** Each is one
+facet of a line above.
+
+**Detail Beats Length was rejected.** It states a finding, the third test.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20. The gate is **58 keyable claims
+away from 38**. Drafting & Reviewing Specs, at 3, is the line that can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Drafting &
+Reviewing Specs holds three questions, so it takes more of round 1 than the
+other five lines.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-474 · Group the Agent Specs & Planning bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `agent-specs-categories.ts` declares the six lines
+and the ten rejected ones, the questioner exposes them, and all forty questions
+carry the category first and a descriptive tag second. Five second tags were
+renamed, where the old one repeated a category name or the old first tag
+(`Clarification`, `Planning`, `Decomposition`, `Structure`, `Quality`).
+`'agent-specs'` is in `UNDER_CONVERSION`. Domain 642 and server 331 passing.
+The citation dry run reports 40 questions cited, and the entry diff reads
+0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 1 | 5 | **0** | 2 | 8 |
+| Gaps & Clarification | 4 | 1 | 1 | 2 | 8 |
+| Plans & Decomposition | 2 | 1 | 3 | 1 | 7 |
+| Acceptance Criteria & Tests | 2 | 3 | 2 | **0** | 7 |
+| Drafting & Reviewing Specs | **0** | **0** | 1 | 2 | 3 |
+| Spec-Driven Workflow | 1 | **0** | 3 | 3 | 7 |
+
+**Five empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Spec Content & Structure 7 claims, Gaps &
+Clarification 7, Plans & Decomposition 7, Acceptance Criteria & Tests 7,
+Drafting & Reviewing Specs 3, Spec-Driven Workflow 7. Short of the gate by 58.
+
+**`answer-length-stats.mjs`:** junior 1 of 10 (`#9`), mid 0, senior 1 (`#7`),
+staff 1 (`#6`). `option-parallelism.mjs` and `question-friction.mjs` flag none.
+Round 1 levels all three.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 Draw the category lines for `domain/src/agent_specs_questions/`, declare them, retag all forty
@@ -25807,7 +25894,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
 | QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |

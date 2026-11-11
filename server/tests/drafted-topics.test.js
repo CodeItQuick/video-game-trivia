@@ -207,9 +207,10 @@ describe('the banks that offer a topic picker', () => {
      * `llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
      * between QUIZ-358 and QUIZ-366, `ai-code-review` between QUIZ-397 and
      * QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
-     * QUIZ-384 and QUIZ-392, and `llm-evaluation` between QUIZ-371 and QUIZ-379.
+     * QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
+     * QUIZ-474 and QUIZ-482.
      */
-    const UNDER_CONVERSION = [];
+    const UNDER_CONVERSION = ['agent-specs'];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

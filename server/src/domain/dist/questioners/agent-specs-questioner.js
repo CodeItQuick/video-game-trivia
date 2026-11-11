@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../agent_specs_questions/junior.js"
 const mid_js_1 = __importDefault(require("../agent_specs_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../agent_specs_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../agent_specs_questions/staff.js"));
+const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 class AgentSpecsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Agent Specs & Planning (Junior Agent Planner)',

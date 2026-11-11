@@ -7,7 +7,7 @@ const midQuestions = [
         c: 'Fine pseudocode',
         e: 'Equal results',
         mmr: 200,
-        tags: ['Specifications', 'Form'],
+        tags: ['Spec Content & Structure', 'Form'],
         explanation: 'A 2026 study with GPT-5, DeepSeek-V3.1 and Qwen-3.7 on five projects found that fine-grained, ' +
             'structured pseudocode specifications made generation more stable and higher in quality than natural ' +
             'language. Ambiguity in prose leaves the model room to drift.'
@@ -20,7 +20,7 @@ const midQuestions = [
         c: 'Per module',
         e: 'Whole project',
         mmr: 200,
-        tags: ['Specifications', 'Granularity'],
+        tags: ['Spec Content & Structure', 'Granularity'],
         explanation: 'In the same 2026 study, coarser specifications generally gave higher code quality, and the module ' +
             'level gave the best balance of quality, stability and token use. It was also the easiest for human ' +
             'developers to work with.'
@@ -33,7 +33,7 @@ const midQuestions = [
         c: 'They fell',
         e: 'Only cost rose',
         mmr: 200,
-        tags: ['Specifications', 'Structure'],
+        tags: ['Spec Content & Structure', 'Layout'],
         explanation: 'Controlled ablations on SWE-bench Pro in 2026 found that structural changes alone reduced solve ' +
             'rates, with no content removed. How a hand-off is laid out is part of what the agent receives.'
     },
@@ -45,7 +45,7 @@ const midQuestions = [
         c: 'Little or nothing',
         e: 'New bugs only',
         mmr: 200,
-        tags: ['Specifications', 'Content'],
+        tags: ['Spec Content & Structure', 'Content'],
         explanation: 'Across 87 agents in 2026, natural-language steps to reproduce and readable descriptions ' +
             'contributed little to success, and some correlated with lower success. Executable and well-localized ' +
             'information helped most, and longer reports went with lower odds.'
@@ -58,7 +58,7 @@ const midQuestions = [
         c: 'It rises',
         e: 'Only cost rises',
         mmr: 200,
-        tags: ['Underspecification', 'Rewriting'],
+        tags: ['Spec Content & Structure', 'Rewriting'],
         explanation: 'Four independent studies from 2025 and 2026 found gains from turning an underspecified request ' +
             'into a structured statement before the run, from about 4 points to about 20 percent. Each used its own ' +
             'tool against a default baseline, so the size varies, but the direction is consistent.'
@@ -71,7 +71,7 @@ const midQuestions = [
         c: 'Over-asks clear tasks',
         e: 'Stops guessing entirely',
         mmr: 200,
-        tags: ['Underspecification', 'Clarification'],
+        tags: ['Gaps & Clarification', 'Asking'],
         explanation: 'Agents cannot reliably judge when to ask. In 2026 studies, permissive prompts produced ' +
             'over-asking on clear tasks, and conservative prompts produced silent defaults on ambiguous ones. The ' +
             'instruction moves the error rather than removing it.'
@@ -84,7 +84,7 @@ const midQuestions = [
         c: 'Breakdown on failure',
         e: 'Agent per subtask',
         mmr: 200,
-        tags: ['Plans & Decomposition', 'Decomposition'],
+        tags: ['Plans & Decomposition', 'As-Needed Splitting'],
         explanation: 'As-needed decomposition beat plan-and-execute by up to 33 points in 2023, and generating first ' +
             'and planning only for failures beat a fixed multi-agent planner across 12 open models in 2025. A fixed ' +
             'up-front breakdown is not always more reliable.'
@@ -97,7 +97,7 @@ const midQuestions = [
         c: 'Reproduction test',
         e: 'Style linter',
         mmr: 200,
-        tags: ['Acceptance Criteria', 'Executable Tests'],
+        tags: ['Acceptance Criteria & Tests', 'Executable Tests'],
         explanation: 'Code agents turned real GitHub issues into reproduction tests, and using those tests as a filter ' +
             'doubled the precision of SWE-Agent\'s fixes. A failing test that captures the issue is an acceptance ' +
             'criterion the agent can check.'
@@ -110,7 +110,7 @@ const midQuestions = [
         c: 'Small varied subset',
         e: 'Failing tests only',
         mmr: 200,
-        tags: ['Acceptance Criteria', 'Executable Tests'],
+        tags: ['Acceptance Criteria & Tests', 'Executable Tests'],
         explanation: 'A 2025 framework that selected a concise subset of developer-written tests covering diverse ' +
             'usage scenarios beat the strongest baselines, reaching 69.08 percent on RepoCod. Which tests the agent ' +
             'sees matters, not only how many.'
@@ -123,7 +123,7 @@ const midQuestions = [
         c: 'It rose',
         e: 'Only coverage fell',
         mmr: 200,
-        tags: ['Acceptance Criteria', 'Contracts'],
+        tags: ['Acceptance Criteria & Tests', 'Contracts'],
         explanation: 'On production bugs at Google in 2026, the spec-first agent detected 9.8 points more bugs and ' +
             'raised branch coverage by 2.5 points over a standard test-generation agent. Writing the contract first ' +
             'acted as a scaffold for the tests.'

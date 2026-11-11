@@ -9,7 +9,7 @@ const staffQuestions = [
         c: 'Much harder',
         e: 'Not yet measured',
         mmr: 400,
-        tags: ['Hand-off Practice', 'Spec Authoring'],
+        tags: ['Drafting & Reviewing Specs', 'Spec Authoring'],
         explanation: 'The best of 15 models passed 20.2 percent of repository-level specification tasks, and the ' +
             'authors found specification generation substantially harder than code generation. On a formal-methods ' +
             'benchmark, model-written specifications omitted input assumptions, and an LLM judge missed 26 percent of ' +
@@ -23,7 +23,7 @@ const staffQuestions = [
         c: 'Under half',
         e: 'Under 5 percent',
         mmr: 400,
-        tags: ['Hand-off Practice', 'Spec Review'],
+        tags: ['Drafting & Reviewing Specs', 'Spec Review'],
         explanation: 'On a 2026 benchmark built from historical RFC reviews, the best agent, GPT-5.4, matched 44.4 ' +
             'percent of the omissions, ambiguities and wrong assumptions that expert maintainers raised. Agents are ' +
             'not yet a substitute for review of the specification itself.'
@@ -36,7 +36,7 @@ const staffQuestions = [
         c: 'Determinism for checks',
         e: 'Cost for coverage',
         mmr: 400,
-        tags: ['Specifications', 'Traceability'],
+        tags: ['Spec Content & Structure', 'Traceability'],
         explanation: 'With Claude Sonnet 4.6 and GLM-5-turbo, per-line citations enabled automated detection of ' +
             'hallucinated code at 86.4 and 88.0 percent, against 0 percent without them. The same citations lowered ' +
             'how alike the output was across sessions.'
@@ -49,7 +49,7 @@ const staffQuestions = [
         c: 'Fewer bug-fix commits',
         e: 'Fewer contributors',
         mmr: 400,
-        tags: ['Specifications', 'Quality'],
+        tags: ['Spec-Driven Workflow', 'Spec Quality'],
         explanation: 'Repositories in the top third spent 11.8 percent of their commits on bug fixes, against 20.4 ' +
             'percent in the bottom third. The result is correlational: the top third also had a median of four times ' +
             'as many contributors, so better specifications are not shown to cause fewer bugs.'
@@ -62,7 +62,7 @@ const staffQuestions = [
         c: 'About 3 percent',
         e: 'A quality loss',
         mmr: 400,
-        tags: ['Specifications', 'Toolkits'],
+        tags: ['Spec-Driven Workflow', 'Toolkits'],
         explanation: 'Across 128 runs, grounding each phase in the repository raised a judged quality score by 0.15 on ' +
             'a 1 to 5 scale, about 3 percent of the range, and SWE-bench Lite by 1.7 points. Measured gains from ' +
             'spec-driven tooling are real but small next to the claims made for it.'
@@ -88,7 +88,7 @@ const staffQuestions = [
         c: 'Large model gaps',
         e: 'Writing was bottleneck',
         mmr: 400,
-        tags: ['Hand-off Practice', 'Model Choice'],
+        tags: ['Spec-Driven Workflow', 'Model Choice'],
         explanation: 'In 2026, gpt-5.3-codex solved 19 of 22 tasks and claude-opus-4.6 solved 15, with sharp drops on ' +
             'the most specification-intensive systems. As the codebases grew, reading code rather than writing it ' +
             'became the bottleneck. One specification did not make the models equal.'
@@ -101,7 +101,7 @@ const staffQuestions = [
         c: 'Weakly at most',
         e: 'Perfectly matched',
         mmr: 400,
-        tags: ['Underspecification', 'Detection'],
+        tags: ['Gaps & Clarification', 'Detection'],
         explanation: 'Strong code generation did not carry over to clarifying requirements, and more reasoning effort ' +
             'gave only marginal gains in spotting ambiguity. Clarification also fell sharply as the number of ' +
             'ambiguities per task rose.'
@@ -114,7 +114,7 @@ const staffQuestions = [
         c: 'Independent studies agree',
         e: 'Identical gains',
         mmr: 400,
-        tags: ['Underspecification', 'Rewriting'],
+        tags: ['Spec Content & Structure', 'Rewriting'],
         explanation: 'Four independent teams in 2025 and 2026 each found a gain in the same direction, from about 4 ' +
             'points to about 20 percent. Each built its own tool and compared it with a default baseline, so the size ' +
             'is uncertain while the direction is not.'
@@ -127,7 +127,7 @@ const staffQuestions = [
         c: 'Large judgment gap',
         e: 'Small models fail',
         mmr: 400,
-        tags: ['Underspecification', 'Detection'],
+        tags: ['Gaps & Clarification', 'Detection'],
         explanation: 'On a 2026 benchmark where blockers surface only during exploration, no frontier model recovered ' +
             'more than a fraction of its full-information performance when it had to decide whether to ask. A ' +
             'benchmark with complete instructions rewards a lucky guess the same as a question.'

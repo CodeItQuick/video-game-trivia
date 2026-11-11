@@ -7,7 +7,7 @@ const juniorQuestions = [
         c: 'Miss the gap',
         e: 'Support both',
         mmr: 100,
-        tags: ['Underspecification', 'Detection'],
+        tags: ['Gaps & Clarification', 'Detection'],
         explanation: 'Studies from 2025 and 2026 found that coding agents struggle to tell a well-specified task from an ' +
             'underspecified one. Models that can spot ambiguity when asked to judge it still go ahead and answer. The ' +
             'belief that a capable agent will ask when the task is unclear is not what the benchmarks show.'
@@ -20,7 +20,7 @@ const juniorQuestions = [
         c: 'Much better',
         e: 'Only slower',
         mmr: 100,
-        tags: ['Underspecification', 'Clarification'],
+        tags: ['Gaps & Clarification', 'Asking'],
         explanation: 'When agents can get the missing information from the user, their success on underspecified ' +
             'tasks rises a lot, by up to 74 percent in one benchmark built from real GitHub issues. Several independent ' +
             'studies from 2024 to 2026 agree. The gain comes from the answers, so it only arrives if the agent asks.'
@@ -33,7 +33,7 @@ const juniorQuestions = [
         c: 'Guess and act',
         e: 'Do nothing',
         mmr: 100,
-        tags: ['Underspecification', 'Guessing'],
+        tags: ['Gaps & Clarification', 'Guessing'],
         explanation: 'In a 2026 study of Claude Code, Codex and OpenCode, underspecified instructions did not mainly ' +
             'make agents fail. They made them guess: 55.8 to 67.8 percent of runs crossed at least one action ' +
             'boundary. A gap in the instructions rarely shows up as a visible error.'
@@ -46,7 +46,7 @@ const juniorQuestions = [
         c: 'Plan first',
         e: 'Either order',
         mmr: 100,
-        tags: ['Plans & Decomposition', 'Planning'],
+        tags: ['Plans & Decomposition', 'Plan First'],
         explanation: 'Planning first improved code generation in three independent lines of work: up to 25.4 percent ' +
             'relative over direct generation in 2023, up to 16.4 percent with GPT-4o in 2024, and planned edits across a ' +
             'repository with GPT-4. These are model-written plans; newer reasoning models were not tested.'
@@ -72,7 +72,7 @@ const juniorQuestions = [
         c: 'A reproduction script',
         e: 'A user story',
         mmr: 100,
-        tags: ['Specifications', 'Content'],
+        tags: ['Spec Content & Structure', 'Content'],
         explanation: 'Across 87 repair agents on SWE-bench Verified, fix suggestions, reproduction scripts and ' +
             'localization information went with higher resolution, while longer reports went with lower odds. ' +
             'Agents gain most from concrete, executable detail. More words are not more help.'
@@ -85,7 +85,7 @@ const juniorQuestions = [
         c: 'Apart from code',
         e: 'After code review',
         mmr: 100,
-        tags: ['Acceptance Criteria', 'Test Independence'],
+        tags: ['Acceptance Criteria & Tests', 'Test Independence'],
         explanation: 'A 2026 study found that tests generated after faulty code copied its faults and detected 14 ' +
             'percent of them, against 25 percent for tests generated independently. Acceptance checks written apart ' +
             'from the implementation make a better oracle.'
@@ -98,7 +98,7 @@ const juniorQuestions = [
         c: 'No real change',
         e: 'A small rise',
         mmr: 100,
-        tags: ['Acceptance Criteria', 'Agent Tests'],
+        tags: ['Acceptance Criteria & Tests', 'Agent Tests'],
         explanation: 'A 2026 study of six strong models on SWE-bench Verified changed prompts to raise or cut how many ' +
             'tests the agents wrote, and final outcomes did not change significantly. Most agent tests were print ' +
             'statements, not assertions. Telling the agent to test is not a substitute for criteria you can check.'
@@ -111,7 +111,7 @@ const juniorQuestions = [
         c: 'Kept design control',
         e: 'Avoided agents',
         mmr: 100,
-        tags: ['Hand-off Practice', 'Practitioners'],
+        tags: ['Spec-Driven Workflow', 'Practitioners'],
         explanation: 'Field observations and surveys found that experienced developers kept control of design and ' +
             'implementation and did not delegate whole tasks. A 2026 interview study adds that teams now test and ' +
             'version specifications alongside their code.'
@@ -124,7 +124,7 @@ const juniorQuestions = [
         c: 'Wrote code anyway',
         e: 'Refused to answer',
         mmr: 100,
-        tags: ['Underspecification', 'Clarification'],
+        tags: ['Gaps & Clarification', 'Asking'],
         explanation: 'In a 2024 benchmark, more than 60 percent of responses from code models wrote code rather than ' +
             'asking, and Pass@1 fell by 35 to 52 percent. An agent built to ask recovered part of the loss. Asking is ' +
             'not the default behavior.'
