@@ -2,9 +2,9 @@
 
 - **Area:** `ai_governance`
 - **Banks:** `domain/src/ai_governance_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-10-31
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-11-11
 
 This area was opened on 2026-10-31 by QUIZ-321, for the Responsible AI branch of
 the AI-Assisted Developer track (E24). It covers three subjects as a developer
@@ -27,7 +27,19 @@ AI-generated code, developer trust in insecure suggestions, and secret leakage
 in repositories belong to `security` (`security-48`, `-68`, `-75`, `-135`). The
 productivity and quality effects of AI-assisted coding belong to `prompting`
 and `code_quality`. This ledger grades only provenance, privacy, disclosure,
-regulation and ethics claims.
+regulation, ethics and fairness claims.
+
+**E33 drew the bank's five lines on 2026-11-11 and widened the scope by one
+subject.** Social bias toward people, in generated code and in model output that
+a developer ships, joined as Bias & Fairness after a probe found a measured
+literature and no neighbouring ledger that grades it. `llm_evaluation` keeps
+judge bias, which is a preference among answers and not a harm to people. Two
+more seams were drawn then. Attacks on a system that runs a model, including
+prompt injection that leaks personal data and system prompt extraction, belong
+to `ai_security`. This ledger keeps what a model memorized and gives back
+without an attack, and the extraction rows `-12` and `-13`. Memorization as a
+property of the model belongs to `llm_fundamentals-104`, and `-09` duplicates
+it on the count, so no new question keys `-09`.
 
 ## Claims ledger
 
@@ -70,6 +82,24 @@ regulation and ethics claims.
 | ai_governance-35 | Instructing developers to consider the ACM Code of Ethics produces no measurable change in their ethical decisions compared with a control group | moderate | Two consistent studies, 168 participants and a 225-person randomized trial, both with passive exposure. No model generation applies | [43][44] | `junior.ts#6:key`, `staff.ts#4:key` |
 | ai_governance-36 | Publishing an ethics code or responsible-AI guidelines changes how developers decide | folklore | Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies | [43][44] | `junior.ts#6:distractor`, `staff.ts#4:distractor` |
 | ai_governance-37 | Responsible-AI guidelines are rarely operationalized: developers rate them as important while their own adherence lags, and practitioners report insufficient implementation at the operational level | moderate | A 132-developer survey with a year of action research, plus 51 surveyed practitioners. No model generation applies | [45][46] | `senior.ts#9:key` |
+| ai_governance-38 | A filter that blocks only verbatim matches to training data does not stop a model from reproducing memorized content, because altered or restructured copies pass the filter | moderate | Two studies. A 2022 filter that blocked all verbatim memorization was bypassed by minimal "style-transfer" prompts, for example ALL-CAPS output. A 2026 study of 4 open models found 0.3 to 3.4 percent of filtered functions reproduced with the same behavior in restructured code that textual metrics miss | [47][48] | — |
+| ai_governance-39 | Targeted machine unlearning can cut a code model's reproduction of specific memorized code by more than 90 percent while keeping most of its programming ability | moderate | Three method papers on 2023 to 2025 open code models (CodeParrot, CodeGen-Mono, Qwen2.5-Coder). CodeEraser cut memorization by 93.89 percent on Qwen2.5-Coder-7B and kept 99.00 percent of performance. UNBIND cut reproduction by 97.3 to 99.1 percent. Untargeted unlearning spilled over and damaged general coding ability. Measured with the authors' own extraction tests, not the quantization or relearning attacks in `-47` and `-48` | [49][50][51] | — |
+| ai_governance-40 | Most code on GitHub is a duplicate of other code: 70 percent of files are clones of files that already exist, so a clone match alone does not show who wrote the code first | moderate | One large study of 428 million files in 4.5 million non-fork projects, a pre-2017 snapshot of human-written code. JavaScript had only 6 percent distinct files and Java 60 percent. No model generation applies. Explains why clone tracing in `-03` counts so much boilerplate | [52] | — |
+| ai_governance-41 | Short code completions are far more likely than long ones to be exact copies of training code: about 10 percent of the shortest predictions were Type-1 clones against about 0.1 percent of the longest | moderate | One large-scale study of a 2022 deep-learning code completion model. Counts whole-prediction exact clones, so it does not contradict `-07`, where longer outputs contain more memorized snippets in total | [53] | — |
+| ai_governance-42 | Code datasets selected by repository license still contain copyleft code: every dataset behind 53 code LLMs that was examined had license inconsistencies | moderate | Two studies. 514 million files from datasets of 2024-era code models held 38 million exact duplicates of strong copyleft files, and 16 million file-leading comments carried strong copyleft licenses. Misidentified file origins put non-permissive code into The Stack v2 (about 600 million samples, 2025). Bounds `-08`: a permissive-only label is not a permissive-only corpus | [54][55] | — |
+| ai_governance-43 | License information on popular AI dataset hosting sites is unreliable: licenses are omitted for over 70 percent of datasets and wrong for over 50 percent | moderate | One large audit of more than 1,800 text fine-tuning datasets, 2023 to 2024, by legal and machine learning experts. Text datasets, not code corpora. No model generation applies | [56] | — |
+| ai_governance-44 | Open AI models and datasets labeled with permissive licenses mostly lack the license text and notices those licenses require, and attribution rarely carries downstream | moderate | Two audits by one team on Hugging Face and GitHub, 2025 to 2026. Of 3,198 datasets and 6,218 models, 96.9 and 96.4 percent lacked the license text. Only 5.4 percent of applications kept compliant model notices. In a separate audit, 35.5 percent of model-to-application transitions dropped restrictive clauses by relicensing. No model generation applies | [57][58] | — |
+| ai_governance-45 | Membership inference and data marking detect whether specific code trained a code model far better than clone detection does | moderate | Two studies on 2024 to 2025 open code models. TraWiC detected 83.87 percent of training code where the NiCad clone detector found 47.64 percent. RepoMark detected use of small repositories over 90 percent of the time at a 5 percent false detection rate, where earlier marking methods stayed below 55 percent | [59][60] | — |
+| ai_governance-46 | A filter that blocks verbatim matches to public code keeps generated code free of license exposure | folklore | Searched for and contradicted by `-38`: verbatim filters miss style-transferred and restructured copies. Belief evidence is indirect: [47] notes that recently deployed defenses focus on verbatim memorization. Measured on 2022 models and 2026 open models | [47][48] | — |
+| ai_governance-47 | Quantizing an unlearned model to 4 bits restores much of the knowledge that unlearning removed | strong | Four independent studies, 2024 to 2026, on 7B to 8B open models (Llama-2-7B, LLaMA-3-8B-Instruct). Retained forgotten knowledge rose from an average of 21 percent at full precision to 83 percent after 4-bit quantization. INT4 recovery reached 22 times, and INT8 was benign. Quantization-aware methods reduce it | [63][64][65][83] | — |
+| ai_governance-48 | Fine-tuning an unlearned model on a small set of data, even loosely related or unrelated data, brings the "forgotten" knowledge back | strong | Five independent studies, 2024 to 2025, on open models and the TOFU, MUSE and WMDP benchmarks. Relearning on general wiki text about Harry Potter made a model output verbatim memorized text again. Even training to imitate a model that never saw the data was reverted by a few fine-tuning steps | [66][67][68][80][81] | — |
+| ai_governance-49 | An unlearned model that passes standard benchmarks still leaks the removed information under adversarial prompts or ordinary sampling | strong | Four independent studies, 2024 to 2026, on open models up to 8B. Adversarial suffixes recovered unlearned knowledge for 55.2 percent of questions. Evolved prompts reached 60 percent on TOFU and 93 percent on WMDP. On Llama-3.2-3B, methods with Forget Quality above 0.91 still leaked at 72.8 to 84.3 percent, near the 87.5 percent of the base model. Sampled decoding resurfaced knowledge that greedy decoding hid | [69][70][71][72] | — |
+| ai_governance-50 | Approximate unlearning methods do not meet a model deployer's needs at scale: most degrade general utility and cannot handle successive or large removal requests | moderate | Two studies on 2024 open models. Eight algorithms on 7B models mostly prevented verbatim and knowledge memorization, but only one avoided severe privacy leakage. Stress tests on Pythia found that unlearning often failed to remove verbatim memorized text and degraded the model | [61][62] | — |
+| ai_governance-51 | Code models memorize personal and sensitive data from their training code and emit it when prompted | moderate | Two studies. About 8 percent (43) of crafted prompts to the Codex model behind 2023 GitHub Copilot yielded privacy leaks, often about people related to the queried subject. A 2025 study found 50,000 sensitive memorized samples in the training data of CodeParrot, CodeGen-Mono and Qwen2.5-Coder | [73][49] | — |
+| ai_governance-52 | Leading AI coding assistants rely on opt-out consent to train on user data, and almost none filter secrets from prompts before they leave the user | moderate | A 2025 scorecard of five assistants (including GPT, Gemini and GitHub Copilot) found a 20-point gap between the best and worst and near-universal failure to filter secrets. It agrees with `-19` on opt-out training for 2025 consumer products. Rests on published policies and audits, not on traffic measurement | [74][20] | — |
+| ai_governance-53 | Client-side sanitization that replaces personal data with placeholders or surrogates before a prompt leaves the device removes most personal data while keeping useful answers | moderate | Four tool evaluations, 2024 to 2026, each on the authors' own benchmark. Casper filtered PII with 92.6 percent accuracy. SurrogateShield detected PII at F1 98.87 percent, and surrogates kept more meaning than placeholders (BERTScore 94.85 against 81.59 percent). The best combination in LLM-Redactor leaked 0.6 percent of PII but 31.3 percent of proprietary code, so it protects code far less | [75][76][77][78] | — |
+| ai_governance-54 | Keeping prompts on a local model protects privacy at a cost in answer quality, because smaller models need more of the prompt to do the task | moderate | Two studies, 2024 to 2025. Models users can host locally were less capable than proprietary frontier models, and a local-plus-API pipeline kept quality for 85.5 percent of queries with 7.5 percent leakage. GPT-5 tolerated 85.7 percent redaction against 19.3 percent for Qwen2.5-0.5B. Models were biased toward oversharing when asked what they needed | [78][79] | — |
+| ai_governance-55 | Machine unlearning erases a person's data from a trained model, so an unlearned model satisfies a deletion request | folklore | Searched for and contradicted by `-47`, `-48` and `-49`: unlearned knowledge returns after quantization, fine-tuning and adversarial prompting. Belief evidence is indirect: unlearning is presented as a data removal solution for compliance and the right to be forgotten, and models pass compliance audits at full precision. Measured on 2024 to 2026 open models | [63][67][82][64] | — |
 
 ## Research log
 
@@ -77,11 +107,18 @@ regulation and ethics claims.
 |---|---|---|---|---|
 | 1 | 2026-10-31 | L1 | 4 | 21 claims, findings aimed |
 | 2 | 2026-10-31 | L2 | 6 | 16 claims including 6 folklore rows, every claim graded |
+| 3 | 2026-11-11 | L3 | 7 | 18 claims, 16 keyable and 2 folklore, every keyable row bounded |
 
 Both passes ran in one session because QUIZ-321 targets L2. Pass 1 enumerated
 what the three ticket subjects measure. Pass 2 aimed at practitioner belief:
 what developers, users and organizations assume about copying, deletion,
 bans, detectors and ethics codes.
+
+Pass 3 was the L3 boundary pass for QUIZ-425. Every keyable row already carried
+a boundary, so the pass aimed at the two lines that E33 needed deepest after the
+retag, Licensing & Provenance and Privacy & Data Use. It found how verbatim
+filters fail, how leaky license selection is, and that machine unlearning does
+not hold under quantization, fine-tuning or adversarial prompts.
 
 ### Queries already run
 
@@ -97,6 +134,13 @@ Verbatim, so a later pass can target what these did not reach.
 - `detecting AI-generated code detectors accuracy evasion human-written versus LLM-generated`
 - `extracting training data from aligned production language models ChatGPT memorization attack`
 - `LLM chatbot privacy policies user conversation data used for training opt-out analysis`
+- `mitigating memorization in code language models deduplication unlearning reduce verbatim reproduction of training code`
+- `GitHub Copilot duplication detection filter public code matching suggestions licensed code reproduction evaluation`
+- `AI coding assistant privacy what code context is sent to the cloud telemetry developers proprietary code exposure`
+- `PII redaction sanitization of user prompts before sending to LLM effectiveness detection recall utility tradeoff`
+- `audit of training dataset licenses and provenance for code LLMs license inconsistencies non-permissive code in permissive datasets`
+- `software developers privacy and security practices when using AI coding assistants survey interviews sharing proprietary code with LLM tools`
+- `unlearned information recovered from LLMs after quantization or fine-tuning relearning attack machine unlearning robustness`
 
 The secrets query returned repository-leakage and Copilot-vulnerability work.
 That subject belongs to `security`, so no claim here rests on it.
@@ -178,3 +222,40 @@ keys none.
 44. [Codes of ethics in IT: do they work in isolation?](https://consensus.app/papers/details/adf1a6e1c25a583c9b76c039a33e6f62/?utm_source=claude_desktop) (Éder de Almeida et al., 2025, 1 citations, AI and Ethics, DOI: 10.1007/s43681-025-00744-2)
 45. [Bridging principles and practice: ethical machine learning in production for developers](https://consensus.app/papers/details/6c5bb5d2921451009a665f1575fcc0cf/?utm_source=claude_desktop) (Bianca H. Ximenes et al., 2026, 1 citations, AI and Ethics, DOI: 10.1007/s43681-026-01083-6)
 46. [An Empirical Study on Decision-Making Aspects in Responsible Software Engineering for AI](https://consensus.app/papers/details/4d00cdfe52475df0bd0c52012b3eaa1f/?utm_source=claude_desktop) (Lekshmi Murali Rani et al., 2025, 4 citations, ICSE-SEIP 2025, DOI: 10.1109/icse-seip66354.2025.00056)
+47. [Preventing Generation of Verbatim Memorization in Language Models Gives a False Sense of Privacy](https://consensus.app/papers/details/ad577aa1f28c5c71bbc41056156e48b1/?utm_source=claude_desktop) (Daphne Ippolito et al., 2022, 132 citations, INLG 2023 per DOI, DOI: 10.18653/v1/2023.inlg-main.3)
+48. [Detecting Functional Memorization in Code Language Models](https://consensus.app/papers/details/67509cdde6a450c5862a02ca957bf115/?utm_source=claude_desktop) (Matthieu Meeus et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2606.12764)
+49. [Scrub It Out! Erasing Sensitive Memorization in Code Language Models via Machine Unlearning](https://consensus.app/papers/details/0d652a8530ce5f37868bd3bc193f83ad/?utm_source=claude_desktop) (Zhao-Yang Chu et al., 2025, 10 citations, ICSE 2026, DOI: 10.1145/3744916.3764573)
+50. [UNBIND: UNlearning By INference-time Directional Steering for Code LLMs](https://consensus.app/papers/details/87049b36dc16563ab66af7dc01c1de29/?utm_source=claude_desktop) (Zhengyang Shan et al., 2026, 0 citations, preprint, DOI: 10.48550/arxiv.2609.35913)
+51. [Large Language Model Unlearning for Source Code](https://consensus.app/papers/details/bac1856fd6cd5ef1b3d77bf89b3567cd/?utm_source=claude_desktop) (Xue Jiang et al., 2025, 4 citations, preprint, DOI: 10.48550/arxiv.2506.17125)
+52. [DéjàVu: a map of code duplicates on GitHub](https://consensus.app/papers/details/3b81da82177355f3b10bba67f668ba61/?utm_source=claude_desktop) (Cristina V. Lopes et al., 2017, 223 citations, Proceedings of the ACM on Programming Languages, DOI: 10.1145/3133908)
+53. [To What Extent do Deep Learning-based Code Recommenders Generate Predictions by Cloning Code from the Training Set?](https://consensus.app/papers/details/24a3117535a95f18bd77321c90f0dd06/?utm_source=claude_desktop) (Matteo Ciniselli et al., 2022, 34 citations, MSR 2022, DOI: 10.1145/3524842.3528440)
+54. [An Exploratory Investigation into Code License Infringements in Large Language Model Training Datasets](https://consensus.app/papers/details/7c27200c82105734afee819178289b6e/?utm_source=claude_desktop) (J. Katzy et al., 2024, 15 citations, Forge 2024, DOI: 10.1145/3650105.3652298)
+55. [Cracks in The Stack: Hidden Vulnerabilities and Licensing Risks in LLM Pre-Training Datasets](https://consensus.app/papers/details/2464900efc2559c785c4b7157d99f469/?utm_source=claude_desktop) (Mahmoud Jahanshahi et al., 2025, 13 citations, LLM4Code 2025, DOI: 10.1109/llm4code66737.2025.00018)
+56. [A large-scale audit of dataset licensing and attribution in AI](https://consensus.app/papers/details/cd26c3036e3055b3a65d645fe2781b7e/?utm_source=claude_desktop) (Shayne Longpre et al., 2024, 135 citations, Nature Machine Intelligence, DOI: 10.1038/s42256-024-00878-8)
+57. [Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity](https://consensus.app/papers/details/376caf2b88915af6a3db60ccb93b5816/?utm_source=claude_desktop) (James Jewitt et al., 2026, 8 citations, KDD 2026, DOI: 10.1145/3770855.3818130)
+58. [From Hugging Face to GitHub: Tracing License Drift in the Open-Source AI Ecosystem](https://consensus.app/papers/details/49ca61ea1686523a8a8ca2fd573f2a20/?utm_source=claude_desktop) (James Jewitt et al., 2025, 3 citations, ArXiv, DOI: 10.48550/arxiv.2509.09873)
+59. [Trained without My Consent: Detecting Code Inclusion in Language Models Trained on Code](https://consensus.app/papers/details/50c8215669c351b8805dbe620b729e84/?utm_source=claude_desktop) (Vahid Majdinasab et al., 2024, 17 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3702980)
+60. [RepoMark: A Data-Usage Auditing Framework for Code Large Language Models](https://consensus.app/papers/details/9508e7edebce54e18c25da03b8a11103/?utm_source=claude_desktop) (Wen-Jie Qu et al., 2025, 1 citations, preprint, DOI: 10.48550/arxiv.2508.21432)
+61. [MUSE: Machine Unlearning Six-Way Evaluation for Language Models](https://consensus.app/papers/details/3b6ed4dd947056e7bd658174a38c7cf8/?utm_source=claude_desktop) (Weijia Shi et al., 2024, 329 citations, ArXiv, DOI: 10.48550/arxiv.2407.06460)
+62. [Demystifying Verbatim Memorization in Large Language Models](https://consensus.app/papers/details/bcd7f3c1f4f250bc80d68f8fc7782db8/?utm_source=claude_desktop) (Jing Huang et al., 2024, 72 citations, preprint, DOI: 10.48550/arxiv.2407.17817)
+63. [Catastrophic Failure of LLM Unlearning via Quantization](https://consensus.app/papers/details/b77918227a9e591594242d6e5c994a35/?utm_source=claude_desktop) (Zhi-Wei Zhang et al., 2024, 100 citations, preprint, DOI: 10.48550/arxiv.2410.16454)
+64. [DurableUn: Quantization-Induced Recovery Attacks in Machine Unlearning](https://consensus.app/papers/details/324f65f117745e2d9d63dd4790656e8a/?utm_source=claude_desktop) (Abdullah Khan et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2605.02196)
+65. [QUAIL: Quantization Aware Unlearning for Mitigating Misinformation in LLMs](https://consensus.app/papers/details/447c7248c01f50418040a8cad90cdbac/?utm_source=claude_desktop) (Himanshu Mishra et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2601.15538)
+66. [Unlearning or Obfuscating? Jogging the Memory of Unlearned LLMs via Benign Relearning](https://consensus.app/papers/details/8350761ee4a357bdbd27b65ebd5d3df5/?utm_source=claude_desktop) (Shengyuan Hu et al., 2024, 98 citations, preprint, DOI: 10.48550/arxiv.2406.13356)
+67. [Unlearning Isn't Deletion: Investigating Reversibility of Machine Unlearning in LLMs](https://consensus.app/papers/details/fb995d199ad25281b780bc7f71592cd6/?utm_source=claude_desktop) (XiaoYu Xu et al., 2025, 52 citations, ArXiv, DOI: 10.48550/arxiv.2505.16831)
+68. [Distillation Robustifies Unlearning](https://consensus.app/papers/details/2e01443feda5597ca2823dd4c18caaa1/?utm_source=claude_desktop) (Bruce W. Lee et al., 2025, 19 citations, ArXiv, DOI: 10.48550/arxiv.2506.06278)
+69. [Towards Robust Knowledge Unlearning: An Adversarial Framework for Assessing and Improving Unlearning Robustness in Large Language Models](https://consensus.app/papers/details/ed9c863c214f5bb8934a70563dcad4a2/?utm_source=claude_desktop) (Hong-Bang Yuan et al., 2024, 38 citations, ArXiv, DOI: 10.48550/arxiv.2408.10682)
+70. [REBEL: Hidden Knowledge Recovery via Evolutionary-Based Evaluation Loop](https://consensus.app/papers/details/3da6014b8aea529c86f82f34a39ac7fd/?utm_source=claude_desktop) (P. Rybak et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2602.06248)
+71. [Can LLMs Truly Forget? Revealing Unlearning Gaps Through Adversarial Evaluation](https://consensus.app/papers/details/5e74c977e9c858be875498d8c495d8bd/?utm_source=claude_desktop) (A. Gupta et al., 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2608.21606)
+72. [Leak@k: Unlearning Does Not Make LLMs Forget Under Probabilistic Decoding](https://consensus.app/papers/details/a0888584967d5c399f59039561ee9244/?utm_source=claude_desktop) (Hadi Reisizadeh et al., 2025, 12 citations, ArXiv, DOI: 10.48550/arxiv.2511.04934)
+73. [CodexLeaks: Privacy Leaks from Code Generation Language Models in GitHub Copilot](https://consensus.app/papers/details/1ac080314293582f89a4224dd59441e6/?utm_source=claude_desktop) (Liang Niu et al., 2023, 70 citations, venue not returned, DOI: not returned)
+74. [Can You Trust Your Copilot? A Privacy Scorecard for AI Coding Assistants](https://consensus.app/papers/details/14f36fe39a8352b3963ac91a13ac30c8/?utm_source=claude_desktop) (A. Al Maamari, 2025, 1 citations, ArXiv, DOI: 10.48550/arxiv.2509.20388)
+75. [Casper: Prompt Sanitization for Protecting User Privacy in Web-Based Large Language Models](https://consensus.app/papers/details/abee451deb7b581fa5199d1437df71de/?utm_source=claude_desktop) (Chun-Jie Chong et al., 2024, 22 citations, CSCloud 2025, DOI: 10.1109/cscloud66326.2025.00027)
+76. [SurrogateShield: Beyond Redaction for High-Utility, Privacy-Preserving LLM Interactions](https://consensus.app/papers/details/23f8f6449f5d532ea67e1f79c6cfdad2/?utm_source=claude_desktop) (Sherwin Vishesh Jathanna, 2026, 1 citations, ArXiv, DOI: 10.48550/arxiv.2606.29567)
+77. [LLM-Redactor: An Empirical Evaluation of Eight Techniques for Privacy-Preserving LLM Requests](https://consensus.app/papers/details/9a465e45794c52e491bdcc31b9c72f73/?utm_source=claude_desktop) (J. O. Agyemang et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2604.12064)
+78. [PAPILLON: PrivAcy Preservation from Internet-based and Local Language MOdel ENsembles](https://consensus.app/papers/details/ef81a14466335ce490af647dcfecac56/?utm_source=claude_desktop) (Siyan Li et al., 2024, 85 citations, ArXiv, DOI: 10.48550/arxiv.2410.17127)
+79. [Operationalizing Data Minimization for Privacy-Preserving LLM Prompting](https://consensus.app/papers/details/78c40893d9485445b52d1059f8110bdd/?utm_source=claude_desktop) (Jijie Zhou et al., 2025, 16 citations, ArXiv, DOI: 10.48550/arxiv.2510.03662)
+80. [Towards LLM Unlearning Resilient to Relearning Attacks: A Sharpness-Aware Minimization Perspective and Beyond](https://consensus.app/papers/details/23ddcae9887156c1b6882ec3487fc136/?utm_source=claude_desktop) (Chong-Yu Fan et al., 2025, 97 citations, ArXiv, DOI: 10.48550/arxiv.2502.05374)
+81. [Invariance Makes LLM Unlearning Resilient Even to Unanticipated Downstream Fine-Tuning](https://consensus.app/papers/details/0f21d2d4124b57febc7b7b013d8e7001/?utm_source=claude_desktop) (Chang-Sheng Wang et al., 2025, 33 citations, ArXiv, DOI: 10.48550/arxiv.2506.01339)
+82. [A survey on large language models unlearning: taxonomy, evaluations, and future directions](https://consensus.app/papers/details/d7a7232bacca542098b7917d225b925f/?utm_source=claude_desktop) (Uyen N. Le-Khac et al., 2025, 13 citations, Artificial Intelligence Review, DOI: 10.1007/s10462-025-11376-7)
+83. [Quantization-Robust LLM Unlearning via Low-Rank Adaptation](https://consensus.app/papers/details/21fc40ed15ae5cee9bd6707d10909044/?utm_source=claude_desktop) (João Vitor Boer Abitante et al., 2026, 4 citations, IJCNN 2026, DOI: 10.1109/ijcnn69854.2026.11728780)

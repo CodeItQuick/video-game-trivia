@@ -21455,7 +21455,31 @@ the list. No-empty-cell is left for QUIZ-430. Domain 642 passing.
 ---
 
 ### QUIZ-425 · Take the Responsible AI ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every `strong` and
+`moderate` row already carried a boundary, and the ledger held no `contested`
+row, so the pass spent its seven queries on the boundaries that the two lines
+deepest after the retag needed. **16 keyable claims and 2 folklore rows**
+(`-38` to `-55`), from 37 new sources. Licensing & Provenance went from 9 to 17:
+verbatim filters miss restructured copies, short completions are exact copies
+more often, most GitHub files are clones, license-selected datasets still hold
+copyleft code, and dataset license labels are unreliable. Privacy & Data Use
+went from 8 to 16: unlearned knowledge returns after 4-bit quantization,
+fine-tuning or adversarial prompts (three `strong` rows), code models leak
+personal data from training code, coding assistants filter almost no secrets,
+and client-side redaction works for personal data far better than for code.
+The folklore rows are `-46`, that a verbatim filter removes license exposure,
+and `-55`, that unlearning satisfies a deletion request. One query, on
+developers' privacy practices with assistants, gave nothing keyable. Copilot
+vulnerability rates were left to `security`, context poisoning to
+`ai_security`, and memorization scaling and the goldfish loss to
+`llm_fundamentals`. No other ledger was edited. `-39`, code unlearning that
+cuts reproduction by over 90 percent, stands in tension with `-47` to `-49`,
+and its boundary says that no study tested it against those attacks. **Rate:
+2.3 keyable claims a query**, 2.6 graded rows a query. `validate-ledger.mjs`
+passes at L3.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -25870,7 +25894,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
+| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
