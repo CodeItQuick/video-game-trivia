@@ -22287,8 +22287,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-449 · Hold the AI Security tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448
+
+**Shipped:** 2026-11-11. `domain/tests/ai-security-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 6 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-455. Domain 642 passing.
 **Discovered by:** planning E35 on 2026-11-01.
 
 `domain/tests/ai-security-bank.test.ts`, modelled on
@@ -25884,7 +25889,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
 | QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | No        |
