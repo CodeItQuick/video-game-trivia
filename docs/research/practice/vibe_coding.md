@@ -3,7 +3,7 @@
 - **Area:** `vibe_coding`
 - **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 6
+- **Passes:** 7
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-11-01 by QUIZ-327, for the Vibe Coding branch of
@@ -146,6 +146,14 @@ platform is. The ledger holds what happens when someone builds this way.
 | vibe_coding-93 | Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues | moderate | A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025 | [115][116][117] | — |
 | vibe_coding-94 | In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments | moderate | A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders | [118][119][120] | — |
 | vibe_coding-95 | Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested | moderate | The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages | [7][121] | — |
+| vibe_coding-96 | Turning a screenshot or mockup into a web page fails mostly on the visual elements themselves, and interaction fails more than layout: models omit, distort and misplace elements, and generate interactive behavior worse than the static page | moderate | Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models of 2024, where judges found GPT-4V pages fit to replace the original in 49 percent of cases. A 2024 study of GPT-4o element omission, distortion and misarrangement. Interaction2Code, 127 pages and 374 interactions in 2025. FullFront, the whole front-end workflow in 2025 | [122][123][124][125] | — |
+| vibe_coding-97 | A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts | moderate | Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025 | [126][127][128] | — |
+| vibe_coding-98 | A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task | moderate | AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs | [129][130][131] | — |
+| vibe_coding-99 | Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations | moderate | WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments | [132][133][134] | — |
+| vibe_coding-100 | A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure | moderate | VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates | [135][136][137] | — |
+| vibe_coding-101 | How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise | moderate | SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs | [138][139][140] | — |
+| vibe_coding-102 | Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text | moderate | GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77` | [141][142] | — |
+| vibe_coding-103 | Generated native Android screens carry accessibility faults too, and the layout toolkit matters: across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods | moderate | One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot. The same paper found that explicit requests for accessibility often added problems, which agrees with `-78` | [143] | — |
 
 ## Research log
 
@@ -157,6 +165,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | 4 | 2026-11-11 | L3 | 8 | QUIZ-464. Belief-aimed queries, including the overconfidence query that pass 2 lost to a rate limit: 5 folklore rows (`-54`, `-56`, `-59`, `-64`, `-66`), each beside the finding that corrects it, and 10 moderate claims (`-53`, `-55`, `-57`, `-58`, `-60` to `-63`, `-65`, `-67`). No regrade |
 | 5 | 2026-11-11 | L3 | 20 | QUIZ-465. Aimed at Builders & Skills, Checking Unread Code and Prototype to Production: 14 moderate claims (`-68` to `-81`), no folklore, no regrade. 0.70 keyable claims a query |
 | 6 | 2026-11-11 | L3 | 21 | QUIZ-466. Aimed at Iteration & Repair and Builders & Skills: 14 moderate claims (`-82` to `-95`), no folklore, no regrade. Each line reaches 18 keyable claims by hand count. 0.67 keyable claims a query |
+| 7 | 2026-11-11 | L3 | 29 | QUIZ-651. Aimed at Whole-App Generation, Checking Unread Code and Prototype to Production: 8 moderate claims (`-96` to `-103`), no folklore, no regrade. By hand count, Whole-App Generation reaches 18, Checking Unread Code 16 and Prototype to Production 16. 0.28 keyable claims a query |
 
 Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
 names L2 as its target. Pass 2 aimed at practitioner belief: the misconception
@@ -184,6 +193,13 @@ control, personal software, domain expertise, coding agent adoption, UX
 designer, non-native speaker, senior against junior, personality and older
 adult queries. The two adoption queries returned findings that other ledgers
 already grade. The rate was 0.67 keyable claims a query.
+
+Pass 7 aimed at the three lines that QUIZ-651 took from QUIZ-466. Twenty-two
+of its 29 queries gave no keyable claim. Prototype to Production was the
+hardest line: eleven queries aimed at it returned findings that this ledger or
+another ledger already grades, and only the accessibility query added rows. A
+rerun query on data analysis found a claim that `llm_evaluation-21` already
+holds. The rate fell from 0.67 to 0.28 keyable claims a query.
 
 ### Queries already run
 
@@ -253,6 +269,35 @@ Verbatim, so a later pass can target what these did not reach.
 - `team composition and roles in student or hackathon teams building with generative AI: whether technical skill or team structure decides project success`
 - `older adults creating programs, automations or apps with conversational AI: end-user development by seniors with large language models`
 - `verbal ability, reading comprehension or English proficiency predicts success at natural language programming with code generation models`
+- `design-to-code benchmark: generating web pages from UI screenshots or mockups with multimodal LLMs, visual fidelity and functional correctness`
+- `LLM agents generating complete playable games from natural language descriptions: benchmark of game generation success and playability`
+- `overreliance on AI-generated spreadsheet formulas or code by end users: do explanations of the code help people detect wrong outputs, controlled experiment`
+- `users accept incorrect results from LLM data analysis assistants: error detection rate when participants cannot inspect the generated code`
+- `LLM-generated unit tests encode the bugs of the code they test: tests generated from buggy implementations assert incorrect behavior, oracle problem`
+- `manual exploratory testing of web applications by non-expert users: which defects clicking through the interface finds and misses compared with systematic testing`
+- `reproducibility of LLM agent data analysis: different runs give different statistical conclusions from the same data and prompt, analytic variability`
+- `non-programmers detect errors in AI-generated web apps or interactive prototypes by using them: user study of error discovery without code access`
+- `end users rely on a second AI model to cross-check generated code or answers: effectiveness of multi-model cross-validation as a lay verification strategy`
+- `accuracy of ChatGPT-generated Excel spreadsheet formulas and end-user acceptance of wrong formulas`
+- `which test inputs novices choose when checking generated programs: happy-path testing, missing edge cases, test adequacy of end-user testing`
+- `vibe-coded apps silently fail: generated web applications look correct but lose or misroute data, evaluation of hidden functional failures in AI app builders`
+- `non-technical users detecting errors in natural language to SQL query results: user study of error discovery rate and which errors users miss`
+- `peer or community review of apps built by citizen developers or end users with generative AI: does a second person checking catch errors the builder missed`
+- `mining public repositories of applications generated with AI app builders such as Lovable or Bolt: commit activity, maintenance, abandonment and evolution after generation`
+- `handing off AI-generated prototype code to professional developers: rework, rewrite and integration effort when engineers take over prompt-built prototypes`
+- `runtime performance and efficiency of LLM-generated web applications or websites: page load time, Lighthouse scores, database query efficiency compared with human-built`
+- `benchmark of LLM agents generating complete mobile apps (Android or iOS) from natural language requirements: build success and functional correctness`
+- `citizen developers building business applications with generative AI in organizations: empirical study of adoption, IT governance, maintenance and handover`
+- `concurrency bugs, race conditions and transaction handling in LLM-generated backend services under concurrent users`
+- `quality of database schemas and data models designed by LLMs for applications: normalization errors, missing constraints, data integrity in generated apps`
+- `developers do not ask AI coding assistants for accessibility: prompting behavior and accessibility outcomes of web UIs built with Copilot or ChatGPT, user study`
+- `LLM agents setting up, building and deploying complete applications: environment configuration and deployment success rate benchmark`
+- `adding a feature to an existing LLM-generated application breaks earlier features: regression in iterative app generation across successive change requests`
+- `dependencies chosen by LLM coding agents: number of third-party packages, unused or bloated dependencies, and version pinning in AI-generated projects`
+- `longitudinal study of end-user programmers keeping LLM-generated scripts or tools in use: how long generated tools stay in use, breakage and modification over months`
+- `production incidents, outages or post-release defects traced to AI-generated code in deployed software: empirical analysis of field failures`
+- `non-programmers or researchers who deployed an LLM-built tool to real users: field deployment study of usage, failures reported by users and fixes needed after launch`
+- `users detect errors in LLM-generated charts and visualizations: user study of whether people notice incorrect data mappings or misleading charts produced by natural language to visualization tools`
 
 ## Open gaps
 
@@ -358,6 +403,37 @@ blind and low-vision users built 37 personal tools with an agentic programming
 tool, a sample too small to grade. Need for cognition, creativity and
 personality studies used non-coding tasks. A 2026 course found no correlation
 between reliance on AI and grades, which `ai_workflow` already grades.
+
+**Pass 7 ceded these, by ADR 0003.** Run-to-run variation in AI-generated
+data analyses goes to `llm_evaluation-21`. Studies of whether explanations
+help end users catch wrong generated output go to `ai_code_review-37`, `-81`
+and `-82`. AI-generated tests that assert the bugs of the code they test go to
+`ai_code_review` and `agentic_coding-55`. Test-driven intent clarification and
+review by a second model go to `ai_code_review` and `llm_evaluation`.
+Regression across successive change requests goes to `agentic_coding-13`.
+Exploratory testing by hand goes to `software_testing`. Maintenance of
+agent-written files, technical debt from AI-authored commits and code
+efficiency go to `code_quality` and `prompting`. Vulnerable dependency
+versions and the vulnerabilities of vibe-coded apps go to `security`.
+Operational safety incidents of coding agents go to `agentic_coding`.
+Deployment configuration, execution in a clean environment and software aging
+are already `-80`, `-65` and `-79`.
+
+**Pass 7 found and did not grade.** Studies of citizen developers who build
+business apps with generative AI were conceptual papers or single cases. A
+2026 study of 12 blind spreadsheet users who checked generated formulas is one
+small study. A study of novices who test only the happy path did not involve
+AI. A 2026 benchmark of schema normalization by LLMs had no application
+context. Studies of models that detect misleading charts measure the model,
+not the check that a builder makes.
+
+**Prototype to Production is near the floor of this literature.** It reached
+16 with two accessibility rows from one query. Eleven queries on handover,
+performance, citizen developers, concurrency, schemas, deployment,
+dependencies, long-term use, field incidents, live deployments and builder
+repositories gave no new keyable claim. A later pass must expect a rate near
+zero on this line until studies of deployed vibe-coded apps over months
+appear.
 
 **`-26` is bounded, not regraded.** `-90` shows that rewording a request
 recovers most first-attempt failures on small exercises with 2022 and 2023
@@ -511,3 +587,25 @@ magnitude, not the exact figure for a named product.
 119. [Managing generative AI as organizational change: evidence from a multi-institutional study in education](https://consensus.app/papers/details/8c0957b838785706ab3a73178f138152/?utm_source=claude_desktop) (Tilia Stingl de Vasconcelos Guedes et al., 2026, 2 citations, Journal of Organizational Change Management, DOI: 10.1108/jocm-01-2026-0095)
 120. [Triadic Human–AI Collaboration in Technical Implementation for Creative Design: Cognitive Load, Team Workload, and Performance Analysis](https://consensus.app/papers/details/a30b248306fa5eb5b32ccda92a075f4b/?utm_source=claude_desktop) (Qian-Hui Wei et al., 2026, 0 citations, International Journal of Human–Computer Interaction, DOI: 10.1080/10447318.2026.2656818)
 121. [How Natural Language Proficiency Shapes Generative AI Code for Software Engineering Tasks](https://consensus.app/papers/details/ca978ed32cf35966854d0fcff87a7e07/?utm_source=claude_desktop) (Ruksit Rojpaisarnkit et al., 2025, 1 citations, IEEE Software, DOI: 10.1109/ms.2025.3622690)
+122. [Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering](https://consensus.app/papers/details/79079355427d5500aef608a22ac85acc/?utm_source=claude_desktop) (Chenglei Si et al., 2024, 214 citations, NAACL 2025, DOI: 10.18653/v1/2025.naacl-long.199)
+123. [Automatically Generating UI Code from Screenshot: A Divide-and-Conquer-Based Approach](https://consensus.app/papers/details/ddddbf864cb55a76b95d39356f1a51a4/?utm_source=claude_desktop) (Yuxuan Wan et al., 2024, 86 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3729364)
+124. [Interaction2Code: Benchmarking MLLM-based Interactive Webpage Code Generation from Interactive Prototyping](https://consensus.app/papers/details/1c154525b4f952a0a35ffee0f7ecf6b4/?utm_source=claude_desktop) (Jingyu Xiao et al., 2024, 63 citations, ASE 2025, DOI: 10.1109/ase63991.2025.00028)
+125. [FullFront: Benchmarking MLLMs Across the Full Front-End Engineering Workflow](https://consensus.app/papers/details/6a777680ebaf50efbad3c3ce53cc1425/?utm_source=claude_desktop) (Hao-Yu Sun et al., 2025, 27 citations, ArXiv, DOI: 10.48550/arxiv.2505.17399)
+126. [Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?](https://consensus.app/papers/details/fe0a4a7ac5b556059595e072f8c74904/?utm_source=claude_desktop) (Yi-Xue Cai et al., 2026, 0 citations, DOI: 10.48550/arxiv.2610.04253)
+127. [GameXpert-Bench: How Far Are Coding Agents from Expert Game Development?](https://consensus.app/papers/details/758245341c685d6f80b098f2c42010c6/?utm_source=claude_desktop) (Kun Chen et al., 2026, 8 citations, ArXiv, DOI: 10.48550/arxiv.2608.21833)
+128. [Boardwalk: Towards a Framework for Creating Board Games with LLMs](https://consensus.app/papers/details/1b724acc60bb5231a7dc6e56c4fd7938/?utm_source=claude_desktop) (Á. G. Becker et al., 2025, 4 citations, ArXiv, DOI: 10.5753/sbgames.2025.10222)
+129. [AppForge: From Assistant to Independent Developer - Are GPTs Ready for Software Development?](https://consensus.app/papers/details/893e53d3e56e59b7a5d1ad13bb688962/?utm_source=claude_desktop) (De-Zhi Ran et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.07740)
+130. [SWE-Bench Mobile: Can Large Language Model Agents Develop Industry-Level Mobile Applications?](https://consensus.app/papers/details/53522630f0785284ad1c98b3b480543a/?utm_source=claude_desktop) (Mu-Xin Tian et al., 2026, 12 citations, KDD, DOI: 10.1145/3770855.3818488)
+131. [OpenHarmony Bench: Evaluating LLMs and Coding Agents on OpenHarmony App Development](https://consensus.app/papers/details/ffcfbec174e756838c645b2a702578c1/?utm_source=claude_desktop) (Li Li et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2608.16022)
+132. [WorkstreamBench: Evaluating LLM Agents on End-to-End Spreadsheet Tasks in Finance](https://consensus.app/papers/details/c0a114b7f03d56bc97bfba4301dcfe6c/?utm_source=claude_desktop) (Thomson Yen et al., 2026, 2 citations, ArXiv, DOI: 10.48550/arxiv.2605.22664)
+133. [Spreadsheet Modeling Experiments Using GPTs on Small Problem Statements and the Wall Task](https://consensus.app/papers/details/3ca4d7db45fc5f3191d9806e2c2ec8c3/?utm_source=claude_desktop) (Thomas A. Grossman et al., 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2604.25689)
+134. [ChatGPT's Performance Evaluation in Spreadsheets Modelling to Inform Assessments Redesign](https://consensus.app/papers/details/bae47a646fab58f3bf31b1e0b4ddc9fa/?utm_source=claude_desktop) (Michelle Cheong, 2025, 5 citations, Journal of Computer Assisted Learning, DOI: 10.1111/jcal.70035)
+135. [FlowCheck: Helping End-Users Specify and Verify Intent in Vibe-Coded Web Apps](https://consensus.app/papers/details/2e32f7a33ea451ae80d51600b62830cd/?utm_source=claude_desktop) (Reya Vir et al., 2026, 2 citations, DOI: 10.1145/3843750.3843844)
+136. [VISTA: An End-to-End Benchmark for Visual Spec-to-Web-App Coding Agents](https://consensus.app/papers/details/7a0784be026e5f54800518eee2dfec18/?utm_source=claude_desktop) (Jun-Jia Guo et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2605.26144)
+137. [Is Vibe Coding the Future? An Empirical Assessment of LLM Generated Codes for Construction Safety](https://consensus.app/papers/details/7e00b705a6195437addd64b3fb234082/?utm_source=claude_desktop) (S. Jamil Uddin, 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2604.12311)
+138. [SQLucid: Grounding Natural Language Database Queries with Interactive Explanations](https://consensus.app/papers/details/c5c21bedf43e572bb6809fa1d6659dc6/?utm_source=claude_desktop) (Yuan Tian et al., 2024, 30 citations, UIST 2024, DOI: 10.1145/3654777.3676368)
+139. [Insights into Natural Language Database Query Errors: from Attention Misalignment to User Handling Strategies](https://consensus.app/papers/details/38f5225188535e22807ecffe03a0776f/?utm_source=claude_desktop) (Zheng Ning et al., 2024, 26 citations, ACM Transactions on Interactive Intelligent Systems, DOI: 10.1145/3650114)
+140. [Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations](https://consensus.app/papers/details/3e0a1390b24251a88ef5bcaa4df6e3a0/?utm_source=claude_desktop) (Yuan Tian et al., 2023, 37 citations, DOI: 10.48550/arxiv.2305.07372)
+141. [CodeA11y: Making AI Coding Assistants Useful for Accessible Web Development](https://consensus.app/papers/details/ccb26af067a5538c95cdfd19ad53486b/?utm_source=claude_desktop) (Peya Mowar et al., 2025, 44 citations, Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3706598.3713335)
+142. [Tab to Autocomplete: The Effects of AI Coding Assistants on Web Accessibility](https://consensus.app/papers/details/467810d5c6a95bc387a82a41568e0a0d/?utm_source=claude_desktop) (Peya Mowar et al., 2024, 21 citations, ACM SIGACCESS ASSETS 2024, DOI: 10.1145/3663548.3688513)
+143. [Designing for all? Accessibility of native android interfaces from large language models](https://consensus.app/papers/details/c5c756ddf00b5fae90ca086d71ccb948/?utm_source=claude_desktop) (Daniel Mesquita Feijó Rabelo et al., 2026, 0 citations, Universal Access in the Information Society, DOI: 10.1007/s10209-026-01373-0)

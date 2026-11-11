@@ -22709,8 +22709,32 @@ needs 4). QUIZ-651 takes the other three lines.
 ---
 
 ### QUIZ-651 · Take Checking, Production and Whole-App Vibe Coding lines to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-465
+
+**Shipped:** 2026-11-11 as pass 7 of `docs/research/practice/vibe_coding.md`.
+29 queries aimed at Whole-App Generation, Checking Unread Code and Prototype to
+Production, 22 new sources, **8 keyable claims** (`-96` to `-103`, all
+`moderate`). No folklore row and no regrade. Whole-App Generation went from 14
+to 18: design-to-code pages (`-96`), games that run but miss the specification
+(`-97`), mobile apps that build but fail (`-98`), and whole spreadsheet models
+(`-99`). Checking Unread Code went from 14 to 16: apps that look right and fail
+in behavior (`-100`), and the interface that decides how many query errors
+non-experts catch (`-101`). Prototype to Production went from 14 to 16:
+developers who do not ask for accessibility (`-102`), and accessibility of
+generated Android screens (`-103`). Twenty-two queries gave no claim. Eleven
+Production queries found nothing new, so `## Open gaps` records that this line
+is near the floor of the literature. Left to other ledgers, none edited: data
+analysis rerun variation to `llm_evaluation-21`, explanation and overreliance
+studies to `ai_code_review`, tests that assert bugs to `ai_code_review` and
+`agentic_coding-55`, multi-turn regression to `agentic_coding-13`, technical
+debt and efficiency to `code_quality`, vulnerable dependencies to `security`.
+**Keyable claims per line, by hand count:** Builders & Skills 18, Whole-App
+Generation 18, Checking Unread Code 16, Iteration & Repair 18, Prototype to
+Production 16. 86 keyable. **Measured rate: 0.28 keyable claims a query,**
+down from 0.67. Gate of 16 reached on all three lines of this ticket.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+vibe_coding` 0 added, 0 changed, 0 removed. Domain 642 passing.
 **Discovered by:** QUIZ-465 on 2026-11-11, which measured 0.70 keyable claims
 a query and re-sliced QUIZ-466. **The cost:** without this ticket, QUIZ-466
 must run about 23 queries in one pass, twice the size of any earlier pass.
@@ -26214,4 +26238,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
-| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
