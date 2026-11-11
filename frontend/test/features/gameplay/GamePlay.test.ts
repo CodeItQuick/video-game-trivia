@@ -142,6 +142,18 @@ describe('GamePlay – progress bar rendering', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Quit. QUIZ-625: the only way out of a sitting.
+// ---------------------------------------------------------------------------
+
+describe('GamePlay – quit', () => {
+  it('emits quit once when the quit button is clicked', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await wrapper.find('#quit-quiz').trigger('click');
+    expect(wrapper.emitted('quit')).toEqual([[]]);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Rendering – question display after mount fetch
 // ---------------------------------------------------------------------------
 

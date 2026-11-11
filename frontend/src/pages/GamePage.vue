@@ -141,6 +141,7 @@ const handleBackToGame = () => {
             :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @game-over="onGameOver"
+            @quit="onRestart"
           />
 
           <!-- Game Over Screen -->

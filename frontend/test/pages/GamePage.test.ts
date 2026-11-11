@@ -37,7 +37,7 @@ vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
     props: ['sessionId', 'hostAddress', 'questionerType'],
-    emits: ['gameOver'],
+    emits: ['gameOver', 'quit'],
     template: '<div data-testid="game-play" />',
   },
 }));
@@ -247,6 +247,18 @@ describe('GamePage - restart returns to the track', () => {
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(true);
+  });
+
+  it('shows RoleTrack and no GamePlay after GamePlay emits quit', async () => {
+    const wrapper = mountMain();
+    await startSitting(wrapper);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('quit');
+    await flushPromises();
+
+    expect({
+      track: wrapper.findComponent({ name: 'RoleTrack' }).exists(),
+      play: wrapper.findComponent({ name: 'GamePlay' }).exists(),
+    }).toEqual({ track: true, play: false });
   });
 
   it('hides GameOver after restart fires', async () => {
