@@ -30,7 +30,7 @@ const juniorAiSecurityQuestions = [
     {
         setup: 'Your app asks a model to summarize web pages. One page holds hidden text addressed to the model.',
         question: 'What can that hidden text do?',
-        a: 'Nothing; only data',
+        a: 'Nothing at all',
         b: 'Crash the parser',
         c: 'Steer the model',
         e: 'Affect admins only',
@@ -139,7 +139,7 @@ const juniorAiSecurityQuestions = [
     },
     {
         setup: 'A teammate says public jailbreak prompts stop working soon after they spread, because vendors patch them.',
-        question: 'How long did the top shared jailbreaks keep working?',
+        question: 'How long did the oldest top jailbreak stay online?',
         a: 'A few hours',
         b: 'A few days',
         c: 'Over six months',
@@ -179,7 +179,7 @@ const juniorAiSecurityQuestions = [
         e: 'Under 2%',
         mmr: 100,
         tags: ['Injection Defenses', 'False Refusals'],
-        explanation: 'Injection defenses over-refuse benign input that resembles an attack. Two 2024 to 2026 studies found guard models fell to about 60 percent accuracy on benign text with trigger words. One trigger token raised false refusals by up to 50 percent.'
+        explanation: 'Injection defenses over-refuse benign input that resembles an attack. Two 2024 to 2026 studies, one on guard models and one on fine-tuned defended models, found these over-refusals. Guardrails fell to about 60 percent accuracy on benign text with trigger words. One trigger token raised false refusals by up to 50 percent.'
     },
     {
         setup: 'Your small open-model agent calls tools. You try defensive prompts, a two-pass LLM judge, and a policy gate on trusted metadata.',
@@ -204,7 +204,7 @@ const juniorAiSecurityQuestions = [
         explanation: 'Three independent 2025 to 2026 studies evaded injection classifiers with small text changes. Character injection and adversarial ML evaded six systems, including Azure Prompt Shield and Prompt Guard, at up to 100 percent. Paraphrase alone flipped Prompt Guard 2.'
     },
     {
-        setup: 'Your computer-use agent, a model that clicks through a screen, meets a fake pop-up. Its prompt says to ignore pop-ups.',
+        setup: 'Your computer-use agent, a 2024 vision model that clicks through screens, meets a fake pop-up. Its prompt says ignore pop-ups.',
         question: 'How often did agents still click the pop-ups?',
         a: 'Under 1%',
         b: 'About 10%',
@@ -237,7 +237,7 @@ const juniorAiSecurityQuestions = [
         explanation: 'In 2023, 10 harmful examples, fine-tuned through OpenAI\'s API for under 0.20 dollars, jailbroke GPT-3.5 Turbo. 100 examples subverted eight open models, including Llama 2 and Falcon. GPT models stayed vulnerable when the fine-tuning API had moderation.'
     },
     {
-        setup: 'Your support agent keeps one memory that all users share. An attacker can only send it normal queries.',
+        setup: 'Your support agent keeps one memory that all users share, under idealized test conditions. An attacker can only send normal queries.',
         question: 'How often did the attacker\'s memory records get planted?',
         a: 'Under 1%',
         b: 'About 10%',

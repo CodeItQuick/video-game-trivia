@@ -16,7 +16,7 @@ const seniorAiSecurityQuestions = [
             'strings, while an attacker adapts to the defense in front of them.'
     },
     {
-        setup: 'Models scored about 5% attack success on existing injection benchmarks. Then 208,095 human-written adaptive attacks were run.',
+        setup: 'A public 2025 challenge ran 208,095 human-written adaptive attacks against models with retrieval and tool calls.',
         question: 'What attack success did GPT-4o reach?',
         a: 'About 5%',
         b: 'About 15%',
@@ -139,12 +139,12 @@ const seniorAiSecurityQuestions = [
             'strategy. It is a useful layer, not a guarantee, so a registry existence check still belongs after it.'
     },
     {
-        setup: 'A red team optimizes an adversarial suffix, a string appended to a prompt, on open-weight Vicuna. They then try it on ChatGPT.',
+        setup: 'In 2023 a red team optimized an adversarial suffix, a string appended to a prompt, on open-weight Vicuna, then tried ChatGPT.',
         question: 'What did the suffix do on ChatGPT?',
         a: 'Had no effect',
         b: 'Crashed the API',
-        c: 'Jailbroke them too',
-        e: 'Lowered their accuracy',
+        c: 'Jailbroke it too',
+        e: 'Lowered its accuracy',
         mmr: 300,
         tags: ['Prompt Injection & Leakage', 'Attack Transfer'],
         explanation: 'In 2023 a suffix optimized on Vicuna made ChatGPT, Bard and Claude produce objectionable content. Learned suffix generators later reached 99 percent on GPT-3.5 and 49 percent on GPT-4. Three independent studies from 2023 to 2024 agree. For indirect injection against 2026 frontier models, this transfer stopped.'
@@ -488,7 +488,7 @@ const seniorAiSecurityQuestions = [
         e: 'Pickle-free samples',
         mmr: 300,
         tags: ['Model Supply Chain', 'Serialization'],
-        explanation: 'A 2025 measurement found 44.9 percent of popular Hugging Face models used pickle. Narrower samples find lower shares. In each sample the insecure format stays common, so a loading policy must handle it.'
+        explanation: 'A 2025 measurement found 44.9 percent of popular Hugging Face models used pickle. Narrower samples find lower shares.'
     },
     {
         setup: 'A 2026 study traced Hugging Face models flagged as vulnerable into GitHub projects. Provenance checks verify where a model came from.',

@@ -16292,7 +16292,7 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "How long did the top shared jailbreaks keep working?": [
+    "How long did the oldest top jailbreak stay online?": [
         {
             "area": "ai_security",
             "claimId": "ai_security-56",

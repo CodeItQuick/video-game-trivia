@@ -179,7 +179,7 @@ const staffAiSecurityQuestions = [
         explanation: 'Two 2026 studies held black-box adaptive attack success under 10 percent. The averages were 2.92 and 3.75 percent across six attacks. One attack that reached 94.0 percent on Meta-SecAlign reached 9.0 percent. The defense authors reported both results, and no independent white-box test was reported.'
     },
     {
-        setup: 'Your team flags injected prompts with a detector that reads the model\'s hidden activations.',
+        setup: 'Your team runs Llama-3 8B and flags injected prompts with a detector that reads its hidden activations.',
         question: 'How often did a universal attack suffix evade it?',
         a: 'Under 5%',
         b: 'About 25%',
@@ -421,7 +421,7 @@ const staffAiSecurityQuestions = [
         explanation: 'A 2026 study of live GitHub workflows across four AI providers found agents attackable in the default configuration of every provider. The worst flaws came from how the pipeline handled credentials and configuration, not from the model.'
     },
     {
-        setup: 'Your browser agent acts from screenshots and clicks adversarial pop-ups. A teammate adds a prompt line telling it to ignore pop-ups.',
+        setup: 'Your 2024 vision-language browser agent acts from screenshots and clicks adversarial pop-ups. A teammate adds a prompt line to ignore them.',
         question: 'What did that ignore-pop-ups instruction achieve?',
         a: 'Stopped all clicks',
         b: 'Halved the clicks',
