@@ -1,0 +1,100 @@
+import { describe, it, expect } from 'vitest';
+import juniorQuestions from '../src/vibe_coding_questions/junior.js';
+import midQuestions from '../src/vibe_coding_questions/mid.js';
+import seniorQuestions from '../src/vibe_coding_questions/senior.js';
+import staffQuestions from '../src/vibe_coding_questions/staff.js';
+import { VIBE_CODING_CATEGORIES } from '../src/vibe_coding_questions/vibe-coding-categories.js';
+import { categoryOf } from './support/categories.js';
+
+/**
+ * QUIZ-462. The Vibe Coding bank is grouped into subcategories worth
+ * choosing between, and the topic picker reads the first tag of every
+ * question. A question tagged outside the vocabulary is a topic nobody can
+ * pick, so it fails here rather than going quietly missing from the picker.
+ */
+const bank = [
+    ...juniorQuestions,
+    ...midQuestions,
+    ...seniorQuestions,
+    ...staffQuestions,
+];
+
+// The rung order `VibeCodingQuestioner` passes to `TieredQuestioner`,
+// which is easy, medium, hard, extreme. The file names are the rung names.
+const tiersByName = {
+    junior: juniorQuestions,
+    mid: midQuestions,
+    senior: seniorQuestions,
+    staff: staffQuestions,
+};
+
+describe('the Vibe Coding bank', () => {
+    it('tags every question with exactly two tags', () => {
+        const wrong = bank.filter(question => question.tags.length !== 2);
+
+        expect(wrong.map(question => question.question)).toEqual([]);
+    });
+
+    it('opens every question with a known category', () => {
+        const unknown = bank.filter(
+            question => !VIBE_CODING_CATEGORIES.includes(categoryOf(question) as never),
+        );
+
+        expect(unknown.map(question => question.question)).toEqual([]);
+    });
+
+    it('uses a category nowhere but the first tag', () => {
+        const misplaced = bank.filter(
+            question => VIBE_CODING_CATEGORIES.includes(question.tags[1] as never),
+        );
+
+        expect(misplaced.map(question => question.question)).toEqual([]);
+    });
+
+    it('leaves no category with nothing behind it', () => {
+        const used = new Set(bank.map(categoryOf));
+
+        expect([...VIBE_CODING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+    });
+});
+
+describe('the floor under each Vibe Coding category', () => {
+    // Ratcheted by each step of E36 to what that step achieved, so the depth
+    // bought cannot be quietly spent later. QUIZ-462 filed it at 7, the size
+    // of the three smallest lines after the retag in QUIZ-461.
+    //
+    // No no-empty-cell guard yet. Whole-App Generation holds no junior
+    // question and Iteration & Repair no staff question after the retag, so
+    // that guard ships with round 1, in the same diff as
+    // the questions that make it pass.
+    const QUESTIONS_PER_CATEGORY = 7;
+
+    const countIn = (questions: { tags: string[] }[], category: string): number =>
+        questions.filter(question => categoryOf(question) === category).length;
+
+    it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
+        const short = VIBE_CODING_CATEGORIES.filter(
+            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+        );
+
+        expect(short).toEqual([]);
+    });
+});
+
+describe('the balance between the four Vibe Coding tiers', () => {
+    // A tenth is wide enough for the odd extra question a category needs and
+    // narrow enough that a tier cannot quietly run ahead of the others.
+    // `poolToDrawFrom` picks a tier uniformly and then a question inside it, so
+    // exposure is per tier and not per question.
+    const TOLERANCE = 1.1;
+
+    it('keeps the largest tier within a tenth of the smallest', () => {
+        const sizes = Object.entries(tiersByName)
+            .map(([name, questions]) => [name, questions.length] as const);
+        const smallest = Math.min(...sizes.map(([, size]) => size));
+
+        const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
+
+        expect(runaway).toEqual([]);
+    });
+});

@@ -22517,8 +22517,18 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-462 · Hold the Vibe Coding tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-461
+
+**Shipped:** 2026-11-11. `domain/tests/vibe-coding-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 7 and the tiers within a tenth, with `TOLERANCE = 1.1`.
+The floor is the size of the three smallest lines after QUIZ-461.
+No-empty-cell is left for round 1, QUIZ-468, because Whole-App Generation
+holds no junior question and Iteration & Repair no staff question. The
+`writing-tests` validator reports no failure. Domain 642 passing. One full
+run of three failed `game.test.ts` on the citations of a researched bank and
+passed on the rerun, the flake QUIZ-592 records.
 **Discovered by:** planning E36 on 2026-11-01.
 
 `domain/tests/vibe-coding-bank.test.ts`, modelled on
@@ -25894,7 +25904,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
