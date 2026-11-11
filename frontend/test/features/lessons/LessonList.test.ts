@@ -6,6 +6,9 @@ import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
+  delete (Element.prototype as Partial<Element>).scrollIntoView;
+  window.location.hash = '';
 });
 
 const LISTING = {
@@ -88,6 +91,20 @@ describe('LessonList', () => {
 
     expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-list-title').map(title => title.text())]))
       .toEqual([['Chain of Thought', ['How an agent chooses a tool']], ['Personas & Tone', ['Another lesson']]]);
+  });
+
+  it('scrolls to the group the address names after the hash', async () => {
+    mockFetchJson({ ...LISTING, lessons: [
+      { ...LISTING.lessons[0], group: 'Chain of Thought' },
+      { ...LISTING.lessons[1], group: 'Personas & Tone' },
+    ] });
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.location.hash = '#Personas%20%26%20Tone';
+
+    await mountList();
+
+    expect(scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent)).toEqual(['Personas & Tone']);
   });
 
   it('links back to the track', async () => {
