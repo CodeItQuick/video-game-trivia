@@ -79,7 +79,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
-          <h2 v-if="section.title" class="lesson-group-title text-xl font-semibold mt-6 mb-3">{{ section.title }}</h2>
+          <h2 v-if="section.title" class="lesson-group-title text-xl font-semibold mt-6 mb-3 scroll-mt-24">{{ section.title }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <!-- QUIZ-581. The content slot, because the card's own title link calls preventDefault. -->
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">
