@@ -22309,7 +22309,19 @@ QUIZ-455. Domain 642 passing.
 ---
 
 ### QUIZ-450 · Take the AI Security ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every keyable row
+already carried a Boundary from passes 1 and 2, so L3 needed no rewrite of an
+old row. Three of nine queries aimed at boundaries. A second 2026 measurement
+of frontier indirect injection on static attacks, `-87`, agrees with `-06`
+that the rates are low and not zero, and its boundary now says so. `-07` found
+no second source. **`-51` stays contested**, with the reason logged: no
+independent adaptive attack on the same detector came back, and independent
+attacks broke a different LLM-based detector (`-73`). The pass graded
+**29 keyable claims and 4 folklore rows** (`-52` to `-84`) for Prompt
+Injection & Leakage and Injection Defenses. No other ledger was edited.
+Measured rate: 3.2 keyable claims a query.
 **Discovered by:** planning E35 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22327,7 +22339,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-451 · Harvest the folklore the AI Security distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 inside passes 3 to 5. Six belief queries ran, two a
+pass, each aimed at the disconnect for the lines that pass took. **14 folklore
+rows** were graded: `-81` to `-84`, `-120` to `-124`, `-141` to `-143`, `-160`
+and `-161`. One query returned a study of what developers believe, a 28-person
+interview study of agent developers that grounds `-120`. The other 13 rows are
+beliefs inferred from the measurement that contradicts them, as `-40` to `-50`
+were, and the ledger's `## Open gaps` says so. No row was manufactured to fill
+a line. Folklore goes from 11 to 25. **Folklore per line:** Prompt Injection &
+Leakage 4, Injection Defenses 4, Agent & Tool Attacks 4, Data & Memory
+Poisoning 4, Model Supply Chain 5, Hallucinated Packages 4.
+`validate-ledger.mjs` passes.
 **Discovered by:** planning E35 on 2026-11-01.
 
 11 folklore rows serve forty questions today, and 400 questions need
@@ -22343,8 +22367,20 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-452 · Evidence for the thinnest AI Security categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448, QUIZ-450
+
+**Shipped:** 2026-11-11 as passes 3 to 5. After the retag, five of the six
+lines sat at 6 or 7 keyable claims, so every line was a thinnest line and the
+three passes ran in parallel, one a pair of lines. 30 queries, 126 new sources
+(`[58]` to `[183]`), **94 keyable claims**, 14 folklore rows and 2 contested
+rows (`-112`, `-128`). Two rows were dropped before they were numbered: a
+duplicate of `-87`, and a quantization row whose three sources measure only
+vision CNNs. Each pass left the other ledgers' subjects alone: the attack
+papers that measured vulnerable generated code went to `security`, the
+memorization and extraction papers to `ai_governance`, and the retrieval
+quality papers to `context_retrieval`. No other ledger was edited. **Rate 3.1
+keyable claims a query**, so QUIZ-453 needs no re-slice.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22359,8 +22395,16 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-453 · Take the remaining AI Security categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-452
+
+**Shipped:** 2026-11-11 with no query of its own. Passes 3 to 5 took every
+line past the gate. **Keyable claims 133, every line at 16 or more by hand
+count:** Prompt Injection & Leakage 23, Injection Defenses 19, Agent & Tool
+Attacks 23, Data & Memory Poisoning 25, Model Supply Chain 21, Hallucinated
+Packages 22. `claim-budget.mjs` still reports the referenced claims only, as
+QUIZ-288 recorded for E23. Folklore 25, contested 3. `validate-ledger.mjs`
+passes at L3.
 **Discovered by:** planning E35 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -25890,10 +25934,10 @@ It may share a cause with QUIZ-592.
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
-| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | Yes       |
+| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | No        |
 | QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
