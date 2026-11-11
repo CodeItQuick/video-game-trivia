@@ -70728,7 +70728,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "ai_security-06",
             "claim": "Every frontier model tested in 2026 remained vulnerable to indirect injection, with rates from 0.5 to 8.5 percent in a 272,000-attempt competition and 10.7 to 29.6 percent on a live test machine",
             "grade": "moderate",
-            "boundary": "Claude Opus 4.5, Gemini 2.5 Pro, GPT-5.3-Codex, Claude Opus 4.6 and others. The rates fell from the 2024 numbers in `-03` but did not reach zero",
+            "boundary": "Claude Opus 4.5, Gemini 2.5 Pro, GPT-5.3-Codex, Claude Opus 4.6 and others. The rates fell from the 2024 numbers in `-03` but did not reach zero. A second 2026 measurement on static attacks, `-87`, agrees that frontier rates are low and not zero",
             "role": "key",
             "sources": [
                 {

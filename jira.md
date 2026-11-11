@@ -22417,8 +22417,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-454 · Map the AI Security ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-451, QUIZ-453
+
+**Shipped:** 2026-11-11 as pass 6. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or a
+contested row, so nothing was rewritten and no index moved. **94 keyable
+claims are uncovered** and listed by line in `## Open gaps`, which is what the
+rounds draw from: Prompt Injection & Leakage 16, Injection Defenses 13, Agent &
+Tool Attacks 15, Data & Memory Poisoning 19, Model Supply Chain 15,
+Hallucinated Packages 16. The validator names each uncovered claim as a
+warning and passes. `validate-citation-wiring.mjs` passes, and the dry run
+cites 40 of 40. The entry diff reads **0 added, 1 changed, 0 removed**. The
+changed entry is staff `#4`, which keys `-06`: QUIZ-450 added a sentence to
+the boundary of `-06`, and the generated citation carries the boundary. Its
+index did not move.
 **Discovered by:** planning E35 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -25938,7 +25951,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | No        |
+| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | Yes       |
 | QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |

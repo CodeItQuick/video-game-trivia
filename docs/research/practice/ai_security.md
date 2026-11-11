@@ -2,8 +2,8 @@
 
 - **Area:** `ai_security`
 - **Banks:** `domain/src/ai_security_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 5
+- **Maturity:** L4
+- **Passes:** 6
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-10-31 by QUIZ-325, for the AI Security branch of
@@ -214,6 +214,7 @@ injection is, stay out of the ledger.
 | 3 | 2026-11-11 | L3 | 9 | 32 claims, `-52` to `-84`: 29 keyable and 4 folklore, every keyable row bounded |
 | 4 | 2026-11-11 | L3 | 10 | 40 claims, `-85` to `-124`: 34 keyable, 5 folklore and 1 contested |
 | 5 | 2026-11-11 | L3 | 11 | 37 claims, `-125` to `-161`: 31 keyable, 5 folklore and 1 contested |
+| 6 | 2026-11-11 | L4 | 0 | mapping pass for QUIZ-454: 40 of 40 questions key a strong or moderate claim, 94 keyable claims uncovered |
 
 Both passes ran in one session for QUIZ-325. Pass 1 enumerated the findings on
 the three threats the ticket names. Pass 2 aimed six queries at what
@@ -332,8 +333,18 @@ the LLM evidence alone.
 how pickle works. Those are definitions. A question about them stays uncited by
 design.
 
-**The uncovered keyable claims, by line.** Every claim from `-52` onward
-carries no question yet. The rounds of E35 draw from them.
+**The uncovered keyable claims, by line.** Pass 6 mapped the bank at L4. All
+forty questions key a `strong` or `moderate` claim, and none rests on
+folklore or a contested row, so no question was rewritten. Every keyable claim
+from `-52` onward carries no question yet, 94 in all. The rounds of E35 draw
+from them:
+
+- **Prompt Injection & Leakage**, 16: `-52`, `-53`, `-54`, `-55`, `-56`, `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-63`, `-64`, `-65`, `-67`, `-68`
+- **Injection Defenses**, 13: `-66`, `-69`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`, `-80`
+- **Agent & Tool Attacks**, 15: `-85`, `-86`, `-87`, `-88`, `-89`, `-90`, `-91`, `-92`, `-93`, `-94`, `-95`, `-96`, `-97`, `-98`, `-99`
+- **Data & Memory Poisoning**, 19: `-100`, `-101`, `-102`, `-103`, `-104`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`, `-111`, `-113`, `-114`, `-115`, `-116`, `-117`, `-118`, `-119`
+- **Model Supply Chain**, 15: `-125`, `-126`, `-127`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`
+- **Hallucinated Packages**, 16: `-144`, `-145`, `-146`, `-147`, `-148`, `-149`, `-150`, `-151`, `-152`, `-153`, `-154`, `-155`, `-156`, `-157`, `-158`, `-159`
 
 ## Sources
 
