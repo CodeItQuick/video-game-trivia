@@ -1446,11 +1446,6 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
             "boundary": "Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent"
         },
         {
-            "claimId": "vibe_coding-56",
-            "claim": "Asking the AI to confirm that its own code works is a reliable check",
-            "boundary": "Searched for and contradicted, Checking Unread Code: practitioners report delegating checks back to the AI in 2025, and ChatGPT's self-verification misjudged incorrect code and failed repairs in 2024"
-        },
-        {
             "claimId": "vibe_coding-59",
             "claim": "Each round of asking the AI to find and fix bugs leaves the code better than before",
             "boundary": "Searched for and contradicted, Iteration & Repair: fixes are applied by builders without comprehension and checks delegated to the AI in 2025 accounts, while blind iterative fixing in 2026 damaged correct code and cycled, and revision without failure detail rarely repaired"

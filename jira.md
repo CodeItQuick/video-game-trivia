@@ -22641,9 +22641,10 @@ specialized frameworks. Seven queries gave no claim. Left to other ledgers,
 none edited: request ambiguity to `prompting` and `agent_specs`, productivity
 to `ai_workflow`, LLM-as-a-judge to `ai_code_review`, self-repair to
 `llm_fundamentals`, template security to `security`.
-**Keyable claims per line, by hand count,** without `-55`, `-57`, `-58` and
-`-60`, which the parent session retires as duplicates of `llm_fundamentals`
-and `ai_code_review` rows: Builders & Skills 12, Whole-App Generation 14,
+**Five pass 4 rows were retired** in a second commit under ADR 0003:
+`-55`, `-57`, `-58` and `-60` duplicate `llm_fundamentals-31` to `-33`, and
+the folklore row `-56` duplicates `ai_code_review-40`. None keyed a question.
+**Keyable claims per line, by hand count,** after the retirement: Builders & Skills 12, Whole-App Generation 14,
 Checking Unread Code 14, Iteration & Repair 10, Prototype to Production 14.
 **Measured rate: 0.70 keyable claims a query,** down from 1.25. The gate needs
 16 more claims, about 23 queries at this rate, so QUIZ-466 cannot reach it
