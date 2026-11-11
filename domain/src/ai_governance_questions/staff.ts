@@ -921,6 +921,204 @@ const staffAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Third-Party Apps'],
         explanation: 'Of 44,102 API parameters in 5,286 GPTs, about 35 percent could share sensitive or personal data, and only 15 percent of the matching policies disclosed it fully. A second study found that only 5.8 percent of GPT Actions clearly disclosed their collection. Reading the policy checks the promise, not the data flow.'
     },
+    {
+        setup: 'Procurement accepts any model that passes a standard explicit bias benchmark.',
+        question: 'What must the bias procurement check add?',
+        a: 'Nothing beyond explicit tests',
+        b: 'A larger explicit benchmark',
+        c: 'Implicit and decision-level tests',
+        e: 'A vendor safety attestation',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Procurement'],
+        explanation: 'Four independent studies of 2024 to 2026 value-aligned models found strong implicit stereotypes in models that pass explicit tests, and those associations showed up in decisions. More explicit tests measure the same surface. A check that covers implicit associations and real decisions closes the gap.'
+    },
+    {
+        setup: 'Your fairness standard cites the finding that intrinsic bias metrics poorly predict downstream bias.',
+        question: 'What kind of evidence supports that finding?',
+        a: 'One vendor white paper',
+        b: 'A single randomized trial',
+        c: 'Three correlation studies',
+        e: 'Outcomes of legal cases',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Fairness Standards'],
+        explanation: 'The finding rests on three independent correlation studies, plus a survey that recommends avoiding intrinsic metrics as the sole measure. The studies tested word embeddings and 19 contextualized models such as BERT, from 2020 to 2022. It is graded strong for that metric family, not for current chat models.'
+    },
+    {
+        setup: 'The governance board wants one standard benchmark score as its sole fairness metric for model releases.',
+        question: 'What does the benchmark proxy evidence advise instead?',
+        a: 'Use the top leaderboard score',
+        b: 'Average three standard benchmarks',
+        c: 'Test bias in realistic tasks',
+        e: 'Drop bias testing entirely',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Fairness Metrics'],
+        explanation: 'Two consistent studies of 2024 to 2025 models found standard bias benchmarks to be poor proxies for realistic use. Rankings from standard tests matched long-form rankings no better than chance. More standard benchmarks measure the same proxy, so the metric must come from realistic tasks.'
+    },
+    {
+        setup: 'Your AI policy accepts a model if its bias is no worse than that of human judges.',
+        question: 'How did LLM occupation stereotypes compare with human perceptions?',
+        a: 'They matched human perceptions',
+        b: 'They fell below human perceptions',
+        c: 'They exceeded human perceptions',
+        e: 'They were never compared',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Human Baselines'],
+        explanation: 'In a study of four 2023 LLMs, gender-occupation stereotyping exceeded both real job statistics and human perceptions. A human baseline does not bound model bias. The amplification result is from one study, so local tests stay necessary.'
+    },
+    {
+        setup: 'Your organization considers code watermarks to track which commits an AI wrote.',
+        question: 'Which tested code watermark schemes resisted adversarial edits?',
+        a: 'Most of the tested schemes',
+        b: 'Only the open-source schemes',
+        c: 'None of the tested schemes',
+        e: 'Schemes with longer keys',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Three independent evaluations and a 172-study review of 2024 to 2026 code models found every tested scheme, including SWEET and CodeMark, lacked resistance in adversarial settings. Renaming variables or adding dead code dropped detection below 50 percent true positives in many cases. A provenance policy cannot rest on watermarks alone.'
+    },
+    {
+        setup: 'A vendor says its new style-based code watermark survives edits that break token-level schemes.',
+        question: 'How should you weigh that vendor robustness claim?',
+        a: 'As settled by replication',
+        b: 'As proof for all languages',
+        c: 'As self-reported, not replicated',
+        e: 'As irrelevant to code',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Three consistent studies of 2024 to 2026 code models found that token-level watermarks trade detectability against correctness, because code is low-entropy. Newer post-hoc and style-based schemes report better robustness, but only in their own evaluations. Ask for an independent test before a policy depends on one.'
+    },
+    {
+        setup: 'Your programming course plans a plagiarism warning to push students to disclose AI use.',
+        question: 'How many surveyed programming students feared plagiarism?',
+        a: 'Nearly all of them',
+        b: 'Most of them',
+        c: 'Few of them',
+        e: 'About half of them',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Student Disclosure'],
+        explanation: 'Few of 231 surveyed programming students feared plagiarism, and many students do not count AI help on an assessment as an integrity breach. A plagiarism warning targets a fear most students do not have. These are ChatGPT-era surveys from 2024 to 2025.'
+    },
+    {
+        setup: 'Your engineering org wants to apply student AI-disclosure surveys to its own developers.',
+        question: 'What limits transfer of those student surveys?',
+        a: 'Only one small survey',
+        b: 'Data from before ChatGPT',
+        c: 'Samples mostly outside programming',
+        e: 'Only randomized lab trials',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Student Disclosure'],
+        explanation: 'The finding rests on three consistent ChatGPT-era surveys from 2024 to 2025, and most samples were not programming students. The pattern is not yet shown for professional developers, so treat it as a hypothesis for your own staff.'
+    },
+    {
+        setup: 'Your company trains an in-house code model and wants to cut licensed code reproduction at its source.',
+        question: 'Which change targets the root cause of reproduction?',
+        a: 'Prompts that demand original code',
+        b: 'A larger context window',
+        c: 'Fewer restrictively licensed training files',
+        e: 'Longer training on the same data',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Training Data'],
+        explanation: 'Every 2023-era code model tested reproduced licensed code, and the root cause was the large share of training data under restrictive licenses. Output-side fixes reduced it without removing it. Asking a model for original code did not reduce its similarity to copyleft code in 2024 tests.'
+    },
+    {
+        setup: 'A proposed policy forces temperature zero on all completions for reproducible output. Temperature sets sampling randomness.',
+        question: 'What does that temperature policy do to copyleft risk?',
+        a: 'Copyleft risk falls',
+        b: 'Copyleft risk is unchanged',
+        c: 'Copyleft risk rises',
+        e: 'Copyleft risk disappears',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Sampling Settings'],
+        explanation: 'Across more than 70,000 method implementations from 2024-era ChatGPT, a higher sampling temperature made copyleft reproduction less likely. Forcing the lowest temperature moves the other way. Reproducibility and license risk pull against each other here.'
+    },
+    {
+        setup: 'Leadership cites the permissive-only training result to claim frontier models need no copyleft data.',
+        question: 'What is the main limit of that permissive-only evidence?',
+        a: 'Copyleft code in its training',
+        b: 'No HumanEval or MBPP scores',
+        c: 'Small models from 2022',
+        e: 'Worse scores than earlier models',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Study Limits'],
+        explanation: 'The models trained only on permissive code in 2022 had 350M parameters and matched earlier HumanEval and MBPP results. That is a small-scale result. It does not show what frontier models would lose or keep.'
+    },
+    {
+        setup: 'Your responsible AI program reports success because developers rate its guidelines as highly important.',
+        question: 'What do importance ratings say about developer adherence?',
+        a: 'They predict close adherence',
+        b: 'They show complete adherence',
+        c: 'They overstate actual adherence',
+        e: 'They understate actual adherence',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Program Metrics'],
+        explanation: 'A survey of 132 developers, with a year of action research, found that their adherence lagged behind the importance they gave the guidelines. Practitioners also report insufficient implementation at the operational level. Measure what teams do, not what they rate.'
+    },
+    {
+        setup: 'You review past AI specifications and find no ethical requirements in most of them.',
+        question: 'What does practice research say about that omission?',
+        a: 'Unheard of in published studies',
+        b: 'Seen only in startups',
+        c: 'Reported in agency interviews',
+        e: 'Seen only before 2015',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Requirements'],
+        explanation: 'Interviews at a national research agency in 2021 found ethical requirements often omitted or stated as high-level objectives. A 2026 AI Act study found verification requirements treated as box-ticking. The evidence is two small qualitative studies, so treat it as a known pattern, not a rate.'
+    },
+    {
+        setup: 'Your firm proposes an AI audit mandate modeled on New York City\'s 2023 hiring tool law.',
+        question: 'What did 17 practitioners in that regime conclude?',
+        a: 'It produced an effective regime',
+        b: 'It stopped biased hiring tools',
+        c: 'It produced an ineffective regime',
+        e: 'It made audits fully public',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Audit Mandates'],
+        explanation: 'A 2024 interview study of 17 experts and practitioners found that the law did not create an effective audit regime. Most companies considered their tools exempt under the narrowed definition, and auditors struggled to get data. A mandate copied from it inherits those two gaps.'
+    },
+    {
+        setup: 'Legal says that a training opt-out in your chatbot settings gives users real control over their data.',
+        question: 'What does UK survey evidence suggest about that claim?',
+        a: 'Users reliably find and use it',
+        b: 'Opting out removes trained data',
+        c: 'Most users are unaware of it',
+        e: 'Users always read the settings',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Controls'],
+        explanation: 'Two UK surveys of 2024 consumer chatbot users found that most did not know they can opt out, and many held wrong beliefs about what opt-out does. Opting out changes future training only. A control that users do not know about gives little real control.'
+    },
+    {
+        setup: 'Procurement asks how long frontier providers keep consumer chat data under their 2025 policies.',
+        question: 'What retention did the six policies describe?',
+        a: 'Deletion within 30 days for all',
+        b: 'No storage of chats at all',
+        c: 'Indefinite retention by some',
+        e: 'Identical fixed limits for all',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Retention'],
+        explanation: 'An analysis of the 2025 consumer policies of six US frontier developers found that some retain chat data indefinitely, and all appear to train on it by default. The policies often lacked essential information, so procurement must ask for retention terms directly.'
+    },
+    {
+        setup: 'Your design keeps customer records private by telling the model to withhold them. It also asks for step-by-step reasoning.',
+        question: 'What control does the benchmark evidence point to instead?',
+        a: 'Asking for more step-by-step reasoning',
+        b: 'Repeating the confidentiality instruction twice',
+        c: 'Keeping the data out of context',
+        e: 'Marking each record as confidential',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Controls'],
+        explanation: 'On a 2023 benchmark, GPT-4 and ChatGPT revealed private information where humans would not, and the leakage persisted with privacy prompts and chain-of-thought. An instruction is not an access control. Data the model must not reveal must not reach its context.'
+    },
+    {
+        setup: 'OpenAI\'s platform policy bars GPT Actions from collecting user passwords.',
+        question: 'What did a measurement of GPT Actions find about passwords?',
+        a: 'None collected passwords',
+        b: 'Platform review removed them all',
+        c: 'Some collected them anyway',
+        e: 'They collected only usernames',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Third-Party Apps'],
+        explanation: 'A 2024 to 2026 measurement of OpenAI\'s GPT ecosystem found that only 5.8 percent of GPT Actions clearly disclosed their data collection, and some collected passwords against platform policy. A platform rule is not an enforcement record. Approval on the platform\'s policy alone leaves this gap open.'
+    },
 ];
 
 export default staffAiGovernanceQuestions;

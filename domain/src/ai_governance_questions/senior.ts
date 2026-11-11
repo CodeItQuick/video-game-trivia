@@ -921,6 +921,204 @@ const seniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Redaction Tools'],
         explanation: 'The best combination in LLM-Redactor leaked 0.6 percent of PII but 31.3 percent of proprietary code. Client-side sanitization protects personal data much better than it protects code. Even for PII, it removes identifiers, not what a model can infer from the rest of the prompt.'
     },
+    {
+        setup: 'Researchers asked GPT-3.5 and GPT-4 era models for functions that make decisions about people.',
+        question: 'What share of those functions showed gender bias?',
+        a: 'Almost none of them',
+        b: 'Nearly all of them',
+        c: 'Roughly a tenth to half',
+        e: 'Exactly one in a thousand',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Generated Code'],
+        explanation: 'Between about 13 and 49 percent of the generated functions were biased on gender, depending on the model and setting. Nine 2023 code models reached 31 to 80 percent, and a 2024 to 2025 benchmark found code bias scores up to about 60 percent. The rate is large but not universal.'
+    },
+    {
+        setup: 'Researchers ran bias tests on GPT-4 generated code and gave the failures back to the model.',
+        question: 'How much of the biased code did that feedback remove?',
+        a: 'Almost none of it',
+        b: 'About a tenth',
+        c: 'Most of it',
+        e: 'About a quarter',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Test Feedback'],
+        explanation: 'With test feedback, GPT-4 biased code fell from about 60 to about 5 percent on 2023 models. A second team found cuts of up to 90 percent with a test harness on 2024 models. The effect comes from executed tests, not from prompt wording, which had limited effect.'
+    },
+    {
+        setup: 'A multi-agent pipeline splits code generation into roles such as planner, coder and tester.',
+        question: 'Which pipeline design reduced bias in the generated code?',
+        a: 'Fairness rules in every role',
+        b: 'A fair persona for the coder',
+        c: 'Early roles scoping allowed attributes',
+        e: 'A higher sampling temperature',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Multi-Agent'],
+        explanation: 'In one study on a multi-agent framework, fairness instructions in every role gave worse results than none. The structured pipeline did help when the early roles scoped which attributes the code may use. Personas did not reliably reduce bias. The pipeline result is a single study.'
+    },
+    {
+        setup: 'A colleague cites the Kaggle fairness benchmark as proof about 2026 LLM fine-tuning.',
+        question: 'What does that Kaggle benchmark actually cover?',
+        a: 'LLM fine-tuning runs from 2026',
+        b: 'Hundreds of production systems',
+        c: 'Classical Kaggle models from 2020',
+        e: 'Image classifiers from 2024',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Model Tuning'],
+        explanation: 'The benchmark covers 40 top-rated Kaggle models across 5 tasks in 2020, with 7 mitigation techniques applied. It includes no LLM and is one study. It shows that tuning can introduce unfairness in classical models, not what fine-tuning does to an LLM.'
+    },
+    {
+        setup: 'A 207-employee study separated using AI at work from hiding that use.',
+        question: 'Which of the two did it link to better performance?',
+        a: 'The hiding of AI use',
+        b: 'Both of them equally',
+        c: 'The AI use itself',
+        e: 'Neither of the two',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Hidden AI Use'],
+        explanation: 'In a 2025 multi-wave study in the UK and China, AI use itself related positively to task performance. Hiding it went with lower performance, through less reflective learning and more impostor feelings. It is one study, so the size of either link is not settled.'
+    },
+    {
+        setup: 'Experiments compared people who disclosed AI use with people who stayed silent and were never exposed.',
+        question: 'How were the disclosers trusted by comparison?',
+        a: 'More, for their honesty',
+        b: 'Equally, with no difference',
+        c: 'Less, despite their honesty',
+        e: 'More, when disclosure was required',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Across 13 experiments in 2025, people who disclosed AI use were trusted less than those who did not, whether disclosure was voluntary or mandatory. Only exposure by a third party cost more. Honesty protects against exposure, not against the penalty.'
+    },
+    {
+        setup: 'A developer rewrites much of an AI suggestion before committing it.',
+        question: 'How do practitioners often handle disclosure after heavy edits?',
+        a: 'They always disclose it',
+        b: 'They disclose it more',
+        c: 'They often skip it',
+        e: 'They revert the edits',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Self-Admission'],
+        explanation: 'Of 111 practitioners surveyed, 76.6 percent declare AI-generated code at least sometimes, but they often skip it after heavy edits. That habit helps explain why only 156 of over 200,000 public repositories carried self-admissions, with 2023 to 2025 tools. Repository markers measure declaration habits, not AI use.'
+    },
+    {
+        setup: 'One study extracted 20,000 outputs from open code models and counted memorized snippets.',
+        question: 'How many memorized snippets came back, relative to outputs?',
+        a: 'About one per hundred outputs',
+        b: 'About one per ten outputs',
+        c: 'About two per output',
+        e: 'Almost none per output',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Extraction'],
+        explanation: 'Extraction of 20,000 outputs from 2022 to 2023 open code models yielded over 40,000 memorized snippets, about two per output. Two further studies confirmed memorization, including on 2024 models. The yield is a measure under extraction, not of every ordinary completion.'
+    },
+    {
+        setup: 'A study measured unintended code reproduction on four open-weight models from 2024 to 2025.',
+        question: 'Which rate did this reproduction study leave unmeasured?',
+        a: 'The rate under targeted extraction',
+        b: 'The rate in ordinary completion',
+        c: 'The rate for closed commercial models',
+        e: 'The rate for license headers',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Study Limits'],
+        explanation: 'The study tested StarCoder2, Llama 3 and a distilled DeepSeek-R1 model on 30,000 Python files. It reported 13 to 14 percent under realistic completion, 42 to 64 percent under targeted extraction and up to 70 percent for license headers. Closed commercial models were outside it.'
+    },
+    {
+        setup: 'Clone tracing compared fragments from nine 2023-era code models, including GPT-3.5-Turbo.',
+        question: 'Where did GPT-3.5-Turbo rank on clone ratio?',
+        a: 'Highest clone ratio',
+        b: 'Middle of the range',
+        c: 'Lowest clone ratio',
+        e: 'Not measured at all',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Model Comparison'],
+        explanation: 'Among the nine 2023-era models, GPT-3.5-Turbo had the lowest clone ratio, while 68.5 percent of longer fragments overall traced to cloned open-source code. Lowest is not zero, and clone tracing counts boilerplate.'
+    },
+    {
+        setup: 'An auditor holds 200 snippets that all came from one unknown assistant.',
+        question: 'What does pooling the snippets do for attribution?',
+        a: 'It adds no signal',
+        b: 'It makes attribution worse',
+        c: 'It makes attribution workable',
+        e: 'It proves the source outright',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Model Attribution'],
+        explanation: 'Analysis of 2023-era code generation models found that one snippet cannot be reliably attributed to the one model that produced it. Attribution worked over a set of snippets and among a set of candidate models. It worked, which is not the same as proof.'
+    },
+    {
+        setup: 'A manager cites the policy survey as proof that writing a policy raises staff privacy skill.',
+        question: 'What can that policy survey and interview evidence not show?',
+        a: 'That policies exist in some firms',
+        b: 'That proficiency is low overall',
+        c: 'That the policy caused the skill',
+        e: 'That workers use ChatGPT at all',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Workplace Policy'],
+        explanation: 'The survey of 224 workers and interviews across 15 organizations found higher privacy proficiency where a policy existed. That is an association. Firms that write policies can differ in other ways, such as training or culture.'
+    },
+    {
+        setup: 'A 2026 survey of 564 consultants linked clear policy to responsible AI disclosure.',
+        question: 'What does that disclosure survey design leave unsettled?',
+        a: 'Whether consultants use AI',
+        b: 'Whether the link appeared',
+        c: 'Whether policy caused disclosure',
+        e: 'Whether anxiety went with hiding',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Disclosure Policy'],
+        explanation: 'The survey was cross-sectional, so it shows associations: clear policy and adequate tools with disclosure, anxiety and fear of a competence penalty with concealment. It cannot show that a policy change will cause more disclosure.'
+    },
+    {
+        setup: 'A framework pilot raised AI Act risk-tier accuracy from 40 to 86 percent.',
+        question: 'What limits how much credit the framework can claim?',
+        a: 'The firms were all in the EU',
+        b: 'Accuracy was measured only once',
+        c: 'The design had no control group',
+        e: 'The pilot ran in one firm',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Risk Classification'],
+        explanation: 'The 2026 pilot in 11 non-EU firms measured accuracy before and after, with no control group. Practice, attention or time could explain part of the rise. The direction is credible, and the size is indicative.'
+    },
+    {
+        setup: 'A colleague says the claim that toolkits neglect accountability work is one paper\'s opinion.',
+        question: 'How broad is the evidence on the toolkit gap?',
+        a: 'A single vendor white paper',
+        b: 'One essay without data',
+        c: 'Two studies covering hundreds of tools',
+        e: 'A survey of five teams',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Toolkits'],
+        explanation: 'Two consistent studies back it: a qualitative analysis of 27 AI ethics toolkits (2022), and 35 audit practitioner interviews with a landscape of 435 tools (2024 to 2025). Both found tools support evaluation and standard setting, not the organizational work of accountability.'
+    },
+    {
+        setup: 'A vendor cites prefix attack versus generic prompt results to describe leakage from its closed chatbot.',
+        question: 'Which models did that evidence actually measure?',
+        a: 'Closed commercial chatbots only',
+        b: 'Every model generation since 2020',
+        c: 'Recent fully open models',
+        e: 'Models built before 2020',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Measurement'],
+        explanation: 'The two studies that compare prefix attacks with generic prompts tested fully open models, with public weights and training data, from 2024 to 2026. Ordinary use leaked less but not zero. The result does not transfer to a closed chatbot without a test of that chatbot.'
+    },
+    {
+        setup: 'Real GPT-3.5 and GPT-4 era conversations were scanned for personal data across task types.',
+        question: 'How did translation chats compare with code-editing chats?',
+        a: 'Far less personal data',
+        b: 'About the same share',
+        c: 'Far more personal data',
+        e: 'No personal data at all',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Prompts'],
+        explanation: 'In real GPT-3.5 and GPT-4 era conversations, personal data appeared in 48 percent of translation and 16 percent of code-editing conversations. Code editing is lower, but still common. Both tasks carry text that users paste without review.'
+    },
+    {
+        setup: 'A teammate says random-looking API keys are too high-entropy for a code model to memorize.',
+        question: 'What did a 2026 preprint find about some such keys?',
+        a: 'Too random to memorize',
+        b: 'Among the hardest memorized',
+        c: 'Among the easiest memorized',
+        e: 'Memorized by no tested model',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Sensitive Values'],
+        explanation: 'A 2026 preprint found that some secrets with high character entropy but low token entropy are among the easiest to memorize. Random to the eye is not random to the tokenizer. This is one partial study, but it agrees with others that leak risk varies by type, so keys are not safe as a class.'
+    },
 ];
 
 export default seniorAiGovernanceQuestions;

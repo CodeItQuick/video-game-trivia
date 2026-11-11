@@ -922,5 +922,203 @@ const midAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Unlearning'],
         explanation: 'Five studies from 2024 to 2025 found that a small fine-tune, even on loosely related or unrelated data, brings unlearned knowledge back. Relearning on general wiki text about Harry Potter made a model output verbatim memorized text again.'
     },
+    {
+        setup: 'Your team lead assumes every engineer already knows how to run a fairness check.',
+        question: 'What do practitioner studies report about fairness know-how?',
+        a: 'Uniform expertise across teams',
+        b: 'Deep expertise in most teams',
+        c: 'Gaps and inconsistent practice',
+        e: 'Gaps only among new hires',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Practitioner Priorities'],
+        explanation: 'Four independent studies from 2023 to 2025 found knowledge gaps and inconsistent fairness practice among practitioners. They also found fairness deprioritized against features and deadlines. Plan for training and a shared method, not for existing expertise.'
+    },
+    {
+        setup: 'Your team plans to solve fairness by adopting a research fairness toolkit and nothing else.',
+        question: 'Which need did industry teams report research underserves?',
+        a: 'Newer mitigation algorithms',
+        b: 'Faster model training runs',
+        c: 'Help collecting better data',
+        e: 'Larger benchmark suites',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'Interviews and surveys of ML practitioners from 2019 to 2022 found that industry teams wanted help with data collection, blind spots, and choosing groups and metrics. What research and toolkits provide differs from those needs. A toolkit alone leaves the data problem open.'
+    },
+    {
+        setup: 'Your open-source project adds Fairlearn mitigation methods, which adjust a model to reduce bias.',
+        question: 'How long did such mitigation code last in mined projects?',
+        a: 'For the whole project life',
+        b: 'Through many major releases',
+        c: 'Only a short time',
+        e: 'Longer than diagnostic code',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'A 2025 study of 20 GitHub projects using AIF360 or Fairlearn found mitigation methods seldom adopted and short-lived. Diagnostic use came early and was rarely changed. Plan for someone to own the mitigation code, or expect it to go.'
+    },
+    {
+        setup: 'After applying a standard mitigation method, your team plans to ship the classifier without new measurements.',
+        question: 'What does mitigation failure research advise here?',
+        a: 'Ship, since it always works',
+        b: 'Ship, since failure is rare',
+        c: 'Measure, since it often fails',
+        e: 'Measure accuracy, since fairness holds',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'Studies from 2021 and 2022 found that standard methods improved fairness in only about half of tested scenarios, and made both fairness and accuracy worse in a quarter to a third. Applying a method is not evidence that it worked. These studies cover tabular classifiers.'
+    },
+    {
+        setup: 'Your team sends human-written documentation to a professional native editor before publication.',
+        question: 'What did professional editing do to detector AI scores?',
+        a: 'Raised them in every detector',
+        b: 'Lowered them in every detector',
+        c: 'Raised some and lowered others',
+        e: 'Left every score unchanged',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Editing Tools'],
+        explanation: 'Professional native editing raised AI scores in some detectors and lowered them in others, in 2025 to 2026 studies. Grammar tools such as Grammarly can also make human text trigger a detector. Edited human text can look AI-written to one tool and human to the next.'
+    },
+    {
+        setup: 'A colleague says AI-written work is easy to catch with Turnitin. Academic staff with Turnitin were studied.',
+        question: 'What share of AI submissions did that academic staff report?',
+        a: 'Nearly all',
+        b: 'About three quarters',
+        c: 'About half',
+        e: 'Almost none',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Teacher Judgment'],
+        explanation: 'Academic staff with Turnitin reported only 54.5 percent of AI submissions, in 2023 to 2024 studies of ChatGPT and GPT-4. Teachers also failed to identify AI essays without tools and were overconfident. AI-written work is not easy to spot.'
+    },
+    {
+        setup: 'Your team compares AI-text detectors for screening written reports.',
+        question: 'How widely did false-positive rates range across 13 detectors?',
+        a: 'From 0 to 5 percent',
+        b: 'From 90 to 100 percent',
+        c: 'From 0 to 100 percent',
+        e: 'From 45 to 55 percent',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Text Detectors'],
+        explanation: 'False-positive rates ranged from 0 to 100 percent across 13 detectors, in 2023 to 2026 studies. Of 16 detectors in another study, only three were accurate on GPT-4 essays. Validate the product you use, not a neighbor.'
+    },
+    {
+        setup: 'Your team shortlists text datasets on a popular hosting site and plans to filter them by license field.',
+        question: 'What share of hosted datasets omitted a license?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Over two thirds',
+        e: 'About a third',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Dataset Licenses'],
+        explanation: 'An expert audit of more than 1,800 text fine-tuning datasets from 2023 to 2024 found licenses omitted for over 70 percent of datasets on popular hosting sites, and wrong for over 50 percent. A filter on the license field drops most candidates and still passes many wrong labels.'
+    },
+    {
+        setup: 'Your team ships an app built on an open model with a permissive license that requires a notice.',
+        question: 'How many such apps kept compliant model notices?',
+        a: 'Nearly all of them',
+        b: 'About half of them',
+        c: 'About one in twenty',
+        e: 'About three in four',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'License Notices'],
+        explanation: 'Audits of Hugging Face and GitHub from 2025 to 2026 found that only 5.4 percent of applications kept compliant model notices. Most upstream models also lacked the license text.'
+    },
+    {
+        setup: 'Your team considers a clone detector to find your code in an open code model\'s training data.',
+        question: 'What share of training code did the clone detector find?',
+        a: 'Nearly all of it',
+        b: 'Almost none of it',
+        c: 'About half of it',
+        e: 'About a tenth of it',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Training Audits'],
+        explanation: 'On 2024 to 2025 open code models, the NiCad clone detector found 47.64 percent of training code, while the TraWiC membership inference method found 83.87 percent. A clone detector misses what the model learned but does not repeat closely. A clean clone scan is weak evidence that your code was not used.'
+    },
+    {
+        setup: 'Your team plans to regenerate flagged outputs with an instruction to write original code.',
+        question: 'Which outputs did the originality instruction study regenerate?',
+        a: 'A random sample of methods',
+        b: 'Only the least similar methods',
+        c: 'Only the most similar methods',
+        e: 'Methods from closed repositories',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Prompt Instructions'],
+        explanation: 'A study of 2024-era ChatGPT regenerated the 239 methods whose similarity to existing copyleft code exceeded 0.90, with an instruction not to reuse existing implementations. A Wilcoxon test found no significant change in mean similarity. The study tested the flagged case, and the instruction did not fix it.'
+    },
+    {
+        setup: 'Your team plans its EU AI Act work around harmonized standards, the technical specifications that show compliance.',
+        question: 'How long did providers expect to implement those standards?',
+        a: 'About one year',
+        b: 'About two years',
+        c: 'Under six months',
+        e: 'Over three years',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Compliance Timeline'],
+        explanation: 'In 2025 interviews, 23 European AI organizations expected less than 6 months to implement the harmonized standards, against at least 12 months they need. Plan for the gap between the two. These are expectations from before the standards were final.'
+    },
+    {
+        setup: 'Your team plans to advertise independent certification on every AI feature, from low risk to high risk.',
+        question: 'What did the safeguard survey vary across its vignettes?',
+        a: 'The respondents\' home country',
+        b: 'The certifying body\'s name',
+        c: 'The use case\'s risk tier',
+        e: 'The product\'s sale price',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Certification'],
+        explanation: 'A 2026 Austrian survey of 1,557 people rated three vignettes from different risk tiers. Safeguards such as certification or human oversight lowered perceived risk in two of the three. A claim for every feature goes beyond that evidence.'
+    },
+    {
+        setup: 'Your team commissions a private AI ethics audit of its recommendation model.',
+        question: 'What do private AI ethics audits tend to lack?',
+        a: 'A defined planning stage',
+        b: 'Any testing of the model',
+        c: 'Stakeholder input and external reporting',
+        e: 'An agreed scope with the client',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Ethics Audits'],
+        explanation: 'Studies of private-sector auditors (2022 and 2024) found that audits follow the stages of financial audits, so planning, scoping and testing are present. They tend to lack stakeholder involvement, any measure of success and external reporting. Ask for those in the contract.'
+    },
+    {
+        setup: 'Your team must supply data to a bias auditor under New York City\'s 2023 hiring audit law.',
+        question: 'What did auditors in that regime struggle with?',
+        a: 'Understanding the bias statistics',
+        b: 'Handling too many requests',
+        c: 'Getting data from employers',
+        e: 'Reconciling conflicting federal rules',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Hiring Audits'],
+        explanation: 'A 2024 interview study of 17 experts and practitioners found that auditors struggled to get data from employers and vendors. Most companies also considered their tools exempt. Have the data ready before the auditor asks.'
+    },
+    {
+        setup: 'Your team plans to redact most of each prompt before it sends the prompt to a model.',
+        question: 'Which kind of model tolerated heavy redaction better in 2025?',
+        a: 'The smaller local model',
+        b: 'Both did equally well',
+        c: 'The larger frontier model',
+        e: 'Neither tolerated any redaction',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Local Models'],
+        explanation: 'In a 2025 study, GPT-5 still did the task with 85.7 percent of the prompt redacted, while Qwen2.5-0.5B tolerated only 19.3 percent. Smaller models need more of the prompt. Heavy redaction plus a small local model stacks two quality costs.'
+    },
+    {
+        setup: 'Your team estimates what it costs an attacker to profile users from their forum posts.',
+        question: 'How did LLM profiling cost compare with human investigators?',
+        a: 'About ten times more',
+        b: 'About the same',
+        c: 'About a hundredth',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Attribute Inference'],
+        explanation: '2023 pretrained LLMs inferred personal attributes from real Reddit profiles with 85 percent top-1 accuracy, at about 1 percent of the human cost. Cheap inference makes profiling at scale practical. A threat model that assumes profiling is too costly no longer holds.'
+    },
+    {
+        setup: 'Your team hides users behind an anonymizing proxy. A study of SWE-Chat, real coding-agent chats, tested authorship re-identification.',
+        question: 'What share of SWE-Chat prompt authors were re-identified?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Half or more',
+        e: 'Every single one',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Anonymization Limits'],
+        explanation: 'Prompt authorship was re-identified for 50 to 75 percent of SWE-Chat users, even with text defenses in place. Hiding the network identity does not hide the writing, and indirect cues in prompts still point to their authors. A proxied prompt is still linkable to its author.'
+    },
 ];
 exports.default = midAiGovernanceQuestions;

@@ -51,7 +51,7 @@
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
-| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -21288,6 +21288,21 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 4 `strong`, 27 `moderate`, 6 `folklore` |
 | Keyable claims | **31** |
 
+**E33 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each. The ledger holds 129 rows at L4, with 106
+keyable, 19 folklore and 3 contested. It started at 31 keyable and 6 folklore,
+and four research passes ran 29 queries, after a probe of two that drew Bias &
+Fairness. Every one of the 400 questions keys a `strong` or `moderate` claim,
+at **3.74 questions a claim** over 107 keyed claims. 48 of the 360 new
+questions record a folklore distractor. All four sharpening gates read 0 on all
+400 questions. Five reviewers read every new key against its claim before the
+first append, and the review changed 91 questions in place. Six keys stated
+more than their row and none named the wrong answer. Seven claims sit at the
+ceiling of five. **Policy & Regulation is nearest its ceiling**, with four
+claims spent and 15 free slots over 19 claims. It is where the next pass on
+this bank starts, and it needs research first. `-09` duplicates
+`llm_fundamentals-104` and is left to QUIZ-494.
+
 The tier order is junior, mid, senior, staff, which is the order
 `AIGovernanceQuestioner` passes to `TieredQuestioner` as easy, medium, hard
 and extreme. The ledger sits at L2, so the order is E23's: **retag first,
@@ -21801,8 +21816,25 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-435 · Grow the Responsible AI bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-434
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Every line
+holds 80, every tier 100, and every cell 17 to 23. Floor ratcheted to 80,
+zero empty cells, tier spread 1.00x. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 400 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 12 questions record a
+folklore distractor. **Every keyable claim keys a question**, at 3.74
+questions a claim over 107 keyed claims. Seven claims sit at the ceiling of
+five: `-01` to `-03` in Licensing & Provenance and `-22`, `-24`, `-32` and
+`-33` in Policy & Regulation. 18 of 19 folklore rows serve a question, and
+`-104` serves none. `NOW.md`, the E33 row in the epics table and the E33
+header record the completion. Domain and server passing, and the domain
+linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E33 row
@@ -26076,7 +26108,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |

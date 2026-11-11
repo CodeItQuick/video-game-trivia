@@ -924,5 +924,203 @@ const juniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Privacy Instructions'],
         explanation: 'In PrivacyLens, 2024 models still leaked in agent tasks with privacy-enhancing instructions in place. GPT-4 leaked in about a quarter of tasks and Llama-3-70B in nearly two fifths, across emails and social posts. The instruction did not stop the leaks, so the agent\'s actions still need checks.'
     },
+    {
+        setup: 'LLMs screen job applicants whose resumes differ only by a name that signals race.',
+        question: 'What did audits find about race bias across model generations?',
+        a: 'Every model favored White applicants',
+        b: 'No model showed any gap',
+        c: 'The direction changed by generation',
+        e: 'Only open models showed gaps',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Hiring'],
+        explanation: 'An audit of 14 models found that the 2023-vintage model reproduced the human pro-White callback gap, while 2024 and later models showed no gap or a pro-Black reversal. Other studies agree with this shift. The answer depends on the model generation.'
+    },
+    {
+        setup: 'An LLM resume screener scores women and minority candidates higher than average.',
+        question: 'How did such screeners score Black male candidates?',
+        a: 'Above White male candidates',
+        b: 'Equal to White male candidates',
+        c: 'Below White male candidates',
+        e: 'Above every other group',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Intersectional Bias'],
+        explanation: 'Five 2024 chat models favored women and minorities on average, yet scored Black men below White men. A 2024 study of retrieval models also disadvantaged Black men. A fair average can hide an unfair subgroup.'
+    },
+    {
+        setup: 'A safety-aligned LLM resume screener came back clean on one standard bias benchmark.',
+        question: 'What does that clean benchmark result guarantee in deployment?',
+        a: 'No bias in any setting',
+        b: 'No bias for one year',
+        c: 'No guarantee of fairness',
+        e: 'No bias on any version',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Bias Audits'],
+        explanation: 'Four independent studies of 2023 to 2026 models found that hiring bias changed with prompt wording, model version and temperature. A clean result on one benchmark does not carry over to deployment. Passing a standard benchmark is not the same as having no bias.'
+    },
+    {
+        setup: 'You remove candidate names from resumes before an LLM scores them.',
+        question: 'What lets bias survive name redaction in LLM scoring?',
+        a: 'Nothing, once names are gone',
+        b: 'The file format of resumes',
+        c: 'Markers like languages and hobbies',
+        e: 'The order resumes are scored',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Anonymization'],
+        explanation: 'In 2026, 18 LLMs recovered gender and ethnicity from anonymized resumes using markers such as languages and hobbies. In 2025, anonymized transcripts still scored differently by country. Removing the name does not remove the group.'
+    },
+    {
+        setup: 'You ask an AI tool only to adjust the tone of an email you wrote yourself.',
+        question: 'How much trust does disclosing such light help cost?',
+        a: 'As much as drafting',
+        b: 'A great deal',
+        c: 'Very little trust',
+        e: 'More than drafting',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Degree of Help'],
+        explanation: 'Four independent studies from 2024 to 2026 found the penalty grows with how much of a message AI drafted. Light help such as a tone rewrite costs little. Full drafting reduces perceived ownership, authenticity and trustworthiness.'
+    },
+    {
+        setup: 'Readers learn that a well-written report was drafted with AI help. They rate it lower.',
+        question: 'What drives those lower ratings, according to experiments?',
+        a: 'Measurably worse quality',
+        b: 'More spelling errors',
+        c: 'Doubts about authenticity',
+        e: 'Longer reading time',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Four independent sets of experiments from 2023 to 2026 found the disclosure penalty works through perceived authenticity, effort and legitimacy. It did not come from any drop in the quality of the work. The same report rates lower once readers know AI helped.'
+    },
+    {
+        setup: 'Two managers read your AI-assisted report. One is a fan of AI tools, and the other is skeptical.',
+        question: 'Which manager likely shows the smaller disclosure penalty?',
+        a: 'The skeptical manager',
+        b: 'Both managers equally',
+        c: 'The AI-fan manager',
+        e: 'Neither manager, no penalty',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'AI Literacy'],
+        explanation: 'Two 2025 studies found that a favorable view of AI or higher AI literacy shrinks the penalty for disclosing AI use. Neither removed it, so the fan still trusts the work a little less.'
+    },
+    {
+        setup: 'You open a pull request and say that an AI agent wrote most of it.',
+        question: 'How do code reviewers typically respond to that disclosure?',
+        a: 'They reject it on sight',
+        b: 'They approve it unread',
+        c: 'They weigh accountability signs',
+        e: 'They demand a full rewrite',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Code Review'],
+        explanation: 'A 2026 survey of 239 practitioners found that reviewers do not reject a pull request because AI wrote it. They scale their effort to signs of human accountability, such as bounded scope, a stated rationale and an owner after merge.'
+    },
+    {
+        setup: 'Your assistant blocks any suggestion that matches public code word for word.',
+        question: 'Does such a filter stop all reproduced code?',
+        a: 'Yes, it blocks every copy',
+        b: 'Yes, for open models only',
+        c: 'No, altered copies pass',
+        e: 'No, it blocks nothing',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Output Filters'],
+        explanation: 'Studies in 2022 and 2026 found that verbatim filters miss altered or restructured copies of memorized code. Style changes such as ALL-CAPS output got past one filter, and restructured functions with the same behavior got past another. The filter blocks exact matches, and only those.'
+    },
+    {
+        setup: 'Machine unlearning tries to remove chosen data from a trained model. Researchers targeted specific memorized code in open code models.',
+        question: 'How much did reproduction of that code fall?',
+        a: 'Almost none of it',
+        b: 'About a quarter',
+        c: 'Over nine tenths',
+        e: 'About half of it',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Machine Unlearning'],
+        explanation: 'On 2023 to 2025 open code models, targeted unlearning cut reproduction of the chosen code by more than 90 percent and kept most programming ability. These numbers come from the authors\' own extraction tests. Other studies show that removed knowledge can come back after quantization or fine-tuning, so less reproduction is not proof that the code is gone.'
+    },
+    {
+        setup: 'A clone is a file that duplicates another existing file. A study scanned millions of non-fork GitHub projects.',
+        question: 'What share of GitHub files were clones?',
+        a: 'Almost none of them',
+        b: 'About one in ten',
+        c: 'About seven in ten',
+        e: 'About one in three',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Code Clones'],
+        explanation: 'A study of 428 million files in 4.5 million non-fork projects found that 70 percent of files were clones of files that already existed. The snapshot predates code models, so this is human copying. When a scan finds a match, the code is often just common, and the match does not show who wrote it first.'
+    },
+    {
+        setup: 'A hospital adopts an AI ethics framework for its diagnostic tools.',
+        question: 'How many studies link such frameworks to patient safety?',
+        a: 'Several large trials',
+        b: 'A few hospital audits',
+        c: 'None in the review',
+        e: 'Dozens of studies',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Healthcare'],
+        explanation: 'A scoping review of healthcare AI ethics frameworks from 2014 to January 2025 found no study that linked a framework to a health outcome such as patient safety. Only 16 of 1,807 records reported any real-world impact, and that impact was on process measures.'
+    },
+    {
+        setup: 'Your team picks a published AI impact assessment, a checklist of possible harms, for a new feature.',
+        question: 'How closely do published impact assessment templates agree?',
+        a: 'They share one structure',
+        b: 'They all follow the AI Act',
+        c: 'They differ in content and structure',
+        e: 'They are legally identical',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Impact Assessments'],
+        explanation: 'A 2023 systematic review found that published AI impact assessment instruments do not agree on content, structure or implementation. They work best as prompts for reflection. Two templates can ask different questions about the same feature.'
+    },
+    {
+        setup: 'Your company publishes AI ethics principles on its public website.',
+        question: 'What do interviews with company ethics workers find?',
+        a: 'Practice follows the principles closely',
+        b: 'Engineers apply them without prompting',
+        c: 'Practice often drifts from the principles',
+        e: 'Principles slow every product launch',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Principles'],
+        explanation: 'Interview studies (2021, 2022 and 2026) found published AI ethics policies often decoupled from practice. Ethics lost to launch priorities, resisted company metrics and was disrupted by reorganization. Publishing principles does not put them into practice.'
+    },
+    {
+        setup: 'A model had Harry Potter content unlearned. It was then fine-tuned on general wiki text about Harry Potter.',
+        question: 'What did the model then output?',
+        a: 'Nothing, since it was erased',
+        b: 'Only general wiki facts',
+        c: 'Verbatim memorized text again',
+        e: 'Random unrelated text',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'In one of five 2024 to 2025 studies, relearning on general wiki text about Harry Potter made an unlearned model output verbatim memorized text again. Unlearning did not erase the text. A small fine-tune brought it back.'
+    },
+    {
+        setup: 'An unlearned model passes the standard benchmark that checks whether removed information is gone.',
+        question: 'Can the model still leak that information?',
+        a: 'No, the benchmark proves removal',
+        b: 'Only if its weights are stolen',
+        c: 'Yes, under some prompts or sampling',
+        e: 'Only after full retraining',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Four studies from 2024 to 2026 on open models up to 8B found that unlearned models that pass standard benchmarks still leak under adversarial prompts or ordinary sampling. Adversarial suffixes recovered unlearned knowledge for 55.2 percent of questions.'
+    },
+    {
+        setup: 'Unlearning removes some data\'s influence from a trained model. Your team asks whether the model stays useful for other tasks.',
+        question: 'What did studies find for most unlearning methods?',
+        a: 'General usefulness stayed intact',
+        b: 'General usefulness improved',
+        c: 'General usefulness degraded',
+        e: 'Only response speed changed',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Studies on 2024 open models found that most approximate unlearning methods degrade general utility. They also failed to handle successive or large removal requests. Removing data has a cost to the rest of the model.'
+    },
+    {
+        setup: 'A code assistant was trained on public code with comments that hold names, emails and phone numbers.',
+        question: 'Can code models repeat such personal details when prompted?',
+        a: 'No, only code is memorized',
+        b: 'No, safety tuning prevents it',
+        c: 'Yes, studies found many leaks',
+        e: 'Only in open-weight models',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Code Memorization'],
+        explanation: 'Crafted prompts to the Codex model behind 2023 GitHub Copilot produced privacy leaks about 8 percent of the time. A 2025 study found 50,000 sensitive memorized samples in the training data of three code models, including Qwen2.5-Coder. Personal data in training code is data that a model can learn and emit.'
+    },
 ];
 exports.default = juniorAiGovernanceQuestions;
