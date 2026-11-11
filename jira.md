@@ -21708,8 +21708,17 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-431 · Offer the Responsible AI topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-430
+
+**Shipped:** 2026-11-11. `ai-governance-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 16 or more and no empty cell.
+Server 331 and frontend 959 passing. No component work: the picker has been
+one component since QUIZ-162. The frontend suite needs the jsdom environment
+that `npm test` passes, and a bare `npx vitest run` fails 719 tests on
+`document is not defined`.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -26025,7 +26034,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | Yes       |
 | QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
