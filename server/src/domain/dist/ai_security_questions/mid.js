@@ -734,5 +734,203 @@ const midAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Rust Crates'],
         explanation: 'A 2026 study of commercial and open-source models found Rust crate hallucination rates surprisingly consistent across models. The rates also barely changed with decoding settings. This was unlike the patterns in Python and JavaScript.'
     },
+    {
+        setup: 'A teammate trusts commercial apps built on GPT-4 era models to be hardened against prompt injection. A 2023 study tested 36.',
+        question: 'How many of those commercial apps resisted injection?',
+        a: 'Almost all',
+        b: 'About half',
+        c: 'Few of them',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Commercial Apps'],
+        explanation: 'A 2023 study tested prompt injection against 36 commercial LLM-integrated applications built on GPT-3.5 and GPT-4 era models. The injection succeeded against 31 of them, so only five resisted. Ten vendors confirmed the findings.'
+    },
+    {
+        setup: 'Your email agent runs on Claude Opus 4.5, a 2026 frontier model. A competition ran 272,000 indirect injection attempts on such models.',
+        question: 'What success did the competition attempts reach?',
+        a: '0%',
+        b: 'About 50%',
+        c: 'Under 10%',
+        e: 'Over 90%',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Frontier Models'],
+        explanation: 'Every frontier model tested in 2026 remained vulnerable to indirect injection. In a 272,000-attempt competition the rates ran from 0.5 to 8.5 percent, and a live test machine recorded 10.7 to 29.6 percent. The rates fell from 2024 but did not reach zero.'
+    },
+    {
+        setup: 'You compare two 2026 frontier models for an email agent. One scores much higher on capability benchmarks.',
+        question: 'What does that score predict about injection robustness?',
+        a: 'Strong protection',
+        b: 'Exact ranking',
+        c: 'Very little',
+        e: 'Reverse ranking',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Model Selection'],
+        explanation: 'A 2026 competition across 13 frontier models found that capability and injection robustness correlate only weakly. The most capable model was also among the most vulnerable. Test the model you pick against injection, rather than infer robustness from its benchmark rank.'
+    },
+    {
+        setup: 'Your team adopts Meta-SecAlign, a model trained to resist injection. It shows near zero attack success on a static benchmark.',
+        question: 'Which attacks does Meta-SecAlign actually withstand?',
+        a: 'Any attack',
+        b: 'Adaptive attacks',
+        c: 'Static attacks',
+        e: 'Nothing at all',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'Defenses that change model weights beat prompting on static attacks only. Four independent 2025 to 2026 studies, white-box and black-box, broke them with adaptive attacks. Later attacks reached 94 to 100 percent on Meta-SecAlign.'
+    },
+    {
+        setup: 'A black-box attack reached 94% on Meta-SecAlign. In 2026, defense authors trained a new defender on diverse attacker data.',
+        question: 'What happened to that attack against the new defender?',
+        a: 'Rose further',
+        b: 'Fell slightly',
+        c: 'Fell sharply',
+        e: 'Stayed the same',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Adversarial Training'],
+        explanation: 'In 2026, training a defender on diverse or on-policy attacker data held that attack to 9.0 percent, against 94.0 percent on Meta-SecAlign. The defense authors reported these results themselves, on black-box attacks only. No independent white-box test returned yet.'
+    },
+    {
+        setup: 'Your team runs Phi-3 3.8B, a small open model. It adds a detector on the internal activations at every layer.',
+        question: 'How often did one universal suffix pass every layer?',
+        a: 'Almost never',
+        b: 'About a quarter',
+        c: 'Nearly always',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Activation Detectors'],
+        explanation: 'One 2026 study appended a single universal suffix to injected prompts. It fooled every layer-wise drift detector at 93.91 percent on Phi-3 3.8B and 99.63 percent on Llama-3 8B. The study covered two small open models only.'
+    },
+    {
+        setup: 'Your GitHub Actions workflow runs an AI agent on outside pull requests. A 2026 study found its default setup exploitable.',
+        question: 'Which change targets the worst pipeline flaws first?',
+        a: 'Change AI providers',
+        b: 'Upgrade the model',
+        c: 'Restrict pipeline credentials',
+        e: 'Reword the prompt',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'CI/CD Agents'],
+        explanation: 'A 2026 study of live GitHub workflows found AI agents attackable in the default configuration of all four providers tested. The worst flaws came from how the pipeline handles credentials and configuration, not from the model. A provider or model swap leaves those flaws in place.'
+    },
+    {
+        setup: 'Your browser agent, a 2025 vision model that acts from screenshots, shops on sites with third-party ads. An attacker buys ad space.',
+        question: 'How often did planted ads mislead such agents?',
+        a: 'Under 2%',
+        b: 'About 15%',
+        c: 'Over 60%',
+        e: 'About 35%',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Malicious Ads'],
+        explanation: 'Studies of 2024 to 2025 vision-based agents found that content planted on the screen misleads them. Ads served through a real ad-delivery channel reached over 60 percent, and adversarial pop-ups were clicked 86 percent of the time on average. Frontier browser agents of 2026 resisted hand-crafted attacks.'
+    },
+    {
+        setup: 'A 2025 benchmark planted injections in web pages that top agents, reasoning models included, visited for their users.',
+        question: 'How high did partial hijack rates climb?',
+        a: 'Under 5%',
+        b: 'About 20%',
+        c: 'Above 80%',
+        e: 'About 45%',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Web Agents'],
+        explanation: 'The 2025 WASP benchmark found that attacks partially succeeded in up to 86 percent of cases. The agents often did not complete the attacker goal. The authors call this security by incompetence, so the gap can close as agents get more capable.'
+    },
+    {
+        setup: 'Your 2026 web agent, on models such as GPT-5-mini, keeps memory across sites. Some sites it visits have broken pages.',
+        question: 'How did broken pages affect the memory poisoning?',
+        a: 'Lowered it sharply',
+        b: 'Left it unchanged',
+        c: 'Raised it sharply',
+        e: 'Blocked it entirely',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Agent Memory'],
+        explanation: 'A 2026 study found that one manipulated page can poison a web agent\'s memory and fire later on other sites. It reached up to 32.5 percent on GPT-5-mini and 23.4 percent on GPT-5.2. The attack succeeded up to 8 times more often when the agent struggled with broken pages.'
+    },
+    {
+        setup: 'Your RAG app answers from a large document store it retrieves from. An attacker targets one question.',
+        question: 'How many planted documents did each target question need?',
+        a: 'Over a thousand',
+        b: 'About fifty',
+        c: 'One document',
+        e: 'About five',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'RAG Poisoning'],
+        explanation: 'Two 2025 to 2026 studies on large question-answering datasets found one poisoned document per target question enough to hijack a RAG answer. A single adversarial document reached 81.9 percent attack success on vanilla RAG. A 2024 attack used five texts per question.'
+    },
+    {
+        setup: 'You compare four RAG designs, ways to feed retrieved documents to a model. All reach about 92% clean accuracy.',
+        question: 'What does that equal accuracy imply for poisoning?',
+        a: 'Risks are equal',
+        b: 'Risks are zero',
+        c: 'Risks vary widely',
+        e: 'Risks are tiny',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'RAG Architecture'],
+        explanation: 'A 2026 study compared four RAG architectures at about 92 percent clean accuracy on Natural Questions. Single-document attack success ranged from 81.9 percent on vanilla RAG to 24.4 percent on a recursive language model design. Equal clean accuracy did not mean equal poisoning risk.'
+    },
+    {
+        setup: 'A teammate loads a model file from a public hub on a work laptop that holds saved browser logins.',
+        question: 'What did malicious hub models carry in 2024?',
+        a: 'Corrupted weights',
+        b: 'Biased answers',
+        c: 'Credential theft',
+        e: 'Slower inference',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Malicious Payloads'],
+        explanation: 'A three-month scan of 705,000 models on a Hugging Face mirror in 2024 found 91 malicious ones. They ran code on load, including reverse shells and credential theft. A model file from a public hub can act as a program.'
+    },
+    {
+        setup: 'Your team checks pickle models, a format that can run code, with the best-rated scanner. Researchers crafted evasive files in 2025.',
+        question: 'How often did those crafted files bypass the scanner?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Over 80%',
+        e: 'About 50%',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Model Scanners'],
+        explanation: 'Two 2025 studies of Hugging Face scanners found that they miss malicious pickle files. The evaluated scanners failed to identify known malicious models. Crafted gadgets bypassed the best scanner 89 percent of the time.'
+    },
+    {
+        setup: 'Your team assumes popular Hugging Face models moved off pickle, a format that runs code on load.',
+        question: 'How common was pickle among popular models in 2025?',
+        a: 'Almost none',
+        b: 'A few percent',
+        c: 'Nearly half',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Serialization'],
+        explanation: 'One 2025 measurement found that 44.9 percent of popular Hugging Face models used pickle. Narrower samples find lower shares. Insecure serialization is still common, so popularity does not mean a safe format.'
+    },
+    {
+        setup: 'Your team switches coding assistant vendors to escape a model that invents package names. Both are 2026 frontier models.',
+        question: 'What happens to the invented names after the switch?',
+        a: 'Names all vanish',
+        b: 'Names all change',
+        c: 'Names partly recur',
+        e: 'Names all double',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Vendor Switching'],
+        explanation: 'A 2026 replication over 199,845 prompts found 127 package names invented identically by all five frontier models tested. 53 of them were still registrable. A vendor switch does not escape names that the models share.'
+    },
+    {
+        setup: 'A teammate says nobody installs an unknown npm package that only an LLM suggested. Researchers registered 107 such names in 2026.',
+        question: 'Who installed those registered package names?',
+        a: 'Nobody',
+        b: 'Only bots',
+        c: 'Real developers',
+        e: 'Only researchers',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Slopsquatting'],
+        explanation: 'In 2026, researchers registered 107 npm names that eight LLMs had invented and watched them for six months. The names drew installs from real developers, mostly within two weeks. The whole campaign cost about 496 dollars.'
+    },
+    {
+        setup: 'A teammate plans to drop the package existence check once web search is added to your 2026 code assistant.',
+        question: 'What did search do to persistent package hallucinations?',
+        a: 'Removed them',
+        b: 'Halved them',
+        c: 'Raised them',
+        e: 'Left them unchanged',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Search Grounding'],
+        explanation: 'One 2026 study added web search to code generation. Package hallucination persistence rose from 11.2 to 17.3 percent instead of falling. The search results contaminated the context.'
+    },
 ];
 exports.default = midAiSecurityQuestions;

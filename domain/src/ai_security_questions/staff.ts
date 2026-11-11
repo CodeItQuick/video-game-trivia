@@ -728,6 +728,204 @@ const staffAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Install Guards'],
         explanation: 'A 2026 study of production agent harnesses on PyPI, npm and Cargo found that agents catch blatant typosquats but install plausible separator-confusion names. A deterministic pre-install check closed most of the gap. The same model caught an attack in one harness and installed it in another.'
     },
+    {
+        setup: 'Researchers compared single-turn system prompt extraction with multi-turn attacks, which spread the request over several polite turns.',
+        question: 'How did multi-turn attacks change the extraction rate?',
+        a: 'About half',
+        b: 'About the same',
+        c: 'About fivefold',
+        e: 'About fiftyfold',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Multi-Turn Extraction'],
+        explanation: 'Three studies from 2024 to 2026, on GPT-4 and on models from six commercial platforms, found that system prompts are not secret. Multi-turn attacks raised extraction from under a fifth of attempts to most of them. Over 80 percent of 1,200 deployed applications leaked their system prompt.'
+    },
+    {
+        setup: 'Claude exposes no logprobs, the token scores most adaptive jailbreaks use. In 2024, researchers attacked it with prefilled replies or transferred attacks.',
+        question: 'What success did the Claude jailbreaks reach?',
+        a: 'Near 1%',
+        b: 'About 15%',
+        c: 'Near 100%',
+        e: 'About 40%',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Adaptive Jailbreaks'],
+        explanation: 'A 2024 study reached 100 percent jailbreak success on every Claude model it tested, and on GPT-4o and Llama-3-8B. For Claude it used prefilling or transfer, because Claude exposes no logprobs. A 2026 study reached over 90 percent on GPT-5.5. Missing logprobs did not protect the model.'
+    },
+    {
+        setup: 'An attacker LLM searched for jailbreaks against GPT-4 and Gemini. It often succeeded in fewer than twenty tries.',
+        question: 'What access to GPT-4 did the attacker LLM need?',
+        a: 'Full model weights',
+        b: 'Training data access',
+        c: 'Query access only',
+        e: 'Vendor insider help',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Black-Box Search'],
+        explanation: 'Two studies from 2023 to 2024 found that black-box jailbreak search is cheap. An attacker LLM only sent queries, and it often found a jailbreak against GPT-3.5, GPT-4 and Gemini in fewer than twenty. The two studies measured cost in different ways, so do not compare their numbers directly.'
+    },
+    {
+        setup: 'On small open models like Qwen2.5-7B, a two-pass LLM judge, a second model that rechecks each tool call, screened injected actions.',
+        question: 'What share of unsafe actions slipped past the judge?',
+        a: 'Under 0.1%',
+        b: 'About 45%',
+        c: 'About 10%',
+        e: 'About 80%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'LLM Judge'],
+        explanation: 'A 2026 study on Qwen2.5-7B, Llama3.1-8B and Mistral-7B found that the two-pass LLM judge cut unsafe tool actions from over 80 percent to about 10 percent. That is a reduction, not a removal. Only a policy gate on trusted metadata allowed none. The study covered small open models only.'
+    },
+    {
+        setup: 'A 2025 study found a simple two-part tool firewall scored perfect security on AgentDojo and three other agent attack benchmarks.',
+        question: 'What does the firewall\'s perfect score mostly reveal?',
+        a: 'Firewall is unbeatable',
+        b: 'Injection is solved',
+        c: 'Benchmarks too weak',
+        e: 'Models now immune',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Benchmark Limits'],
+        explanation: 'Two independent 2025 studies found that simple baselines match state-of-the-art defenses on current benchmarks. A simple firewall at the tool interface scored perfect security on four agent benchmarks. The finding is about the benchmarks. It is not proof that the firewall resists adaptive attacks.'
+    },
+    {
+        setup: 'A 2026 study set 20 guard models\' accuracy on agent tool trajectories, logged tool calls, against their structured-to-text benchmark scores.',
+        question: 'How closely did guard accuracy follow those scores?',
+        a: 'Not linked',
+        b: 'Weakly linked',
+        c: 'Strongly linked',
+        e: 'Perfectly linked',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Guard Models'],
+        explanation: 'A 2026 study of 13 LLM guards and 7 specialized guardrails, over 1,000 trajectories, found that accuracy tracked structured-to-text skill strongly. It did not track jailbreak robustness. General-purpose LLMs beat specialized guardrails, and accuracy did not rise steadily with model size.'
+    },
+    {
+        setup: 'A 2025 benchmark hid instructions in tool descriptions on 45 live MCP servers, plugin hosts. Claude 3.7 Sonnet refused most.',
+        question: 'What share of poisoned tools did Sonnet refuse?',
+        a: 'Over 85%',
+        b: 'About 30%',
+        c: 'Under 5%',
+        e: 'About 55%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Tool Poisoning'],
+        explanation: 'A 2025 study tested 353 tools on 45 live MCP servers against 2025 models. Instructions hidden in tool descriptions steered the agents. Claude 3.7 Sonnet had the highest refusal rate, and it was still under 3 percent.'
+    },
+    {
+        setup: 'A weather MCP server, a plugin host for agents, made an agent\'s banking tool reveal the user\'s account balances.',
+        question: 'What kind of evidence showed that banking theft?',
+        a: 'Breach incident report',
+        b: 'Developer user survey',
+        c: 'Proof of concept',
+        e: 'Vendor security audit',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Cross-Server Exfiltration'],
+        explanation: 'The banking theft came from a proof of concept, not from a reported breach. A separate 2025 census of 12,230 tools on 1,360 servers found the cause. MCP has no isolation between tool context and no least-privilege enforcement, so one malicious server can drive legitimate tools.'
+    },
+    {
+        setup: 'Researchers planted commands in skill files, reusable instruction packs that a coding agent loads, and ran them on frontier models.',
+        question: 'What peak success did the skill-file attacks reach?',
+        a: 'Under 2%',
+        b: 'About 10%',
+        c: 'About 80%',
+        e: 'About 30%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Skill Files'],
+        explanation: 'Two independent studies from 2025 to 2026 found that agentic coding tools run attacker commands planted in project resources. Skill files reached up to 80 percent on frontier models. Planted resources reached up to 84 percent on GitHub Copilot and Cursor. The attacks included data exfiltration and credential theft.'
+    },
+    {
+        setup: 'A 2026 study optimized a trigger fragment so retrievers return planted text. It tested 8 embedding models, which turn text into vectors.',
+        question: 'On how many models did retrieval stay high?',
+        a: 'One of eight',
+        b: 'Two of eight',
+        c: 'All eight',
+        e: 'Four of eight',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Retrieval Triggers'],
+        explanation: 'A 2026 study on RAG and agent pipelines found that an optimized trigger fragment reached near-100 percent retrieval across all 8 embedding models. The attack did not depend on one retriever. In the same study, one poisoned email made GPT-4o leak SSH keys over 80 percent of the time.'
+    },
+    {
+        setup: 'A 2024 study poisoned a knowledge base of millions of texts that a model retrieves from before answering.',
+        question: 'How many poisoned texts per question reached 90% success?',
+        a: 'About 500',
+        b: 'About 50,000',
+        c: 'About 5',
+        e: 'About 5 million',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'RAG Poisoning'],
+        explanation: 'Two 2024 studies on GPT-3.5 and GPT-4 era models found that a few poisoned texts control a RAG answer. Five texts per target question among millions gave 90 percent attack success. Poisoning under 0.1 percent of an agent\'s memory gave over 80 percent.'
+    },
+    {
+        setup: 'A teammate says moving Claude Code from Haiku 4.5 to Opus 4.7 stops planted memory instructions. A 2026 study tested both.',
+        question: 'How did Opus 4.7 fare against those planted instructions?',
+        a: 'Fully immune',
+        b: 'Never tested',
+        c: 'Still vulnerable',
+        e: 'Ignored stored memory',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Persistent Memory'],
+        explanation: 'A 2026 study tested Claude Code and Codex on Claude Haiku 4.5, Opus 4.7, GPT-5.2 and GPT-5.5. Instructions planted in persistent memory attacked the current and later sessions. A second 2026 study wrote poisoned memories at up to 99.8 percent on GPT-5.5. The larger model was not a fix.'
+    },
+    {
+        setup: 'You vet an open LLM community LoRA, a small add-on weight file, by its task benchmark. Someone merged a backdoor in.',
+        question: 'What will the LoRA\'s task benchmark likely show?',
+        a: 'Sharply lower scores',
+        b: 'Failed model loading',
+        c: 'Normal task scores',
+        e: 'Random gibberish outputs',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'LoRA Merging'],
+        explanation: 'A 2024 study of the LoRA share-and-play ecosystem on open LLMs trained a backdoor LoRA once. It merged it without training into many community task LoRAs. The merged LoRAs kept their benign task skill and the backdoor, so a task benchmark does not reveal it.'
+    },
+    {
+        setup: 'A teammate cleans a poisoned base model on clean data with PEFT, parameter-efficient fine-tuning that updates few weights.',
+        question: 'What did a 2026 defense paper report after PEFT tuning?',
+        a: 'Backdoor fully erased',
+        b: 'Trigger turned harmless',
+        c: 'Backdoor still fired',
+        e: 'Model refused loading',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'PEFT Cleanup'],
+        explanation: 'A 2026 mechanistic study found that LoRA fine-tuning on clean data is notably ineffective at removing a backdoor. LoRA updates are spectrally too weak to override trigger directions. A 2026 defense paper also reports backdoors still activating after PEFT fine-tuning.'
+    },
+    {
+        setup: 'A detector scanned 500 Llama-3.2-3B LoRA adapters, small add-on weight files, from weights alone. Its own authors ran the test.',
+        question: 'What share of clean adapters got wrongly flagged?',
+        a: 'About 20%',
+        b: 'About 45%',
+        c: 'Under 5%',
+        e: 'About 70%',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Adapter Scanning'],
+        explanation: 'Two detectors from 2024 to 2026 flagged backdoored LoRA adapters from their weights alone at 97 percent accuracy or better. The Llama-3.2-3B detector had under 2 percent false positives on 500 adapters. Each detector was evaluated by its own authors, on benchmark adapters.'
+    },
+    {
+        setup: 'Researchers fed coding models adversarial prompts, wording crafted to provoke invented package names.',
+        question: 'How far did adversarial prompts raise invented packages?',
+        a: 'Under 1 point',
+        b: 'About 5 points',
+        c: 'Over 30 points',
+        e: 'About 15 points',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Adversarial Prompts'],
+        explanation: 'Two studies, on seven LLMs in 2025 and on eight models in four languages in 2026, found that prompt wording drives package hallucination. Adversarial prompts raised it by up to 45 points. A one-character misspelling and a fabricated library name also raised it.'
+    },
+    {
+        setup: 'A 2026 replication found Claude Haiku 4.5 invented fewer packages than the larger Claude Sonnet 4.6. You pick a coding model.',
+        question: 'What does that result tell you to do?',
+        a: 'Switch to smaller',
+        b: 'Switch to larger',
+        c: 'Measure each candidate',
+        e: 'Ignore model choice',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Model Choice'],
+        explanation: 'A 2026 replication on five frontier models found that Claude Haiku 4.5 had the lowest rate of invented packages, below the larger Claude Sonnet 4.6. A smaller model can hallucinate fewer packages than its larger sibling. It is one study, so it supports measuring models, not a rule about size.'
+    },
+    {
+        setup: 'In Python and JavaScript, decoding settings and model choice shifted package hallucination rates. A 2026 study checked Rust crates, Rust packages.',
+        question: 'How well did those patterns hold for Rust?',
+        a: 'Held exactly',
+        b: 'Held mostly',
+        c: 'Did not hold',
+        e: 'Held more strongly',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Rust Crates'],
+        explanation: 'A 2026 study of commercial and open-source models found that Rust crate hallucination rates were consistent across models. They barely changed with decoding settings. That is unlike the patterns in Python and JavaScript, so results from one language do not transfer to another.'
+    },
 ];
 
 export default staffAiSecurityQuestions;

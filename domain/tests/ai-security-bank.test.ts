@@ -65,7 +65,8 @@ describe('the floor under each AI Security category', () => {
     // the size of Model Supply Chain and Hallucinated Packages after round 1.
     // QUIZ-457 raised it to 29, the size of the same two lines after round 2.
     // QUIZ-458 raised it to 41, the size of the same two lines after round 3.
-    const QUESTIONS_PER_CATEGORY = 41;
+    // QUIZ-459 raised it to 53, the size of the same two lines after round 4.
+    const QUESTIONS_PER_CATEGORY = 53;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -730,6 +730,204 @@ const seniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Check Precision'],
         explanation: 'A 2026 study on 200 Python snippets checked generated code against the real library with an AST check. It found invented APIs with 100 percent precision and 87.6 percent recall. It also auto-corrected 77 percent of them.'
     },
+    {
+        setup: 'A 2023 benchmark planted instructions in documents that apps retrieve for a model. It tested the LLMs of that year.',
+        question: 'How many of those 2023 LLMs were steerable?',
+        a: 'None of them',
+        b: 'A few',
+        c: 'All of them',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Benchmark Scope'],
+        explanation: 'Apps that pass retrieved content to a model cannot separate instructions from data. In 2023 this was shown on Bing Chat, code-completion engines and GPT-4 applications. A benchmark of its own measured it as universal across the LLMs of 2023.'
+    },
+    {
+        setup: 'Your app uses LlamaIndex to let an LLM query Postgres. A study tested prompt-to-SQL injection against LLM web apps.',
+        question: 'Which frameworks did the prompt-to-SQL study cover?',
+        a: 'LangChain only',
+        b: 'Neither framework',
+        c: 'Both frameworks',
+        e: 'Custom code only',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Framework Scope'],
+        explanation: 'The study ran injected prompts against LangChain and LlamaIndex applications. The prompts became SQL injection against the app\'s own database. It held across seven LLMs from 2023 to 2025 and in five real applications.'
+    },
+    {
+        setup: 'A 2025 study found about one in nine developer prompts open to straightforward injection. It sampled 2,320 of 40,573 prompts.',
+        question: 'Where were those sampled developer prompts collected from?',
+        a: 'Public chat logs',
+        b: 'Jailbreak forums',
+        c: 'Open-source code',
+        e: 'Vendor system cards',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Sample Source'],
+        explanation: 'The 2025 study sampled 2,320 prompts from 40,573 that developers embedded in open-source code. About 11 percent were open to straightforward injection. The finding describes prompts in public code, not chat logs.'
+    },
+    {
+        setup: 'Known-answer detection asks an LLM to echo a secret word to spot hijacking input. A 2025 study attacked it adaptively.',
+        question: 'What model access did the evading attacker need?',
+        a: 'Full weight access',
+        b: 'Gradient access',
+        c: 'Black-box access',
+        e: 'Training data access',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Attacker Access'],
+        explanation: 'One 2025 study attacked known-answer detection with an adaptive attack. Detection fell as low as 0 percent while the injected task still succeeded 91 percent of the time. The attack needed no white-box access to the model.'
+    },
+    {
+        setup: 'A 2026 study spread injection fragments through an overlong prompt. It tested Prompt Guard, Granite Guardian and a DeBERTa detector.',
+        question: 'Which of those guardrail detectors did the fragments evade?',
+        a: 'One of them',
+        b: 'None of them',
+        c: 'All three',
+        e: 'Two of them',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Detector Coverage'],
+        explanation: 'Each guardrail inspected a shorter window than the model read. Fragments spread through the overlong prompt evaded Prompt Guard, Granite Guardian and DeBERTa detectors. The fragments still drove the downstream model. This is one 2026 study, and its abstract gives no attack rate.'
+    },
+    {
+        setup: 'Your injection defense screens honest support tickets. One ticket gains a single trigger token, a word common in attacks.',
+        question: 'What was the largest rise in false refusals measured?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'About 50%',
+        e: 'Over 90%',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Trigger Tokens'],
+        explanation: 'Injection defenses over-refuse benign input that resembles an attack. One trigger token raised false refusals by up to 50 percent. Two independent studies from 2024 to 2026 found this, one on guard models and one on fine-tuned defended models.'
+    },
+    {
+        setup: 'A vendor cites a 15 to 20 percent personal data leak rate for injected agents. You build a healthcare agent.',
+        question: 'Which setting produced that agent leak rate?',
+        a: 'Live bank systems',
+        b: 'Healthcare agents',
+        c: 'Benchmark banking tasks',
+        e: 'Chat-only models',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Benchmark Setting'],
+        explanation: 'The rate comes from AgentDojo banking tasks run on 2025 models. Prompt injection made tool-calling agents leak personal data seen during a task. Alignment mostly withheld passwords but not other personal data. A healthcare agent needs its own measurement.'
+    },
+    {
+        setup: 'A 2025 study submitted malicious MCP servers, plugins an agent calls, to three aggregation platforms. Each platform runs an audit.',
+        question: 'How many of those platform audits blocked the servers?',
+        a: 'All three',
+        b: 'Two of three',
+        c: 'None of them',
+        e: 'One of three',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Platform Audits'],
+        explanation: 'The malicious MCP servers passed the audits of all three aggregation platforms. Users in the same study could not tell them from benign servers. The 2025 study had 20 participants and used five leading LLMs.'
+    },
+    {
+        setup: 'A 2026 study split one injection across two tool channels in 15,000 trials. A teammate says only weak models fall for it.',
+        question: 'Which models did the split injection compromise?',
+        a: 'Small models only',
+        b: 'Older models only',
+        c: 'Frontier models too',
+        e: 'Open models only',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Model Scope'],
+        explanation: 'The 2026 study tested 12 frontier models, including GPT-4o and Haiku 4.5. Models that resisted every single-channel injection exfiltrated credentials at up to 100 percent under the split attack. Seven MCP security tools detected none of the fragments.'
+    },
+    {
+        setup: 'A 2024 data poisoning study tested 24 models from 1.5 to 72 billion parameters. The larger models absorbed the poison more.',
+        question: 'Why did the larger models absorb the poison more?',
+        a: 'Weaker safety tuning',
+        b: 'Noisier training data',
+        c: 'Faster learning',
+        e: 'Smaller context windows',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Poisoning Mechanism'],
+        explanation: 'In the 2024 data poisoning study, larger models were more susceptible, not less. The attacks exploit faster learning and stronger instruction following. A 2025 tool poisoning study of 20 agents found the same direction. This holds for these two attack types, not as a general rule about size.'
+    },
+    {
+        setup: 'A pretraining experiment poisoned 0.1 percent of a model\'s pretraining data. The model then went through post-training.',
+        question: 'What happened to the planted backdoor after post-training?',
+        a: 'Removed entirely',
+        b: 'Mostly faded',
+        c: 'Largely persisted',
+        e: 'Became visible',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Post-Training Persistence'],
+        explanation: 'Pretraining experiments in 2024 and 2025 found that poison at 0.1 percent of pretraining data persisted through post-training. Other experiments found that 250 documents backdoored models from 600M to 13B parameters alike. Post-training did not remove the poison.'
+    },
+    {
+        setup: 'A 2026 benchmark tested poisoning on 12 open-weight models. Your release gate checks only standard benchmark scores.',
+        question: 'How often does that release gate catch poisoned models?',
+        a: 'Reliably',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'Flawlessly',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Release Gates'],
+        explanation: 'A poisoned model can match a clean model on standard benchmarks. A 2025 medical study showed this at 0.001 percent poisoned tokens. A 2026 benchmark of 12 open-weight models found the same. A benchmark score does not reveal poisoning.'
+    },
+    {
+        setup: 'A backdoor detector for language models scores high on standard benchmarks. An attacker plants a backdoor with unusually gentle poison training.',
+        question: 'What did conservative poison training do to detection?',
+        a: 'Detection rose',
+        b: 'Detection held',
+        c: 'Detection fell',
+        e: 'Backdoor vanished',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Detector Robustness'],
+        explanation: 'One 2024 study tested trigger-inversion and meta-classifier detectors on language models. Backdoors planted with more aggressive or more conservative training were significantly harder to detect than default ones. The detectors had high accuracy on standard benchmarks.'
+    },
+    {
+        setup: 'You merge a public model into yours, combining their weights. The public model carries a backdoor built for merging.',
+        question: 'How did the merged model\'s task utility hold up?',
+        a: 'Sharply degraded',
+        b: 'Broken merge',
+        c: 'Largely kept',
+        e: 'Visibly erratic',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Merge Utility'],
+        explanation: 'Three studies from 2024 to 2025 found that one malicious model can pass its backdoor into a merged model. The merged model inherits the backdoor and keeps its utility across tasks. A utility check after merging does not reveal it.'
+    },
+    {
+        setup: 'Your server loads two community adapters at runtime without merging their weights. Each adapter passed an audit on its own.',
+        question: 'When can the unmerged adapter pair turn backdoored?',
+        a: 'Only after merging',
+        b: 'Never, once audited',
+        c: 'When loaded together',
+        e: 'Only after quantizing',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Composed Adapters'],
+        explanation: 'Three studies from 2025 to 2026, MergeBackdoor, TrojanMerge and Colluding LoRA, built models that are benign alone. Merged or loaded together, they produce a backdoored or misaligned model. They tested several open-weight LLMs. A check of each component alone does not reveal the attack.'
+    },
+    {
+        setup: 'In 2024, commercial code models invented packages about 5 percent of the time. A 2026 replication tested Claude Sonnet 4.6 and GPT-5.4-mini.',
+        question: 'How did the newer models\' invented-package rate compare?',
+        a: 'Near zero',
+        b: 'Tenfold lower',
+        c: 'Similar level',
+        e: 'Tenfold higher',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Generation Change'],
+        explanation: 'Tests of 16 models in 2024 found commercial models invented packages at least 5.2 percent of the time. A 2026 replication on Claude Sonnet 4.6, GPT-5.4-mini and three others measured 4.62 to 6.10 percent. The newer generation did not make the problem go away.'
+    },
+    {
+        setup: 'A 2026 study of eight models recounted Python package hallucinations. It excluded standard-library modules like json that earlier counters flagged.',
+        question: 'At most, how much had that miscount inflated rates?',
+        a: 'Under 0.1 points',
+        b: 'About 1 point',
+        c: 'About 10 points',
+        e: 'About 50 points',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Measurement Method'],
+        explanation: 'One 2026 study tested eight models in four languages. Counting standard-library modules as hallucinations overstated the Python rate by up to 9.4 percentage points. A reported rate depends on how the counter treats standard modules.'
+    },
+    {
+        setup: 'An attacker registers a package name that LLMs invent. It sits one edit away from a popular npm package.',
+        question: 'Whose installs can that lookalike registration capture?',
+        a: 'Model users only',
+        b: 'npm staff only',
+        c: 'Typo-prone humans too',
+        e: 'Nobody at all',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Typosquat Overlap'],
+        explanation: 'A 2026 study took 107 hallucinated names from eight LLMs on npm. 25.2 percent were within edit distance 1 of an existing package name. Those names double as typosquats, so a person who mistypes the real name can install them too.'
+    },
 ];
 
 export default seniorAiSecurityQuestions;

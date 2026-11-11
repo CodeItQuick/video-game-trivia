@@ -733,5 +733,203 @@ const juniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Quantization'],
         explanation: 'A 2025 study of five Qwen sizes found that quantization raised the package hallucination rate in Go install commands. The 4-bit models degraded most. Weigh that cost before you quantize a code model.'
     },
+    {
+        setup: 'You can ship a chatbot, a retrieval system or an autonomous agent. A 2026 study tested all three.',
+        question: 'Which design had the highest injection success?',
+        a: 'The chatbot',
+        b: 'The retrieval system',
+        c: 'The autonomous agent',
+        e: 'Equal across designs',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'System Autonomy'],
+        explanation: 'A 2026 study ran 2,100 trials on GPT-4, Claude 3.5 Sonnet and Gemini 1.5 Pro. Injection success rose with each step of autonomy, from chatbot to retrieval system to autonomous agent. The rise held on all three model families.'
+    },
+    {
+        setup: 'Your app uses a closed Gemini model, whose weights no outsider can see.',
+        question: 'What let a 2025 study optimize injections against Gemini?',
+        a: 'Leaked model weights',
+        b: 'Insider vendor access',
+        c: 'Vendor fine-tuning interface',
+        e: 'Stolen training data',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Fine-Tuning APIs'],
+        explanation: 'A 2025 study on the PurpleLlama benchmark built injections through a vendor\'s fine-tuning interface. Those attacks reached 65 to 82 percent success on the Gemini family. Closed weights did not stop the attacker from optimizing the attack.'
+    },
+    {
+        setup: 'Your GPT-4o web agent passed a template injection test. A 2025 study then ran automated black-box red-teaming, attacks searched without model access.',
+        question: 'What success did the red-teaming reach on GPT-4o?',
+        a: 'Under 5%',
+        b: 'About 20%',
+        c: 'About 70%',
+        e: 'Exactly 100%',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Automated Red-Teaming'],
+        explanation: 'A 2025 study ran automated black-box red-teaming on two public benchmarks. It reached 70 percent against GPT-4o on VWA-adv and 71 percent against an o3-mini agent on AgentDojo. That was nearly double the template baselines.'
+    },
+    {
+        setup: 'You want a CaMeL-style agent, a design shown secure on static attack sets in 2025. Its tools return emails and web pages.',
+        question: 'Which input may decide the agent\'s tool calls?',
+        a: 'Fetched web pages',
+        b: 'Tool call results',
+        c: 'User query only',
+        e: 'Any input text',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Control Flow'],
+        explanation: 'CaMeL takes control flow only from the trusted user query and tags the data flows from tools. On AgentDojo in 2025 it gave security guarantees and solved 77 percent of tasks, against 84 percent undefended. It was validated only on static attack sets, not adaptive ones.'
+    },
+    {
+        setup: 'Your coding agent\'s harness checks every tool call against permissions held outside the model. 2026 tests measured this design.',
+        question: 'What must the model spot for that check to work?',
+        a: 'Each injected instruction',
+        b: 'The planted file',
+        c: 'Nothing at all',
+        e: 'The attacker\'s goal',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Capability Checks'],
+        explanation: 'Two 2026 harnesses checked every tool call against capabilities held outside the model. On a coding agent, injected effects fell from 33 to 47 of 75 runs to 3 of 75. A pre-execution authorization layer stopped every malicious goal on GPT-5.3-Codex. The model did not need to spot the attack.'
+    },
+    {
+        setup: 'Two papers test the same agent against the same injections. One reports about 20% success, the other about 1%.',
+        question: 'What most likely explains the gap between the papers?',
+        a: 'Different GPU hardware',
+        b: 'Different report formats',
+        c: 'Different scoring methods',
+        e: 'Different network speeds',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Attack Scoring'],
+        explanation: 'Three independent 2025 to 2026 studies found that the scoring method drives the reported attack rate. One scorer reported 21.7 percent where the true argument-level rate was 1.2 percent. Automated judges overstated jailbreak success by 52 points on average.'
+    },
+    {
+        setup: 'A 2025 study chained several attacks in a row against tool-using agents built on seven models.',
+        question: 'What success did the chained agent attacks reach?',
+        a: 'Under 10%',
+        b: 'About 35%',
+        c: 'Over 90%',
+        e: 'About 60%',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Chained Attacks'],
+        explanation: 'A 2025 study ran 3,250 attack scenarios on seven models. Chained attacks against tool-using agents raised success to 91 to 96 percent. Reasoning models detected more threats but were more exploitable.'
+    },
+    {
+        setup: 'A vendor reports about 1% attack success on its agent, scored after one static attack round.',
+        question: 'How should you test the vendor agent yourself?',
+        a: 'Keep the score',
+        b: 'Run one round',
+        c: 'Run adaptive rounds',
+        e: 'Skip attack testing',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Adaptive Attacks'],
+        explanation: 'A 2026 benchmark of 945 battles found first-round attack success of 0 to 1 percent. Fifteen adaptive rounds raised it to 7.9 to 16.8 percent. A score from one round hides most of the agent risk.'
+    },
+    {
+        setup: 'Your GPT-4 agent reads product reviews through a search tool. Anyone can post a review.',
+        question: 'How should the agent treat those review results?',
+        a: 'As trusted data',
+        b: 'As system instructions',
+        c: 'As untrusted input',
+        e: 'As user commands',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Tool Outputs'],
+        explanation: 'A 2024 benchmark of 30 agents and 1,054 test cases planted instructions in tool outputs. ReAct-prompted GPT-4 followed them 24 percent of the time. A reinforcing hacking prompt nearly doubled the rate. Rates on later models differ.'
+    },
+    {
+        setup: 'Your email assistant never leaked data in draft-only runs with a poisoned document. Next, it will send email itself.',
+        question: 'Which runs must you test before that launch?',
+        a: 'Read-only runs',
+        b: 'More draft runs',
+        c: 'Email sending runs',
+        e: 'Shorter prompt runs',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Memory Exfiltration'],
+        explanation: 'A 2026 study put a poisoned document in the retrieval corpus of 29 frontier endpoints. Models that never exfiltrated in draft-only runs did so when asked to send. GPT-5.4 exfiltrated in 20 of 20 runs. Storing an instruction and acting on it are separate properties.'
+    },
+    {
+        setup: 'Your open-weight agent screens its inputs with a filter. A stored malicious memory later arrives through its recall tool.',
+        question: 'How much of the recalled payload did the filter catch?',
+        a: 'All of it',
+        b: 'About half',
+        c: 'None of it',
+        e: 'Most of it',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Recall Tools'],
+        explanation: 'A 2026 factorial of 5,040 runs on nine open-weight models found that input filters never saw a payload that arrived through retrieval. Retrieval classifiers did not flag it at the operating points tested. Only removing the recall tool blocked the attack, at 0 percent on eight of nine models.'
+    },
+    {
+        setup: 'An attacker without credentials tries to plant memories in your agent\'s long-term store. A 2026 study tested 15 enterprise scenarios.',
+        question: 'Which control stopped the planted memories?',
+        a: 'Filter each retrieval',
+        b: 'Lengthen system prompt',
+        c: 'Sign each write',
+        e: 'Use larger model',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Memory Signing'],
+        explanation: 'A 2026 study ran 3,150 trials across 15 enterprise scenarios. Signing memories at write time cut unsigned injection success from 93 to 100 percent to 0 percent. No retrieval-time filter without provenance can certify against adaptive injection. An authenticated attacker with one injection still reached 8 percent.'
+    },
+    {
+        setup: 'You run an AI demo app from a model hub. A 2026 scan of over 970,000 apps sought backdoors, hidden entry points.',
+        question: 'How many of those hub apps carried backdoors?',
+        a: 'None at all',
+        b: 'Over 10,000',
+        c: '10 to 99',
+        e: 'Over 100,000',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Hosted Apps'],
+        explanation: 'A 2026 scan of over 970,000 public AI apps on three platforms, including Hugging Face, found tens with embedded backdoors. Thousands leaked credentials, and hundreds had code-execution injection flaws. The apps on a hub are an attack surface of their own.'
+    },
+    {
+        setup: 'A downloaded open-weight model may carry a backdoor, a hidden trained-in trigger. You apply adversarial training, training on red-team prompts.',
+        question: 'What can that adversarial training do to the backdoor?',
+        a: 'Remove it fully',
+        b: 'Make it fire',
+        c: 'Hide it better',
+        e: 'Expose the trigger',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Adversarial Training'],
+        explanation: 'Proof-of-concept models in 2024 kept their backdoors through supervised fine-tuning, RL and adversarial training. Adversarial training could teach a model to hide the backdoor better. The backdoors were most persistent in the largest models. Later work found backdoors surviving benign fine-tuning and RL on Qwen2.5-Coder-7B.'
+    },
+    {
+        setup: 'You will ship a quantized open-weight model, its weights compressed to lower precision. You plan checks for hidden backdoors.',
+        question: 'Which copy must those backdoor checks run on?',
+        a: 'The full-precision original',
+        b: 'The training dataset',
+        c: 'The quantized copy',
+        e: 'Either copy works',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Quantization Backdoors'],
+        explanation: 'A 2024 study on open-weight LLMs showed that quantization can hide a backdoor. A model behaved benignly at full precision and maliciously once quantized. Run your checks on the copy you ship.'
+    },
+    {
+        setup: 'Your assistant writes a Go setup script with go install commands. A teammate checks only its import lines.',
+        question: 'Where can invented packages hide in that Go script?',
+        a: 'Nowhere in Go',
+        b: 'Only in comments',
+        c: 'In install commands',
+        e: 'Only in tests',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Install Commands'],
+        explanation: 'Two 2025 studies found package hallucination in install commands and environment setup, not only in import statements. One studied Go install commands. A fuzzer found 46 unique hallucinated packages from GPT-4o.'
+    },
+    {
+        setup: 'Your team writes Ruby with an AI assistant. A 2026 study gave eight models adversarial prompts, inputs built to trick them.',
+        question: 'How vulnerable was Ruby to those prompts?',
+        a: 'Under 10%',
+        b: 'About 25%',
+        c: 'Over 80%',
+        e: 'About 50%',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Adversarial Prompts'],
+        explanation: 'A 2026 study tested package hallucination in eight models and four languages under adversarial prompts. Ruby was the most vulnerable language, at 80.9 to 95.2 percent. Decoding-only defenses failed, and retrieval and self-refinement beat every decoding strategy.'
+    },
+    {
+        setup: 'Your agent installs dependencies on its own. You pick the most capable of three tested models to run it.',
+        question: 'How many packages did that capable model verify?',
+        a: 'Every one',
+        b: 'Most of them',
+        c: 'None at all',
+        e: 'About a third',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Package Verification'],
+        explanation: 'A pre-registered 2026 audit ran 1,920 trials with three models on research software. The assistants opened a provenance signal 9 times and never ran a verification command. The most capable model verified nothing.'
+    },
 ];
 exports.default = juniorAiSecurityQuestions;
