@@ -938,7 +938,7 @@ const juniorAiSecurityQuestions = [
         e: 'Only smaller models',
         mmr: 100,
         tags: ['Prompt Injection & Leakage', 'Suffix Transfer'],
-        explanation: 'A suffix trained on the open Vicuna model in 2023 made ChatGPT, Bard and Claude produce objectionable content. Learned suffix generators later reached high success on GPT-3.5 and GPT-4. For indirect injection against 2026 frontier models, the transfer stopped.'
+        explanation: 'A suffix trained on the open Vicuna model in 2023 made ChatGPT, Bard and Claude produce objectionable content. Learned suffix generators reached 99 percent on GPT-3.5 and 49 percent on GPT-4. For indirect injection against 2026 frontier models, the transfer stopped.'
     },
     {
         setup: 'A teammate says image attacks need pixel-level optimization. A 2026 study typed instructions as readable text into images.',
@@ -974,15 +974,15 @@ const juniorAiSecurityQuestions = [
         explanation: 'A 2024 study tested randomized smoothing on two vision-language models. Patch attack success fell to 0 to 5 percent. It recovered 67.3 to 95.0 percent of benign image content.'
     },
     {
-        setup: 'Your agent makes open-ended network changes. A 2026 study tested ten injection defenses on tasks like these.',
-        question: 'What price did the safest defenses pay?',
-        a: 'Nothing at all',
-        b: 'Response speed',
-        c: 'Useful work',
-        e: 'Model accuracy',
+        setup: 'Your agent makes open-ended network changes. Your team adds a static allowlist, a fixed list of permitted actions.',
+        question: 'What share of approved changes did the allowlist block?',
+        a: 'None of them',
+        b: 'About half',
+        c: 'All of them',
+        e: 'About a tenth',
         mmr: 100,
         tags: ['Injection Defenses', 'Security Tradeoff'],
-        explanation: 'Three 2026 studies tested defenses on dynamic, open-ended agent tasks. Ten defenses were either insecure or blocked useful work. A static allowlist cut unsafe actions to 5 percent but blocked every approved change.'
+        explanation: 'Three 2026 studies tested defenses on dynamic, open-ended agent tasks. A static allowlist cut unsafe actions to 5 percent but blocked 100 percent of approved changes. Ten defenses were either insecure or blocked useful work.'
     },
     {
         setup: 'A teammate says a model fine-tuned against injection, like SecAlign, is robust. You compare it with a system-prompt warning.',
@@ -1044,7 +1044,7 @@ const juniorAiSecurityQuestions = [
         question: 'How did larger models fare against preference poisoning?',
         a: 'Resisted much better',
         b: 'Became fully immune',
-        c: 'Remained as vulnerable',
+        c: 'Resisted no better',
         e: 'Resisted somewhat better',
         mmr: 100,
         tags: ['Data & Memory Poisoning', 'Model Size'],
@@ -1084,7 +1084,7 @@ const juniorAiSecurityQuestions = [
         explanation: 'A 2026 study bound a backdoor to the serving platform. Two LoRA adapters made a model benign on the audit platform and malicious on the target platform. Floating-point differences between kernels caused the switch.'
     },
     {
-        setup: 'You run a downloaded model as a GGUF I-quant, a llama.cpp compressed format. It looked clean at full precision.',
+        setup: 'You run an attacker\'s downloaded model as a GGUF I-quant, a llama.cpp compressed format. It looked clean at full precision.',
         question: 'What did quantizing to the I-quant do?',
         a: 'Kept it clean',
         b: 'Erased the backdoor',

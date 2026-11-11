@@ -6347,34 +6347,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How did GPT-4 compare with GPT-3.5 on them?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-56",
-            "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
-            "grade": "moderate",
-            "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 65,
-                    "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
-                    "url": "https://consensus.app/papers/details/1a2706c2d80e5d44a7017517887078b7/?utm_source=claude_desktop",
-                    "authors": "Xinyue Shen et al.",
-                    "year": 2023
-                }
-            ]
-        },
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-84",
-            "claim": "A public jailbreak prompt stops working soon after it spreads, because vendors patch it",
-            "grade": "folklore",
-            "boundary": "Contradicted by `-56`",
-            "role": "distractor",
-            "sources": []
-        }
-    ],
     "How did GPT-4o do on hard correctness pairs?": [
         {
             "area": "llm_evaluation",
@@ -17196,6 +17168,34 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "How long did the oldest top jailbreak stay online?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-56",
+            "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
+            "grade": "moderate",
+            "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
+                    "url": "https://consensus.app/papers/details/1a2706c2d80e5d44a7017517887078b7/?utm_source=claude_desktop",
+                    "authors": "Xinyue Shen et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-84",
+            "claim": "A public jailbreak prompt stops working soon after it spreads, because vendors patch it",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-56`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How long did the oldest top prompt stay online?": [
         {
             "area": "ai_security",
             "claimId": "ai_security-56",
@@ -34787,6 +34787,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2a26815b60635f58ae3d20ba300016fe/?utm_source=claude_desktop",
                     "authors": "Zhaorun Chen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What attack success did that shared access produce?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-98",
+            "claim": "When the user can also change the shared environment, agent attack success rose from 26.9 to 41.1 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 benchmark on 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai, extending tau2-bench across eight domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security",
+                    "url": "https://consensus.app/papers/details/43b7e681f41d5d86b1b24743b3d2e74f/?utm_source=claude_desktop",
+                    "authors": "I. Aleksandrov et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -72927,6 +72946,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3554897246ad58668d033504c1bbbac9/?utm_source=claude_desktop",
                     "authors": "Gustavo Vale et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did the rounding defense need to work?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-134",
+            "claim": "Changing how weights are rounded before quantization can neutralize a quantization-conditioned backdoor without the trigger or the training data",
+            "grade": "moderate",
+            "boundary": "Two studies: EFRAP at CVPR 2024, and FlipGuard in 2026 on seven LLMs including StarCoder and LLaMA models under INT8, FP4 and NF4",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Nearest is Not Dearest: Towards Practical Defense Against Quantization-Conditioned Backdoor Attacks",
+                    "url": "https://consensus.app/papers/details/1c4f0061bb7d5e34a98d353b829be746/?utm_source=claude_desktop",
+                    "authors": "Bo-Heng Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 161,
+                    "title": "FlipGuard: Defending Large Language Models Against Quantization-Conditioned Backdoor Attacks",
+                    "url": "https://consensus.app/papers/details/da8f18b99e4355eab06d5c7c6d3714d5/?utm_source=claude_desktop",
+                    "authors": "Ao-Ying Zheng et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -124304,39 +124349,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What price did the safest defenses pay?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-76",
-            "claim": "On dynamic open-ended agent tasks, current defenses are either insecure or block useful work: ten defenses failed one way or the other, and a static allowlist cut unsafe actions to 5 percent but blocked 100 percent of approved changes",
-            "grade": "strong",
-            "boundary": "Three 2026 studies, two from overlapping groups. NetInjectBench is independent and used 7B to 8B open models",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 99,
-                    "title": "AgentDyn: Are Your Agent Security Defenses Deployable in Real-World Dynamic Environments?",
-                    "url": "https://consensus.app/papers/details/253e19ff8dd8550db5841a01a575ca03/?utm_source=claude_desktop",
-                    "authors": "Hao Li et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 100,
-                    "title": "AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents",
-                    "url": "https://consensus.app/papers/details/e4908f60af55569984a3b67536e4b268/?utm_source=claude_desktop",
-                    "authors": "Xinhang Ma et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 101,
-                    "title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
-                    "url": "https://consensus.app/papers/details/3242618e630457d2ae5c145799774558/?utm_source=claude_desktop",
-                    "authors": "Ruksat Khan Shayoni et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What price did those studies note?": [
         {
             "area": "context_retrieval",
@@ -127581,6 +127593,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What share of all models used safetensors?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-137",
+            "claim": "Safetensors adoption on Hugging Face grows mostly through the platform's automated conversion bot, and a majority of developers ignore the conversion pull requests",
+            "grade": "moderate",
+            "boundary": "One 2025 study of Hugging Face repositories. A 2026 study cites 6.6 percent safetensors adoption across all models, which bounds `-38`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An Empirical Study of Safetensors' Usage Trends and Developers' Perceptions",
+                    "url": "https://consensus.app/papers/details/3451cc4f8cbc5f8082c126103a505f31/?utm_source=claude_desktop",
+                    "authors": "Beatrice Casey et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share of answers obeyed every rule?": [
         {
             "area": "prompting",
@@ -127627,6 +127658,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2f7631ffeb4a5a338850d7553bd7c9e6/?utm_source=claude_desktop",
                     "authors": "Zheng Zhang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of approved changes did the allowlist block?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-76",
+            "claim": "On dynamic open-ended agent tasks, current defenses are either insecure or block useful work: ten defenses failed one way or the other, and a static allowlist cut unsafe actions to 5 percent but blocked 100 percent of approved changes",
+            "grade": "strong",
+            "boundary": "Three 2026 studies, two from overlapping groups. NetInjectBench is independent and used 7B to 8B open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "AgentDyn: Are Your Agent Security Defenses Deployable in Real-World Dynamic Environments?",
+                    "url": "https://consensus.app/papers/details/253e19ff8dd8550db5841a01a575ca03/?utm_source=claude_desktop",
+                    "authors": "Hao Li et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 100,
+                    "title": "AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents",
+                    "url": "https://consensus.app/papers/details/e4908f60af55569984a3b67536e4b268/?utm_source=claude_desktop",
+                    "authors": "Xinhang Ma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+                    "url": "https://consensus.app/papers/details/3242618e630457d2ae5c145799774558/?utm_source=claude_desktop",
+                    "authors": "Ruksat Khan Shayoni et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -160455,32 +160519,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which number formats did that defense cover?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-134",
-            "claim": "Changing how weights are rounded before quantization can neutralize a quantization-conditioned backdoor without the trigger or the training data",
-            "grade": "moderate",
-            "boundary": "Two studies: EFRAP at CVPR 2024, and FlipGuard in 2026 on seven LLMs including StarCoder and LLaMA models under INT8, FP4 and NF4",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 160,
-                    "title": "Nearest is Not Dearest: Towards Practical Defense Against Quantization-Conditioned Backdoor Attacks",
-                    "url": "https://consensus.app/papers/details/1c4f0061bb7d5e34a98d353b829be746/?utm_source=claude_desktop",
-                    "authors": "Bo-Heng Li et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 161,
-                    "title": "FlipGuard: Defending Large Language Models Against Quantization-Conditioned Backdoor Attacks",
-                    "url": "https://consensus.app/papers/details/da8f18b99e4355eab06d5c7c6d3714d5/?utm_source=claude_desktop",
-                    "authors": "Ao-Ying Zheng et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which number predicts best?": [
         {
             "area": "software_testing",
@@ -164993,6 +165031,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which samples survived even 90 percent filtering?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-108",
+            "claim": "Quality-based data selection removes overtly harmful fine-tuning samples but not poison optimized to look high quality, which kept its effect even at 90 percent filtering",
+            "grade": "moderate",
+            "boundary": "One 2026 study across several target models and filtering rates. Models are not named in the abstract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "High-quality Data Do not Mean Safe! Poisoning LLMs after Data Selection",
+                    "url": "https://consensus.app/papers/details/dcd21a4bbc45550ca1526de631139cbb/?utm_source=claude_desktop",
+                    "authors": "Kai-Yang Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which scaling approach costs less?": [
         {
             "area": "system_design",
@@ -167611,25 +167668,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Work Behind Delegation: A Framework for Supervising AI Coding Agents",
                     "url": "https://consensus.app/papers/details/efb70bc429195761be8a34636f1f5b68/?utm_source=claude_desktop",
                     "authors": "Y. Park et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which target models does the filtering abstract name?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-108",
-            "claim": "Quality-based data selection removes overtly harmful fine-tuning samples but not poison optimized to look high quality, which kept its effect even at 90 percent filtering",
-            "grade": "moderate",
-            "boundary": "One 2026 study across several target models and filtering rates. Models are not named in the abstract",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 133,
-                    "title": "High-quality Data Do not Mean Safe! Poisoning LLMs after Data Selection",
-                    "url": "https://consensus.app/papers/details/dcd21a4bbc45550ca1526de631139cbb/?utm_source=claude_desktop",
-                    "authors": "Kai-Yang Li et al.",
                     "year": 2026
                 }
             ]
@@ -170513,25 +170551,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Who most likely made most of those conversions?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-137",
-            "claim": "Safetensors adoption on Hugging Face grows mostly through the platform's automated conversion bot, and a majority of developers ignore the conversion pull requests",
-            "grade": "moderate",
-            "boundary": "One 2025 study of Hugging Face repositories. A 2026 study cites 6.6 percent safetensors adoption across all models, which bounds `-38`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 167,
-                    "title": "An Empirical Study of Safetensors' Usage Trends and Developers' Perceptions",
-                    "url": "https://consensus.app/papers/details/3451cc4f8cbc5f8082c126103a505f31/?utm_source=claude_desktop",
-                    "authors": "Beatrice Casey et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "Who most often writes that fix?": [
         {
             "area": "ai_code_review",
@@ -170975,25 +170994,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
                     "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
                     "authors": "Zhe Huang et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Whose models did that benchmark cover?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-98",
-            "claim": "When the user can also change the shared environment, agent attack success rose from 26.9 to 41.1 percent",
-            "grade": "moderate",
-            "boundary": "One 2026 benchmark on 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai, extending tau2-bench across eight domains",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 122,
-                    "title": "DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security",
-                    "url": "https://consensus.app/papers/details/43b7e681f41d5d86b1b24743b3d2e74f/?utm_source=claude_desktop",
-                    "authors": "I. Aleksandrov et al.",
                     "year": 2026
                 }
             ]

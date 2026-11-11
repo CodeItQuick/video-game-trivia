@@ -1076,15 +1076,15 @@ const midAiSecurityQuestions = [
         explanation: 'Three studies from 2025 to 2026 found that a safe weight format does not make loading safe. Frameworks that advertise security settings had zero-day code execution flaws. Framework APIs and config files can still run attacker code that hub scanners miss.'
     },
     {
-        setup: 'Your org counts its Hugging Face repos that switched to safetensors, a format that cannot run code on load.',
-        question: 'Who most likely made most of those conversions?',
-        a: 'Repo owners',
-        b: 'Hub moderators',
-        c: 'Conversion bot',
-        e: 'Outside contributors',
+        setup: 'A 2026 study counted Hugging Face models stored as safetensors, a format that cannot run code on load.',
+        question: 'What share of all models used safetensors?',
+        a: 'Over 90%',
+        b: 'About 50%',
+        c: 'Under 10%',
+        e: 'About 30%',
         mmr: 200,
         tags: ['Model Supply Chain', 'Format Adoption'],
-        explanation: 'A 2025 study of Hugging Face repositories found that safetensors adoption grows mostly through the platform\'s automated conversion bot. A majority of developers ignore the conversion pull requests. A 2026 study cites 6.6 percent adoption across all models.'
+        explanation: 'A 2026 study cites 6.6 percent safetensors adoption across all models. A 2025 study found that adoption grows mostly through the platform\'s automated conversion bot. A majority of developers ignore the conversion pull requests.'
     },
     {
         setup: 'Your team plans to fork a popular AI demo app from a model hub. A 2026 scan covered over 970,000 such apps.',

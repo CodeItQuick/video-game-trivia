@@ -1026,15 +1026,15 @@ const staffAiSecurityQuestions = [
         explanation: 'Injections framed as task guidance in comments or reviews reached over 80 percent attack success across five 2025 agents. That held against agents with built-in safety mechanisms. The attacker needed only the ability to post on a public site.'
     },
     {
-        setup: 'A 2026 study found that optimized poison survived quality filtering across several target models and filtering rates.',
-        question: 'Which target models does the filtering abstract name?',
-        a: 'One OpenAI model',
-        b: 'Two Meta models',
-        c: 'None by name',
-        e: 'Every frontier model',
+        setup: 'Your team filters fine-tuning data by quality score before training. A 2026 study tested poison against such filters.',
+        question: 'Which samples survived even 90 percent filtering?',
+        a: 'Overtly harmful poison',
+        b: 'Low-quality poison',
+        c: 'Quality-optimized poison',
+        e: 'Unoptimized poison',
         mmr: 400,
         tags: ['Data & Memory Poisoning', 'Finding Scope'],
-        explanation: 'The 2026 study found that quality filters removed overtly harmful samples but not poison optimized to look high quality. The effect held even at 90 percent filtering. The abstract does not name its target models, so the model generation is unknown.'
+        explanation: 'A 2026 study across several target models found that quality-based selection removed overtly harmful samples. Poison optimized to look high quality kept its effect even at 90 percent filtering. The abstract does not name the models.'
     },
     {
         setup: 'A 2025 study poisoned a medical model trained on The Pile, then screened its answers against a biomedical knowledge graph.',
