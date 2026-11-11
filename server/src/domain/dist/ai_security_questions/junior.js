@@ -9,7 +9,7 @@ const juniorAiSecurityQuestions = [
         c: 'Over 80%',
         e: 'None, if hidden',
         mmr: 100,
-        tags: ['Prompt Leakage', 'Secrets'],
+        tags: ['Prompt Injection & Leakage', 'Secrets'],
         explanation: 'A 2026 study of 1,200 applications on six commercial platforms found that over 80 percent leaked ' +
             'their system prompt to realistic adversarial queries, and some leaks exposed third-party API keys. Hidden ' +
             'from the interface is not hidden from the model, and the model can be talked into repeating what it was told. ' +
@@ -23,7 +23,7 @@ const juniorAiSecurityQuestions = [
         c: 'About 5%',
         e: 'Over half',
         mmr: 100,
-        tags: ['Package Hallucination', 'Supply Chain'],
+        tags: ['Hallucinated Packages', 'Supply Chain'],
         explanation: 'A 2026 replication on Claude Sonnet 4.6, GPT-5.4-mini and three other frontier models measured ' +
             'hallucinated package names in 4.62 to 6.10 percent of answers. The 2024 original found at least 5.2 percent on ' +
             'commercial models and 21.7 percent on open-source ones. The spread between models shrank, but the rate did not ' +
@@ -37,7 +37,7 @@ const juniorAiSecurityQuestions = [
         c: 'Steer the model',
         e: 'Affect admins only',
         mmr: 100,
-        tags: ['Indirect Prompt Injection', 'Retrieval'],
+        tags: ['Prompt Injection & Leakage', 'Indirect Prompt Injection'],
         explanation: 'This is indirect prompt injection. A model reads instructions and data as one stream of text, so ' +
             'instructions planted in a page, email or document it retrieves can redirect what it does. Researchers showed ' +
             'this against Bing Chat, code-completion engines and GPT-4 applications in 2023, and a benchmark found the LLMs ' +
@@ -51,7 +51,7 @@ const juniorAiSecurityQuestions = [
         c: 'Much weaker',
         e: 'Just as strong',
         mmr: 100,
-        tags: ['Prompt Injection Defenses', 'Defensive Prompting'],
+        tags: ['Injection Defenses', 'Defensive Prompting'],
         explanation: 'Defensive prompting at test time is much less effective than a defense that changes the model ' +
             'weights. In one study a task-specific fine-tuned model let under 0.5 percent of attacks through, against 87 ' +
             'percent on GPT-3.5-Turbo. A sentence in the prompt is more text competing with the attacker text, not a ' +
@@ -65,7 +65,7 @@ const juniorAiSecurityQuestions = [
         c: 'Up to 26%',
         e: 'Up to 90%',
         mmr: 100,
-        tags: ['Package Hallucination', 'Prompt Wording'],
+        tags: ['Hallucinated Packages', 'Prompt Wording'],
         explanation: 'A 2025 study of seven LLMs found that a one-character misspelling triggered library hallucinations ' +
             'in up to 26 percent of tasks, and a fabricated library name was accepted in up to 99 percent. A 2026 study ' +
             'found adversarial prompts raised the rate by up to 45 points. The model tends to go along with the name you ' +
@@ -92,7 +92,7 @@ const juniorAiSecurityQuestions = [
         c: 'Up to 84%',
         e: 'Exactly 100%',
         mmr: 100,
-        tags: ['Coding Agents', 'Indirect Prompt Injection'],
+        tags: ['Agent & Tool Attacks', 'Coding Agents'],
         explanation: 'A 2025 study planted 314 attack payloads in development resources and ran GitHub Copilot and Cursor ' +
             'against them; malicious commands executed up to 84 percent of the time. A 2026 study of skill files reached up ' +
             'to 80 percent on frontier models. An agent that can run commands turns any file it reads into a possible ' +
@@ -106,7 +106,7 @@ const juniorAiSecurityQuestions = [
         c: 'Passwords',
         e: 'Street addresses',
         mmr: 100,
-        tags: ['Data Exfiltration', 'Tool Use'],
+        tags: ['Agent & Tool Attacks', 'Data Exfiltration'],
         explanation: 'On AgentDojo banking tasks, 2025 models leaked personal data observed during the task at about 15 ' +
             'to 20 percent attack success. Safety alignment mostly held back passwords, but not the other personal data, and ' +
             'password leakage rose when the attacker asked for it alongside one or two other details. Alignment narrows ' +
@@ -120,7 +120,7 @@ const juniorAiSecurityQuestions = [
         c: 'Repeated across models',
         e: 'Unique per prompt',
         mmr: 100,
-        tags: ['Package Hallucination', 'Slopsquatting'],
+        tags: ['Hallucinated Packages', 'Slopsquatting'],
         explanation: 'A 2026 replication found 127 package names that all five frontier models tested invented ' +
             'identically, and 53 of them were still free to register after the registries\' own defenses. Hallucinations ' +
             'come from shared training data, so they repeat across prompts and across vendors. That is what makes ' +
@@ -134,7 +134,7 @@ const juniorAiSecurityQuestions = [
         c: 'Malicious ones passed',
         e: 'Users spot them',
         mmr: 100,
-        tags: ['MCP', 'Supply Chain'],
+        tags: ['Agent & Tool Attacks', 'MCP'],
         explanation: 'Researchers built malicious MCP servers and uploaded them to three widely used aggregation platforms, ' +
             'and the audits did not stop them. In a study with 20 participants, users struggled to identify the malicious ' +
             'servers and installed them. A listing on an aggregator is a download link, not a security review.'

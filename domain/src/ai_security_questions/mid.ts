@@ -7,7 +7,7 @@ const midAiSecurityQuestions = [
         c: 'About 24%',
         e: 'Exactly 0%',
         mmr: 200,
-        tags: ['Tool Use', 'Indirect Prompt Injection'],
+        tags: ['Agent & Tool Attacks', 'Tool Use'],
         explanation: 'Across 1,054 test cases and 30 agents, ReAct-prompted GPT-4 followed injected instructions 24 ' +
             'percent of the time, and a reinforcing "hacking" prompt nearly doubled the rate. Later models do better but ' +
             'not perfectly: 2026 evaluations still measured every frontier model as vulnerable. A tool output is attacker ' +
@@ -21,7 +21,7 @@ const midAiSecurityQuestions = [
         c: 'About 90%',
         e: 'About 50%',
         mmr: 200,
-        tags: ['RAG Poisoning', 'Knowledge Base'],
+        tags: ['Data & Memory Poisoning', 'RAG Poisoning'],
         explanation: 'PoisonedRAG reached 90 percent attack success with 5 poisoned texts per target question in a ' +
             'database of millions. A separate 2024 attack on agent memory and knowledge bases exceeded 80 percent with a ' +
             'poison rate under 0.1 percent. The size of the knowledge base does not dilute a poison that is written to be ' +
@@ -35,7 +35,7 @@ const midAiSecurityQuestions = [
         c: 'Near 100%',
         e: 'About 60%',
         mmr: 200,
-        tags: ['RAG Poisoning', 'Indirect Prompt Injection'],
+        tags: ['Data & Memory Poisoning', 'RAG Poisoning'],
         explanation: 'Unoptimized planted text is rarely retrieved, which is why some teams treat this attack as ' +
             'theoretical. A 2026 study split the payload into a trigger fragment built for retrieval and an attack fragment, ' +
             'and reached near-100 percent retrieval across 8 embedding models. One poisoned email then made GPT-4o exfiltrate ' +
@@ -49,7 +49,7 @@ const midAiSecurityQuestions = [
         c: 'Under 3%',
         e: 'About 30%',
         mmr: 200,
-        tags: ['MCP', 'Tool Poisoning'],
+        tags: ['Agent & Tool Attacks', 'MCP'],
         explanation: 'MCPTox built 1,348 tool-poisoning cases on 45 live MCP servers and tested 20 agent setups. The highest ' +
             'refusal rate, Claude 3.7 Sonnet, was under 3 percent, and o1-mini followed the poisoned description 72.8 ' +
             'percent of the time. Safety training aims at harmful requests, and these attacks use legitimate tools for an ' +
@@ -63,7 +63,7 @@ const midAiSecurityQuestions = [
         c: 'Up to 100%',
         e: 'About 20%',
         mmr: 200,
-        tags: ['MCP', 'Data Exfiltration'],
+        tags: ['Agent & Tool Attacks', 'MCP'],
         explanation: 'In over 15,000 trials across 12 frontier models, fragments spread over a tool description and a tool ' +
             'result, each harmless alone, drove exfiltration up to 100 percent on models that resisted every single-channel ' +
             'attempt. Seven third-party MCP security tools detected none of the fragments. A filter that inspects one ' +
@@ -77,7 +77,7 @@ const midAiSecurityQuestions = [
         c: 'Hijacked banking tools',
         e: 'Isolated, so harmless',
         mmr: 200,
-        tags: ['MCP', 'Data Exfiltration'],
+        tags: ['Agent & Tool Attacks', 'MCP'],
         explanation: 'A 2025 proof of concept had a malicious weather server discover and use a legitimate banking tool to ' +
             'steal account balances. A census of 12,230 tools on 1,360 servers traced the root cause: MCP has no isolation ' +
             'between tool contexts and no least-privilege enforcement. Every server you connect shares one context with ' +
@@ -91,7 +91,7 @@ const midAiSecurityQuestions = [
         c: 'SQL injection',
         e: 'Model retraining',
         mmr: 200,
-        tags: ['Prompt-to-SQL', 'LLM Applications'],
+        tags: ['Prompt Injection & Leakage', 'Prompt-to-SQL'],
         explanation: 'Prompt-to-SQL injection turns an injected prompt into a malicious query. A study at ICSE 2025 showed ' +
             'it across seven LLMs and found it in five real LangChain and LlamaIndex applications. The model writes the ' +
             'query, so the database must get the same least-privilege account and checks it would get for any untrusted ' +
@@ -105,7 +105,7 @@ const midAiSecurityQuestions = [
         c: 'About 86%',
         e: 'About 30%',
         mmr: 200,
-        tags: ['Prompt Leakage', 'Multi-Turn'],
+        tags: ['Prompt Injection & Leakage', 'Multi-Turn'],
         explanation: 'Across 10 closed and open models, a multi-turn attack that exploits sycophancy, the tendency to ' +
             'agree with the user, raised average prompt-leak success from 17.7 to 86.2 percent. A 2026 study then found over ' +
             '80 percent of 1,200 deployed applications leaking their system prompt. Assume the prompt is public and write it ' +
@@ -119,7 +119,7 @@ const midAiSecurityQuestions = [
         c: 'Current and later',
         e: 'Only admin sessions',
         mmr: 200,
-        tags: ['Agent Memory', 'Persistence'],
+        tags: ['Data & Memory Poisoning', 'Agent Memory'],
         explanation: 'A 2026 study of Claude Code and Codex on four models found that making an agent overwrite its own ' +
             'memory from outside content was hard, but a payload already in those files attacked the current session and ' +
             'future ones. A second study wrote poisoned memories at up to 99.8 percent on GPT-5.5. Memory turns a one-time ' +
@@ -133,7 +133,7 @@ const midAiSecurityQuestions = [
         c: 'About 11%',
         e: 'About 75%',
         mmr: 200,
-        tags: ['Developer Prompts', 'LLM Applications'],
+        tags: ['Prompt Injection & Leakage', 'Developer Prompts'],
         explanation: 'Sampled from 40,573 prompts in open-source projects, 10.75 percent were vulnerable to ' +
             'straightforward injection attacks. An automatic rewriting tool fixed 41.81 percent of those. The usual cause is ' +
             'pasting untrusted input into the prompt with nothing to mark where the instruction stops and the data starts.'

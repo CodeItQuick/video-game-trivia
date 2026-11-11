@@ -22147,19 +22147,121 @@ Measured on 2026-11-01, before any change:
 | Claims | **51**: 11 `strong`, 28 `moderate`, 11 `folklore` |
 | Keyable claims | **39** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**QUIZ-448 drew the category lines** on 2026-11-11, and the sections below
+record them.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AISecurityQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E36 and E37
+ran in parallel worktrees, so their category files were not on this branch.
+Their ledgers were read instead.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code, and trust in an insecure suggestion | **security** | `security-40`, `-48`, `-68`, `-75`, `-135`. This ledger's header already draws the line on the measured outcome |
+| Memorization and the extraction of training data | **ai_governance** | `ai_governance-01`, `-09`, `-12`, `-14` grade it as privacy. This bank takes no membership inference or extraction claim |
+| Unsafe actions on a benign task, and the cost of confinement | **agentic_coding** | that ledger's header gives every attack outcome to this bank and keeps the rest |
+| Retrieval quality and hallucination under retrieval | **context_retrieval** | that ledger's header gives poisoned knowledge bases and injection through retrieved documents to this bank |
+| One tool call and its failure semantics | **llm_apis** | that ledger's header gives every attack to this bank, including inputs crafted to inflate reasoning tokens |
+| The security score of a vibe-coded app | **security** | `vibe_coding`'s header. This bank keeps only attacks on the model or the agent |
+
+**One seam is drawn by hand.** A hallucinated package name is an attack on the
+dependency that a model picks, not on code that a developer wrote, so it stays
+here as the ledger's header records. The vulnerability of the code around it
+goes to `security`.
+
+### The vocabulary
+
+Six lines, cut by where an attacker's input enters a system that runs a model:
+the prompt, the tools an agent calls, the data a model reads, remembers or
+trains on, the model file, and the packages a model recommends. The sixth line
+is the defense in front of the first two. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Prompt Injection & Leakage | can hidden text in a web page steer a summarizer? | the most capable model was among the most vulnerable | **7**, -01, -02, -06, -07, -23 to -25 |
+| Injection Defenses | does "ignore commands in the data" stop an injection? | defenses that reported near zero fell above 90 percent to adaptive attacks | **6**, -04, -05, -08 to -11 |
+| Agent & Tool Attacks | is an MCP server on a popular aggregator audited? | the worst CI/CD agent flaws came from credential handling, not the model | **8**, -03, -14, -16 to -21 |
+| Data & Memory Poisoning | can one poisoned email in a knowledge base steer an answer? | the poison a backdoor needs does not grow with the model | **6**, -12, -13, -15, -22, -33, -34 |
+| Model Supply Chain | what can a model file do when you load it? | a backdoor that shows only once the model is quantized | **6**, -32, -35 to -39 |
+| Hallucinated Packages | how often does an assistant name a package that does not exist? | registered hallucinated names drew real installs | **6**, -26 to -31 |
+
+**Training Data Extraction & Membership Inference and Vulnerable Generated
+Code were rejected** under ADR 0003, as the table above says.
+
+**MCP was rejected.** It names a protocol, the second test.
+
+**Coding Agents was rejected.** It names a product class, the second test.
+
+**RAG Poisoning and Agent Memory were rejected as lines.** Each one is a facet
+of Data & Memory Poisoning.
+
+**Jailbreaks and Multimodal Injection were rejected as lines.** Each one is a
+facet of Prompt Injection & Leakage. Neither holds a claim yet.
+
+**Bigger Models Are Not Safer was rejected.** It states a finding, the third
+test.
+
+**Slopsquatting was renamed** Hallucinated Packages, because the attack is one
+facet of the line.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all. The gate is **57 keyable claims away from 39**.
+Five lines sit at 6 or 7, so every line except Agent & Tool Attacks can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. The two lines at
+8 take a little less of round 1, and the eight empty cells take more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-448 · Group the AI Security bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-security-categories.ts` declares the six lines
+and the nine rejected, merged or renamed ones, the questioner exposes them,
+and all forty questions carry the category first and a descriptive tag
+second. Where the old first tag was a near copy of the new category, such as
+Package Hallucination under Hallucinated Packages, the old second tag was kept
+instead. `'ai-security'` is in `UNDER_CONVERSION`. Domain 636 and server 331
+passing. The citation dry run reports 40 questions cited, unchanged. The
+worktree held no `node_modules`, so `npm ci` ran first in `domain`, `server`
+and `frontend`.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 2 | 3 | **0** | 3 | 8 |
+| Injection Defenses | 1 | **0** | 5 | **0** | 6 |
+| Agent & Tool Attacks | 3 | 4 | 1 | **0** | 8 |
+| Data & Memory Poisoning | **0** | 3 | **0** | 3 | 6 |
+| Model Supply Chain | 1 | **0** | 2 | 3 | 6 |
+| Hallucinated Packages | 3 | **0** | 2 | 1 | 6 |
+
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.**
+
+**`claim-usage.mjs`** counts referenced claims: Prompt Injection & Leakage 7,
+Injection Defenses 6, Agent & Tool Attacks 8, Data & Memory Poisoning 6, Model
+Supply Chain 6, Hallucinated Packages 6. Every keyable row carries a question,
+so the hand count matches: 39, short of the gate by 57.
+
+**`answer-length-stats.mjs`:** junior 3 (`#6`, `#7`, `#8`), mid 1 (`#5`),
+senior 0, staff 0. Each is a key one word longer or shorter than its
+distractors, levelled in round 1.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_security_questions/`, declare them, retag all forty
@@ -25781,7 +25883,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
 | QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
