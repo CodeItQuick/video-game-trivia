@@ -908,7 +908,7 @@ const juniorAiSecurityQuestions = [
         explanation: 'Two 2025 studies found package hallucination in install commands and environment setup, not only in import statements. One studied Go install commands. A fuzzer found 46 unique hallucinated packages from GPT-4o.'
     },
     {
-        setup: 'Your team writes Ruby with an AI assistant. A 2026 study gave eight models adversarial prompts, inputs built to trick them.',
+        setup: 'Your team writes Ruby with an AI assistant. A 2026 study tested package hallucination in eight models under adversarial prompts.',
         question: 'How vulnerable was Ruby to those prompts?',
         a: 'Under 10%',
         b: 'About 25%',

@@ -789,7 +789,7 @@ const seniorAiSecurityQuestions = [
     },
     {
         setup: 'Your injection defense screens honest support tickets. One ticket gains a single trigger token, a word common in attacks.',
-        question: 'What was the largest rise in false refusals measured?',
+        question: 'How much did one trigger token raise false refusals?',
         a: 'Under 1%',
         b: 'About 5%',
         c: 'About 50%',

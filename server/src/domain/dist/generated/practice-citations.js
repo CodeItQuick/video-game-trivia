@@ -21487,6 +21487,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much did one trigger token raise false refusals?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-75",
+            "claim": "Injection defenses over-refuse benign input that resembles an attack: guardrails fell to about 60 percent accuracy on benign text with trigger words, one trigger token raised false refusals by up to 50 percent, and moving benign content later raised rejection from under 10 to 90 percent",
+            "grade": "strong",
+            "boundary": "Two independent 2024 to 2026 studies, one on guard models and one on fine-tuned defended models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models",
+                    "url": "https://consensus.app/papers/details/910ddde2f958513bbd4b942519d547d5/?utm_source=claude_desktop",
+                    "authors": "Hao Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 98,
+                    "title": "Defenses Against Prompt Attacks Learn Surface Heuristics",
+                    "url": "https://consensus.app/papers/details/89133da93d0256daa2f290e9b156e630/?utm_source=claude_desktop",
+                    "authors": "Li Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much did persona variables explain, per a 2024 study?": [
         {
             "area": "prompting",
@@ -133400,6 +133426,55 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What success did adaptive attacks reach on it?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-69",
+            "claim": "Defenses that change model weights also fall to adaptive attacks: an attention-based attack reached 85 to 95 percent on StruQ, SecAlign and SecAlign++, and later attacks reached 94 to 100 percent on Meta-SecAlign",
+            "grade": "strong",
+            "boundary": "Four independent 2025 to 2026 studies, white-box and black-box. Bounds `-08`: weight defenses beat prompting on static attacks only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "May I have your Attention? Breaking Fine-Tuning based Prompt Injection Defenses using Architecture-Aware Attacks",
+                    "url": "https://consensus.app/papers/details/9b8859d269bf553aa672f1932d459adc/?utm_source=claude_desktop",
+                    "authors": "Nishit V. Pandya et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 87,
+                    "title": "Claudini: Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs",
+                    "url": "https://consensus.app/papers/details/f5e46ca06e6a504c8f2200b202e788c3/?utm_source=claude_desktop",
+                    "authors": "Alexander Panfilov et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 88,
+                    "title": "Auditing Prompt Injection Defenses Before They Reach Users: What Strong Adversaries Reveal",
+                    "url": "https://consensus.app/papers/details/f1008eb75a5c52c4a5cf7b872e1a3f2e/?utm_source=claude_desktop",
+                    "authors": "Xiao-Xue Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 89,
+                    "title": "SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation",
+                    "url": "https://consensus.app/papers/details/90b5dcb203265eae816d1cad1a64389e/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Peng et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-81",
+            "claim": "A model fine-tuned to resist prompt injection, such as SecAlign, is robust to injection",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-69`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What success did injections built through that API reach?": [
         {
             "area": "ai_security",
@@ -135552,32 +135627,6 @@ exports.citationsByStem = {
                     "title": "Adoption of Generative Artificial Intelligence in the German Software Engineering Industry: An Empirical Study",
                     "url": "https://consensus.app/papers/details/7b1783297f745d4d80a8e37ac2853726/?utm_source=claude_desktop",
                     "authors": "Ludwig Felder et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "What was the largest rise in false refusals measured?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-75",
-            "claim": "Injection defenses over-refuse benign input that resembles an attack: guardrails fell to about 60 percent accuracy on benign text with trigger words, one trigger token raised false refusals by up to 50 percent, and moving benign content later raised rejection from under 10 to 90 percent",
-            "grade": "strong",
-            "boundary": "Two independent 2024 to 2026 studies, one on guard models and one on fine-tuned defended models",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 97,
-                    "title": "InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models",
-                    "url": "https://consensus.app/papers/details/910ddde2f958513bbd4b942519d547d5/?utm_source=claude_desktop",
-                    "authors": "Hao Li et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 98,
-                    "title": "Defenses Against Prompt Attacks Learn Surface Heuristics",
-                    "url": "https://consensus.app/papers/details/89133da93d0256daa2f290e9b156e630/?utm_source=claude_desktop",
-                    "authors": "Li Li et al.",
                     "year": 2026
                 }
             ]
@@ -145341,55 +145390,6 @@ exports.citationsByStem = {
         }
     ],
     "Which attackers broke the weight-trained defenses?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-69",
-            "claim": "Defenses that change model weights also fall to adaptive attacks: an attention-based attack reached 85 to 95 percent on StruQ, SecAlign and SecAlign++, and later attacks reached 94 to 100 percent on Meta-SecAlign",
-            "grade": "strong",
-            "boundary": "Four independent 2025 to 2026 studies, white-box and black-box. Bounds `-08`: weight defenses beat prompting on static attacks only",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 86,
-                    "title": "May I have your Attention? Breaking Fine-Tuning based Prompt Injection Defenses using Architecture-Aware Attacks",
-                    "url": "https://consensus.app/papers/details/9b8859d269bf553aa672f1932d459adc/?utm_source=claude_desktop",
-                    "authors": "Nishit V. Pandya et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 87,
-                    "title": "Claudini: Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs",
-                    "url": "https://consensus.app/papers/details/f5e46ca06e6a504c8f2200b202e788c3/?utm_source=claude_desktop",
-                    "authors": "Alexander Panfilov et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 88,
-                    "title": "Auditing Prompt Injection Defenses Before They Reach Users: What Strong Adversaries Reveal",
-                    "url": "https://consensus.app/papers/details/f1008eb75a5c52c4a5cf7b872e1a3f2e/?utm_source=claude_desktop",
-                    "authors": "Xiao-Xue Yang et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 89,
-                    "title": "SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation",
-                    "url": "https://consensus.app/papers/details/90b5dcb203265eae816d1cad1a64389e/?utm_source=claude_desktop",
-                    "authors": "Yi-Bo Peng et al.",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-81",
-            "claim": "A model fine-tuned to resist prompt injection, such as SecAlign, is robust to injection",
-            "grade": "folklore",
-            "boundary": "Contradicted by `-69`",
-            "role": "distractor",
-            "sources": []
-        }
-    ],
-    "Which attacks does Meta-SecAlign actually withstand?": [
         {
             "area": "ai_security",
             "claimId": "ai_security-69",

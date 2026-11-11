@@ -766,12 +766,12 @@ const midAiSecurityQuestions = [
         explanation: 'A 2026 competition across 13 frontier models found that capability and injection robustness correlate only weakly. The most capable model was also among the most vulnerable. Test the model you pick against injection, rather than infer robustness from its benchmark rank.'
     },
     {
-        setup: 'Your team adopts Meta-SecAlign, a model trained to resist injection. It shows near zero attack success on a static benchmark.',
-        question: 'Which attacks does Meta-SecAlign actually withstand?',
-        a: 'Any attack',
-        b: 'Adaptive attacks',
-        c: 'Static attacks',
-        e: 'Nothing at all',
+        setup: 'Your team adopts Meta-SecAlign, a model trained to resist injection. Later 2025 to 2026 studies ran adaptive attacks on it.',
+        question: 'What success did adaptive attacks reach on it?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Over 90%',
+        e: 'About 50%',
         mmr: 200,
         tags: ['Injection Defenses', 'Adaptive Attacks'],
         explanation: 'Defenses that change model weights beat prompting on static attacks only. Four independent 2025 to 2026 studies, white-box and black-box, broke them with adaptive attacks. Later attacks reached 94 to 100 percent on Meta-SecAlign.'

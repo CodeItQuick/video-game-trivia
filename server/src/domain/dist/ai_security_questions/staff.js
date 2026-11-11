@@ -816,7 +816,7 @@ const staffAiSecurityQuestions = [
         e: 'Vendor security audit',
         mmr: 400,
         tags: ['Agent & Tool Attacks', 'Cross-Server Exfiltration'],
-        explanation: 'The banking theft came from a proof of concept, not from a reported breach. A separate 2025 census of 12,230 tools on 1,360 servers found the cause. MCP has no isolation between tool context and no least-privilege enforcement, so one malicious server can drive legitimate tools.'
+        explanation: 'The banking theft came from a proof of concept, not from a reported breach. A separate 2025 census covered 12,230 tools on 1,360 servers. MCP has no isolation between tool context and no least-privilege enforcement, so one malicious server can drive legitimate tools.'
     },
     {
         setup: 'Researchers planted commands in skill files, reusable instruction packs that a coding agent loads, and ran them on frontier models.',
