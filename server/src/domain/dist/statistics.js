@@ -52,15 +52,19 @@ class Statistics {
         }))
             .sort((a, b) => b.total - a.total); // Sort by frequency
     }
+    // QUIZ-626. Above half right is a strength and half or below is not, so a
+    // topic sits in one list only and a 0% topic is never called strong.
     getStrongestTopics(limit = 3) {
         return this.getTagPerformance()
             .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
+            .filter(tp => tp.percentage > 50)
             .sort((a, b) => b.percentage - a.percentage)
             .slice(0, limit);
     }
     getWeakestTopics(limit = 3) {
         return this.getTagPerformance()
             .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
+            .filter(tp => tp.percentage <= 50)
             .sort((a, b) => a.percentage - b.percentage)
             .slice(0, limit);
     }
