@@ -22544,7 +22544,27 @@ passed on the rerun, the flake QUIZ-592 records.
 ---
 
 ### QUIZ-463 · Take the Vibe Coding ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. `docs/research/practice/vibe_coding.md`
+is at L3. Every `strong` and `moderate` row already carried a Boundary with
+its model generation or year, so the pass aimed its eight queries at `-32`,
+at the thin rows and at the five E36 lines. **15 new keyable claims** (`-38`
+to `-52`, all `moderate`), 18 new sources, a measured rate of **1.9 keyable
+claims a query**. `-32` stays contested: no study followed non-programmer
+owners for months, and `-50` supports the structure moderator, an explanation
+gate cutting maintenance failure from 77 to 39 percent. `-49` bounds `-07` to
+chat-era tools. `-25` and `-35` found no replication and stay single-study.
+The acceptance-testing query returned no claim. Grades: 1 strong, 43
+moderate, 1 contested, 7 folklore. Left to other ledgers, none edited: agent
+pull request outcomes to `ai_code_review`, exploit and vulnerability counts to
+`security`, code survival to `code_quality`, speed-ups to `ai_workflow`,
+multi-turn agent benchmarks to `prompting` and `agentic_coding`.
+**Keyable claims per line, by hand count:** Builders & Skills 8, Whole-App
+Generation 11, Checking Unread Code 7, Iteration & Repair 9, Prototype to
+Production 9. 44 against a floor of 80. Citations unchanged:
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -25923,7 +25943,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |
+| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
