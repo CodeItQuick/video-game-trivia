@@ -3,7 +3,7 @@
 - **Area:** `vibe_coding`
 - **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-11-01 by QUIZ-327, for the Vibe Coding branch of
@@ -132,6 +132,20 @@ platform is. The ledger holds what happens when someone builds this way.
 | vibe_coding-79 | Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations | moderate | Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse | [90][91] | — |
 | vibe_coding-80 | Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage | moderate | DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security` | [92][93] | — |
 | vibe_coding-81 | A model's general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks | moderate | DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models. Complements `-64`, which holds the general-benchmark belief | [94][95] | — |
+| vibe_coding-82 | Novices who ask an AI for debugging help mostly send short requests with little context: many debugging queries gave no description of the problem or the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them | moderate | More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT. Students on course tasks, not builders of whole apps | [98][99] | — |
+| vibe_coding-83 | Error help shaped like an expert's explanation speeds novice repair where a stock LLM explanation does not: handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although students preferred the baseline | moderate | Two within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025. The task itself affected reruns and failures more than the message style did. Extends `-27`. Learning effects of error feedback belong to `ai_workflow` | [30][100] | — |
+| vibe_coding-84 | General AI familiarity does not predict success with LLM tools, but knowing how the models work does: knowledge of AI technology predicted prompt quality where overall AI literacy did not, and the students who best understood the models used them most deliberately and scored highest | moderate | Three small studies: 45 students with ChatGPT on non-coding tasks in 2024, 36 non-major students analyzing data with an LLM in 2025, and a 2026 randomized pilot of 33 master's students in data analytics, a preprint. `prompting-134` holds prompt skill predicting output quality | [101][83][102] | — |
+| vibe_coding-85 | Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers | moderate | 50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68` | [103][106][104][105] | — |
+| vibe_coding-86 | As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down | moderate | 11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting` | [47][107] | — |
+| vibe_coding-87 | Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details | moderate | A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38` | [19][108] | — |
+| vibe_coding-88 | When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests | moderate | 120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source | [19][108] | — |
+| vibe_coding-89 | Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault | moderate | 37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow` | [109][110][111] | — |
+| vibe_coding-90 | On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts | moderate | Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`) | [112][113] | — |
+| vibe_coding-91 | Because generation is random, a single run cannot tell a builder whether a change to the prompt helped: sampling variation could make a student prompt look more or less effective than it was, and builders describe repair as rolling the dice | moderate | StudentEval, 1,749 prompts from 80 students run on five code models in 2023, the 2024 controlled study of 120 beginning coders, and a 2025 grounded-theory study of live-streamed sessions | [114][19][1] | — |
+| vibe_coding-92 | Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task | moderate | 19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named | [6][47] | — |
+| vibe_coding-93 | Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues | moderate | A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025 | [115][116][117] | — |
+| vibe_coding-94 | In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments | moderate | A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders | [118][119][120] | — |
+| vibe_coding-95 | Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested | moderate | The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages | [7][121] | — |
 
 ## Research log
 
@@ -142,6 +156,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | 3 | 2026-11-11 | L3 | 8 | QUIZ-463. Boundary queries on `-32`, the thin rows and the five E36 lines: 15 moderate claims (`-38` to `-52`). `-32` stays contested with its moderator logged, and `-49` bounds `-07` to chat-era tools |
 | 4 | 2026-11-11 | L3 | 8 | QUIZ-464. Belief-aimed queries, including the overconfidence query that pass 2 lost to a rate limit: 5 folklore rows (`-54`, `-56`, `-59`, `-64`, `-66`), each beside the finding that corrects it, and 10 moderate claims (`-53`, `-55`, `-57`, `-58`, `-60` to `-63`, `-65`, `-67`). No regrade |
 | 5 | 2026-11-11 | L3 | 20 | QUIZ-465. Aimed at Builders & Skills, Checking Unread Code and Prototype to Production: 14 moderate claims (`-68` to `-81`), no folklore, no regrade. 0.70 keyable claims a query |
+| 6 | 2026-11-11 | L3 | 21 | QUIZ-466. Aimed at Iteration & Repair and Builders & Skills: 14 moderate claims (`-82` to `-95`), no folklore, no regrade. Each line reaches 18 keyable claims by hand count. 0.67 keyable claims a query |
 
 Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
 names L2 as its target. Pass 2 aimed at practitioner belief: the misconception
@@ -162,6 +177,13 @@ Pass 5 aimed at the three lines furthest from the gate. Seven of its 20
 queries gave no keyable claim: the prompt-design, low-code maintenance,
 gender, clinician, teacher, requirements-ambiguity and mental-model queries.
 The rate fell from 1.25 to 0.70 keyable claims a query.
+
+Pass 6 aimed at the two lines that QUIZ-466 kept after the re-slice. Ten of
+its 21 queries gave no keyable claim: the developer adoption, version
+control, personal software, domain expertise, coding agent adoption, UX
+designer, non-native speaker, senior against junior, personality and older
+adult queries. The two adoption queries returned findings that other ledgers
+already grade. The rate was 0.67 keyable claims a query.
 
 ### Queries already run
 
@@ -210,6 +232,27 @@ Verbatim, so a later pass can target what these did not reach.
 - `hackathon projects built with generative AI tools: continuation, adoption and sustainability after the event`
 - `which bugs do non-technical users find when they try out an AI-generated web app: user testing of generated applications, missed functional defects`
 - `end-user programmers' mental models of how LLM code generation works and their effect on successful program building`
+- `novice programmers help-seeking and debugging strategies with ChatGPT: how students use LLM assistants to fix errors in their code`
+- `AI literacy predicts success of programming with generative AI: AI literacy versus prior programming experience as predictors of task performance`
+- `end-user programmers debugging LLM-generated code: strategies when the generated program does not work, regenerate versus edit versus re-prompt`
+- `professional software developers adoption of vibe coding: survey of who uses AI agents to generate code without review and why`
+- `version control, checkpoints and undo use by people building software with AI coding assistants: rollback after a broken generation`
+- `metacognition and self-regulation predict performance when novices solve programming tasks with generative AI assistance`
+- `non-programmers building personal or situated software with LLMs: motivations, home-cooked apps, what they build for themselves`
+- `as the codebase grows, AI-assisted builders spend more effort on repair: project size, context limits and breakdowns in conversational programming over long sessions`
+- `students start over with a new prompt or a new chat versus fixing the generated code: restart and patch decisions when AI-generated code fails`
+- `domain expertise versus programming expertise of end users building data science or scientific tools with ChatGPT: who produces correct results, experts in the domain or programmers`
+- `experts versus novices prompting code generation models: how programming experience changes prompt content, specificity and task success`
+- `which developers adopt AI coding agents: survey of adoption by seniority, role and company size, and reasons for not adopting agentic coding tools`
+- `students with and without coding background building software projects with AI coding agents in a course: which student characteristics predict project success`
+- `UX designers writing front-end code with large language models: designer-built functional prototypes, fidelity and handoff to developers`
+- `blind or visually impaired programmers and people with disabilities using AI code generation assistants: barriers and benefits`
+- `non-native English speaking or low-resource region novices building programs with AI assistants: differences in prompting success by background and education`
+- `does years of developer experience change effectiveness with autonomous coding agents: senior versus junior developers delegating whole tasks, controlled comparison`
+- `personality traits, need for cognition or creativity as predictors of task performance when people program or build software with generative AI`
+- `team composition and roles in student or hackathon teams building with generative AI: whether technical skill or team structure decides project success`
+- `older adults creating programs, automations or apps with conversational AI: end-user development by seniors with large language models`
+- `verbal ability, reading comprehension or English proficiency predicts success at natural language programming with code generation models`
 
 ## Open gaps
 
@@ -281,12 +324,44 @@ platforms was not graded, because a question cannot name a product.
 **Pass 5 found and did not grade, for want of a second source.** A 2025 study
 of 16 users rated generated codebases 2.8 of 5, with missing functionality the
 main complaint. A 2026 case study compared low-code, low-code with AI, and
-AI-assisted teams on one web app. A 2025 hackathon study found team structure,
-not computational expertise, decided success. Two 2026 hackathon studies found
+AI-assisted teams on one web app. Two 2026 hackathon studies found
 that builders meant to check AI output but time pressure and domain knowledge
-limited the check. AI literacy is unsettled: a 2024 quasi-experiment found it
-predicted success with ChatGPT, and the 2025 study behind `-68` found AI
-familiarity did not. No row states either side.
+limited the check. Pass 6 found second sources for two items that this
+paragraph held: the 2025 hackathon finding on team structure is now `-94`, and
+the AI literacy split is now `-84`.
+
+**AI literacy is settled in part by `-84`.** A 2024 quasi-experiment found AI
+literacy predicted success with ChatGPT, and the 2025 study behind `-68` found
+AI familiarity did not. Pass 6 found that the narrow knowledge of how the
+models work predicts, and the broad familiarity does not. All three studies
+behind `-84` are small, and none of them builds a whole app.
+
+**Pass 6 ceded these, by ADR 0003.** Coding agent adoption on GitHub,
+including heavier AI chat use in small and young repositories, goes to
+`agentic_coding-51`. Adoption and gains by developer experience go to
+`ai_workflow-05`. The spread of command-line agents at Microsoft and the trust
+model behind adoption intention go to `ai_workflow-101` and `-99`. Review load
+and acceptance of pull requests from low-experience vibe coders, and the share
+of ChatGPT code that pull requests integrate, go to `ai_code_review`. Rework
+by core developers after Copilot, metacognitive prompt interventions, and
+post-test scores by coding approach go to `ai_workflow`. Repair-or-replace
+search, precise debugging benchmarks and self-debugging go to
+`llm_fundamentals`. The pass did not query model self-correction.
+
+**Pass 6 found and did not grade.** Two UX practitioners and one design case
+study reported that vibe-coded prototypes come out generic without a defined
+design process, and a 2022 case study found prompt-based prototyping
+broadened who can prototype with ML. These are reflections and case reports.
+A study of 7 developers placed the best vibe coding results at 3 to 5 years
+of experience, and a study of junior and senior engineers repeats `-39`. Five
+blind and low-vision users built 37 personal tools with an agentic programming
+tool, a sample too small to grade. Need for cognition, creativity and
+personality studies used non-coding tasks. A 2026 course found no correlation
+between reliance on AI and grades, which `ai_workflow` already grades.
+
+**`-26` is bounded, not regraded.** `-90` shows that rewording a request
+recovers most first-attempt failures on small exercises with 2022 and 2023
+models. The folklore row still holds for whole apps and for complex tasks.
 
 **Thin sourcing, after pass 3.** `-07` is bounded to chat-era tools by
 `-49`. `-25` and `-35` still rest on one study each: the abandonment and
@@ -305,6 +380,8 @@ single-study rows. `-40` is large, and `-47` is not.
 - Whether regulated domains, such as clinical tools, see more harm from
   vibe-coded software than from other in-house software. The pass 5 clinician
   query returned only governance commentary.
+- How vibe coders use version control, checkpoints and rollback. The pass 6
+  query returned tool prototypes and pull request studies, not builders.
 
 **What no claim here can reach.** The behavior of a named app builder or a
 current model release. Every rate above is attached to a model and a date, and
@@ -410,3 +487,27 @@ magnitude, not the exact figure for a named product.
 95. [KOCO-BENCH: Can Large Language Models Leverage Domain Knowledge in Software Development?](https://consensus.app/papers/details/7cccb619b737518b87eb9e17f21434ae/?utm_source=claude_desktop) (Xue Jiang et al., 2026, 8 citations, Unknown Journal, DOI: 10.48550/arxiv.2601.13240)
 96. [Framework and Benchmark for Code-Driven Agentic Testing in Web Development](https://consensus.app/papers/details/43612ac6201350cfbdea39449e14bb66/?utm_source=claude_desktop) (Bin Hong et al., 2026, 0 citations, Unknown Journal)
 97. [AI Agents for Web Testing: A Case Study in the Wild](https://consensus.app/papers/details/aae8d27dd61558c68c27c05707f13ed2/?utm_source=claude_desktop) (Naimeng Ye et al., 2025, 7 citations, ArXiv, DOI: 10.48550/arxiv.2509.05197)
+98. [Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant](https://consensus.app/papers/details/800c3bd08370555a9b77ad822afb541f/?utm_source=claude_desktop) (Brad Sheese et al., 2023, 94 citations, Proceedings of the 26th Australasian Computing Education Conference, DOI: 10.1145/3636243.3636249)
+99. [Outcomes, Perceptions, and Interaction Strategies of Novice Programmers Studying with ChatGPT](https://consensus.app/papers/details/f06a52424bda5915ad8c5d3aec31e5e1/?utm_source=claude_desktop) (Jacob Penney et al., 2025, 13 citations, Proceedings of the 7th ACM Conference on Conversational User Interfaces, DOI: 10.1145/3719160.3736625)
+100. [It's Dangerous to Prompt Alone! Exploring How Fine-Tuning GPT-4o Affects Novices' Programming Error Resolution](https://consensus.app/papers/details/e972272ad3ff5c2098fd863c3e68f904/?utm_source=claude_desktop) (Eddie Antonio Santos et al., 2025, 2 citations, IEEE Access, DOI: 10.1109/access.2025.3613500)
+101. [AI literacy and its implications for prompt engineering strategies](https://consensus.app/papers/details/84d3b4d4233e5e00b2a8e03421c0aa05/?utm_source=claude_desktop) (Nils Knoth et al., 2024, 473 citations, Comput. Educ. Artif. Intell., DOI: 10.1016/j.caeai.2024.100225)
+102. [AI literacy over tool design: a mixed-methods study of scaffolded versus unrestricted generative AI in programming education](https://consensus.app/papers/details/5c26b14c15525aa8bcba6563b40fa237/?utm_source=claude_desktop) (Sepinoud Azimi, 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.16784)
+103. [Metacognitive strategy patterns in AI-assisted programming: Differences across programming resilience levels](https://consensus.app/papers/details/0480d92f286d5d3fa9d6fb494ca04c6e/?utm_source=claude_desktop) (Seyma Caglar-Ozhan, 2025, 1 citations, Innovations in Education and Teaching International, DOI: 10.1080/14703297.2025.2563022)
+104. [The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers](https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop) (James Prather et al., 2024, 284 citations, Proceedings of the 2024 ACM Conference on International Computing Education Research - Volume 1, DOI: 10.1145/3632620.3671116)
+105. [The dynamics of the self-regulation process in student-AI interactions: The case of problem-solving in programming education](https://consensus.app/papers/details/13471234f7315a47b202c238718768d2/?utm_source=claude_desktop) (Sonsoles López-Pernas et al., 2025, 11 citations, Proceedings of the 25th Koli Calling International Conference on Computing Education Research, DOI: 10.1145/3769994.3770043)
+106. [Exploring the effect of computational thinking levels on students' learning performance, cognition, and behavior when using AI coding assistants](https://consensus.app/papers/details/8876932c667858dc8cfc12e57f18cddb/?utm_source=claude_desktop) (Shunting Zhao et al., 2026, 0 citations, Educational technology research and development, DOI: 10.1007/s11423-026-10663-6)
+107. [Codified Context: Infrastructure for AI Agents in a Complex Codebase](https://consensus.app/papers/details/a23f5ad94e6b5748bb792aaebb1ed38d/?utm_source=claude_desktop) (Aristidis Vasilopoulos, 2026, 8 citations, ArXiv, DOI: 10.48550/arxiv.2602.20478)
+108. [Understanding Student Perceptions, Mistakes, and Debugging Approaches when Solving Natural Language Programming Tasks](https://consensus.app/papers/details/6dc5b18b8caf5840b21076403f948d05/?utm_source=claude_desktop) (K. Riegel et al., 2026, 0 citations, Proceedings of the 2026 ACM Conference on International Computing Education Research Vol. 1, DOI: 10.1145/3765964.3811639)
+109. [How Do Programming Students Use Generative AI?](https://consensus.app/papers/details/bab41c82b96b5aaa8c77064372ab56c4/?utm_source=claude_desktop) (Christian Rahe et al., 2025, 65 citations, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3715762)
+110. [Efficiency or Understanding? Novice Programmers' Problem-Solving With and Without ChatGPT](https://consensus.app/papers/details/788f9d5efb7452379b08d6254094008b/?utm_source=claude_desktop) (May Marie P. Talandron-Felipe, 2025, 0 citations, International Conference on Computers in Education, DOI: 10.58459/icce.2025.6065)
+111. [Engineering Students' Experiences With ChatGPT to Generate Code for Disciplinary Programming](https://consensus.app/papers/details/55cf2b58cc675a439252156694374fd9/?utm_source=claude_desktop) (Camilo Vieira et al., 2025, 8 citations, Computer Applications in Engineering Education, DOI: 10.1002/cae.70090)
+112. [Conversing with Copilot: Exploring Prompt Engineering for Solving CS1 Problems Using Natural Language](https://consensus.app/papers/details/bf41633b79075a9db98028d97f152bde/?utm_source=claude_desktop) (Paul Denny et al., 2022, 362 citations, Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 1, DOI: 10.1145/3545945.3569823)
+113. [Evaluating a large language model's ability to solve programming exercises from an introductory bioinformatics course](https://consensus.app/papers/details/7d25030ee65d5c30b0bc1ea0db068f2a/?utm_source=claude_desktop) (Stephen R. Piccolo et al., 2023, 63 citations, PLOS Computational Biology, DOI: 10.1371/journal.pcbi.1011511)
+114. [StudentEval: A Benchmark of Student-Written Prompts for Large Language Models of Code](https://consensus.app/papers/details/da1605d4e89b5202a7704e011f099209/?utm_source=claude_desktop) (Hannah McLean Babe et al., 2023, 57 citations, ArXiv, DOI: 10.48550/arxiv.2306.04556)
+115. [The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired](https://consensus.app/papers/details/be08b13e5bf5549f897150579a4092a3/?utm_source=claude_desktop) (Claudia Flores-Saviaga et al., 2025, 34 citations, Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3706598.3714008)
+116. [Programmers Who Use Screen Readers in the Vibe Coding Era: Adaptation, Empowerment, and New Accessibility Landscape](https://consensus.app/papers/details/ddb8afefb3925f339a132e8e903ef972/?utm_source=claude_desktop) (Nan Chen et al., 2026, 5 citations, Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, DOI: 10.1145/3772318.3790726)
+117. ["Game Changer" or "Overenthusiastic Drunk Acquaintance"? Generative AI Use by Blind and Low Vision Software Professionals in the Workplace](https://consensus.app/papers/details/26541c61f6e950b98fdbf82152c3f4e6/?utm_source=claude_desktop) (Yoonha Cha et al., 2025, 2 citations, Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering, DOI: 10.1145/3744916.3773172)
+118. [The role of generative AI in collaborative problem-solving of authentic challenges](https://consensus.app/papers/details/f33e3b63f9ea542090a9c3c3dfff4b79/?utm_source=claude_desktop) (Nancy W. Y. Law et al., 2025, 15 citations, British Journal of Educational Technology, DOI: 10.1111/bjet.70010)
+119. [Managing generative AI as organizational change: evidence from a multi-institutional study in education](https://consensus.app/papers/details/8c0957b838785706ab3a73178f138152/?utm_source=claude_desktop) (Tilia Stingl de Vasconcelos Guedes et al., 2026, 2 citations, Journal of Organizational Change Management, DOI: 10.1108/jocm-01-2026-0095)
+120. [Triadic Human–AI Collaboration in Technical Implementation for Creative Design: Cognitive Load, Team Workload, and Performance Analysis](https://consensus.app/papers/details/a30b248306fa5eb5b32ccda92a075f4b/?utm_source=claude_desktop) (Qian-Hui Wei et al., 2026, 0 citations, International Journal of Human–Computer Interaction, DOI: 10.1080/10447318.2026.2656818)
+121. [How Natural Language Proficiency Shapes Generative AI Code for Software Engineering Tasks](https://consensus.app/papers/details/ca978ed32cf35966854d0fcff87a7e07/?utm_source=claude_desktop) (Ruksit Rojpaisarnkit et al., 2025, 1 citations, IEEE Software, DOI: 10.1109/ms.2025.3622690)

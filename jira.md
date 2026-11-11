@@ -22666,8 +22666,33 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-466 · Take the remaining Vibe Coding categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-465
+
+**Shipped:** 2026-11-11 as pass 6 of `docs/research/practice/vibe_coding.md`.
+21 queries aimed at Iteration & Repair and Builders & Skills, 24 new sources,
+**14 keyable claims** (`-82` to `-95`, all `moderate`). No folklore row and no
+regrade. Iteration & Repair went from 10 to 18: short debugging requests
+(`-82`), expert-style error help (`-83`), context resets as a project grows
+(`-86`), adding detail to a failing prompt instead of starting over (`-88`),
+the submit-and-ask-for-a-fix loop (`-89`), rewording that recovers small
+exercises (`-90`, which bounds the folklore `-26`), randomness that hides
+whether a prompt change helped (`-91`), and repair as most of a session
+(`-92`). Builders & Skills went from 12 to 18: knowing how models work against
+general AI familiarity (`-84`, which settles the AI literacy split of pass 5
+in part), planning before prompting (`-85`), describing a program in words
+(`-87`), blind and low-vision programmers (`-93`), team process over
+technical expertise (`-94`), and programming knowledge outweighing writing
+(`-95`). Ten queries gave no claim. Left to other ledgers, none edited: agent
+adoption to `agentic_coding-51`, adoption by experience and the Microsoft
+rollout to `ai_workflow-05`, `-99` and `-101`, pull request outcomes to
+`ai_code_review`, self-debugging to `llm_fundamentals`. **Keyable claims per
+line, by hand count:** Builders & Skills 18, Whole-App Generation 14, Checking
+Unread Code 14, Iteration & Repair 18, Prototype to Production 14. 78 keyable.
+QUIZ-651 owes the other three lines. **Measured rate: 0.67 keyable claims a query.**
+Gate of 16 reached on both lines of this ticket, with 2 to spare on each.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+vibe_coding` 0 added, 0 changed, 0 removed. Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 QUIZ-288 is the template. **Re-sliced by QUIZ-465 on 2026-11-11.** At 0.70
@@ -26021,7 +26046,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
