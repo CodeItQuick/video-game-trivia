@@ -329,6 +329,204 @@ const seniorQuestions = [
         tags: ['Prototype to Production', 'Software Aging'],
         explanation: 'Memory grew steadily in most application and environment combinations. The 2026 study found the same aging in human-written implementations, so the point is that functional tests miss it, not that generated code ages worse.'
     },
+    {
+        setup: 'In 2025, 36 non-major students analyzed data with an LLM. Researchers measured AI familiarity, communication skill and technical expertise.',
+        question: 'Which of the three predicted success?',
+        a: 'AI familiarity',
+        b: 'Communication skill',
+        c: 'Technical expertise',
+        e: 'Combined score',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Technical Expertise'],
+        explanation: 'Technical expertise, not AI familiarity or communication skill, predicted success for 36 non-major students in 2025. A computational thinking score also predicted who could build software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on.'
+    },
+    {
+        setup: 'Eighth graders used an AI coding assistant in 2026. Some had high computational thinking scores, and others struggled.',
+        question: 'How did the struggling students use the assistant?',
+        a: 'To plan ahead',
+        b: 'To understand code',
+        c: 'Reactively for answers',
+        e: 'To write tests',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Reactive Use'],
+        explanation: 'High computational-thinking students used the assistant to understand code, while struggling students used it reactively for answers. High-resilience students planned significantly more. A 2025 log study of 2,376 ChatGPT interactions found reflection and evaluation rare overall.'
+    },
+    {
+        setup: 'On Replit in 2025, advanced and introductory students thought aloud while they vibe coded.',
+        question: 'How did the advanced students\' prompts differ?',
+        a: 'Shorter, vaguer',
+        b: 'Fewer files named',
+        c: 'Far more context',
+        e: 'Same as novices',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Project Context'],
+        explanation: 'Advanced students gave far more codebase context than introductory students. A 2026 survey of 162 vibe coders found that the groups perceived quality similarly, while their capacity to evaluate, debug and verify differed with experience.'
+    },
+    {
+        setup: 'Vibe coding groups mixed human and AI roles across 20 experiments with 737 participants in 2026.',
+        question: 'In the best hybrids, what role did the AI take?',
+        a: 'Giving instructions',
+        b: 'Leading the team',
+        c: 'Evaluating the work',
+        e: 'Setting the goals',
+        mmr: 300,
+        tags: ['Builders & Skills', 'AI as Evaluator'],
+        explanation: 'Hybrids did best when humans gave the instructions and the AI evaluated the result. AI-provided instructions often collapsed performance. The experiments did not name the models.'
+    },
+    {
+        setup: 'An agent built your website in 2026. Every page looks finished, with smooth animations.',
+        question: 'Which check best exposes what the evidence warns about?',
+        a: 'Screenshot comparison',
+        b: 'Contrast check',
+        c: 'Saved-data reload',
+        e: 'Load timing',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Saved Data'],
+        explanation: 'Agents asked to build a website tend to generate the frontend only, and in 2026 app builders, fancy visual effects masked missing data processing and storage. A check that saves data and reads it back tests the part a polished page can hide.'
+    },
+    {
+        setup: 'In 2026, MirrorCode had frontier agents reimplement programs from their behavior alone, without the source.',
+        question: 'How much of that work did the best agent solve?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'Almost none',
+        e: 'About a tenth',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Behavior Alone'],
+        explanation: 'The best agent reimplemented programs from behavior alone at 56 percent, and on SWE-AGI the best solved 19 of 22 standards-driven tasks. Budgets were large, up to 19 days for one attempt. A precise authoritative specification changes what agents can build.'
+    },
+    {
+        setup: 'Generated games often ran but did not match their specifications in 2026 benchmarks.',
+        question: 'Which parts of the spec were hardest to get right?',
+        a: 'Title screens',
+        b: 'Color palettes',
+        c: 'Rules, endings',
+        e: 'Sound effects',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Game Rules'],
+        explanation: 'In Spec2Game, with 14 LLMs and 3,330 projects, whether a project executed ran well ahead of whether it met its specification, and game rules and ending conditions were the hardest parts. GameXpert-Bench found agents built playable foundations better than they verified runtime behavior.'
+    },
+    {
+        setup: 'Analysts of varying experience checked AI-generated data analyses in two 2024 qualitative studies.',
+        question: 'How did the experienced analysts approach their checks?',
+        a: 'Trusted the output',
+        b: 'Read the prose',
+        c: 'Planned them systematically',
+        e: 'Skipped the data',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Systematic Analysts'],
+        explanation: 'People checking an AI-generated analysis checked the data as much as the code, comparing results with values they already knew and inspecting intermediate tables. Experienced analysts planned their checks systematically. These were small qualitative samples with 2023 tools.'
+    },
+    {
+        setup: 'In 2025, 18 users checked LLM data-wrangling scripts. Some saw tests generated from the prompt\'s constraints, shown visually.',
+        question: 'What did those visual tests do for issue detection?',
+        a: 'Made it worse',
+        b: 'Changed nothing',
+        c: 'Improved it',
+        e: 'Blocked it',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Visual Tests'],
+        explanation: 'Tests generated from the prompt\'s constraints and shown visually improved detection of issues in LLM data-wrangling scripts. In a 2022 study, non-programmers who compared the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy. Behavior on concrete inputs is checkable without reading code.'
+    },
+    {
+        setup: 'In 2025, an agent-based tester checked 120 human-built academic websites and filed bug reports.',
+        question: 'What share of its bug reports were false positives?',
+        a: 'About 5 percent',
+        b: 'About 25 percent',
+        c: 'About 85 percent',
+        e: 'About 50 percent',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'False Positives'],
+        explanation: 'The agent tester\'s bug reports on 120 websites were 85 percent false positives. On 102 AI-generated web apps in 2026, every vision-language model tested performed poorly at finding the annotated bugs. Handing the check to an AI testing agent is not yet reliable.'
+    },
+    {
+        setup: 'A 2025 review of 101 practitioner sources looked at who checks the output of vibe coding.',
+        question: 'Who often took over the checking?',
+        a: 'The paid testers',
+        b: 'The code reviewers',
+        c: 'The AI itself',
+        e: 'The security team',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Delegated Back'],
+        explanation: 'Vibe coders mostly verify by running the app. Quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code. A 2025 hackathon also observed limited engagement with engineering practice.'
+    },
+    {
+        setup: 'Production traces of GitHub Copilot from 3.2 million users in June 2026 timed each agent turn and each gap.',
+        question: 'How long did the gaps between turns usually last?',
+        a: 'Milliseconds',
+        b: 'Seconds',
+        c: 'Minutes',
+        e: 'Days',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Gaps Between Turns'],
+        explanation: 'In 2026 agent workloads, agent turns completed quickly, and the gaps between turns were user idle periods of minutes. Production GitHub Copilot traces and 4,300 Claude Code and Codex sessions agree. In 2025 streamed chat sessions, the wait sat with the model instead.'
+    },
+    {
+        setup: 'Developers in thousands of real IDE chat sessions managed what the model could remember as their projects grew.',
+        question: 'Which habit did they use to refresh the context?',
+        a: 'Longer messages',
+        b: 'Bigger models',
+        c: 'New sessions',
+        e: 'Pasted logs',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Fresh Sessions'],
+        explanation: 'Developers in 11,579 Cursor and GitHub Copilot sessions started new sessions to refresh context and kept plans in persistent files. In one 108,000-line build, agents lost coherence across sessions until project knowledge was written down.'
+    },
+    {
+        setup: 'In 2025 live-streamed vibe coding sessions, some participants kept asking for things they had asked for before.',
+        question: 'For them, what share of prompts repeated an earlier intent?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'Nearly 40 percent',
+        e: 'Over 90 percent',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Repeated Intent'],
+        explanation: 'For some participants, nearly 40 percent of prompts repeated an earlier intent, and builders spent over 20 percent of session time waiting for the model. This was one grounded-theory study of 7 sessions and 254 prompts, with the tools that streamers chose in 2025.'
+    },
+    {
+        setup: 'In 2024 and 2025, researchers tested AI design tools and generative website builders, including with a screen reader.',
+        question: 'What did the generated sites and designs ship with?',
+        a: 'Full compliance',
+        b: 'Typo-level issues',
+        c: 'Accessibility failures',
+        e: 'Perfect contrast',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Shipped Sites'],
+        explanation: 'AI design tools and website builders produced contrast, target size and screen reader problems, and 84 percent of ChatGPT-built sites from 88 developers had violations in 2024. LLM-built sites from 20 professional developers in 2026 showed consistent structural failures.'
+    },
+    {
+        setup: 'In 2026, seven models worked on 136 Docker, Compose and Kubernetes deployment tasks.',
+        question: 'Which stage caused the most failures?',
+        a: 'Image naming',
+        b: 'File syntax',
+        c: 'Service readiness',
+        e: 'Port numbering',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Service Readiness'],
+        explanation: 'Seven models resolved 52.9 to 75 percent of deployment tasks in FDE-Bench, with service readiness the largest failure stage. In 2025, six LLMs produced deployable infrastructure templates on the first attempt only 20.8 to 30.2 percent of the time. Going live is a weak step.'
+    },
+    {
+        setup: 'Non-technical users built high-fidelity prototypes by vibe coding in 2025 and 2026. Then the apps needed deploying and maintaining.',
+        question: 'What did those later steps depend on?',
+        a: 'The same prompts',
+        b: 'The users alone',
+        c: 'Technical expertise',
+        e: 'More prototypes',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Maintenance Dependence'],
+        explanation: 'Non-technical users can build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise. A 2026 survey of 85 users with 39 interviews, a 2025 hackathon and a health educator\'s account agree.'
+    },
+    {
+        setup: 'Six AI app builders built multi-role business apps in 2026. Testers scored concurrency, handling many users at once.',
+        question: 'How low did concurrency handling score?',
+        a: 'About 95 percent',
+        b: 'About 60 percent',
+        c: 'About 6 percent',
+        e: 'About 40 percent',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Concurrency'],
+        explanation: 'Six app builder platforms produced polished interfaces over absent or broken backends, and none scored above 60 percent on engineering quality. Concurrency handling fell as low as 6 percent. The authors call the results descriptive of their sample.'
+    },
 ];
 
 export default seniorQuestions;

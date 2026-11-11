@@ -327,6 +327,204 @@ const staffQuestions = [
         tags: ['Prototype to Production', 'Platform Baseline'],
         explanation: 'With deployment abstracted away, GPT-4o built and deployed working code for 71.47 percent of the prompts, against 88.99 percent for humans. The existing LLM app platform reached 14.55 percent on the same prompts. This is one 2025 study.'
     },
+    {
+        setup: 'A 2024 survey of 2,692 Norwegian students compared how often men and women used AI chatbots.',
+        question: 'How did the men\'s chatbot use compare?',
+        a: 'Less often',
+        b: 'Exactly equal',
+        c: 'More often',
+        e: 'Only for essays',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Chatbot Use'],
+        explanation: 'In 2024, men among 2,692 Norwegian students used chatbots more often and for more kinds of task. At a large 2025 hackathon, women used generative AI less than men for coding, prototyping and API integration. Both studies measured self-reported use, not build outcomes.'
+    },
+    {
+        setup: 'A hiring manager plans to pick AI builders by their general AI familiarity scores.',
+        question: 'What does the evidence say that score predicts?',
+        a: 'Prompt quality',
+        b: 'Build speed',
+        c: 'Very little',
+        e: 'Code security',
+        mmr: 400,
+        tags: ['Builders & Skills', 'AI Familiarity'],
+        explanation: 'General AI familiarity did not predict success with LLM tools, but knowing how the models work did. Knowledge of AI technology predicted prompt quality where overall AI literacy did not. These are three small studies, one a 2026 preprint.'
+    },
+    {
+        setup: 'Blind and low-vision software professionals were compared with sighted colleagues using AI code assistants in 2025.',
+        question: 'How exposed were they to hallucinations?',
+        a: 'Less exposed',
+        b: 'Equally exposed',
+        c: 'More exposed',
+        e: 'Not exposed',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Hallucination Exposure'],
+        explanation: 'Blind and low-vision programmers gained speed and access, and they were more exposed to hallucinations than sighted colleagues. They also struggled to convey intent, to interpret output across views, and with floods of suggestions. Three 2025 studies agree.'
+    },
+    {
+        setup: 'In 2026 team experiments, student teams differed in teamwork strength and in access to generative AI.',
+        question: 'Which mattered more for the teams\' results?',
+        a: 'AI access',
+        b: 'Equal weight',
+        c: 'Strong teamwork',
+        e: 'Neither factor',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Team Experiments'],
+        explanation: 'Strong teamwork beat AI access in team experiments, and hackathon success depended on team structure and communication, not computational expertise. In ten design teams, the technically stronger teams used AI for technical support. These are teams, not solo builders.'
+    },
+    {
+        setup: 'In 2026, E2E-SWE measured whole-repository first-try pass rates for 13 frontier models.',
+        question: 'How wide was the spread between models?',
+        a: 'Within 2 points',
+        b: 'About 10 points',
+        c: 'Over 50 points',
+        e: 'Under 1 point',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Model Spread'],
+        explanation: 'Across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent. In ViBench no open-weight model passed 12 percent first time, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. The model tier decides much of the outcome.'
+    },
+    {
+        setup: 'SWE-Bench Mobile in 2026 ran 22 agent and model configurations on mobile app tasks.',
+        question: 'How much did agent design alone move results?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'Up to 6x',
+        e: 'About 1.1x',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Agent Design'],
+        explanation: 'In SWE-Bench Mobile, the best of 22 configurations reached 12 percent, with up to a sixfold gap from agent design. In AppForge the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built far more often than they completed the task.'
+    },
+    {
+        setup: 'In 2026, 18 agents built whole finance spreadsheet models from requests, judged against professional modeling standards.',
+        question: 'Where did the agents land against those standards?',
+        a: 'Exceeded standards',
+        b: 'Met standards',
+        c: 'Fell short',
+        e: 'Set new standards',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Modeling Standards'],
+        explanation: 'Agents that build a whole spreadsheet model from a request fell short of professional modeling standards in WorkstreamBench, and the result degraded once the model chained more than a few calculations. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments points the same way.'
+    },
+    {
+        setup: 'An engineering lead assumes that developers who chat with Cursor or Copilot check the AI\'s outputs themselves.',
+        question: 'What did 11,579 committed sessions show instead?',
+        a: 'Line-by-line review',
+        b: 'Pair checking',
+        c: 'AI delegation',
+        e: 'Formal testing',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Delegated Comprehension'],
+        explanation: 'In 11,579 Cursor and GitHub Copilot sessions from 899 developers, developers delegated diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves. A 2025 grey literature review found vibe coders delegating checks back to the AI too.'
+    },
+    {
+        setup: 'A 2026 study had LLMs generate chart code, and much of it ran without error.',
+        question: 'When did many of the failures become visible?',
+        a: 'At parse time',
+        b: 'During install',
+        c: 'After rendering',
+        e: 'At compile time',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Rendered Charts'],
+        explanation: 'Generated code that runs can still be wrong. In a 2026 chart study, many failures showed only after rendering, and LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time while only 1 of 80 for the hardest prompt was fully correct.'
+    },
+    {
+        setup: 'In 2026, Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash wrote 450 scripts. About 85 percent ran.',
+        question: 'Of the scripts that ran, how many failed silently?',
+        a: 'Almost none',
+        b: 'About 5 percent',
+        c: 'About 45 percent',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Silent Scripts'],
+        explanation: 'About 85 percent of 450 generated scripts ran, and about 45 percent of those failed silently. VISTA found that 13 of 14 systems scored lower on behavior than on visual match, and audited deliveries had unresponsive controls 90.1 percent of the time.'
+    },
+    {
+        setup: 'A team plans to let beginning programmers approve LLM-generated code by reading it.',
+        question: 'How strong a safeguard does the evidence suggest?',
+        a: 'Strong',
+        b: 'Flawless',
+        c: 'Weak',
+        e: 'Unneeded',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Review Safeguard'],
+        explanation: 'Beginning programmers understood what LLM-generated code does in only 32.5 percent of 160 task instances in 2025, with automation bias among the causes. That is code the reader did not write. A review step by readers like these catches little.'
+    },
+    {
+        setup: 'In 2025, 80 CS1 students fixed bugs with GPT-4o help, either baseline or tuned to an expert explanation style.',
+        question: 'Which version did the students prefer?',
+        a: 'Tuned version',
+        b: 'Neither one',
+        c: 'Baseline version',
+        e: 'Compiler output',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Preferred Baseline'],
+        explanation: 'GPT-4o tuned to an expert explanation style sped up novice repair more than baseline GPT-4o, yet students preferred the baseline. Handwritten expert explanations beat GPT-4 in 2024 as well. The task itself affected reruns and failures more than the message style did.'
+    },
+    {
+        setup: 'In 2024, 30 novices used GPT-4o on programming tasks that it could not solve directly.',
+        question: 'What did they rely on instead of debugging?',
+        a: 'Reading docs',
+        b: 'Asking peers',
+        c: 'Prompting again',
+        e: 'Writing tests',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Repeated Prompting'],
+        explanation: 'Thirty novices with GPT-4o in 2024 relied on repeated prompting instead of independent debugging, and 37 students with ChatGPT in 2025 looped on submitting wrong code back to it. Engineering students in 2025 could not find and fix bugs in generated MATLAB code.'
+    },
+    {
+        setup: 'Rewording failed requests recovered most failures on small exercises in 2022 and 2023 studies. A teammate expects the same for whole apps.',
+        question: 'How far does that evidence stretch?',
+        a: 'Any size app',
+        b: 'Complex web tasks',
+        c: 'Small exercises only',
+        e: 'Production systems',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Small Exercises'],
+        explanation: 'Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT reached 97.3 percent of 184 bioinformatics exercises within seven attempts. Researchers wrote the feedback. The gain holds for small exercises, not for whole apps or complex web tasks.'
+    },
+    {
+        setup: 'A 2025 review of 47 sources compared how vibe coding is commonly framed with what recorded sessions show.',
+        question: 'What did it find about the one-prompt framing?',
+        a: 'Rare and accurate',
+        b: 'Common and accurate',
+        c: 'Common, not supported',
+        e: 'Rare, not supported',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'One-Prompt Framing'],
+        explanation: 'A multivocal review of 47 sources to October 2025 names one-shot prompting as the common framing and finds an iterative loop of generation, evaluation and revision in the evidence. Recorded 2025 sessions show cycles of prompting, testing and repair.'
+    },
+    {
+        setup: 'Product teams that vibe code front-end prototypes described what blocks them after the minimum viable product.',
+        question: 'What was their main bottleneck past the MVP?',
+        a: 'Visual polish',
+        b: 'Idea generation',
+        c: 'Backend integration',
+        e: 'Prompt length',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Integration Bottleneck'],
+        explanation: 'Product teams use vibe coding for early front-end prototypes and rarely for production. Integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product. The evidence is interviews with 22 team members in 2025 and a 2026 survey of 85 users.'
+    },
+    {
+        setup: 'Generated service apps grew memory under 48-hour loads. A 2026 study ran human-written versions the same way.',
+        question: 'What did the human-written versions show?',
+        a: 'Flat memory use',
+        b: 'Faster cleanup',
+        c: 'Same aging patterns',
+        e: 'Instant crashes',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Aging Baseline'],
+        explanation: 'Generated service apps that passed their functional tests grew memory steadily in 48- to 50-hour runs. The 2026 study found the same aging patterns in human-written implementations. The lesson is that functional tests miss aging, not that generated code ages worse.'
+    },
+    {
+        setup: 'Domain experts with little coding experience reported building working single-purpose tools fast, such as an omics analysis platform.',
+        question: 'Who evaluated these tools in the case reports?',
+        a: 'Independent auditors',
+        b: 'Randomized trials',
+        c: 'Builders themselves',
+        e: 'Regulatory bodies',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Self-Evaluated Builds'],
+        explanation: 'Domain experts built an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app met all eight requirements in about 13 hours. These 2026 case reports were written and evaluated by the builders, are narrow in scope, and say nothing about long-term upkeep.'
+    },
 ];
 
 export default staffQuestions;

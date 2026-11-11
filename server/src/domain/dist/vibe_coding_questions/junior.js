@@ -332,5 +332,203 @@ const juniorQuestions = [
         tags: ['Prototype to Production', 'Self-Reported Concerns'],
         explanation: 'Motivated by speed, vibe coders report reliability and maintainability concerns about what they built. The evidence is self-report from practitioner accounts and a multivocal review, not measurement.'
     },
+    {
+        setup: 'A 2026 dataset of open-source coding agent sessions recorded how much of the committed code the agent wrote.',
+        question: 'How often did the agent write nearly all of it?',
+        a: 'About 5 percent',
+        b: 'About 90 percent',
+        c: 'About 40 percent',
+        e: 'Under 1 percent',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Who Writes'],
+        explanation: 'In almost 18,000 open-source sessions, most of them Claude Code, the agent wrote virtually all committed code in 41 percent of sessions, and the human wrote all of it in 25 percent. Use was bimodal, not a smooth blend. The sample is open-source developers only.'
+    },
+    {
+        setup: 'In 2024, nine code models received the same programming requests in English and in Chinese.',
+        question: 'How did the Chinese requests change first-try success?',
+        a: 'Raised it',
+        b: 'Left it alone',
+        c: 'Lowered it',
+        e: 'Doubled it',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Non-English Requests'],
+        explanation: 'Chinese instructions cut first-try pass rates by at least 13 percent across nine code models in 2024. The cost shrinks with current commercial models: GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage in 2026. These are function-level benchmarks.'
+    },
+    {
+        setup: 'A 2025 study rewrote 164 programming prompts at several levels of English proficiency and ran them on several models.',
+        question: 'Which level of English gave the most correct code?',
+        a: 'Basic English',
+        b: 'Any level',
+        c: 'Advanced English',
+        e: 'Intermediate English',
+        mmr: 100,
+        tags: ['Builders & Skills', 'English Proficiency'],
+        explanation: 'Prompts written at a higher English proficiency gave more correct code with every model tested. In a preregistered 2026 study of 100 students, writing skill predicted vibe coding performance too, but CS achievement carried about twice the unique variance. Clear writing helps, and it does not replace programming knowledge.'
+    },
+    {
+        setup: 'In 2025, Claude 3.7 Sonnet worked through 50 web projects, each a sequence of 20 development tasks.',
+        question: 'How often did it solve a task first time?',
+        a: 'About 90 percent',
+        b: 'About 60 percent',
+        c: 'About 25 percent',
+        e: 'Under 2 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Project Tasks'],
+        explanation: 'On Web-Bench, Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. WebGen-Bench found that the best agent and model pairing passed 27.8 percent of test cases on websites built from scratch. Frontier rates in 2026 are higher and still far from reliable.'
+    },
+    {
+        setup: 'You plan to have a model generate a backend, and you can still choose the web framework.',
+        question: 'Which choice gives the generated backend the best odds?',
+        a: 'Rarely used one',
+        b: 'Convention-heavy one',
+        c: 'Popular minimal one',
+        e: 'Brand-new one',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Framework Choice'],
+        explanation: 'Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. In BaxBench in 2025, OpenAI o1 was best at 62 percent correct across 392 tasks, and a 2026 study in eight frameworks found mid-tier models did well on Flask and worse on Django.'
+    },
+    {
+        setup: 'In 2026, KOCO-BENCH tested coding agents on project tasks in specialized domains. Claude Code was the best agent.',
+        question: 'How did Claude Code score on those tasks?',
+        a: 'About 95 percent',
+        b: 'About 75 percent',
+        c: 'About a third',
+        e: 'Under 1 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Domain Projects'],
+        explanation: 'The best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks in 2026. Across 12 application domains, the top general-domain models did not consistently lead either. A model\'s general coding rank says little about a specialized framework.'
+    },
+    {
+        setup: 'In 2024, models such as GPT-4o turned screenshots of web pages into code. Researchers compared each result with the original.',
+        question: 'What went wrong most often in the generated pages?',
+        a: 'Slow loading',
+        b: 'Server errors',
+        c: 'Misplaced elements',
+        e: 'Broken links',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Visual Elements'],
+        explanation: 'Screenshot-to-page generation fails mostly on the visual elements themselves: models omit, distort and misplace them. Judges found GPT-4V pages fit to replace the original in 49 percent of cases, and interactive behavior came out worse than the static page.'
+    },
+    {
+        setup: 'You must check an AI-generated spreadsheet analysis, and you cannot read the code behind it.',
+        question: 'Which presentation should you ask the tool for?',
+        a: 'Raw code dump',
+        b: 'Longer chat reply',
+        c: 'Step-by-step trace',
+        e: 'Single final number',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Step Traces'],
+        explanation: 'Breaking AI-generated analysis into visible steps, helper columns or visual traces of the code made errors easier to find than a chat reply with raw code. These were four small studies of research prototypes from 2023 to 2025, and step formatting helped business users only partly.'
+    },
+    {
+        setup: 'A 2026 analysis of 300 generated user interfaces found violations that automated syntax checkers cannot see.',
+        question: 'Which example of such a violation did it give?',
+        a: 'Missing closing tags',
+        b: 'Duplicate element IDs',
+        c: 'Meaningless alt text',
+        e: 'Invalid color codes',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Alt Text'],
+        explanation: 'Three hundred UIs from three commercial models held 541 semantic violations, such as alt text that describes nothing, which syntactic checkers cannot see. A 2025 expert review of ChatGPT and Claude output found semantic barriers that persisted. Passing an automated check is not the same as working for a screen reader user.'
+    },
+    {
+        setup: 'Business users were warned that AI errs, and still missed critical flaws in AI-generated analyses.',
+        question: 'What did spotting many of those flaws require?',
+        a: 'Advanced programming skill',
+        b: 'Being warned first',
+        c: 'Little technical knowledge',
+        e: 'Statistics training',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Warned Users'],
+        explanation: 'Business users told repeatedly that the AI errs still missed critical flaws in its analyses, and many of those flaws needed no technical knowledge to spot. Knowing that AI makes mistakes did not turn them into reliable checkers. Step-by-step reformatting helped only partly.'
+    },
+    {
+        setup: 'Students built a frontend using only LLM-written code. Those who asked it to fix errors more often ended with runnable code.',
+        question: 'How did prior knowledge change that link?',
+        a: 'Reversed it',
+        b: 'Doubled it',
+        c: 'Changed nothing',
+        e: 'Erased it',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Prior Knowledge'],
+        explanation: 'Students restricted to LLM-written code on a frontend framework were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge. This is one 2025 study, and models were not compared.'
+    },
+    {
+        setup: 'Beginning coders kept adding to a prompt that produced wrong code. Writing a fresh prompt was another option.',
+        question: 'Which approach would often have worked better?',
+        a: 'More detail',
+        b: 'Same prompt',
+        c: 'Fresh prompt',
+        e: 'Pasted error',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Fresh Start'],
+        explanation: 'Beginning coders kept extending a failing prompt even when a fresh one would have worked better, and their prompting did not improve during the study. More than 900 CS1 students whose prompts failed clarified their intent instead of tracing the code or the failing tests.'
+    },
+    {
+        setup: 'Builders tried to fix broken vibe-coded apps, and prompting alone did not get them there.',
+        question: 'What did the fixing pull them back into?',
+        a: 'Visual design',
+        b: 'Market research',
+        c: 'Manual programming',
+        e: 'Team meetings',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Manual Practice'],
+        explanation: 'Builders describe prompt-only fixing as a roll of the dice. Debugging pulled them back into programming concepts and manual practice, even a non-programmer building a 3D simulator with Cursor. Three 2025 studies agree, and the models were not named.'
+    },
+    {
+        setup: 'In 2025, 355 introductory students mixed prompting an AI with editing code by hand.',
+        question: 'How large was a typical manual edit?',
+        a: 'A full rewrite',
+        b: 'A whole file',
+        c: 'A single line',
+        e: 'A new module',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Edit Size'],
+        explanation: 'Across 13,305 interactions, students moved from prompting to manual editing as tasks got harder, and most edits were short last-mile repairs, often a single line. A 2025 framework analysis named the decision of when to edit by hand a core vibe coding skill.'
+    },
+    {
+        setup: 'Twelve novices used Wix ADI, an AI full-site generator, on onboarding tasks and then on customization tasks.',
+        question: 'How many completed the hardest customization task?',
+        a: 'Nearly all',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'None of them',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Customization Tasks'],
+        explanation: 'With Wix ADI and eye tracking in 2025, twelve novices finished onboarding, and completion fell to 67 and then 33 percent as the work moved to customization. A 2026 mixed-methods study found non-technical users blocked past prototyping as well.'
+    },
+    {
+        setup: 'In 2025, five AI design tools generated user interfaces, with and without an explicit request for accessibility.',
+        question: 'How did the request change their compliance?',
+        a: 'Full compliance',
+        b: 'Halved violations',
+        c: 'Negligible gain',
+        e: 'Major improvement',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Design Tools'],
+        explanation: 'Across five AI design tools in 2025, asking for accessibility in the prompt did not improve compliance with WCAG 2.1, the web accessibility guidelines. With ChatGPT and Claude it reduced violations, but semantic barriers persisted. A prompt request is not an accessibility check.'
+    },
+    {
+        setup: 'GitHub Copilot suggested manual accessibility steps, such as replacing placeholder alt text, to developers without accessibility training.',
+        question: 'What did those developers usually do with the steps?',
+        a: 'Completed them all',
+        b: 'Asked for more',
+        c: 'Skipped them',
+        e: 'Automated them',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Suggested Steps'],
+        explanation: 'Developers without accessibility training rarely asked GitHub Copilot for accessible code, and they skipped the manual steps it suggested, such as replacing placeholder alt text. Two studies by one research group, in 2024 and 2025, found this. It gives one cause for the accessibility failures in prompt-built sites.'
+    },
+    {
+        setup: 'Non-technical users sent real requests to a platform where GPT-4o built and deployed the code. Human developers handled the same requests.',
+        question: 'How did GPT-4o compare with the humans?',
+        a: 'Far ahead',
+        b: 'Dead even',
+        c: 'Clearly behind',
+        e: 'Slightly ahead',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Human Baseline'],
+        explanation: 'With deployment abstracted away, GPT-4o built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans. An existing LLM app platform reached 14.55 percent on the same prompts. This is one 2025 study.'
+    },
 ];
 exports.default = juniorQuestions;

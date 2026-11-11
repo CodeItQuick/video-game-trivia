@@ -22876,8 +22876,49 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-470 · Grow the Vibe Coding bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-468
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 112 to 184.** The floor is ratcheted from 21 to 36. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 9 | 9 | 9 | 9 | 36 |
+| Whole-App Generation | 8 | 9 | 9 | 12 | 38 |
+| Checking Unread Code | 9 | 9 | 9 | 9 | 36 |
+| Iteration & Repair | 10 | 10 | 9 | 8 | 37 |
+| Prototype to Production | 10 | 9 | 10 | 8 | 37 |
+
+**Zero empty cells of 20, floor 36, tier spread 1.00x.** Each cell took about
+a quarter of its remaining gap to 20. Each of the 56 claims at one question
+now keys a second. The other 16 questions key a claim a third time: `-02`,
+`-06`, `-07`, `-08`, `-10`, `-12`, `-19`, `-21`, `-22`, `-23`, `-24`, `-25`,
+`-29`, `-31`, `-33` and `-35`, each on a facet that its first two questions
+do not ask. Of the 84 keyable claims, 68 key two questions and 16 key three,
+and `claim-usage.mjs` reports zero at the ceiling in every line. The three
+16-claim lines sit at two or three a claim. **6 new questions record a
+folklore distractor:** `-54` for the first time, on junior `#38`, then `-26`,
+`-30`, `-34`, `-64` and `-66`. All 11 live folklore rows now serve a question.
+
+**The scripts ran the round.** The scratch builder flagged 8 drafts before the
+append: 2 stems over 10 words, 2 option shapes, 3 `c` openings and 1 long `c`.
+All were fixed in the draft. The first gate run after the append flagged mid
+`#42`, where `About 1.1 times` and `About 11 times` read as one answer, 4
+pairs that may ask the same thing, and 2 stems with 2 commas or clauses. The
+tree was reverted, the drafts were fixed, and the round was appended again.
+One pair stayed, mid `#37` against staff `#20` on `-101`, because the setups
+shared their wording. A new setup cleared it on a third append from a clean
+tree. QUIZ-296 did not fire. `level-answers.mjs` was not needed. Length, short
+form, friction, parallelism and stems read 0 on all 184 questions, and no file
+holds an em or en dash. The hand read changed one thing: mid `#33`, keyed to
+`-43`, cited the Claude 3.7 Sonnet rate that belongs to `-41`, and now gives
+only the Web-Bench and RAL-Bench findings that `-43` holds. Entry diff **72
+added, 0 changed, 0 removed**.
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-468 apply, less the
@@ -26142,7 +26183,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
