@@ -22738,8 +22738,14 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-475 · Hold the Agent Specs & Planning tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-474
+
+**Shipped:** 2026-11-11. `domain/tests/agent-specs-bank.test.ts`, six tests:
+two tags, a known category, the category first only, no empty category, a
+floor of 3 and the tiers within a tenth. No-empty-cell is left for QUIZ-481.
+Domain 642 passing, and the domain linter reports 0 errors.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 `domain/tests/agent-specs-bank.test.ts`, modelled on
@@ -25895,7 +25901,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
-| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
 | QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
