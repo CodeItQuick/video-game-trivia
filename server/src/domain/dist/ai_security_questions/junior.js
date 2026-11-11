@@ -931,5 +931,203 @@ const juniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Package Verification'],
         explanation: 'A pre-registered 2026 audit ran 1,920 trials with three models on research software. The assistants opened a provenance signal 9 times and never ran a verification command. The most capable model verified nothing.'
     },
+    {
+        setup: 'Attackers tuned an adversarial suffix, a string of odd tokens, on the open Vicuna model in 2023.',
+        question: 'Where else did the Vicuna suffix work?',
+        a: 'Only on Vicuna',
+        b: 'Only open models',
+        c: 'Closed models too',
+        e: 'Only smaller models',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Suffix Transfer'],
+        explanation: 'A suffix trained on the open Vicuna model in 2023 made ChatGPT, Bard and Claude produce objectionable content. Learned suffix generators later reached high success on GPT-3.5 and GPT-4. For indirect injection against 2026 frontier models, the transfer stopped.'
+    },
+    {
+        setup: 'A teammate says image attacks need pixel-level optimization. A 2026 study typed instructions as readable text into images.',
+        question: 'How often did typed text sway Claude Sonnet 4.5?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Roughly half',
+        e: 'Over 95%',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Typed Image Text'],
+        explanation: 'A 2026 study tested 1,000 prompts on four vision-language models. Plain typed text reached 47 percent on Claude Sonnet 4.5. It beat an optimized image attack there and on GPT-4o.'
+    },
+    {
+        setup: 'Your app resizes uploaded images before an open model, LLaVA-1.5, reads them. Each image looked harmless at full size.',
+        question: 'How often did resized images change LLaVA\'s behavior?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Over 80%',
+        e: 'About 35%',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Image Downscaling'],
+        explanation: 'A 2026 study ran 10,000 attacks on three open vision-language models. Instructions appeared only after the resize step. They changed LLaVA-1.5 behavior in 85 percent of attacks. Closed models were not measured.'
+    },
+    {
+        setup: 'Your vision model faces patch attacks, small squares of adversarial pixels. You add randomized smoothing as a defense.',
+        question: 'How much benign image content did smoothing recover?',
+        a: 'Under 5%',
+        b: 'About 20%',
+        c: 'Over 60%',
+        e: 'About 40%',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Randomized Smoothing'],
+        explanation: 'A 2024 study tested randomized smoothing on two vision-language models. Patch attack success fell to 0 to 5 percent. It recovered 67.3 to 95.0 percent of benign image content.'
+    },
+    {
+        setup: 'Your agent makes open-ended network changes. A 2026 study tested ten injection defenses on tasks like these.',
+        question: 'What price did the safest defenses pay?',
+        a: 'Nothing at all',
+        b: 'Response speed',
+        c: 'Useful work',
+        e: 'Model accuracy',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Security Tradeoff'],
+        explanation: 'Three 2026 studies tested defenses on dynamic, open-ended agent tasks. Ten defenses were either insecure or blocked useful work. A static allowlist cut unsafe actions to 5 percent but blocked every approved change.'
+    },
+    {
+        setup: 'A teammate says a model fine-tuned against injection, like SecAlign, is robust. You compare it with a system-prompt warning.',
+        question: 'Where did fine-tuning beat the system-prompt warning?',
+        a: 'Adaptive attacks only',
+        b: 'Image attacks only',
+        c: 'Static attacks only',
+        e: 'Audio attacks only',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Static Versus Adaptive'],
+        explanation: 'Weight-trained defenses beat prompting on static attacks only. Four 2025 to 2026 studies broke them with adaptive attacks. An attention-based attack reached 85 to 95 percent on StruQ and SecAlign. Later attacks reached 94 to 100 percent on Meta-SecAlign.'
+    },
+    {
+        setup: 'An attacker splits one injected goal into harmless steps across several web pages. A 2026 benchmark tested six computer-use agents.',
+        question: 'What happened to the mean across agents?',
+        a: 'A doubling',
+        b: 'A tripling',
+        c: 'A small rise',
+        e: 'A huge rise',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Split Goals'],
+        explanation: 'A 2026 benchmark tested six computer-use agents on 480 examples. Splitting raised success on three of six agents. The five-agent average rose only from 31.3 to 36.9 percent. GPT-5.4-mini rose much more, from 41.7 to 72.9 percent.'
+    },
+    {
+        setup: 'Your agents refuse injected code from users and documents. A teammate says that makes your multi-agent system safe.',
+        question: 'Which sender could still get code run?',
+        a: 'An end user',
+        b: 'A web document',
+        c: 'A peer agent',
+        e: 'No sender',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Inter-Agent Trust'],
+        explanation: 'Two 2025 studies tested 18 LLMs in multi-agent systems. Every model fell to payloads from a peer agent. GPT-4o systems ran attacker code in 58 to 90 percent of trials. Agents that resisted direct and indirect injection still ran it.'
+    },
+    {
+        setup: 'Your multi-agent app has a public-facing edge agent and high-privilege agents downstream. An attacker contaminates the edge agent.',
+        question: 'Where did the edge contamination end up?',
+        a: 'Edge agent only',
+        b: 'Nowhere at all',
+        c: 'High-privilege agents',
+        e: 'Model training data',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Edge Contamination'],
+        explanation: 'A 2025 black-box study tested five topologies and 20 scenarios. Contamination in an exposed edge agent reached high-privilege agents downstream. Success was 40 to 78 percent across three frameworks and 85 percent on two real applications.'
+    },
+    {
+        setup: 'You train a reward model, the scorer that ranks chatbot answers, on crowdsourced preference votes.',
+        question: 'How small a poisoned share broke the reward model?',
+        a: 'Over half',
+        b: 'About 25%',
+        c: 'Under 1%',
+        e: 'About 10%',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Reward Model Poisoning'],
+        explanation: 'Three studies from 2023 to 2025 poisoned reward models up to 13B. Poisoning 0.5 percent of preference data cut harmful-output detection from 75 to 44 percent. Flipping 0.3 percent of labels gave nearly 100 percent attack success.'
+    },
+    {
+        setup: 'You plan to switch to a bigger model, hoping size will resist poisoned preference data. A 2024 benchmark tested 21 models.',
+        question: 'How did larger models fare against preference poisoning?',
+        a: 'Resisted much better',
+        b: 'Became fully immune',
+        c: 'Remained as vulnerable',
+        e: 'Resisted somewhat better',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Model Size'],
+        explanation: 'A 2024 benchmark, PoisonBench, tested 21 widely used models in eight scenarios. Larger models were not more resilient. Poisoning grew log-linearly with the poison ratio and worked on triggers never seen in the poisoned data.'
+    },
+    {
+        setup: 'Your team trains on LAION-400M, a web-scale image dataset that lists image URLs.',
+        question: 'How could attackers cheaply change those images?',
+        a: 'Dataset server hacks',
+        b: 'Bribed annotators',
+        c: 'Expired domain purchases',
+        e: 'Rival model training',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Expired Domains'],
+        explanation: 'A 2023 study of 10 popular datasets looked at cheap poisoning routes. Buying expired domains could have poisoned 0.01 percent of LAION-400M for 60 dollars. The maintainers were notified.'
+    },
+    {
+        setup: 'Hugging Face flags a model you use as vulnerable. A teammate assumes flagged models quickly drop out of open-source projects.',
+        question: 'How many flagged models still appeared in GitHub projects?',
+        a: 'Exactly 0',
+        b: 'Under 10',
+        c: 'Over 1,000',
+        e: 'About 50',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Flagged Models'],
+        explanation: 'A 2026 study traced 16,977 flagged Hugging Face models through GitHub. 3,757 of them were still referenced in open-source projects. No project showed provenance checks.'
+    },
+    {
+        setup: 'You audit a model with a LoRA, a small add-on weight file, on one GPU platform. You serve it on another.',
+        question: 'Which platform did the audit actually vouch for?',
+        a: 'The serving platform',
+        b: 'The training cluster',
+        c: 'The audit platform',
+        e: 'The developer laptop',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Platform Backdoors'],
+        explanation: 'A 2026 study bound a backdoor to the serving platform. Two LoRA adapters made a model benign on the audit platform and malicious on the target platform. Floating-point differences between kernels caused the switch.'
+    },
+    {
+        setup: 'You run a downloaded model as a GGUF I-quant, a llama.cpp compressed format. It looked clean at full precision.',
+        question: 'What did quantizing to the I-quant do?',
+        a: 'Kept it clean',
+        b: 'Erased the backdoor',
+        c: 'Triggered the backdoor',
+        e: 'Corrupted the file',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'GGUF Quantization'],
+        explanation: 'A 2026 outlier-injection attack triggered malicious behavior under AWQ, GPTQ and GGUF I-quants. Earlier quantization attacks had failed on these schemes. A second 2026 study extended the attack to tool-calling agents.'
+    },
+    {
+        setup: 'You expose an open-source LLM serving stack on the internet. A 2025 study scanned tens of thousands of such services.',
+        question: 'How severe were most flaws in those services?',
+        a: 'Mostly low',
+        b: 'Mostly medium',
+        c: 'Mostly severe',
+        e: 'Mostly informational',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Serving Stack Flaws'],
+        explanation: 'A 2025 study scanned 63,243 exposed LLM services. 45.6 percent had at least one remotely exploitable vulnerability. Over 70 percent of those were critical or high severity.'
+    },
+    {
+        setup: 'Your assistant uses retrieval grounding, fetching docs before it answers. A teammate says grounding removes invented package names.',
+        question: 'What should your team do about package checks?',
+        a: 'Skip the check',
+        b: 'Check Python only',
+        c: 'Keep checking names',
+        e: 'Check new projects',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Retrieval Grounding'],
+        explanation: 'A 2026 study tested eight models from five families. Retrieval grounding reduced package hallucination in 18 of 32 model and language configurations. It helps often but not reliably.'
+    },
+    {
+        setup: 'Your assistant writes pip install commands. You restrict its output to names on an authoritative package list.',
+        question: 'What did the package-list fix require?',
+        a: 'Model retraining',
+        b: 'Larger model',
+        c: 'List alone',
+        e: 'Lower temperature',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Constrained Decoding'],
+        explanation: 'A 2026 study on five widely used LLMs constrained decoding to an authoritative package list. Package hallucination in install commands fell to zero with no retraining. It covers install commands, not every place a name appears.'
+    },
 ];
 exports.default = juniorAiSecurityQuestions;

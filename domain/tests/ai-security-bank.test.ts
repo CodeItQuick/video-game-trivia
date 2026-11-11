@@ -66,7 +66,9 @@ describe('the floor under each AI Security category', () => {
     // QUIZ-457 raised it to 29, the size of the same two lines after round 2.
     // QUIZ-458 raised it to 41, the size of the same two lines after round 3.
     // QUIZ-459 raised it to 53, the size of the same two lines after round 4.
-    const QUESTIONS_PER_CATEGORY = 53;
+    // QUIZ-460 raised it to 66, the size of Injection Defenses and
+    // Hallucinated Packages at 400.
+    const QUESTIONS_PER_CATEGORY = 66;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

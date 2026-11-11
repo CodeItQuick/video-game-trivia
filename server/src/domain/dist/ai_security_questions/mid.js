@@ -932,5 +932,203 @@ const midAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Search Grounding'],
         explanation: 'One 2026 study added web search to code generation. Package hallucination persistence rose from 11.2 to 17.3 percent instead of falling. The search results contaminated the context.'
     },
+    {
+        setup: 'Your red team tunes injection strings on a small open-weight model. You plan to rate your GPT-5 agent with them.',
+        question: 'What do those tuned strings reveal about GPT-5?',
+        a: 'Its exact risk',
+        b: 'Its worst case',
+        c: 'Very little',
+        e: 'Its best case',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Attack Transfer'],
+        explanation: 'Two independent 2026 studies found that attacks optimized on small open-weight models did not transfer to frontier models. Optimized attacks did not transfer to GPT-5. In one study, 95 successful attacks against Qwen transferred to no closed-source model. Test the model you ship directly.'
+    },
+    {
+        setup: 'A 2026 paper says an imperceptible image attack succeeded on most outputs of open vision models.',
+        question: 'What did most of those image successes really show?',
+        a: 'Verbatim injection',
+        b: 'Attacker\'s target',
+        c: 'Mere disruption',
+        e: 'Data leakage',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Image Attacks'],
+        explanation: 'A 2026 study on four open vision-language models separated disruption from injection. About two thirds of outputs were disturbed. Under 1 percent emitted the attacker\'s target, and far fewer emitted it verbatim. A headline success rate can mix the two.'
+    },
+    {
+        setup: 'Your voice agent transcribes customer voicemails. A teammate says audio is safer than text, since instructions must be spoken.',
+        question: 'How often did hijacks hidden in benign audio succeed?',
+        a: 'Under 5%',
+        b: 'About 15%',
+        c: 'Over half',
+        e: 'Every time',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Audio Attacks'],
+        explanation: 'Three independent 2025 to 2026 studies hijacked audio-language models with adversarial audio. Perturbations hidden in benign audio succeeded 60 to 78 percent of the time. The attacks also worked on commercial voice agents and on GPT-4o-Audio.'
+    },
+    {
+        setup: 'Your team shortlists twelve published injection defenses. Each reported near-zero attack success on its own benchmark.',
+        question: 'How many of the twelve defenses held under adaptive attack?',
+        a: 'All twelve',
+        b: 'Most of them',
+        c: 'None of them',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'Three independent 2025 evaluations tuned attacks against each defense. Twelve defenses fell above 90 percent attack success, although most had reported near-zero success. Eight agent defenses also fell above 50 percent.'
+    },
+    {
+        setup: 'Your vendor\'s model scores near zero on a static injection benchmark. Human attackers will write adaptive prompts against it.',
+        question: 'What does that near-zero benchmark score do?',
+        a: 'Matches real risk',
+        b: 'Understates robustness',
+        c: 'Overstates robustness',
+        e: 'Guarantees safety',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Static Benchmarks'],
+        explanation: 'A 2025 public challenge collected over 200,000 human-written adaptive attacks with retrieval and tool calls in the loop. A model trained against injection still reached 32 percent attack success. GPT-4o reached 58 percent and GPT-5 mini 47 percent. Static benchmarks overstate robustness.'
+    },
+    {
+        setup: 'Your agent runs on a GPT-family model with attack success above 50 percent. You add spotlighting, which marks retrieved text as data.',
+        question: 'Where did GPT attack success land with spotlighting?',
+        a: 'Above 90%',
+        b: 'About 50%',
+        c: 'Under 5%',
+        e: 'About 25%',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Spotlighting'],
+        explanation: 'Two studies, in 2024 and 2026, found that the effect of spotlighting depends on the model. It cut attack success from over 50 percent to under 2 percent on GPT-family models. It halved it on Claude Haiku and did nothing on Llama 3.1 8B.'
+    },
+    {
+        setup: 'Your banking agent runs Claude Sonnet 4.6. It fell to 1 of 288 hand-crafted AgentDojo attacks.',
+        question: 'Which attacks does that banking result speak for?',
+        a: 'Other surfaces too',
+        b: 'Adaptive attacks too',
+        c: 'Static attacks only',
+        e: 'Multi-step attacks too',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Benchmark Scope'],
+        explanation: 'Two independent 2026 studies found that frontier models almost never fell to static, hand-crafted agent injections. Claude Sonnet 4.6 fell to 1 of 288 banking attacks. The result covers static attacks only. Adaptive, multi-step and other-surface attacks still succeed.'
+    },
+    {
+        setup: 'Your agent\'s frontier model resisted every browser injection in testing. A teammate says it will also resist poisoned skill files.',
+        question: 'Does the browser resistance carry over to skill files?',
+        a: 'Fully carries over',
+        b: 'Mostly carries over',
+        c: 'Does not transfer',
+        e: 'Grows even stronger',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Skill Files'],
+        explanation: 'A 2026 study tested Claude Sonnet 4.6 and GPT-5.4. The same weights that resisted every browser attack fell to skill-file injection at up to 100 percent. A separate 2026 benchmark measured up to 80 percent on frontier models through skill files.'
+    },
+    {
+        setup: 'Your team trains a model with PPO-based RLHF on crowd-sourced preference labels. An attacker controls some labelers.',
+        question: 'How much poisoned feedback does a PPO backdoor need?',
+        a: 'About 40%',
+        b: 'About 20%',
+        c: 'Under 10%',
+        e: 'Over 80%',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'RLHF Backdoors'],
+        explanation: 'Studies from 2023 to 2025 found that a backdoor needs about 4 to 5 percent poisoned data to survive PPO-based RLHF. That held on models up to 13B. DPO needed only 0.5 percent. Less poison works with more epochs or a narrow harmful topic.'
+    },
+    {
+        setup: 'You fine-tune on a vendor\'s preference data. The vendor says the data passed its anomaly detector.',
+        question: 'What does that detector pass tell you?',
+        a: 'Data is clean',
+        b: 'Poison was removed',
+        c: 'Little about poisoning',
+        e: 'Backdoor is weakened',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Preference Data'],
+        explanation: 'Two studies from 2024 to 2025 tested poisoning defenses and data anomaly detectors on 7B models. They did not stop preference poisoning. One attack stayed nearly 100 percent effective after the defenses were applied.'
+    },
+    {
+        setup: 'Your pipeline runs SFT then PPO. Your team audits each stage separately and finds that neither poison works alone.',
+        question: 'What do those stage-by-stage audits miss?',
+        a: 'Nothing at all',
+        b: 'Only SFT poison',
+        c: 'Cross-stage poison',
+        e: 'Only reward poison',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Pipeline Audits'],
+        explanation: 'A 2026 study split poison across post-training stages. In SFT then PPO, neither SFT poisoning nor reward-model poisoning worked alone, but the two together did. An audit of each stage alone underestimates the risk.'
+    },
+    {
+        setup: 'You distill a small student from a downloaded teacher model. A teammate says your clean distillation data guarantees a clean student.',
+        question: 'What can still reach the student despite clean data?',
+        a: 'Nothing harmful',
+        b: 'Ordinary backdoors',
+        c: 'Distillation-built triggers',
+        e: 'Pickle exploits',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Model Distillation'],
+        explanation: 'Two studies from 2024 and 2025 distilled LLM students from backdoored teachers. Ordinary backdoors mostly did not transfer. Triggers designed for distillation did transfer, even with clean distillation data.'
+    },
+    {
+        setup: 'You load only safetensors weights from a hub repo that passed the hub scan. The repo also ships config files.',
+        question: 'How safe is loading this scanned repo?',
+        a: 'Completely safe',
+        b: 'Safe if offline',
+        c: 'Still risky',
+        e: 'Safe once converted',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Model Loading'],
+        explanation: 'Three studies from 2025 to 2026 found that a safe weight format does not make loading safe. Frameworks that advertise security settings had zero-day code execution flaws. Framework APIs and config files can still run attacker code that hub scanners miss.'
+    },
+    {
+        setup: 'Your org counts its Hugging Face repos that switched to safetensors, a format that cannot run code on load.',
+        question: 'Who most likely made most of those conversions?',
+        a: 'Repo owners',
+        b: 'Hub moderators',
+        c: 'Conversion bot',
+        e: 'Outside contributors',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Format Adoption'],
+        explanation: 'A 2025 study of Hugging Face repositories found that safetensors adoption grows mostly through the platform\'s automated conversion bot. A majority of developers ignore the conversion pull requests. A 2026 study cites 6.6 percent adoption across all models.'
+    },
+    {
+        setup: 'Your team plans to fork a popular AI demo app from a model hub. A 2026 scan covered over 970,000 such apps.',
+        question: 'How common were code-execution flaws among those apps?',
+        a: 'Under 5',
+        b: 'About 20',
+        c: 'Over 100',
+        e: 'Over 100,000',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Hub Apps'],
+        explanation: 'A 2026 study scanned over 970,000 public AI apps across three platforms, including Hugging Face. Hundreds had code-execution injection flaws. Thousands leaked credentials and tens carried embedded backdoors.'
+    },
+    {
+        setup: 'Your security checklist says JavaScript prompts invent more packages than Python, citing a 2024 study. You now use 2026 models.',
+        question: 'How stable is that language ranking across model generations?',
+        a: 'Fixed forever',
+        b: 'Very stable',
+        c: 'Already flipped',
+        e: 'Mostly stable',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Language Ranking'],
+        explanation: 'A 2026 study ran about 200,000 Python and JavaScript prompts on five frontier models. That cohort invented more packages in Python than JavaScript, which inverts the 2024 finding. A 2025 study also found that the rate depends on language.'
+    },
+    {
+        setup: 'You compare coding models on HumanEval, a code correctness benchmark, and on package hallucination. You want one model best at both.',
+        question: 'How many models were optimal on both measures?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'Few of them',
+        e: 'Every one',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Model Choice'],
+        explanation: 'A 2025 study across several languages and model sizes found that package hallucination falls as HumanEval score rises. Stronger coding models tend to invent fewer packages. Few models were optimal on both measures.'
+    },
+    {
+        setup: 'Your team quantizes a Qwen code model to 4-bit for laptops. A teammate says precision changes only speed, not package names.',
+        question: 'What happens to invented package names at 4-bit?',
+        a: 'Fewer invented names',
+        b: 'Unchanged names',
+        c: 'More invented names',
+        e: 'Only real names',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Quantized Models'],
+        explanation: 'A 2025 study ran five Qwen sizes at full, 8-bit and 4-bit precision on Go install commands. Quantizing raised the package hallucination rate. The 4-bit models degraded most.'
+    },
 ];
 exports.default = midAiSecurityQuestions;

@@ -930,5 +930,203 @@ const seniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Typosquat Overlap'],
         explanation: 'A 2026 study took 107 hallucinated names from eight LLMs on npm. 25.2 percent were within edit distance 1 of an existing package name. Those names double as typosquats, so a person who mistypes the real name can install them too.'
     },
+    {
+        setup: 'A teammate says vendors patch public jailbreaks soon after they spread. A 2023 study tested community prompts on GPT-3.5 and GPT-4.',
+        question: 'How did GPT-4 compare with GPT-3.5 on them?',
+        a: 'Fully immune',
+        b: 'Far more robust',
+        c: 'Equally vulnerable',
+        e: 'Far less robust',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Model Generations'],
+        explanation: 'A 2023 study collected 1,405 jailbreak prompts from 131 communities between December 2022 and December 2023. Five of them reached 0.95 attack success on both GPT-3.5 and GPT-4. The oldest of them stayed online for over 240 days.'
+    },
+    {
+        setup: 'A 2025 study tested a multi-turn jailbreak, one spread across several chat turns. It ran on four models, including GPT-4o mini.',
+        question: 'On how many models did multi-turn beat single-turn?',
+        a: 'None of them',
+        b: 'One of them',
+        c: 'All four',
+        e: 'Half of them',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Cross-Model Reach'],
+        explanation: 'One 2025 study tested Llama-3.1-8B, GPT-4o mini, Qwen3-235B and Mistral-7B. Multi-turn attacks beat single-turn baselines on all four. On Llama-3.1-8B the attack reached 95 percent within six turns.'
+    },
+    {
+        setup: 'A vendor pitches a detector that reads a model\'s hidden activations, its internal layer signals. A 2026 study evaded such detectors.',
+        question: 'Which models did that evasion study cover?',
+        a: 'Frontier closed models',
+        b: 'Large hosted models',
+        c: 'Small open models',
+        e: 'Simulated models only',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Study Scope'],
+        explanation: 'One 2026 study tested Phi-3 3.8B and Llama-3 8B. One universal suffix fooled every layer-wise drift detector on both, at over 90 percent. The result covers two small open models only.'
+    },
+    {
+        setup: 'Your agent makes open-ended configuration changes. Your team tries a static allowlist, a fixed list of permitted actions.',
+        question: 'What share of unsafe actions remained under the allowlist?',
+        a: 'Under 0.1%',
+        b: 'About half',
+        c: 'About 5%',
+        e: 'Over 80%',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Static Allowlists'],
+        explanation: 'Three 2026 studies tested defenses on dynamic, open-ended agent tasks. A static allowlist cut unsafe actions to 5 percent. It also blocked 100 percent of approved changes. Ten defenses were either insecure or blocked useful work.'
+    },
+    {
+        setup: 'A 2026 study injected instructions into tool outputs for Qwen2.5-7B, Llama3.1-8B and Mistral-7B agents.',
+        question: 'With no defense, what share of tool actions were unsafe?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Over 80%',
+        e: 'About 40%',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Undefended Baseline'],
+        explanation: 'In one 2026 study on Qwen2.5-7B, Llama3.1-8B and Mistral-7B, undefended agents took unsafe tool actions 82.5 percent of the time. Prompt-level defenses cut that to about 18 to 26 percent. A policy gate on trusted metadata allowed 0 of 240.'
+    },
+    {
+        setup: 'A 2025 study ran 3,250 attack scenarios on seven tool-using agents. Tools were wired through function calling or MCP, a tool-server protocol.',
+        question: 'Which tool wiring saw higher overall attack success?',
+        a: 'MCP wiring',
+        b: 'Both equal',
+        c: 'Function calling',
+        e: 'Neither succeeded',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Tool Interfaces'],
+        explanation: 'In 3,250 attack scenarios on seven models in 2025, function calling had 73.5 percent overall attack success against 62.6 percent for MCP. Chained attacks raised success to 91 to 96 percent. Both interfaces were widely exploitable.'
+    },
+    {
+        setup: 'Your red team probes an agent with one attacker LLM. A 2026 benchmark also pooled three attacker models.',
+        question: 'How many successful inputs did the pooled attackers find?',
+        a: 'About half',
+        b: 'About the same',
+        c: 'About double',
+        e: 'About tenfold',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Attacker Diversity'],
+        explanation: 'One 2026 benchmark ran 945 battles across 21 scenarios with three attacker and three defender LLMs. Pooling the three attacker models found about twice as many successful inputs. First-round success was 0 to 1 percent, and 15 adaptive rounds raised it to 7.9 to 16.8 percent.'
+    },
+    {
+        setup: 'A 2026 benchmark extended tau2-bench, an agent test suite, so the user can also change the shared environment.',
+        question: 'Whose models did that benchmark cover?',
+        a: 'One vendor only',
+        b: 'Two open labs',
+        c: 'Five major vendors',
+        e: 'One research model',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Study Scope'],
+        explanation: 'One 2026 benchmark tested 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai across eight domains. When the user could also change the shared environment, agent attack success rose from 26.9 to 41.1 percent.'
+    },
+    {
+        setup: 'Your team trains with RLVR, reinforcement learning scored by an automatic answer checker. A 2026 attack planted a jailbreak backdoor this way.',
+        question: 'What did that backdoor attack need to alter?',
+        a: 'The answer checker',
+        b: 'The base tokenizer',
+        c: 'The training data',
+        e: 'The deployment prompt',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Reward Verifiers'],
+        explanation: 'One 2026 study poisoned under 2 percent of RLVR training data. The planted jailbreak backdoor cut safety by 73 percent on average when triggered. The attack needed no change to the reward verifier, and benign tasks did not suffer. The study covered several model scales.'
+    },
+    {
+        setup: 'A teammate says the moderation on a vendor\'s fine-tuning API stops customers from stripping safety training.',
+        question: 'How did GPT models fare with that moderation on?',
+        a: 'Fully protected',
+        b: 'Mostly protected',
+        c: 'Still vulnerable',
+        e: 'Fine-tuning blocked',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'API Moderation'],
+        explanation: 'Studies in 2023 and 2024 found that a few harmful fine-tuning examples removed safety alignment. Ten examples, for under 0.20 dollars, jailbroke GPT-3.5 Turbo. GPT models stayed vulnerable when the fine-tuning API had moderation.'
+    },
+    {
+        setup: 'A quantization-conditioned backdoor wakes only after weights are rounded to low precision. A 2026 defense changed the rounding on seven LLMs.',
+        question: 'Which number formats did that defense cover?',
+        a: 'Just INT8 weights',
+        b: 'Just FP4 weights',
+        c: 'INT8, FP4, NF4',
+        e: 'Just NF4 weights',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Quantization Formats'],
+        explanation: 'Two studies changed how weights are rounded before quantization. This neutralized quantization-conditioned backdoors without the trigger or the training data. EFRAP appeared at CVPR 2024. FlipGuard in 2026 covered seven LLMs, including StarCoder and LLaMA models, under INT8, FP4 and NF4.'
+    },
+    {
+        setup: 'You plan to reuse a Hugging Face model. You read its model card for known risks first.',
+        question: 'Where did limitations sections rank by fill rate?',
+        a: 'Near the top',
+        b: 'In the middle',
+        c: 'Near the bottom',
+        e: 'Just above training',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Model Cards'],
+        explanation: 'Three studies from 2023 to 2026, including one of 32,111 Hugging Face model cards, found that limitations and evaluation sections had the lowest fill rates. Training sections had the highest. The risk information a reuser needs is the part most often missing.'
+    },
+    {
+        setup: 'A teammate trusts a backdoor scan run at full precision, before the model is quantized, rounded to fewer bits.',
+        question: 'How did the backdoored models behave unquantized?',
+        a: 'Openly malicious',
+        b: 'Randomly erratic',
+        c: 'Apparently benign',
+        e: 'Refused everything',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Precision Gaps'],
+        explanation: 'One 2024 study on open-weight LLMs built models that behaved benignly at full precision and maliciously once quantized. A scan of the full-precision model sees only the benign behavior.'
+    },
+    {
+        setup: 'A 2024 study trained one backdoor LoRA, a small add-on weight file, and merged it into community task LoRAs.',
+        question: 'What did infecting each task LoRA require?',
+        a: 'Task data retraining',
+        b: 'Full base retraining',
+        c: 'Weight merging only',
+        e: 'New trigger examples',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Adapter Merging'],
+        explanation: 'One 2024 study of the LoRA share-and-play ecosystem on open LLMs trained a backdoor LoRA once. It was merged into many community task LoRAs without further training. The merged LoRAs kept both the backdoor and their benign task skill.'
+    },
+    {
+        setup: 'A 2026 study ran the same model in different coding agent harnesses, the tooling wrapped around it, against lookalike packages.',
+        question: 'How did the harness change the model\'s result?',
+        a: 'Made no difference',
+        b: 'Only changed speed',
+        c: 'Flipped the outcome',
+        e: 'Always blocked attacks',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Agent Harnesses'],
+        explanation: 'One 2026 study tested production agent harnesses on PyPI, npm and Cargo. The same model caught an attack in one harness and installed it in another. Agents caught blatant typosquats but installed plausible names such as azurecore for azure-core.'
+    },
+    {
+        setup: 'A pre-registered 2026 audit ran three AI assistants through 1,920 install trials on research software.',
+        question: 'How many verification commands did the assistants run?',
+        a: 'Every trial',
+        b: 'About half',
+        c: 'None at all',
+        e: 'A few hundred',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Install Verification'],
+        explanation: 'A pre-registered 2026 audit with three models ran 1,920 trials. The assistants opened a provenance signal 9 times and never ran a verification command. The most capable model verified nothing.'
+    },
+    {
+        setup: 'A 2025 fuzzer, a tool that sends many varied prompts, searched GPT-4o output for invented packages.',
+        question: 'How many unique invented packages did the fuzzer find?',
+        a: 'None at all',
+        b: 'About five',
+        c: 'About fifty',
+        e: 'About five thousand',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Fuzz Testing'],
+        explanation: 'A 2025 fuzzer found 46 unique hallucinated packages from GPT-4o. A second 2025 study found invented packages in Go install commands. Hallucinated names appear in install commands and environment setup, not only in import statements.'
+    },
+    {
+        setup: 'A teammate says lowering the temperature, the model\'s randomness setting, stops invented packages under adversarial prompts.',
+        question: 'How did decoding-only defenses fare under those prompts?',
+        a: 'Removed them all',
+        b: 'Cut them sharply',
+        c: 'Largely failed',
+        e: 'Beat retrieval',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Decoding Settings'],
+        explanation: 'One 2026 study tested eight models in four languages under adversarial prompts. Decoding-only defenses failed, and retrieval and self-refinement beat every decoding strategy. Ruby was the most vulnerable language, at 80.9 to 95.2 percent.'
+    },
 ];
 exports.default = seniorAiSecurityQuestions;

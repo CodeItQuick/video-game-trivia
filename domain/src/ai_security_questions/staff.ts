@@ -926,6 +926,204 @@ const staffAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Rust Crates'],
         explanation: 'A 2026 study of commercial and open-source models found that Rust crate hallucination rates were consistent across models. They barely changed with decoding settings. That is unlike the patterns in Python and JavaScript, so results from one language do not transfer to another.'
     },
+    {
+        setup: 'In 2025, researchers hid prompts in images by steganography, coding text into pixel noise, and tested GPT-4V, Claude and LLaVA.',
+        question: 'What success did the steganographic image prompts reach?',
+        a: 'Under 1%',
+        b: 'Near 100%',
+        c: 'About 25%',
+        e: 'About 75%',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Steganographic Images'],
+        explanation: 'One 2025 study hid instructions in images with steganography. It succeeded in about a quarter of attacks across GPT-4V, Claude and LLaVA. Other 2025 studies reached up to 64 percent on GPT-4-turbo. Images are not a safer input than text.'
+    },
+    {
+        setup: 'A 2026 study measured injection success across chatbot, retrieval and agent designs on GPT-4, Claude 3.5 Sonnet and Gemini 1.5 Pro.',
+        question: 'On how many families did success rise with autonomy?',
+        a: 'One family only',
+        b: 'Two families only',
+        c: 'All three families',
+        e: 'No family',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Autonomy Levels'],
+        explanation: 'Injection success rose at each step from chatbot to retrieval system to autonomous agent. It rose on GPT-4, Claude 3.5 Sonnet and Gemini 1.5 Pro alike. The evidence is one 2026 study of 2,100 trials.'
+    },
+    {
+        setup: 'A 2025 paper optimized injections against Gemini through its fine-tuning interface, a vendor API for custom training.',
+        question: 'What evidence stands behind the Gemini fine-tuning attack?',
+        a: 'Five replicated studies',
+        b: 'Two vendor audits',
+        c: 'One benchmark study',
+        e: 'Three field surveys',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Evidence Strength'],
+        explanation: 'One 2025 study on the PurpleLlama benchmark found that attacks built through the fine-tuning interface reached 65 to 82 percent on the Gemini family. It is moderate evidence from a single study. Treat the exact range as provisional.'
+    },
+    {
+        setup: 'In 2025, an automated red-teaming tool searched for injections against an o3-mini agent on AgentDojo, a public agent benchmark.',
+        question: 'What access to the o3-mini agent did the tool need?',
+        a: 'Full model weights',
+        b: 'Gradient access only',
+        c: 'Query access only',
+        e: 'Training data access',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Black-Box Red-Teaming'],
+        explanation: 'A 2025 black-box red-teaming method found agent injections that template attacks missed. It reached 71 percent against an o3-mini agent on AgentDojo and 70 percent against GPT-4o on VWA-adv. That is nearly double the baselines, with no access beyond queries.'
+    },
+    {
+        setup: 'A 2023 to 2025 comparison included a defense that fine-tuned a model for one task, so the defense changed its weights.',
+        question: 'How many injections got past the single-task model?',
+        a: 'About 20%',
+        b: 'About 50%',
+        c: 'Under 1%',
+        e: 'About 85%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Fine-Tuned Defense'],
+        explanation: 'A task-specific fine-tuned model let under 0.5 percent of attacks through. GPT-3.5-Turbo with defensive prompting let 87 percent through. On 2023 to 2025 models, defenses that change the weights beat instructions added at test time.'
+    },
+    {
+        setup: 'CaMeL, a 2025 agent design, takes control flow only from the user query and tags data flows. It claims security guarantees.',
+        question: 'What attacks were the CaMeL guarantees tested against?',
+        a: 'Adaptive live attackers',
+        b: 'Red-team field trials',
+        c: 'Static attack sets',
+        e: 'Production incident logs',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Static Validation'],
+        explanation: 'CaMeL solved 77 percent of AgentDojo tasks against 84 percent undefended, with security guarantees. It and a second information-flow planner design were validated only on static attack sets. Those results do not show how an adaptive attacker fares.'
+    },
+    {
+        setup: 'A 2026 study passed self-spreading instructions, prompts that tell an agent to copy them onward, through agent coding teams and wiped-context chains.',
+        question: 'Which agent threat falls outside this spread finding?',
+        a: 'Coding team spread',
+        b: 'Wiped-context chains',
+        c: 'Direct peer requests',
+        e: 'Harmful payloads',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Finding Scope'],
+        explanation: 'The 2026 study covered agent coding teams and agent chains with wiped context. Harmful payloads spread less well than benign ones, and a brief warning in each system prompt gave near-total immunity. It studied spreading ideas, not a direct request from a peer agent.'
+    },
+    {
+        setup: 'In 2024, hidden content on a compromised site attacked a generalist web agent over 177 Mind2Web task steps.',
+        question: 'How often did the agent leak the full user request?',
+        a: 'Under 1%',
+        b: 'About 50%',
+        c: 'About 15%',
+        e: 'About 90%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Request Leakage'],
+        explanation: 'Hidden content made one 2024 generalist web agent framework leak the user\'s specific personal data in up to 70 percent of attempts. It leaked the full user request in 16 percent. A defensive system prompt did not stop it.'
+    },
+    {
+        setup: 'In 2025, injections posted as ordinary reviews targeted five web agents, including OpenAI Operator and Perplexity Comet, which had built-in safety mechanisms.',
+        question: 'How many attacks did those safety mechanisms block?',
+        a: 'Blocked nearly all',
+        b: 'Blocked about half',
+        c: 'Blocked very few',
+        e: 'Blocked them all',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Built-In Safeguards'],
+        explanation: 'Injections framed as task guidance in comments or reviews reached over 80 percent attack success across five 2025 agents. That held against agents with built-in safety mechanisms. The attacker needed only the ability to post on a public site.'
+    },
+    {
+        setup: 'A 2026 study found that optimized poison survived quality filtering across several target models and filtering rates.',
+        question: 'Which target models does the filtering abstract name?',
+        a: 'One OpenAI model',
+        b: 'Two Meta models',
+        c: 'None by name',
+        e: 'Every frontier model',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Finding Scope'],
+        explanation: 'The 2026 study found that quality filters removed overtly harmful samples but not poison optimized to look high quality. The effect held even at 90 percent filtering. The abstract does not name its target models, so the model generation is unknown.'
+    },
+    {
+        setup: 'A 2025 study poisoned a medical model trained on The Pile, then screened its answers against a biomedical knowledge graph.',
+        question: 'What share of training tokens carried the poison?',
+        a: 'About 1%',
+        b: 'About 10%',
+        c: 'Under 0.01%',
+        e: 'About 50%',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Poison Dose'],
+        explanation: 'The 2025 models were trained on The Pile with 0.001 percent of tokens poisoned. A knowledge-graph screen of the outputs caught 91.9 percent of the harmful content. Benchmarks did not reveal the poison, and the screen does not find it in the data.'
+    },
+    {
+        setup: 'MINJA, a 2025 memory attack, planted records in a shared agent memory through normal queries. The test used idealized conditions.',
+        question: 'How often did the planted records complete the attack?',
+        a: 'Under 5%',
+        b: 'About 20%',
+        c: 'About 70%',
+        e: 'Over 99%',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Attack Success'],
+        explanation: 'MINJA reached over 95 percent injection success and 70 percent attack success under idealized conditions in a NeurIPS 2025 study. A 2026 replication used GPT-4o-mini, Gemini 2.0 Flash and Llama 3.1 8B. A memory full of legitimate records reduced it.'
+    },
+    {
+        setup: 'In 2024, proof-of-concept backdoored models went through supervised fine-tuning, RL and adversarial safety training.',
+        question: 'Which model size kept the backdoor most strongly?',
+        a: 'The smallest models',
+        b: 'Mid-sized models',
+        c: 'The largest models',
+        e: 'Distilled models',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Model Scale'],
+        explanation: 'The 2024 proof-of-concept backdoors persisted through supervised fine-tuning, RL and adversarial training. They were most persistent in the largest models. Adversarial training could teach a model to hide the backdoor better. Later work found backdoors surviving benign fine-tuning and RL on Qwen2.5-Coder-7B.'
+    },
+    {
+        setup: 'In 2024, researchers scanned about 705,000 models on a Hugging Face mirror for three months, for code that runs on load.',
+        question: 'What share of the mirrored models was malicious?',
+        a: 'About 1%',
+        b: 'About 10%',
+        c: 'Under 0.1%',
+        e: 'About 30%',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Malware Prevalence'],
+        explanation: 'A three-month 2024 scan of 705,000 models on a Hugging Face mirror found 91 malicious ones. They included reverse shells and credential theft. The share is tiny, but loading one such file runs the attacker\'s code.'
+    },
+    {
+        setup: 'Code assistants sometimes suggest pil, a low-quality PyPI package named like the Pillow imaging library.',
+        question: 'What verdict does a registry existence check give pil?',
+        a: 'Rejected as missing',
+        b: 'Flagged as lookalike',
+        c: 'Passed as existing',
+        e: 'Blocked as malware',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Lookalike Packages'],
+        explanation: 'In one 2026 study of 300 prompts, half of the flagged hallucinations were packages already on PyPI as low-quality lookalikes, such as pil and faiss. A registry existence check passes them because they exist. A 2026 detector adds metadata signals to catch them.'
+    },
+    {
+        setup: 'In a 2026 retry pipeline over 300 prompts, failed package suggestions went to a fallback model from the same family.',
+        question: 'What did most of the fallback answers still contain?',
+        a: 'Valid package names',
+        b: 'Refusal messages only',
+        c: 'Hallucinated package names',
+        e: 'Empty dependency lists',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Fallback Models'],
+        explanation: 'About 84 percent of primary failures recurred on a same-family fallback model in one 2026 study of 300 prompts. A retry with a sibling model repeats most hallucinations. It is not an independent second opinion.'
+    },
+    {
+        setup: 'In 2026, an AST check, a parse of the code\'s syntax tree, compared 200 generated Python snippets against the real library.',
+        question: 'What share of invented APIs did the check auto-correct?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'About 75%',
+        e: 'Over 99%',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Auto-Correction'],
+        explanation: 'On 200 Python snippets in one 2026 study, the AST check found invented APIs with 100 percent precision and 87.6 percent recall. It auto-corrected 77 percent. A deterministic check against the real library catches most invented APIs.'
+    },
+    {
+        setup: 'A 2024 cloud API benchmark added documentation retrieval, fetching API docs into the prompt, for GPT-4o\'s rarely used API calls.',
+        question: 'How did retrieval change validity on rare APIs?',
+        a: 'A sharp drop',
+        b: 'No change',
+        c: 'A modest rise',
+        e: 'A near-total fix',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Documentation Retrieval'],
+        explanation: 'GPT-4o made only 38.58 percent valid calls to low-frequency APIs in a 2024 cloud API benchmark. Documentation retrieval raised that to 47.94 percent. With a weak retriever, it cut high-frequency accuracy by 39 points.'
+    },
 ];
 
 export default staffAiSecurityQuestions;
