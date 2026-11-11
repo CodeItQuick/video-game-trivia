@@ -1224,6 +1224,71 @@ exports.folkloreByArea = {
             "claimId": "ai_governance-36",
             "claim": "Publishing an ethics code or responsible-AI guidelines changes how developers decide",
             "boundary": "Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-46",
+            "claim": "A filter that blocks verbatim matches to public code keeps generated code free of license exposure",
+            "boundary": "Searched for and contradicted by `-38`: verbatim filters miss style-transferred and restructured copies. Belief evidence is indirect: [47] notes that recently deployed defenses focus on verbatim memorization. Measured on 2022 models and 2026 open models"
+        },
+        {
+            "claimId": "ai_governance-55",
+            "claim": "Machine unlearning erases a person's data from a trained model, so an unlearned model satisfies a deletion request",
+            "boundary": "Searched for and contradicted by `-47`, `-48` and `-49`: unlearned knowledge returns after quantization, fine-tuning and adversarial prompting. Belief evidence is indirect: unlearning is presented as a data removal solution for compliance and the right to be forgotten, and models pass compliance audits at full precision. Measured on 2024 to 2026 open models"
+        },
+        {
+            "claimId": "ai_governance-68",
+            "claim": "An organization that publishes AI ethics principles or sets up an ethics office puts those principles into practice",
+            "boundary": "Searched for and contradicted by `-60` and `-37`: declarations and operations come apart, and implementation stays low. Belief evidence is direct: 32 professionals at US Big Tech firms who trusted corporate \"tech ethics\" believed their companies had addressed their crises [102], and [116] documents that organizations advertise ethics offices as evidence of ethical AI. Close to `-36`, which is about individual developer decisions, while this row is about organizational practice. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-69",
+            "claim": "A required independent audit of an AI system makes the system accountable and stops harmful systems from being used",
+            "boundary": "Searched for and contradicted by `-65` and `-66`: only a subset of AI audits translate to accountability outcomes [103], and the New York City regime failed to protect job applicants. Belief evidence is direct: [99] finds the law premised on a transparency-driven theory of change, and [98] notes that audit claims are used as assurance though hard to verify. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-73",
+            "claim": "A prompt with names and other identifiers removed reveals nothing personal about the person who wrote it",
+            "boundary": "Searched for and contradicted by `-70`, `-71` and `-72`. Belief evidence is fairly direct: [106] states that anonymization is often assumed to protect privacy once explicit identifiers are removed, [108] documents routine scrubbing with identifier-removal tools, and users in [107] could not anticipate inference. Measured on 2023 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-76",
+            "claim": "Telling a coding assistant to write original code, and not copy existing implementations, keeps it from reproducing licensed code",
+            "boundary": "Searched for and contradicted by `-74`. Belief evidence is indirect: [7] tested the instruction because it is the obvious remedy, and no returned source quotes developers who rely on it. Measured on 2024-era ChatGPT"
+        },
+        {
+            "claimId": "ai_governance-77",
+            "claim": "An experienced reader, such as a teacher or a lecturer, can tell AI-written text from human writing",
+            "boundary": "Searched for and contradicted. 289 novice and experienced teachers could not identify ChatGPT essays among student essays, 63 lecturers recognized AI excerpts 57 percent of the time, 4,600 participants could not detect AI self-presentations, and readers judged GPT-3 text at chance. Belief evidence is direct: teachers in [111] and readers in [115] were overconfident in their judgments. Text, not code. GPT-2 to ChatGPT-era models, 2021 to 2025"
+        },
+        {
+            "claimId": "ai_governance-80",
+            "claim": "Telling a code model to be fair, or giving it a fair persona, removes social bias from the code it writes",
+            "boundary": "Searched for and contradicted by `-81`. Belief evidence is indirect: [117] tested the zero-shot, few-shot and chain-of-thought mitigation prompts it calls commonly used in code generation, and found them of limited effect. 2023 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-85",
+            "claim": "A safety-aligned LLM that passes standard bias benchmarks has no social bias",
+            "boundary": "Searched for and contradicted by `-84`. Belief evidence is indirect: the studies frame aligned models as appearing unbiased on standard benchmarks, and [127] notes that models now avoid biased answers, which leads to seemingly low bias. 2024 to 2026 aligned models"
+        },
+        {
+            "claimId": "ai_governance-95",
+            "claim": "Removing the protected attribute, such as race or gender, from a model's inputs makes the model fair",
+            "boundary": "Searched for and contradicted by `-93` and `-94`. Belief evidence is direct: regulations that prohibit using sensitive features are cited as the remedy [148], and fairness through unawareness is described as a long-held idea [151]. Applies to classical ML 2017 to 2025 and to 2025 to 2026 LLMs"
+        },
+        {
+            "claimId": "ai_governance-104",
+            "claim": "A watermark in generated code reliably proves that an AI wrote it",
+            "boundary": "Searched for and contradicted by `-103`. Belief evidence is direct: watermarking is described as broadly considered a promising solution [173], and one study names the misconception that removal needs large perturbations [174]. 2024 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-116",
+            "claim": "AI-written work is easy for teachers or tools to spot",
+            "boundary": "Searched for and contradicted by `-113` and `-115`. Belief evidence is direct: 56 surveyed EFL students believed ChatGPT-written work is easily detectable, and teachers were overconfident in their judgments. ChatGPT and GPT-4 era, 2023 to 2025"
+        },
+        {
+            "claimId": "ai_governance-125",
+            "claim": "Counting bot accounts or AI co-author trailers shows how much AI-written code a project contains",
+            "boundary": "Searched for and contradicted by `-121` and `-122`: bot lookup recovers 3.3 percent of agent commits, and agents remain identifiable after visible markers are removed. Belief evidence is direct: [212] calls bot-account lookup the signal most adoption studies rely on. 2024 to 2026 agents"
         }
     ],
     "agentic_coding": [
