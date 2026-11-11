@@ -21288,19 +21288,123 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 4 `strong`, 27 `moderate`, 6 `folklore` |
 | Keyable claims | **31** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`AIGovernanceQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first,
+then research.** One candidate line held no claim, so a probe of two queries
+ran before the lines were drawn, as `converting-a-bank-to-categories` asks.
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Attacks on a system that runs a model: prompt injection, exfiltration through tools, system prompt leakage | **ai_security** | that ledger's own header. `ai_security-14` and `-25` leak personal data under attack. This bank keeps what a model memorized and gives back without an attack, and the extraction rows `-12` and `-13` that it already grades |
+| Memorization as a property of the model: size, duplication, prompt length | **llm_fundamentals** | `llm_fundamentals-104`. `ai_governance-09` duplicates it on the count |
+| The vulnerability rate of AI-written code, and trust in an insecure suggestion | **security** | `security-48`, `-68`, `-75`, `-135`, as this ledger's header already says |
+| Productivity and quality of AI-assisted coding | **ai_workflow**, **code_quality** | those ledgers' own headers |
+| Judge bias in an evaluation | **llm_evaluation** | Judge Bias & Mitigation. Bias & Fairness here grades social bias toward people, never a judge's preference among answers |
+| Membership inference as an evaluation method | **llm_evaluation** | `llm_evaluation-87` |
+
+**One row duplicates `llm_fundamentals` on the count, and is left to QUIZ-494.**
+`ai_governance-09` grades the duplication effect that `llm_fundamentals-104`
+grades. Its two questions stay, and no round adds a question that keys it.
+
+### The vocabulary
+
+Five lines, cut by what a developer must answer for when AI touches the work:
+where the generated code came from, where the data goes, who is told that AI
+was used, what the organization and the law require, and whom the output
+treats unfairly. Each line passes the three tests in `CONTEXT.md`. The counts
+are a hand read of the ledger's keyable rows, less `-09`.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Licensing & Provenance | does code an assistant shows no source for carry no license? | a quoted copy rate means nothing without its similarity standard | **9**, -01 to -08, -10 |
+| Privacy & Data Use | does a consumer chatbot train on your chats? | an instruction to keep something confidential is not an access control | **8**, -12, -14 to -19, -21 |
+| Disclosure & Detection | do readers trust you less if you say AI helped? | a detector validated on one model generation may not transfer | **6**, -25 to -30 |
+| Policy & Regulation | does banning chatbots stop staff from using them? | an LLM only partly matches legal experts on AI Act documentation gaps | **7**, -22, -24, -32 to -35, -37 |
+| Bias & Fairness | does generated code treat people differently by gender? | prompt-level fairness instructions can raise the bias they target | **0**, the probe returned a measured literature |
+
+**Bias & Fairness had no claim when it was drawn.** The ledger's header did not
+name fairness as a subject, and no neighbouring bank grades social bias toward
+people. A probe of two queries returned four measured studies of social bias in
+generated code, from GPT-3.5 to 2026 reasoning models, and a literature on
+fairness through unawareness. The line has a route to sixteen. The probe's
+claims are graded in QUIZ-427, so the line is not counted before then.
+
+**EU AI Act was rejected as a line.** It names one statute, the second test,
+and its claims are few and qualitative. Regulation sits under Policy &
+Regulation.
+
+**Ethics Codes, Detection and Shadow AI were rejected as lines.** Each one is a
+facet of a line: a code is one more rule, a detector is the way to learn of
+undisclosed use, and shadow AI is the use that a policy does not reach.
+
+**Memorization was rejected.** It names a model mechanism, and it fails ADR
+0003, as the table above says.
+
+**Copyright Ownership was rejected.** Who owns AI output is law, and the ledger
+grades no statute text.
+
+**Prompt Injection & Data Exfiltration and Security of Generated Code were
+rejected** under ADR 0003, as the table above says.
+
+**AI Makes Code Unlicensed was rejected.** It states a belief, the third test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **50 keyable claims away from 30**.
+Bias & Fairness at 0 and Disclosure & Detection at 6 are the lines that can
+sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells. Bias & Fairness holds no question,
+so round 1 gives it at least four a tier. Privacy & Data Use already holds 12,
+so it takes less of each round.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-423 · Group the Responsible AI bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-governance-categories.ts` declares the five
+lines and the nine rejected ones, the questioner exposes them, and all forty
+questions carry the category first and a free descriptive tag second. The old
+first tags mapped by subject: Licensing to Licensing & Provenance, Privacy to
+Privacy & Data Use, Disclosure, Detection and Ownership to Disclosure &
+Detection, and Governance, Ethics and EU AI Act to Policy & Regulation.
+`'ai-governance'` is in `UNDER_CONVERSION`. The citation dry run reports 40
+questions cited, unchanged. Domain 636 and server 331 passing, and the domain
+linter reports 0 errors. The `--check` in the domain build failed before any
+change, as E34 recorded: the checkout holds CRLF and the generator writes LF.
+Regenerating changed no content.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 2 | 3 | 3 | 2 | 10 |
+| Privacy & Data Use | 4 | 2 | 3 | 3 | 12 |
+| Disclosure & Detection | 2 | 3 | 1 | 2 | 8 |
+| Policy & Regulation | 2 | 2 | 3 | 3 | 10 |
+| Bias & Fairness | **0** | **0** | **0** | **0** | **0** |
+
+**Four empty cells of 20, a per-category floor of 0, tier spread 1.00x.** The
+empty line is the one drawn on the probe, and round 1 fills it.
+
+**`claim-budget.mjs --target 80`** counts referenced claims only, as QUIZ-288
+recorded for E23. **By hand count of keyable rows:** 9, 8, 6, 7 and 0, short of
+the gate by 50.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each tier file.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_governance_questions/`, declare them, retag all forty
@@ -25756,7 +25860,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |

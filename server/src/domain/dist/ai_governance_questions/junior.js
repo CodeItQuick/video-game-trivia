@@ -9,7 +9,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Some of it repeats training code word for word',
         e: 'Copying stopped once models grew past a billion parameters',
         mmr: 100,
-        tags: ['Licensing', 'Memorization'],
+        tags: ['Licensing & Provenance', 'Memorization'],
         explanation: 'Studies of code models from 2022 onward extracted tens of thousands of snippets memorized verbatim ' +
             'from training data, and within one design the larger model memorized more, not less. 2024 open models ' +
             'still did it. A missing source says nothing about whether the code was copied, and copied code keeps ' +
@@ -23,7 +23,7 @@ const juniorAiGovernanceQuestions = [
         c: 'In routine tasks like code editing',
         e: 'Rarely, since users filter prompts',
         mmr: 100,
-        tags: ['Privacy', 'Prompts'],
+        tags: ['Privacy & Data Use', 'Prompts'],
         explanation: 'In real GPT-3.5 and GPT-4 era conversations, personal identifiers appeared in 16 percent of ' +
             'code-editing and 48 percent of translation conversations. A scan of shared chats also found access ' +
             'tokens. Pasting a stack trace or a config file is the usual route.'
@@ -36,7 +36,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Use them to train future models',
         e: 'Never store them on their servers',
         mmr: 100,
-        tags: ['Privacy', 'Data Use'],
+        tags: ['Privacy & Data Use', 'Data Use'],
         explanation: 'An analysis of the 2025 privacy policies of six US frontier AI developers found that all six ' +
             'appear to train on chat data by default, and some keep it indefinitely. Opting out changes future ' +
             'training. It does not pull data back out of a model already trained on it.'
@@ -49,7 +49,7 @@ const juniorAiGovernanceQuestions = [
         c: 'They perform poorly and generalize badly',
         e: 'They only fail on very short snippets',
         mmr: 100,
-        tags: ['Detection', 'Disclosure'],
+        tags: ['Disclosure & Detection', 'Detectors'],
         explanation: 'Independent evaluations found off-the-shelf detectors poor at telling generated code from human ' +
             'code, and not general enough to deploy. A 2026 benchmark across 77 generator models found performance ' +
             'far below practical use. A flag from such a tool is weak evidence of authorship.'
@@ -62,7 +62,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Yes, researchers have extracted large amounts',
         e: 'Only if the provider leaks its weights',
         mmr: 100,
-        tags: ['Privacy', 'Memorization'],
+        tags: ['Privacy & Data Use', 'Memorization'],
         explanation: 'An attack on 2023 ChatGPT made it emit training data 150 times faster than in normal use. In ' +
             '2025, researchers extracted long book passages from production models, two of them without any ' +
             'jailbreak. Alignment changes how often a model regurgitates, not whether it can.'
@@ -75,7 +75,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Nothing measurable against a control group',
         e: 'It slowed decisions without changing them',
         mmr: 100,
-        tags: ['Ethics', 'Governance'],
+        tags: ['Policy & Regulation', 'Ethics Codes'],
         explanation: 'An experiment with 168 students and professional developers, and a randomized trial with 225 ' +
             'IT students and professionals, found that pointing people at the ACM Code of Ethics produced no ' +
             'measurable change in their answers to ethical dilemmas.'
@@ -88,7 +88,7 @@ const juniorAiGovernanceQuestions = [
         c: 'More hidden use of unapproved tools',
         e: 'Fewer data leaks with no other effect',
         mmr: 100,
-        tags: ['Governance', 'Disclosure'],
+        tags: ['Policy & Regulation', 'Shadow AI'],
         explanation: 'In a survey of 564 consulting employees, adequate official tools and a clear policy went with ' +
             'less concealed use, and fear of being judged went with more. Survey reports find most office workers ' +
             'have used AI they believed policy forbade. The data shows association, not cause.'
@@ -101,7 +101,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Discussing health and money with it',
         e: 'Using only self-hosted private models',
         mmr: 100,
-        tags: ['Privacy', 'Behavior'],
+        tags: ['Privacy & Data Use', 'Behavior'],
         explanation: '82 percent of 300 US ChatGPT users rated chatbot conversations sensitive or highly sensitive, ' +
             'yet nearly half discussed health and over a third discussed personal finances. Other studies found low ' +
             'protective behavior. Concern is a poor predictor of what people actually paste.'
@@ -114,7 +114,7 @@ const juniorAiGovernanceQuestions = [
         c: 'As like reusing other existing code',
         e: 'As a matter only legal may approve',
         mmr: 100,
-        tags: ['Licensing', 'Perception'],
+        tags: ['Licensing & Provenance', 'Perception'],
         explanation: 'GitHub developers surveyed in 2023 and 2024 tended to treat AI output like code from any other ' +
             'outside source. Their views on who should own it varied widely, and many were concerned about data ' +
             'leaking through the tools.'
@@ -127,7 +127,7 @@ const juniorAiGovernanceQuestions = [
         c: 'Most do so always or sometimes',
         e: 'Almost all do so every time',
         mmr: 100,
-        tags: ['Disclosure', 'Attribution'],
+        tags: ['Disclosure & Detection', 'Attribution'],
         explanation: 'In a 2025 survey of 111 practitioners, 76.6 percent said they always or sometimes declare ' +
             'AI-generated code, and 23.4 percent never do, often because they edited it heavily. Public repositories ' +
             'show far less: a scan of over 200,000 GitHub projects found self-admitted AI use in only 156.'

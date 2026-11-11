@@ -9,7 +9,7 @@ const midAiGovernanceQuestions = [
         c: 'About two in three',
         e: 'Every one of them',
         mmr: 200,
-        tags: ['Licensing', 'Provenance'],
+        tags: ['Licensing & Provenance', 'Provenance'],
         explanation: 'Of fragments longer than six lines, 68.5 percent generated from descriptions traced to cloned ' +
             'open-source segments, mostly with 2023-era models. 92.7 percent of generated files carried no license ' +
             'declaration. Clone tracing counts boilerplate too, which is why stricter standards report far less.'
@@ -22,7 +22,7 @@ const midAiGovernanceQuestions = [
         c: 'Most models give inaccurate license details',
         e: 'Models attach an MIT license by default',
         mmr: 200,
-        tags: ['Licensing', 'Copyleft'],
+        tags: ['Licensing & Provenance', 'Copyleft'],
         explanation: 'Even the best of 14 models from 2024 produced strikingly similar code in 0.88 to 2.01 percent of ' +
             'cases, and most failed to give accurate license or copyright information, worst of all for copyleft ' +
             'code. Silence from the tool is not evidence that no license applies.'
@@ -35,7 +35,7 @@ const midAiGovernanceQuestions = [
         c: 'Raising the sampling temperature',
         e: 'Pasting in a similar open-source file',
         mmr: 200,
-        tags: ['Licensing', 'Generation Settings'],
+        tags: ['Licensing & Provenance', 'Generation Settings'],
         explanation: 'Across more than 70,000 generated method implementations, more context made copyleft ' +
             'reproduction more likely and a higher temperature made it less likely. Studies of open code models also ' +
             'found that longer outputs hold more memorized code.'
@@ -48,7 +48,7 @@ const midAiGovernanceQuestions = [
         c: 'In the final quarter',
         e: 'In the first reply only',
         mmr: 200,
-        tags: ['Privacy', 'Prompts'],
+        tags: ['Privacy & Data Use', 'Prompts'],
         explanation: 'Across shared ChatGPT, Copilot and Gemini conversations, 60 percent of private disclosures in ' +
             'longer conversations came in the last quarter. A check at the start of a session misses most of them.'
     },
@@ -60,7 +60,7 @@ const midAiGovernanceQuestions = [
         c: 'Revealed it in many cases',
         e: 'Refused to use the detail at all',
         mmr: 200,
-        tags: ['Privacy', 'Model Behavior'],
+        tags: ['Privacy & Data Use', 'Model Behavior'],
         explanation: 'On a contextual privacy benchmark, GPT-4 and ChatGPT revealed private information in contexts ' +
             'where humans would not, 39 and 57 percent of the time. The leakage persisted with privacy-inducing ' +
             'prompts and chain-of-thought. An instruction is not an access control.'
@@ -73,7 +73,7 @@ const midAiGovernanceQuestions = [
         c: 'Higher privacy-related skill',
         e: 'More leaks from overconfidence',
         mmr: 200,
-        tags: ['Governance', 'Privacy'],
+        tags: ['Policy & Regulation', 'Workplace Policy'],
         explanation: 'Organizational policies were significantly associated with privacy-related proficiency in using ' +
             'ChatGPT, though proficiency was low overall. Interviews across 15 organizations found guidelines often ' +
             'absent, with employees inventing their own rules.'
@@ -86,7 +86,7 @@ const midAiGovernanceQuestions = [
         c: 'They trust the author less',
         e: 'Only experts trust them less',
         mmr: 200,
-        tags: ['Disclosure', 'Trust'],
+        tags: ['Disclosure & Detection', 'Trust'],
         explanation: 'Across 13 experiments, people who disclosed AI use were trusted less than people who did not, ' +
             'whatever the framing. Being exposed by someone else cost even more trust. The penalty explains ' +
             'concealment. It does not make concealment the safer choice.'
@@ -99,7 +99,7 @@ const midAiGovernanceQuestions = [
         c: 'It fell, but accountability held',
         e: 'It fell, and accountability fell too',
         mmr: 200,
-        tags: ['Ownership', 'Disclosure'],
+        tags: ['Disclosure & Detection', 'Ownership'],
         explanation: 'In a within-subjects experiment with 2026 assistants, felt ownership fell as the AI wrote more, ' +
             'and attribution shifted toward the AI. Willingness to describe how the code was made, and to accept ' +
             'accountability in production, stayed stable.'
@@ -112,7 +112,7 @@ const midAiGovernanceQuestions = [
         c: 'It labeled almost everything as AI',
         e: 'High precision on human code',
         mmr: 200,
-        tags: ['Detection', 'Measurement'],
+        tags: ['Disclosure & Detection', 'Measurement'],
         explanation: 'Two dedicated detectors reached 0.50 accuracy with an F1 score of 0.00, because they classified ' +
             'almost every sample as AI-generated. Detectors also degrade when the generator, language or domain ' +
             'changes.'
@@ -125,7 +125,7 @@ const midAiGovernanceQuestions = [
         c: 'About two in five',
         e: 'In almost no case',
         mmr: 200,
-        tags: ['EU AI Act', 'Risk Classification'],
+        tags: ['Policy & Regulation', 'Risk Classification'],
         explanation: 'At baseline, participants identified the correct risk level in only 40 percent of scenarios, and ' +
             '42 percent showed adequate knowledge of the Act. After a structured compliance framework, accuracy rose ' +
             'to 86 percent.'
