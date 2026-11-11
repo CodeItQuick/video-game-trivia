@@ -25244,6 +25244,17 @@ It may share a cause with QUIZ-592.
 
 ---
 
+### QUIZ-625 · A quiz has no way out
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `GamePlay.vue` shows "Quit to the track" beside the question count and emits `quit`, and `GamePage.vue` sends it to `onRestart`. Each answer already moves branch progress on the server, so a quit loses only the stored result row. A refresh still loses the sitting, because the URL does not carry the session: that half of the audit issue is not done.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 3. A sitting had no exit control, and the browser Back button left the track.
+
+**Acceptance Criteria:**
+- The question screen has a visible control that returns to the track
+- The track shows again after it, with no sitting on screen
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25872,3 +25883,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-622 | A test in domain/tests/game.test.ts fails now and then                                                                        | E44 Lessons As Games                         | P3 | Skipped   |
 | QUIZ-623 | The results screen hides the right answers behind three MMR numbers                                                           | E1 Bug Fixes                                 | P2 | Yes       |
 | QUIZ-624 | The root eslint config does not load, and the frontend has no lint script                                                     | E1 Bug Fixes                                 | P3 | No        |
+| QUIZ-625 | A quiz has no way out                                                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
