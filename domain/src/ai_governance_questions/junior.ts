@@ -526,6 +526,204 @@ const juniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Third-Party Apps'],
         explanation: 'A measurement of OpenAI\'s GPT ecosystem found that only 5.8 percent of GPT Actions clearly disclosed their data collection, and some collected passwords against platform policy. A second study found that most policies behind data-sharing parameters did not fully disclose them. A third-party app\'s policy is a weak guide to what it collects.'
     },
+    {
+        setup: 'A teammate drops the race column from the training data of a loan approval classifier.',
+        question: 'What can still let the loan model discriminate?',
+        a: 'The model\'s random seed',
+        b: 'The size of the test set',
+        c: 'Features correlated with race',
+        e: 'Nothing once race is removed',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Proxy Features'],
+        explanation: 'Audits of tabular classifiers from 2017 to 2023 found that features correlated with a protected attribute carry the same information. Removing the column does not prevent discrimination. The belief that it does is called fairness through unawareness.'
+    },
+    {
+        setup: 'Surveys and interviews asked ML practitioners how they handle fairness in their daily work.',
+        question: 'Where do practitioners usually rank fairness in priority?',
+        a: 'Above features and deadlines',
+        b: 'Equal to features and deadlines',
+        c: 'Below features and deadlines',
+        e: 'Not recognized as a concern',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Practitioner Priorities'],
+        explanation: 'Four independent studies from 2023 to 2025 found that practitioners recognize fairness but deprioritize it against features and deadlines. They treat it as a second-class quality. The studies also found knowledge gaps and inconsistent practice.'
+    },
+    {
+        setup: 'You open a fairness toolkit hoping it will help you choose which groups to compare.',
+        question: 'What did practitioner studies find about toolkit support for that?',
+        a: 'Toolkits fully cover it',
+        b: 'Practitioners rarely need it',
+        c: 'Toolkits often fall short',
+        e: 'Research covers nothing else',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'Studies of practitioners from 2019 to 2022 found that industry teams need help choosing groups and metrics, finding blind spots and collecting data. Fairness research and toolkits mostly provide something different. Expect to make those choices yourself.'
+    },
+    {
+        setup: 'Researchers mined GitHub projects that use the fairness toolkits AIF360 or Fairlearn.',
+        question: 'What were those fairness toolkits mostly used for?',
+        a: 'Mitigating bias in production',
+        b: 'Tuning model accuracy upward',
+        c: 'Diagnosing bias early on',
+        e: 'Generating new training data',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'A 2025 study of 20 GitHub projects and 5,777 commits found the toolkits used mostly to diagnose bias early in a project. Their mitigation methods were seldom adopted and short-lived. It is one small study.'
+    },
+    {
+        setup: 'A colleague writes cover letters in English, their second language. A public AI-text detector checks them.',
+        question: 'How often are such letters misflagged as AI?',
+        a: 'Far less often than native',
+        b: 'About as often as native',
+        c: 'Far more often than native',
+        e: 'Slightly less often than native',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Text Detectors'],
+        explanation: 'Several independent studies of 2023 to 2026 detectors found that widely used AI-text detectors flag human writing by non-native English speakers far more often than native writing. One review reports false-positive rates above 61 percent in controlled studies. Purpose-built exam detectors did not show this bias.'
+    },
+    {
+        setup: 'You write a report yourself and then fix it with Grammarly, a grammar tool that generates no content.',
+        question: 'What can Grammarly editing do to detector results?',
+        a: 'It cannot change the score',
+        b: 'It always lowers the score',
+        c: 'It can trigger an AI flag',
+        e: 'It hides all AI text',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Editing Tools'],
+        explanation: 'Two 2025 to 2026 studies of Turnitin, GPTZero and other detectors found that grammar and editing tools can make human text trigger an AI detector. Professional editing raised scores in some detectors and lowered them in others, so the effect is not one-way.'
+    },
+    {
+        setup: 'Novice and experienced teachers read a mix of student essays and ChatGPT essays.',
+        question: 'How accurate were the teachers on the ChatGPT essays?',
+        a: 'Highly accurate if experienced',
+        b: 'Highly accurate if novice',
+        c: 'Unreliable in both groups',
+        e: 'Highly accurate on long essays',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Teacher Judgment'],
+        explanation: '89 novice and 200 experienced teachers failed to identify AI-written texts among student essays, with ChatGPT and GPT-4 in 2023 to 2024. Teachers were also overconfident. Experience did not make them reliable.'
+    },
+    {
+        setup: 'A code dataset includes only repositories whose license is permissive, for example MIT or Apache.',
+        question: 'Does such a dataset still contain copyleft files?',
+        a: 'No, the filter removes them',
+        b: 'No, copyleft code is never public',
+        c: 'Yes, many copyleft files remain',
+        e: 'Yes, but only in test folders',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Training Data'],
+        explanation: 'Every examined dataset behind 53 code models had license inconsistencies. Files from datasets of 2024-era models held 38 million exact duplicates of strong copyleft files. A repository license does not describe every file inside it.'
+    },
+    {
+        setup: 'You pick a text dataset for fine-tuning from a popular hosting site and read its license tag.',
+        question: 'How reliable are license tags on such dataset sites?',
+        a: 'Checked by the site staff',
+        b: 'Reliable for popular datasets',
+        c: 'Often missing or wrong',
+        e: 'Missing only on old uploads',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Dataset Licenses'],
+        explanation: 'An audit of more than 1,800 text fine-tuning datasets from 2023 to 2024 found licenses omitted for over 70 percent and wrong for over 50 percent. Legal and machine learning experts did the checking, not the hosting sites. Trace the dataset back to its source before you rely on its tag.'
+    },
+    {
+        setup: 'You download an open model from Hugging Face that is labeled with a permissive license.',
+        question: 'How often do such models ship the license text?',
+        a: 'Nearly every time',
+        b: 'About half the time',
+        c: 'Under one in twenty',
+        e: 'About three times in four',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'License Notices'],
+        explanation: 'Audits from 2025 to 2026 found that 96.4 percent of 6,218 permissively labeled models and 96.9 percent of 3,198 datasets lacked the license text that the license requires. A label on the model page is not the notice that you must carry forward.'
+    },
+    {
+        setup: 'You want to know whether your public repository was used to train an open code model.',
+        question: 'Which kind of test detects training use best?',
+        a: 'Clone detection on model output',
+        b: 'Asking the model in a chat',
+        c: 'Membership inference on the model',
+        e: 'Searching output for your comments',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Training Audits'],
+        explanation: 'On 2024 to 2025 open code models, the TraWiC membership inference method detected 83.87 percent of training code, where the NiCad clone detector found 47.64 percent. Clone detection misses code that the model learned but does not repeat word for word. A model\'s own answer about its training data is not evidence.'
+    },
+    {
+        setup: 'You join an AI team, and your degree included no ethics course.',
+        question: 'Where do most AI practitioners learn their AI ethics?',
+        a: 'University ethics courses',
+        b: 'Online ethics forums',
+        c: 'Workplace rules and policies',
+        e: 'Professional certification exams',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Knowledge'],
+        explanation: 'Surveys of AI practitioners (2022 to 2023) found that most of what they know about AI ethics comes from workplace rules and policies, not formal education. They also named lack of ethical knowledge as a top barrier. Your employer\'s policy is likely to be your main ethics teacher.'
+    },
+    {
+        setup: 'Harmonized standards are the technical rules that show compliance with the EU AI Act.',
+        question: 'Whom did providers expect the standards\' costs to hit hardest?',
+        a: 'Large incumbent firms',
+        b: 'Public sector bodies',
+        c: 'Early-stage startups',
+        e: 'Hardware manufacturers',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'AI Act'],
+        explanation: 'In 2025 interviews with 23 leading European AI organizations, providers reported significant annual cost to comply with the harmonized standards, hardest on startups. They also expected too little time to implement them. These are expectations from before the standards were final, not measured cost.'
+    },
+    {
+        setup: 'Your product adds human oversight, a person who reviews AI decisions, to reassure the public.',
+        question: 'How often did such safeguards lower perceived public risk?',
+        a: 'In every case tested',
+        b: 'In no case tested',
+        c: 'In most cases tested',
+        e: 'In very few cases tested',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Human Oversight'],
+        explanation: 'A 2026 survey of 1,557 Austrians tested safeguards such as human oversight or independent certification on three AI use cases from different risk tiers. They lowered perceived risk in two of the three, so the effect depends on context. The survey measured perceived risk, not actual risk.'
+    },
+    {
+        setup: 'Before a prompt leaves your laptop, a tool swaps names and emails for placeholders or fake stand-ins.',
+        question: 'How much personal data did such tools remove in tests?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'Most of it',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Redaction Tools'],
+        explanation: 'Four tool evaluations from 2024 to 2026 found that client-side sanitization removed most personal data while keeping answers useful, and realistic stand-ins kept more meaning than placeholders. The tools remove identifiers, not every clue. Models can still infer personal attributes from what is left, so a redacted prompt is not anonymous.'
+    },
+    {
+        setup: 'To keep prompts private, you run a small open model on your laptop instead of a frontier API.',
+        question: 'What tradeoff did studies of local models find?',
+        a: 'More leakage to vendors',
+        b: 'Equal answer quality',
+        c: 'Lower answer quality',
+        e: 'Higher answer quality',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Local Models'],
+        explanation: 'In 2024 to 2025 studies, models users can host locally were less capable than proprietary frontier models. Smaller models also need more of the prompt to do a task: Qwen2.5-0.5B tolerated far less redaction than GPT-5. Local hosting keeps the prompt in house at a cost in quality.'
+    },
+    {
+        setup: 'You post on a forum under a nickname and never state your city, age or income.',
+        question: 'Can a language model infer those details from your posts?',
+        a: 'No, nothing personal remains',
+        b: 'Only with your real name',
+        c: 'Yes, often quite accurately',
+        e: 'Only from photos you share',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Attribute Inference'],
+        explanation: '2023 pretrained LLMs inferred location, income, sex and other attributes from real Reddit profiles with 85 percent top-1 accuracy, at about 1 percent of the cost of human investigators. Text that names no one still carries cues about its author. Leaving out identifiers does not make a post anonymous.'
+    },
+    {
+        setup: 'A model answers privacy questions correctly. Then, as an agent, it writes emails and posts for a user.',
+        question: 'What did a benchmark find about its agent actions?',
+        a: 'They matched its correct answers',
+        b: 'They leaked only when jailbroken',
+        c: 'They still leaked private details',
+        e: 'They refused all sensitive tasks',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'AI Agents'],
+        explanation: 'The PrivacyLens benchmark found that 2024 models which answered privacy-norm questions well still leaked sensitive information when they acted as agents. GPT-4 leaked in about a quarter of agent tasks and Llama-3-70B in more. Knowing the rule in a quiz does not mean following it in an action.'
+    },
 ];
 
 export default juniorAiGovernanceQuestions;

@@ -525,6 +525,204 @@ const staffAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Local Models'],
         explanation: 'Two 2024 to 2025 studies found models biased toward oversharing when asked what part of a prompt they needed. A local-plus-API pipeline kept quality for 85.5 percent of queries with 7.5 percent leakage. A design that trusts the model to choose its own context risks sending more than the task requires.'
     },
+    {
+        setup: 'A vendor says its 2025 resume screener is gender-neutral because it is a recent model.',
+        question: 'What must your hiring AI policy require of it?',
+        a: 'Accept the vendor claim',
+        b: 'Audit for anti-female bias only',
+        c: 'Audit with name-swapped resumes',
+        e: 'Audit only pre-2024 models',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Vendor Audits'],
+        explanation: 'Five independent studies found that models from 2024 on tend to favor female-named candidates over equally qualified male-named ones. Recent models are not neutral, and an audit for anti-female bias alone misses the current direction. A name-swap audit tests both directions.'
+    },
+    {
+        setup: 'Last year you audited a 2023 hiring model and found a pro-White gap. You now upgrade the model.',
+        question: 'What must the audit policy require after a model upgrade?',
+        a: 'Reuse last year\'s audit',
+        b: 'Assume the gap is gone',
+        c: 'Re-audit the new model',
+        e: 'Audit only gender now',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Audit Policy'],
+        explanation: 'The direction of race bias in LLM hiring changed across model generations, from pro-White in a 2023 model to none or pro-Black in later ones. An old audit does not describe a new model. The evidence is one 14-model audit, consistent with earlier and later studies.'
+    },
+    {
+        setup: 'Your hiring pipeline shortlists resumes with a text-embedding model, then an LLM scores them. The LLM passed a subgroup audit.',
+        question: 'Which stage also needs a subgroup bias audit?',
+        a: 'The job posting text step',
+        b: 'The offer letter step',
+        c: 'The embedding shortlist step',
+        e: 'No stage beyond the LLM',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Intersectional Bias'],
+        explanation: '2024 text-embedding retrieval models favored White-associated names in 85.1 percent of cases and disadvantaged Black men in up to 100 percent. Five 2024 chat models also scored Black men below White men. An audit of the scoring model does not cover the retrieval step, so audit each stage.'
+    },
+    {
+        setup: 'Procurement accepts an LLM hiring vendor that shows one clean bias benchmark certificate.',
+        question: 'What must the vendor policy require instead?',
+        a: 'Nothing, it proves no bias',
+        b: 'A larger single benchmark',
+        c: 'Audits across prompts and settings',
+        e: 'Self-attestation by the vendor',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Bias Audits'],
+        explanation: 'Four independent studies of 2023 to 2026 models found that hiring bias changed with prompt wording, model version and temperature. A clean result on one benchmark does not guarantee fair behavior in deployment. Treating a passed benchmark as proof of no bias is a known misreading.'
+    },
+    {
+        setup: 'Your team assumes the AI disclosure penalty applies to news articles, not to your internal reports.',
+        question: 'In which contexts did the trust penalty replicate?',
+        a: 'Only in academic writing',
+        b: 'Only in news articles',
+        c: 'Across several distinct contexts',
+        e: 'In no context beyond one lab',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Evidence Base'],
+        explanation: 'Independent replications from 2024 to 2026 found the penalty in writing, news, science journalism and scenario reports. 16 preregistered experiments with 27,491 participants found it persistent. Whether it holds in every context is still contested.'
+    },
+    {
+        setup: 'Leadership plans to have AI fully draft the messages that managers send to their staff.',
+        question: 'How do employees tend to judge such managers?',
+        a: 'As more trustworthy',
+        b: 'As more authentic',
+        c: 'As less trustworthy',
+        e: 'As equally trustworthy',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Degree of Help'],
+        explanation: 'In one study, 1,100 professionals judged managers who used medium to high AI assistance as less trustworthy. Three other independent studies from 2024 to 2026 found the penalty grows with how much AI drafted. Light help such as a tone rewrite costs little, so a policy can draw the line at drafting.'
+    },
+    {
+        setup: 'Leadership wants to remove the AI disclosure penalty by raising the quality of AI-assisted work.',
+        question: 'Why is a quality push unlikely to remove the penalty?',
+        a: 'Quality is already at its peak',
+        b: 'The penalty fades on its own',
+        c: 'Quality does not drive the penalty',
+        e: 'Higher quality raises the penalty',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Four independent sets of experiments from 2023 to 2026 found the penalty works through perceived authenticity, effort and legitimacy. It did not come from any drop in the quality of the work. A quality push leaves those perceptions untouched.'
+    },
+    {
+        setup: 'You cite a reviewer study to justify a policy on agent-written pull requests.',
+        question: 'What is the main limit of that reviewer study?',
+        a: 'It covered one country',
+        b: 'It studied only bot accounts',
+        c: 'It rests on self-report',
+        e: 'It predates coding agents',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Code Review'],
+        explanation: 'The finding comes from one 2026 mixed-method survey of 239 practitioners in 31 countries, using scenarios and self-report. It shows what reviewers say they do, not observed review behavior. It is a claim about people, so no model generation applies.'
+    },
+    {
+        setup: 'Your compliance audit runs textual similarity checks on code that passed a verbatim filter. The audit comes back clean.',
+        question: 'What does that clean textual audit establish?',
+        a: 'No memorized code remains',
+        b: 'No license exposure remains',
+        c: 'No verbatim matches remain',
+        e: 'No restructured copies remain',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Audits'],
+        explanation: 'A 2026 study of four open models found 0.3 to 3.4 percent of filtered functions reproduced with the same behavior in restructured code that textual metrics miss. A 2022 filter was also bypassed by style-transfer prompts. A clean textual audit rules out verbatim copies only.'
+    },
+    {
+        setup: 'A model vendor offers targeted machine unlearning as its answer to code takedown requests.',
+        question: 'How must your policy classify that unlearning?',
+        a: 'As proven deletion of the code',
+        b: 'As safe after 4-bit quantizing',
+        c: 'As reduced reproduction, not deletion',
+        e: 'As useless for any code',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Takedown Policy'],
+        explanation: 'On 2023 to 2025 open code models, targeted unlearning cut reproduction of specific code by more than 90 percent in the authors\' own extraction tests, so it is not useless. Those tests did not include attacks. Separate studies on other unlearned models found that 4-bit quantization and light fine-tuning restore much of what was removed, so the result is reduction, not deletion.'
+    },
+    {
+        setup: 'A provenance memo cites the finding that 70 percent of GitHub files are clones as evidence about code assistants.',
+        question: 'Why does that clone figure not support the memo?',
+        a: 'It counted forks as clones',
+        b: 'It sampled only a few projects',
+        c: 'It predates code models entirely',
+        e: 'It measured only Python files',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Evidence Base'],
+        explanation: 'The figure comes from one large study of 428 million files in 4.5 million non-fork projects, a pre-2017 snapshot of human-written code. No model generation applies. It explains why clone tracing of generated code counts so much boilerplate, but it is not a measurement of what assistants copy.'
+    },
+    {
+        setup: 'You draft your company\'s AI principles from a 2019 analysis of 84 guidelines.',
+        question: 'Did a 2022 analysis of 200 guidelines confirm convergence?',
+        a: 'No, principles had fragmented since',
+        b: 'No, it found no shared principles',
+        c: 'Yes, shared principles recurred',
+        e: 'Yes, and meanings converged too',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'The 2022 analysis of 200 guidelines found at least 17 shared principles, which agrees with the five found in 84 guidelines in 2019. Both found wide divergence on what the principles mean and how to implement them. Copying a principle list does not settle its meaning.'
+    },
+    {
+        setup: 'A director says that required independent audits will make the hospital\'s AI ethics framework accountable.',
+        question: 'Did the healthcare framework review support that claim?',
+        a: 'Yes, audits made frameworks accountable',
+        b: 'Yes, audits improved patient safety',
+        c: 'No, audits relied on cooperation',
+        e: 'No, audits were never attempted',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Healthcare'],
+        explanation: 'A scoping review of healthcare AI ethics frameworks, 2014 to January 2025, found that audits were limited by their reliance on organizational cooperation. No study linked a framework to a health outcome. A required audit does not by itself make a system accountable.'
+    },
+    {
+        setup: 'A 2023 review screened 181 documents presented as AI impact assessments for your policy shortlist.',
+        question: 'What share were actual impact assessment instruments?',
+        a: 'Almost all',
+        b: 'About three quarters',
+        c: 'About a fifth',
+        e: 'Almost none',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Evidence Base'],
+        explanation: 'The 2023 systematic review found 38 actual AI impact assessments among 181 documents, about a fifth. Those 38 did not agree on content, structure or implementation. A policy that names one instrument as the settled procedure goes beyond what the field supports.'
+    },
+    {
+        setup: 'You are deciding where a responsible AI program sits in a large technology firm.',
+        question: 'Which structural factor did ethics workers say disrupted their work?',
+        a: 'Excess executive attention',
+        b: 'Too many ethics metrics',
+        c: 'Frequent team reorganization',
+        e: 'Overly long launch cycles',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Program Design'],
+        explanation: 'Interview studies (2021, 2022 and 2026) found ethics work disrupted by frequent team reorganization. Ethics also lost to launch priorities and resisted the metrics that drive company goals, so too many ethics metrics is the opposite of the finding. A program that resets at each reorganization loses its owners.'
+    },
+    {
+        setup: 'Your compliance check tests unlearning on the full-precision model. Production serves a 4-bit quantized build.',
+        question: 'Which build must the check test?',
+        a: 'The full-precision build only',
+        b: 'Either, since results transfer',
+        c: 'The 4-bit production build',
+        e: 'Neither, since unlearning is permanent',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Quantization'],
+        explanation: 'Four studies from 2024 to 2026 found that 4-bit quantization restored much of the knowledge that unlearning removed, while 8-bit was benign. A model can pass at full precision and leak in the build that ships. Quantization-aware methods reduce the effect.'
+    },
+    {
+        setup: 'Legal plans to release open weights after unlearning one user\'s data to satisfy a deletion request.',
+        question: 'What does relearning research imply for that plan?',
+        a: 'Unlearning fully settles the request',
+        b: 'Only full retraining data restores it',
+        c: 'Small fine-tunes can restore the data',
+        e: 'Released weights cannot be fine-tuned',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Five studies from 2024 to 2025 found that fine-tuning an unlearned model on a small set of data, even loosely related data, brings the forgotten knowledge back. Anyone with open weights can fine-tune them. Unlearning alone does not settle a deletion request.'
+    },
+    {
+        setup: 'Your audit accepts an unlearning method once its Forget Quality, a benchmark score, exceeds 0.9.',
+        question: 'How did such methods leak on Llama-3.2-3B?',
+        a: 'Close to zero',
+        b: 'About half the base model',
+        c: 'Close to the base model',
+        e: 'About a tenth of base',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Evidence'],
+        explanation: 'On Llama-3.2-3B, methods with Forget Quality above 0.91 still leaked at 72.8 to 84.3 percent, near the 87.5 percent of the base model. A high benchmark score did not mean removal. An audit must also test adversarial prompts and sampled output.'
+    },
 ];
 
 export default staffAiGovernanceQuestions;

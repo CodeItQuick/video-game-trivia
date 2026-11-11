@@ -65,7 +65,8 @@ describe('the floor under each Responsible AI category', () => {
     // held questions then. QUIZ-430 raised it to 16 over all five, after
     // round 1 gave Bias & Fairness its first questions.
     // QUIZ-432 raised it to 32, the size of Bias & Fairness after round 2.
-    const QUESTIONS_PER_CATEGORY = 32;
+    // QUIZ-433 raised it to 48, the size of Bias & Fairness after round 3.
+    const QUESTIONS_PER_CATEGORY = 48;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -21756,8 +21756,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-433 · Grow the Responsible AI bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-432
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 48, zero empty cells, tier spread 1.00x. Four lines hold 52 and Bias &
+Fairness 48, and every cell holds 11 to 15. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 256 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 10 questions record a
+folklore distractor. None at the ceiling. Domain and server passing, and the
+domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-430 apply, less the
@@ -26049,7 +26061,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |

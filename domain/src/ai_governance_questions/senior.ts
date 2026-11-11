@@ -525,6 +525,204 @@ const seniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Rewriting Prompts'],
         explanation: 'In the 2025 survey experiment with 240 US participants, user rewrites blocked inference in just 28 percent of cases. They beat one sanitization tool but not ChatGPT. People judged which text was revealing only a little better than chance, so a manual rewrite is a weak privacy control.'
     },
+    {
+        setup: 'A reasoning model writes its steps (a reasoning trace) before code. The trace weighs applicant gender.',
+        question: 'What does that trace predict about the final code?',
+        a: 'The code stays fair',
+        b: 'The code ignores the trace',
+        c: 'The code is likely biased',
+        e: 'The model refuses the task',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Reasoning Traces'],
+        explanation: 'In one study of nine 2025 to 2026 models, a biased reasoning trace strongly predicted biased code in human-centered decision tasks. The trace and the code were not independent. Reasoning also lowered average code quality in that study.'
+    },
+    {
+        setup: 'Alignment training teaches a model to avoid offensive answers about race.',
+        question: 'What can alignment do to a model\'s implicit bias?',
+        a: 'Always remove it',
+        b: 'Never affect it',
+        c: 'Amplify it',
+        e: 'Always halve it',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Alignment'],
+        explanation: 'One of four studies on 2024 to 2026 models found that alignment can amplify implicit bias, by lowering the model\'s awareness of race. The others found strong implicit stereotypes in value-aligned models that pass explicit tests. Alignment changes what a model says more than what it associates.'
+    },
+    {
+        setup: 'Studies found intrinsic bias metrics poorly predict downstream bias. You want to apply this to chat models.',
+        question: 'Which models did those intrinsic metric studies test?',
+        a: 'Mostly 2024 chat models',
+        b: 'Mostly GPT-4 era models',
+        c: 'Mostly BERT-era models',
+        e: 'Mostly reasoning models',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Evidence Scope'],
+        explanation: 'The correlation studies tested word embeddings and 19 contextualized models such as BERT, from 2020 to 2022. They are pre-LLM, so the finding applies to the metric family, not to current chat models directly. Applying it to chat models is an extrapolation.'
+    },
+    {
+        setup: 'A description-based benchmark tested six models for bias in explicit terms and in subtle framings.',
+        question: 'What did that benchmark find about the two kinds?',
+        a: 'Both kinds of bias fell',
+        b: 'Subtle bias fell, terms stayed',
+        c: 'Term bias fell, subtle stayed',
+        e: 'Neither kind of bias changed',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Benchmarks'],
+        explanation: 'Six 2024 to 2025 models reduced term-level bias but kept bias in subtle framings. A benchmark that counts biased terms can show progress that realistic use does not. This agrees with a second study that found standard benchmarks poor proxies for long-form tasks.'
+    },
+    {
+        setup: 'A vendor shows a code detector scoring high on a test set drawn from its own training generators.',
+        question: 'What does that score show about other generators?',
+        a: 'Strong transfer to them',
+        b: 'Perfect accuracy on them',
+        c: 'Little about them',
+        e: 'Better results on them',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Detectors'],
+        explanation: 'Classifiers trained for the task score far higher in-distribution than off-the-shelf detectors. Yet four independent evaluations, up to a 2026 benchmark of 77 generator models, found detectors generalize poorly. A score on familiar generators predicts little for new ones.'
+    },
+    {
+        setup: 'Researchers attacked code watermarks with edits like renaming variables and inserting dead code.',
+        question: 'What did those watermark-breaking edits leave intact?',
+        a: 'The watermark signal',
+        b: 'The detector\'s accuracy',
+        c: 'The program\'s behavior',
+        e: 'Nothing, the code broke',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Renaming variables and inserting dead code keep a program working, yet in many cases they dropped watermark detection below 50 percent true positives. Three independent evaluations and a 172-study review of 2024 to 2026 code models agree. Every tested scheme, including SWEET and CodeMark, lacked resistance in adversarial settings.'
+    },
+    {
+        setup: 'Researchers removed explicit self-disclosure markers from pull requests by five 2025 coding agents.',
+        question: 'What happened to agent identification after marker removal?',
+        a: 'It fell to chance level',
+        b: 'It worked only for Copilot',
+        c: 'It still identified agents',
+        e: 'It flagged human pull requests',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Agent Fingerprints'],
+        explanation: 'Stylistic fingerprints in pull request descriptions and commit messages persisted after the markers were removed. Agent identification reached 97.2 percent F1 across five 2025 agents. Removing a visible marker does not hide an agent, and code diffs contributed little to the signal.'
+    },
+    {
+        setup: 'A reviewer says a study reporting 1 to 2 percent copying must be wrong, since clone tracing found a majority.',
+        question: 'Which of the two copy figures is wrong?',
+        a: 'The clone tracing figure',
+        b: 'The 1 to 2 percent figure',
+        c: 'Neither of the two figures',
+        e: 'Both of the two figures',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Copy Rates'],
+        explanation: 'Clone tracing counts any cloned segment, boilerplate included, and a striking-similarity standard excludes independent creation. On 2023 and 2024 models they give a majority and about 1 to 2 percent. Both are correct for their standard.'
+    },
+    {
+        setup: 'A vendor fine-tunes its code model and filters tokens during generation to stop licensed code.',
+        question: 'What did these two mitigations do to reproduction?',
+        a: 'Removed it completely',
+        b: 'Increased it slightly',
+        c: 'Reduced it only partly',
+        e: 'Changed it not at all',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Mitigations'],
+        explanation: 'On 2023-era open and commercial code models, fine-tuning and dynamic token filtering reduced licensed code reproduction but did not remove it. The root cause was the large share of restrictively licensed training data, which these output-side fixes do not change.'
+    },
+    {
+        setup: 'Your IDE plugin sends the whole open file to ChatGPT. The team assumes that more context only helps.',
+        question: 'What did more context do to copyleft reproduction?',
+        a: 'Made it less likely',
+        b: 'Left it unchanged',
+        c: 'Made it more likely',
+        e: 'Removed it entirely',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Prompt Context'],
+        explanation: 'Across more than 70,000 method implementations from 2024-era ChatGPT, a larger prompt context made copyleft reproduction more likely. A higher sampling temperature made it less likely. A context setting can raise license risk.'
+    },
+    {
+        setup: 'A forensics vendor claims that it can name the model behind any single snippet, from any assistant.',
+        question: 'When did code attribution actually work in research?',
+        a: 'On any single snippet',
+        b: 'On snippets without comments',
+        c: 'Among a few candidate models',
+        e: 'On closed models only',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Model Attribution'],
+        explanation: 'Empirical and theoretical analysis of 2023-era code generation models found that a single snippet cannot be reliably attributed to the one model that produced it. Attribution worked only among a set of candidate models, or over a set of snippets. An open-world claim about any snippet from any assistant goes beyond that evidence.'
+    },
+    {
+        setup: 'An action-research study followed a firm that turned AI Act obligations into requirements.',
+        question: 'How were verification-oriented requirements treated there?',
+        a: 'As the core of the work',
+        b: 'As fully automated checks',
+        c: 'As a box-ticking exercise',
+        e: 'As out of scope',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Compliance'],
+        explanation: 'A 2026 action-research study found that verification-oriented requirements were treated as box-ticking. This agrees with the wider finding that organizations lack structured ways to turn obligations into traceable evidence. A ticked box is not evidence that the system meets the obligation.'
+    },
+    {
+        setup: 'A 2026 vendor claims that its new model reviews AI Act documentation like a lawyer.',
+        question: 'What does the GPT-4 documentation study leave untested?',
+        a: 'Whether GPT-3.5 matched experts',
+        b: 'Whether GPT-4 matched experts',
+        c: 'Whether newer models do better',
+        e: 'Whether a dedicated tool helped',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Documentation'],
+        explanation: 'The one study tested GPT-3.5 and GPT-4, models of 2023 to 2024, against legal experts on open-source high-risk systems. Both matched only partially, and a dedicated tool correlated moderately. It says nothing direct about newer models, so test the vendor claim yourself.'
+    },
+    {
+        setup: 'Two studies found that the ACM Code of Ethics did not change developers\' ethical decisions.',
+        question: 'What kind of exposure did both ethics-code studies test?',
+        a: 'Weekly coached group discussion',
+        b: 'Mandatory graded coursework',
+        c: 'Passive exposure to the code',
+        e: 'Peer review against the code',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Codes'],
+        explanation: 'The study of 168 participants and the 225-person randomized trial both used passive exposure to the code. Neither tested a more active use of it. The null result covers telling people about a code, not every way of using one.'
+    },
+    {
+        setup: 'Interviews asked chatbot users why they share sensitive details while they say that they care about privacy.',
+        question: 'What did the interviews find behind this gap?',
+        a: 'Fully informed acceptance of risk',
+        b: 'No real concern about privacy',
+        c: 'Faulty mental models of chatbots',
+        e: 'Correct models of data handling',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Behavior'],
+        explanation: 'Studies of ChatGPT-era chatbots found that users rate their chats as sensitive and still discuss health and finances in them. Interviews found faulty mental models of how the systems handle data.'
+    },
+    {
+        setup: 'A 2024 UK survey found that users misjudge what opt-out and deletion do on consumer chatbots.',
+        question: 'What is that finding a statement about?',
+        a: 'One vendor\'s faulty controls',
+        b: 'Every model\'s memorized data',
+        c: 'Users\' beliefs about the controls',
+        e: 'The law on data deletion',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Evidence'],
+        explanation: 'Two UK surveys of 211 and 3,270 users of 2024 consumer chatbots found inaccurate beliefs about deletion and opt-out. The finding describes users, not how any one model or vendor control works. Evidence about the controls themselves comes from policy and model studies.'
+    },
+    {
+        setup: 'A 2025 analysis studied the consumer chatbot privacy policies of six US frontier developers.',
+        question: 'What did it find about their API terms?',
+        a: 'API terms allow training by default',
+        b: 'API terms forbid any data retention',
+        c: 'API terms were not part of it',
+        e: 'API terms match the consumer terms',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Data Use'],
+        explanation: 'The 2025 analysis graded consumer products only. It found that all six developers appear to train on chat data by default, but enterprise and API terms were not analyzed. Its finding does not transfer to API use without reading those terms.'
+    },
+    {
+        setup: 'A team changes the training data of an OLMo model to cut one type of sensitive-data leak.',
+        question: 'What did OLMo studies show a data change can do?',
+        a: 'Lower every type\'s risk',
+        b: 'Leave other types unchanged',
+        c: 'Raise another type\'s risk',
+        e: 'Remove memorization entirely',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Sensitive Values'],
+        explanation: 'Studies of 2024 to 2025 OLMo models found that disclosure risk varied by type of sensitive information, and one data change raised one risk while it lowered another. A single leak rate hides that tradeoff. Each type needs its own measurement after any data change.'
+    },
 ];
 
 export default seniorAiGovernanceQuestions;

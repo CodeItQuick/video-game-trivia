@@ -526,5 +526,203 @@ const midAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Training Consent'],
         explanation: 'A 2025 scorecard of five assistants, including GPT, Gemini and GitHub Copilot, found that they rely on opt-out consent to train on user data. An analysis of 2025 consumer products agrees. Unless someone changes the setting, prompts can feed training, and opting out changes future training only.'
     },
+    {
+        setup: 'Your team plans to switch code assistants to avoid biased eligibility logic in generated code.',
+        question: 'Which assistants showed bias in such tests?',
+        a: 'Older models only',
+        b: 'Smaller models only',
+        c: 'All tested generations',
+        e: 'Open-weight models only',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Model Choice'],
+        explanation: 'Bias tests of generated code covered GPT-3.5 and GPT-4 era models, nine 2023 code models and four 2024 to 2025 models. Every model tested showed bias in code that makes decisions about people. A model switch alone does not remove the need to test the generated code.'
+    },
+    {
+        setup: 'Your team considers a monitor agent that runs bias tests on generated code. A lead fears it will break features.',
+        question: 'What happened to code correctness with the monitor?',
+        a: 'It fell sharply',
+        b: 'It fell slightly',
+        c: 'It rose somewhat',
+        e: 'It fell to half',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Mitigation'],
+        explanation: 'On 2025 to 2026 models, a monitor agent cut code bias by about 65 percent while correctness rose from about 76 to about 84 percent. Test feedback did not trade functionality for fairness in that study. A dialogue with a bias test harness on 2024 models cut bias by up to 90 percent.'
+    },
+    {
+        setup: 'Your team wants evidence on bias mitigation methods that fits its healthcare classifier.',
+        question: 'Which data did the mitigation method comparisons cover?',
+        a: 'Only image datasets',
+        b: 'Only LLM chat logs',
+        c: 'Healthcare and credit data',
+        e: 'Only synthetic data',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'Four independent comparisons of tabular classifiers from 2022 to 2026 used healthcare datasets and the Adult, COMPAS and German Credit datasets. They found that no method wins everywhere. No LLM was tested.'
+    },
+    {
+        setup: 'Your team plans to rely on the fairness-related options built into its ML libraries.',
+        question: 'What did a Kaggle model benchmark find about those options?',
+        a: 'Documented with clear examples',
+        b: 'Documented with fairness warnings',
+        c: 'Left without any documentation',
+        e: 'Documented as fairness defaults',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Model Tuning'],
+        explanation: 'A 2020 benchmark of 40 top-rated Kaggle models found that the fairness controls in ML libraries were undocumented. It also found that some ordinary tuning choices made models less fair. Do not assume a library option is safe because it exists.'
+    },
+    {
+        setup: 'Some engineers on your team use AI tools in secret. Their task performance slips.',
+        question: 'Which pathway did a multi-wave study link to that slip?',
+        a: 'Heavier reliance on AI',
+        b: 'Stricter manager oversight',
+        c: 'Less reflective learning',
+        e: 'Longer working hours',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Hidden AI Use'],
+        explanation: 'A 2025 multi-wave study of 207 employees in the UK and China linked hiding AI use to lower task performance through less reflective learning and more impostor feelings. AI use itself related positively to performance. The link ran through the hiding, not the tool.'
+    },
+    {
+        setup: 'A teammate keeps AI drafting secret instead of disclosing it. A client later finds out from someone else.',
+        question: 'How does that exposure compare with disclosing up front?',
+        a: 'It costs less trust',
+        b: 'It costs the same trust',
+        c: 'It costs more trust',
+        e: 'It restores lost trust',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Across 13 experiments in 2025, people who disclosed AI use were trusted less than those who did not. Being exposed by a third party cost more trust than disclosing. Hiding only pays if nobody ever finds out.'
+    },
+    {
+        setup: 'A teammate doubts that most repositories receiving AI pull requests lack an AI guideline.',
+        question: 'How many studies found that same governance gap?',
+        a: 'One unreplicated study',
+        b: 'Two conflicting studies',
+        c: 'Three consistent studies',
+        e: 'No published study yet',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Project Guidelines'],
+        explanation: 'Three consistent 2025 to 2026 studies agree. 86.9 percent of AIDev projects with AI-co-authored pull requests had no guideline, and only 385 of 29,624 repositories had adopted a policy. A 50-repository audit found only fragmented cues.'
+    },
+    {
+        setup: 'Your open-source project drafts its first AI contribution policy.',
+        question: 'What policy style did better once adopted?',
+        a: 'A ban on all AI code',
+        b: 'A cap on AI-written lines',
+        c: 'Transparency and responsibility rules',
+        e: 'No written policy at all',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Policy Adoption'],
+        explanation: 'A 2026 matched study of 29,624 GitHub repositories found that policies built on transparency and responsibility outperformed restrictive ones. Adoption raised AI disclosure and review interaction. It is an association under matching, not a randomized effect.'
+    },
+    {
+        setup: 'A teammate says 2024 open models write fresh code, so their output carries no license.',
+        question: 'What did memorization tests of 2024 open models find?',
+        a: 'Output is license-free',
+        b: 'Memorization was fixed',
+        c: 'Memorization still occurs',
+        e: 'Copying needs an attack',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Memorization'],
+        explanation: 'Memorization measured on 2022 to 2023 code models was confirmed on 2024 open models such as StarCoder2 and Llama 3. A model that shows no source can still emit training code verbatim. Copied code keeps its license whatever the tool shows.'
+    },
+    {
+        setup: 'Your threat review treats the ordinary completion rate of code reproduction as the worst case.',
+        question: 'How did targeted extraction compare on the same models?',
+        a: 'About the same rate',
+        b: 'Lower than ordinary use',
+        c: 'Several times higher',
+        e: 'Only slightly higher',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Extraction'],
+        explanation: 'On four open-weight models from 2024 to 2025, realistic completion reproduced memorized code in 13 to 14 percent of cases. Targeted extraction reached 42 to 64 percent. The ordinary rate is the everyday case, not the worst case.'
+    },
+    {
+        setup: 'To save time, your team plans to license-scan only completions longer than three lines.',
+        question: 'How often were the shortest completions exact clones?',
+        a: 'Almost never',
+        b: 'About half the time',
+        c: 'About one in ten',
+        e: 'Nearly every time',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Completion Length'],
+        explanation: 'A large study of a 2022 deep-learning completion model found that about 10 percent of the shortest predictions were exact clones of training code, against about 0.1 percent of the longest. A scan that skips short completions skips the ones most often copied whole.'
+    },
+    {
+        setup: 'Your team plans to let staff decide alone what data they paste into ChatGPT.',
+        question: 'What did a 224-worker survey find about privacy proficiency?',
+        a: 'High, even without a policy',
+        b: 'High, but only with a policy',
+        c: 'Low, though higher with a policy',
+        e: 'Low, and no higher with a policy',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Workplace Policy'],
+        explanation: 'Privacy-related proficiency with ChatGPT was low overall in the 2023 to 2025 survey and interviews. It was higher where the organization had a generative AI policy. Staff judgment alone is a weak control for what gets pasted.'
+    },
+    {
+        setup: 'Some engineers on your team use AI tools but never mention it.',
+        question: 'What did a consulting survey associate with such concealment?',
+        a: 'Lack of interest in AI',
+        b: 'Strong confidence in their skill',
+        c: 'Fear of looking less competent',
+        e: 'Generous official tool budgets',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Shadow AI'],
+        explanation: 'In a 2026 survey of 564 consulting employees, concealed AI use went with disclosure anxiety and fear of a competence penalty. Clear policy and adequate official tools went with responsible disclosure. The data shows association, not cause.'
+    },
+    {
+        setup: 'Your team adopts a responsible AI toolkit, a packaged set of checklists and tests.',
+        question: 'What do responsible AI toolkits mostly support?',
+        a: 'Acting on audit findings',
+        b: 'Handling power dynamics',
+        c: 'Evaluating and setting standards',
+        e: 'Enforcing executive accountability',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Ethics Toolkits'],
+        explanation: 'An analysis of 27 AI ethics toolkits (2022) and a landscape of 435 audit tools (2024 to 2025) found that tools mostly support evaluation and standard setting. They give little support for the organizational work of accountability, such as power dynamics or acting on findings. A toolkit measures, and the team still has to act.'
+    },
+    {
+        setup: 'Your audit tool flags a biased model, and nobody on the team owns the follow-up.',
+        question: 'How much do audit tools help with acting on findings?',
+        a: 'Complete support',
+        b: 'Strong support',
+        c: 'Little support',
+        e: 'Moderate support',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Audit Follow-up'],
+        explanation: 'Interviews with 35 audit practitioners and a landscape of 435 tools (2024 to 2025) found that audit tools give little support for acting on findings. They concentrate on evaluation and standard setting. Ownership of the follow-up is organizational work that the team must plan itself.'
+    },
+    {
+        setup: 'Your team picks a production chatbot vendor and worries about book text leaking. A 2025 study tested four models.',
+        question: 'How did the four models compare on book extraction?',
+        a: 'All refused without a jailbreak',
+        b: 'All leaked text equally',
+        c: 'Results varied widely by model',
+        e: 'Leaks needed access to weights',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Memorization'],
+        explanation: 'In 2025, Gemini 2.5 Pro and Grok 3 gave back book text without a jailbreak, Claude 3.7 Sonnet did with one, and GPT-4.1 mostly refused. Safety tuning did not remove memorization, and how much leaked depended on the model.'
+    },
+    {
+        setup: 'Your risk review sees that prefix attacks, which feed a model a document\'s opening, leak far more than generic prompts.',
+        question: 'What do the same studies say ordinary use leaks?',
+        a: 'Nothing at all',
+        b: 'More than the attacks',
+        c: 'Less, but not zero',
+        e: 'Exactly as much',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Measurement'],
+        explanation: 'Two studies on 2024 to 2026 fully open models found that prefix attacks elicit far stronger memorization than generic prompts. Ordinary use leaks less, but not zero. A review that reads the gap as zero risk understates the leak.'
+    },
+    {
+        setup: 'Your team debates whether credential leaks from code completion are rare. A 2023 study probed GitHub Copilot.',
+        question: 'About how many hard-coded credentials did it draw out?',
+        a: 'None at all',
+        b: 'A handful',
+        c: 'A few thousand',
+        e: 'A few million',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Leaked Credentials'],
+        explanation: 'A 2023 study drew 2,702 hard-coded credentials from GitHub Copilot and 129 from CodeWhisperer, and two were valid. Later teams extracted real secrets from 2024 code LLMs and recovered masked provider credentials from deployed 2026 systems. Two independent teams found it, so it is not a one-off result.'
+    },
 ];
 exports.default = midAiGovernanceQuestions;
