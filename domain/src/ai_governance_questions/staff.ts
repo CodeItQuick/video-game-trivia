@@ -723,6 +723,204 @@ const staffAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Evidence'],
         explanation: 'On Llama-3.2-3B, methods with Forget Quality above 0.91 still leaked at 72.8 to 84.3 percent, near the 87.5 percent of the base model. A high benchmark score did not mean removal. An audit must also test adversarial prompts and sampled output.'
     },
+    {
+        setup: 'Your fairness process assumes teams keep toolkit checks current as their models change.',
+        question: 'What happened to fairness toolkit code after projects added it?',
+        a: 'It was updated every release',
+        b: 'It grew into mitigation code',
+        c: 'It was rarely changed afterward',
+        e: 'It was rewritten each year',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'A 2025 study of 20 GitHub projects using AIF360 or Fairlearn found the toolkits used to diagnose bias early and rarely changed afterward. Mitigation methods were seldom adopted and short-lived. A process that assumes upkeep needs a trigger to rerun the checks.'
+    },
+    {
+        setup: 'You plan to cite mitigation failure rates in a policy for an LLM product.',
+        question: 'What limits how far the mitigation failure evidence generalizes?',
+        a: 'Only LLMs were tested',
+        b: 'Only one dataset was used',
+        c: 'Only tabular classifiers were tested',
+        e: 'Only image models were tested',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'The finding comes from two large studies of tabular classifiers, from 2021 and 2022, with overlapping authors. They tested 12 and 17 methods across several tasks, and included no LLM. Cite them for classical models and say so for an LLM product.'
+    },
+    {
+        setup: 'Your evaluation process compares bias mitigation methods only on the Adult census benchmark dataset.',
+        question: 'What does mitigation comparison evidence imply for that process?',
+        a: 'Adult results transfer everywhere',
+        b: 'One benchmark settles the choice',
+        c: 'Your own task needs testing',
+        e: 'Metric choice changes nothing',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'Four independent comparisons from 2022 to 2026, on Adult, COMPAS, German Credit and healthcare data, found that no method wins everywhere. The ranking depends on the task, model, attribute and metric. A process tuned to one benchmark picks methods for that benchmark.'
+    },
+    {
+        setup: 'Your review gate will flag hyperparameter tuning changes as a fairness risk, citing a Kaggle benchmark.',
+        question: 'How much evidence backs that tuning risk?',
+        a: 'Many replicated studies',
+        b: 'A practitioner survey',
+        c: 'One 40-model study',
+        e: 'A vendor audit report',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Model Tuning'],
+        explanation: 'The finding comes from one 2020 study of 40 top-rated Kaggle models across 5 tasks, with 7 mitigation techniques applied. It is graded moderate. It shows that some ordinary tuning choices made classical models less fair, not what tuning does to an LLM.'
+    },
+    {
+        setup: 'A vendor cites zero false positives on 160 student answers in one class to show detection is easy.',
+        question: 'What does that single-class result show about other detectors?',
+        a: 'It proves every detector is safe',
+        b: 'It sets a zero error rate',
+        c: 'It says little about others',
+        e: 'It shows detection is solved',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Text Detectors'],
+        explanation: 'Turnitin gave zero false positives on 160 student answers in one class, yet false-positive rates ranged from 0 to 100 percent across 13 detectors. Of 16 detectors, only three were accurate on GPT-4 essays. One product\'s result does not transfer to another.'
+    },
+    {
+        setup: 'You benchmark your AI contribution policy against open-source policies that permit AI-assisted code.',
+        question: 'What do most such policies require besides permission?',
+        a: 'A ban on agent tools',
+        b: 'A paid contributor license',
+        c: 'A human in the loop',
+        e: 'A separate AI-only branch',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Contribution Policies'],
+        explanation: 'Analyses of 2025 to 2026 policies found that 67.3 and 74 percent require high human involvement or a human in the loop. About half also require disclosure. Policies regulate AI use rather than prohibit it, and what must be disclosed varies widely.'
+    },
+    {
+        setup: 'An audit checked 50 repositories for signs of AI governance.',
+        question: 'What did the 50-repository audit find?',
+        a: 'One shared policy template',
+        b: 'Complete policies in most',
+        c: 'Only fragmented governance cues',
+        e: 'Cues only in license files',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Project Guidelines'],
+        explanation: 'A 50-repository audit found only fragmented AI-governance cues. Other 2025 to 2026 studies found that most repositories with AI pull requests had no guideline, and very few had adopted a policy. Governance lags well behind AI use.'
+    },
+    {
+        setup: 'Your university course requires students to declare AI use, and many declarations are missing.',
+        question: 'Why do most non-disclosing students skip the declaration?',
+        a: 'They hide it on purpose',
+        b: 'They fear harsh penalties',
+        c: 'They see no need to declare',
+        e: 'They never use AI at all',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Student Disclosure'],
+        explanation: 'Surveys from 2024 to 2025 found that conceptual non-disclosure, not seeing a need to declare, outweighed strategic hiding. Framing AI as a personal thinking tool predicted lower disclosure. Many students do not count AI help on an assessment as an integrity breach.'
+    },
+    {
+        setup: 'Your policy will mark small repositories before release, then use the marks to accuse model vendors of training on them.',
+        question: 'What false detection rate did RepoMark show?',
+        a: 'About one in three',
+        b: 'About half of cases',
+        c: 'About one in twenty',
+        e: 'Exactly zero cases',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Data Marking'],
+        explanation: 'On 2024 to 2025 open code models, RepoMark detected the use of small repositories more than 90 percent of the time at a 5 percent false detection rate. Earlier marking methods stayed below 55 percent. At that rate, about one unused repository in twenty gets flagged, so one mark alone is weak grounds to accuse a vendor.'
+    },
+    {
+        setup: 'A draft AI policy names a \'write original code\' prompt instruction as its main control for license exposure.',
+        question: 'What evidence stands against that prompt control?',
+        a: 'Several studies across vendors',
+        b: 'Anecdotes from developer forums',
+        c: 'One large 2024 ChatGPT study',
+        e: 'None, since the instruction works',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Evidence Base'],
+        explanation: 'One large study of 2024-era ChatGPT regenerated the 239 methods whose similarity to existing copyleft code exceeded 0.90, with an instruction not to reuse existing implementations. A Wilcoxon test found no significant change. The evidence is a single study on one model generation, and in it the instruction did not work.'
+    },
+    {
+        setup: 'Attribution research on 2023-era code models found single snippets hard to trace. It also proposed a separate audit.',
+        question: 'What did that attribution study propose auditing?',
+        a: 'Developer commit history',
+        b: 'Code comment style',
+        c: 'Data used in training',
+        e: 'Vendor billing records',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Policy Enforcement'],
+        explanation: 'Analysis of 2023-era code generation models found that a single snippet cannot be reliably attributed to the one model that produced it. The same study proposed membership inference to audit whether data was used in training. Other work on 2024 to 2025 code models found membership inference stronger than clone detection.'
+    },
+    {
+        setup: 'You set the internal timeline for adopting the harmonized standards for the EU AI Act.',
+        question: 'How much implementation time did European providers say they need?',
+        a: 'A few weeks',
+        b: 'About three months',
+        c: 'At least a year',
+        e: 'About six months',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Compliance Timeline'],
+        explanation: 'In 2025 interviews, 23 European AI organizations said they need at least 12 months to implement the harmonized standards, but expected to have less than 6. A plan sized to the expected window starts too late. These are reported expectations from before the standards were final.'
+    },
+    {
+        setup: 'Your policy will cite safeguard research to decide which AI features need human oversight.',
+        question: 'What scope does the safeguard perception evidence cover?',
+        a: 'A global meta-analysis',
+        b: 'Field trials of deployed systems',
+        c: 'One national sample, three vignettes',
+        e: 'Incident data from regulators',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Evidence Base'],
+        explanation: 'The evidence is one quota-representative Austrian sample of 1,557 people (2026) who rated three vignettes from different risk tiers. Safeguards lowered perceived risk in two of the three. It measures perception in one country, so a policy can cite it only as a context-dependent signal.'
+    },
+    {
+        setup: 'Leadership asks how to judge whether the company\'s private AI ethics audits succeed.',
+        question: 'What do auditors report about success measures for audits?',
+        a: 'Most audits already report one',
+        b: 'Regulators supply a standard one',
+        c: 'Most audits lack any measure',
+        e: 'Each audit firm publishes one',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Audit Programs'],
+        explanation: 'Studies of private-sector auditors (2022 and 2024) found that audits follow financial audit stages but tend to lack any measure of success, stakeholder involvement and external reporting. Leadership has to define a measure, or the program cannot show results.'
+    },
+    {
+        setup: 'A vendor says its aligned model will not profile users. Your prompts also pass through text anonymization first.',
+        question: 'What did 2023 tests find about both defenses?',
+        a: 'Both blocked the inference',
+        b: 'Only alignment blocked it',
+        c: 'Neither blocked the inference',
+        e: 'Only anonymization blocked it',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Anonymization Limits'],
+        explanation: 'Against 2023 models, text anonymization and model alignment were both ineffective at stopping LLM inference of personal attributes. The best 2026 anonymization tools stayed far from perfect when indirect identifiers were present. A policy that leans on either defense alone overstates the protection.'
+    },
+    {
+        setup: 'Your draft data policy tells staff to paraphrase personal details before they paste text into a chatbot.',
+        question: 'How did paraphrasing rank in a 2025 rewriting experiment?',
+        a: 'Most effective strategy tested',
+        b: 'Equal to abstraction',
+        c: 'Least effective strategy tested',
+        e: 'Better than adding ambiguity',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Rewriting Prompts'],
+        explanation: 'In a 2025 experiment with 240 US participants, paraphrasing was the least effective way to stop a chatbot from inferring personal attributes. Abstraction and added ambiguity worked better, though user rewrites overall blocked inference in just 28 percent of cases. A policy built on paraphrasing teaches the weakest habit.'
+    },
+    {
+        setup: 'A policy draft calls credential regurgitation a 2023 problem that current code assistants have fixed.',
+        question: 'What did 2026 tests of deployed coding systems find?',
+        a: 'No credentials were recovered',
+        b: 'Only open models leaked keys',
+        c: 'Masked credentials were still recovered',
+        e: 'Only CodeWhisperer still leaked keys',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Leaked Credentials'],
+        explanation: 'A 2026 black-box method recovered masked provider credentials from three deployed systems spanning OpenAI and Claude Code. Another method extracted more real secrets than baselines from four 2024 code LLMs. The evidence grades what models learned and emit, not secrets in your repositories, and it does not support treating the risk as solved.'
+    },
+    {
+        setup: 'Your org approves third-party GPTs after a reviewer reads each app\'s privacy policy.',
+        question: 'How well do such policies match the apps\' data sharing?',
+        a: 'They match it closely',
+        b: 'They overstate the sharing',
+        c: 'They often leave it out',
+        e: 'They match after platform review',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Third-Party Apps'],
+        explanation: 'Of 44,102 API parameters in 5,286 GPTs, about 35 percent could share sensitive or personal data, and only 15 percent of the matching policies disclosed it fully. A second study found that only 5.8 percent of GPT Actions clearly disclosed their collection. Reading the policy checks the promise, not the data flow.'
+    },
 ];
 
 export default staffAiGovernanceQuestions;

@@ -724,5 +724,203 @@ const midAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Leaked Credentials'],
         explanation: 'A 2023 study drew 2,702 hard-coded credentials from GitHub Copilot and 129 from CodeWhisperer, and two were valid. Later teams extracted real secrets from 2024 code LLMs and recovered masked provider credentials from deployed 2026 systems. Two independent teams found it, so it is not a one-off result.'
     },
+    {
+        setup: 'Your team picks the least biased model by standard benchmark scores for a persona generator.',
+        question: 'How often did such picks match realistic long-form results?',
+        a: 'Nearly every time',
+        b: 'Most of the time',
+        c: 'About chance level',
+        e: 'Always for gender',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Model Choice'],
+        explanation: 'Picking the least biased model by standard tests matched the least biased model in realistic long-form tasks no better than chance, in a 2024 to 2025 study. The tasks were bedtime stories, personas and language exercises. A benchmark ranking does not stand in for a test of the real task.'
+    },
+    {
+        setup: 'A teammate says that occupation stereotypes from an LLM only mirror real job statistics.',
+        question: 'How does the model\'s stereotyping compare with job statistics?',
+        a: 'It matches job statistics',
+        b: 'It falls below job statistics',
+        c: 'It exceeds job statistics',
+        e: 'It reverses job statistics',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Occupations'],
+        explanation: 'In a study of four 2023 LLMs, gender-occupation choices amplified bias beyond real job statistics and beyond human perceptions. The models did not only mirror the world. This amplification finding comes from one study.'
+    },
+    {
+        setup: 'Your team audits an LLM resume screener with name-swapped resumes, built on a 2024 model.',
+        question: 'How large is the typical name effect on hiring probability?',
+        a: 'No measurable gap',
+        b: 'About ten points',
+        c: 'A few points',
+        e: 'About thirty points',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Effect Size'],
+        explanation: 'Name-swap studies of 2024 to 2026 models found effects that were often 1 to 3 points of hiring probability, in favor of female-named candidates. The direction held across five studies, and the effect sizes were small. A small effect applied to many candidates still changes outcomes.'
+    },
+    {
+        setup: 'Your screener shows a pro-White gap on its 2023 model. The team plans an upgrade to a 2025 model.',
+        question: 'What do audits suggest happens to the race gap?',
+        a: 'It stays the same',
+        b: 'It grows larger',
+        c: 'It vanishes or reverses',
+        e: 'It doubles in size',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Model Upgrades'],
+        explanation: 'One audit of 14 models found about 2 points pro-White for the 2023 model and up to 3 points pro-Black for 2024 and later models. A model upgrade can change the direction of the bias, not only its size. The new model needs its own audit.'
+    },
+    {
+        setup: 'Your team wants to watermark generated code the way some vendors watermark generated prose.',
+        question: 'Why is code harder to watermark than prose?',
+        a: 'Code files are too short',
+        b: 'Code models refuse watermarks',
+        c: 'Code leaves few free choices',
+        e: 'Compilers remove the watermark',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Code is low-entropy. At most positions only a few tokens keep a program valid. Three studies on 2024 to 2026 code models found that token-level watermarks trade detectability against functional correctness, and the highest-entropy tokens are often syntax keywords whose change can corrupt logic.'
+    },
+    {
+        setup: 'Your team uses a closed API model and wants to adopt a watermark method from a published paper.',
+        question: 'Which study assumption often fails in your setup?',
+        a: 'A specific programming language',
+        b: 'A minimum team size',
+        c: 'A fully accessible model',
+        e: 'A paid vendor license',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Watermark Studies'],
+        explanation: 'A 2026 systematic review of 172 text and code watermark studies found many assumed access that closed API models do not give. It also found narrow datasets, inconsistent metrics and unrealistic transformations. A method tested with full model access may not apply to an API you only call.'
+    },
+    {
+        setup: 'Your team plans to add a short explanation to AI disclosures to offset the trust penalty.',
+        question: 'What did interventions against that penalty achieve in experiments?',
+        a: 'They removed the penalty',
+        b: 'They reversed the penalty',
+        c: 'They left the penalty standing',
+        e: 'They doubled the penalty',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: '16 preregistered experiments with 27,491 participants found the trust penalty for disclosing AI use persistent, including under interventions designed to reduce it. Independent teams replicated the penalty from 2024 to 2026. A wording tweak is unlikely to remove it.'
+    },
+    {
+        setup: 'Your team trains a small internal code model and wants only permissively licensed training code.',
+        question: 'What did 2022 permissive-only code models achieve on benchmarks?',
+        a: 'Half of earlier scores',
+        b: 'Failure on simple tasks',
+        c: 'Parity with earlier results',
+        e: 'Scores below random guessing',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Training Data'],
+        explanation: '350M-parameter models trained in 2022 only on permissively licensed code matched previously reported HumanEval and MBPP results, and near-deduplication improved every experiment. For a small model, the license restriction need not cost quality.'
+    },
+    {
+        setup: 'Your team rolls out a code assistant and plans training on licensing only.',
+        question: 'How did surveyed developers view data leakage through assistants?',
+        a: 'Few gave it any thought',
+        b: 'Most called it solved',
+        c: 'Many voiced concern about it',
+        e: 'Only managers raised it',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Data Leakage'],
+        explanation: 'In a survey of 574 GitHub developers in 2023 and 2024, many were concerned about data leaking through AI tools, and their views on ownership varied widely. Training that covers licensing alone misses a concern developers already raise.'
+    },
+    {
+        setup: 'Your team plans to rely on a 2022 filter that blocked all verbatim memorized output.',
+        question: 'How hard was that verbatim filter to bypass?',
+        a: 'It could not be bypassed',
+        b: 'It needed the model weights',
+        c: 'It yielded to minimal prompts',
+        e: 'It needed large compute budgets',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Output Filters'],
+        explanation: 'A 2022 filter that blocked all verbatim memorization was bypassed by minimal style-transfer prompts, for example asking for ALL-CAPS output. The altered copy is still the memorized content. A filter on exact text cannot see it.'
+    },
+    {
+        setup: 'Your team wants to fine-tune on a public code dataset that was filtered by repository license.',
+        question: 'How many audited code datasets had license inconsistencies?',
+        a: 'A few older datasets',
+        b: 'About half the datasets',
+        c: 'Every dataset they examined',
+        e: 'No carefully curated datasets',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Training Data'],
+        explanation: 'Two studies examined the datasets behind 53 code models, and every dataset examined had license inconsistencies. The Stack v2, from 2025, took in non-permissive code through misidentified file origins. A license filter at the repository level is a start, not a guarantee.'
+    },
+    {
+        setup: 'Your team writes ethical requirements into the specification for an AI system.',
+        question: 'How are such requirements commonly written in practice?',
+        a: 'As measurable test criteria',
+        b: 'As verifiable outcome targets',
+        c: 'As high-level objectives',
+        e: 'As signed legal clauses',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Requirements'],
+        explanation: 'Interviews at a national research agency in 2021 found ethical requirements omitted or stated as high-level objectives rather than as verifiable outcomes. A 2026 AI Act study found verification-oriented requirements treated as box-ticking. Write each requirement so that a test can check it.'
+    },
+    {
+        setup: 'Two teams adopt fairness and transparency as AI principles from different published guidelines.',
+        question: 'Do such guidelines agree on meaning and implementation?',
+        a: 'They agree closely on both',
+        b: 'They agree on implementation only',
+        c: 'They diverge widely on both',
+        e: 'They agree on meaning only',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'Analyses of 84 guidelines in 2019 and 200 guidelines in 2022 found convergence on a small set of principles. They also found wide divergence on what each principle means and how to implement it. The two teams must agree on definitions before they compare work.'
+    },
+    {
+        setup: 'Your team must report the impact of an AI ethics framework used in a clinic.',
+        question: 'What kind of impact did studies of such frameworks report?',
+        a: 'Fewer patient deaths',
+        b: 'Fewer diagnostic errors',
+        c: 'Better trust and compliance',
+        e: 'Shorter hospital stays',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Healthcare'],
+        explanation: 'A scoping review from 2014 to January 2025 found reported impact limited to process measures such as improved trust or compliance. No study linked a framework to a health outcome such as patient safety. Report process gains as process gains.'
+    },
+    {
+        setup: 'Your ethics reviewer is junior to the product lead whose model she reviews.',
+        question: 'What help do AI ethics toolkits give for this?',
+        a: 'Detailed escalation playbooks',
+        b: 'Built-in reviewer protections',
+        c: 'Little guidance on power',
+        e: 'Automatic escalation to leadership',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Power Dynamics'],
+        explanation: 'A 2022 analysis of 27 AI ethics toolkits found little support for organizational work such as handling power dynamics. Later work on audit tools (2024 to 2025) found the same gap. Toolkits support evaluation, so the reporting line has to come from the organization.'
+    },
+    {
+        setup: 'Your team adds a system prompt that tells the model to protect the private details it sees.',
+        question: 'What did a 2023 benchmark find for such prompts?',
+        a: 'Leakage fell to zero',
+        b: 'Leakage stopped for GPT-4',
+        c: 'Leakage persisted anyway',
+        e: 'Leakage stopped for ChatGPT',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Model Behavior'],
+        explanation: 'On a 2023 benchmark, GPT-4 and ChatGPT revealed private information where humans would not, 39 and 57 percent of the time. The leakage persisted with privacy-inducing prompts and with chain-of-thought. A confidentiality instruction is not an access control.'
+    },
+    {
+        setup: 'Your team must quantize, or compress the weights of, an unlearned model before deployment.',
+        question: 'Which bit width did studies find benign for unlearning?',
+        a: '4-bit weights only',
+        b: 'Both 4-bit and 8-bit',
+        c: '8-bit weights only',
+        e: 'Neither of the two',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Quantization'],
+        explanation: 'Four studies from 2024 to 2026 on 7B to 8B open models found that 4-bit quantization restored much of the unlearned knowledge, with recovery up to 22 times. 8-bit quantization was benign. The bit width of the deployed build decides whether unlearning holds.'
+    },
+    {
+        setup: 'Your team ships an unlearned model, and customers fine-tune it on their own small datasets.',
+        question: 'What relearning data brought forgotten knowledge back in studies?',
+        a: 'Only the exact removed text',
+        b: 'Only very large datasets',
+        c: 'Even loosely related text',
+        e: 'Only adversarial prompt suffixes',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Five studies from 2024 to 2025 found that a small fine-tune, even on loosely related or unrelated data, brings unlearned knowledge back. Relearning on general wiki text about Harry Potter made a model output verbatim memorized text again.'
+    },
 ];
 exports.default = midAiGovernanceQuestions;

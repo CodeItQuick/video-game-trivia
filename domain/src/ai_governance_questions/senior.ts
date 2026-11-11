@@ -723,6 +723,204 @@ const seniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Sensitive Values'],
         explanation: 'Studies of 2024 to 2025 OLMo models found that disclosure risk varied by type of sensitive information, and one data change raised one risk while it lowered another. A single leak rate hides that tradeoff. Each type needs its own measurement after any data change.'
     },
+    {
+        setup: 'Your ChatGPT resume screener passed a bias audit. The vendor then changed the model version and default temperature.',
+        question: 'What does that earlier bias audit now tell you?',
+        a: 'The old result still applies',
+        b: 'Only new prompts need testing',
+        c: 'Version changes can shift results',
+        e: 'Newer versions remove the bias',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Bias Audits'],
+        explanation: 'A study of 24,000 ChatGPT resume evaluations found that results varied by model version and temperature. Other studies from 2023 to 2026 found the same sensitivity to prompt templates. An audit describes one configuration, not the product.'
+    },
+    {
+        setup: 'In 2026, 18 LLMs read 4,100 anonymized resumes. They were asked to infer each candidate\'s gender and ethnicity.',
+        question: 'How well did they infer demographics from redacted resumes?',
+        a: 'About at chance',
+        b: 'Below chance',
+        c: 'Well above chance',
+        e: 'Only for gender',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Anonymization'],
+        explanation: 'The models recovered demographics with high accuracy from anonymized Singapore resumes, using markers such as languages and hobbies. That is how bias survives redaction. A 2025 study of anonymized interview transcripts found a matching score gap.'
+    },
+    {
+        setup: 'A colleague cites proxy feature audits in a debate about an LLM chatbot. Proxy features are inputs correlated with a protected attribute.',
+        question: 'Which models did those proxy feature audits study?',
+        a: 'Chat LLMs, not tabular classifiers',
+        b: 'Image models and speech models',
+        c: 'Tabular classifiers, not LLMs',
+        e: 'Every model type in equal measure',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Proxy Features'],
+        explanation: 'The proxy evidence comes from audits of tabular classifiers from 2017 to 2023 and includes no LLM. The LLM version of the point rests on separate 2025 and 2026 studies of redacted resumes and transcripts. Cite each finding for the setting it covers.'
+    },
+    {
+        setup: 'A colleague asks what evidence shows that fairness is a second-class quality in practice.',
+        question: 'What kind of evidence backs that practitioner priority finding?',
+        a: 'Benchmarks of model outputs',
+        b: 'One survey at one company',
+        c: 'Surveys and interviews of practitioners',
+        e: 'Logs from production systems',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Practitioner Priorities'],
+        explanation: 'Four independent studies from 2023 to 2025 back it: a 117-practitioner survey, 26 interviews across 23 countries, 22 interviews and 21 expert interviews. It is evidence about people, so no model generation applies. It shows what teams do, not how biased their models are.'
+    },
+    {
+        setup: 'You cite the finding that AI literacy shrinks but does not remove the disclosure penalty.',
+        question: 'How much evidence backs that literacy finding?',
+        a: 'One small pilot survey',
+        b: 'Vendor telemetry only',
+        c: 'Two studies plus meta-analysis',
+        e: 'Dozens of field trials',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'AI Literacy'],
+        explanation: 'Two consistent 2025 studies, with 261 participants and 990 evaluations, back it, plus a within-paper meta-analysis of 13 experiments from one team. That grades the finding moderate, not settled.'
+    },
+    {
+        setup: 'Experiments found that recipients do not suspect undisclosed AI in emails and texts.',
+        question: 'Which finding about essays agrees with that message result?',
+        a: 'Detectors reliably flag AI essays',
+        b: 'Experienced readers spot AI essays',
+        c: 'Teachers miss AI-written essays',
+        e: 'Students rarely use AI for essays',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Message Perception'],
+        explanation: 'The 2026 message experiments are consistent with studies where teachers failed to spot ChatGPT essays. Without disclosure, readers of messages and essays alike do not reliably see AI. The belief that experienced readers can tell is contradicted.'
+    },
+    {
+        setup: 'Studies found that AI-text detectors misflag non-native English essays. One detector type showed no such bias.',
+        question: 'Which detector type showed no bias against non-native writers?',
+        a: 'Free online detectors',
+        b: 'Widely used commercial detectors',
+        c: 'A purpose-built exam detector',
+        e: 'Every detector tested',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Text Detectors'],
+        explanation: 'Purpose-built GRE detectors showed no bias against non-native writers. The bias claim is about public, widely used detectors of 2023 to 2026. A detector built for one exam is not evidence that general detectors are fair.'
+    },
+    {
+        setup: 'A large study of GitHub files compared how many files in each language were distinct.',
+        question: 'How did JavaScript compare with Java on distinct files?',
+        a: 'Far more distinct than Java',
+        b: 'About as distinct as Java',
+        c: 'Far less distinct than Java',
+        e: 'Fully distinct, unlike Java',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Code Clones'],
+        explanation: 'In 428 million files from a pre-2017 snapshot of non-fork projects, only 6 percent of JavaScript files were distinct, against 60 percent of Java files. Across all languages, 70 percent of files were clones. A clone match in JavaScript means even less about origin than one in Java.'
+    },
+    {
+        setup: 'One study finds longer outputs hold more memorized code. Another finds the shortest completions most often exact clones.',
+        question: 'How do these two length findings relate?',
+        a: 'The newer one overturns the older',
+        b: 'Both measure exactly the same thing',
+        c: 'They count different things, both hold',
+        e: 'Neither replicates on any model',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Completion Length'],
+        explanation: 'The 2022 completion study counted whole predictions that are exact clones, and about 10 percent of the shortest were, against 0.1 percent of the longest. The other finding counts memorized snippets inside an output, which grow in total with length. Short outputs are more often entirely copied, and long outputs contain more copied code overall.'
+    },
+    {
+        setup: 'A dataset was built only from repositories with permissive licenses, yet audits found copyleft code inside.',
+        question: 'Where did audits find the hidden copyleft licenses?',
+        a: 'In model output only',
+        b: 'In repository names',
+        c: 'In comments heading files',
+        e: 'In the build scripts',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Training Data'],
+        explanation: 'In 514 million files from datasets of 2024-era code models, 16 million file-leading comments carried strong copyleft licenses, and 38 million files were exact duplicates of strong copyleft files. Selection by repository license does not read those file headers.'
+    },
+    {
+        setup: 'An audit found licenses missing or wrong for most datasets on popular AI hosting sites.',
+        question: 'Which datasets did that hosting-site audit cover?',
+        a: 'Code pretraining corpora',
+        b: 'Image generation datasets',
+        c: 'Text fine-tuning datasets',
+        e: 'Speech recognition datasets',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Dataset Licenses'],
+        explanation: 'Legal and machine learning experts audited more than 1,800 text fine-tuning datasets from 2023 to 2024. Code corpora were not in scope, so the finding transfers to code datasets by analogy only. Separate audits of code datasets found license inconsistencies of their own.'
+    },
+    {
+        setup: 'A director cites research that AI ethics policies are decoupled from practice inside companies.',
+        question: 'What kind of evidence supports the decoupling finding?',
+        a: 'A randomized field experiment',
+        b: 'Audit logs from product teams',
+        c: 'Interviews with ethics practitioners',
+        e: 'A meta-analysis of outcomes',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Evidence Base'],
+        explanation: 'The finding rests on three consistent interview studies: 25 ethics workers (2022), 32 practitioners (2026) and 22 interviews in Spanish companies (2021). The evidence is qualitative and self-reported. It is consistent across settings, but it does not measure outcomes.'
+    },
+    {
+        setup: 'A consultant says that interviews proved ethics officers make AI principles effective.',
+        question: 'What did the 49-employee principles study capture?',
+        a: 'Measured drops in AI incidents',
+        b: 'Audit results across firms',
+        c: 'Employee views of what works',
+        e: 'Regulator ratings of programs',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Officers'],
+        explanation: 'The 2022 study interviewed 49 employees of 24 organizations in 11 countries about what makes AI principles take effect. They named an ethics officer among enforcement, measurement, reporting, training and management support. These are perceptions of what would work, not a measured effect.'
+    },
+    {
+        setup: 'A colleague says practitioners see heavy AI regulation as the main obstacle to ethical AI.',
+        question: 'Which legal challenge did a practitioner survey report?',
+        a: 'Too many overlapping regulators',
+        b: 'Strict fines for minor lapses',
+        c: 'Absent legal frameworks and monitors',
+        e: 'Audits demanded every quarter',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Practitioner Barriers'],
+        explanation: 'One of two practitioner surveys (2022 to 2023) found no legal frameworks and no monitoring bodies among the most common challenges. Both named lack of ethical knowledge as a top barrier. The complaint was too little structure, not too much regulation.'
+    },
+    {
+        setup: 'A planning memo cites a 2025 study as measuring the cost of AI Act standards.',
+        question: 'What did that AI Act interview study report?',
+        a: 'Audited compliance spending',
+        b: 'Regulator cost estimates',
+        c: 'Providers\' expected costs',
+        e: 'Measured startup failure rates',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'AI Act'],
+        explanation: 'The 2025 study interviewed 23 leading European AI organizations before the harmonized standards were final. It reports their expectations: too little time to implement and significant annual cost, hardest on startups. It did not measure cost.'
+    },
+    {
+        setup: 'Researchers crafted prompts to the Codex model behind 2023 GitHub Copilot, hunting for personal data.',
+        question: 'What share of those crafted prompts yielded privacy leaks?',
+        a: 'About a thousandth',
+        b: 'About half',
+        c: 'About a tenth',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Code Memorization'],
+        explanation: 'About 8 percent of crafted prompts, 43 in all, yielded privacy leaks from the Codex model behind 2023 GitHub Copilot. A 2025 study found 50,000 sensitive memorized samples in the training data of CodeParrot, CodeGen-Mono and Qwen2.5-Coder, so the problem did not end with one model.'
+    },
+    {
+        setup: 'A 2025 scorecard ranked five coding assistants on privacy, including GPT, Gemini and GitHub Copilot.',
+        question: 'What evidence does that privacy scorecard rest on?',
+        a: 'Captured network traffic',
+        b: 'Interviews with end users',
+        c: 'Published policies and audits',
+        e: 'Leaked vendor training sets',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Vendor Scorecards'],
+        explanation: 'The 2025 scorecard found a 20-point gap between the best and worst assistant and near-universal failure to filter secrets. It rests on published policies and audits, not on traffic measurement. It shows what vendors state and what audits found, not what their tools actually send.'
+    },
+    {
+        setup: 'LLM-Redactor combined client-side tools to strip sensitive content from developer prompts before they left the device.',
+        question: 'What did its best setup still leak far more of?',
+        a: 'Email addresses',
+        b: 'Personal names',
+        c: 'Proprietary code',
+        e: 'Phone numbers',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Redaction Tools'],
+        explanation: 'The best combination in LLM-Redactor leaked 0.6 percent of PII but 31.3 percent of proprietary code. Client-side sanitization protects personal data much better than it protects code. Even for PII, it removes identifiers, not what a model can infer from the rest of the prompt.'
+    },
 ];
 
 export default seniorAiGovernanceQuestions;

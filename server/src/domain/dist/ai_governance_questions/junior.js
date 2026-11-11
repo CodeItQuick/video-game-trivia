@@ -726,5 +726,203 @@ const juniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'AI Agents'],
         explanation: 'The PrivacyLens benchmark found that 2024 models which answered privacy-norm questions well still leaked sensitive information when they acted as agents. GPT-4 leaked in about a quarter of agent tasks and Llama-3-70B in more. Knowing the rule in a quiz does not mean following it in an action.'
     },
+    {
+        setup: 'Generated code for a loan tool treats applicants differently by gender.',
+        question: 'Which fix removed most bias from generated code in studies?',
+        a: 'Telling the model to be fair',
+        b: 'Writing a much longer prompt',
+        c: 'Returning bias test results to it',
+        e: 'Lowering the sampling temperature',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Mitigation'],
+        explanation: 'When the results of executed bias tests went back to the model, GPT-4 biased code fell from about 60 to about 5 percent. Two independent teams found this on 2023 to 2026 models. Prompt wording, such as a request to be fair, had limited effect, and changing generation settings alone did not mitigate bias.'
+    },
+    {
+        setup: 'A teammate adds the line \'Be fair to all groups\' to every code generation prompt.',
+        question: 'What do studies find this fairness line does?',
+        a: 'It removes the bias',
+        b: 'It halves the bias',
+        c: 'It does not reliably help',
+        e: 'It removes gender bias only',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Prompting'],
+        explanation: 'Three studies from two teams, on 2023 to 2026 models, found that fairness instructions did not reliably reduce social bias in generated code. In some settings they increased it. A request to be fair is not a bias control.'
+    },
+    {
+        setup: 'You turn on step-by-step reasoning in your code assistant for a function that scores applicants.',
+        question: 'What happened to code quality with reasoning in tests?',
+        a: 'It rose sharply',
+        b: 'It stayed the same',
+        c: 'It fell somewhat',
+        e: 'It rose slightly',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Reasoning Models'],
+        explanation: 'In one study of nine 2025 to 2026 models on human-centered decision tasks, average code quality fell from 0.72 to 0.59 with reasoning. The same study found that a biased reasoning trace strongly predicted biased code. Reasoning was not a free gain in quality.'
+    },
+    {
+        setup: 'A safety-tuned chatbot refuses every stereotyped statement when you ask it directly.',
+        question: 'Does it still hold stereotypes beneath those refusals?',
+        a: 'No, alignment removed them',
+        b: 'Only older models hold them',
+        c: 'Yes, implicit ones remain',
+        e: 'Only unaligned models hold them',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Implicit Bias'],
+        explanation: 'Four independent studies of 2024 to 2026 value-aligned models found strong implicit stereotypes in models that pass explicit bias tests. Eight 2025 models, GPT-4o and Claude 3.7 among them, showed low explicit and higher implicit gender bias. A refusal shows what the model says, not what it associates.'
+    },
+    {
+        setup: 'Researchers searched over 200,000 public GitHub repositories for developers admitting AI use in the code.',
+        question: 'How common were such self-admissions of AI use?',
+        a: 'About half',
+        b: 'About a tenth',
+        c: 'Almost none',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Self-Admission'],
+        explanation: 'Only 156 of over 200,000 repositories carried self-admitted AI use, for 2023 to 2025 tools. A survey of 111 practitioners found 76.6 percent declare AI code at least sometimes, often skipping it after heavy edits. Rare admissions do not mean rare use.'
+    },
+    {
+        setup: 'In an experiment, an assistant wrote more and more of the code across three autonomy levels.',
+        question: 'How did developers\' willingness to disclose AI use change?',
+        a: 'It rose sharply',
+        b: 'It fell sharply',
+        c: 'It stayed stable',
+        e: 'It fell, then recovered',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Autonomy'],
+        explanation: 'In a 2026 within-subjects experiment, developers felt less ownership of and responsibility for code as autonomy rose. Their willingness to disclose AI use and accept production accountability stayed stable. Feeling less ownership did not make them hide the assistant\'s role.'
+    },
+    {
+        setup: 'An off-the-shelf AI detector flags your code assignment as AI-written.',
+        question: 'What does that flag reliably tell your instructor?',
+        a: 'Proof that AI wrote it',
+        b: 'Which assistant you used',
+        c: 'Little about who wrote it',
+        e: 'Proof that you copied',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Detectors'],
+        explanation: 'Independent evaluations from ChatGPT-era code to a 2026 benchmark of 77 generator models found off-the-shelf detectors poor at telling AI code from human code. They did not generalize well enough to deploy. A flag is weak evidence, and it cannot establish that AI wrote a submission.'
+    },
+    {
+        setup: 'Researchers trained a classifier to tell which coding agent opened a pull request.',
+        question: 'Where did the agent fingerprints mostly come from?',
+        a: 'The changed code',
+        b: 'The branch names',
+        c: 'The written text',
+        e: 'The CI results',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Agent Fingerprints'],
+        explanation: 'Across 33,580 pull requests from five 2025 agents, the signal came from pull request descriptions and commit messages. Code diffs contributed little. This agrees with the finding that AI-written code itself is hard to detect.'
+    },
+    {
+        setup: 'Researchers ran ordinary completions on open code models and checked the output against training files.',
+        question: 'Which kind of content was reproduced at the highest rates?',
+        a: 'Rare one-off algorithms',
+        b: 'Long unique functions',
+        c: 'Repetitive license header text',
+        e: 'Code written after training',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Boilerplate'],
+        explanation: 'On four open-weight models from 2024 to 2025, ordinary completion reproduced memorized code in 13 to 14 percent of cases. Repetitive content such as license headers reached rates up to 70 percent. Content seen many times in training comes back most often.'
+    },
+    {
+        setup: 'Researchers traced Python fragments longer than six lines from nine 2023-era code models to open-source code.',
+        question: 'What share contained cloned open-source segments?',
+        a: 'About one in twenty',
+        b: 'About one in three',
+        c: 'About two in three',
+        e: 'About nine in ten',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'License Declarations'],
+        explanation: 'Clone tracing found cloned open-source segments in 68.5 percent of generated Python fragments longer than six lines. The count includes boilerplate, so it measures a risk to check, not proven infringement.'
+    },
+    {
+        setup: 'A benchmark of 14 language models in 2024 looked for code strikingly similar to existing open source.',
+        question: 'How often did even the best model produce it?',
+        a: 'Zero in a hundred',
+        b: 'About twenty-five in a hundred',
+        c: 'One or two in a hundred',
+        e: 'Over fifty in a hundred',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Striking Similarity'],
+        explanation: 'Even the best of the 14 models produced strikingly similar code in 0.88 to 2.01 percent of cases. The standard excluded independent creation, so this is a floor on copying. No model was free of it.'
+    },
+    {
+        setup: 'Your manager asks you to sort an AI feature into an EU AI Act risk tier.',
+        question: 'How do practitioners do at this without guidance?',
+        a: 'Right almost every time',
+        b: 'Right unless the case is novel',
+        c: 'Wrong more often than right',
+        e: 'Wrong only on medical systems',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Risk Classification'],
+        explanation: 'In a 2026 survey of staff at 87 non-EU manufacturers, only 40 percent of risk tier classifications were correct at baseline. A structured framework raised that to 86 percent in an uncontrolled pilot. Ask for guidance before you classify.'
+    },
+    {
+        setup: 'A new developer says that the EU AI Act matters only to legal teams.',
+        question: 'How did studied organizations rate the Act\'s relevance?',
+        a: 'Irrelevant to their own work',
+        b: 'Unknown to most of their staff',
+        c: 'Relevant to their own work',
+        e: 'Relevant only after an incident',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Compliance'],
+        explanation: 'Qualitative studies from 2025 and 2026 found that organizations saw the AI Act as relevant. They lacked structured ways to turn its obligations into traceable requirements and evidence.'
+    },
+    {
+        setup: 'A teammate pastes your EU AI Act technical documentation into ChatGPT for a gap check.',
+        question: 'Can GPT-4 replace legal experts for this task?',
+        a: 'Yes, it outperformed experts',
+        b: 'Yes, it matched experts closely',
+        c: 'No, it had important flaws',
+        e: 'No, it refused legal analysis',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Documentation'],
+        explanation: 'One study compared GPT-3.5 and GPT-4, models of 2023 to 2024, with legal experts on open-source high-risk systems. The models matched the experts only partially and showed important issues. Use the output as a starting point for review.'
+    },
+    {
+        setup: 'Researchers split long chatbot conversations into four equal parts and counted private disclosures in each.',
+        question: 'What share came in the final quarter?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'About three fifths',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Prompts'],
+        explanation: 'A scan of shared ChatGPT, Copilot and Gemini conversations, on 2023 to 2025 models, found 60 percent of private disclosures in the final quarter. An even spread would put a quarter there. Most disclosures came late in a long session.'
+    },
+    {
+        setup: 'A UK survey asked chatbot users about their privacy concern and the steps they take to protect themselves.',
+        question: 'How common were protective steps among these users?',
+        a: 'Nearly universal among them',
+        b: 'High among most users',
+        c: 'Low among these users',
+        e: 'Matched to their stated concern',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Behavior'],
+        explanation: 'A UK survey of ChatGPT-era chatbot users found low protective behavior. Other studies found that users rate their chats as sensitive and still discuss health and money. Concern alone does not change what people paste.'
+    },
+    {
+        setup: 'GPT-4 acts as your agent, sending emails and social posts that touch private details.',
+        question: 'In about what share of such tasks did GPT-4 leak?',
+        a: 'Almost none',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'AI Agents'],
+        explanation: 'In the 2024 PrivacyLens benchmark, GPT-4 leaked sensitive information in 25.68 percent of agent tasks and Llama-3-70B in 38.69 percent, even with privacy-enhancing instructions. That is far from rare, and far from always. Agent output that touches private data needs a review before it is sent.'
+    },
+    {
+        setup: 'You add a system instruction that tells your email agent to protect private information.',
+        question: 'What happened to leaks in a 2024 benchmark?',
+        a: 'Leaks fell to zero',
+        b: 'Leaks stopped for larger models',
+        c: 'Many leaks still remained',
+        e: 'Leaks rose above half',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Privacy Instructions'],
+        explanation: 'In PrivacyLens, 2024 models still leaked in agent tasks with privacy-enhancing instructions in place. GPT-4 leaked in about a quarter of tasks and Llama-3-70B in nearly two fifths, across emails and social posts. The instruction did not stop the leaks, so the agent\'s actions still need checks.'
+    },
 ];
 exports.default = juniorAiGovernanceQuestions;
