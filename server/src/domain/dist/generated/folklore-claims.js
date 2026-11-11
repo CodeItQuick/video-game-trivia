@@ -1435,6 +1435,31 @@ exports.folkloreByArea = {
             "claimId": "vibe_coding-34",
             "claim": "Vibe coding means one prompt that produces the finished app",
             "boundary": "Searched for and contradicted: the review names one-shot prompting as the common framing and finds an iterative loop in the evidence, and recorded sessions show cycles of prompting, testing and repair. 2025"
+        },
+        {
+            "claimId": "vibe_coding-54",
+            "claim": "A builder who knows that AI-generated code is often wrong will catch its errors",
+            "boundary": "Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent"
+        },
+        {
+            "claimId": "vibe_coding-56",
+            "claim": "Asking the AI to confirm that its own code works is a reliable check",
+            "boundary": "Searched for and contradicted, Checking Unread Code: practitioners report delegating checks back to the AI in 2025, and ChatGPT's self-verification misjudged incorrect code and failed repairs in 2024"
+        },
+        {
+            "claimId": "vibe_coding-59",
+            "claim": "Each round of asking the AI to find and fix bugs leaves the code better than before",
+            "boundary": "Searched for and contradicted, Iteration & Repair: fixes are applied by builders without comprehension and checks delegated to the AI in 2025 accounts, while blind iterative fixing in 2026 damaged correct code and cycled, and revision without failure detail rarely repaired"
+        },
+        {
+            "claimId": "vibe_coding-64",
+            "claim": "A model that leads the coding benchmarks will build a working app from a prompt",
+            "boundary": "Searched for and contradicted, Whole-App Generation: model cards treat a few coding benchmark scores as broad capability, yet in 2025 and 2026 GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified, open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed 45 percent functional score on application-level generation"
+        },
+        {
+            "claimId": "vibe_coding-66",
+            "claim": "An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains",
+            "boundary": "Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding"
         }
     ],
     "agent_specs": [

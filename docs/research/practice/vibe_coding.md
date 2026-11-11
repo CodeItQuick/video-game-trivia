@@ -3,7 +3,7 @@
 - **Area:** `vibe_coding`
 - **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-11-01 by QUIZ-327, for the Vibe Coding branch of
@@ -103,6 +103,21 @@ platform is. The ledger holds what happens when someone builds this way.
 | vibe_coding-50 | Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate | moderate | A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep | [33][17] | — |
 | vibe_coding-51 | Product teams use vibe coding for early front-end prototypes and rarely for production: integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product | moderate | Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users. Tools of 2025, models not named | [44][17] | — |
 | vibe_coding-52 | Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration | moderate | A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security` | [45][44] | — |
+| vibe_coding-53 | People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used | moderate | 527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named | [51][3] | — |
+| vibe_coding-54 | A builder who knows that AI-generated code is often wrong will catch its errors | folklore | Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent | [20][5] | — |
+| vibe_coding-55 | Asked to judge its own work, ChatGPT often called its incorrect code correct and its failed repairs successful, with average error rates of 39 and 28 percent | moderate | One 2024 study on two code generation and two program repair datasets with ChatGPT of that year. Its findings on vulnerable completions belong to `security` | [52] | — |
+| vibe_coding-56 | Asking the AI to confirm that its own code works is a reliable check | folklore | Searched for and contradicted, Checking Unread Code: practitioners report delegating checks back to the AI in 2025, and ChatGPT's self-verification misjudged incorrect code and failed repairs in 2024 | [3][52] | — |
+| vibe_coding-57 | Self-repair works when the model gets concrete execution feedback: feeding errors back raised pass rates for every model tested, most of the gain came in the first two rounds, and a revision request with no failure detail repaired 16 percent of failing programs | moderate | Seven models including Gemini 2.5 and Llama 4 on function-level benchmarks in 2026, and six open-weight models on 9,790 programs in 2026. Function-level tasks, not whole apps | [60][59] | — |
+| vibe_coding-58 | Repeated blind requests to an LLM to find and fix bugs damage correct programs faster than they repair buggy ones, and often fall into cycles that add and remove the same change | moderate | A 2026 study across several models and repair environments, and the 2026 self-debugging study where most requested changes failed to repair | [58][59] | — |
+| vibe_coding-59 | Each round of asking the AI to find and fix bugs leaves the code better than before | folklore | Searched for and contradicted, Iteration & Repair: fixes are applied by builders without comprehension and checks delegated to the AI in 2025 accounts, while blind iterative fixing in 2026 damaged correct code and cycled, and revision without failure detail rarely repaired | [3][58][59] | — |
+| vibe_coding-60 | Finding the subtle fault in its own code does not scale with a model's general coding ability, and self-written tests that miss the fault make the repair worse than no test | moderate | One 2026 benchmark of 12 frontier models on solutions that pass partial test suites. Competitive programming problems | [61] | — |
+| vibe_coding-61 | Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often next attempt, while a wrong program caused by the prompt leads them to refine the prompt | moderate | 2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs. Models not named | [54] | — |
+| vibe_coding-62 | The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4 | moderate | E2E-SWE with 13 models in 2026, ViBench in 2026 where no open-weight model passed 12 percent first time, and a 2025 non-technical prompting study with Gemini Pro and GPT-5 | [63][14][56] | — |
+| vibe_coding-63 | Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent | moderate | SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs` | [62][57] | — |
+| vibe_coding-64 | A model that leads the coding benchmarks will build a working app from a prompt | folklore | Searched for and contradicted, Whole-App Generation: model cards treat a few coding benchmark scores as broad capability, yet in 2025 and 2026 GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified, open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed 45 percent functional score on application-level generation | [64][65][14][40] | — |
+| vibe_coding-65 | A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code | moderate | One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent | [53] | — |
+| vibe_coding-66 | An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains | folklore | Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding | [17][44][55] | — |
+| vibe_coding-67 | Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization: task completion fell to 67 and then 33 percent | moderate | Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study finding non-technical users blocked past prototyping | [55][17] | — |
 
 ## Research log
 
@@ -111,6 +126,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | 1 | 2026-11-01 | L1 | 3 | 25 claims enumerated from the landscape queries |
 | 2 | 2026-11-01 | L2 | 7 | Every claim graded, 7 folklore rows added from belief-aimed queries, 12 more claims |
 | 3 | 2026-11-11 | L3 | 8 | QUIZ-463. Boundary queries on `-32`, the thin rows and the five E36 lines: 15 moderate claims (`-38` to `-52`). `-32` stays contested with its moderator logged, and `-49` bounds `-07` to chat-era tools |
+| 4 | 2026-11-11 | L3 | 8 | QUIZ-464. Belief-aimed queries, including the overconfidence query that pass 2 lost to a rate limit: 5 folklore rows (`-54`, `-56`, `-59`, `-64`, `-66`), each beside the finding that corrects it, and 10 moderate claims (`-53`, `-55`, `-57`, `-58`, `-60` to `-63`, `-65`, `-67`). No regrade |
 
 Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
 names L2 as its target. Pass 2 aimed at practitioner belief: the misconception
@@ -122,6 +138,10 @@ they cannot read, was rate-limited and did not run. It is not logged below.
 Pass 3 aimed one query at `-32`, two at the thin rows, and one or more at each
 of the five E36 lines. The acceptance-testing query returned only test
 generation tools and gave no claim.
+
+Pass 4 queried the disconnect between what builders believe and what was
+measured, one or more queries a line. Two queries gave no folklore row, and the
+log above says why.
 
 ### Queries already run
 
@@ -142,6 +162,14 @@ Verbatim, so a later pass can target what these did not reach.
 - `no-code natural language application development by non-technical users with LLM agents deployment success evaluation`
 - `AI-generated prototype to production transition: startups and teams rewriting vibe-coded MVPs, deployment and scaling failures`
 - `large-scale analysis of real user sessions with coding agents: interaction logs, prompts per task, time waiting, repeated requests`
+- `end users overestimate the correctness of AI-generated code they cannot read: overconfidence and trust calibration of non-programmers`
+- `code that runs without errors treated as correct: misconception that executing successfully means AI-generated code is right, evidence`
+- `claims that AI app builders democratize software creation for anyone without technical skills versus empirical evidence on non-technical users`
+- `practitioners expect AI coding agents to build complete applications autonomously; expectations versus measured capability, hype versus evidence`
+- `asking an LLM to fix its own bug without new information: self-repair and self-debugging effectiveness, belief versus evidence`
+- `vibe coders perceive their AI-built apps as maintainable and production ready; perceived quality versus measured defects after launch`
+- `assumption that models scoring high on coding benchmarks such as SWE-bench will build working end-to-end applications, evidence of the gap`
+- `domain experts such as clinicians or scientists believe domain knowledge is enough to build correct software with AI; errors in end-user built AI-generated tools`
 
 ## Open gaps
 
@@ -173,10 +201,26 @@ that found non-coders fixing bugs ran under a structured method. A study that
 follows non-programmer owners of a deployed tool for months can still settle
 it.
 
-**Folklore rows: 7, and the bank placed all 7.** The rate-limited query on
-overconfidence is the obvious source of an eighth.
+**Folklore rows: 12 after pass 4.** The bank placed the first 7. Pass 4 ran
+the overconfidence query and added 5, each beside the finding that corrects
+it. By line: Builders & Skills 2 (`-05`, `-30`), Whole-App Generation 1
+(`-64`), Checking Unread Code 3 (`-20`, `-54`, `-56`), Iteration & Repair 4
+(`-26`, `-28`, `-34`, `-59`), Prototype to Production 2 (`-11`, `-66`). No
+Builders row came from pass 4: the domain-expert query found no source that
+names the belief and then tests it, and a row there would repeat `-20`. The
+perceived-quality query found that builders already judge vibe-coded apps fit
+for demos and not production (`-08`), so that belief is not folklore.
 
-**Thin sourcing, after pass 3.** `-07` is now bounded to chat-era tools by
+**Pass 4 ceded these, by ADR 0003.** SWE-bench memorization and leakage
+studies go to `agentic_coding`, which owns benchmark validity, and `-64` uses
+only their finding on whole applications. Agents' biased self-estimates and
+library calls in the chess-engine study go to `agentic_coding`. Defect density
+and maintainability indices from controlled vibe coding experiments go to
+`code_quality`, and their speed-ups to `ai_workflow`. The general survey of LLM
+self-correction goes to `llm_fundamentals`. How to write the precise
+specification behind `-63` belongs to `agent_specs`.
+
+**Thin sourcing, after pass 3.** `-07` is bounded to chat-era tools by
 `-49`. `-25` and `-35` still rest on one study each: the abandonment and
 no-code deployment queries returned no independent replication. `-19` and
 `-31` still rest on case reports. A 2026 radiology commentary describes another
@@ -249,3 +293,18 @@ magnitude, not the exact figure for a named product.
 48. [How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions](https://consensus.app/papers/details/d55f7101bdf255f285ca6b70ec8beede/?utm_source=claude_desktop) (Ningzhi Tang et al., 2026, 20 citations, ArXiv, DOI: 10.48550/arxiv.2605.29442)
 49. [Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale](https://consensus.app/papers/details/761496a9d6335c0182b96386bb325aaf/?utm_source=claude_desktop) (Ban-Ruo Liu et al., 2026, 15 citations, ArXiv, DOI: 10.48550/arxiv.2608.00101)
 50. [TraceLab: Characterizing Coding Agent Workloads for LLM Serving](https://consensus.app/papers/details/5f07296280ce53a292ef71a0181417be/?utm_source=claude_desktop) (Kan Zhu et al., 2026, 33 citations, ArXiv, DOI: 10.48550/arxiv.2606.30560)
+51. [How Researchers Use and Verify AI Coding Assistants: Tasks and Validation Practices in Scientific Programming](https://consensus.app/papers/details/569a14b1a80d5226a37d0c6b4770abb9/?utm_source=claude_desktop) (Gabrielle O'Brien et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.22049)
+52. [Fight Fire With Fire: How Much Can We Trust ChatGPT on Source Code-Related Tasks?](https://consensus.app/papers/details/bd114783b3d453dfad33cea8a9c5f11c/?utm_source=claude_desktop) (Xiao Yu et al., 2024, 45 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2024.3492204)
+53. [AI-Generated Code Is Not Reproducible (Yet): An Empirical Study of Execution Reliability in LLM-Based Coding Agents](https://consensus.app/papers/details/30bf2827d99a51dcbc57c6a952d5047d/?utm_source=claude_desktop) (Bhanu Prakash Vangala et al., 2026, 1 citations, Proceedings of the 4th ACM Conference on Reproducibility and Replicability, DOI: 10.1145/3820002.3828581)
+54. [When AI Is Wrong on Purpose: How Students Respond to Buggy GenAI Code](https://consensus.app/papers/details/34820a39cddd538381316e7fc5518377/?utm_source=claude_desktop) (K. Riegel et al., 2026, 1 citations, Proceedings of the 2026 ACM Conference on International Computing Education Research Vol. 1, DOI: 10.1145/3765964.3811667)
+55. [Do Novices Struggle with AI Web Design? An Eye-Tracking Study of Full-Site Generation Tools](https://consensus.app/papers/details/7bdd47ea170452fb9f9b0aea96a4c304/?utm_source=claude_desktop) (Chen Chu et al., 2025, 1 citations, Multimodal Technol. Interact., DOI: 10.3390/mti9090085)
+56. [Using Natural Language Prompts With AI Models for Low-Cost Assistive Software Design: Exploratory Comparative Evaluation](https://consensus.app/papers/details/bdcfa580ae935c37baf65a1b56d84751/?utm_source=claude_desktop) (F. Bañuls-Lapuerta et al., 2025, 1 citations, JMIR Rehabilitation and Assistive Technologies, DOI: 10.2196/86786)
+57. [MirrorCode: AI can rebuild entire programs from behavior alone](https://consensus.app/papers/details/4a46f44d8cd051bfbc8dcb6aedb6f2b3/?utm_source=claude_desktop) (Tomasz Adamczewski et al., 2026, 5 citations, ArXiv, DOI: 10.48550/arxiv.2606.30182)
+58. [If It's Not Buggy, Don't Fix It: On the Dynamics of Iterative Bug-fixing with LLMs](https://consensus.app/papers/details/5b7074f9b50d5e36b59d8abb4a13152f/?utm_source=claude_desktop) (Xietao Wang-Lin et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.10123)
+59. [Inducing Code Change in LLM Self-Debugging: Effects on Program Repair](https://consensus.app/papers/details/c93dbee03a875d88a5b895f125b81374/?utm_source=claude_desktop) (Jindae Kim, 2026, 0 citations, AI, DOI: 10.3390/ai7100392)
+60. [How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks](https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop) (Johin Johny Arimbur, 2026, 7 citations, ArXiv, DOI: 10.48550/arxiv.2604.10508)
+61. [VIBEPASS: Can Vibe Coders Really Pass the Vibe Check?](https://consensus.app/papers/details/cefa9e6aed3a59cfa21fb9c0a76ac5df/?utm_source=claude_desktop) (Srijan Bansal et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2603.15921)
+62. [SWE-AGI: Benchmarking Specification-Driven Software Construction with MoonBit in the Era of Autonomous Agents](https://consensus.app/papers/details/ece19869b8205273a97ebc764375f839/?utm_source=claude_desktop) (Zhirui Zhang et al., 2026, 4 citations, ArXiv, DOI: 10.48550/arxiv.2602.09447)
+63. [E2E-SWE: Benchmarking LLMs on Building Working Codebases from Scratch](https://consensus.app/papers/details/2a308ca639705fd986f4eee52ba2c44f/?utm_source=claude_desktop) (Hantian Ding et al., 2026, 0 citations, Unknown Journal, DOI: 10.48550/arxiv.2609.38335)
+64. [Don't Claim Benchmark-Oriented Optimization Improves General Coding Capability -- Diverse Evaluation Is Required](https://consensus.app/papers/details/de088767574e56dca616aff904a0b6c1/?utm_source=claude_desktop) (Egor Shibaev et al., 2026, 3 citations, ArXiv, DOI: 10.48550/arxiv.2608.13566)
+65. [SWE-EVO: Benchmarking Coding Agents in Long-Horizon Software Evolution Scenarios](https://consensus.app/papers/details/92c126e510075c859dbc2069ced642f4/?utm_source=claude_desktop) (Minh-Tin Thai et al., 2025, 73 citations, ArXiv, DOI: 10.48550/arxiv.2512.18470)

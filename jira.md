@@ -22582,7 +22582,33 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-464 · Harvest the folklore the Vibe Coding distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 4 of `docs/research/practice/vibe_coding.md`.
+Eight queries aimed at the disconnect between belief and evidence, including
+the overconfidence query that pass 2 lost to a rate limit. 15 new sources,
+**five folklore rows** (`-54`, `-56`, `-59`, `-64`, `-66`), each beside the
+finding that corrects it, and **10 keyable findings** (`-53`, `-55`, `-57`,
+`-58`, `-60` to `-63`, `-65`, `-67`, all `moderate`). The beliefs: that knowing
+the AI errs is enough to catch its errors, that asking the AI to confirm its
+own code is a reliable check, that each round of AI bug fixing leaves the code
+better, that a model leading the coding benchmarks will build a working app,
+and that an app builder takes a non-technical user to a deployed product they
+maintain. No regrade. Two queries gave no row: builders already judge
+vibe-coded apps fit for demos, so that belief is not folklore, and the
+domain-expert query found no source that names the belief. Left to other
+ledgers, none edited: benchmark validity to `agentic_coding`, defect density to
+`code_quality`, speed-ups to `ai_workflow`, general self-correction to
+`llm_fundamentals`. Folklore goes from 7 to 12, keyable from 44 to 54.
+**Folklore per line:** Builders & Skills 2, Whole-App Generation 1, Checking
+Unread Code 3, Iteration & Repair 4, Prototype to Production 2. New rows by
+line: Whole-App 1, Checking 2, Iteration 1, Production 1, Builders 0.
+**Keyable claims per line, by hand count:** Builders & Skills 9, Whole-App
+Generation 13, Checking Unread Code 9, Iteration & Repair 13, Prototype to
+Production 10. 54 against a floor of 80. Measured rate: 1.25 keyable claims a
+query, 0.63 folklore rows a query. Citations unchanged:
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+`folklore-claims.ts` regenerated with the five rows. Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 7 folklore rows serve forty questions today, and 400 questions need
@@ -25944,7 +25970,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
-| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
